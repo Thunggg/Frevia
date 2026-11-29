@@ -84,19 +84,23 @@ async function jobServerFetch<T>(
 
     const contentType = response.headers.get("content-type");
     if (!contentType?.includes("application/json")) {
-      console.error(`Job API returned non-JSON response: ${url}`);
+      if (response.status !== 404) {
+        console.warn(`Job API returned non-JSON response (${response.status}): ${url}`);
+      }
       return null;
     }
 
     const responseData = (await response.json()) as ApiResponse<T>;
     if (!response.ok || !responseData.success) {
-      console.error(`Job API request failed: ${url}`, responseData);
+      if (response.status !== 404 && response.status !== 401 && response.status !== 403) {
+        console.warn(`Job API request failed (${response.status}): ${url}`);
+      }
       return null;
     }
 
     return responseData.data;
   } catch (error) {
-    console.error(`Failed to fetch job API: ${url}`, error);
+    console.warn(`Failed to fetch job API: ${url}`, error);
     return null;
   }
 }

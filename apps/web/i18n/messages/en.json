@@ -2657,6 +2657,60 @@
       "chatReadOnlyBadge": "Read-only · Latest {count}",
       "noChatHistory": "No direct messages found between Client and Freelancer.",
       "chatAttachment": "Open attachment"
+    },
+    "viewContractDetails": "Contract & Milestones Details",
+    "contractMetaSummary": "Total: {total} · {completed}/{count} milestones completed",
+    "contractSignedShort": "Signed {date}",
+    "contractSheet": {
+      "title": "Contract & Milestones Details",
+      "subtitle": "Full contract scope, agreed terms, and milestone breakdown for arbitration reference.",
+      "contractValue": "Total Value",
+      "contractStatus": "Contract Status",
+      "signedAt": "Signed On",
+      "expiresAt": "Expires On",
+      "signatures": "Signatures",
+      "bothSigned": "Client & Freelancer Signed",
+      "partialSigned": "Partial / Pending",
+      "clientSigned": "Client signed",
+      "freelancerSigned": "Freelancer signed",
+      "jobOverview": "Project / Job Overview",
+      "noJobDescription": "No project description recorded.",
+      "agreedTerms": "Agreed Contract Terms",
+      "noTerms": "No custom contract terms recorded.",
+      "milestonesSection": "Contract Milestones ({completed}/{total} completed)",
+      "noMilestones": "No milestones found on this contract.",
+      "dueDate": "Due: {date}",
+      "completedAt": "Completed: {date}",
+      "noMilestoneDesc": "No milestone scope description.",
+      "disputedMilestoneBadge": "Disputed Milestone",
+      "currentEscrowBadge": "Disputed Escrow",
+      "close": "Close"
+    },
+    "contractStatuses": {
+      "AWAITING_PAYMENT": "Awaiting Payment",
+      "PENDING_SIGN": "Pending Signature",
+      "ACTIVE": "Active",
+      "COMPLETED": "Completed",
+      "DISPUTED": "Disputed",
+      "CANCELLED": "Cancelled",
+      "REJECTED": "Rejected",
+      "EXPIRED": "Expired"
+    },
+    "milestoneStatuses": {
+      "PENDING": "Pending",
+      "IN_PROGRESS": "In Progress",
+      "SUBMITTED": "Delivered",
+      "CHANGES_REQUESTED": "Revision Requested",
+      "LATE": "Overdue",
+      "COMPLETED": "Completed",
+      "DISPUTED": "Disputed"
+    },
+    "paymentStatuses": {
+      "PENDING": "Unfunded",
+      "FUNDED": "Escrow Funded",
+      "RELEASED": "Released",
+      "REFUNDED": "Refunded",
+      "DISPUTED": "Disputed"
     }
   },
   "clientProfilePublic": {
@@ -4882,6 +4936,7 @@
       "manageDialogDesc": "Manage your saved payment cards, switch your default billing card, or remove obsolete cards.",
       "removeDialogTitle": "Remove Payment Method",
       "removeDialogDesc": "Are you sure you want to remove your {brand} card ending in {last4}? This action cannot be undone.",
+      "removing": "Removing...",
       "removeConfirm": "Remove Card",
       "cancel": "Cancel",
       "defaultUpdatedSuccess": "Default payment method updated successfully.",

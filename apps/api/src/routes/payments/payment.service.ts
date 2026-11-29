@@ -393,7 +393,7 @@ export class PaymentService {
       clientFeeAmount: String(clientFeeAmount),
     };
 
-    if (returnUrl) {
+    if (returnUrl && !paymentMethodId) {
       const successUrl = returnUrl.includes('?')
         ? `${returnUrl}&hold=success&session_id={CHECKOUT_SESSION_ID}`
         : `${returnUrl}?hold=success&session_id={CHECKOUT_SESSION_ID}`;
