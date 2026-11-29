@@ -1,0 +1,156 @@
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Arial}
+\setsansfont{Arial}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\definecolor{extfill}{HTML}{FFF3E0}
+\definecolor{extstroke}{HTML}{B45309}
+\definecolor{aifill}{HTML}{EEF6FF}
+\definecolor{aistroke}{HTML}{1D4ED8}
+\definecolor{actorfill}{HTML}{FFFFFF}
+\definecolor{actorstroke}{HTML}{0F172A}
+
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  font=\sffamily,
+  actorbox/.style={
+    rectangle, draw=actorstroke, fill=actorfill, line width=1.1pt,
+    minimum width=3.1cm, minimum height=1.15cm, align=center,
+    font=\bfseries\fontsize{10}{12}\selectfont
+  },
+  extbox/.style={
+    rectangle, draw=extstroke, fill=extfill, line width=1.2pt,
+    minimum width=3.6cm, minimum height=1.15cm, align=center,
+    font=\bfseries\fontsize{10}{12}\selectfont, text=actorstroke
+  },
+  aibox/.style={
+    rectangle, draw=aistroke, fill=aifill, line width=1.2pt,
+    minimum width=3.6cm, minimum height=1.15cm, align=center,
+    font=\bfseries\fontsize{10}{12}\selectfont, text=actorstroke
+  },
+  arr/.style={->, line width=0.8pt, draw=black!85},
+  lbl/.style={
+    font=\fontsize{7.2}{8.8}\selectfont, text=black,
+    fill=white, inner sep=1.5pt, outer sep=0pt
+  }
+]
+
+% ── Center System Circle (compact) ────────────────────────────────────────────
+\node[circle, draw=actorstroke, fill=white, line width=1.8pt,
+      minimum size=3.4cm, align=center, font=\bfseries\fontsize{13}{16}\selectfont]
+  (sys) at (0,0) {FREVIA\\SYSTEM};
+
+% ── Top Actors: Admin & Expert ────────────────────────────────────────────────
+\node[actorbox] (admin)  at (-3.8, 7.2) {Admin};
+\node[actorbox] (expert) at ( 3.8, 7.2) {Expert};
+
+% Admin -> System
+\draw[arr] ([xshift=-0.5cm]admin.south) -- ([xshift=-0.5cm, yshift=4.6cm]0,0 -| admin.south)
+  node[lbl, pos=0.45, anchor=east, xshift=-4pt, align=right]
+  {User, Role \& RBAC mgmt\\eKYC \& profile review\\Moderation, trash, banners\\Categories \& skills config}
+  -- ([xshift=-1.05cm, yshift=1.34cm]sys.center);
+
+% System -> Admin
+\draw[arr] ([xshift=-0.42cm, yshift=1.65cm]sys.center) -- ([xshift=0.5cm, yshift=4.6cm]0,0 -| admin.south)
+  -- ([xshift=0.5cm]admin.south)
+  node[lbl, pos=0.55, anchor=west, xshift=4pt, align=left]
+  {User lists, audit logs, RBAC\\Pending eKYC \& profile reqs\\Flagged items \& AI scores\\Contracts, disputes, txns};
+
+% Expert -> System
+\draw[arr] ([xshift=-0.5cm]expert.south) -- ([xshift=-0.5cm, yshift=4.6cm]0,0 -| expert.south)
+  node[lbl, pos=0.45, anchor=east, xshift=-4pt, align=right]
+  {Arbitration rulings\\Showcase profile updates\\Settings \& session revoke}
+  -- ([xshift=0.42cm, yshift=1.65cm]sys.center);
+
+% System -> Expert
+\draw[arr] ([xshift=1.05cm, yshift=1.34cm]sys.center) -- ([xshift=0.5cm, yshift=4.6cm]0,0 -| expert.south)
+  -- ([xshift=0.5cm]expert.south)
+  node[lbl, pos=0.55, anchor=west, xshift=4pt, align=left]
+  {Escalated dispute cases\\Contract \& evidence history\\Showcase \& session logs};
+
+% ── Bottom Actor: Guest ───────────────────────────────────────────────────────
+\node[actorbox] (guest) at (0, -6.9) {Guest};
+
+\draw[arr] ([xshift=-0.6cm]guest.north) -- ([xshift=-0.6cm, yshift=-1.59cm]sys.center)
+  node[lbl, pos=0.45, anchor=east, xshift=-5pt, align=right]
+  {Registration (OTP)\\Job search criteria\\Profile \& forum requests};
+
+\draw[arr] ([xshift=0.6cm, yshift=-1.59cm]sys.center) -- ([xshift=0.6cm]guest.north)
+  node[lbl, pos=0.64, anchor=west, xshift=5pt, align=left]
+  {Public job listings \& details\\Freelancer \& expert profiles\\Forum posts, comments, banners};
+
+% ── Left Actors: Freelancer & Client ──────────────────────────────────────────
+\node[actorbox, minimum height=2.0cm] (freelancer) at (-11.6, 2.4)  {Freelancer};
+\node[actorbox, minimum height=2.0cm] (client)     at (-11.6, -2.4) {Client};
+
+% Freelancer -> System
+\draw[arr] ([yshift=0.5cm]freelancer.east) -- (-3.4, 2.9)
+  node[lbl, pos=0.48, anchor=south, yshift=2pt, align=center]
+  {Profile, CV, skills, portfolio, eKYC docs \& selfie\\Proposals, contract sign, deliverables, Stripe payout setup}
+  -- ([xshift=-1.54cm, yshift=0.72cm]sys.center);
+
+% System -> Freelancer
+\draw[arr] ([xshift=-1.67cm, yshift=0.32cm]sys.center) -- (-3.4, 1.9)
+  -- ([yshift=-0.5cm]freelancer.east)
+  node[lbl, pos=0.52, anchor=north, yshift=-2pt, align=center]
+  {AI job matches, eKYC status, contract invites\\Milestone feedback, payouts, chat \& reviews};
+
+% Client -> System
+\draw[arr] ([yshift=0.5cm]client.east) -- (-3.4, -1.9)
+  node[lbl, pos=0.48, anchor=south, yshift=2pt, align=center]
+  {Company profile, job posts, proposal review\\Contracts, milestones, escrow funding, release \& disputes}
+  -- ([xshift=-1.67cm, yshift=-0.32cm]sys.center);
+
+% System -> Client
+\draw[arr] ([xshift=-1.54cm, yshift=-0.72cm]sys.center) -- (-3.4, -2.9)
+  -- ([yshift=-0.5cm]client.east)
+  node[lbl, pos=0.52, anchor=north, yshift=-2pt, align=center]
+  {Verified profiles, AI talent matching, proposals\\Signed contracts, deliverables, receipts \& refunds};
+
+% ── Right Services: OAuth, Email, AI/ML, Cloud Storage, Stripe ────────────────
+\node[extbox] (oauth)   at (11.6,  4.0) {Google OAuth 2.0};
+\node[extbox] (email)   at (11.6,  2.0) {Email Service (Gmail)};
+\node[aibox]  (ai)      at (11.6,  0.0) {AI/ML Services\\[-2pt]{\scriptsize\normalfont (eKYC, CV Match, Moderation)}};
+\node[extbox] (storage) at (11.6, -2.0) {Cloud Storage\\[-2pt]{\scriptsize\normalfont (Cloudinary)}};
+\node[extbox] (stripe)  at (11.6, -4.0) {Payment Gateway\\[-2pt]{\scriptsize\normalfont (Stripe Connect)}};
+
+% OAuth
+\draw[arr] ([xshift=1.32cm, yshift=1.08cm]sys.center) -- (4.2, 4.25) -- ([yshift=0.25cm]oauth.west)
+  node[lbl, pos=0.5, anchor=south, yshift=1pt] {Auth request (code, token exchange)};
+\draw[arr] ([yshift=-0.25cm]oauth.west) -- node[lbl, pos=0.5, anchor=north, yshift=-1pt] {User identity (Google ID, email, avatar)} (4.2, 3.75) -- ([xshift=1.48cm, yshift=0.84cm]sys.center);
+
+% Email
+\draw[arr] ([xshift=1.59cm, yshift=0.60cm]sys.center) -- (4.2, 2.25) -- ([yshift=0.25cm]email.west)
+  node[lbl, pos=0.5, anchor=south, yshift=1pt] {Outgoing emails (OTP, reset, digests)};
+\draw[arr] ([yshift=-0.25cm]email.west) -- node[lbl, pos=0.5, anchor=north, yshift=-1pt] {Delivery receipts \& bounce notices} (4.2, 1.75) -- ([xshift=1.67cm, yshift=0.34cm]sys.center);
+
+% AI/ML
+\draw[arr] ([xshift=1.69cm, yshift=0.18cm]sys.center) -- ([yshift=0.18cm]ai.west)
+  node[lbl, pos=0.58, anchor=south, yshift=1pt] {CVs, jobs, posts, ID photos \& selfies};
+\draw[arr] ([yshift=-0.18cm]ai.west) -- ([xshift=1.69cm, yshift=-0.18cm]sys.center)
+  node[lbl, pos=0.42, anchor=north, yshift=-1pt] {Match scores, verdicts, OCR \& face check};
+
+% Cloud Storage
+\draw[arr] ([xshift=1.67cm, yshift=-0.34cm]sys.center) -- (4.2, -1.75) -- ([yshift=0.25cm]storage.west)
+  node[lbl, pos=0.5, anchor=south, yshift=1pt] {File uploads (CVs, IDs, deliverables) \& cleanup};
+\draw[arr] ([yshift=-0.25cm]storage.west) -- node[lbl, pos=0.5, anchor=north, yshift=-1pt] {Presigned / public URLs \& metadata} (4.2, -2.25) -- ([xshift=1.59cm, yshift=-0.60cm]sys.center);
+
+% Stripe
+\draw[arr] ([xshift=1.48cm, yshift=-0.84cm]sys.center) -- (4.2, -3.75) -- ([yshift=0.25cm]stripe.west)
+  node[lbl, pos=0.5, anchor=south, yshift=1pt] {Escrow funding, payouts, refunds \& Connect};
+\draw[arr] ([yshift=-0.25cm]stripe.west) -- node[lbl, pos=0.5, anchor=north, yshift=-1pt] {Webhooks, escrow status \& transfer records} (4.2, -4.25) -- ([xshift=1.32cm, yshift=-1.08cm]sys.center);
+
+% ── Legend ────────────────────────────────────────────────────────────────────
+\node[draw=black!40, fill=white, rounded corners=3pt, anchor=south west, inner sep=5pt, align=left, font=\fontsize{8}{10}\selectfont]
+  at (-13.1, -7.4) {%
+    \textbf{Legend}\\[2pt]
+    \tikz{\draw[actorstroke, fill=actorfill, line width=0.9pt] (0,0) rectangle (0.35,0.22);}~Platform Actors \& System\\
+    \tikz{\draw[aistroke, fill=aifill, line width=0.9pt] (0,0) rectangle (0.35,0.22);}~Internal AI/ML Microservices\\
+    \tikz{\draw[extstroke, fill=extfill, line width=0.9pt] (0,0) rectangle (0.35,0.22);}~External Third-Party Services
+  };
+
+\end{tikzpicture}
+\end{document}

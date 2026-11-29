@@ -15,6 +15,11 @@
 \usepackage{amsmath}
 \usetikzlibrary{shapes,arrows.meta,positioning,calc}
 
+% ── Disable hyphenation globally so words wrap cleanly without "Pay-ment" ────
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\sloppy
+
 % ── Fonts ──────────────────────────────────────────────────────────────────────
 \setmainfont{Arial}
 \setsansfont{Arial}
@@ -39,33 +44,38 @@
 \setbeamercolor{normal text}{fg=white}
 \setbeamercolor{itemize item}{fg=fptaccent}
 \setbeamercolor{itemize subitem}{fg=fptteal}
-\setbeamersize{text margin left=0.8cm, text margin right=0.8cm}
+\setbeamersize{text margin left=0.75cm, text margin right=0.75cm}
+
+% Presenter tracker shown cleanly in footline
+\newcommand{\currentpresenter}{Pham Kha Vy}
+\newcommand{\setpresenter}[1]{\renewcommand{\currentpresenter}{#1}}
 
 \setbeamertemplate{frametitle}{%
-  \vspace{0.28cm}%
+  \vspace{0.20cm}%
   \begin{tikzpicture}[remember picture]
-    \node[anchor=north west, inner sep=0pt, font=\fontsize{16.5}{19.5}\selectfont\bfseries, text=white, text width=12.1cm] (ft_title) at (0,0) {\insertframetitle};
+    \node[anchor=north west, inner sep=0pt, font=\fontsize{13}{15.5}\selectfont\bfseries, text=white, text width=12.3cm, align=left] (ft_title) at (0,0) {\raggedright\insertframetitle};
     \ifx\insertframesubtitle\@empty
-      \draw[fptaccent, line width=1.4pt] ([yshift=-0.14cm]ft_title.south west) -- ([yshift=-0.14cm]ft_title.south west -| {14.4,0});
+      \draw[fptaccent, line width=1.3pt] ([yshift=-0.10cm]ft_title.south west) -- ([yshift=-0.10cm]ft_title.south west -| {14.5,0});
     \else
-      \node[anchor=north west, inner sep=0pt, font=\fontsize{9.4}{11.5}\selectfont, text=fptteal, text width=12.1cm] (ft_sub) at ([yshift=-0.14cm]ft_title.south west) {\insertframesubtitle};
-      \draw[fptaccent, line width=1.4pt] ([yshift=-0.14cm]ft_sub.south west) -- ([yshift=-0.14cm]ft_sub.south west -| {14.4,0});
+      \node[anchor=north west, inner sep=0pt, font=\fontsize{7.8}{9.8}\selectfont, text=fptteal, text width=12.3cm, align=left] (ft_sub) at ([yshift=-0.08cm]ft_title.south west) {\raggedright\insertframesubtitle};
+      \draw[fptaccent, line width=1.3pt] ([yshift=-0.10cm]ft_sub.south west) -- ([yshift=-0.10cm]ft_sub.south west -| {14.5,0});
     \fi
   \end{tikzpicture}%
   \begin{tikzpicture}[remember picture, overlay]
     \node[anchor=north east, fill=white, rounded corners=3pt, inner sep=2.5pt]
-      at ([xshift=-0.55cm,yshift=-0.20cm]current page.north east)
-      {\includegraphics[height=0.56cm]{../Report 4/images/school_logo.png}};
+      at ([xshift=-0.50cm,yshift=-0.18cm]current page.north east)
+      {\includegraphics[height=0.58cm]{../../apps/web/public/frevia-mark.png}\hspace{3pt}\includegraphics[height=0.58cm]{../Report 4/images/school_logo.png}};
   \end{tikzpicture}%
-  \vspace{0.12cm}%
+  \vspace{0.06cm}%
 }
 
 \setbeamertemplate{footline}{%
   \begin{tikzpicture}[remember picture, overlay]
-    \draw[fptnavylight, line width=0.8pt] ([xshift=0.8cm,yshift=0.55cm]current page.south west) -- ([xshift=-0.8cm,yshift=0.55cm]current page.south east);
-    \node[anchor=west, font=\fontsize{8}{10}\selectfont, text=mutedgray] at ([xshift=0.8cm,yshift=0.3cm]current page.south west)
-      {SEP490\_04 $\cdot$ FA26 $\cdot$ FREVIA -- Verified Freelance Marketplace Platform};
-    \node[anchor=east, font=\fontsize{8}{10}\selectfont\bfseries, text=fptaccent] at ([xshift=-0.8cm,yshift=0.3cm]current page.south east)
+    \fill[fptnavy] (current page.south west) rectangle ([yshift=0.56cm]current page.south east);
+    \draw[fptaccent!60, line width=0.8pt] ([xshift=0.75cm,yshift=0.56cm]current page.south west) -- ([xshift=-0.75cm,yshift=0.56cm]current page.south east);
+    \node[anchor=west, font=\fontsize{8.2}{10}\selectfont, text=lightgray] at ([xshift=0.75cm,yshift=0.28cm]current page.south west)
+      {SEP490\_04 $\cdot$ FA26 $\cdot$ FREVIA \quad|\quad \textcolor{fptgold}{\textbf{Presenter: \currentpresenter}}};
+    \node[anchor=east, font=\fontsize{8.4}{10}\selectfont\bfseries, text=white] at ([xshift=-0.75cm,yshift=0.28cm]current page.south east)
       {\insertframenumber\ / \inserttotalframenumber};
   \end{tikzpicture}%
 }
@@ -77,24 +87,52 @@
   \ifdim\cardw>\dimexpr\linewidth-18pt\relax\setlength{\cardw}{\dimexpr\linewidth-18pt\relax}\fi%
   \begin{tikzpicture}
     \node[draw=fptblue, fill=fptcard, rounded corners=6pt, line width=0.9pt,
-          inner sep=8pt, text width=\cardw, align=left, anchor=north west] {%
-      {\fontsize{10.5}{13}\selectfont\bfseries\textcolor{fptteal}{#2}}\\[4pt]
-      {\fontsize{9.2}{12.5}\selectfont\textcolor{lightgray}{#3}}%
+          inner sep=7pt, text width=\cardw, align=left, anchor=north west] {%
+      {\fontsize{10}{12.5}\selectfont\bfseries\textcolor{fptteal}{#2}}\\[3pt]
+      {\fontsize{8.8}{12}\selectfont\textcolor{lightgray}{#3}}%
     };
   \end{tikzpicture}%
 }
 
-\newcommand{\chapterframe}[3]{%
+\newcommand{\chapterframe}[4]{%
+  \setpresenter{#4}%
   \begin{frame}[plain]
     \begin{tikzpicture}[remember picture, overlay]
       \fill[fptnavy] (current page.south west) rectangle (current page.north east);
       \fill[fptblue] ([xshift=1.2cm,yshift=1.8cm]current page.west) rectangle ([xshift=1.38cm,yshift=-1.8cm]current page.west);
+      \node[anchor=north east, fill=white, rounded corners=4pt, inner sep=3pt]
+        at ([xshift=-0.65cm,yshift=-0.45cm]current page.north east)
+        {\includegraphics[height=0.65cm]{../../apps/web/public/frevia-mark.png}\hspace{4pt}\includegraphics[height=0.65cm]{../Report 4/images/school_logo.png}};
       \node[anchor=south west, inner sep=0pt, font=\fontsize{12}{15}\selectfont\bfseries, text=fptteal] (ch_label)
-        at ([xshift=1.8cm,yshift=0.85cm]current page.west) {#1};
-      \node[anchor=north west, inner sep=0pt, font=\fontsize{26}{32}\selectfont\bfseries, text=white, text width=12cm] (ch_title)
-        at ([yshift=-0.25cm]ch_label.south west) {#2};
-      \node[anchor=north west, inner sep=0pt, font=\fontsize{11}{15}\selectfont, text=lightgray, text width=11.5cm]
-        at ([yshift=-0.35cm]ch_title.south west) {#3};
+        at ([xshift=1.8cm,yshift=0.95cm]current page.west) {#1};
+      \node[anchor=north west, inner sep=0pt, font=\fontsize{25}{30}\selectfont\bfseries, text=white, text width=12cm] (ch_title)
+        at ([yshift=-0.22cm]ch_label.south west) {#2};
+      \node[anchor=north west, inner sep=0pt, font=\fontsize{10.5}{14}\selectfont, text=lightgray, text width=11.5cm] (ch_desc)
+        at ([yshift=-0.32cm]ch_title.south west) {#3};
+      \node[anchor=north west, draw=fptteal, fill=fptcard, rounded corners=4pt, inner sep=5pt, font=\fontsize{9.5}{12}\selectfont\bfseries, text=fptgold]
+        at ([yshift=-0.45cm]ch_desc.south west) {Presented by: #4};
+    \end{tikzpicture}
+  \end{frame}
+}
+
+\newcommand{\ucframe}[3]{%
+  \begin{frame}[t]{#1}
+    \framesubtitle{#2}
+    \begin{tikzpicture}[remember picture, overlay]
+      \node[anchor=center, fill=white, rounded corners=5pt, inner sep=3pt]
+        at ([yshift=-0.50cm]current page.center)
+        {\includegraphics[width=14.6cm, height=6.15cm, keepaspectratio]{#3}};
+    \end{tikzpicture}
+  \end{frame}
+}
+
+\newcommand{\diagramframe}[3]{%
+  \begin{frame}[t]{#1}
+    \framesubtitle{#2}
+    \begin{tikzpicture}[remember picture, overlay]
+      \node[anchor=center, inner sep=0pt]
+        at ([yshift=-0.50cm]current page.center)
+        {\includegraphics[width=14.8cm, height=6.25cm, keepaspectratio]{#3}};
     \end{tikzpicture}
   \end{frame}
 }
@@ -106,76 +144,103 @@
 % ==============================================================================
 % SLIDE 1: COVER
 % ==============================================================================
+\setpresenter{Pham Kha Vy}
 \begin{frame}[plain]
   \begin{tikzpicture}[remember picture, overlay]
     \fill[fptnavy] (current page.south west) rectangle (current page.north east);
     \fill[fptnavylight] ([xshift=-4cm]current page.north east) -- (current page.north east) -- (current page.south east) -- ([xshift=-7cm]current page.south east) -- cycle;
     \draw[fptaccent, line width=2pt] ([xshift=1.2cm,yshift=-1.2cm]current page.north west) -- ([xshift=4.5cm,yshift=-1.2cm]current page.north west);
 
-    \node[anchor=north east, fill=white, rounded corners=4pt, inner sep=4pt]
-      at ([xshift=-0.7cm,yshift=-0.55cm]current page.north east)
-      {\includegraphics[height=0.78cm]{../Report 4/images/school_logo.png}};
+    % Full Logos (Frevia + FPT University)
+    \node[anchor=north east, fill=white, rounded corners=5pt, inner sep=4pt]
+      at ([xshift=-0.65cm,yshift=-0.50cm]current page.north east)
+      {\includegraphics[height=0.88cm]{../Report 4/images/school_logo.png}};
 
     \node[anchor=west, font=\fontsize{11}{14}\selectfont\bfseries, text=fptteal]
-      at ([xshift=1.2cm,yshift=-1.8cm]current page.north west) {FPT UNIVERSITY CAN THO $\cdot$ CAPSTONE PROJECT DEFENSE};
+      at ([xshift=1.2cm,yshift=-1.75cm]current page.north west) {FPT UNIVERSITY CAN THO $\cdot$ CAPSTONE PROJECT DEFENSE};
+
+    \node[anchor=west, inner sep=0pt] (frevia_logo)
+      at ([xshift=1.2cm,yshift=0.95cm]current page.west)
+      {\includegraphics[height=1.55cm]{../../apps/web/public/frevia-mark.png}};
 
     \node[anchor=west, font=\fontsize{44}{48}\selectfont\bfseries, text=white]
-      at ([xshift=1.2cm,yshift=0.9cm]current page.west) {FREVIA};
+      at ([xshift=0.35cm]frevia_logo.east) {FREVIA};
 
     \node[anchor=west, font=\fontsize{17}{22}\selectfont\bfseries, text=fptaccent]
-      at ([xshift=1.2cm,yshift=-0.2cm]current page.west) {Verified Freelance Marketplace Platform};
+      at ([xshift=1.2cm,yshift=-0.25cm]current page.west) {Verified Freelance Marketplace Platform};
 
-    \node[anchor=west, font=\fontsize{11}{15}\selectfont, text=lightgray, text width=10cm]
-      at ([xshift=1.2cm,yshift=-1.15cm]current page.west)
+    \node[anchor=west, font=\fontsize{10.5}{14.5}\selectfont, text=lightgray, text width=10.2cm]
+      at ([xshift=1.2cm,yshift=-1.20cm]current page.west)
       {AI-Powered eKYC Identity Verification, Semantic CV--Job Matching, Content Moderation, and Stripe Connect Milestone Escrow};
 
-    \node[anchor=west, font=\fontsize{10.5}{14}\selectfont, text=lightgray]
-      at ([xshift=1.2cm,yshift=1.5cm]current page.south west)
+    \node[anchor=west, font=\fontsize{10}{13.5}\selectfont, text=lightgray]
+      at ([xshift=1.2cm,yshift=1.35cm]current page.south west)
       {\textbf{Project Code:} SEP490\_04 \quad $\cdot$ \quad \textbf{Supervisor:} Cao Hong Nga \quad $\cdot$ \quad \textbf{November 2026}};
   \end{tikzpicture}
 \end{frame}
 
 % ==============================================================================
-% SLIDE 2: TEAM MEMBERS & TABLE OF CONTENTS
+% SLIDE 2: TEAM MEMBERS & ORGANIZATION STRUCTURE
 % ==============================================================================
-\begin{frame}[t]{Team Members \& Presentation Outline}
-  \framesubtitle{Group SEP490\_04 (Fall 2026) -- Roles \& Chapter Structure}
+\begin{frame}[t]{Team Members \& Organization Structure}
+  \framesubtitle{Group SEP490\_04 (Fall 2026) -- Roles, Responsibilities \& Team Chart}
   \begin{columns}[T]
-    \begin{column}{0.53\textwidth}
-      \textcolor{fptteal}{\textbf{Project Team (5 Members)}}\\[6pt]
-      \renewcommand{\arraystretch}{1.35}
-      \fontsize{8.3}{10.5}\selectfont
+    \begin{column}{0.46\textwidth}
+      \textcolor{fptteal}{\textbf{Project Team (5 Members)}}\\[4pt]
+      \renewcommand{\arraystretch}{1.32}
+      \fontsize{8.2}{10.5}\selectfont
       \begin{tabular}{@{}l l l@{}}
         \toprule
         \textcolor{fptaccent}{\textbf{Member}} & \textcolor{fptaccent}{\textbf{Student ID}} & \textcolor{fptaccent}{\textbf{Role}} \\
         \midrule
-        \textbf{Pham Kha Vy} & CE182254 & Leader \\
+        \textbf{Pham Kha Vy} & CE182254 & Team Leader \\
         Nguyen Tien Thuan & CE181024 & Member \\
         Tran Phat Tai & CE181632 & Member \\
         Vo Nhut Tin & CE180619 & Member \\
         Nguyen Lu Nhat Huy & CE181196 & Member \\
         \bottomrule
-      \end{tabular}\\[10pt]
-      \textcolor{mutedgray}{\footnotesize\textbf{Supervisor:} Cao Hong Nga -- FPT University Can Tho}
+      \end{tabular}\\[8pt]
+      \cardbox{6.2cm}{Supervisor \& Campus}{%
+        \textbf{Supervisor:} Cao Hong Nga\\
+        \textbf{Institution:} FPT University Can Tho}
     \end{column}
-    \begin{column}{0.45\textwidth}
-      \textcolor{fptteal}{\textbf{Presentation Outline}}\\[6pt]
-      \fontsize{9.5}{14}\selectfont
-      \bul{\textbf{Ch. I:} Project Introduction \& Market Gap}\\[4pt]
-      \bul{\textbf{Ch. II:} Project Management \& Scrum Plan}\\[4pt]
-      \bul{\textbf{Ch. III:} Software Requirement Specification}\\[4pt]
-      \bul{\textbf{Ch. IV:} System Architecture, DB \& Design}\\[4pt]
-      \bul{\textbf{Ch. V:} Software Testing \& Quality Gates}\\[4pt]
-      \bul{\textbf{Ch. VI:} Release Package \& User Guides}\\[4pt]
-      \bul{\textbf{Ch. VII:} Future Work \& Q\&A}
+    \begin{column}{0.52\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \node[fill=white, rounded corners=5pt, inner sep=4pt]
+          {\includegraphics[width=0.96\linewidth, height=0.58\textheight, keepaspectratio]{../Report 2/image/team-structure.png}};
+      \end{tikzpicture}
     \end{column}
   \end{columns}
 \end{frame}
 
 % ==============================================================================
+% SLIDE 3: TABLE OF CONTENTS & PRESENTER ALLOCATION
+% ==============================================================================
+\begin{frame}[t]{Table of Contents}
+  \framesubtitle{Presentation Structure \& Section Presenters}
+  \vspace{2pt}
+  \renewcommand{\arraystretch}{1.32}
+  \fontsize{9.0}{11.5}\selectfont
+  \begin{tabularx}{\textwidth}{@{}l X l@{}}
+    \toprule
+    \textcolor{fptaccent}{\textbf{Chapter}} & \textcolor{fptaccent}{\textbf{Content Overview}} & \textcolor{fptteal}{\textbf{Presenter}} \\
+    \midrule
+    \textbf{Ch. I} & Project Introduction, Problem Statement \& Competitive Analysis & Pham Kha Vy \\
+    \textbf{Ch. II} & Project Management, 12-Week Scrum Timeline \& Definition of Done & Pham Kha Vy \\
+    \textbf{Ch. III} & Software Requirement Specification: Actors, Context \& Full Use Cases & Tran Phat Tai \\
+    \textbf{Ch. IV (a)} & System Design: Tech Stack, N-Layer \& Monorepo Architecture & Nguyen Tien Thuan \\
+    \textbf{Ch. IV (b)} & Database Design: Overall Schema (55 Models) \& Core ERDs & Pham Kha Vy \\
+    \textbf{Ch. IV (c)} & Core Business Flow, Contract \& Escrow Payment Class/Sequence Design & Vo Nhut Tin \\
+    \textbf{Ch. V--VII} & Testing \& Visual Metrics, Deployment, Future Work, Publication \& Q\&A & Nguyen Lu Nhat Huy \\
+    \bottomrule
+  \end{tabularx}
+\end{frame}
+
+% ==============================================================================
 % CHAPTER I: PROJECT INTRODUCTION
 % ==============================================================================
-\chapterframe{CHAPTER I}{Project Introduction}{Problem Statement, Existing Marketplace Gaps, and Frevia's Solution}
+\chapterframe{CHAPTER I}{Project Introduction}{Problem Statement, Existing Marketplace Gaps, and Frevia's Solution}{Pham Kha Vy}
 
 \begin{frame}[t]{Problem Statement \& Market Opportunity}
   \framesubtitle{Key pain points identified in Report 1 across current freelance marketplaces}
@@ -188,14 +253,14 @@
     \end{column}
     \begin{column}{0.32\textwidth}
       \cardbox{4.2cm}{2. High Fees \& Payment Risk}{%
-        $\bullet$ Upwork charges 10\% freelancer + 5\% client fees on every contract.\\[4pt]
-        $\bullet$ Lack of milestone-staged escrow or enforceable dual-signed contracts.\\[4pt]
-        \textcolor{successgreen}{\textbf{Frevia:}} Flat \$5 contract fee + Stripe Connect Milestone Escrow.}
+        $\bullet$ Upwork charges 10\% freelancer + 5\% client fees on every contract.\\[3pt]
+        $\bullet$ Lack of milestone-staged escrow or enforceable dual-signed contracts.\\[3pt]
+        \textcolor{successgreen}{\textbf{Frevia:}} 5\% per milestone + Stripe Connect Milestone Escrow.}
     \end{column}
     \begin{column}{0.32\textwidth}
       \cardbox{4.2cm}{3. Manual Screening \& Disputes}{%
-        $\bullet$ Clients manually screen hundreds of unstandardized CVs.\\[4pt]
-        $\bullet$ Opaque, costly (\$25 / 5\%) dispute arbitration with no appeal.\\[4pt]
+        $\bullet$ Clients manually screen hundreds of unstandardized CVs.\\[3pt]
+        $\bullet$ Opaque, costly (\$25 / 5\%) dispute arbitration with no appeal.\\[3pt]
         \textcolor{successgreen}{\textbf{Frevia:}} BGE-M3 + Ollama CV Matching \& 5-stage Expert Arbitration.}
     \end{column}
   \end{columns}
@@ -203,14 +268,14 @@
 
 \begin{frame}[t]{Competitive Comparison Against Existing Platforms}
   \framesubtitle{How Frevia differentiates from Upwork, Fiverr, Freelancer, and Toptal (Report 1)}
-  \vspace{4pt}
-  \renewcommand{\arraystretch}{1.35}
-  \fontsize{8.8}{11}\selectfont
+  \vspace{2pt}
+  \renewcommand{\arraystretch}{1.22}
+  \fontsize{8.4}{10.5}\selectfont
   \begin{tabularx}{\textwidth}{@{}l X X X@{}}
     \toprule
     \textcolor{fptaccent}{\textbf{Platform}} & \textcolor{fptaccent}{\textbf{Core Strength}} & \textcolor{fptaccent}{\textbf{Critical Limitation}} & \textcolor{fptteal}{\textbf{Frevia Resolution}} \\
     \midrule
-    \textbf{Upwork} & Massive global liquidity & 10\% + 5\% double-sided fees; manual CV screening & Flat \$5 contract fee; AI CV--Job semantic scoring \\
+    \textbf{Upwork} & Massive global liquidity & 10\% + 5\% double-sided fees; manual CV screening & 5\% per milestone; AI CV--Job semantic scoring \\
     \midrule
     \textbf{Fiverr} & Fast pre-packaged gigs & Rigid gig scope; no milestone-staged escrow or NDA & Custom proposals, dual-signed contracts \& milestones \\
     \midrule
@@ -224,14 +289,14 @@
 % ==============================================================================
 % CHAPTER II: PROJECT MANAGEMENT
 % ==============================================================================
-\chapterframe{CHAPTER II}{Project Management}{12-Week Scrum Execution, Sprint Schedule, and Quality Gates}
+\chapterframe{CHAPTER II}{Project Management}{12-Week Scrum Execution, Sprint Schedule, and Quality Gates}{Pham Kha Vy}
 
 \begin{frame}[t]{Scrum Process \& 12-Week Delivery Timeline}
   \framesubtitle{07/09/2026 -- 27/11/2026 (2 Weeks Initiation + 5 Two-Week Sprints)}
   \begin{columns}[T]
     \begin{column}{0.55\textwidth}
-      \renewcommand{\arraystretch}{1.2}
-      \fontsize{8.0}{10}\selectfont
+      \renewcommand{\arraystretch}{1.18}
+      \fontsize{7.9}{10}\selectfont
       \begin{tabular}{@{}l l p{3.3cm}@{}}
         \toprule
         \textcolor{fptaccent}{\textbf{Phase / Sprint}} & \textcolor{fptaccent}{\textbf{Duration}} & \textcolor{fptaccent}{\textbf{Key Deliverables}} \\
@@ -260,19 +325,19 @@
 % ==============================================================================
 % CHAPTER III: SOFTWARE REQUIREMENT SPECIFICATION
 % ==============================================================================
-\chapterframe{CHAPTER III}{Software Requirement Specification}{Stakeholder Roles, System Context, and Use Case Scope}
+\chapterframe{CHAPTER III}{Software Requirement Specification}{Stakeholder Roles, System Context, and Full Use Case Scope}{Tran Phat Tai}
 
 \begin{frame}[t]{System Actors \& Functional Scope}
   \framesubtitle{6 Actors (5 Human Roles + Automated System) across 50 Use Case Groups / 216 Use Cases (Report 3)}
   \begin{columns}[T]
     \begin{column}{0.48\textwidth}
-      \fontsize{9}{13}\selectfont
+      \fontsize{8.8}{12.5}\selectfont
       \bul{\textbf{Guest:} Browse public jobs, profiles, experts, forum; register/login (Email OTP / Google OAuth).}\\[5pt]
       \bul{\textbf{Client:} Post jobs, review AI-matched proposals, dual-sign contracts, fund Stripe escrow, approve milestones, file disputes.}\\[5pt]
       \bul{\textbf{Freelancer:} Complete profile/portfolio, verify eKYC, upload CV, submit proposals, deliver milestone work, receive payouts.}
     \end{column}
     \begin{column}{0.48\textwidth}
-      \fontsize{9}{13}\selectfont
+      \fontsize{8.8}{12.5}\selectfont
       \bul{\textbf{Expert:} Verified specialist directory profile; review escalated disputes and issue binding arbitration rulings.}\\[5pt]
       \bul{\textbf{Admin:} Manage users, dynamic RBAC roles/permissions, sessions, eKYC approvals, forum moderation, banners, and catalogs.}\\[5pt]
       \bul{\textbf{System:} Scheduled background expirations, automated state transitions, Stripe webhook reconciliation, and notifications.}
@@ -280,105 +345,70 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}[t]{Context Diagram}
-  \framesubtitle{Integrations: Stripe Connect, Google OAuth 2.0, Cloudinary, SMTP, Infisical \& AI}
-  \begin{center}
-    \includegraphics[width=0.82\textwidth, height=0.68\textheight, keepaspectratio]{../Report 3/image/context_diagram/context-diagram.pdf}
-  \end{center}
-\end{frame}
+\ucframe{Context Diagram}{Actors \& Integrations: Google OAuth 2.0, Gmail SMTP, AI/ML Services, Cloudinary \& Stripe Connect}{../Report 3/image/context_diagram/context-diagram.pdf}
 
-\begin{frame}[t]{Use Case Diagram -- Guest}
-  \framesubtitle{Account Registration (UC-04), Public Job Browsing (UC-10) \& Forum Access (UC-14--UC-16)}
-  \begin{center}
-    \begin{tikzpicture}
-      \node[fill=white, rounded corners=5pt, inner sep=4pt]
-        {\includegraphics[width=0.90\textwidth, height=0.67\textheight, keepaspectratio]{../Report 3/image/UC_diagram/Guest.pdf}};
-    \end{tikzpicture}
-  \end{center}
-\end{frame}
+% ── FULL USE CASE DIAGRAMS (19 Diagrams from Report 3) ────────────────────────
+\ucframe{UC Diagram -- Guest}{Account Registration (UC-04), Public Job Browsing (UC-10) \& Forum Access (UC-14--UC-16)}{../Report 3/image/UC_diagram/Guest.pdf}
 
-\begin{frame}[t]{Use Case Diagram -- Client: Contracting \& Milestones}
-  \framesubtitle{Contract Management (UC-13), Milestones (UC-26), Files (UC-27) \& Deliverable Submissions (UC-28)}
-  \begin{center}
-    \begin{tikzpicture}
-      \node[fill=white, rounded corners=5pt, inner sep=4pt]
-        {\includegraphics[width=0.90\textwidth, height=0.67\textheight, keepaspectratio]{../Report 3/image/UC_diagram/Client_3.pdf}};
-    \end{tikzpicture}
-  \end{center}
-\end{frame}
+\ucframe{UC Diagram -- Client (1/6): Authentication}{Login with Google (UC-01), Email Login (UC-02), Logout (UC-03) \& Forgot Password (UC-05)}{../Report 3/image/UC_diagram/Client_1.pdf}
 
-\begin{frame}[t]{Use Case Diagram -- Client: Escrow Payment \& Disputes}
-  \framesubtitle{Stripe Escrow Payments (UC-45), Dispute Filing \& Escalation (UC-35) \& Reviews (UC-41--UC-42)}
-  \begin{center}
-    \begin{tikzpicture}
-      \node[fill=white, rounded corners=5pt, inner sep=4pt]
-        {\includegraphics[width=0.90\textwidth, height=0.67\textheight, keepaspectratio]{../Report 3/image/UC_diagram/Client_6.pdf}};
-    \end{tikzpicture}
-  \end{center}
-\end{frame}
+\ucframe{UC Diagram -- Client (2/6): Jobs \& Company Profile}{Jobs (UC-10--11), Sessions (UC-18), Company Profile (UC-21), Social Links (UC-22) \& Favorites (UC-23)}{../Report 3/image/UC_diagram/Client_2.pdf}
 
-\begin{frame}[t]{Use Case Diagram -- Freelancer: Profile, CV \& Skills}
-  \framesubtitle{Profile \& CV Management (UC-07), Skills (UC-08), Portfolio (UC-09) \& Job Browsing (UC-10)}
-  \begin{center}
-    \begin{tikzpicture}
-      \node[fill=white, rounded corners=5pt, inner sep=4pt]
-        {\includegraphics[width=0.90\textwidth, height=0.67\textheight, keepaspectratio]{../Report 3/image/UC_diagram/Freelancer_2.pdf}};
-    \end{tikzpicture}
-  \end{center}
-\end{frame}
+\ucframe{UC Diagram -- Client (3/6): Contracting \& Milestones}{Contract Mgmt (UC-13), Milestones (UC-26), Milestone Files (UC-27) \& Deliverable Approval (UC-28)}{../Report 3/image/UC_diagram/Client_3.pdf}
 
-\begin{frame}[t]{Use Case Diagram -- Freelancer: eKYC \& Contracting}
-  \framesubtitle{Identity Verification / eKYC (UC-20), Contract Signing (UC-13) \& Job Bookmarks (UC-12)}
-  \begin{center}
-    \begin{tikzpicture}
-      \node[fill=white, rounded corners=5pt, inner sep=4pt]
-        {\includegraphics[width=0.90\textwidth, height=0.67\textheight, keepaspectratio]{../Report 3/image/UC_diagram/Freelancer_3.pdf}};
-    \end{tikzpicture}
-  \end{center}
-\end{frame}
+\ucframe{UC Diagram -- Client (4/6): Community Forum}{Forum Browsing (UC-14), Forum Post Mgmt (UC-15) \& Forum Comment Mgmt (UC-16)}{../Report 3/image/UC_diagram/Client_4.pdf}
 
-\begin{frame}[t]{Use Case Diagram -- Administrator: Governance \& eKYC Audit}
-  \framesubtitle{User Management (UC-30), Content Moderation (UC-36), ID Verification Review (UC-37) \& Trash (UC-38)}
-  \begin{center}
-    \begin{tikzpicture}
-      \node[fill=white, rounded corners=5pt, inner sep=4pt]
-        {\includegraphics[width=0.90\textwidth, height=0.67\textheight, keepaspectratio]{../Report 3/image/UC_diagram/Admin_3.pdf}};
-    \end{tikzpicture}
-  \end{center}
-\end{frame}
+\ucframe{UC Diagram -- Client (5/6): Chat, Proposals \& Roles}{Conversations (UC-29), Following (UC-31), Notifications (UC-32), Role Switching (UC-33) \& Proposals (UC-34)}{../Report 3/image/UC_diagram/Client_5.pdf}
 
-\begin{frame}[t]{Use Case Diagram -- Expert Arbitrator}
-  \framesubtitle{Verified Expert Profile (UC-49) \& Escalated Dispute Arbitration Rulings (UC-35)}
-  \begin{center}
-    \begin{tikzpicture}
-      \node[fill=white, rounded corners=5pt, inner sep=4pt]
-        {\includegraphics[width=0.90\textwidth, height=0.67\textheight, keepaspectratio]{../Report 3/image/UC_diagram/Expert.pdf}};
-    \end{tikzpicture}
-  \end{center}
-\end{frame}
+\ucframe{UC Diagram -- Client (6/6): Escrow, Disputes \& AI}{Disputes (UC-35), Reviews (UC-41--42), Account (UC-43), Stripe Escrow (UC-45) \& AI (UC-44, 46, 47)}{../Report 3/image/UC_diagram/Client_6.pdf}
+
+\ucframe{UC Diagram -- Freelancer (1/7): Authentication}{Login with Google (UC-01), Email Login (UC-02), Logout (UC-03) \& Forgot Password (UC-05)}{../Report 3/image/UC_diagram/Freelancer_1.pdf}
+
+\ucframe{UC Diagram -- Freelancer (2/7): Profile, CV \& Skills}{Profile \& CV Mgmt (UC-07), Skills (UC-08), Portfolio (UC-09) \& Job Browsing (UC-10)}{../Report 3/image/UC_diagram/Freelancer_2.pdf}
+
+\ucframe{UC Diagram -- Freelancer (3/7): eKYC \& Contracting}{Job Bookmarks (UC-12), Contract Signing (UC-13), Sessions (UC-18), eKYC (UC-20) \& Client Profile (UC-21)}{../Report 3/image/UC_diagram/Freelancer_3.pdf}
+
+\ucframe{UC Diagram -- Freelancer (4/7): Community Forum}{Forum Browsing (UC-14), Forum Post Mgmt (UC-15) \& Forum Comment Mgmt (UC-16)}{../Report 3/image/UC_diagram/Freelancer_4.pdf}
+
+\ucframe{UC Diagram -- Freelancer (5/7): Alerts \& Milestones}{Social Links (UC-22), Saved Searches (UC-24), Job Alerts (UC-25) \& Milestone Submissions (UC-26--28)}{../Report 3/image/UC_diagram/Freelancer_5.pdf}
+
+\ucframe{UC Diagram -- Freelancer (6/7): Proposals, Chat \& AI}{Conversations (UC-29), Notifications (UC-32), Role Switching (UC-33), Proposals (UC-34) \& AI (UC-44, 46, 47)}{../Report 3/image/UC_diagram/Freelancer_6.pdf}
+
+\ucframe{UC Diagram -- Freelancer (7/7): Disputes \& Payouts}{Disputes (UC-35), Reviews (UC-41--42), Account (UC-43), Stripe Connect (UC-45) \& Job Categories (UC-50)}{../Report 3/image/UC_diagram/Freelancer_7.pdf}
+
+\ucframe{UC Diagram -- Admin (1/4): Authentication}{Login with Google (UC-01), Email Login (UC-02) \& Logout (UC-03)}{../Report 3/image/UC_diagram/Admin_1.pdf}
+
+\ucframe{UC Diagram -- Admin (2/4): Dynamic RBAC}{Role Mgmt (UC-06), Permission Mgmt (UC-17), Forum Categories (UC-19), Contracts (UC-13) \& Sessions (UC-18)}{../Report 3/image/UC_diagram/Admin_2.pdf}
+
+\ucframe{UC Diagram -- Admin (3/4): Governance \& eKYC}{User Mgmt (UC-30), Content Moderation (UC-36), ID Verification Review (UC-37) \& Forum Trash (UC-38)}{../Report 3/image/UC_diagram/Admin_3.pdf}
+
+\ucframe{UC Diagram -- Admin (4/4): Catalogs \& Review}{Banner Mgmt (UC-39), Skill Catalog (UC-40), Job Category Mgmt (UC-48) \& Profile Update Review (UC-49)}{../Report 3/image/UC_diagram/Admin_4.pdf}
+
+\ucframe{UC Diagram -- Expert Arbitrator}{Verified Expert Profile (UC-49), Sessions (UC-18), Client Profile (UC-21) \& Dispute Rulings (UC-35)}{../Report 3/image/UC_diagram/Expert.pdf}
 
 % ==============================================================================
-% CHAPTER IV: SOFTWARE DESIGN
+% CHAPTER IV: SOFTWARE DESIGN (Part 1: Architecture -- Nguyen Tien Thuan)
 % ==============================================================================
-\chapterframe{CHAPTER IV}{Software Design}{N-Layer Architecture, Tech Stack, Database Schema, and AI/Payment Pipelines}
+\chapterframe{CHAPTER IV}{Software Design}{N-Layer Architecture, Tech Stack, Database Schema, and AI/Payment Pipelines}{Nguyen Tien Thuan}
 
 \begin{frame}[t]{Verified Technology Stack}
   \framesubtitle{Derived directly from \texttt{package.json} and \texttt{docker-compose.yml}}
   \begin{columns}[T]
     \begin{column}{0.32\textwidth}
       \cardbox{4.2cm}{Frontend (\texttt{apps/web})}{%
-        \bul{Next.js \textbf{16.2.0}} (App Router)\\[3pt]
-        \bul{React \textbf{19.2.0}}, TS \textbf{5.9.2}\\[3pt]
-        \bul{TailwindCSS \textbf{4.3.2}} + shadcn/ui\\[3pt]
-        \bul{TanStack Query \textbf{5.101}}\\[3pt]
-        \bul{Zod \textbf{4.4.3}} + React Hook Form\\[3pt]
+        \bul{Next.js \textbf{16.2.0}} (App Router)\\[2pt]
+        \bul{React \textbf{19.2.0}}, TS \textbf{5.9.2}\\[2pt]
+        \bul{TailwindCSS \textbf{4.3.2}} + shadcn/ui\\[2pt]
+        \bul{TanStack Query \textbf{5.101}}\\[2pt]
+        \bul{Zod \textbf{4.4.3}} + React Hook Form\\[2pt]
         \bul{\texttt{next-intl} (\texttt{en}/\texttt{vi}), Tiptap \textbf{3.28}}
       }
     \end{column}
     \begin{column}{0.32\textwidth}
       \cardbox{4.2cm}{Backend (\texttt{apps/api})}{%
         \bul{NestJS \textbf{11.0.1}} (33 modules)\\[2pt]
-        \bul{Prisma \textbf{7.8.0}} + PostgreSQL \textbf{16} (71 models)\\[2pt]
+        \bul{Prisma \textbf{7.8.0}} + PostgreSQL \textbf{16}\\[2pt]
+        \bul{\textbf{55 models}, 43 enums}\\[2pt]
         \bul{Socket.IO \textbf{11.2.1}} (WebSockets)\\[2pt]
         \bul{JWT + Google OAuth 2.0}\\[2pt]
         \bul{Stripe, Cloudinary, Nodemailer}
@@ -386,49 +416,34 @@
     \end{column}
     \begin{column}{0.32\textwidth}
       \cardbox{4.2cm}{AI \& Infrastructure}{%
-        \bul{\textbf{eKYC (8001):} RapidOCR, UltraFace, ArcFace (ONNX), MediaPipe}\\[3pt]
-        \bul{\textbf{CV Match (8000):} BGE-M3, ChromaDB, Ollama (\texttt{qwen3:4b})}\\[3pt]
-        \bul{\textbf{Moderation (8002):} Optional HTTP service w/ safe fallback}\\[3pt]
+        \bul{\textbf{eKYC (8001):} RapidOCR, UltraFace, ArcFace (ONNX), MediaPipe}\\[2pt]
+        \bul{\textbf{CV Match (8000):} BGE-M3, ChromaDB, Ollama (\texttt{qwen3:4b})}\\[2pt]
+        \bul{\textbf{Moderation (8002):} Optional HTTP service w/ safe fallback}\\[2pt]
         \bul{pnpm 9, Turborepo, Infisical, Docker}
       }
     \end{column}
   \end{columns}
 \end{frame}
 
-\begin{frame}[t]{System Architecture (N-Layer + AI Microservices)}
-  \framesubtitle{Client, Presentation, Business Logic (33 Modules), Data Access, Shared Libs \& AI}
-  \begin{center}
-    \includegraphics[width=0.92\textwidth, height=0.73\textheight, keepaspectratio]{../Report 4/images/architecture/frevia-overall-architecture.pdf}
-  \end{center}
-\end{frame}
+\diagramframe{System Architecture (N-Layer + AI Microservices)}{Client, Presentation, Business Logic (33 Modules), Data Access, Shared Libs \& AI}{../Report 4/images/architecture/frevia-overall-architecture.pdf}
 
-\begin{frame}[t]{Monorepo Package Architecture}
-  \framesubtitle{pnpm Workspaces + Turborepo: Strict downward dependencies \& module isolation}
-  \begin{center}
-    \includegraphics[width=0.90\textwidth, height=0.68\textheight, keepaspectratio]{../Report 4/images/architecture/frevia-package-diagram.pdf}
-  \end{center}
-\end{frame}
+\diagramframe{Monorepo Package Architecture}{pnpm Workspaces + Turborepo: Strict downward dependencies \& module isolation}{../Report 4/images/architecture/frevia-package-diagram.pdf}
 
-\begin{frame}[t]{Database Architecture -- Overall Schema}
-  \framesubtitle{PostgreSQL 16 + Prisma 7 ORM -- Full System Schema (71 Models, 43 Enums)}
-  \begin{center}
-    \includegraphics[width=0.92\textwidth, height=0.68\textheight, keepaspectratio]{../Report 4/images/database/erd.pdf}
-  \end{center}
-\end{frame}
+% ==============================================================================
+% CHAPTER IV (Part 2: Database Design -- Pham Kha Vy)
+% ==============================================================================
+\setpresenter{Pham Kha Vy}
 
-\begin{frame}[t]{Core DB -- Contract Schema (ERD11)}
-  \framesubtitle{Links Job, Proposal, Client, Freelancer, Milestones \& Dual-Signature State (Report 4)}
-  \begin{center}
-    \includegraphics[width=0.90\textwidth, height=0.66\textheight, keepaspectratio]{../Report 4/images/database/erd-11.pdf}
-  \end{center}
-\end{frame}
+\diagramframe{Database Design -- Overall Schema (All)}{PostgreSQL 16 + Prisma 7 ORM -- 55 Models, 43 Enums (Report 4)}{../Report 4/images/database/erd.pdf}
 
-\begin{frame}[t]{Core DB -- Escrow \& Payments (ERD14)}
-  \framesubtitle{Milestone Escrow Funding, Stripe Transfers, Transactions \& Certificates (Report 4)}
-  \begin{center}
-    \includegraphics[width=0.90\textwidth, height=0.66\textheight, keepaspectratio]{../Report 4/images/database/erd-14.pdf}
-  \end{center}
-\end{frame}
+\diagramframe{Database Design -- Core Contract Schema (ERD11)}{Core Domain: Links Job, Proposal, Client, Freelancer, Milestones \& Dual-Signature State (Report 4)}{../Report 4/images/database/erd-11.pdf}
+
+\diagramframe{Database Design -- Core Escrow \& Payments (ERD14)}{Core Domain: Milestone Escrow Funding, Stripe Transfers, Transactions \& Platform Fees (Report 4)}{../Report 4/images/database/erd-14.pdf}
+
+% ==============================================================================
+% CHAPTER IV (Part 3: Core Business Flow & Detailed Design -- Vo Nhut Tin)
+% ==============================================================================
+\setpresenter{Vo Nhut Tin}
 
 \begin{frame}[t]{Core Business Flow \& State Machine Safeguards}
   \framesubtitle{End-to-End Verified Contracting \& Escrow Lifecycle}
@@ -436,18 +451,18 @@
   \begin{center}
   \begin{tikzpicture}[
     node distance=0.35cm and 0.35cm,
-    stepbox/.style={draw=fptaccent, fill=fptcard, rounded corners=5pt, minimum width=2.4cm, minimum height=0.88cm,
-                    align=center, font=\fontsize{8.3}{10}\selectfont\bfseries, text=white},
+    stepbox/.style={draw=fptaccent, fill=fptcard, rounded corners=5pt, minimum width=2.4cm, minimum height=0.84cm,
+                    align=center, font=\fontsize{8.2}{10}\selectfont\bfseries, text=white},
     arr/.style={-{Stealth[scale=0.9]}, fptteal, line width=1.2pt}
   ]
     \node[stepbox] (s1) {1. eKYC\\Verified};
     \node[stepbox, right=of s1] (s2) {2. Job Posted\\\& AI Matched};
     \node[stepbox, right=of s2] (s3) {3. Proposal\\Accepted};
     \node[stepbox, right=of s3] (s4) {4. Dual-Signed\\Contract};
-    \node[stepbox, below=0.45cm of s4] (s5) {5. Milestone\\Escrow Funded};
+    \node[stepbox, below=0.40cm of s4] (s5) {5. Milestone\\Escrow Funded};
     \node[stepbox, left=of s5] (s6) {6. Deliverable\\Submitted};
     \node[stepbox, left=of s6] (s7) {7. Client\\Approved};
-    \node[stepbox, left=of s7, draw=successgreen] (s8) {8. Stripe Connect\\Payout};
+    \node[stepbox, left=of s7, draw=successgreen] (s8) {8. Stripe Connect\\Payout (5\% Fee)};
 
     \draw[arr] (s1) -- (s2);
     \draw[arr] (s2) -- (s3);
@@ -471,44 +486,24 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}[t]{Core Design -- Contract Management}
-  \framesubtitle{Class Diagram: Controller, Service, Repository, DTOs \& Entities (Report 4)}
-  \begin{center}
-    \includegraphics[width=0.92\textwidth, height=0.68\textheight, keepaspectratio]{../Report 4/images/sprint1/ntin/classDiagram/ContractManagement.pdf}
-  \end{center}
-\end{frame}
+\diagramframe{Core Design -- Contract Management}{Class Diagram: Controller, Service, Repository, DTOs \& Entities (Report 4)}{../Report 4/images/sprint1/ntin/classDiagram/ContractManagement.pdf}
 
-\begin{frame}[t]{Core Sequence -- Sign Contract}
-  \framesubtitle{UC-13.06: Dual-Signature Verification, Ownership Guard \& Atomic State Transition}
-  \begin{center}
-    \includegraphics[width=0.92\textwidth, height=0.66\textheight, keepaspectratio]{../Report 4/images/sprint1/ntin/sequences/UC-13.06-sign-contract.pdf}
-  \end{center}
-\end{frame}
+\diagramframe{Core Sequence -- Sign Contract}{UC-13.06: Dual-Signature Verification, Ownership Guard \& Atomic State Transition}{../Report 4/images/sprint1/ntin/sequences/UC-13.06-sign-contract.pdf}
 
-\begin{frame}[t]{Core Design -- Payment \& Escrow}
-  \framesubtitle{Class Diagram: Stripe Connect, Escrow Hold, Release \& Webhook Handling (Report 4)}
-  \begin{center}
-    \includegraphics[width=0.92\textwidth, height=0.66\textheight, keepaspectratio]{../Report 4/images/sprint4/ntin/classDiagram/PaymentManagement.pdf}
-  \end{center}
-\end{frame}
+\diagramframe{Core Design -- Payment \& Escrow}{Class Diagram: Stripe Connect, Escrow Hold, Release \& Webhook Handling (Report 4)}{../Report 4/images/sprint4/ntin/classDiagram/PaymentManagement.pdf}
 
-\begin{frame}[t]{Core Sequence -- Release Escrow}
-  \framesubtitle{UC-45.09: Milestone Approval, Stripe Transfer Payout \& Transaction Ledger Update}
-  \begin{center}
-    \includegraphics[width=0.92\textwidth, height=0.66\textheight, keepaspectratio]{../Report 4/images/sprint4/ntin/sequences/UC-43.09-release-milestone-escrow-payment.pdf}
-  \end{center}
-\end{frame}
+\diagramframe{Core Sequence -- Release Escrow}{UC-45.09: Milestone Approval, 5\% Platform Fee Deduction, Stripe Payout \& Ledger Update}{../Report 4/images/sprint4/ntin/sequences/UC-43.09-release-milestone-escrow-payment.pdf}
 
 % ==============================================================================
-% CHAPTER V: SOFTWARE TESTING
+% CHAPTER V: SOFTWARE TESTING (Nguyen Lu Nhat Huy)
 % ==============================================================================
-\chapterframe{CHAPTER V}{Software Testing}{Unit, Integration, System, and UAT Verification (Report 5 \& Report 7)}
+\chapterframe{CHAPTER V}{Software Testing}{Unit, Integration, System, and UAT Verification (Report 5 \& Report 7)}{Nguyen Lu Nhat Huy}
 
 \begin{frame}[t]{Test Execution Summary}
   \framesubtitle{2,984 Passed across 3,066 Test Cases (97.33\% Overall Execution) -- 0 Open Defects}
   \vspace{2pt}
-  \renewcommand{\arraystretch}{1.2}
-  \fontsize{9.2}{11.5}\selectfont
+  \renewcommand{\arraystretch}{1.18}
+  \fontsize{9.0}{11.2}\selectfont
   \begin{tabularx}{\textwidth}{@{}X r r r r r@{}}
     \toprule
     \textcolor{fptaccent}{\textbf{Test Level}} & \textcolor{fptaccent}{\textbf{Total TCs}} & \textcolor{successgreen}{\textbf{Passed}} & \textcolor{fptaccent}{\textbf{Failed}} & \textcolor{fptgold}{\textbf{Pending}} & \textcolor{fptteal}{\textbf{Coverage}} \\
@@ -534,16 +529,18 @@
   \end{columns}
 \end{frame}
 
+\diagramframe{Test Execution Visual Analytics}{Execution Status \& Distribution Breakdown from Report 5 Test Workbooks}{test_summary_pie.png}
+
 % ==============================================================================
 % CHAPTER VI: RELEASE PACKAGE & USER GUIDE
 % ==============================================================================
-\chapterframe{CHAPTER VI}{Release Package \& User Guide}{5-Container Docker Compose Topology \& Bilingual Documentation}
+\chapterframe{CHAPTER VI}{Release Package \& User Guide}{5-Container Docker Compose Topology \& Bilingual Documentation}{Nguyen Lu Nhat Huy}
 
 \begin{frame}[t]{Production Deployment Topology \& Deliverables}
   \framesubtitle{Single-command boot via \texttt{docker compose up -d} with Infisical secrets}
   \begin{columns}[T]
     \begin{column}{0.55\textwidth}
-      \renewcommand{\arraystretch}{1.3}
+      \renewcommand{\arraystretch}{1.26}
       \fontsize{8.0}{10.5}\selectfont
       \begin{tabular}{@{}l l l@{}}
         \toprule
@@ -555,13 +552,13 @@
         \texttt{frevia-id-verification} & \texttt{8001:8001} & eKYC OCR + Face \\
         \texttt{frevia-ollama} & \texttt{11434:11434} & Local \texttt{qwen3:4b} \\
         \bottomrule
-      \end{tabular}\\[8pt]
+      \end{tabular}\\[6pt]
       \textcolor{mutedgray}{\footnotesize External: PostgreSQL 16, Stripe Connect, Cloudinary, Google OAuth, SMTP}
     \end{column}
     \begin{column}{0.43\textwidth}
       \cardbox{5.8cm}{Release Artifacts (Report 6 \& 7)}{%
-        \bul{Complete TypeScript monorepo (\texttt{apps/web}, \texttt{apps/api}, \texttt{packages/*}).}\\[4pt]
-        \bul{Automated Prisma migrations \& deterministic seed scripts.}\\[4pt]
+        \bul{Complete TypeScript monorepo (\texttt{apps/web}, \texttt{apps/api}, \texttt{packages/*}).}\\[3pt]
+        \bul{Automated Prisma migrations \& deterministic seed scripts.}\\[3pt]
         \bul{Bilingual User Guides (EN/VI) with annotated UI walkthroughs across all 5 user roles.}
       }
     \end{column}
@@ -569,9 +566,9 @@
 \end{frame}
 
 % ==============================================================================
-% CHAPTER VII: FUTURE WORK & CLOSING
+% CHAPTER VII: FUTURE WORK, PUBLICATION & CLOSING
 % ==============================================================================
-\chapterframe{CHAPTER VII}{Future Work \& Closing}{Strategic Roadmap and Live Demonstration}
+\chapterframe{CHAPTER VII}{Future Work, Publication \& Closing}{Strategic Roadmap, Accepted Research Paper, and Live Demonstration}{Nguyen Lu Nhat Huy}
 
 \begin{frame}[t]{Strategic Future Directions}
   \framesubtitle{Planned enhancements beyond the initial release}
@@ -591,12 +588,43 @@
   \end{columns}
 \end{frame}
 
+\begin{frame}[t]{Research Publication \& Academic Contribution}
+  \framesubtitle{Accepted Paper Based on the FREVIA Capstone Research}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \cardbox{7.4cm}{Accepted Paper Information}{%
+        \bul{\textbf{Status:} \textcolor{successgreen}{\textbf{Accepted for Publication}}}\\[5pt]
+        \bul{\textbf{Title:} \textit{[Insert Accepted Paper Title Here]}}\\[5pt]
+        \bul{\textbf{Venue / Journal:} \textit{[Insert Conference / Journal Name, Year]}}\\[5pt]
+        \bul{\textbf{Authors:} Pham Kha Vy, Nguyen Tien Thuan, Tran Phat Tai, Vo Nhut Tin, Nguyen Lu Nhat Huy, Cao Hong Nga}\\[5pt]
+        \bul{\textbf{Core Contribution:} AI-powered eKYC verification, semantic CV--Job matching (BGE-M3 + LLM), and milestone-staged escrow architecture for freelance marketplaces.}
+      }
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \node[draw=fptteal, dashed, fill=fptcard, rounded corners=6pt, line width=1.1pt,
+              minimum width=5.6cm, minimum height=3.9cm, align=center, text=lightgray, font=\fontsize{9}{13}\selectfont] {%
+          \textcolor{fptgold}{\textbf{Acceptance Letter / Paper Proof}}\\[6pt]
+          \scriptsize Place acceptance screenshot\\
+          (e.g. \texttt{paper\_acceptance.png})\\
+          in \texttt{docs/Slide/} and replace\\
+          this placeholder box.
+        };
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
 % ==============================================================================
 % THANK YOU SLIDE
 % ==============================================================================
 \begin{frame}[plain]
   \begin{tikzpicture}[remember picture, overlay]
     \fill[fptnavy] (current page.south west) rectangle (current page.north east);
+    \node[anchor=north east, fill=white, rounded corners=4pt, inner sep=4pt]
+      at ([xshift=-0.65cm,yshift=-0.50cm]current page.north east)
+      {\includegraphics[height=0.75cm]{../../apps/web/public/frevia-mark.png}\hspace{4pt}\includegraphics[height=0.75cm]{../Report 4/images/school_logo.png}};
     \draw[fptaccent, line width=2pt] ([xshift=-3cm,yshift=1.4cm]current page.center) -- ([xshift=3cm,yshift=1.4cm]current page.center);
     \node[anchor=center, font=\fontsize{38}{42}\selectfont\bfseries, text=white]
       at ([yshift=0.3cm]current page.center) {THANK YOU!};
