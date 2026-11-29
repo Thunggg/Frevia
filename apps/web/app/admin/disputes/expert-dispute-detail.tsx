@@ -15,6 +15,7 @@ import {
   Link2,
   Loader2,
   MessageSquare,
+  PanelRightOpen,
   Paperclip,
   ShieldAlert,
 } from "lucide-react";
@@ -45,6 +46,7 @@ import {
   getDisputeApiErrorMessage,
   useResolutionHelpers,
 } from "@/app/(client)/_components/disputes/resolution-utils";
+import { ExpertContractSheet } from "./expert-contract-sheet";
 
 interface ExpertDisputeDetailProps {
   dispute: DisputeDetailType;
@@ -85,6 +87,7 @@ export function ExpertDisputeDetail({
   const [clientAmount, setClientAmount] = useState<string>("0");
   const [decisionReason, setDecisionReason] = useState<string>("");
   const [pending, setPending] = useState(false);
+  const [contractSheetOpen, setContractSheetOpen] = useState(false);
   const [confirmation, setConfirmation] = useState<{
     freelancerAmount: number;
     clientAmount: number;
@@ -303,6 +306,19 @@ export function ExpertDisputeDetail({
   const submissions = dispute.milestone?.submissions ?? [];
   const milestoneFiles = dispute.milestone?.files ?? [];
   const conversationMessages = dispute.conversationMessages ?? [];
+  const contractMilestones = contract?.milestones ?? [];
+  const completedMilestoneCount = contractMilestones.filter(
+    (m) => m.status === "COMPLETED",
+  ).length;
+  const contractStatusLabel = contract?.status
+    ? (() => {
+        try {
+          return t(`contractStatuses.${contract.status}`);
+        } catch {
+          return contract.status;
+        }
+      })()
+    : null;
 
   return (
     <div className="space-y-6 font-sans mx-auto pb-16">
@@ -369,14 +385,28 @@ export function ExpertDisputeDetail({
       <div className="grid gap-6 lg:grid-cols-12 items-start">
         {/* LEFT COLUMN (7 cols): Full context & facts to resolve the dispute */}
         <div className="space-y-6 lg:col-span-7">
-          {/* Section 1: Project & Milestone Context */}
-          <div className="space-y-2">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-              <Briefcase className="size-3 text-muted-foreground" />
-              <span>{t("projectMilestoneInfo")}</span>
-            </h2>
+          {/* Section 1: Project, Contract & Milestone Context */}
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+                <Briefcase className="size-3 text-muted-foreground" />
+                <span>{t("projectMilestoneInfo")}</span>
+              </h2>
+
+              {contract && (
+                <button
+                  type="button"
+                  onClick={() => setContractSheetOpen(true)}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border/60 px-2.5 py-1 text-[11px] font-medium text-foreground hover:bg-muted/40 transition-colors cursor-pointer"
+                >
+                  <PanelRightOpen className="size-3 text-muted-foreground" />
+                  <span>{t("viewContractDetails")}</span>
+                </button>
+              )}
+            </div>
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div className="border-l-2 border-border/80 pl-3 py-1 space-y-0.5">
+              <div className="border-l-2 border-border/80 pl-3 py-1 space-y-1">
                 <span className="text-[11px] text-muted-foreground block">
                   {t("projectJob")}
                 </span>
@@ -384,13 +414,32 @@ export function ExpertDisputeDetail({
                   {jobTitle || t("projectFromContract")}
                 </p>
                 {contractCode && (
-                  <p className="text-[11px] text-muted-foreground font-mono">
-                    {t("contractPrefix", { code: contractCode })}
+                  <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
+                    <span className="font-mono">
+                      {t("contractPrefix", { code: contractCode })}
+                    </span>
+                    {contractStatusLabel && (
+                      <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium text-foreground">
+                        {contractStatusLabel}
+                      </span>
+                    )}
+                  </div>
+                )}
+                {contract && (
+                  <p className="text-[11px] text-muted-foreground tabular-nums">
+                    {t("contractMetaSummary", {
+                      total: formatResolutionCurrency(contract.totalAmount ?? 0),
+                      completed: completedMilestoneCount,
+                      count: contractMilestones.length,
+                    })}
+                    {contract.signedAt
+                      ? ` · ${t("contractSignedShort", { date: formatDate(contract.signedAt) })}`
+                      : ""}
                   </p>
                 )}
               </div>
 
-              <div className="border-l-2 border-border/80 pl-3 py-1 space-y-0.5">
+              <div className="border-l-2 border-border/80 pl-3 py-1 space-y-1">
                 <span className="text-[11px] text-muted-foreground block">
                   {t("milestoneAndEscrow")}
                 </span>
@@ -1016,6 +1065,15 @@ export function ExpertDisputeDetail({
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+      {/* Right-Side Contract & Milestones Detail Popup */}
+      <ExpertContractSheet
+        open={contractSheetOpen}
+        onOpenChange={setContractSheetOpen}
+        dispute={dispute}
+        contractCode={contractCode}
+        clientDisplay={clientDisplay}
+        freelancerDisplay={freelancerDisplay}
+      />
     </div>
   );
 }

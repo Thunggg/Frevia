@@ -190,12 +190,22 @@ export const DisputeDetailSchema = z.object({
           terms: z.string().nullable().optional(),
           totalAmount: z.coerce.number().optional(),
           status: z.string().optional(),
+          signedByClient: z.boolean().optional(),
+          signedByFreelancer: z.boolean().optional(),
+          clientSignedAt: z.coerce.date().nullable().optional(),
+          freelancerSignedAt: z.coerce.date().nullable().optional(),
+          createdAt: z.coerce.date().optional(),
           signedAt: z.coerce.date().nullable().optional(),
+          completedAt: z.coerce.date().nullable().optional(),
           expiresAt: z.coerce.date().nullable().optional(),
           job: z
             .object({
               id: z.number(),
               title: z.string(),
+              description: z.string().nullable().optional(),
+              budgetMin: z.coerce.number().nullable().optional(),
+              budgetMax: z.coerce.number().nullable().optional(),
+              budgetType: z.string().nullable().optional(),
             })
             .optional(),
           milestones: z
@@ -203,9 +213,12 @@ export const DisputeDetailSchema = z.object({
               z.object({
                 id: z.number(),
                 title: z.string(),
+                description: z.string().nullable().optional(),
                 amount: z.coerce.number(),
                 status: z.string(),
                 paymentStatus: z.string(),
+                dueDate: z.coerce.date().nullable().optional(),
+                completedAt: z.coerce.date().nullable().optional(),
               }),
             )
             .optional(),

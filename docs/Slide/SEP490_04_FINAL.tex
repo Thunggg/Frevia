@@ -263,7 +263,7 @@
 \chapterframe{CHAPTER III}{Software Requirement Specification}{Stakeholder Roles, System Context, and Use Case Scope}
 
 \begin{frame}[t]{System Actors \& Functional Scope}
-  \framesubtitle{6 Actors (5 Human Roles + Automated System) across 44 Functional Modules (Report 3)}
+  \framesubtitle{6 Actors (5 Human Roles + Automated System) across 50 Use Case Groups / 216 Use Cases (Report 3)}
   \begin{columns}[T]
     \begin{column}{0.48\textwidth}
       \fontsize{9}{13}\selectfont
@@ -287,31 +287,73 @@
   \end{center}
 \end{frame}
 
-\begin{frame}[t]{Use Case Diagram -- Client}
-  \framesubtitle{Job Posting, AI Candidate Review, Contracting, Milestone Escrow \& Disputes (Report 3)}
+\begin{frame}[t]{Use Case Diagram -- Guest}
+  \framesubtitle{Account Registration (UC-04), Public Job Browsing (UC-10) \& Forum Access (UC-14--UC-16)}
   \begin{center}
-    \includegraphics[width=0.90\textwidth, height=0.68\textheight, keepaspectratio]{../Report 3/image/UC_diagram/Client_1.png}
+    \begin{tikzpicture}
+      \node[fill=white, rounded corners=5pt, inner sep=4pt]
+        {\includegraphics[width=0.90\textwidth, height=0.67\textheight, keepaspectratio]{../Report 3/image/UC_diagram/Guest.pdf}};
+    \end{tikzpicture}
   \end{center}
 \end{frame}
 
-\begin{frame}[t]{Use Case Diagram -- Freelancer}
-  \framesubtitle{Profile, eKYC Verification, CV Upload, Proposals, Deliverables \& Payouts (Report 3)}
+\begin{frame}[t]{Use Case Diagram -- Client: Contracting \& Milestones}
+  \framesubtitle{Contract Management (UC-13), Milestones (UC-26), Files (UC-27) \& Deliverable Submissions (UC-28)}
   \begin{center}
-    \includegraphics[width=0.90\textwidth, height=0.68\textheight, keepaspectratio]{../Report 3/image/UC_diagram/Freelancer_1.png}
+    \begin{tikzpicture}
+      \node[fill=white, rounded corners=5pt, inner sep=4pt]
+        {\includegraphics[width=0.90\textwidth, height=0.67\textheight, keepaspectratio]{../Report 3/image/UC_diagram/Client_3.pdf}};
+    \end{tikzpicture}
   \end{center}
 \end{frame}
 
-\begin{frame}[t]{Use Case Diagram -- Administrator}
-  \framesubtitle{User Governance, Dynamic RBAC, eKYC Audit, Moderation \& Catalogs (Report 3)}
+\begin{frame}[t]{Use Case Diagram -- Client: Escrow Payment \& Disputes}
+  \framesubtitle{Stripe Escrow Payments (UC-45), Dispute Filing \& Escalation (UC-35) \& Reviews (UC-41--UC-42)}
   \begin{center}
-    \includegraphics[width=0.90\textwidth, height=0.68\textheight, keepaspectratio]{../Report 3/image/UC_diagram/Admin_1.png}
+    \begin{tikzpicture}
+      \node[fill=white, rounded corners=5pt, inner sep=4pt]
+        {\includegraphics[width=0.90\textwidth, height=0.67\textheight, keepaspectratio]{../Report 3/image/UC_diagram/Client_6.pdf}};
+    \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+\begin{frame}[t]{Use Case Diagram -- Freelancer: Profile, CV \& Skills}
+  \framesubtitle{Profile \& CV Management (UC-07), Skills (UC-08), Portfolio (UC-09) \& Job Browsing (UC-10)}
+  \begin{center}
+    \begin{tikzpicture}
+      \node[fill=white, rounded corners=5pt, inner sep=4pt]
+        {\includegraphics[width=0.90\textwidth, height=0.67\textheight, keepaspectratio]{../Report 3/image/UC_diagram/Freelancer_2.pdf}};
+    \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+\begin{frame}[t]{Use Case Diagram -- Freelancer: eKYC \& Contracting}
+  \framesubtitle{Identity Verification / eKYC (UC-20), Contract Signing (UC-13) \& Job Bookmarks (UC-12)}
+  \begin{center}
+    \begin{tikzpicture}
+      \node[fill=white, rounded corners=5pt, inner sep=4pt]
+        {\includegraphics[width=0.90\textwidth, height=0.67\textheight, keepaspectratio]{../Report 3/image/UC_diagram/Freelancer_3.pdf}};
+    \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+\begin{frame}[t]{Use Case Diagram -- Administrator: Governance \& eKYC Audit}
+  \framesubtitle{User Management (UC-30), Content Moderation (UC-36), ID Verification Review (UC-37) \& Trash (UC-38)}
+  \begin{center}
+    \begin{tikzpicture}
+      \node[fill=white, rounded corners=5pt, inner sep=4pt]
+        {\includegraphics[width=0.90\textwidth, height=0.67\textheight, keepaspectratio]{../Report 3/image/UC_diagram/Admin_3.pdf}};
+    \end{tikzpicture}
   \end{center}
 \end{frame}
 
 \begin{frame}[t]{Use Case Diagram -- Expert Arbitrator}
-  \framesubtitle{Verified Specialist Profile \& Escalated Dispute Arbitration (Report 3)}
+  \framesubtitle{Verified Expert Profile (UC-49) \& Escalated Dispute Arbitration Rulings (UC-35)}
   \begin{center}
-    \includegraphics[width=0.90\textwidth, height=0.68\textheight, keepaspectratio]{../Report 3/image/UC_diagram/Expert.png}
+    \begin{tikzpicture}
+      \node[fill=white, rounded corners=5pt, inner sep=4pt]
+        {\includegraphics[width=0.90\textwidth, height=0.67\textheight, keepaspectratio]{../Report 3/image/UC_diagram/Expert.pdf}};
+    \end{tikzpicture}
   \end{center}
 \end{frame}
 
@@ -451,7 +493,7 @@
 \end{frame}
 
 \begin{frame}[t]{Core Sequence -- Release Escrow}
-  \framesubtitle{UC-43.09: Milestone Approval, Stripe Transfer Payout \& Transaction Ledger Update}
+  \framesubtitle{UC-45.09: Milestone Approval, Stripe Transfer Payout \& Transaction Ledger Update}
   \begin{center}
     \includegraphics[width=0.92\textwidth, height=0.66\textheight, keepaspectratio]{../Report 4/images/sprint4/ntin/sequences/UC-43.09-release-milestone-escrow-payment.pdf}
   \end{center}
