@@ -148,6 +148,7 @@ export function HomeView({ categories = [] }: HomeViewProps) {
   const [railIndex, setRailIndex] = useState(0);
   const [journeyPhase, setJourneyPhase] = useState(0);
   const [chapterIndex, setChapterIndex] = useState(0);
+  const [openFaqIndices, setOpenFaqIndices] = useState<number[]>([0]);
 
   const railIndexRef = useRef(0);
   const journeyPhaseRef = useRef(0);
@@ -166,6 +167,12 @@ export function HomeView({ categories = [] }: HomeViewProps) {
     { q: tFaqs("q5"), a: tFaqs("a5") },
     { q: tFaqs("q6"), a: tFaqs("a6") },
   ];
+
+  const toggleFaqItem = (idx: number) => {
+    setOpenFaqIndices((prev) =>
+      prev.includes(idx) ? prev.filter((item) => item !== idx) : [...prev, idx],
+    );
+  };
 
   useEffect(() => {
     setIsReady(true);
@@ -704,25 +711,45 @@ export function HomeView({ categories = [] }: HomeViewProps) {
             </div>
 
             <div className="faq-list">
-              {faqItems.map((item, idx) => (
-                <details
-                  className="faq-item"
-                  key={item.q}
-                  open={idx === 0}
-                  data-rev
-                  style={{ "--d": `${40 + idx * 45}ms` } as React.CSSProperties}
-                >
-                  <summary className="faq-summary">
-                    <span>{item.q}</span>
-                    <span className="faq-icon" aria-hidden="true">
-                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                        <path d="M7 2V12M2 7H12" stroke="currentColor" strokeWidth="1.5" />
-                      </svg>
-                    </span>
-                  </summary>
-                  <p className="faq-body">{item.a}</p>
-                </details>
-              ))}
+              {faqItems.map((item, idx) => {
+                const isOpen = openFaqIndices.includes(idx);
+                const triggerId = `faq-trigger-${idx}`;
+                const panelId = `faq-panel-${idx}`;
+
+                return (
+                  <div
+                    className="faq-item"
+                    key={triggerId}
+                    data-open={isOpen ? "true" : "false"}
+                  >
+                    <button
+                      type="button"
+                      id={triggerId}
+                      className="faq-summary"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => toggleFaqItem(idx)}
+                    >
+                      <span className="faq-question">{item.q}</span>
+                      <span className="faq-icon" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                          <path d="M7 2V12M2 7H12" stroke="currentColor" strokeWidth="1.5" />
+                        </svg>
+                      </span>
+                    </button>
+                    {isOpen ? (
+                      <p
+                        id={panelId}
+                        role="region"
+                        aria-labelledby={triggerId}
+                        className="faq-body"
+                      >
+                        {item.a}
+                      </p>
+                    ) : null}
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>
