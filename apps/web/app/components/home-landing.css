@@ -1405,6 +1405,8 @@
     linear-gradient(to right, var(--lp-grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--lp-grid-line) 1px, transparent 1px);
   background-size: 24px 24px;
+  background-position: calc(var(--cad-px) * -0.3) calc(var(--cad-py) * -0.3);
+  transition: background-position 0.35s var(--lp-ease);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1526,6 +1528,32 @@
 .cad-cluster.is-active .cad-stroke {
   stroke: var(--lp-accent);
   stroke-width: 1.55;
+}
+
+@keyframes cad-line-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.cad-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.cad-cluster.is-active .cad-draw {
+  animation: cad-line-draw 0.65s var(--lp-ease) both;
+}
+
+.cad-cluster.is-active .cad-draw--d1 {
+  animation-delay: 90ms;
+}
+
+.cad-cluster.is-active .cad-draw--d2 {
+  animation-delay: 180ms;
 }
 
 .cad-cluster.is-active .cad-node {
@@ -2641,9 +2669,19 @@
   }
 
   .cad-stage-inner,
-  .cad-layer {
+  .cad-layer,
+  .cad-showcase {
     transform: none !important;
     transition: none !important;
+  }
+
+  .cad-showcase {
+    background-position: 0 0 !important;
+  }
+
+  .cad-cluster.is-active .cad-draw {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
   }
 
   .cad-connector.is-passed {

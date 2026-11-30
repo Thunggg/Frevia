@@ -118,9 +118,21 @@ export function HomeBandStage({
                       className="cad-stroke cad-fill-plane"
                     />
                     {/* Internal spec ticks */}
-                    <path d="M58 56 L90 40 L122 56" className="cad-stroke" />
-                    <path d="M72 63 L108 45" className="cad-stroke" />
-                    <path d="M90 22 V30 M86 26 H94" className="cad-stroke" />
+                    <path
+                      d="M58 56 L90 40 L122 56"
+                      className="cad-stroke cad-draw"
+                      pathLength={1}
+                    />
+                    <path
+                      d="M72 63 L108 45"
+                      className="cad-stroke cad-draw cad-draw--d1"
+                      pathLength={1}
+                    />
+                    <path
+                      d="M90 22 V30 M86 26 H94"
+                      className="cad-stroke cad-draw cad-draw--d2"
+                      pathLength={1}
+                    />
                     <circle cx="90" cy="56" r="2.2" className="cad-node" />
                   </g>
                 </svg>
@@ -158,12 +170,24 @@ export function HomeBandStage({
                       d="M90 56 L148 85 L90 114 L32 85 Z"
                       className="cad-stroke cad-fill-plane"
                     />
-                    <path d="M62 85 L90 71 L118 85" className="cad-stroke" />
+                    <path
+                      d="M62 85 L90 71 L118 85"
+                      className="cad-stroke cad-draw"
+                      pathLength={1}
+                    />
                   </g>
                   {/* Vertical directional sync vectors */}
                   <g className="cad-layer cad-layer--c2-vec">
-                    <path d="M64 46 V74 M61 70 L64 74 L67 70" className="cad-stroke" />
-                    <path d="M116 74 V46 M113 50 L116 46 L119 50" className="cad-stroke" />
+                    <path
+                      d="M64 46 V74 M61 70 L64 74 L67 70"
+                      className="cad-stroke cad-draw cad-draw--d1"
+                      pathLength={1}
+                    />
+                    <path
+                      d="M116 74 V46 M113 50 L116 46 L119 50"
+                      className="cad-stroke cad-draw cad-draw--d1"
+                      pathLength={1}
+                    />
                   </g>
                   {/* Upper plane */}
                   <g className="cad-layer cad-layer--c2-top">
@@ -171,7 +195,11 @@ export function HomeBandStage({
                       d="M90 18 L148 47 L90 76 L32 47 Z"
                       className="cad-stroke cad-fill-plane"
                     />
-                    <path d="M66 47 L90 35 L114 47 L90 59 Z" className="cad-stroke" />
+                    <path
+                      d="M66 47 L90 35 L114 47 L90 59 Z"
+                      className="cad-stroke cad-draw cad-draw--d2"
+                      pathLength={1}
+                    />
                     <circle cx="90" cy="47" r="2.2" className="cad-node" />
                   </g>
                 </svg>
@@ -211,7 +239,8 @@ export function HomeBandStage({
                     />
                     <path
                       d="M32 91 V100 L90 129 L148 100 V91"
-                      className="cad-stroke"
+                      className="cad-stroke cad-draw"
+                      pathLength={1}
                     />
                     <path d="M90 120 V129" className="cad-stroke" />
                   </g>
@@ -223,7 +252,8 @@ export function HomeBandStage({
                     />
                     <path
                       d="M38 68 V75 L90 101 L142 75 V68"
-                      className="cad-stroke"
+                      className="cad-stroke cad-draw cad-draw--d1"
+                      pathLength={1}
                     />
                     <path d="M90 94 V101" className="cad-stroke" />
                   </g>
@@ -231,7 +261,8 @@ export function HomeBandStage({
                   <g className="cad-layer cad-layer--c3-top">
                     <path
                       d="M90 22 L134 44 L90 66 L46 44 Z"
-                      className="cad-stroke cad-fill-plane"
+                      className="cad-stroke cad-fill-plane cad-draw cad-draw--d2"
+                      pathLength={1}
                     />
                     <path
                       d="M46 44 V50 L90 72 L134 50 V44"
