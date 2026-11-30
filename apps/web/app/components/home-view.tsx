@@ -857,43 +857,6 @@ export function HomeView({ categories = [] }: HomeViewProps) {
             </div>
           </div>
         </section>
-
-        {/* ── Final Conversion CTA Band ── */}
-        <section
-          className="final-cta-band"
-          id="bat-dau"
-          aria-label={tLanding("finalCta.title")}
-          data-section-rev
-        >
-          <div className="final-cta-grid">
-            <div className="final-cta-copy">
-              <span className="mono-label" data-rev style={{ "--d": "0ms" } as React.CSSProperties}>
-                {tLanding("finalCta.eyebrow")}
-              </span>
-              <h2
-                className="display-head final-cta-title"
-                data-split
-                aria-label={tLanding("finalCta.title")}
-              >
-                <SplitWords text={tLanding("finalCta.title")} />
-              </h2>
-            </div>
-
-            <div
-              className="final-cta-actions"
-              data-rev
-              style={{ "--d": "80ms" } as React.CSSProperties}
-            >
-              <Link href="/job" className="hero-cta-btn">
-                <span>{tLanding("finalCta.primaryCta")}</span>
-                <ArrowUpRight className="hero-cta-arrow size-4" aria-hidden="true" />
-              </Link>
-              <Link href="/register" className="hero-cta-secondary">
-                {tLanding("finalCta.secondaryCta")}
-              </Link>
-            </div>
-          </div>
-        </section>
       </main>
 
       <Footer variant="landing" />

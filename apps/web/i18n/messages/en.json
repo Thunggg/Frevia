@@ -4181,12 +4181,6 @@
           "p2": "Clear evidence trail"
         },
         "cta": "View fee schedule"
-      },
-      "finalCta": {
-        "eyebrow": "READY TO BEGIN",
-        "title": "Start a transparent collaboration today.",
-        "primaryCta": "Find work",
-        "secondaryCta": "Create account"
       }
     }
   },

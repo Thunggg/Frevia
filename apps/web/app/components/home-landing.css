@@ -1844,8 +1844,6 @@
 }
 
 .faq-aside {
-  position: sticky;
-  top: calc(var(--lp-header-h) + 32px);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -1976,42 +1974,6 @@
   color: var(--lp-fg-sub);
 }
 
-/* Final Conversion CTA Band */
-.final-cta-band {
-  padding: 80px var(--lp-gutter);
-  border-top: 1px solid var(--lp-ring);
-  background-color: var(--lp-surface);
-}
-
-.final-cta-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) auto;
-  align-items: center;
-  gap: 32px;
-  width: 100%;
-}
-
-.final-cta-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
-}
-
-.final-cta-title {
-  font-size: clamp(28px, 3.6vw, 48px);
-  letter-spacing: -1.4px;
-  line-height: 1.1;
-  max-width: 18ch;
-}
-
-.final-cta-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
 /* ============================================================================
    RESPONSIVE BREAKPOINTS (1440px, 768px, 360px — ZERO HORIZONTAL OVERFLOW)
    ============================================================================ */
@@ -2038,15 +2000,6 @@
   .faq-layout {
     grid-template-columns: 1fr;
     gap: 32px;
-  }
-
-  .faq-aside {
-    position: static;
-  }
-
-  .final-cta-grid {
-    grid-template-columns: 1fr;
-    align-items: flex-start;
   }
 
   .faq-body {
