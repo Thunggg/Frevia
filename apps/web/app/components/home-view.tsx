@@ -222,6 +222,13 @@ export function HomeView({ categories = [] }: HomeViewProps) {
       pendingReveal.forEach((el) => revObserver.observe(el));
     }
 
+    const measureHeaderHeight = () => {
+      const headerEl = container.querySelector<HTMLElement>("header");
+      if (headerEl) {
+        root.style.setProperty("--lp-header-h", `${headerEl.offsetHeight}px`);
+      }
+    };
+
     const measureRailOverflow = () => {
       const track = railTrackRef.current;
       const sticky = railStickyRef.current;
@@ -247,7 +254,6 @@ export function HomeView({ categories = [] }: HomeViewProps) {
           setHeroInert(false);
         }
         root.style.setProperty("--hero-y", "0px");
-        root.style.setProperty("--hero-scale", "1");
         root.style.setProperty("--hero-alpha", "1");
         root.style.setProperty("--wipe", "100%");
         root.style.setProperty("--manifesto-scale", "1");
@@ -257,7 +263,6 @@ export function HomeView({ categories = [] }: HomeViewProps) {
         root.style.setProperty("--card-scale", "1");
         root.style.setProperty("--card-meter", "1");
         root.style.setProperty("--copy-x", "0px");
-        root.style.setProperty("--card-cut", "1");
         root.style.setProperty("--band-y", "0%");
         root.style.setProperty("--band-scale", "1.055");
         return;
@@ -266,12 +271,10 @@ export function HomeView({ categories = [] }: HomeViewProps) {
       // Stage 1: Hero
       const pHero = stageProgress(stageHeroRef.current);
       const heroT = clamp((pHero - 0.04) / 0.84, 0, 1);
-      const heroY = (-72 * heroT).toFixed(2);
-      const heroScale = (1 - 0.18 * heroT).toFixed(4);
+      const heroY = (-42 * heroT).toFixed(2);
       const heroAlpha = clamp(1 - heroT * 1.12, 0, 1);
 
       root.style.setProperty("--hero-y", `${heroY}px`);
-      root.style.setProperty("--hero-scale", heroScale);
       root.style.setProperty("--hero-alpha", heroAlpha.toFixed(4));
       const nextInert = heroAlpha < 0.05;
       if (nextInert !== heroInertRef.current) {
@@ -314,10 +317,8 @@ export function HomeView({ categories = [] }: HomeViewProps) {
 
         const nextPhase = Math.min(3, Math.floor(pJour * 4));
         const meter = clamp((pJour - 0.25) / 0.22, 0, 1);
-        const cut = clamp((pJour - 0.76) / 0.18, 0, 1);
 
         root.style.setProperty("--card-meter", meter.toFixed(4));
-        root.style.setProperty("--card-cut", cut.toFixed(4));
         if (nextPhase !== journeyPhaseRef.current) {
           journeyPhaseRef.current = nextPhase;
           setJourneyPhase(nextPhase);
@@ -344,15 +345,18 @@ export function HomeView({ categories = [] }: HomeViewProps) {
       });
     };
 
+    measureHeaderHeight();
     measureRailOverflow();
     updateScroll();
     const initialRaf = window.requestAnimationFrame(() => {
+      measureHeaderHeight();
       sweepVisibleReveals();
       measureRailOverflow();
     });
 
     if (document.fonts?.ready) {
       document.fonts.ready.then(() => {
+        measureHeaderHeight();
         measureRailOverflow();
         updateScroll();
       });
@@ -362,6 +366,7 @@ export function HomeView({ categories = [] }: HomeViewProps) {
     const onResize = () => {
       window.clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(() => {
+        measureHeaderHeight();
         measureRailOverflow();
         updateScroll();
       }, 120);
@@ -370,7 +375,9 @@ export function HomeView({ categories = [] }: HomeViewProps) {
     const onReducedChange = (e: MediaQueryListEvent) => {
       reduced = e.matches;
       setPrefersReduced(e.matches);
-      if (e.matches) pendingReveal.forEach(revealElement);
+      if (e.matches) {
+        pendingReveal.forEach(revealElement);
+      }
       updateScroll();
     };
 
@@ -397,7 +404,7 @@ export function HomeView({ categories = [] }: HomeViewProps) {
       <Header role="GUEST" variant="landing" />
 
       <main id="dau-trang" className="flex-1">
-        {/* ── Stage 1: Hero (Matching-network Canvas + Light/Dark Backgrounds) ── */}
+        {/* ── Stage 1: Split-Screen Hero (45% / 55%) ── */}
         <section
           ref={stageHeroRef}
           className="stage stage-hero"
@@ -405,54 +412,71 @@ export function HomeView({ categories = [] }: HomeViewProps) {
           aria-label={tLanding("hero.headline")}
         >
           <div className="stage-sticky">
-            <div className="hero-media-zoom" aria-hidden="true">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/hero-light.webp"
-                alt=""
-                loading="eager"
-                decoding="sync"
-                className="hero-bg-img hero-bg-img-light"
-              />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/hero-dark.webp"
-                alt=""
-                loading="eager"
-                decoding="sync"
-                className="hero-bg-img hero-bg-img-dark"
-              />
-            </div>
+            <div className={`hero-split ${heroInert ? "is-inert" : ""}`}>
+              <div className="hero-left">
+                <div className="hero-scroll-block">
+                  <h1
+                    className="hero-split-title hero-headline-gap"
+                    data-split
+                    aria-label={tLanding("hero.headline")}
+                  >
+                    <SplitWords text={tLanding("hero.headline")} />
+                  </h1>
+                  <p
+                    className="hero-sub"
+                    data-split
+                    aria-label={tLanding("hero.subtext")}
+                  >
+                    <SplitWords text={tLanding("hero.subtext")} />
+                  </p>
 
-            <div className="hero-scrim hero-scrim-light" aria-hidden="true" />
-            <div className="hero-scrim hero-scrim-dark" aria-hidden="true" />
-
-            <div className="hero-content">
-              <div className={`hero-scroll-block ${heroInert ? "is-inert" : ""}`}>
-                <h1
-                  className="headline-fluid hero-headline-gap"
-                  data-split
-                  aria-label={tLanding("hero.headline")}
-                >
-                  <SplitWords text={tLanding("hero.headline")} />
-                </h1>
-                <p
-                  className="hero-sub"
-                  data-split
-                  aria-label={tLanding("hero.subtext")}
-                >
-                  <SplitWords text={tLanding("hero.subtext")} />
-                </p>
-
-                <div className="hero-cta-row" data-rev style={{ "--d": "120ms" } as React.CSSProperties}>
-                  <Link href="/job" className="btn-primary-themed hero-cta-btn">
-                    <span>{tLanding("hero.findWorkCta")}</span>
-                    <ArrowUpRight className="size-4" />
-                  </Link>
+                  <div
+                    className="hero-cta-row"
+                    data-rev
+                    style={{ "--d": "120ms" } as React.CSSProperties}
+                  >
+                    <Link href="/job" className="btn-primary-themed hero-cta-btn">
+                      <span>{tLanding("hero.findWorkCta")}</span>
+                      <svg
+                        width="12"
+                        height="12"
+                        viewBox="0 0 12 12"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                        />
+                      </svg>
+                    </Link>
+                  </div>
                 </div>
 
                 <div className="hero-bottom-meta">
                   <span className="mono-label">{tLanding("hero.bottomLine")}</span>
+                </div>
+              </div>
+
+              <div className="hero-right">
+                <div className="hero-media-frame">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/hero-light.webp"
+                    alt=""
+                    loading="eager"
+                    decoding="sync"
+                    className="hero-bg-img hero-bg-img-light"
+                  />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/hero-dark.webp"
+                    alt=""
+                    loading="eager"
+                    decoding="sync"
+                    className="hero-bg-img hero-bg-img-dark"
+                  />
                 </div>
               </div>
             </div>

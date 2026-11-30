@@ -4050,7 +4050,8 @@
           "scheduled": "scheduled",
           "inProgress": "ACTIVE",
           "completed": "COMPLETED",
-          "totalDuration": "14 days"
+          "totalDuration": "14 days",
+          "cueCompleted": "COMPLETED"
         },
         "sidebar": {
           "r0": {
@@ -4115,8 +4116,7 @@
             "day": "Day 12",
             "duration": "2 days"
           }
-        },
-        "cutBadge": "ACCEPTED · PRJ-0427"
+        }
       },
       "band": {
         "title": "From idea to final delivery",

@@ -34,9 +34,7 @@ export function HomeJourneyStage({ stageRef, phase }: HomeJourneyStageProps) {
   const durationState =
     phase === 0
       ? { cls: "v-chip--wait", label: t("chips.pending") }
-      : phase === 3
-        ? { cls: "v-chip--pass", label: t("chips.totalDuration") }
-        : { cls: "v-chip--active", label: t("chips.totalDuration") };
+      : { cls: "v-chip--active v-chip--duration-lit", label: t("chips.totalDuration") };
 
   const statusState =
     phase === 0
@@ -54,7 +52,7 @@ export function HomeJourneyStage({ stageRef, phase }: HomeJourneyStageProps) {
               dot: "status-dot status-dot--active",
             }
           : {
-              cls: "v-chip--pass",
+              cls: "v-chip--pass v-chip--completed",
               label: t("chips.completed"),
               dot: "status-dot status-dot--pass",
             };
@@ -67,8 +65,6 @@ export function HomeJourneyStage({ stageRef, phase }: HomeJourneyStageProps) {
       aria-label={t("title")}
     >
       <div className="stage-sticky journey-sticky">
-        <div className="journey-glow" aria-hidden="true" />
-
         <div className="journey-grid">
           <div className="journey-copy-scroll">
             <h2 className="display-head journey-title" data-split aria-label={t("title")}>
@@ -76,20 +72,50 @@ export function HomeJourneyStage({ stageRef, phase }: HomeJourneyStageProps) {
             </h2>
 
             <div className="journey-live" aria-live="polite">
-              <span className="journey-live__dot" aria-hidden="true" />
+              <span
+                className={`journey-live__dot ${phase === 3 ? "is-complete" : ""}`}
+                aria-hidden="true"
+              />
               <span>{t(`phaseLive.${safePhaseKey}`)}</span>
             </div>
 
             <div className="journey-cues" aria-label={t("title")}>
-              {PHASE_KEYS.map((key, idx) => (
-                <div
-                  key={key}
-                  className={`cue-item ${idx <= phase ? "is-lit" : ""} ${idx === phase ? "is-current" : ""}`}
-                >
-                  <span className="cue-item__num">0{idx + 1}</span>
-                  <span className="cue-item__label">{t(`cues.${key}`)}</span>
-                </div>
-              ))}
+              {PHASE_KEYS.map((key, idx) => {
+                const isDone = idx < phase;
+                const isCurrent = idx === phase;
+                const isFinalCompleted = phase === 3 && idx === 3;
+
+                return (
+                  <div
+                    key={key}
+                    className={`cue-item ${isDone ? "is-done" : ""} ${isCurrent ? "is-current" : ""}`}
+                  >
+                    <span className="cue-item__main">
+                      <span className="cue-item__num">0{idx + 1}</span>
+                      <span className="cue-item__label">{t(`cues.${key}`)}</span>
+                    </span>
+
+                    {isDone ? (
+                      <span className="cue-item__check" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                          <circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="1.4" />
+                          <path
+                            d="M5 8.1L7 10.1L11.2 5.9"
+                            stroke="currentColor"
+                            strokeWidth="1.5"
+                            strokeLinecap="square"
+                          />
+                        </svg>
+                      </span>
+                    ) : isFinalCompleted ? (
+                      <span className="v-chip v-chip--pass v-chip--completed cue-item__badge">
+                        <span className="v-chip__dot" />
+                        <span>{t("chips.cueCompleted")}</span>
+                      </span>
+                    ) : null}
+                  </div>
+                );
+              })}
             </div>
           </div>
 
@@ -185,10 +211,6 @@ export function HomeJourneyStage({ stageRef, phase }: HomeJourneyStageProps) {
                     </tbody>
                   </table>
                 </div>
-              </div>
-
-              <div className="journey-cut-line" aria-hidden="true">
-                <span className="journey-cut-badge">{t("cutBadge")}</span>
               </div>
             </div>
           </div>

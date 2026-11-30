@@ -4050,7 +4050,8 @@
           "scheduled": "đã lập lịch",
           "inProgress": "ĐANG LÀM",
           "completed": "HOÀN THÀNH",
-          "totalDuration": "14 ngày"
+          "totalDuration": "14 ngày",
+          "cueCompleted": "ĐÃ HOÀN THÀNH"
         },
         "sidebar": {
           "r0": {
@@ -4115,8 +4116,7 @@
             "day": "Ngày 12",
             "duration": "2 ngày"
           }
-        },
-        "cutBadge": "ĐÃ NGHIỆM THU · DA-0427"
+        }
       },
       "band": {
         "title": "Từ ý tưởng đến bàn giao",
