@@ -1077,7 +1077,16 @@
     "noMessagesYet": "Chưa có tin nhắn",
     "metaTitle": "Thông báo | Frevia",
     "metaTitleFreelancer": "Thông báo | Bảng điều khiển Freelancer | Frevia",
-    "metaDescription": "Xem tất cả thông báo và cập nhật hoạt động của bạn."
+    "metaDescription": "Xem tất cả thông báo và cập nhật hoạt động của bạn.",
+    "selectMode": "Chọn",
+    "selectAll": "Chọn tất cả",
+    "deselectAll": "Bỏ chọn tất cả",
+    "selectedCount": "Đã chọn {count}",
+    "deleteSelected": "Xoá ({count})",
+    "deleteSelectedTitle": "Xoá các thông báo đã chọn?",
+    "deleteSelectedDescription": "Hành động này sẽ xoá vĩnh viễn {count} thông báo đã chọn.",
+    "deletedMany": "Đã xoá {count} thông báo.",
+    "selectNotificationAria": "Chọn thông báo"
   },
   "chat": {
     "active": "Đang hoạt động",

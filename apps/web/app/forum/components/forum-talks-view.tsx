@@ -23,7 +23,7 @@ import type {
 } from "@shared/types";
 import { buildSlugId } from "@/lib/slug-utils";
 import { CreateTalkDialog } from "./create-talk-dialog";
-import { MessageSquare, HelpCircle } from "lucide-react";
+import { MessageSquare } from "lucide-react";
 
 type FilterTab = "active" | "recent" | "unanswered" | "popular";
 
@@ -386,17 +386,6 @@ export function ForumTalksView({
                 })
               )}
             </div>
-          </div>
-
-          {/* 3. Need Help Pill / Button (Image 1 bottom-right style) */}
-          <div className="pt-4 flex justify-end">
-            <Link
-              href="/privacy-policy"
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#0069D3] px-4 py-2 text-xs font-semibold text-white shadow-md hover:bg-blue-600 transition-colors"
-            >
-              <HelpCircle className="size-3.5" />
-              <span>Need Help?</span>
-            </Link>
           </div>
         </aside>
       </div>

@@ -25,7 +25,7 @@ import {
   AvatarImage,
   AvatarFallback,
 } from "@repo/ui/components/shadcn/avatar";
-import { Skeleton } from "@repo/ui/components/shadcn/skeleton";
+import { ChatMessagesSkeleton } from "./chat-skeleton";
 import { toastError } from "@repo/ui/components/shadcn/toast";
 import {
   ArrowLeft,
@@ -484,36 +484,8 @@ export function ChatView({
               {t("noPermissionViewMessages")}
             </p>
           </div>
-        ) : isLoading ? (
-          <div className="flex h-full items-center justify-center px-4 py-8">
-            <div className="w-full max-w-md space-y-4">
-              {Array.from({ length: 4 }).map((_, i) => (
-                <div
-                  key={i}
-                  className={`flex ${
-                    i % 2 === 0 ? "justify-start" : "justify-end"
-                  }`}
-                >
-                  <div
-                    className={`flex items-end gap-2 ${
-                      i % 2 === 0 ? "" : "flex-row-reverse"
-                    }`}
-                  >
-                    {i % 2 === 0 && (
-                      <Skeleton className="size-8 shrink-0 rounded-full" />
-                    )}
-                    <div className="space-y-1">
-                      <Skeleton
-                        className={`h-9 rounded-2xl ${
-                          i % 2 === 0 ? "w-44" : "w-36"
-                        }`}
-                      />
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+        ) : isLoading || isPermissionLoading ? (
+          <ChatMessagesSkeleton />
         ) : !messages || messages.length === 0 ? (
           <div className="flex h-full flex-col items-center justify-center text-center">
             <div className="size-12 rounded-full bg-[#F1F0F5] dark:bg-zinc-800 flex items-center justify-center mb-2">
