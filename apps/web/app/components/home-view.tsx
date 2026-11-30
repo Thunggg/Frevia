@@ -118,6 +118,7 @@ const PRICING_PLANS = [
   { key: "p1", featured: true },
 ] as const;
 const PRINCIPLE_KEYS = ["p0", "p1", "p2"] as const;
+const HERO_RETICLE_CORNERS = ["tl", "tr", "bl", "br"] as const;
 
 function stageProgress(stageEl: HTMLElement | null): number {
   if (!stageEl) return 0;
@@ -341,6 +342,8 @@ export function HomeView({ categories = [] }: HomeViewProps) {
         }
         container.style.setProperty("--hero-y", "0px");
         container.style.setProperty("--hero-alpha", "1");
+        container.style.setProperty("--hero-img-scale", "1");
+        container.style.setProperty("--hero-reticle-offset", "0px");
         container.style.setProperty("--wipe", "100%");
         container.style.setProperty("--manifesto-scale", "1");
         container.style.setProperty("--rail-progress", "0");
@@ -359,9 +362,13 @@ export function HomeView({ categories = [] }: HomeViewProps) {
       const heroT = clamp((pHero - 0.04) / 0.84, 0, 1);
       const heroY = (-42 * heroT).toFixed(2);
       const heroAlpha = clamp(1 - heroT * 1.12, 0, 1);
+      const heroImgScale = (1 + 0.06 * (1 - heroT)).toFixed(4);
+      const reticleOffset = (8 * heroT).toFixed(2);
 
       container.style.setProperty("--hero-y", `${heroY}px`);
       container.style.setProperty("--hero-alpha", heroAlpha.toFixed(4));
+      container.style.setProperty("--hero-img-scale", heroImgScale);
+      container.style.setProperty("--hero-reticle-offset", `${reticleOffset}px`);
       const nextInert = heroAlpha < 0.05;
       if (nextInert !== heroInertRef.current) {
         heroInertRef.current = nextInert;
@@ -561,6 +568,13 @@ export function HomeView({ categories = [] }: HomeViewProps) {
                     decoding="sync"
                     className="hero-bg-img hero-bg-img-dark"
                   />
+                  {HERO_RETICLE_CORNERS.map((corner) => (
+                    <span
+                      key={corner}
+                      aria-hidden="true"
+                      className={`hero-reticle hero-reticle--${corner}`}
+                    />
+                  ))}
                 </div>
               </div>
             </div>

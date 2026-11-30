@@ -44,6 +44,12 @@ export function HomeBentoRail({
     ...topCategories.map((category) => category.jobCount),
   );
 
+  const getCardProps = (idx: number) => ({
+    className: "bento-card",
+    "data-active": railIndex === idx ? "true" : "false",
+    "data-rev": true,
+  });
+
   return (
     <section
       ref={stageRef}
@@ -86,7 +92,7 @@ export function HomeBentoRail({
         <div className="rail-viewport">
           <div ref={trackRef} className="rail-track" id="railTrack">
             {/* 01: Smart Matching */}
-            <article className="bento-card" data-rev style={{ "--d": "40ms" } as React.CSSProperties}>
+            <article {...getCardProps(0)} style={{ "--d": "40ms" } as React.CSSProperties}>
               <div className="bento-card__head">
                 <div className="bento-card__top">
                   <h3 className="bento-card__title">{t("cards.matching.title")}</h3>
@@ -119,7 +125,7 @@ export function HomeBentoRail({
             </article>
 
             {/* 02: Job Categories (connected to DB categories when available) */}
-            <article className="bento-card" data-rev style={{ "--d": "90ms" } as React.CSSProperties}>
+            <article {...getCardProps(1)} style={{ "--d": "90ms" } as React.CSSProperties}>
               <div className="bento-card__head">
                 <div className="bento-card__top">
                   <h3 className="bento-card__title">{t("cards.categories.title")}</h3>
@@ -177,7 +183,7 @@ export function HomeBentoRail({
             </article>
 
             {/* 03: Project Scope Diff */}
-            <article className="bento-card" data-rev style={{ "--d": "140ms" } as React.CSSProperties}>
+            <article {...getCardProps(2)} style={{ "--d": "140ms" } as React.CSSProperties}>
               <div className="bento-card__head">
                 <div className="bento-card__top">
                   <h3 className="bento-card__title">{t("cards.scope.title")}</h3>
@@ -212,7 +218,7 @@ export function HomeBentoRail({
             </article>
 
             {/* 04: Budget Range */}
-            <article className="bento-card" data-rev style={{ "--d": "190ms" } as React.CSSProperties}>
+            <article {...getCardProps(3)} style={{ "--d": "190ms" } as React.CSSProperties}>
               <div className="bento-card__head">
                 <div className="bento-card__top">
                   <h3 className="bento-card__title">{t("cards.budget.title")}</h3>
@@ -251,7 +257,7 @@ export function HomeBentoRail({
             </article>
 
             {/* 05: Payment Milestones */}
-            <article className="bento-card" data-rev style={{ "--d": "240ms" } as React.CSSProperties}>
+            <article {...getCardProps(4)} style={{ "--d": "240ms" } as React.CSSProperties}>
               <div className="bento-card__head">
                 <div className="bento-card__top">
                   <h3 className="bento-card__title">{t("cards.milestones.title")}</h3>
@@ -276,7 +282,7 @@ export function HomeBentoRail({
             </article>
 
             {/* 06: Job Alerts */}
-            <article className="bento-card" data-rev style={{ "--d": "290ms" } as React.CSSProperties}>
+            <article {...getCardProps(5)} style={{ "--d": "290ms" } as React.CSSProperties}>
               <div className="bento-card__head">
                 <div className="bento-card__top">
                   <h3 className="bento-card__title">{t("cards.alerts.title")}</h3>
@@ -308,6 +314,25 @@ export function HomeBentoRail({
         </div>
 
         <div className="rail-foot">
+          <div className="rail-ticks" role="group" aria-label={t("title")}>
+            {Array.from({ length: 6 }, (_, idx) => {
+              const isActive = idx === railIndex;
+              const isPassed = idx < railIndex;
+              return (
+                <button
+                  key={idx}
+                  type="button"
+                  className={`rail-tick ${isActive ? "is-active" : ""} ${isPassed ? "is-passed" : ""}`}
+                  aria-label={t("scrollHint", { index: idx + 1 })}
+                  aria-pressed={isActive}
+                  onClick={() => onSelectCard(idx)}
+                >
+                  <span className="rail-tick__num">0{idx + 1}</span>
+                  <span className="rail-tick__bar" aria-hidden="true" />
+                </button>
+              );
+            })}
+          </div>
           <div className="rail-meter" aria-hidden="true">
             <div className="rail-meter__fill" />
           </div>
