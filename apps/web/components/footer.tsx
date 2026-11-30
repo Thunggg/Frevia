@@ -3,12 +3,23 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
-export function Footer() {
+type FooterProps = {
+  variant?: "default" | "landing";
+};
+
+export function Footer({ variant = "default" }: FooterProps) {
   const t = useTranslations("footer");
   const year = new Date().getFullYear();
+  const isLanding = variant === "landing";
 
   return (
-    <footer className="w-full bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 border-t border-zinc-200 dark:border-zinc-800 transition-colors">
+    <footer
+      className={`w-full text-zinc-900 dark:text-zinc-100 border-t transition-colors ${
+        isLanding
+          ? "bg-white dark:bg-[#090a0c] border-black/12 dark:border-white/10"
+          : "bg-white dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800"
+      }`}
+    >
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12 lg:gap-16">
           {/* ── Left Column: Brand & Info ── */}

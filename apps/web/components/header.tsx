@@ -14,6 +14,7 @@ export type UserRole = "GUEST" | "CLIENT" | "FREELANCER" | "STAFF";
 
 export type HeaderProps = {
   role: UserRole;
+  variant?: "default" | "landing";
 };
 
 type NavLinkKey =
@@ -82,12 +83,13 @@ function HeaderNavigation({
   );
 }
 
-export function Header({ role }: HeaderProps) {
+export function Header({ role, variant = "default" }: HeaderProps) {
   const t = useTranslations("nav");
   const tCommon = useTranslations("common");
   const { data: me } = useMe();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const closeMenu = () => setIsMenuOpen(false);
+  const isLanding = variant === "landing";
 
   // Header CHỈ dành cho khách (Guest). Các role đã đăng nhập (freelancer, client, admin) không hiển thị header này.
   if (role !== "GUEST" || Boolean(me)) {
@@ -95,7 +97,13 @@ export function Header({ role }: HeaderProps) {
   }
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-xl text-foreground shadow-[0_1px_3px_rgba(0,0,0,0.02)] dark:border-white/[0.08] dark:bg-zinc-950/90">
+    <header
+      className={`sticky top-0 z-50 backdrop-blur-xl text-foreground ${
+        isLanding
+          ? "border-b border-black/12 bg-white/90 transition-[background-color,border-color,color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] dark:border-white/10 dark:bg-[#090a0c]/90"
+          : "bg-white/95 transition-colors shadow-[0_1px_3px_rgba(0,0,0,0.02)] dark:border-white/[0.08] dark:bg-zinc-950/90"
+      }`}
+    >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
         <div className="flex items-center gap-2 sm:gap-6">
           <Logo href="/" />
@@ -115,7 +123,11 @@ export function Header({ role }: HeaderProps) {
             </Button>
             <Button
               asChild
-              className="rounded-full bg-zinc-950 hover:bg-zinc-800 text-white text-sm font-semibold dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 px-5 shadow-xs"
+              className={`text-sm font-semibold shadow-xs px-5 ${
+                isLanding
+                  ? "rounded-none bg-[#090a0c] hover:bg-[#090a0c]/85 text-[#fafafa] dark:bg-[#f0f2f5] dark:text-[#090a0c] dark:hover:bg-[#f0f2f5]/85"
+                  : "rounded-full bg-zinc-950 hover:bg-zinc-800 text-white dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+              }`}
             >
               <Link href="/register">{t("register")}</Link>
             </Button>
@@ -160,7 +172,11 @@ export function Header({ role }: HeaderProps) {
             </Button>
             <Button
               asChild
-              className="h-9 w-full rounded-full bg-zinc-950 text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 text-sm font-semibold shadow-xs"
+              className={`h-9 w-full text-sm font-semibold shadow-xs ${
+                isLanding
+                  ? "rounded-none bg-[#090a0c] text-[#fafafa] hover:bg-[#090a0c]/85 dark:bg-[#f0f2f5] dark:text-[#090a0c] dark:hover:bg-[#f0f2f5]/85"
+                  : "rounded-full bg-zinc-950 text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950"
+              }`}
             >
               <Link href="/register" onClick={closeMenu}>
                 {t("register")}
