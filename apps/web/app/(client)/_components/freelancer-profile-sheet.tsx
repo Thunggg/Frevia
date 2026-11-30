@@ -102,10 +102,15 @@ export function FreelancerProfileSheet({
           .then((res) => ({ ok: true as const, data: res.data }))
           .catch(() => ({ ok: false as const, data: null }));
 
-        if (!profileRes.ok && fallbackUserId && fallbackUserId !== activeId) {
-          activeId = fallbackUserId;
+        const userMismatch =
+          profileRes.ok &&
+          profileRes.data &&
+          fallbackUserId != null &&
+          profileRes.data.userId !== fallbackUserId;
+
+        if ((!profileRes.ok || userMismatch) && fallbackUserId) {
           profileRes = await profileApiRequest
-            .getProfileDetail(activeId)
+            .getProfileDetail(fallbackUserId, "user")
             .then((res) => ({ ok: true as const, data: res.data }))
             .catch(() => ({ ok: false as const, data: null }));
         }

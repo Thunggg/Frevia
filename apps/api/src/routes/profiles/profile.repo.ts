@@ -115,10 +115,12 @@ export function formatEducationLine(item: {
 export class ProfileRepository {
   constructor(private readonly prisma: PrismaService) {}
 
-  async findFreelancerProfileById(profileId: number) {
+  private async findOneFreelancerProfile(
+    identityFilter: { id: number } | { userId: number },
+  ) {
     return this.prisma.profile.findFirst({
       where: {
-        OR: [{ id: profileId }, { userId: profileId }],
+        ...identityFilter,
         user: {
           deletedAt: null,
           OR: [
@@ -146,6 +148,22 @@ export class ProfileRepository {
         },
       },
     });
+  }
+
+  async findFreelancerProfileById(
+    profileId: number,
+    lookupBy: 'auto' | 'user' = 'auto',
+  ) {
+    if (lookupBy === 'user') {
+      return this.findOneFreelancerProfile({ userId: profileId });
+    }
+
+    const byProfileId = await this.findOneFreelancerProfile({ id: profileId });
+    if (byProfileId) {
+      return byProfileId;
+    }
+
+    return this.findOneFreelancerProfile({ userId: profileId });
   }
 
   async updateFreelancerProfile(

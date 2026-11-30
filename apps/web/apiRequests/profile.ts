@@ -18,8 +18,10 @@ import {
 import { ApiFail, http } from "@/lib/http";
 
 export const profileApiRequest = {
-  getProfileDetail: (id: number) =>
-    http.get<FreelancerProfileDetailType>(`/profiles/${id}`),
+  getProfileDetail: (id: number, by?: "user") =>
+    http.get<FreelancerProfileDetailType>(
+      by === "user" ? `/profiles/${id}?by=user` : `/profiles/${id}`,
+    ),
 
   updateProfile: (id: number, body: UpdateFreelancerProfileType) =>
     http.put<ProfileRevisionSubmissionType>(`/profiles/${id}`, body),

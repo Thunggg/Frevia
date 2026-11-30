@@ -409,9 +409,10 @@ export function RecommendedFreelancersSection({
 
       {/* Freelancer Profile Sheet */}
       <FreelancerProfileSheet
+        key={selectedCandidate?.profileId ?? "none"}
         open={profileSheetOpen}
         onOpenChange={setProfileSheetOpen}
-        profileId={selectedCandidate?.userId ?? null}
+        profileId={selectedCandidate?.profileId ?? null}
         initialData={
           selectedCandidate
             ? {
