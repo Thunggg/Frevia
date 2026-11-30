@@ -4138,33 +4138,6 @@
           }
         }
       },
-      "metrics": {
-        "title": "Nhịp hoạt động trên nền tảng",
-        "badge": "Số liệu minh họa",
-        "caption": "Số liệu minh họa · Cập nhật định kỳ cho trang giới thiệu",
-        "items": {
-          "m0": {
-            "value": "1.200",
-            "unit": "TIN",
-            "sub": "việc đang mở"
-          },
-          "m1": {
-            "value": "3.500",
-            "unit": "HỒ SƠ",
-            "sub": "freelancer"
-          },
-          "m2": {
-            "value": "24 giờ",
-            "unit": "TRUNG BÌNH",
-            "sub": "đến đề xuất đầu tiên"
-          },
-          "m3": {
-            "value": "96%",
-            "unit": "TỶ LỆ",
-            "sub": "dự án hoàn thành"
-          }
-        }
-      },
       "pricing": {
         "title": "Phí dịch vụ minh bạch",
         "badge": "Mức phí minh họa",

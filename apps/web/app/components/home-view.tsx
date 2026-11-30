@@ -114,7 +114,6 @@ function getCategoryIcon(slug: string, name: string) {
 }
 
 const CHAPTER_KEYS = ["c0", "c1", "c2"] as const;
-const METRIC_KEYS = ["m0", "m1", "m2", "m3"] as const;
 const PRICING_PLANS = [
   { key: "p0", featured: false },
   { key: "p1", featured: true },
@@ -630,52 +629,6 @@ export function HomeView({ categories = [] }: HomeViewProps) {
               })}
             </div>
           )}
-        </section>
-
-        {/* ── Metrics Grid (4 Columns) ── */}
-        <section
-          className="section-wrap"
-          id="so-lieu"
-          aria-label={tLanding("metrics.badge")}
-          data-section-rev
-        >
-          <div className="section-head">
-            <h2
-              className="display-head section-title"
-              data-split
-              aria-label={tLanding("metrics.title")}
-            >
-              <SplitWords text={tLanding("metrics.title")} />
-            </h2>
-            <span className="mono-label" data-rev style={{ "--d": "60ms" } as React.CSSProperties}>
-              {tLanding("metrics.badge")}
-            </span>
-          </div>
-
-          <div className="metrics-grid">
-            {METRIC_KEYS.map((key, index) => (
-              <div
-                key={key}
-                className="metric-cell"
-                data-rev
-                style={{ "--d": `${40 + index * 60}ms` } as React.CSSProperties}
-              >
-                <div className="metric-val-row">
-                  <span className="metric-val">{tLanding(`metrics.items.${key}.value`)}</span>
-                  <span className="metric-unit">{tLanding(`metrics.items.${key}.unit`)}</span>
-                </div>
-                <p className="metric-sub">{tLanding(`metrics.items.${key}.sub`)}</p>
-              </div>
-            ))}
-          </div>
-
-          <p
-            className="mono-label section-caption"
-            data-rev
-            style={{ "--d": "140ms" } as React.CSSProperties}
-          >
-            {tLanding("metrics.caption")}
-          </p>
         </section>
 
         {/* ── Pricing Table ── */}
