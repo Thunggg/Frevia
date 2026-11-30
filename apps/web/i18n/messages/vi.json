@@ -3866,7 +3866,8 @@
       "hero": {
         "headline": "Đúng người, đúng việc, rõ ràng từng bước",
         "subtext": "Đăng việc, nhận đề xuất từ freelancer phù hợp và theo dõi tiến độ ở một nơi.",
-        "bottomLine": "frevia · KẾT NỐI TRỰC TIẾP · THANH TOÁN THEO CỘT MỐC"
+        "bottomLine": "frevia · KẾT NỐI TRỰC TIẾP · THANH TOÁN THEO CỘT MỐC",
+        "findWorkCta": "Tìm việc"
       },
       "manifesto": {
         "text": "Dự án tốt bắt đầu khi đúng người nhận đúng việc, với mức giá rõ ràng."

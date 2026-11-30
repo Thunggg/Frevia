@@ -402,6 +402,25 @@
   transition: color 0.8s var(--lp-ease);
 }
 
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.hero-cta-btn {
+  padding: 13px 22px;
+  font-size: 16px;
+  letter-spacing: -0.2px;
+  transition:
+    opacity 0.22s var(--lp-ease),
+    background-color 0.8s var(--lp-ease),
+    color 0.8s var(--lp-ease),
+    border-color 0.8s var(--lp-ease);
+}
+
 .hero-bottom-meta {
   padding-top: 14px;
   border-top: 1px solid var(--lp-ring);

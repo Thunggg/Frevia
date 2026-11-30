@@ -13,7 +13,8 @@ import {
   Eye,
   Shield,
 } from "@/components/icons";
-import { Header, type UserRole } from "@/components/header";
+import { type UserRole } from "@/components/header";
+import { LegalHeader } from "@/components/legal-header";
 import { Footer } from "@/components/footer";
 
 type Props = {
@@ -68,21 +69,21 @@ export function PrivacyPolicyView({ headerRole }: Props) {
   ];
 
   const sectionHeading =
-    "text-xl sm:text-2xl font-bold tracking-tight text-zinc-900";
+    "text-xl sm:text-2xl font-bold tracking-tight text-foreground";
 
   const sectionContent =
-    "space-y-3 text-sm sm:text-base leading-7 text-zinc-600";
+    "space-y-3 text-sm sm:text-base leading-7 text-muted-foreground";
 
   const numberStyle =
-    "flex size-8 shrink-0 items-center justify-center rounded-md bg-zinc-100 text-sm font-semibold text-zinc-900";
+    "flex size-8 shrink-0 items-center justify-center rounded-md bg-muted text-sm font-semibold text-foreground";
 
   const handleSectionClick = (id: string) => {
     setActiveSection(id);
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-white font-sans text-zinc-900">
-      <Header role={headerRole} />
+    <div className="flex min-h-screen flex-col bg-background font-sans text-foreground transition-colors">
+      <LegalHeader role={headerRole} />
 
       <main className="flex-1">
 
@@ -92,7 +93,7 @@ export function PrivacyPolicyView({ headerRole }: Props) {
             {/* TABLE OF CONTENTS */}
             <aside className="lg:col-span-3">
               <div className="lg:sticky lg:top-24">
-                <h3 className="mb-5 text-xs font-bold uppercase tracking-wider text-zinc-400">
+                <h3 className="mb-5 text-xs font-bold uppercase tracking-wider text-muted-foreground">
                   {t("tocTitle")}
                 </h3>
 
@@ -107,11 +108,11 @@ export function PrivacyPolicyView({ headerRole }: Props) {
                         href={`#${section.id}`}
                         onClick={() => handleSectionClick(section.id)}
                         className={`flex items-center gap-3 rounded-md px-3 py-2.5 text-sm transition-colors ${isActive
-                          ? "bg-zinc-100 font-semibold text-zinc-950"
-                          : "text-zinc-500 hover:bg-zinc-50 hover:text-zinc-900"
+                          ? "bg-muted font-semibold text-foreground"
+                          : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
                           }`}
                       >
-                        <span className="w-5 text-xs tabular-nums text-zinc-400">
+                        <span className="w-5 text-xs tabular-nums text-muted-foreground">
                           {String(index + 1).padStart(2, "0")}
                         </span>
 
@@ -123,12 +124,12 @@ export function PrivacyPolicyView({ headerRole }: Props) {
                   })}
                 </nav>
 
-                <div className="mt-8 border-t border-zinc-200 pt-5">
-                  <p className="text-xs leading-6 text-zinc-500">
+                <div className="mt-8 border-t border-border pt-5">
+                  <p className="text-xs leading-6 text-muted-foreground">
                     {t("tocFooterPrompt")}{" "}
                     <a
                       href="mailto:privacy@frevia.com"
-                      className="font-medium text-blue-600 hover:text-blue-700"
+                      className="font-medium text-[#0069d3] hover:text-[#005fb8] dark:text-[#388efa] dark:hover:text-[#60a5fa]"
                     >
                       privacy@frevia.com
                     </a>
@@ -142,11 +143,11 @@ export function PrivacyPolicyView({ headerRole }: Props) {
               <div className="space-y-14">
                 {/* INTRODUCTION */}
                 <div className="space-y-4">
-                  <h2 className="text-2xl font-bold tracking-tight text-zinc-950">
+                  <h2 className="text-2xl font-bold tracking-tight text-foreground">
                     {t("commitmentTitle")}
                   </h2>
 
-                  <p className="text-sm leading-7 text-zinc-600 sm:text-base">
+                  <p className="text-sm leading-7 text-muted-foreground sm:text-base">
                     {t("commitmentBody")}
                   </p>
                 </div>
@@ -209,7 +210,7 @@ export function PrivacyPolicyView({ headerRole }: Props) {
                       },
                     ].map((item, index) => (
                       <div key={index} className="space-y-2">
-                        <h3 className="font-semibold text-zinc-900">
+                        <h3 className="font-semibold text-foreground">
                           {index + 1}. {item.title}
                         </h3>
 
@@ -232,35 +233,35 @@ export function PrivacyPolicyView({ headerRole }: Props) {
                     className={`${sectionContent} list-disc space-y-3 pl-16`}
                   >
                     <li>
-                      <strong className="font-semibold text-zinc-900">
+                      <strong className="font-semibold text-foreground">
                         {t("sections.usage.item1Label")}
                       </strong>{" "}
                       {t("sections.usage.item1Body")}
                     </li>
 
                     <li>
-                      <strong className="font-semibold text-zinc-900">
+                      <strong className="font-semibold text-foreground">
                         {t("sections.usage.item2Label")}
                       </strong>{" "}
                       {t("sections.usage.item2Body")}
                     </li>
 
                     <li>
-                      <strong className="font-semibold text-zinc-900">
+                      <strong className="font-semibold text-foreground">
                         {t("sections.usage.item3Label")}
                       </strong>{" "}
                       {t("sections.usage.item3Body")}
                     </li>
 
                     <li>
-                      <strong className="font-semibold text-zinc-900">
+                      <strong className="font-semibold text-foreground">
                         {t("sections.usage.item4Label")}
                       </strong>{" "}
                       {t("sections.usage.item4Body")}
                     </li>
 
                     <li>
-                      <strong className="font-semibold text-zinc-900">
+                      <strong className="font-semibold text-foreground">
                         {t("sections.usage.item5Label")}
                       </strong>{" "}
                       {t("sections.usage.item5Body")}
@@ -285,21 +286,21 @@ export function PrivacyPolicyView({ headerRole }: Props) {
 
                     <ul className="list-disc space-y-3 pl-5">
                       <li>
-                        <strong className="font-semibold text-zinc-900">
+                        <strong className="font-semibold text-foreground">
                           Stripe:
                         </strong>{" "}
                         {t("sections.thirdParties.stripeBody")}
                       </li>
 
                       <li>
-                        <strong className="font-semibold text-zinc-900">
+                        <strong className="font-semibold text-foreground">
                           Cloudinary:
                         </strong>{" "}
                         {t("sections.thirdParties.cloudinaryBody")}
                       </li>
 
                       <li>
-                        <strong className="font-semibold text-zinc-900">
+                        <strong className="font-semibold text-foreground">
                           Google OAuth:
                         </strong>{" "}
                         {t("sections.thirdParties.googleBody")}
@@ -339,21 +340,21 @@ export function PrivacyPolicyView({ headerRole }: Props) {
                     className={`${sectionContent} list-disc space-y-3 pl-16`}
                   >
                     <li>
-                      <strong className="font-semibold text-zinc-900">
+                      <strong className="font-semibold text-foreground">
                         {t("sections.userRights.item1Label")}
                       </strong>{" "}
                       {t("sections.userRights.item1Body")}
                     </li>
 
                     <li>
-                      <strong className="font-semibold text-zinc-900">
+                      <strong className="font-semibold text-foreground">
                         {t("sections.userRights.item2Label")}
                       </strong>{" "}
                       {t("sections.userRights.item2Body")}
                     </li>
 
                     <li>
-                      <strong className="font-semibold text-zinc-900">
+                      <strong className="font-semibold text-foreground">
                         {t("sections.userRights.item3Label")}
                       </strong>{" "}
                       {t("sections.userRights.item3Body")}
@@ -375,14 +376,14 @@ export function PrivacyPolicyView({ headerRole }: Props) {
 
                     <ul className="list-disc space-y-3 pl-5">
                       <li>
-                        <strong className="font-semibold text-zinc-900">
+                        <strong className="font-semibold text-foreground">
                           accessToken:
                         </strong>{" "}
                         {t("sections.cookies.accessTokenBody")}
                       </li>
 
                       <li>
-                        <strong className="font-semibold text-zinc-900">
+                        <strong className="font-semibold text-foreground">
                           locale / theme:
                         </strong>{" "}
                         {t("sections.cookies.localeThemeBody")}
@@ -403,11 +404,11 @@ export function PrivacyPolicyView({ headerRole }: Props) {
                   <div className={`${sectionContent} pl-11`}>
                     <p>{t("sections.contact.intro")}</p>
 
-                    <p className="font-medium text-zinc-900">
+                    <p className="font-medium text-foreground">
                       {t("sections.contact.emailLabel")}{" "}
                       <a
                         href="mailto:privacy@frevia.com"
-                        className="text-blue-600 hover:text-blue-700"
+                        className="text-[#0069d3] hover:text-[#005fb8] dark:text-[#388efa] dark:hover:text-[#60a5fa]"
                       >
                         privacy@frevia.com
                       </a>
@@ -416,26 +417,26 @@ export function PrivacyPolicyView({ headerRole }: Props) {
                 </section>
 
                 {/* BOTTOM ACTION */}
-                <div className="border-t border-zinc-200 pt-8">
-                  <h3 className="text-lg font-bold text-zinc-950">
+                <div className="border-t border-border pt-8">
+                  <h3 className="text-lg font-bold text-foreground">
                     {t("actionCard.title")}
                   </h3>
 
-                  <p className="mt-2 max-w-2xl text-sm leading-7 text-zinc-600">
+                  <p className="mt-2 max-w-2xl text-sm leading-7 text-muted-foreground">
                     {t("actionCard.body")}
                   </p>
 
                   <div className="mt-5 flex flex-wrap gap-3">
                     <Link
                       href="/user-agreement"
-                      className="inline-flex items-center justify-center rounded-md bg-zinc-950 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-zinc-800"
+                      className="inline-flex items-center justify-center rounded-md bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-colors hover:opacity-85"
                     >
                       {t("actionCard.viewAgreement")}
                     </Link>
 
                     <Link
                       href="/register"
-                      className="inline-flex items-center justify-center rounded-md border border-zinc-300 px-5 py-2.5 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-100"
+                      className="inline-flex items-center justify-center rounded-md border border-border px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
                     >
                       {t("actionCard.backToRegister")}
                     </Link>

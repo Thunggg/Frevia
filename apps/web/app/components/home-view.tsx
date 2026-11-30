@@ -444,6 +444,13 @@ export function HomeView({ categories = [] }: HomeViewProps) {
                   <SplitWords text={tLanding("hero.subtext")} />
                 </p>
 
+                <div className="hero-cta-row" data-rev style={{ "--d": "120ms" } as React.CSSProperties}>
+                  <Link href="/job" className="btn-primary-themed hero-cta-btn">
+                    <span>{tLanding("hero.findWorkCta")}</span>
+                    <ArrowUpRight className="size-4" />
+                  </Link>
+                </div>
+
                 <div className="hero-bottom-meta">
                   <span className="mono-label">{tLanding("hero.bottomLine")}</span>
                 </div>

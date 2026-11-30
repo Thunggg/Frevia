@@ -3866,7 +3866,8 @@
       "hero": {
         "headline": "Right talent, right work, clear at every step",
         "subtext": "Post jobs, receive tailored freelancer proposals, and track every milestone in one workspace.",
-        "bottomLine": "frevia · DIRECT COLLABORATION · MILESTONE ESCROW"
+        "bottomLine": "frevia · DIRECT COLLABORATION · MILESTONE ESCROW",
+        "findWorkCta": "Find work"
       },
       "manifesto": {
         "text": "Great projects start when the right person takes the right job, at a clear price."
