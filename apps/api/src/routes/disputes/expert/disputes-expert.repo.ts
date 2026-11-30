@@ -79,15 +79,27 @@ const expertDisputeFullDetailInclude = {
       },
       contract: {
         include: {
-          job: { select: { id: true, title: true } },
+          job: {
+            select: {
+              id: true,
+              title: true,
+              description: true,
+              budgetMin: true,
+              budgetMax: true,
+              budgetType: true,
+            },
+          },
           milestones: {
             where: { deletedAt: null },
             select: {
               id: true,
               title: true,
+              description: true,
               amount: true,
               status: true,
               paymentStatus: true,
+              dueDate: true,
+              completedAt: true,
             },
             orderBy: { id: 'asc' as const },
           },

@@ -2657,6 +2657,60 @@
       "chatReadOnlyBadge": "Read-only · Latest {count}",
       "noChatHistory": "No direct messages found between Client and Freelancer.",
       "chatAttachment": "Open attachment"
+    },
+    "viewContractDetails": "Contract & Milestones Details",
+    "contractMetaSummary": "Total: {total} · {completed}/{count} milestones completed",
+    "contractSignedShort": "Signed {date}",
+    "contractSheet": {
+      "title": "Contract & Milestones Details",
+      "subtitle": "Full contract scope, agreed terms, and milestone breakdown for arbitration reference.",
+      "contractValue": "Total Value",
+      "contractStatus": "Contract Status",
+      "signedAt": "Signed On",
+      "expiresAt": "Expires On",
+      "signatures": "Signatures",
+      "bothSigned": "Client & Freelancer Signed",
+      "partialSigned": "Partial / Pending",
+      "clientSigned": "Client signed",
+      "freelancerSigned": "Freelancer signed",
+      "jobOverview": "Project / Job Overview",
+      "noJobDescription": "No project description recorded.",
+      "agreedTerms": "Agreed Contract Terms",
+      "noTerms": "No custom contract terms recorded.",
+      "milestonesSection": "Contract Milestones ({completed}/{total} completed)",
+      "noMilestones": "No milestones found on this contract.",
+      "dueDate": "Due: {date}",
+      "completedAt": "Completed: {date}",
+      "noMilestoneDesc": "No milestone scope description.",
+      "disputedMilestoneBadge": "Disputed Milestone",
+      "currentEscrowBadge": "Disputed Escrow",
+      "close": "Close"
+    },
+    "contractStatuses": {
+      "AWAITING_PAYMENT": "Awaiting Payment",
+      "PENDING_SIGN": "Pending Signature",
+      "ACTIVE": "Active",
+      "COMPLETED": "Completed",
+      "DISPUTED": "Disputed",
+      "CANCELLED": "Cancelled",
+      "REJECTED": "Rejected",
+      "EXPIRED": "Expired"
+    },
+    "milestoneStatuses": {
+      "PENDING": "Pending",
+      "IN_PROGRESS": "In Progress",
+      "SUBMITTED": "Delivered",
+      "CHANGES_REQUESTED": "Revision Requested",
+      "LATE": "Overdue",
+      "COMPLETED": "Completed",
+      "DISPUTED": "Disputed"
+    },
+    "paymentStatuses": {
+      "PENDING": "Unfunded",
+      "FUNDED": "Escrow Funded",
+      "RELEASED": "Released",
+      "REFUNDED": "Refunded",
+      "DISPUTED": "Disputed"
     }
   },
   "clientProfilePublic": {
@@ -4336,7 +4390,14 @@
       "emptyFreelancer": "No milestones matching this filter.",
       "addFirstMilestone": "Add First Milestone",
       "blockedPrevious": "Complete previous milestone first",
-      "blockedActive": "Finish the active milestone first"
+      "blockedActive": "Finish the active milestone first",
+      "activeDisputeBanner": "This contract has <strong>{count}</strong> active dispute currently in progress.",
+      "viewDisputesBtn": "View Disputes",
+      "contractDisputesTitle": "Contract Disputes ({count})",
+      "noContractDisputes": "No disputes found in this contract.",
+      "milestoneFallback": "Milestone #{id}",
+      "escrowLabel": "Escrow:",
+      "disputeDetailsBtn": "Details"
     },
     "toasts": {
       "escrowFunded": "Escrow payment funded successfully via Stripe!",
@@ -4740,7 +4801,8 @@
       "evidenceUploadBtn": "Upload",
       "evidenceSelectShared": "Select from contract shared files:",
       "evidenceRemoveTooltip": "Remove before submit",
-      "evidenceLockedNotice": "* Uploaded evidence files will be permanently locked and cannot be edited or deleted to ensure arbitration integrity."
+      "evidenceLockedNotice": "* Uploaded evidence files will be permanently locked and cannot be edited or deleted to ensure arbitration integrity.",
+      "evidenceUploadError": "Failed to upload evidence file."
     },
     "detailSheet": {
       "loading": "Loading resolution details...",
@@ -4794,7 +4856,11 @@
       "reviewReasonRequired": "Please explain why you are requesting a final review.",
       "reviewAcceptSuccess": "You accepted the expert decision.",
       "reviewRejectSuccess": "Final review requested from the expert.",
-      "reviewError": "Failed to submit decision review."
+      "reviewError": "Failed to submit decision review.",
+      "maxEvidenceToast": "You can attach up to 5 evidence files.",
+      "evidenceUploadError": "Failed to upload evidence file.",
+      "uploadingFile": "Uploading...",
+      "chooseFile": "Choose file"
     },
     "listView": {
       "breadcrumbDashboard": "Dashboard",
@@ -4870,6 +4936,7 @@
       "manageDialogDesc": "Manage your saved payment cards, switch your default billing card, or remove obsolete cards.",
       "removeDialogTitle": "Remove Payment Method",
       "removeDialogDesc": "Are you sure you want to remove your {brand} card ending in {last4}? This action cannot be undone.",
+      "removing": "Removing...",
       "removeConfirm": "Remove Card",
       "cancel": "Cancel",
       "defaultUpdatedSuccess": "Default payment method updated successfully.",

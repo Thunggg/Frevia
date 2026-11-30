@@ -1,5 +1,5 @@
 % =============================================================================
-% PART B - MODULE 33: DISPUTE RESOLUTION & EXPERT ARBITRATION (UC-33.01 - 33.10)
+% PART B - MODULE 33: DISPUTE RESOLUTION & EXPERT ARBITRATION (UC-35.01 - 35.10)
 % In Charge: Vo Nhut Tin (CE180619)
 % =============================================================================
 
@@ -9,7 +9,7 @@
 The Dispute Resolution \& Expert Arbitration module provides a structured two-tier conflict resolution framework protecting escrow funds whenever Client and Freelancer disagree on deliverable quality, scope changes, or delays: \textbf{Step 1 (Mutual Resolution within 48 hours)} and \textbf{Step 2 (Escalated Binding Arbitration by a Domain Expert)}.
 
 % -----------------------------------------------------------------------------
-\subsubsection{M33.01 -- Open Formal Dispute (UC-33.01)}
+\subsubsection{M33.01 -- Open Formal Dispute (UC-35.01)}
 
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{Screen Name \& Route Path:} Resolution Center Open Dispute Drawer -- \texttt{/[role]/\allowbreak{}contracts/\allowbreak{}[slug]/\allowbreak{}milestones/\allowbreak{}[milestoneId]}.
@@ -36,7 +36,7 @@ The Dispute Resolution \& Expert Arbitration module provides a structured two-ti
 
 % -----------------------------------------------------------------------------
 \newpage
-\subsubsection{M33.02 -- View Disputes List (UC-33.02)}
+\subsubsection{M33.02 -- View Disputes List (UC-35.02)}
 
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{Screen Name \& Route Path:} Disputes \& Arbitration Center -- \texttt{/client/\allowbreak{}disputes} or \texttt{/freelancer/\allowbreak{}disputes}.
@@ -62,7 +62,7 @@ The Dispute Resolution \& Expert Arbitration module provides a structured two-ti
 
 % -----------------------------------------------------------------------------
 \newpage
-\subsubsection{M33.03 -- View Dispute Case Details (UC-33.03)}
+\subsubsection{M33.03 -- View Dispute Case Details (UC-35.03)}
 
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{Screen Name \& Route Path:} Resolution Detail Drawer -- \texttt{/[role]/\allowbreak{}disputes}.
@@ -88,7 +88,7 @@ The Dispute Resolution \& Expert Arbitration module provides a structured two-ti
 
 % -----------------------------------------------------------------------------
 \newpage
-\subsubsection{M33.04 -- View Dispute by Milestone (UC-33.04)}
+\subsubsection{M33.04 -- View Dispute by Milestone (UC-35.04)}
 
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{Screen Name \& Route Path:} Milestone Detail Dispute Lock View -- \texttt{/[role]/\allowbreak{}contracts/\allowbreak{}[slug]/\allowbreak{}milestones/\allowbreak{}[milestoneId]}.
@@ -113,7 +113,7 @@ The Dispute Resolution \& Expert Arbitration module provides a structured two-ti
 
 % -----------------------------------------------------------------------------
 \newpage
-\subsubsection{M33.05 -- Respond to Dispute Proposal (UC-33.05)}
+\subsubsection{M33.05 -- Respond to Dispute Proposal (UC-35.05)}
 
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{Screen Name \& Route Path:} Resolution Drawer (Respondent Action) -- \texttt{/[role]/\allowbreak{}contracts/\allowbreak{}[slug]/\allowbreak{}milestones/\allowbreak{}[milestoneId]} or \texttt{/[role]/\allowbreak{}disputes}.
@@ -128,8 +128,8 @@ The Dispute Resolution \& Expert Arbitration module provides a structured two-ti
 \Needspace{6\baselineskip}\paragraph{Step-by-Step User Guide:}
 \begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
   \item \rbadge{1} \textbf{Inspect Claim \& 48h Window:} Review the remaining response timer, proposed split amounts, and initiator's narrative.
-  \item \rbadge{2} \textbf{Enter Rebuttal / Decline Reason:} Choose \textbf{Accept Proposal} to settle immediately, or click \textbf{Decline} and enter a detailed rebuttal (minimum 5 characters) with optional counter-evidence.
-  \item \rbadge{3} \textbf{Click Confirm Decision:} Click \textbf{Confirm Decline} (or confirm acceptance) to transmit your formal response.
+  \item \rbadge{2} \textbf{Enter Decline Reason \& Evidence:} Choose \textbf{Accept Proposal} to settle immediately, or click \textbf{Decline}, enter a detailed rebuttal (minimum 5 characters), and click \textbf{Choose file} to attach up to 5 counter-evidence files.
+  \item \rbadge{3} \textbf{Click Confirm Decline:} Click the crimson \textbf{Confirm Decline} button to transmit your formal response.
 \end{enumerate}
 \Needspace{6\baselineskip}\paragraph{After You Submit (Result \& Troubleshooting):}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
@@ -139,7 +139,7 @@ The Dispute Resolution \& Expert Arbitration module provides a structured two-ti
 
 % -----------------------------------------------------------------------------
 \newpage
-\subsubsection{M33.06 -- Withdraw Dispute Request (UC-33.06)}
+\subsubsection{M33.06 -- Withdraw Dispute Request (UC-35.06)}
 
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{Screen Name \& Route Path:} Resolution Drawer (Initiator Action) -- \texttt{/[role]/\allowbreak{}disputes}.
@@ -164,7 +164,7 @@ The Dispute Resolution \& Expert Arbitration module provides a structured two-ti
 
 % -----------------------------------------------------------------------------
 \newpage
-\subsubsection{M33.07 -- Escalate Dispute to Expert (UC-33.07)}
+\subsubsection{M33.07 -- Escalate Dispute to Expert (UC-35.07)}
 
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{Screen Name \& Route Path:} Resolution Drawer (Escalation Trigger) -- \texttt{/[role]/\allowbreak{}disputes}.
@@ -173,12 +173,12 @@ The Dispute Resolution \& Expert Arbitration module provides a structured two-ti
 \end{itemize}
 \begin{figure}[H]\centering
   \includegraphics[width=0.90\textwidth]{images/disputes/m33_07_escalate_dispute_guide.png}
-  \caption{Escalating a declined Step 1 dispute to a Frevia Expert arbitrator}
+  \caption{Escalating an expired or declined Step 1 dispute to a Frevia Expert arbitrator}
   \label{fig:m33_07_escalate_dispute}
 \end{figure}
 \Needspace{6\baselineskip}\paragraph{Step-by-Step User Guide:}
 \begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
-  \item \rbadge{1} \textbf{Inspect Counterparty Decline Note:} Read the red \textit{Proposal Declined} box showing why the counterparty rejected the proposed split.
+  \item \rbadge{1} \textbf{Verify 48h Expiry \& Claim Summary:} Confirm that the 48-hour response window has expired (or that the counterparty declined the proposal) and review the proposed split and escrow summary.
   \item \rbadge{2} \textbf{Click Escalate to Expert:} Click the blue \textbf{Escalate to Expert} button to advance the case into Step 2 Expert Arbitration.
 \end{enumerate}
 \Needspace{6\baselineskip}\paragraph{After You Submit (Result \& Troubleshooting):}
@@ -189,7 +189,7 @@ The Dispute Resolution \& Expert Arbitration module provides a structured two-ti
 
 % -----------------------------------------------------------------------------
 \newpage
-\subsubsection{M33.08 -- View Expert Disputes Queue (UC-33.08)}
+\subsubsection{M33.08 -- View Expert Disputes Queue (UC-35.08)}
 
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{Screen Name \& Route Path:} Expert Dispute Arbitration Queue -- \texttt{/admin/\allowbreak{}disputes}.
@@ -215,7 +215,7 @@ The Dispute Resolution \& Expert Arbitration module provides a structured two-ti
 
 % -----------------------------------------------------------------------------
 \newpage
-\subsubsection{M33.09 -- View Expert Dispute Details (UC-33.09)}
+\subsubsection{M33.09 -- View Expert Dispute Details (UC-35.09)}
 
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{Screen Name \& Route Path:} Expert Arbitration Dossier -- \texttt{/admin/\allowbreak{}disputes/\allowbreak{}[id]}.
@@ -241,7 +241,7 @@ The Dispute Resolution \& Expert Arbitration module provides a structured two-ti
 
 % -----------------------------------------------------------------------------
 \newpage
-\subsubsection[M33.10 -- Expert Make Dispute Decision (UC-33.10)]{M33.10 -- Issue Binding Arbitration Decision (UC-33.10)}
+\subsubsection[M33.10 -- Expert Make Dispute Decision (UC-35.10)]{M33.10 -- Issue Binding Arbitration Decision (UC-35.10)}
 
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{Screen Name \& Route Path:} Expert Arbitration Workbench -- \texttt{/admin/\allowbreak{}disputes/\allowbreak{}[id]}.
@@ -255,10 +255,10 @@ The Dispute Resolution \& Expert Arbitration module provides a structured two-ti
 \end{figure}
 \Needspace{6\baselineskip}\paragraph{Step-by-Step User Guide:}
 \begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
-  \item \rbadge{1} \textbf{Cross-Check Claims, Submissions \& Chat:} Switch across \textbf{Claim \& Evidence}, \textbf{Submissions}, \textbf{Scope \& Contract}, and \textbf{Timeline \& Chat} tabs to validate facts.
-  \item \rbadge{2} \textbf{Allocate Freelancer / Client Split:} Select a quick preset (\textbf{100\% Freelancer}, \textbf{50/50 Split}, \textbf{100\% Client}) or enter exact USD amounts summing to the full milestone escrow.
-  \item \rbadge{3} \textbf{Write Binding Ruling Rationale:} Enter formal justification in \textit{Decision Reasoning} explaining why the split reflects evidence and contract terms.
-  \item \rbadge{4} \textbf{Click Issue Final Binding Decision:} Click the blue \textbf{Issue Final Binding Decision} button to settle funds immediately via Stripe and close the case.
+  \item \rbadge{1} \textbf{Review Claims \& Submissions:} Inspect the left dossier column covering \textit{Claim \& Counterparty Response}, \textit{Dispute Evidence}, and numbered \textit{Submissions} with revision feedback.
+  \item \rbadge{2} \textbf{Allocate Client / Freelancer Split:} Enter the USD allocation in \textit{Refund to Client (\$)} and \textit{Pay to Freelancer (\$)}; the paired input auto-balances to match the full milestone escrow.
+  \item \rbadge{3} \textbf{Write Binding Ruling Rationale:} Enter formal justification in \textit{Decision Reasoning *} explaining why the split reflects evidence and contract terms.
+  \item \rbadge{4} \textbf{Click Issue Final Binding Decision:} Click the black \textbf{Issue Final Binding Decision} button and confirm in the final prompt to settle funds via Stripe and close the case.
 \end{enumerate}
 \Needspace{6\baselineskip}\paragraph{After You Submit (Result \& Troubleshooting):}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]

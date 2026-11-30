@@ -586,7 +586,7 @@ Alternative Flows: & \multicolumn{3}{L{11.1cm}|}{
 
 Exceptions: & \multicolumn{3}{L{11.1cm}|}{
 \textbf{EX-01: Invalid Status for Cancellation} \newline
-1. If the contract is already completed, the system displays: ``Completed contracts cannot be canceled.'' \newline
+1. If the contract is already completed, or all milestones have already been completed and settled (with released payout), the system blocks cancellation and displays: ``Completed contracts cannot be canceled.'' / ``Contract cannot be cancelled after all milestones have been completed and settled.'' \newline
 2. The use case ends. \newline
 \textbf{EX-02: Missing Reason} \newline
 1. If the user submits without providing a cancellation reason, the system prompts: ``Please provide a cancellation reason.'' \newline
