@@ -4140,33 +4140,27 @@
       },
       "pricing": {
         "title": "Transparent service fees",
-        "badge": "Illustrative fees",
-        "caption": "Illustrative fees · Zero hidden listing charges",
+        "badge": "Frevia Fee Schedule",
+        "caption": "Free job posting · $0 refund fee if a contract hold is declined or expires",
         "popularChip": "POPULAR",
         "columns": {
-          "plan": "Plan",
+          "plan": "Role",
           "forWho": "For",
           "fee": "Service Fee",
-          "price": "Price"
+          "price": "Monthly Fee"
         },
         "rows": {
           "p0": {
             "plan": "Client",
             "forWho": "job posters",
-            "fee": "0%",
-            "price": "free"
+            "fee": "3% per contract",
+            "price": "$0 / month (free posting)"
           },
           "p1": {
             "plan": "Freelancer",
             "forWho": "service providers",
-            "fee": "10% upon completion",
+            "fee": "5% upon milestone release",
             "price": "$0 / month"
-          },
-          "p2": {
-            "plan": "Enterprise",
-            "forWho": "recurring hiring teams",
-            "fee": "custom",
-            "price": "contact us"
           }
         }
       },

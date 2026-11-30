@@ -4140,33 +4140,27 @@
       },
       "pricing": {
         "title": "Phí dịch vụ minh bạch",
-        "badge": "Mức phí minh họa",
-        "caption": "Mức phí minh họa · Không phát sinh phí ẩn khi đăng tin",
+        "badge": "Biểu phí Frevia",
+        "caption": "Đăng việc miễn phí · Hoàn tiền giữ thẻ 0đ nếu hợp đồng bị từ chối hoặc hết hạn",
         "popularChip": "PHỔ BIẾN",
         "columns": {
-          "plan": "Gói",
+          "plan": "Vai trò",
           "forWho": "Dành cho",
           "fee": "Phí dịch vụ",
-          "price": "Giá"
+          "price": "Phí duy trì"
         },
         "rows": {
           "p0": {
             "plan": "Khách hàng",
             "forWho": "người đăng việc",
-            "fee": "0%",
-            "price": "miễn phí"
+            "fee": "3% mỗi hợp đồng",
+            "price": "0đ / tháng (đăng tin miễn phí)"
           },
           "p1": {
             "plan": "Freelancer",
             "forWho": "người nhận việc",
-            "fee": "10% khi hoàn thành",
-            "price": "0đ mỗi tháng"
-          },
-          "p2": {
-            "plan": "Doanh nghiệp",
-            "forWho": "đội tuyển thường xuyên",
-            "fee": "thỏa thuận",
-            "price": "liên hệ"
+            "fee": "5% khi giải ngân cột mốc",
+            "price": "0đ / tháng"
           }
         }
       },

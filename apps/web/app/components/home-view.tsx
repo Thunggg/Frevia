@@ -20,9 +20,9 @@ import {
   Video,
 } from "lucide-react";
 import { BackToTop } from "./back-to-top";
+import { HomeBandStage } from "./home-band-stage";
 import { HomeBentoRail } from "./home-bento-rail";
 import { HomeJourneyStage } from "./home-journey-stage";
-import { BandContourCanvas } from "./home-stage-canvases";
 import { SplitWords } from "./split-words";
 import "./home-landing.css";
 
@@ -113,11 +113,9 @@ function getCategoryIcon(slug: string, name: string) {
   return Layers;
 }
 
-const CHAPTER_KEYS = ["c0", "c1", "c2"] as const;
 const PRICING_PLANS = [
   { key: "p0", featured: false },
   { key: "p1", featured: true },
-  { key: "p2", featured: false },
 ] as const;
 const PRINCIPLE_KEYS = ["p0", "p1", "p2"] as const;
 
@@ -188,6 +186,12 @@ export function HomeView({ categories = [] }: HomeViewProps) {
     const revealElement = (el: Element) => {
       el.classList.add("is-in");
       pendingReveal.delete(el);
+      if (el.hasAttribute("data-section-rev")) {
+        el.querySelectorAll("[data-rev], [data-split]").forEach((child) => {
+          child.classList.add("is-in");
+          pendingReveal.delete(child);
+        });
+      }
     };
 
     const sweepVisibleReveals = () => {
@@ -262,8 +266,6 @@ export function HomeView({ categories = [] }: HomeViewProps) {
         root.style.setProperty("--card-scale", "1");
         root.style.setProperty("--card-meter", "1");
         root.style.setProperty("--copy-x", "0px");
-        root.style.setProperty("--band-y", "0%");
-        root.style.setProperty("--band-scale", "1.055");
         return;
       }
 
@@ -324,10 +326,8 @@ export function HomeView({ categories = [] }: HomeViewProps) {
         }
       }
 
-      // Stage 5: Parallax Band
+      // Stage 5: Isometric Assembly Band
       const pBand = stageProgress(stageBandRef.current);
-      root.style.setProperty("--band-y", `${(-4 + 8 * pBand).toFixed(3)}%`);
-      root.style.setProperty("--band-scale", (1.1 - 0.045 * pBand).toFixed(4));
       const nextChapter = Math.min(2, Math.floor(pBand * 3));
       if (nextChapter !== chapterIndexRef.current) {
         chapterIndexRef.current = nextChapter;
@@ -516,53 +516,12 @@ export function HomeView({ categories = [] }: HomeViewProps) {
         {/* ── Stage 4: Project Journey Timeline ── */}
         <HomeJourneyStage stageRef={stageJourneyRef} phase={journeyPhase} />
 
-        {/* ── Stage 5: Parallax Contour Band & 3 Chapters ── */}
-        <section
-          ref={stageBandRef}
-          className="stage stage-band"
-          id="tim-viec"
-          aria-label={tLanding("band.title")}
-        >
-          <div className="stage-sticky band-sticky">
-            <div className="band-canvas-wrap" aria-hidden="true">
-              <BandContourCanvas stageRef={stageBandRef} prefersReduced={prefersReduced} />
-            </div>
-
-            <div className="band-content">
-              <h2
-                className="display-head band-title"
-                data-split
-                aria-label={tLanding("band.title")}
-              >
-                <SplitWords text={tLanding("band.title")} />
-              </h2>
-
-              <div className="chapters-grid">
-                {CHAPTER_KEYS.map((key, idx) => (
-                  <div
-                    key={key}
-                    data-rev
-                    style={{ "--d": `${40 + idx * 70}ms` } as React.CSSProperties}
-                  >
-                    <article
-                      className={`chapter-card ${idx === chapterIndex ? "is-active" : ""}`}
-                    >
-                      <span className="chapter-card__idx">
-                        {tLanding(`band.chapters.${key}.idx`)}
-                      </span>
-                      <h3 className="chapter-card__title">
-                        {tLanding(`band.chapters.${key}.title`)}
-                      </h3>
-                      <p className="chapter-card__desc">
-                        {tLanding(`band.chapters.${key}.desc`)}
-                      </p>
-                    </article>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* ── Stage 5: Isometric CAD Exploded Assembly & 3 Chapters ── */}
+        <HomeBandStage
+          stageRef={stageBandRef}
+          activeIndex={chapterIndex}
+          prefersReduced={prefersReduced}
+        />
 
         {/* ── Top 8 Job Categories (from Database) ── */}
         <section
@@ -745,12 +704,14 @@ export function HomeView({ categories = [] }: HomeViewProps) {
 
             <div className="faq-list">
               {faqItems.map((item, idx) => (
-                <details className="faq-item" key={item.q} open={idx === 0}>
-                  <summary
-                    className="faq-summary"
-                    data-rev
-                    style={{ "--d": `${40 + idx * 45}ms` } as React.CSSProperties}
-                  >
+                <details
+                  className="faq-item"
+                  key={item.q}
+                  open={idx === 0}
+                  data-rev
+                  style={{ "--d": `${40 + idx * 45}ms` } as React.CSSProperties}
+                >
+                  <summary className="faq-summary">
                     <span>{item.q}</span>
                     <span className="faq-icon" aria-hidden="true">
                       <svg width="14" height="14" viewBox="0 0 14 14" fill="none">

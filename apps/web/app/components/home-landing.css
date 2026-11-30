@@ -25,7 +25,8 @@
 
   --lp-bar-default: rgba(9, 10, 12, 0.14);
   --lp-bar-track: rgba(9, 10, 12, 0.06);
-  --lp-canvas-contour: rgba(9, 10, 12, 0.14);
+  --lp-grid-line: rgba(9, 10, 12, 0.055);
+  --lp-cad-muted: rgba(9, 10, 12, 0.28);
 
   --lp-font-sans: "Inter", var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --lp-font-num: "Geist", "Inter", var(--font-geist-sans), sans-serif;
@@ -51,9 +52,6 @@
   --card-scale: 1;
   --card-meter: 0;
   --copy-x: 0px;
-
-  --band-y: -4%;
-  --band-scale: 1.1;
 }
 
 .dark {
@@ -79,7 +77,8 @@
 
   --lp-bar-default: rgba(240, 242, 245, 0.18);
   --lp-bar-track: rgba(240, 242, 245, 0.06);
-  --lp-canvas-contour: rgba(240, 242, 245, 0.14);
+  --lp-grid-line: rgba(255, 255, 255, 0.05);
+  --lp-cad-muted: rgba(255, 255, 255, 0.24);
 }
 
 .frevia-landing {
@@ -1099,7 +1098,7 @@
 }
 
 /* ============================================================================
-   STAGE 5: PARALLAX BAND (260svh) — 22 CONTOURS + 3 CHAPTERS
+   STAGE 5: ISOMETRIC CAD EXPLODED ASSEMBLY + 3 CHAPTERS (260svh)
    ============================================================================ */
 .stage-band {
   height: 260svh;
@@ -1107,25 +1106,194 @@
 }
 
 .band-sticky {
+  top: var(--lp-header-h);
+  height: calc(100svh - var(--lp-header-h));
+  min-height: 560px;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: 84px var(--lp-gutter) 52px;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 28px var(--lp-gutter) 44px;
 }
 
-.band-canvas-wrap {
-  position: absolute;
-  inset: -6% 0;
-  transform: translate3d(0, var(--band-y), 0) scale(var(--band-scale));
-  transform-origin: center center;
-  pointer-events: none;
+.cad-showcase {
+  --cad-px: 0px;
+  --cad-py: 0px;
+  --cad-rx: 0deg;
+  --cad-ry: 0deg;
+  position: relative;
+  width: 100%;
+  height: 34svh;
+  min-height: 250px;
+  background-color: var(--lp-surface);
+  border-top: 1px solid var(--lp-ring);
+  border-bottom: 1px solid var(--lp-ring);
+  background-image:
+    linear-gradient(to right, var(--lp-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--lp-grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.cad-stage-inner {
+  width: 100%;
+  max-width: 1120px;
+  padding: 0 24px;
+  transform: perspective(900px) translate3d(var(--cad-px), var(--cad-py), 0)
+    rotateX(var(--cad-rx)) rotateY(var(--cad-ry));
+  transition: transform 0.35s var(--lp-ease);
   will-change: transform;
 }
 
-.band-canvas {
+.cad-clusters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr) 56px minmax(0, 1fr);
+  align-items: center;
   width: 100%;
-  height: 100%;
-  display: block;
+}
+
+.cad-connector {
+  width: 100%;
+  height: 1px;
+  border-top: 1px dashed var(--lp-cad-muted);
+}
+
+.cad-cluster {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 184px;
+}
+
+.cad-glow {
+  position: absolute;
+  width: 220px;
+  height: 170px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at center, var(--lp-accent-glow) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.45s var(--lp-ease);
+  pointer-events: none;
+}
+
+.cad-cluster.is-active .cad-glow {
+  opacity: 1;
+}
+
+.cad-svg {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 196px;
+  height: 132px;
+  overflow: visible;
+}
+
+.cad-stroke {
+  stroke: var(--lp-cad-muted);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  transition: stroke 0.45s var(--lp-ease), stroke-width 0.45s var(--lp-ease);
+}
+
+.cad-stroke-muted {
+  stroke: var(--lp-cad-muted);
+  stroke-width: 1;
+  opacity: 0.65;
+}
+
+.cad-fill-plane {
+  fill: var(--lp-surface);
+  fill-opacity: 0.9;
+}
+
+.cad-node {
+  fill: var(--lp-cad-muted);
+  transition: fill 0.45s var(--lp-ease);
+}
+
+.cad-cluster.is-active .cad-stroke {
+  stroke: var(--lp-accent);
+  stroke-width: 1.55;
+}
+
+.cad-cluster.is-active .cad-node {
+  fill: var(--lp-accent);
+}
+
+.cad-cluster.is-active .cad-node--pass {
+  fill: var(--lp-green);
+}
+
+/* Exploded -> Assembled transitions */
+.cad-layer {
+  transition: transform 0.6s var(--lp-ease);
+  will-change: transform;
+}
+
+.cad-layer--c1 {
+  transform: translate3d(0, -8px, 0);
+}
+
+.cad-layer--c2-top {
+  transform: translate3d(0, -10px, 0);
+}
+
+.cad-layer--c2-bot {
+  transform: translate3d(0, 10px, 0);
+}
+
+.cad-layer--c2-vec {
+  transform: translate3d(0, 0, 0);
+}
+
+.cad-layer--c3-top {
+  transform: translate3d(0, -14px, 0);
+}
+
+.cad-layer--c3-mid {
+  transform: translate3d(0, -3px, 0);
+}
+
+.cad-layer--c3-base {
+  transform: translate3d(0, 9px, 0);
+}
+
+.cad-cluster.is-active .cad-layer {
+  transform: translate3d(0, 0, 0);
+}
+
+.cad-badge {
+  position: relative;
+  z-index: 2;
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 0;
+  border: 1px solid var(--lp-accent);
+  background-color: var(--lp-surface-alt);
+  color: var(--lp-fg);
+  font-family: var(--lp-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cad-badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 100px;
+  background-color: var(--lp-green);
+  flex-shrink: 0;
 }
 
 .band-content {
@@ -1133,36 +1301,58 @@
   z-index: 3;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 24px;
+}
+
+.band-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
 }
 
 .band-title {
-  font-size: clamp(30px, 4.4vw, 56px);
-  letter-spacing: -1.6px;
+  font-size: clamp(28px, 4vw, 50px);
+  letter-spacing: -1.5px;
   max-width: 18ch;
+}
+
+.band-counter {
+  color: var(--lp-accent);
 }
 
 .chapters-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: 18px;
 }
 
 .chapter-card {
-  border-top: 1px solid var(--lp-ring);
-  padding-top: 16px;
-  opacity: 0.3;
-  transition: opacity 0.4s var(--lp-ease-stage), border-color 0.4s var(--lp-ease-stage);
+  height: 100%;
+  border: 1px solid var(--lp-ring);
+  background-color: var(--lp-surface-alt);
+  border-radius: 0;
+  padding: 20px;
+  opacity: 1;
+  transition: border-color 0.35s var(--lp-ease-stage), background-color 0.35s var(--lp-ease-stage);
 }
 
 .chapter-card.is-active {
-  opacity: 1;
-  border-top-color: var(--lp-accent);
+  border-color: var(--lp-accent);
+}
+
+.chapter-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 24px;
+  margin-bottom: 10px;
 }
 
 .chapter-card__idx {
   display: block;
-  margin-bottom: 8px;
   font-family: var(--lp-font-mono);
   font-size: 12px;
   letter-spacing: 0.08em;
@@ -1174,11 +1364,16 @@
   color: var(--lp-accent);
 }
 
+.chapter-card__chip {
+  padding: 3px 8px;
+  font-size: 10px;
+}
+
 .chapter-card__title {
   font-family: var(--lp-font-sans);
   font-variation-settings: "opsz" 32;
   font-weight: 500;
-  font-size: 22px;
+  font-size: 21px;
   letter-spacing: -0.5px;
   line-height: 1.25;
   color: var(--lp-fg);
@@ -1186,8 +1381,8 @@
 }
 
 .chapter-card__desc {
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: 14px;
+  line-height: 1.55;
   color: var(--lp-fg-sub);
 }
 
@@ -1685,7 +1880,47 @@
   }
 
   .band-sticky {
-    padding: 76px var(--lp-gutter) 26px;
+    top: 0;
+    height: auto;
+    min-height: auto;
+    padding: 28px var(--lp-gutter) 36px;
+    gap: 20px;
+  }
+
+  .stage-band {
+    height: auto;
+  }
+
+  .band-sticky {
+    position: relative;
+    overflow: visible;
+  }
+
+  .cad-showcase {
+    height: auto;
+    min-height: 220px;
+    padding: 18px 0;
+  }
+
+  .cad-stage-inner {
+    padding: 0 12px;
+  }
+
+  .cad-clusters {
+    grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1fr) 16px minmax(0, 1fr);
+  }
+
+  .cad-cluster {
+    min-height: 138px;
+  }
+
+  .cad-svg {
+    height: 92px;
+  }
+
+  .cad-badge {
+    font-size: 9px;
+    padding: 3px 6px;
   }
 
   .band-content {
@@ -1702,7 +1937,7 @@
   }
 
   .chapter-card {
-    padding-top: 10px;
+    padding: 14px;
   }
 
   .chapter-card__idx {
@@ -1875,12 +2110,16 @@
   }
 
   .band-sticky {
+    top: 0 !important;
+    height: auto !important;
     min-height: 66svh;
-    overflow: hidden !important;
+    overflow: visible !important;
   }
 
-  .band-canvas-wrap {
+  .cad-stage-inner,
+  .cad-layer {
     transform: none !important;
+    transition: none !important;
   }
 
   .chapter-card {
