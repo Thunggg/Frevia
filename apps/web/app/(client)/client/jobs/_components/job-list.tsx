@@ -35,6 +35,7 @@ import {
   AlertDialogTitle,
 } from "@repo/ui/components/shadcn/alert-dialog";
 import { Button } from "@repo/ui/components/shadcn/button";
+import { Skeleton } from "@repo/ui/components/shadcn/skeleton";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -74,6 +75,53 @@ type TabFilterType =
   | "CLOSED"
   | "EXPIRED"
   | "DRAFT";
+
+function JobCardSkeletonList() {
+  return (
+    <>
+      {Array.from({ length: 3 }).map((_, index) => (
+        <div
+          key={index}
+          className="rounded-xl border border-border bg-card p-5 space-y-3"
+        >
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <Skeleton className="h-4 w-20" />
+              <Skeleton className="h-4 w-16" />
+              <Skeleton className="h-4 w-24" />
+            </div>
+            <div className="flex items-center gap-1">
+              <Skeleton className="size-8 rounded-lg" />
+              <Skeleton className="size-8 rounded-lg" />
+            </div>
+          </div>
+
+          <Skeleton className="h-5 w-2/3" />
+
+          <div className="flex items-center gap-3">
+            <Skeleton className="h-4 w-28" />
+            <Skeleton className="h-4 w-24" />
+            <Skeleton className="h-4 w-28" />
+          </div>
+
+          <div className="space-y-1.5">
+            <Skeleton className="h-3.5 w-full" />
+            <Skeleton className="h-3.5 w-4/5" />
+          </div>
+
+          <div className="flex items-center justify-between gap-3 pt-2 border-t border-border">
+            <div className="flex items-center gap-1.5">
+              <Skeleton className="h-5 w-16 rounded-md" />
+              <Skeleton className="h-5 w-20 rounded-md" />
+              <Skeleton className="h-5 w-14 rounded-md" />
+            </div>
+            <Skeleton className="h-8 w-24 rounded-lg" />
+          </div>
+        </div>
+      ))}
+    </>
+  );
+}
 
 export function JobList({
   initialJobs,
@@ -201,6 +249,8 @@ export function JobList({
   }, [debouncedSearch, activeTab, router]);
 
   const handleTabChange = (tab: TabFilterType) => {
+    if (tab === activeTab) return;
+    setIsSearching(true);
     setActiveTab(tab);
     const params = new URLSearchParams(searchParams.toString());
     if (tab === "ALL") {
@@ -317,6 +367,7 @@ export function JobList({
   const handleClearSearch = () => {
     setSearchQuery("");
     setDebouncedSearch("");
+    setIsSearching(true);
     const params = new URLSearchParams(searchParams.toString());
     params.delete("search");
     params.delete("page");
@@ -334,6 +385,9 @@ export function JobList({
             setJobs(res.data.data);
             if (res.data.pagination) setPaginationState(res.data.pagination);
           }
+        })
+        .finally(() => {
+          setIsSearching(false);
         });
     }
   };
@@ -664,12 +718,9 @@ export function JobList({
         </div>
 
         {/* ── Job Cards List ── */}
-        <div className="mt-5 space-y-3">
-          {isBusy && jobs.length === 0 ? (
-            <div className="rounded-xl border border-border bg-card py-14 text-center text-muted-foreground">
-              <Loader2 className="size-6 mx-auto mb-2.5 animate-spin text-muted-foreground" />
-              <p className="text-xs text-muted-foreground">{t("searching")}</p>
-            </div>
+        <div className="mt-5 space-y-3" aria-busy={isBusy}>
+          {isBusy ? (
+            <JobCardSkeletonList />
           ) : filteredJobs.length === 0 ? (
             <div className="rounded-xl border border-border bg-card py-14 text-center text-muted-foreground">
               <Briefcase className="size-10 mx-auto mb-3 text-muted-foreground/40" />
