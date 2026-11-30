@@ -88,7 +88,17 @@
     "detailIp": "Địa chỉ IP",
     "detailCreated": "Ngày tạo",
     "detailExpires": "Hết hạn",
-    "viewAria": "Xem phiên {id}"
+    "viewAria": "Xem phiên {id}",
+    "currentCannotRevoke": "Không thể thu hồi phiên hiện tại",
+    "selectMode": "Chọn",
+    "selectAll": "Chọn tất cả",
+    "deselectAll": "Bỏ chọn tất cả",
+    "selectedCount": "Đã chọn {count}",
+    "revokeSelected": "Thu hồi ({count})",
+    "revokeSelectedTitle": "Thu hồi các phiên đã chọn?",
+    "revokeSelectedDescription": "{count} thiết bị đã chọn sẽ bị đăng xuất ngay lập tức và phải đăng nhập lại.",
+    "revokedMany": "Đã thu hồi {count} phiên đăng nhập.",
+    "selectSessionAria": "Chọn phiên đăng nhập"
   },
   "adminNav": {
     "brand": "Frevia Admin",

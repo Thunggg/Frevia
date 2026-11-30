@@ -8,8 +8,11 @@ import {
   ArrowDown,
   ArrowUp,
   ArrowUpDown,
+  CheckCircle,
+  Loader2,
   MonitorSmartphone,
   Search,
+  ShieldOff,
   X,
 } from "@/components/icons";
 
@@ -17,10 +20,22 @@ import { Footer } from "@/components/footer";
 import type { HeaderProps } from "@/components/header";
 import { Header } from "@/components/header";
 import { useActionPermission } from "@/hooks/use-action-permission";
-import { useSessions } from "@/hooks/use-session";
+import { useRevokeSessions, useSessions } from "@/hooks/use-session";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@repo/ui/components/shadcn/alert-dialog";
 import { Badge } from "@repo/ui/components/shadcn/badge";
 import { Button } from "@repo/ui/components/shadcn/button";
+import { Checkbox } from "@repo/ui/components/shadcn/checkbox";
 import { Input } from "@repo/ui/components/shadcn/input";
+import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
 import {
   Pagination,
   PaginationContent,
@@ -132,7 +147,11 @@ export function MySessionsContent({
 
   const [searchInput, setSearchInput] = useState(searchParam);
   const [detailSessionId, setDetailSessionId] = useState<number | null>(null);
+  const [isSelecting, setIsSelecting] = useState(false);
+  const [selectedIds, setSelectedIds] = useState<number[]>([]);
+  const [confirmBulkRevokeOpen, setConfirmBulkRevokeOpen] = useState(false);
   const detailOpen = detailSessionId !== null;
+  const revokeSessions = useRevokeSessions();
 
   useEffect(() => {
     setSearchInput(searchParam);
@@ -170,6 +189,67 @@ export function MySessionsContent({
   const sessions = (data?.sessions ?? []).filter(
     (session) => !isExpired(session.expiresAt),
   );
+  const revocableIds = sessions
+    .filter((session) => !session.isCurrent && !isExpired(session.expiresAt))
+    .map((session) => session.id);
+  const selectedRevocableIds = revocableIds.filter((id) =>
+    selectedIds.includes(id),
+  );
+  const allRevocableSelected =
+    revocableIds.length > 0 &&
+    selectedRevocableIds.length === revocableIds.length;
+  const someRevocableSelected =
+    selectedRevocableIds.length > 0 && !allRevocableSelected;
+
+  const exitSelectionMode = () => {
+    setIsSelecting(false);
+    setSelectedIds([]);
+    setConfirmBulkRevokeOpen(false);
+  };
+
+  const toggleSelectId = (id: number) => {
+    if (!revocableIds.includes(id)) return;
+    setSelectedIds((current) =>
+      current.includes(id)
+        ? current.filter((item) => item !== id)
+        : [...current, id],
+    );
+  };
+
+  const toggleSelectAll = () => {
+    if (allRevocableSelected) {
+      setSelectedIds((current) =>
+        current.filter((id) => !revocableIds.includes(id)),
+      );
+      return;
+    }
+    setSelectedIds((current) =>
+      Array.from(new Set([...current, ...revocableIds])),
+    );
+  };
+
+  const handleBulkRevoke = () => {
+    if (selectedRevocableIds.length === 0) return;
+    revokeSessions.mutate(selectedRevocableIds, {
+      onSuccess: ({ revokedCount, failedCount, revokedIds }) => {
+        if (detailSessionId !== null && revokedIds.includes(detailSessionId)) {
+          setDetailSessionId(null);
+        }
+        if (failedCount > 0) {
+          toastError({ message: t("revokeFailed") });
+        } else {
+          toastSuccess({
+            message: t("revokedMany", { count: revokedCount }),
+          });
+        }
+        exitSelectionMode();
+      },
+      onError: () => {
+        toastError({ message: t("revokeFailed") });
+        setConfirmBulkRevokeOpen(false);
+      },
+    });
+  };
   const pagination = data?.pagination ?? {
     page: 1,
     limit: PAGE_SIZE,
@@ -229,44 +309,112 @@ export function MySessionsContent({
   };
 
   const searchForm = (
-    <form
-      className="mb-6 flex max-w-md items-center gap-2"
-      onSubmit={(event) => {
-        event.preventDefault();
-        applySearch();
-      }}
-    >
-      <div className="relative flex-1">
-        <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-        <Input
-          value={searchInput}
-          onChange={(event) => setSearchInput(event.target.value)}
-          placeholder={t("searchPlaceholder")}
-          className="h-10 rounded-xl border-border bg-card pl-10 pr-9 shadow-xs focus-visible:border-[#0069D3] focus-visible:ring-[#0069D3]/20"
-        />
-        {searchInput ? (
-          <button
-            type="button"
-            onClick={() => {
-              setSearchInput("");
-              if (searchParam) {
-                updateParams({ search: null, page: "1" });
-              }
-            }}
-            aria-label={t("clearSearch")}
-            className="absolute right-2.5 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground cursor-pointer"
-          >
-            <X className="size-3.5" />
-          </button>
-        ) : null}
-      </div>
-      <Button
-        type="submit"
-        className="h-10 shrink-0 rounded-full bg-[#0069D3] px-5 text-xs font-semibold text-white shadow-xs transition-all hover:bg-[#005bb8] active:scale-[0.98] sm:text-sm cursor-pointer"
+    <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+      <form
+        className="flex w-full max-w-md items-center gap-2"
+        onSubmit={(event) => {
+          event.preventDefault();
+          applySearch();
+        }}
       >
-        {t("search")}
-      </Button>
-    </form>
+        <div className="relative flex-1">
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            value={searchInput}
+            onChange={(event) => setSearchInput(event.target.value)}
+            placeholder={t("searchPlaceholder")}
+            className="h-10 rounded-xl border-border bg-card pl-10 pr-9 shadow-xs focus-visible:border-[#0069D3] focus-visible:ring-[#0069D3]/20"
+          />
+          {searchInput ? (
+            <button
+              type="button"
+              onClick={() => {
+                setSearchInput("");
+                if (searchParam) {
+                  updateParams({ search: null, page: "1" });
+                }
+              }}
+              aria-label={t("clearSearch")}
+              className="absolute right-2.5 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground cursor-pointer"
+            >
+              <X className="size-3.5" />
+            </button>
+          ) : null}
+        </div>
+        <Button
+          type="submit"
+          className="h-10 shrink-0 rounded-full bg-[#0069D3] px-5 text-xs font-semibold text-white shadow-xs transition-all hover:bg-[#005bb8] active:scale-[0.98] sm:text-sm cursor-pointer"
+        >
+          {t("search")}
+        </Button>
+      </form>
+
+      {canRevokeSession && !isLoading && revocableIds.length > 0 ? (
+        isSelecting ? (
+          <div className="flex flex-wrap items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 shadow-xs">
+            <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-foreground select-none sm:text-sm">
+              <Checkbox
+                checked={
+                  allRevocableSelected
+                    ? true
+                    : someRevocableSelected
+                      ? "indeterminate"
+                      : false
+                }
+                onCheckedChange={toggleSelectAll}
+              />
+              <span>
+                {allRevocableSelected ? t("deselectAll") : t("selectAll")}
+              </span>
+            </label>
+
+            <span className="text-xs text-muted-foreground">
+              {t("selectedCount", { count: selectedRevocableIds.length })}
+            </span>
+
+            <Button
+              type="button"
+              variant="destructive"
+              size="sm"
+              disabled={
+                selectedRevocableIds.length === 0 || revokeSessions.isPending
+              }
+              onClick={() => setConfirmBulkRevokeOpen(true)}
+              className="h-7 rounded-full px-3 text-xs font-semibold cursor-pointer"
+            >
+              <ShieldOff className="size-3.5" />
+              <span>
+                {t("revokeSelected", { count: selectedRevocableIds.length })}
+              </span>
+            </Button>
+
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              disabled={revokeSessions.isPending}
+              onClick={exitSelectionMode}
+              className="h-7 rounded-full px-2.5 text-xs font-medium text-muted-foreground hover:text-foreground cursor-pointer"
+            >
+              {tCommon("cancel")}
+            </Button>
+          </div>
+        ) : (
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => {
+              setIsSelecting(true);
+              setSelectedIds([]);
+            }}
+            className="h-9 shrink-0 rounded-full border-border bg-card px-4 text-xs font-semibold text-foreground shadow-xs transition-all hover:border-[#0069D3]/40 hover:bg-[#0069D3]/5 hover:text-[#0069D3] active:scale-[0.98] dark:hover:text-blue-300 sm:text-sm cursor-pointer"
+          >
+            <CheckCircle className="size-4 text-[#0069D3] dark:text-blue-400" />
+            <span>{t("selectMode")}</span>
+          </Button>
+        )
+      ) : null}
+    </div>
   );
 
   const sessionListContent =
@@ -325,6 +473,25 @@ export function MySessionsContent({
               <Table>
                 <TableHeader>
                   <TableRow className="bg-muted/40 hover:bg-muted/40">
+                    {isSelecting ? (
+                      <TableHead className="w-11 pl-4">
+                        <Checkbox
+                          checked={
+                            allRevocableSelected
+                              ? true
+                              : someRevocableSelected
+                                ? "indeterminate"
+                                : false
+                          }
+                          onCheckedChange={toggleSelectAll}
+                          aria-label={
+                            allRevocableSelected
+                              ? t("deselectAll")
+                              : t("selectAll")
+                          }
+                        />
+                      </TableHead>
+                    ) : null}
                     <SortableHead column="id">
                       {t("colDevice")}
                     </SortableHead>
@@ -344,15 +511,54 @@ export function MySessionsContent({
                 <TableBody>
                   {sessions.map((session) => {
                     const expired = isExpired(session.expiresAt);
+                    const canSelectRow = !session.isCurrent && !expired;
+                    const isSelected =
+                      canSelectRow && selectedIds.includes(session.id);
+
                     return (
                       <TableRow
                         key={session.id}
-                        className={
-                          session.isCurrent
-                            ? "bg-[#0069D3]/[0.03] hover:bg-[#0069D3]/[0.06] dark:bg-[#0069D3]/[0.08] dark:hover:bg-[#0069D3]/[0.12]"
-                            : "hover:bg-muted/40"
-                        }
+                        onClick={() => {
+                          if (isSelecting && canSelectRow) {
+                            toggleSelectId(session.id);
+                          }
+                        }}
+                        className={`${
+                          isSelecting && canSelectRow ? "cursor-pointer " : ""
+                        }${
+                          isSelected
+                            ? "bg-[#0069D3]/[0.07] hover:bg-[#0069D3]/[0.1] dark:bg-[#0069D3]/[0.16]"
+                            : session.isCurrent
+                              ? "bg-[#0069D3]/[0.03] hover:bg-[#0069D3]/[0.06] dark:bg-[#0069D3]/[0.08] dark:hover:bg-[#0069D3]/[0.12]"
+                              : "hover:bg-muted/40"
+                        }`}
                       >
+                        {isSelecting ? (
+                          <TableCell
+                            className="w-11 pl-4 py-4"
+                            onClick={(event) => event.stopPropagation()}
+                          >
+                            <Checkbox
+                              checked={isSelected}
+                              disabled={!canSelectRow}
+                              title={
+                                session.isCurrent
+                                  ? t("currentCannotRevoke")
+                                  : expired
+                                    ? t("expiredCannotRevoke")
+                                    : undefined
+                              }
+                              aria-label={
+                                session.isCurrent
+                                  ? t("currentCannotRevoke")
+                                  : t("selectSessionAria")
+                              }
+                              onCheckedChange={() =>
+                                toggleSelectId(session.id)
+                              }
+                            />
+                          </TableCell>
+                        ) : null}
                         <TableCell className="min-w-52 py-4">
                           <div className="flex items-center gap-3">
                             <div
@@ -402,7 +608,10 @@ export function MySessionsContent({
                         <TableCell className="whitespace-nowrap py-4 text-sm text-muted-foreground">
                           {formatDate(session.expiresAt)}
                         </TableCell>
-                        <TableCell className="py-4 text-right">
+                        <TableCell
+                          className="py-4 text-right"
+                          onClick={(event) => event.stopPropagation()}
+                        >
                           <div className="inline-flex items-center justify-end gap-1">
                             {canViewSessionDetail && (
                               <ViewSessionButton
@@ -440,6 +649,52 @@ export function MySessionsContent({
               if (!open) setDetailSessionId(null);
             }}
           />
+
+          <AlertDialog
+            open={confirmBulkRevokeOpen}
+            onOpenChange={(open) => {
+              if (!revokeSessions.isPending) {
+                setConfirmBulkRevokeOpen(open);
+              }
+            }}
+          >
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>
+                  {t("revokeSelectedTitle")}
+                </AlertDialogTitle>
+                <AlertDialogDescription>
+                  {t("revokeSelectedDescription", {
+                    count: selectedRevocableIds.length,
+                  })}
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel disabled={revokeSessions.isPending}>
+                  {t("cancel")}
+                </AlertDialogCancel>
+                <AlertDialogAction
+                  className="bg-destructive text-white hover:bg-destructive/90"
+                  disabled={revokeSessions.isPending}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    handleBulkRevoke();
+                  }}
+                >
+                  {revokeSessions.isPending ? (
+                    <Loader2 className="size-4 animate-spin" />
+                  ) : (
+                    <ShieldOff className="size-4" />
+                  )}
+                  <span>
+                    {t("revokeSelected", {
+                      count: selectedRevocableIds.length,
+                    })}
+                  </span>
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
 
           {pagination.totalPages > 1 ? (
             <div className="mt-8 flex flex-col items-center justify-between gap-4 sm:flex-row">

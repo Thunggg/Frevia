@@ -81,7 +81,7 @@ Guests open \texttt{/register}, enter credentials, choose an initial role (\text
 \wffig[0.85]{images/auth/m02_01_register.png}{Account registration screen with email OTP verification and role selection}{fig:wf_auth_register}
 
 \wfstep{Step 2: Sign In and Audit Active Device Sessions}
-Registered users authenticate at \texttt{/login} (Figure~\ref{fig:wf_auth_login}) and inspect active device sessions with IP/user-agent telemetry to remotely revoke unauthorized logins (Figure~\ref{fig:wf_auth_sessions}).
+Registered users authenticate at \texttt{/login} (Figure~\ref{fig:wf_auth_login}) and inspect active device sessions with IP/user-agent telemetry to remotely revoke single or multiple unauthorized sessions while protecting the current active session (Figure~\ref{fig:wf_auth_sessions}).
 
 \wffig[0.85]{images/auth/m02_02_login.png}{Sign-in screen supporting email/password credentials and Google OAuth 2.0}{fig:wf_auth_login}
 

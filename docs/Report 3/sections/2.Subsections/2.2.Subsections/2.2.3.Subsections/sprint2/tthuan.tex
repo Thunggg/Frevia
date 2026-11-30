@@ -365,7 +365,11 @@ Alternative Flows: & \multicolumn{3}{L{11.1cm}|}{\textbf{A.2 Revoke Current Acti
 & \multicolumn{3}{L{11.1cm}|}{\textbf{A.4 User Cancels Revocation} \newline
 1. User clicks ``Cancel'' in confirmation dialog. \newline
 2. Dialog closes without sending deletion request. \newline
-3. The use case ends.} \\ \hline
+3. The use case ends.} \\ \arrayrulecolor{white}\cline{2-4}\arrayrulecolor{black}
+& \multicolumn{3}{L{11.1cm}|}{\textbf{A.5 Batch Revoke Multiple Remote Sessions} \newline
+1. User clicks ``Select'' on \texttt{/sessions} to choose multiple non-current active sessions (or ``Select all''; the current session and expired sessions remain unselectable). \newline
+2. User clicks ``Revoke (N)'' and confirms in the bulk confirmation dialog. \newline
+3. Frontend dispatches batched \texttt{DELETE /api/sessions/:id} calls, refreshes the session list, and displays the revoked count toast.} \\ \hline
 Exceptions: & \multicolumn{3}{L{11.1cm}|}{\textbf{EX-01: Session Not Found} \newline
 1. Session does not exist or does not belong to the user. \newline
 2. System throws \texttt{SessionNotFoundException} (HTTP 404). \newline
@@ -384,7 +388,7 @@ BR-SES-09: Expired sessions cannot be revoked (returns HTTP 400). \newline
 BR-SES-10: Deleting the session row immediately revokes refresh token capabilities. \newline
 BR-SES-11: If current session is revoked, \texttt{loggedOut} is returned as true.
 } \\ \hline
-Other Information: & \multicolumn{3}{L{11.1cm}|}{Revoking a session invalidates the device immediately on the next token refresh attempt.} \\ \hline
+Other Information: & \multicolumn{3}{L{11.1cm}|}{Revoking a session invalidates the device immediately on the next token refresh attempt. On the \texttt{/sessions} UI, the current active session's revoke button and selection checkbox are disabled to prevent accidental self-logout.} \\ \hline
 Assumptions: & \multicolumn{3}{L{11.1cm}|}{The user has confirmed the intent to revoke the session.} \\ \hline
 \end{longtable}
 }
