@@ -35,7 +35,6 @@ import {
   AlertDialogTitle,
 } from "@repo/ui/components/shadcn/alert-dialog";
 import { Button } from "@repo/ui/components/shadcn/button";
-import { Skeleton } from "@repo/ui/components/shadcn/skeleton";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -46,6 +45,7 @@ import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
 import { VerificationStatus, type JobType } from "@shared/types";
 
 import { JobPagination } from "@/app/(freelancer)/_components/job-pagination";
+import { JobCardSkeletonList } from "./job-list-skeleton";
 import { PostJobForm } from "./post-job-form";
 
 type JobListProps = {
@@ -75,53 +75,6 @@ type TabFilterType =
   | "CLOSED"
   | "EXPIRED"
   | "DRAFT";
-
-function JobCardSkeletonList() {
-  return (
-    <>
-      {Array.from({ length: 3 }).map((_, index) => (
-        <div
-          key={index}
-          className="rounded-xl border border-border bg-card p-5 space-y-3"
-        >
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <Skeleton className="h-4 w-20" />
-              <Skeleton className="h-4 w-16" />
-              <Skeleton className="h-4 w-24" />
-            </div>
-            <div className="flex items-center gap-1">
-              <Skeleton className="size-8 rounded-lg" />
-              <Skeleton className="size-8 rounded-lg" />
-            </div>
-          </div>
-
-          <Skeleton className="h-5 w-2/3" />
-
-          <div className="flex items-center gap-3">
-            <Skeleton className="h-4 w-28" />
-            <Skeleton className="h-4 w-24" />
-            <Skeleton className="h-4 w-28" />
-          </div>
-
-          <div className="space-y-1.5">
-            <Skeleton className="h-3.5 w-full" />
-            <Skeleton className="h-3.5 w-4/5" />
-          </div>
-
-          <div className="flex items-center justify-between gap-3 pt-2 border-t border-border">
-            <div className="flex items-center gap-1.5">
-              <Skeleton className="h-5 w-16 rounded-md" />
-              <Skeleton className="h-5 w-20 rounded-md" />
-              <Skeleton className="h-5 w-14 rounded-md" />
-            </div>
-            <Skeleton className="h-8 w-24 rounded-lg" />
-          </div>
-        </div>
-      ))}
-    </>
-  );
-}
 
 export function JobList({
   initialJobs,
