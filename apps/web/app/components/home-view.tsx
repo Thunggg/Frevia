@@ -434,9 +434,10 @@ export function HomeView({ categories = [] }: HomeViewProps) {
                     data-rev
                     style={{ "--d": "120ms" } as React.CSSProperties}
                   >
-                    <Link href="/job" className="btn-primary-themed hero-cta-btn">
+                    <Link href="/job" className="hero-cta-btn">
                       <span>{tLanding("hero.findWorkCta")}</span>
                       <svg
+                        className="hero-cta-arrow"
                         width="12"
                         height="12"
                         viewBox="0 0 12 12"

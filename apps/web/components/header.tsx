@@ -83,27 +83,25 @@ function HeaderNavigation({
   );
 }
 
-export function Header({ role, variant = "default" }: HeaderProps) {
+export function Header({ role }: HeaderProps) {
   const t = useTranslations("nav");
   const tCommon = useTranslations("common");
   const { data: me } = useMe();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const closeMenu = () => setIsMenuOpen(false);
-  const isLanding = variant === "landing";
 
   // Header CHỈ dành cho khách (Guest). Các role đã đăng nhập (freelancer, client, admin) không hiển thị header này.
   if (role !== "GUEST" || Boolean(me)) {
     return null;
   }
 
+  const loginLinkClass =
+    "h-auto rounded-none border-0 bg-transparent px-3 py-2 text-sm font-medium text-zinc-600 shadow-none transition-colors duration-[160ms] hover:bg-transparent hover:text-[#090a0c] dark:text-zinc-400 dark:hover:bg-transparent dark:hover:text-[#fafafa]";
+  const registerButtonClass =
+    "h-auto rounded-none border border-[#090a0c] bg-[#090a0c] px-[18px] py-[10px] text-[14px] font-medium leading-tight text-[#fafafa] shadow-none transition-[background-color,border-color,color,box-shadow] duration-[160ms] ease-out hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-[#fafafa] hover:shadow-[0_0_16px_rgba(0,105,211,0.32)] dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa] dark:hover:shadow-[0_0_18px_rgba(56,142,250,0.35)]";
+
   return (
-    <header
-      className={`sticky top-0 z-50 backdrop-blur-xl text-foreground ${
-        isLanding
-          ? "border-b border-black/12 bg-white/90 transition-[background-color,border-color,color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] dark:border-white/10 dark:bg-[#090a0c]/90"
-          : "bg-white/95 transition-colors shadow-[0_1px_3px_rgba(0,0,0,0.02)] dark:border-white/[0.08] dark:bg-zinc-950/90"
-      }`}
-    >
+    <header className="sticky top-0 z-50 border-b border-black/12 bg-white/90 backdrop-blur-xl text-foreground transition-[background-color,border-color,color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] dark:border-white/10 dark:bg-[#090a0c]/90">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
         <div className="flex items-center gap-2 sm:gap-6">
           <Logo href="/" />
@@ -114,21 +112,10 @@ export function Header({ role, variant = "default" }: HeaderProps) {
           <div className="hidden items-center gap-2 md:flex">
             <LanguageSwitcher />
             <ThemeToggle />
-            <Button
-              variant="ghost"
-              asChild
-              className="rounded-full text-sm font-medium hover:bg-black/[0.04] dark:hover:bg-white/[0.06]"
-            >
+            <Button variant="ghost" asChild className={loginLinkClass}>
               <Link href="/login">{t("login")}</Link>
             </Button>
-            <Button
-              asChild
-              className={`text-sm font-semibold shadow-xs px-5 ${
-                isLanding
-                  ? "rounded-none bg-[#090a0c] hover:bg-[#090a0c]/85 text-[#fafafa] dark:bg-[#f0f2f5] dark:text-[#090a0c] dark:hover:bg-[#f0f2f5]/85"
-                  : "rounded-full bg-zinc-950 hover:bg-zinc-800 text-white dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
-              }`}
-            >
+            <Button asChild className={registerButtonClass}>
               <Link href="/register">{t("register")}</Link>
             </Button>
           </div>
@@ -161,23 +148,12 @@ export function Header({ role, variant = "default" }: HeaderProps) {
                 <ThemeToggle />
               </div>
             </div>
-            <Button
-              variant="outline"
-              asChild
-              className="h-9 w-full rounded-full border-border/60 bg-transparent text-sm font-medium dark:border-white/10"
-            >
+            <Button variant="ghost" asChild className={`w-full ${loginLinkClass}`}>
               <Link href="/login" onClick={closeMenu}>
                 {t("login")}
               </Link>
             </Button>
-            <Button
-              asChild
-              className={`h-9 w-full text-sm font-semibold shadow-xs ${
-                isLanding
-                  ? "rounded-none bg-[#090a0c] text-[#fafafa] hover:bg-[#090a0c]/85 dark:bg-[#f0f2f5] dark:text-[#090a0c] dark:hover:bg-[#f0f2f5]/85"
-                  : "rounded-full bg-zinc-950 text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950"
-              }`}
-            >
+            <Button asChild className={`w-full ${registerButtonClass}`}>
               <Link href="/register" onClick={closeMenu}>
                 {t("register")}
               </Link>

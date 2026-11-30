@@ -16,6 +16,9 @@
 
   --lp-inv-bg: #090a0c;
   --lp-inv-fg: #fafafa;
+  --lp-hero-cta-bg: #0069d3;
+  --lp-hero-cta-hover: #0056b3;
+  --lp-hero-cta-fg: #fafafa;
 
   --lp-accent: #0069d3;
   --lp-accent-glow: rgba(0, 105, 211, 0.1);
@@ -66,8 +69,11 @@
   --lp-fg-muted: #9a9fa5;
   --lp-fg-dim: rgba(240, 242, 245, 0.32);
 
-  --lp-inv-bg: #f0f2f5;
+  --lp-inv-bg: #fafafa;
   --lp-inv-fg: #090a0c;
+  --lp-hero-cta-bg: #388efa;
+  --lp-hero-cta-hover: #2278e6;
+  --lp-hero-cta-fg: #fafafa;
 
   --lp-accent: #388efa;
   --lp-accent-glow: rgba(56, 142, 250, 0.14);
@@ -145,11 +151,13 @@
   font-weight: 500;
   line-height: 1.2;
   white-space: nowrap;
-  transition: opacity 0.22s var(--lp-ease);
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 
 .btn-primary-themed:hover {
-  opacity: 0.88;
+  border-color: var(--lp-accent);
+  background-color: var(--lp-accent);
+  color: #fafafa;
 }
 
 /* Status Chip (v-chip, 100px radius) */
@@ -365,16 +373,37 @@
 }
 
 .hero-cta-btn {
-  padding: 14px 24px;
-  font-size: clamp(18px, 1.35vw, 20px);
-  letter-spacing: -0.25px;
-  border-radius: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   gap: 10px;
+  padding: 14px 24px;
+  border-radius: 0;
+  border: 1px solid var(--lp-hero-cta-bg);
+  background-color: var(--lp-hero-cta-bg);
+  color: var(--lp-hero-cta-fg);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
   transition:
-    opacity 0.22s var(--lp-ease),
-    background-color 0.8s var(--lp-ease),
-    color 0.8s var(--lp-ease),
-    border-color 0.8s var(--lp-ease);
+    background-color 180ms var(--lp-ease),
+    border-color 180ms var(--lp-ease),
+    color 180ms var(--lp-ease);
+}
+
+.hero-cta-btn:hover {
+  background-color: var(--lp-hero-cta-hover);
+  border-color: var(--lp-hero-cta-hover);
+}
+
+.hero-cta-arrow {
+  flex-shrink: 0;
+  transition: transform 180ms var(--lp-ease);
+}
+
+.hero-cta-btn:hover .hero-cta-arrow {
+  transform: translate3d(3px, -3px, 0);
 }
 
 .hero-bottom-meta {
