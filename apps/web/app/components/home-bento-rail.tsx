@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { JobCategoryBrowseItemType } from "@shared/types";
-import { RollupText } from "./rollup-text";
 import { SplitWords } from "./split-words";
 
 type HomeBentoRailProps = {
@@ -113,7 +112,7 @@ export function HomeBentoRail({
                         </span>
                       </div>
                       <div className="mini-row__right">
-                        <RollupText text={t(`cards.matching.rows.${key}.score`)} />
+                        <span>{t(`cards.matching.rows.${key}.score`)}</span>
                         <span className={`v-chip ${fit ? "v-chip--pass" : "v-chip--wait"}`}>
                           <span className="v-chip__dot" />
                           {fit ? t("cards.matching.fitChip") : t("cards.matching.considerChip")}

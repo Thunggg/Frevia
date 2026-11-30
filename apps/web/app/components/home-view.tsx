@@ -23,7 +23,6 @@ import { BackToTop } from "./back-to-top";
 import { HomeBandStage } from "./home-band-stage";
 import { HomeBentoRail } from "./home-bento-rail";
 import { HomeJourneyStage } from "./home-journey-stage";
-import { RollupText } from "./rollup-text";
 import { SplitWords } from "./split-words";
 import "./home-landing.css";
 
@@ -598,9 +597,7 @@ export function HomeView({ categories = [] }: HomeViewProps) {
                     <span className="hero-live-badge">
                       <span className="hero-live-dot" aria-hidden="true" />
                       <span className="mono-label hero-live-count">
-                        <RollupText
-                          text={tLanding("hero.openJobsLive", { count: totalOpenJobs })}
-                        />
+                        {tLanding("hero.openJobsLive", { count: totalOpenJobs })}
                       </span>
                     </span>
                   ) : null}
@@ -750,9 +747,7 @@ export function HomeView({ categories = [] }: HomeViewProps) {
                         {hasJobs ? (
                           <span className="category-cell__live-dot" aria-hidden="true" />
                         ) : null}
-                        <RollupText
-                          text={tCategories("jobsCount", { count: category.jobCount })}
-                        />
+                        <span>{tCategories("jobsCount", { count: category.jobCount })}</span>
                       </span>
                       <ArrowUpRight className="category-cell__arrow size-3.5" />
                     </div>
@@ -818,7 +813,7 @@ export function HomeView({ categories = [] }: HomeViewProps) {
                     {tLanding(`pricing.rows.${key}.forWho`)}
                   </td>
                   <td data-label={tLanding("pricing.columns.fee")}>
-                    <RollupText text={tLanding(`pricing.rows.${key}.fee`)} />
+                    {tLanding(`pricing.rows.${key}.fee`)}
                   </td>
                   <td data-label={tLanding("pricing.columns.price")}>
                     {tLanding(`pricing.rows.${key}.price`)}

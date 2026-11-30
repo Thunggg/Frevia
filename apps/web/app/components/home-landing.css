@@ -2118,10 +2118,6 @@
   color: var(--lp-fg-sub);
 }
 
-.rollup-num {
-  font-variant-numeric: tabular-nums;
-}
-
 /* Right-edge minimal section index rail (>= 1280px desktop) */
 .section-index-rail {
   display: none;
