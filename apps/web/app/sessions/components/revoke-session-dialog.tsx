@@ -95,7 +95,7 @@ export function RevokeSessionDialog({
           type="button"
           variant="ghost"
           size="icon"
-          className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+          className="size-8 rounded-xl text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive cursor-pointer"
           aria-label={t("revokeAria", { device: deviceLabel })}
         >
           <ShieldOff className="size-4" />
