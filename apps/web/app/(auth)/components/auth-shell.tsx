@@ -1,8 +1,8 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
 import { LanguageSwitcher } from "@/components/language-switcher";
@@ -11,9 +11,9 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import styles from "./auth-shell.module.css";
 
 const SCENE_SLIDES = [
-  { key: "login", src: "/auth/login-scene.jpg" },
-  { key: "register", src: "/auth/register-scene.jpg" },
-  { key: "forgot", src: "/auth/forgot-password.jpg" },
+  { key: "login", src: "/auth/login.jpg" },
+  { key: "register", src: "/auth/register.jpg" },
+  { key: "forgot", src: "/auth/forgot.jpg" },
 ] as const;
 
 export function AuthStageShell({ children }: { children: ReactNode }) {
