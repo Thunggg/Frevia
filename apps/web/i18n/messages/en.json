@@ -3963,22 +3963,22 @@
             "rows": {
               "r0": {
                 "label": "Low tier",
-                "value": "",
+                "value": "$320",
                 "width": "32"
               },
               "r1": {
                 "label": "Median",
-                "value": "",
+                "value": "$600",
                 "width": "58"
               },
               "r2": {
                 "label": "High tier",
-                "value": ",040",
+                "value": "$1,040",
                 "width": "92"
               }
             },
             "suggestedLabel": "Sample project benchmark",
-            "suggestedValue": ""
+            "suggestedValue": "$600"
           },
           "milestones": {
             "title": "Payment Milestones",
@@ -3986,23 +3986,23 @@
             "rows": {
               "r0": {
                 "label": "01 · Scope sign-off",
-                "value": ""
+                "value": "$120"
               },
               "r1": {
                 "label": "02 · Interactive prototype",
-                "value": ""
+                "value": "$180"
               },
               "r2": {
                 "label": "03 · Implementation",
-                "value": ""
+                "value": "$220"
               },
               "r3": {
                 "label": "04 · Final acceptance",
-                "value": ""
+                "value": "$80"
               }
             },
             "totalLabel": "PROJECT TOTAL",
-            "totalValue": ""
+            "totalValue": "$600"
           },
           "alerts": {
             "title": "New Job Alerts",
@@ -4011,7 +4011,7 @@
             "pausedChip": "PAUSED",
             "rows": {
               "r0": {
-                "label": "Web Dev over ",
+                "label": "Web Dev over $400",
                 "sub": "Instant · 12 jobs/week"
               },
               "r1": {
@@ -4187,7 +4187,7 @@
             "plan": "Freelancer",
             "forWho": "service providers",
             "fee": "10% upon completion",
-            "price": " / month"
+            "price": "$0 / month"
           },
           "p2": {
             "plan": "Enterprise",
