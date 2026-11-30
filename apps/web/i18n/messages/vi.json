@@ -4185,7 +4185,8 @@
     "shell": {
       "tagline": "Sàn giao dịch tuyển chọn, kết nối freelancer tài năng với những khách hàng có tầm nhìn.",
       "helpCenter": "Trung tâm hỗ trợ",
-      "guidelines": "Quy định cộng đồng"
+      "guidelines": "Quy định cộng đồng",
+      "authModeNav": "Chuyển chế độ xác thực"
     },
     "fields": {
       "email": "Địa chỉ email",

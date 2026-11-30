@@ -30,6 +30,18 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import type * as z from "zod";
+import {
+  EDITORIAL_FIELD_LABEL_CLASS,
+  EDITORIAL_INPUT_CLASS,
+  EDITORIAL_LINK_CLASS,
+  EDITORIAL_OTP_BUTTON_CLASS,
+  EDITORIAL_OTP_GROUP_CLASS,
+  EDITORIAL_OTP_INPUT_CLASS,
+  EDITORIAL_OUTLINE_BUTTON_CLASS,
+  EDITORIAL_PASSWORD_TOGGLE_CLASS,
+  EDITORIAL_PRIMARY_BUTTON_CLASS,
+  EditorialPrimaryArrow,
+} from "../components/auth-editorial";
 
 export function ForgotPasswordForm() {
   const router = useRouter();
@@ -113,13 +125,13 @@ export function ForgotPasswordForm() {
   return (
     <div>
       <form id="forgot-password-form" onSubmit={form.handleSubmit(onSubmit)}>
-        <FieldGroup className="gap-5">
+        <FieldGroup className="gap-4">
           <Controller
             name="email"
             control={form.control}
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
-                <FieldLabel htmlFor="forgot-password-email">
+                <FieldLabel htmlFor="forgot-password-email" className={EDITORIAL_FIELD_LABEL_CLASS}>
                   {tField("email")}
                 </FieldLabel>
                 <Input
@@ -129,7 +141,7 @@ export function ForgotPasswordForm() {
                   aria-invalid={fieldState.invalid}
                   placeholder={tField("emailPlaceholder")}
                   autoComplete="email"
-                  className="h-11"
+                  className={EDITORIAL_INPUT_CLASS}
                 />
                 {fieldState.invalid && (
                   <FieldError errors={[fieldState.error]} />
@@ -143,7 +155,7 @@ export function ForgotPasswordForm() {
             control={form.control}
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
-                <FieldLabel htmlFor="forgot-password-new-password">
+                <FieldLabel htmlFor="forgot-password-new-password" className={EDITORIAL_FIELD_LABEL_CLASS}>
                   {tField("newPassword")}
                 </FieldLabel>
                 <div className="relative">
@@ -154,12 +166,12 @@ export function ForgotPasswordForm() {
                     aria-invalid={fieldState.invalid}
                     placeholder={t("newPasswordPlaceholder")}
                     autoComplete="new-password"
-                    className="h-11 pr-10"
+                    className={`${EDITORIAL_INPUT_CLASS} pr-10`}
                   />
                   <button
                     type="button"
                     onClick={() => setShowNewPassword(!showNewPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors hover:text-foreground"
+                    className={EDITORIAL_PASSWORD_TOGGLE_CLASS}
                     aria-label={
                       showNewPassword
                         ? tAction("hideNewPassword")
@@ -185,7 +197,7 @@ export function ForgotPasswordForm() {
             control={form.control}
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
-                <FieldLabel htmlFor="forgot-password-confirm-password">
+                <FieldLabel htmlFor="forgot-password-confirm-password" className={EDITORIAL_FIELD_LABEL_CLASS}>
                   {tField("confirmPassword")}
                 </FieldLabel>
                 <div className="relative">
@@ -196,14 +208,14 @@ export function ForgotPasswordForm() {
                     aria-invalid={fieldState.invalid}
                     placeholder={t("confirmPasswordPlaceholder")}
                     autoComplete="new-password"
-                    className="h-11 pr-10"
+                    className={`${EDITORIAL_INPUT_CLASS} pr-10`}
                   />
                   <button
                     type="button"
                     onClick={() =>
                       setShowConfirmPassword(!showConfirmPassword)
                     }
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors hover:text-foreground"
+                    className={EDITORIAL_PASSWORD_TOGGLE_CLASS}
                     aria-label={
                       showConfirmPassword
                         ? tAction("hideConfirmPassword")
@@ -229,14 +241,17 @@ export function ForgotPasswordForm() {
             control={form.control}
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
-                <FieldLabel htmlFor="forgot-password-otp">{tField("otpCode")}</FieldLabel>
-                <InputGroup>
+                <FieldLabel htmlFor="forgot-password-otp" className={EDITORIAL_FIELD_LABEL_CLASS}>
+                  {tField("otpCode")}
+                </FieldLabel>
+                <InputGroup className={EDITORIAL_OTP_GROUP_CLASS}>
                   <InputGroupInput
                     {...field}
                     id="forgot-password-otp"
                     placeholder={tField("otpPlaceholder")}
                     maxLength={6}
                     aria-invalid={fieldState.invalid}
+                    className={EDITORIAL_OTP_INPUT_CLASS}
                     onChange={(e) => {
                       const value = e.target.value.replace(/\D/g, "");
                       field.onChange(value);
@@ -246,12 +261,13 @@ export function ForgotPasswordForm() {
                     <InputGroupButton
                       type="button"
                       variant="secondary"
+                      className={EDITORIAL_OTP_BUTTON_CLASS}
                       onClick={() => sendOtp()}
                       disabled={countdown > 0 || sendOtpMutation.isPending}
                     >
                       {sendOtpMutation.isPending ? (
                         <>
-                          <Loader2 className="size-4 animate-spin" />
+                          <Loader2 className="size-3.5 animate-spin" />
                           <span>{tAction("sending")}</span>
                         </>
                       ) : countdown > 0 ? (
@@ -271,11 +287,11 @@ export function ForgotPasswordForm() {
         </FieldGroup>
       </form>
 
-      <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+      <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
         <Button
           type="button"
           variant="outline"
-          className="h-11 flex-1 active:scale-[0.99]"
+          className={`${EDITORIAL_OUTLINE_BUTTON_CLASS} sm:w-auto sm:min-w-[108px]`}
           onClick={() => form.reset()}
         >
           {tAction("reset")}
@@ -283,26 +299,26 @@ export function ForgotPasswordForm() {
         <Button
           type="submit"
           form="forgot-password-form"
-          className="h-11 flex-1 bg-[#0069D3] font-semibold text-white hover:bg-[#005bb8] active:scale-[0.99] dark:bg-[#0069D3] dark:text-white dark:hover:bg-[#1a7fe6]"
+          className={`${EDITORIAL_PRIMARY_BUTTON_CLASS} flex-1`}
           disabled={forgotPasswordMutation.isPending}
         >
           {forgotPasswordMutation.isPending ? (
-            <>
+            <span className="relative z-10 inline-flex items-center gap-2">
               <Loader2 className="size-4 animate-spin" />
               <span>{t("submitting")}</span>
-            </>
+            </span>
           ) : (
-            t("submit")
+            <>
+              <span className="relative z-10">{t("submit")}</span>
+              <EditorialPrimaryArrow />
+            </>
           )}
         </Button>
       </div>
 
-      <p className="mt-8 text-center text-sm text-muted-foreground">
+      <p className="mt-6 text-center text-[13px] text-[#686c72] dark:text-[#9a9fa5]">
         {t("rememberPassword")}{" "}
-        <Link
-          href="/login"
-          className="font-semibold text-[#0069D3] transition-colors hover:text-[#005bb8] dark:text-blue-400 dark:hover:text-blue-300"
-        >
+        <Link href="/login" className={EDITORIAL_LINK_CLASS}>
           {t("logIn")}
         </Link>
       </p>

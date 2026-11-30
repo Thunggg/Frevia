@@ -4185,7 +4185,8 @@
     "shell": {
       "tagline": "A curated marketplace connecting talented freelancers with visionary clients.",
       "helpCenter": "Help Center",
-      "guidelines": "Guidelines"
+      "guidelines": "Guidelines",
+      "authModeNav": "Switch authentication mode"
     },
     "fields": {
       "email": "Email address",
