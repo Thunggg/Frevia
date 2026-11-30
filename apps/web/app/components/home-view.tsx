@@ -23,6 +23,7 @@ import { BackToTop } from "./back-to-top";
 import { HomeBandStage } from "./home-band-stage";
 import { HomeBentoRail } from "./home-bento-rail";
 import { HomeJourneyStage } from "./home-journey-stage";
+import { RollupText } from "./rollup-text";
 import { SplitWords } from "./split-words";
 import "./home-landing.css";
 
@@ -119,6 +120,16 @@ const PRICING_PLANS = [
 ] as const;
 const PRINCIPLE_KEYS = ["p0", "p1", "p2"] as const;
 const HERO_RETICLE_CORNERS = ["tl", "tr", "bl", "br"] as const;
+const SECTION_NAV_ITEMS = [
+  { id: "stageHero", key: "hero", isStage: true },
+  { id: "stageManifesto", key: "manifesto", isStage: true },
+  { id: "tim-freelancer", key: "features", isStage: true },
+  { id: "cach-hoat-dong", key: "journey", isStage: true },
+  { id: "tim-viec", key: "workflow", isStage: true },
+  { id: "danh-muc", key: "categories", isStage: false },
+  { id: "phi-dich-vu", key: "fees", isStage: false },
+  { id: "cau-hoi", key: "faq", isStage: false },
+] as const;
 
 function stageProgress(stageEl: HTMLElement | null): number {
   if (!stageEl) return 0;
@@ -170,11 +181,13 @@ export function HomeView({ categories = [] }: HomeViewProps) {
   const [railIndex, setRailIndex] = useState(0);
   const [journeyPhase, setJourneyPhase] = useState(0);
   const [chapterIndex, setChapterIndex] = useState(0);
+  const [activeSectionId, setActiveSectionId] = useState<string>("stageHero");
   const [openFaqIndices, setOpenFaqIndices] = useState<number[]>([0]);
 
   const railIndexRef = useRef(0);
   const journeyPhaseRef = useRef(0);
   const chapterIndexRef = useRef(0);
+  const activeSectionRef = useRef<string>("stageHero");
   const heroInertRef = useRef(false);
   const reducedInitializedRef = useRef(false);
 
@@ -225,6 +238,23 @@ export function HomeView({ categories = [] }: HomeViewProps) {
       (next + 0.5) / 3,
       prefersReduced,
     );
+  };
+
+  const handleSelectSection = (sectionId: string, isStage: boolean) => {
+    const behavior = prefersReduced ? "auto" : "smooth";
+    if (sectionId === "stageHero") {
+      window.scrollTo({ top: 0, behavior });
+      return;
+    }
+    const target = document.getElementById(sectionId);
+    if (!target) return;
+    const headerEl = containerRef.current?.querySelector<HTMLElement>("header");
+    const headerOffset = isStage ? -2 : (headerEl?.offsetHeight ?? 61);
+    const targetTop = Math.max(
+      0,
+      window.scrollY + target.getBoundingClientRect().top - headerOffset,
+    );
+    window.scrollTo({ top: targetTop, behavior });
   };
 
   const faqItems = [
@@ -314,8 +344,34 @@ export function HomeView({ categories = [] }: HomeViewProps) {
       container.style.setProperty("--rail-overflow", `${overflow}px`);
     };
 
+    const sectionEls = SECTION_NAV_ITEMS.map(({ id }) => ({
+      id,
+      el: document.getElementById(id),
+    }));
+
+    const updateActiveSection = () => {
+      const triggerY = window.innerHeight * 0.42;
+      let currentId: string = SECTION_NAV_ITEMS[0].id;
+      for (const { id, el } of sectionEls) {
+        if (el && el.getBoundingClientRect().top <= triggerY) {
+          currentId = id;
+        }
+      }
+      if (
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 40
+      ) {
+        currentId = SECTION_NAV_ITEMS.at(-1)?.id ?? currentId;
+      }
+      if (currentId !== activeSectionRef.current) {
+        activeSectionRef.current = currentId;
+        setActiveSectionId(currentId);
+      }
+    };
+
     const updateScroll = () => {
       sweepVisibleReveals();
+      updateActiveSection();
 
       const maxScroll = Math.max(
         1,
@@ -542,7 +598,9 @@ export function HomeView({ categories = [] }: HomeViewProps) {
                     <span className="hero-live-badge">
                       <span className="hero-live-dot" aria-hidden="true" />
                       <span className="mono-label hero-live-count">
-                        {tLanding("hero.openJobsLive", { count: totalOpenJobs })}
+                        <RollupText
+                          text={tLanding("hero.openJobsLive", { count: totalOpenJobs })}
+                        />
                       </span>
                     </span>
                   ) : null}
@@ -692,7 +750,9 @@ export function HomeView({ categories = [] }: HomeViewProps) {
                         {hasJobs ? (
                           <span className="category-cell__live-dot" aria-hidden="true" />
                         ) : null}
-                        <span>{tCategories("jobsCount", { count: category.jobCount })}</span>
+                        <RollupText
+                          text={tCategories("jobsCount", { count: category.jobCount })}
+                        />
                       </span>
                       <ArrowUpRight className="category-cell__arrow size-3.5" />
                     </div>
@@ -758,7 +818,7 @@ export function HomeView({ categories = [] }: HomeViewProps) {
                     {tLanding(`pricing.rows.${key}.forWho`)}
                   </td>
                   <td data-label={tLanding("pricing.columns.fee")}>
-                    {tLanding(`pricing.rows.${key}.fee`)}
+                    <RollupText text={tLanding(`pricing.rows.${key}.fee`)} />
                   </td>
                   <td data-label={tLanding("pricing.columns.price")}>
                     {tLanding(`pricing.rows.${key}.price`)}
@@ -874,6 +934,30 @@ export function HomeView({ categories = [] }: HomeViewProps) {
       </main>
 
       <Footer variant="landing" />
+      <nav
+        className="section-index-rail"
+        aria-label={tLanding("sectionNav.ariaLabel")}
+      >
+        {SECTION_NAV_ITEMS.map(({ id, key, isStage }) => {
+          const isActive = activeSectionId === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              className="section-index-item"
+              data-active={isActive ? "true" : "false"}
+              aria-label={tLanding(`sectionNav.${key}`)}
+              aria-current={isActive ? "true" : undefined}
+              onClick={() => handleSelectSection(id, isStage)}
+            >
+              <span className="section-index-label">
+                {tLanding(`sectionNav.${key}`)}
+              </span>
+              <span className="section-index-tick" aria-hidden="true" />
+            </button>
+          );
+        })}
+      </nav>
       <BackToTop variant="landing" />
     </div>
   );

@@ -4181,6 +4181,17 @@
           "p2": "Clear evidence trail"
         },
         "cta": "View fee schedule"
+      },
+      "sectionNav": {
+        "ariaLabel": "Page sections",
+        "hero": "Hero",
+        "manifesto": "Principle",
+        "features": "Capabilities",
+        "journey": "Progress",
+        "workflow": "Workflow",
+        "categories": "Categories",
+        "fees": "Fees",
+        "faq": "FAQ"
       }
     }
   },

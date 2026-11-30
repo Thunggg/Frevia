@@ -2118,6 +2118,104 @@
   color: var(--lp-fg-sub);
 }
 
+.rollup-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Right-edge minimal section index rail (>= 1280px desktop) */
+.section-index-rail {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  .section-index-rail {
+    position: fixed;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+
+  .section-index-item {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding: 5px 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+
+  .section-index-label {
+    font-family: var(--lp-font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--lp-fg-muted);
+    background-color: var(--lp-bg);
+    border: 1px solid var(--lp-ring);
+    padding: 2px 6px;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translate3d(6px, 0, 0);
+    pointer-events: none;
+    transition:
+      opacity 160ms var(--lp-ease),
+      transform 160ms var(--lp-ease),
+      border-color 160ms var(--lp-ease),
+      color 160ms var(--lp-ease);
+  }
+
+  .section-index-rail:hover .section-index-label,
+  .section-index-item:focus-visible .section-index-label {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .section-index-tick {
+    display: block;
+    width: 12px;
+    height: 1px;
+    background-color: var(--lp-fg-dim);
+    transition:
+      width 220ms var(--lp-ease),
+      height 220ms var(--lp-ease),
+      background-color 220ms var(--lp-ease);
+  }
+
+  .section-index-item:hover .section-index-tick {
+    width: 20px;
+    background-color: var(--lp-fg);
+  }
+
+  .section-index-item:hover .section-index-label {
+    color: var(--lp-fg);
+    border-color: var(--lp-ring-hover);
+  }
+
+  .section-index-item[data-active="true"] .section-index-tick {
+    width: 24px;
+    height: 2px;
+    background-color: var(--lp-accent);
+  }
+
+  .section-index-item[data-active="true"] .section-index-label {
+    color: var(--lp-accent);
+    border-color: var(--lp-accent);
+  }
+
+  .section-index-item:focus-visible {
+    outline: 1px solid var(--lp-accent);
+    outline-offset: 2px;
+  }
+}
+
 /* ============================================================================
    RESPONSIVE BREAKPOINTS (1440px, 768px, 360px — ZERO HORIZONTAL OVERFLOW)
    ============================================================================ */
@@ -2556,7 +2654,9 @@
     animation: none !important;
   }
 
-  .faq-panel {
+  .faq-panel,
+  .section-index-label,
+  .section-index-tick {
     transition: none !important;
   }
 

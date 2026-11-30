@@ -4181,6 +4181,17 @@
           "p2": "Đối chiếu rõ ràng"
         },
         "cta": "Xem bảng phí"
+      },
+      "sectionNav": {
+        "ariaLabel": "Điều hướng các phần",
+        "hero": "Mở đầu",
+        "manifesto": "Tuyên ngôn",
+        "features": "Tính năng",
+        "journey": "Tiến độ",
+        "workflow": "Quy trình",
+        "categories": "Danh mục",
+        "fees": "Biểu phí",
+        "faq": "Hỏi đáp"
       }
     }
   },
