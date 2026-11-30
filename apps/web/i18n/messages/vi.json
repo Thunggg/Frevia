@@ -3867,7 +3867,9 @@
         "headline": "Đúng người, đúng việc, rõ ràng từng bước",
         "subtext": "Đăng việc, nhận đề xuất từ freelancer phù hợp và theo dõi tiến độ ở một nơi.",
         "bottomLine": "frevia · KẾT NỐI TRỰC TIẾP · THANH TOÁN THEO CỘT MỐC",
-        "findWorkCta": "Tìm việc"
+        "findWorkCta": "Tìm việc",
+        "postJobCta": "Đăng việc ngay",
+        "openJobsLive": "{count} việc đang mở"
       },
       "manifesto": {
         "text": "Dự án tốt bắt đầu khi đúng người nhận đúng việc, với mức giá rõ ràng."
@@ -3875,6 +3877,8 @@
       "rail": {
         "title": "Mọi thứ cho một lần hợp tác",
         "scrollHint": "CUỘN ĐỂ DUYỆT · 0{index} — 06",
+        "prevCard": "Thẻ trước",
+        "nextCard": "Thẻ tiếp theo",
         "cards": {
           "matching": {
             "title": "Gợi ý phù hợp",
@@ -4143,11 +4147,13 @@
         "badge": "Biểu phí Frevia",
         "caption": "Đăng việc miễn phí · Hoàn tiền giữ thẻ 0đ nếu hợp đồng bị từ chối hoặc hết hạn",
         "popularChip": "PHỔ BIẾN",
+        "cta": "Bắt đầu",
         "columns": {
           "plan": "Vai trò",
           "forWho": "Dành cho",
           "fee": "Phí dịch vụ",
-          "price": "Phí duy trì"
+          "price": "Phí duy trì",
+          "action": "Hành động"
         },
         "rows": {
           "p0": {
@@ -4175,6 +4181,12 @@
           "p2": "Đối chiếu rõ ràng"
         },
         "cta": "Xem bảng phí"
+      },
+      "finalCta": {
+        "eyebrow": "SẴN SÀNG BẮT ĐẦU",
+        "title": "Bắt đầu một dự án minh bạch ngay hôm nay.",
+        "primaryCta": "Tìm việc",
+        "secondaryCta": "Tạo tài khoản"
       }
     }
   },

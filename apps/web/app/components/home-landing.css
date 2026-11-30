@@ -41,6 +41,8 @@
   --lp-header-h: 61px;
 
   /* Scroll-choreographed custom properties (driven by 1 rAF scroll handler) */
+  --scroll-progress: 0;
+
   --hero-y: 0px;
   --hero-alpha: 1;
 
@@ -371,6 +373,8 @@
 .hero-cta-row {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .hero-cta-btn {
@@ -399,6 +403,30 @@
   border-color: var(--lp-hero-cta-hover);
 }
 
+.hero-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 24px;
+  border-radius: 0;
+  border: 1px solid var(--lp-ring-hover);
+  background-color: transparent;
+  color: var(--lp-fg);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 180ms var(--lp-ease),
+    color 180ms var(--lp-ease);
+}
+
+.hero-cta-secondary:hover {
+  border-color: var(--lp-accent);
+  color: var(--lp-accent);
+}
+
 .hero-cta-arrow {
   flex-shrink: 0;
   transition: transform 180ms var(--lp-ease);
@@ -409,9 +437,31 @@
 }
 
 .hero-bottom-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
   padding-top: 16px;
   border-top: 1px solid var(--lp-ring);
   transition: border-color 0.8s var(--lp-ease);
+}
+
+.hero-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 100px;
+  background-color: var(--lp-green);
+  flex-shrink: 0;
+}
+
+.hero-live-count {
+  color: var(--lp-fg);
 }
 
 .hero-bottom-meta .mono-label {
@@ -464,10 +514,10 @@
 }
 
 /* ============================================================================
-   STAGE 2: CLIP-WIPE MANIFESTO (220svh)
+   STAGE 2: CLIP-WIPE MANIFESTO (160svh)
    ============================================================================ */
 .stage-manifesto {
-  height: 220svh;
+  height: 160svh;
   border-top: 1px solid var(--lp-ring);
 }
 
@@ -512,10 +562,10 @@
 }
 
 /* ============================================================================
-   STAGE 3: HORIZONTAL BENTO RAIL (300svh)
+   STAGE 3: HORIZONTAL BENTO RAIL (230svh)
    ============================================================================ */
 .stage-rail {
-  height: 300svh;
+  height: 230svh;
   border-top: 1px solid var(--lp-ring);
 }
 
@@ -533,6 +583,47 @@
   justify-content: space-between;
   gap: 20px;
   flex-shrink: 0;
+}
+
+.rail-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.rail-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rail-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 0;
+  border: 1px solid var(--lp-ring);
+  background-color: var(--lp-surface);
+  color: var(--lp-fg);
+  cursor: pointer;
+  transition:
+    border-color 180ms var(--lp-ease),
+    color 180ms var(--lp-ease),
+    background-color 180ms var(--lp-ease);
+}
+
+.rail-nav-btn:hover:not(:disabled) {
+  border-color: var(--lp-accent);
+  color: var(--lp-accent);
+  background-color: var(--lp-bg);
+}
+
+.rail-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 
 .rail-title {
@@ -794,7 +885,7 @@
    STAGE 4: PROJECT JOURNEY (340svh)
    ============================================================================ */
 .stage-journey {
-  height: 340svh;
+  height: 250svh;
   border-top: 1px solid var(--lp-ring);
 }
 
@@ -858,11 +949,12 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  pointer-events: none;
-  user-select: none;
 }
 
 .cue-item {
+  appearance: none;
+  width: 100%;
+  text-align: left;
   position: relative;
   display: flex;
   align-items: center;
@@ -875,10 +967,16 @@
   font-size: 14px;
   font-weight: 500;
   color: var(--lp-fg-muted);
+  cursor: pointer;
   transition:
     border-color 0.3s var(--lp-ease-stage),
     background-color 0.3s var(--lp-ease-stage),
     color 0.3s var(--lp-ease-stage);
+}
+
+.cue-item:hover:not(.is-current) {
+  border-color: var(--lp-ring-hover);
+  color: var(--lp-fg);
 }
 
 .cue-item__main {
@@ -1129,10 +1227,10 @@
 }
 
 /* ============================================================================
-   STAGE 5: ISOMETRIC CAD EXPLODED ASSEMBLY + 3 CHAPTERS (260svh)
+   STAGE 5: ISOMETRIC CAD EXPLODED ASSEMBLY + 3 CHAPTERS (200svh)
    ============================================================================ */
 .stage-band {
-  height: 260svh;
+  height: 200svh;
   border-top: 1px solid var(--lp-ring);
 }
 
@@ -1186,19 +1284,51 @@
   width: 100%;
 }
 
+@keyframes cad-dash-flow {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 20px 0;
+  }
+}
+
 .cad-connector {
   width: 100%;
   height: 1px;
   border-top: 1px dashed var(--lp-cad-muted);
+  transition: border-color 0.35s var(--lp-ease);
+}
+
+.cad-connector.is-passed {
+  border-top-color: transparent;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--lp-accent) 0 5px,
+    transparent 5px 10px
+  );
+  background-size: 20px 1px;
+  animation: cad-dash-flow 1.4s linear infinite;
 }
 
 .cad-cluster {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  width: 100%;
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   min-height: 184px;
+  cursor: pointer;
+}
+
+.cad-cluster:focus-visible {
+  outline: 1px solid var(--lp-accent);
+  outline-offset: 4px;
 }
 
 .cad-glow {
@@ -1366,7 +1496,18 @@
   border-radius: 0;
   padding: 20px;
   opacity: 1;
+  cursor: pointer;
   transition: border-color 0.35s var(--lp-ease-stage), background-color 0.35s var(--lp-ease-stage);
+}
+
+.chapter-card:hover:not(.is-active) {
+  border-color: var(--lp-ring-hover);
+  background-color: var(--lp-surface);
+}
+
+.chapter-card:focus-visible {
+  outline: 1px solid var(--lp-accent);
+  outline-offset: -1px;
 }
 
 .chapter-card.is-active {
@@ -1452,8 +1593,16 @@
   transition: opacity 0.2s var(--lp-ease);
 }
 
+.section-action-link svg {
+  transition: transform 180ms var(--lp-ease);
+}
+
 .section-action-link:hover {
   opacity: 0.78;
+}
+
+.section-action-link:hover svg {
+  transform: translate3d(3px, -3px, 0);
 }
 
 /* Top 8 Job Categories (DB) */
@@ -1475,15 +1624,22 @@
   border-right: 1px solid var(--lp-ring);
   border-bottom: 1px solid var(--lp-ring);
   background-color: var(--lp-surface-alt);
-  transition: background-color 0.24s var(--lp-ease), border-color 0.24s var(--lp-ease);
+  transition:
+    background-color 180ms var(--lp-ease),
+    border-color 180ms var(--lp-ease),
+    opacity 180ms var(--lp-ease);
+}
+
+.category-cell--empty {
+  opacity: 0.55;
 }
 
 .category-cell:hover {
-  background-color: var(--lp-surface);
-}
-
-.category-cell--featured {
-  background-color: var(--lp-surface);
+  outline: 1px solid var(--lp-accent);
+  outline-offset: -1px;
+  z-index: 1;
+  background-color: var(--lp-bg);
+  opacity: 1;
 }
 
 .category-cell__top {
@@ -1502,12 +1658,16 @@
   border: 1px solid var(--lp-ring);
   background-color: var(--lp-bg);
   color: var(--lp-fg);
-  transition: border-color 0.24s var(--lp-ease), color 0.24s var(--lp-ease);
+  transition:
+    border-color 180ms var(--lp-ease),
+    background-color 180ms var(--lp-ease),
+    color 180ms var(--lp-ease);
 }
 
 .category-cell:hover .category-cell__icon {
   border-color: var(--lp-accent);
-  color: var(--lp-accent);
+  background-color: var(--lp-accent);
+  color: #ffffff;
 }
 
 .category-cell__name {
@@ -1538,6 +1698,37 @@
   gap: 8px;
   padding-top: 12px;
   border-top: 1px solid var(--lp-ring);
+}
+
+.category-cell__count {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.category-cell__count--active {
+  color: var(--lp-fg);
+  font-weight: 600;
+}
+
+.category-cell__live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 100px;
+  background-color: var(--lp-green);
+  flex-shrink: 0;
+}
+
+.category-cell__arrow {
+  color: var(--lp-fg-muted);
+  transition:
+    transform 180ms var(--lp-ease),
+    color 180ms var(--lp-ease);
+}
+
+.category-cell:hover .category-cell__arrow {
+  color: var(--lp-accent);
+  transform: translate3d(3px, -3px, 0);
 }
 
 .categories-empty {
@@ -1605,6 +1796,44 @@
   font-weight: 500;
 }
 
+.pricing-table thead th.pricing-action-col,
+.pricing-table tbody td.pricing-action-cell {
+  text-align: right;
+}
+
+.pricing-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 0;
+  border: 1px solid var(--lp-ring-hover);
+  background-color: transparent;
+  color: var(--lp-fg);
+  font-family: var(--lp-font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transition:
+    border-color 180ms var(--lp-ease),
+    color 180ms var(--lp-ease);
+}
+
+.pricing-action-btn:hover {
+  border-color: var(--lp-accent);
+  color: var(--lp-accent);
+}
+
+.pricing-action-arrow {
+  flex-shrink: 0;
+  transition: transform 180ms var(--lp-ease);
+}
+
+.pricing-action-btn:hover .pricing-action-arrow {
+  transform: translate3d(2px, -2px, 0);
+}
+
 /* FAQ 2 columns */
 .faq-layout {
   display: grid;
@@ -1615,6 +1844,8 @@
 }
 
 .faq-aside {
+  position: sticky;
+  top: calc(var(--lp-header-h) + 32px);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -1724,11 +1955,61 @@
   transform: rotate(45deg);
 }
 
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 240ms var(--lp-ease);
+}
+
+.faq-item[data-open="true"] .faq-panel {
+  grid-template-rows: 1fr;
+}
+
+.faq-panel__inner {
+  overflow: hidden;
+}
+
 .faq-body {
   padding: 0 24px 22px 0;
   font-size: 15px;
   line-height: 1.65;
   color: var(--lp-fg-sub);
+}
+
+/* Final Conversion CTA Band */
+.final-cta-band {
+  padding: 80px var(--lp-gutter);
+  border-top: 1px solid var(--lp-ring);
+  background-color: var(--lp-surface);
+}
+
+.final-cta-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) auto;
+  align-items: center;
+  gap: 32px;
+  width: 100%;
+}
+
+.final-cta-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.final-cta-title {
+  font-size: clamp(28px, 3.6vw, 48px);
+  letter-spacing: -1.4px;
+  line-height: 1.1;
+  max-width: 18ch;
+}
+
+.final-cta-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 /* ============================================================================
@@ -1757,6 +2038,15 @@
   .faq-layout {
     grid-template-columns: 1fr;
     gap: 32px;
+  }
+
+  .faq-aside {
+    position: static;
+  }
+
+  .final-cta-grid {
+    grid-template-columns: 1fr;
+    align-items: flex-start;
   }
 
   .faq-body {
@@ -2156,6 +2446,14 @@
   .cad-stage-inner,
   .cad-layer {
     transform: none !important;
+    transition: none !important;
+  }
+
+  .cad-connector.is-passed {
+    animation: none !important;
+  }
+
+  .faq-panel {
     transition: none !important;
   }
 

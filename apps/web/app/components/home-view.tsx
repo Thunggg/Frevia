@@ -128,6 +128,27 @@ function stageProgress(stageEl: HTMLElement | null): number {
   return clamp(-stageEl.getBoundingClientRect().top / denom, 0, 1);
 }
 
+function scrollStageToProgress(
+  stageEl: HTMLElement | null,
+  targetProgress: number,
+  prefersReduced: boolean,
+): boolean {
+  if (!stageEl) return false;
+  const sticky = stageEl.querySelector<HTMLElement>(".stage-sticky");
+  if (!sticky) return false;
+  const denom = stageEl.offsetHeight - sticky.offsetHeight;
+  if (denom <= 0) return false;
+  const targetTop =
+    window.scrollY +
+    stageEl.getBoundingClientRect().top +
+    denom * clamp(targetProgress, 0, 1);
+  window.scrollTo({
+    top: targetTop,
+    behavior: prefersReduced ? "auto" : "smooth",
+  });
+  return true;
+}
+
 export function HomeView({ categories = [] }: HomeViewProps) {
   const tCategories = useTranslations("home.categories");
   const tFaqs = useTranslations("home.faqs");
@@ -154,10 +175,56 @@ export function HomeView({ categories = [] }: HomeViewProps) {
   const journeyPhaseRef = useRef(0);
   const chapterIndexRef = useRef(0);
   const heroInertRef = useRef(false);
+  const reducedInitializedRef = useRef(false);
 
   const top8Categories = [...categories]
     .sort((a, b) => b.jobCount - a.jobCount)
     .slice(0, 8);
+  const totalOpenJobs = categories.reduce(
+    (sum, category) => sum + (category.jobCount ?? 0),
+    0,
+  );
+
+  const handleSelectRailCard = (index: number) => {
+    const next = clamp(index, 0, 5);
+    railIndexRef.current = next;
+    setRailIndex(next);
+    const didScroll = scrollStageToProgress(
+      stageRailRef.current,
+      0.04 + (next / 5) * 0.88,
+      prefersReduced,
+    );
+    if (!didScroll) {
+      const cards = railTrackRef.current?.querySelectorAll<HTMLElement>(".bento-card");
+      cards?.[next]?.scrollIntoView({
+        behavior: "auto",
+        block: "nearest",
+        inline: "nearest",
+      });
+    }
+  };
+
+  const handleSelectJourneyPhase = (phaseIdx: number) => {
+    const next = clamp(phaseIdx, 0, 3);
+    journeyPhaseRef.current = next;
+    setJourneyPhase(next);
+    scrollStageToProgress(
+      stageJourneyRef.current,
+      (next + 0.6) / 4,
+      prefersReduced,
+    );
+  };
+
+  const handleSelectChapter = (chapterIdx: number) => {
+    const next = clamp(chapterIdx, 0, 2);
+    chapterIndexRef.current = next;
+    setChapterIndex(next);
+    scrollStageToProgress(
+      stageBandRef.current,
+      (next + 0.5) / 3,
+      prefersReduced,
+    );
+  };
 
   const faqItems = [
     { q: tFaqs("q1"), a: tFaqs("a1") },
@@ -177,7 +244,6 @@ export function HomeView({ categories = [] }: HomeViewProps) {
   useEffect(() => {
     setIsReady(true);
 
-    const root = document.documentElement;
     const container = containerRef.current;
     if (!container) return;
 
@@ -235,7 +301,7 @@ export function HomeView({ categories = [] }: HomeViewProps) {
     const measureHeaderHeight = () => {
       const headerEl = container.querySelector<HTMLElement>("header");
       if (headerEl) {
-        root.style.setProperty("--lp-header-h", `${headerEl.offsetHeight}px`);
+        container.style.setProperty("--lp-header-h", `${headerEl.offsetHeight}px`);
       }
     };
 
@@ -244,37 +310,49 @@ export function HomeView({ categories = [] }: HomeViewProps) {
       const sticky = railStickyRef.current;
       if (!track || !sticky) return;
       const overflow = Math.max(0, track.scrollWidth - sticky.clientWidth);
-      root.style.setProperty("--rail-overflow", `${overflow}px`);
+      container.style.setProperty("--rail-overflow", `${overflow}px`);
     };
 
     const updateScroll = () => {
       sweepVisibleReveals();
 
+      const maxScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight,
+      );
+      const scrollProgress = clamp(window.scrollY / maxScroll, 0, 1);
+      container.style.setProperty("--scroll-progress", scrollProgress.toFixed(4));
+
       if (reduced) {
-        if (journeyPhaseRef.current !== 3) {
-          journeyPhaseRef.current = 3;
-          setJourneyPhase(3);
-        }
-        if (chapterIndexRef.current !== 2) {
-          chapterIndexRef.current = 2;
-          setChapterIndex(2);
+        if (!reducedInitializedRef.current) {
+          reducedInitializedRef.current = true;
+          if (journeyPhaseRef.current !== 3) {
+            journeyPhaseRef.current = 3;
+            setJourneyPhase(3);
+          }
+          if (chapterIndexRef.current !== 2) {
+            chapterIndexRef.current = 2;
+            setChapterIndex(2);
+          }
         }
         if (heroInertRef.current) {
           heroInertRef.current = false;
           setHeroInert(false);
         }
-        root.style.setProperty("--hero-y", "0px");
-        root.style.setProperty("--hero-alpha", "1");
-        root.style.setProperty("--wipe", "100%");
-        root.style.setProperty("--manifesto-scale", "1");
-        root.style.setProperty("--rail-progress", "0");
-        root.style.setProperty("--card-alpha", "1");
-        root.style.setProperty("--card-y", "0px");
-        root.style.setProperty("--card-scale", "1");
-        root.style.setProperty("--card-meter", "1");
-        root.style.setProperty("--copy-x", "0px");
+        container.style.setProperty("--hero-y", "0px");
+        container.style.setProperty("--hero-alpha", "1");
+        container.style.setProperty("--wipe", "100%");
+        container.style.setProperty("--manifesto-scale", "1");
+        container.style.setProperty("--rail-progress", "0");
+        container.style.setProperty("--card-alpha", "1");
+        container.style.setProperty("--card-y", "0px");
+        container.style.setProperty("--card-scale", "1");
+        container.style.setProperty("--card-meter", "1");
+        container.style.setProperty("--copy-x", "0px");
         return;
       }
+
+      reducedInitializedRef.current = false;
 
       // Stage 1: Hero
       const pHero = stageProgress(stageHeroRef.current);
@@ -282,8 +360,8 @@ export function HomeView({ categories = [] }: HomeViewProps) {
       const heroY = (-42 * heroT).toFixed(2);
       const heroAlpha = clamp(1 - heroT * 1.12, 0, 1);
 
-      root.style.setProperty("--hero-y", `${heroY}px`);
-      root.style.setProperty("--hero-alpha", heroAlpha.toFixed(4));
+      container.style.setProperty("--hero-y", `${heroY}px`);
+      container.style.setProperty("--hero-alpha", heroAlpha.toFixed(4));
       const nextInert = heroAlpha < 0.05;
       if (nextInert !== heroInertRef.current) {
         heroInertRef.current = nextInert;
@@ -294,13 +372,13 @@ export function HomeView({ categories = [] }: HomeViewProps) {
       const pMan = stageProgress(stageManifestoRef.current);
       const wipePct = (clamp(pMan / 0.88, 0, 1) * 100).toFixed(2);
       const manScale = (1 + 0.04 * pMan).toFixed(4);
-      root.style.setProperty("--wipe", `${wipePct}%`);
-      root.style.setProperty("--manifesto-scale", manScale);
+      container.style.setProperty("--wipe", `${wipePct}%`);
+      container.style.setProperty("--manifesto-scale", manScale);
 
       // Stage 3: Horizontal Bento Rail
       const pRailRaw = stageProgress(stageRailRef.current);
       const pRail = clamp((pRailRaw - 0.04) / 0.88, 0, 1);
-      root.style.setProperty("--rail-progress", pRail.toFixed(5));
+      container.style.setProperty("--rail-progress", pRail.toFixed(5));
       const nextRailIdx = Math.min(5, Math.floor(pRail * 6));
       if (nextRailIdx !== railIndexRef.current) {
         railIndexRef.current = nextRailIdx;
@@ -318,15 +396,15 @@ export function HomeView({ categories = [] }: HomeViewProps) {
         );
         const pJour = stageProgress(stageJourney);
 
-        root.style.setProperty("--card-alpha", (0.28 + 0.72 * approach).toFixed(4));
-        root.style.setProperty("--card-y", `${(32 * (1 - approach)).toFixed(2)}px`);
-        root.style.setProperty("--card-scale", (0.9 + 0.1 * approach).toFixed(4));
-        root.style.setProperty("--copy-x", `${(10 * (0.5 - pJour)).toFixed(2)}px`);
+        container.style.setProperty("--card-alpha", (0.28 + 0.72 * approach).toFixed(4));
+        container.style.setProperty("--card-y", `${(32 * (1 - approach)).toFixed(2)}px`);
+        container.style.setProperty("--card-scale", (0.9 + 0.1 * approach).toFixed(4));
+        container.style.setProperty("--copy-x", `${(10 * (0.5 - pJour)).toFixed(2)}px`);
 
         const nextPhase = Math.min(3, Math.floor(pJour * 4));
         const meter = clamp((pJour - 0.25) / 0.22, 0, 1);
 
-        root.style.setProperty("--card-meter", meter.toFixed(4));
+        container.style.setProperty("--card-meter", meter.toFixed(4));
         if (nextPhase !== journeyPhaseRef.current) {
           journeyPhaseRef.current = nextPhase;
           setJourneyPhase(nextPhase);
@@ -430,10 +508,10 @@ export function HomeView({ categories = [] }: HomeViewProps) {
                   </h1>
                   <p
                     className="hero-sub"
-                    data-split
-                    aria-label={tLanding("hero.subtext")}
+                    data-rev
+                    style={{ "--d": "70ms" } as React.CSSProperties}
                   >
-                    <SplitWords text={tLanding("hero.subtext")} />
+                    {tLanding("hero.subtext")}
                   </p>
 
                   <div
@@ -443,25 +521,24 @@ export function HomeView({ categories = [] }: HomeViewProps) {
                   >
                     <Link href="/job" className="hero-cta-btn">
                       <span>{tLanding("hero.findWorkCta")}</span>
-                      <svg
-                        className="hero-cta-arrow"
-                        width="12"
-                        height="12"
-                        viewBox="0 0 12 12"
-                        fill="none"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8"
-                          stroke="currentColor"
-                          strokeWidth="1.6"
-                        />
-                      </svg>
+                      <ArrowUpRight className="hero-cta-arrow size-4" aria-hidden="true" />
+                    </Link>
+
+                    <Link href="/register?role=client" className="hero-cta-secondary">
+                      {tLanding("hero.postJobCta")}
                     </Link>
                   </div>
                 </div>
 
                 <div className="hero-bottom-meta">
+                  {totalOpenJobs > 0 ? (
+                    <span className="hero-live-badge">
+                      <span className="hero-live-dot" aria-hidden="true" />
+                      <span className="mono-label hero-live-count">
+                        {tLanding("hero.openJobsLive", { count: totalOpenJobs })}
+                      </span>
+                    </span>
+                  ) : null}
                   <span className="mono-label">{tLanding("hero.bottomLine")}</span>
                 </div>
               </div>
@@ -519,16 +596,22 @@ export function HomeView({ categories = [] }: HomeViewProps) {
           trackRef={railTrackRef}
           railIndex={railIndex}
           categories={categories}
+          onSelectCard={handleSelectRailCard}
         />
 
         {/* ── Stage 4: Project Journey Timeline ── */}
-        <HomeJourneyStage stageRef={stageJourneyRef} phase={journeyPhase} />
+        <HomeJourneyStage
+          stageRef={stageJourneyRef}
+          phase={journeyPhase}
+          onSelectPhase={handleSelectJourneyPhase}
+        />
 
         {/* ── Stage 5: Isometric CAD Exploded Assembly & 3 Chapters ── */}
         <HomeBandStage
           stageRef={stageBandRef}
           activeIndex={chapterIndex}
           prefersReduced={prefersReduced}
+          onSelectChapter={handleSelectChapter}
         />
 
         {/* ── Top 8 Job Categories (from Database) ── */}
@@ -565,11 +648,12 @@ export function HomeView({ categories = [] }: HomeViewProps) {
             <div className="categories-grid">
               {top8Categories.map((category, index) => {
                 const Icon = getCategoryIcon(category.slug, category.name);
+                const hasJobs = category.jobCount > 0;
                 return (
                   <Link
                     key={category.id}
                     href={`/job?category=${category.slug}`}
-                    className={`category-cell ${index % 3 === 1 ? "category-cell--featured" : ""}`}
+                    className={`category-cell ${hasJobs ? "" : "category-cell--empty"}`}
                     data-rev
                     style={{ "--d": `${Math.min(index * 55, 440)}ms` } as React.CSSProperties}
                   >
@@ -586,10 +670,17 @@ export function HomeView({ categories = [] }: HomeViewProps) {
                     </div>
 
                     <div className="category-cell__foot">
-                      <span className="mono-label">
-                        {tCategories("jobsCount", { count: category.jobCount })}
+                      <span
+                        className={`mono-label category-cell__count ${
+                          hasJobs ? "category-cell__count--active" : ""
+                        }`}
+                      >
+                        {hasJobs ? (
+                          <span className="category-cell__live-dot" aria-hidden="true" />
+                        ) : null}
+                        <span>{tCategories("jobsCount", { count: category.jobCount })}</span>
                       </span>
-                      <ArrowUpRight className="size-3.5 text-[var(--lp-fg-muted)]" />
+                      <ArrowUpRight className="category-cell__arrow size-3.5" />
                     </div>
                   </Link>
                 );
@@ -625,6 +716,9 @@ export function HomeView({ categories = [] }: HomeViewProps) {
                 <th scope="col">{tLanding("pricing.columns.forWho")}</th>
                 <th scope="col">{tLanding("pricing.columns.fee")}</th>
                 <th scope="col">{tLanding("pricing.columns.price")}</th>
+                <th scope="col" className="pricing-action-col">
+                  {tLanding("pricing.columns.action")}
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -654,6 +748,15 @@ export function HomeView({ categories = [] }: HomeViewProps) {
                   </td>
                   <td data-label={tLanding("pricing.columns.price")}>
                     {tLanding(`pricing.rows.${key}.price`)}
+                  </td>
+                  <td
+                    data-label={tLanding("pricing.columns.action")}
+                    className="pricing-action-cell"
+                  >
+                    <Link href="/register" className="pricing-action-btn">
+                      <span>{tLanding("pricing.cta")}</span>
+                      <ArrowUpRight className="pricing-action-arrow size-3.5" />
+                    </Link>
                   </td>
                 </tr>
               ))}
@@ -737,19 +840,57 @@ export function HomeView({ categories = [] }: HomeViewProps) {
                         </svg>
                       </span>
                     </button>
-                    {isOpen ? (
-                      <p
-                        id={panelId}
-                        role="region"
-                        aria-labelledby={triggerId}
-                        className="faq-body"
-                      >
-                        {item.a}
-                      </p>
-                    ) : null}
+                    <div
+                      id={panelId}
+                      role="region"
+                      aria-labelledby={triggerId}
+                      aria-hidden={!isOpen}
+                      className="faq-panel"
+                    >
+                      <div className="faq-panel__inner">
+                        <p className="faq-body">{item.a}</p>
+                      </div>
+                    </div>
                   </div>
                 );
               })}
+            </div>
+          </div>
+        </section>
+
+        {/* ── Final Conversion CTA Band ── */}
+        <section
+          className="final-cta-band"
+          id="bat-dau"
+          aria-label={tLanding("finalCta.title")}
+          data-section-rev
+        >
+          <div className="final-cta-grid">
+            <div className="final-cta-copy">
+              <span className="mono-label" data-rev style={{ "--d": "0ms" } as React.CSSProperties}>
+                {tLanding("finalCta.eyebrow")}
+              </span>
+              <h2
+                className="display-head final-cta-title"
+                data-split
+                aria-label={tLanding("finalCta.title")}
+              >
+                <SplitWords text={tLanding("finalCta.title")} />
+              </h2>
+            </div>
+
+            <div
+              className="final-cta-actions"
+              data-rev
+              style={{ "--d": "80ms" } as React.CSSProperties}
+            >
+              <Link href="/job" className="hero-cta-btn">
+                <span>{tLanding("finalCta.primaryCta")}</span>
+                <ArrowUpRight className="hero-cta-arrow size-4" aria-hidden="true" />
+              </Link>
+              <Link href="/register" className="hero-cta-secondary">
+                {tLanding("finalCta.secondaryCta")}
+              </Link>
             </div>
           </div>
         </section>

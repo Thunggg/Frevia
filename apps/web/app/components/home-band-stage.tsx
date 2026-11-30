@@ -8,6 +8,7 @@ type HomeBandStageProps = {
   stageRef: React.RefObject<HTMLElement | null>;
   activeIndex: number;
   prefersReduced: boolean;
+  onSelectChapter: (index: number) => void;
 };
 
 const CHAPTER_KEYS = ["c0", "c1", "c2"] as const;
@@ -22,10 +23,18 @@ export function HomeBandStage({
   stageRef,
   activeIndex,
   prefersReduced,
+  onSelectChapter,
 }: HomeBandStageProps) {
   const t = useTranslations("home.landing.band");
   const showcaseRef = useRef<HTMLDivElement | null>(null);
   const rafRef = useRef<number>(0);
+
+  const handleCardKeyDown = (e: React.KeyboardEvent<HTMLElement>, idx: number) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      onSelectChapter(idx);
+    }
+  };
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (prefersReduced) return;
@@ -78,12 +87,17 @@ export function HomeBandStage({
           className="cad-showcase"
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
-          aria-hidden="true"
         >
           <div className="cad-stage-inner">
             <div className="cad-clusters">
               {/* Cluster 01: Wireframe Sheet */}
-              <div className={`cad-cluster ${activeIndex === 0 ? "is-active" : ""}`}>
+              <button
+                type="button"
+                className={`cad-cluster ${activeIndex === 0 ? "is-active" : ""}`}
+                onClick={() => onSelectChapter(0)}
+                aria-pressed={activeIndex === 0}
+                aria-label={`${t("chapters.c0.idx")} - ${t("chapters.c0.title")}`}
+              >
                 <div className="cad-glow" />
                 <svg
                   className="cad-svg"
@@ -115,13 +129,22 @@ export function HomeBandStage({
                     <span>{CLUSTER_BADGES[0].label}</span>
                   </div>
                 ) : null}
-              </div>
+              </button>
 
               {/* Dashed 1px connector 1 -> 2 */}
-              <div className="cad-connector" />
+              <div
+                className={`cad-connector ${activeIndex >= 1 ? "is-passed" : ""}`}
+                aria-hidden="true"
+              />
 
               {/* Cluster 02: Dual Interlocking Isometric Planes + Vector Arrows */}
-              <div className={`cad-cluster ${activeIndex === 1 ? "is-active" : ""}`}>
+              <button
+                type="button"
+                className={`cad-cluster ${activeIndex === 1 ? "is-active" : ""}`}
+                onClick={() => onSelectChapter(1)}
+                aria-pressed={activeIndex === 1}
+                aria-label={`${t("chapters.c1.idx")} - ${t("chapters.c1.title")}`}
+              >
                 <div className="cad-glow" />
                 <svg
                   className="cad-svg"
@@ -157,13 +180,22 @@ export function HomeBandStage({
                     <span>{CLUSTER_BADGES[1].label}</span>
                   </div>
                 ) : null}
-              </div>
+              </button>
 
               {/* Dashed 1px connector 2 -> 3 */}
-              <div className="cad-connector" />
+              <div
+                className={`cad-connector ${activeIndex >= 2 ? "is-passed" : ""}`}
+                aria-hidden="true"
+              />
 
               {/* Cluster 03: Multi-Tier Assembled Isometric Architecture */}
-              <div className={`cad-cluster ${activeIndex === 2 ? "is-active" : ""}`}>
+              <button
+                type="button"
+                className={`cad-cluster ${activeIndex === 2 ? "is-active" : ""}`}
+                onClick={() => onSelectChapter(2)}
+                aria-pressed={activeIndex === 2}
+                aria-label={`${t("chapters.c2.idx")} - ${t("chapters.c2.title")}`}
+              >
                 <div className="cad-glow" />
                 <svg
                   className="cad-svg"
@@ -215,7 +247,7 @@ export function HomeBandStage({
                     <span>{CLUSTER_BADGES[2].label}</span>
                   </div>
                 ) : null}
-              </div>
+              </button>
             </div>
           </div>
         </div>
@@ -242,7 +274,14 @@ export function HomeBandStage({
                   data-rev
                   style={{ "--d": `${40 + idx * 70}ms` } as React.CSSProperties}
                 >
-                  <article className={`chapter-card ${isActive ? "is-active" : ""}`}>
+                  <article
+                    role="button"
+                    tabIndex={0}
+                    aria-pressed={isActive}
+                    onClick={() => onSelectChapter(idx)}
+                    onKeyDown={(e) => handleCardKeyDown(e, idx)}
+                    className={`chapter-card ${isActive ? "is-active" : ""}`}
+                  >
                     <div className="chapter-card__head">
                       <span className="chapter-card__idx">
                         {t(`chapters.${key}.idx`)}

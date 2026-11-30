@@ -6,6 +6,7 @@ import { SplitWords } from "./split-words";
 type HomeJourneyStageProps = {
   stageRef: React.RefObject<HTMLElement | null>;
   phase: number;
+  onSelectPhase: (phaseIdx: number) => void;
 };
 
 const PHASE_KEYS = ["p0", "p1", "p2", "p3"] as const;
@@ -26,7 +27,11 @@ const ROW_TIMELINE = [
   { key: "r4", left: "85.71%", width: "14.29%", isFocus: false },
 ] as const;
 
-export function HomeJourneyStage({ stageRef, phase }: HomeJourneyStageProps) {
+export function HomeJourneyStage({
+  stageRef,
+  phase,
+  onSelectPhase,
+}: HomeJourneyStageProps) {
   const t = useTranslations("home.landing.journey");
 
   const safePhaseKey = PHASE_KEYS[phase] ?? "p0";
@@ -86,8 +91,11 @@ export function HomeJourneyStage({ stageRef, phase }: HomeJourneyStageProps) {
                 const isFinalCompleted = phase === 3 && idx === 3;
 
                 return (
-                  <div
+                  <button
+                    type="button"
                     key={key}
+                    onClick={() => onSelectPhase(idx)}
+                    aria-pressed={isCurrent}
                     className={`cue-item ${isDone ? "is-done" : ""} ${isCurrent ? "is-current" : ""}`}
                   >
                     <span className="cue-item__main">
@@ -113,7 +121,7 @@ export function HomeJourneyStage({ stageRef, phase }: HomeJourneyStageProps) {
                         <span>{t("chips.cueCompleted")}</span>
                       </span>
                     ) : null}
-                  </div>
+                  </button>
                 );
               })}
             </div>

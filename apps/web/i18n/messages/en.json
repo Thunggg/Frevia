@@ -3867,7 +3867,9 @@
         "headline": "Right talent, right work, clear at every step",
         "subtext": "Post jobs, receive tailored freelancer proposals, and track every milestone in one workspace.",
         "bottomLine": "frevia · DIRECT COLLABORATION · MILESTONE ESCROW",
-        "findWorkCta": "Find work"
+        "findWorkCta": "Find work",
+        "postJobCta": "Post a job",
+        "openJobsLive": "{count} open jobs"
       },
       "manifesto": {
         "text": "Great projects start when the right person takes the right job, at a clear price."
@@ -3875,6 +3877,8 @@
       "rail": {
         "title": "Everything for one collaboration",
         "scrollHint": "SCROLL TO BROWSE · 0{index} — 06",
+        "prevCard": "Previous capability card",
+        "nextCard": "Next capability card",
         "cards": {
           "matching": {
             "title": "Smart Matching",
@@ -4143,11 +4147,13 @@
         "badge": "Frevia Fee Schedule",
         "caption": "Free job posting · $0 refund fee if a contract hold is declined or expires",
         "popularChip": "POPULAR",
+        "cta": "Get started",
         "columns": {
           "plan": "Role",
           "forWho": "For",
           "fee": "Service Fee",
-          "price": "Monthly Fee"
+          "price": "Monthly Fee",
+          "action": "Action"
         },
         "rows": {
           "p0": {
@@ -4175,6 +4181,12 @@
           "p2": "Clear evidence trail"
         },
         "cta": "View fee schedule"
+      },
+      "finalCta": {
+        "eyebrow": "READY TO BEGIN",
+        "title": "Start a transparent collaboration today.",
+        "primaryCta": "Find work",
+        "secondaryCta": "Create account"
       }
     }
   },

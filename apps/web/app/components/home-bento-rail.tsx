@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { JobCategoryBrowseItemType } from "@shared/types";
 import { SplitWords } from "./split-words";
 
@@ -11,6 +12,7 @@ type HomeBentoRailProps = {
   trackRef: React.RefObject<HTMLDivElement | null>;
   railIndex: number;
   categories: JobCategoryBrowseItemType[];
+  onSelectCard: (index: number) => void;
 };
 
 const MATCH_FIT = [true, true, false, false] as const;
@@ -30,6 +32,7 @@ export function HomeBentoRail({
   trackRef,
   railIndex,
   categories,
+  onSelectCard,
 }: HomeBentoRailProps) {
   const t = useTranslations("home.landing.rail");
 
@@ -53,9 +56,31 @@ export function HomeBentoRail({
           <h2 className="display-head rail-title" data-split aria-label={t("title")}>
             <SplitWords text={t("title")} />
           </h2>
-          <span className="mono-label" id="railHint">
-            {t("scrollHint", { index: railIndex + 1 })}
-          </span>
+          <div className="rail-controls">
+            <span className="mono-label" id="railHint">
+              {t("scrollHint", { index: railIndex + 1 })}
+            </span>
+            <div className="rail-nav">
+              <button
+                type="button"
+                className="rail-nav-btn"
+                aria-label={t("prevCard")}
+                onClick={() => onSelectCard(railIndex - 1)}
+                disabled={railIndex <= 0}
+              >
+                <ArrowLeft className="size-3.5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                className="rail-nav-btn"
+                aria-label={t("nextCard")}
+                onClick={() => onSelectCard(railIndex + 1)}
+                disabled={railIndex >= 5}
+              >
+                <ArrowRight className="size-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
         </div>
 
         <div className="rail-viewport">
