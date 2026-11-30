@@ -11,9 +11,13 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import styles from "./auth-shell.module.css";
 
 const SCENE_SLIDES = [
-  { key: "login", src: "/auth/login.jpg" },
-  { key: "register", src: "/auth/register.jpg" },
-  { key: "forgot", src: "/auth/forgot.jpg" },
+  { key: "login", src: "/auth/login.jpg", positionClass: "object-center" },
+  {
+    key: "register",
+    src: "/auth/register.jpg",
+    positionClass: "object-[center_62%]",
+  },
+  { key: "forgot", src: "/auth/forgot.jpg", positionClass: "object-center" },
 ] as const;
 
 export function AuthStageShell({ children }: { children: ReactNode }) {
@@ -37,13 +41,13 @@ export function AuthStageShell({ children }: { children: ReactNode }) {
 
       {/* Floating Framed Split-Card */}
       <main
-        className={`relative z-10 w-[92vw] max-w-[1060px] rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-[10px] shadow-[0_24px_80px_rgba(9,10,12,0.12)] dark:border-white/10 dark:bg-[#121416] dark:shadow-[0_24px_80px_rgba(0,0,0,0.65)] ${styles.reveal}`}
+        className={`relative z-10 w-[92vw] max-w-[1000px] rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-[10px] shadow-[0_24px_80px_rgba(9,10,12,0.12)] dark:border-white/10 dark:bg-[#121416] dark:shadow-[0_24px_80px_rgba(0,0,0,0.65)] ${styles.reveal}`}
       >
         <div className="relative w-full overflow-hidden md:min-h-[620px]">
           {/* Sliding Form Column (Right on Login, Left on Register) */}
           <div
-            className={`relative z-10 flex w-full flex-col bg-[#ffffff] p-6 transition-transform duration-[620ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-8 md:min-h-[620px] md:w-1/2 md:px-[44px] md:py-[36px] dark:bg-[#121416] ${
-              isRegister ? "md:translate-x-0" : "md:translate-x-full"
+            className={`relative z-10 flex w-full flex-col bg-[#ffffff] p-6 transition-transform duration-[620ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-8 md:min-h-[620px] md:w-[56%] md:px-[40px] md:py-[32px] dark:bg-[#121416] ${
+              isRegister ? "md:translate-x-0" : "md:translate-x-[78.571429%]"
             }`}
           >
             {/* Top Bar: Wordmark + Language & Theme Controls */}
@@ -123,9 +127,9 @@ export function AuthStageShell({ children }: { children: ReactNode }) {
           {/* Sliding Crisp Photo Window (Left on Login, Right on Register) */}
           <aside
             aria-hidden="true"
-            className={`hidden bg-[#090a0c] transition-transform duration-[620ms] ease-[cubic-bezier(0.22,1,0.36,1)] md:absolute md:inset-y-0 md:left-0 md:z-20 md:block md:w-1/2 overflow-hidden ${
+            className={`hidden bg-[#090a0c] transition-transform duration-[620ms] ease-[cubic-bezier(0.22,1,0.36,1)] md:absolute md:inset-y-0 md:left-0 md:z-20 md:block md:w-[44%] overflow-hidden ${
               isRegister
-                ? "md:translate-x-full md:border-l md:border-[#090a0c]/10 dark:md:border-white/10"
+                ? "md:translate-x-[127.272727%] md:border-l md:border-[#090a0c]/10 dark:md:border-white/10"
                 : "md:translate-x-0 md:border-r md:border-[#090a0c]/10 dark:md:border-white/10"
             }`}
           >
@@ -137,7 +141,7 @@ export function AuthStageShell({ children }: { children: ReactNode }) {
                   key={slide.key}
                   src={slide.src}
                   alt=""
-                  className={`absolute inset-0 h-full w-full object-cover object-center transition-[opacity,transform] duration-[620ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  className={`absolute inset-0 h-full w-full object-cover ${slide.positionClass} transition-[opacity,transform] duration-[620ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     isActive
                       ? "scale-100 opacity-100"
                       : "pointer-events-none scale-[1.03] opacity-0"

@@ -202,89 +202,91 @@ export function RegisterForm() {
             )}
           />
 
-          <Controller
-            name="password"
-            control={form.control}
-            render={({ field, fieldState }) => (
-              <Field data-invalid={fieldState.invalid}>
-                <FieldLabel htmlFor="register-password" className={EDITORIAL_FIELD_LABEL_CLASS}>
-                  {tField("password")}
-                </FieldLabel>
-                <div className="relative">
-                  <Input
-                    {...field}
-                    id="register-password"
-                    type={showPassword ? "text" : "password"}
-                    aria-invalid={fieldState.invalid}
-                    placeholder={t("passwordPlaceholder")}
-                    autoComplete="new-password"
-                    className={`${EDITORIAL_INPUT_CLASS} pr-10`}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className={EDITORIAL_PASSWORD_TOGGLE_CLASS}
-                    aria-label={
-                      showPassword
-                        ? tAction("hidePassword")
-                        : tAction("showPassword")
-                    }
-                  >
-                    {showPassword ? (
-                      <EyeOff className="size-4" />
-                    ) : (
-                      <Eye className="size-4" />
-                    )}
-                  </button>
-                </div>
-                {fieldState.invalid && (
-                  <FieldError errors={[fieldState.error]} />
-                )}
-              </Field>
-            )}
-          />
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+            <Controller
+              name="password"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field data-invalid={fieldState.invalid}>
+                  <FieldLabel htmlFor="register-password" className={EDITORIAL_FIELD_LABEL_CLASS}>
+                    {tField("password")}
+                  </FieldLabel>
+                  <div className="relative">
+                    <Input
+                      {...field}
+                      id="register-password"
+                      type={showPassword ? "text" : "password"}
+                      aria-invalid={fieldState.invalid}
+                      placeholder={t("passwordPlaceholder")}
+                      autoComplete="new-password"
+                      className={`${EDITORIAL_INPUT_CLASS} pr-10`}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      className={EDITORIAL_PASSWORD_TOGGLE_CLASS}
+                      aria-label={
+                        showPassword
+                          ? tAction("hidePassword")
+                          : tAction("showPassword")
+                      }
+                    >
+                      {showPassword ? (
+                        <EyeOff className="size-4" />
+                      ) : (
+                        <Eye className="size-4" />
+                      )}
+                    </button>
+                  </div>
+                  {fieldState.invalid && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </Field>
+              )}
+            />
 
-          <Controller
-            name="confirmPassword"
-            control={form.control}
-            render={({ field, fieldState }) => (
-              <Field data-invalid={fieldState.invalid}>
-                <FieldLabel htmlFor="register-confirm-password" className={EDITORIAL_FIELD_LABEL_CLASS}>
-                  {tField("confirmPassword")}
-                </FieldLabel>
-                <div className="relative">
-                  <Input
-                    {...field}
-                    id="register-confirm-password"
-                    type={showConfirmPassword ? "text" : "password"}
-                    aria-invalid={fieldState.invalid}
-                    placeholder={t("confirmPasswordPlaceholder")}
-                    autoComplete="new-password"
-                    className={`${EDITORIAL_INPUT_CLASS} pr-10`}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                    className={EDITORIAL_PASSWORD_TOGGLE_CLASS}
-                    aria-label={
-                      showConfirmPassword
-                        ? tAction("hideConfirmPassword")
-                        : tAction("showConfirmPassword")
-                    }
-                  >
-                    {showConfirmPassword ? (
-                      <EyeOff className="size-4" />
-                    ) : (
-                      <Eye className="size-4" />
-                    )}
-                  </button>
-                </div>
-                {fieldState.invalid && (
-                  <FieldError errors={[fieldState.error]} />
-                )}
-              </Field>
-            )}
-          />
+            <Controller
+              name="confirmPassword"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field data-invalid={fieldState.invalid}>
+                  <FieldLabel htmlFor="register-confirm-password" className={EDITORIAL_FIELD_LABEL_CLASS}>
+                    {tField("confirmPassword")}
+                  </FieldLabel>
+                  <div className="relative">
+                    <Input
+                      {...field}
+                      id="register-confirm-password"
+                      type={showConfirmPassword ? "text" : "password"}
+                      aria-invalid={fieldState.invalid}
+                      placeholder={t("confirmPasswordPlaceholder")}
+                      autoComplete="new-password"
+                      className={`${EDITORIAL_INPUT_CLASS} pr-10`}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                      className={EDITORIAL_PASSWORD_TOGGLE_CLASS}
+                      aria-label={
+                        showConfirmPassword
+                          ? tAction("hideConfirmPassword")
+                          : tAction("showConfirmPassword")
+                      }
+                    >
+                      {showConfirmPassword ? (
+                        <EyeOff className="size-4" />
+                      ) : (
+                        <Eye className="size-4" />
+                      )}
+                    </button>
+                  </div>
+                  {fieldState.invalid && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </Field>
+              )}
+            />
+          </div>
 
           <Controller
             name="code"
