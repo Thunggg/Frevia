@@ -98,6 +98,8 @@ function getNotificationIcon(type?: string) {
   }
 }
 
+import { NotificationSkeletonList } from "@/components/skeletons/shared-feature-skeletons";
+
 type TabType = "ALL" | "UNREAD" | "READ";
 
 export type NotificationsClientProps = {
@@ -105,32 +107,6 @@ export type NotificationsClientProps = {
   embedded?: boolean;
   basePath?: string;
 };
-
-function NotificationSkeletonList() {
-  return (
-    <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-xs divide-y divide-border/70">
-      {Array.from({ length: 5 }).map((_, index) => (
-        <div
-          key={index}
-          className="flex items-start gap-4 px-5 py-4 sm:px-6 sm:py-5"
-        >
-          <div className="size-10 shrink-0 animate-pulse rounded-xl bg-muted" />
-          <div className="min-w-0 flex-1 space-y-2.5">
-            <div className="flex items-center gap-2">
-              <div className="h-4 w-48 animate-pulse rounded-md bg-muted" />
-              <div className="h-4 w-10 animate-pulse rounded-full bg-muted" />
-            </div>
-            <div className="h-3.5 w-full max-w-lg animate-pulse rounded-md bg-muted" />
-            <div className="h-3 w-28 animate-pulse rounded-md bg-muted" />
-          </div>
-          <div className="flex shrink-0 items-center gap-1">
-            <div className="size-8 animate-pulse rounded-xl bg-muted" />
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
 
 export function NotificationsClient({
   headerRole = "FREELANCER",

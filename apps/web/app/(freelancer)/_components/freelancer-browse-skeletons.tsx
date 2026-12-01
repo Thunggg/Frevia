@@ -554,3 +554,97 @@ export function ProposalDetailPageSkeleton() {
     </div>
   );
 }
+
+/**
+ * Full-route skeleton matching `SearchJobsContent`.
+ */
+export function SearchJobsPageSkeleton() {
+  return (
+    <div
+      className="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 font-sans sm:px-6 lg:px-8"
+      aria-busy="true"
+    >
+      {/* Breadcrumb + Search bar */}
+      <div className="space-y-3">
+        <Skeleton className="h-3.5 w-44 rounded-md" />
+        <Skeleton className="h-12 w-full rounded-full" />
+      </div>
+
+      {/* Toolbar (Save Search + Sort) */}
+      <div className="flex flex-col justify-between gap-3 border-b border-border pt-2 pb-3 sm:flex-row sm:items-center">
+        <div className="flex items-center gap-2.5">
+          <Skeleton className="h-9 w-28 rounded-full" />
+          <Skeleton className="h-9 w-32 rounded-full" />
+        </div>
+        <div className="flex items-center gap-2">
+          <Skeleton className="h-9 w-28 rounded-lg" />
+          <Skeleton className="h-9 w-36 rounded-lg" />
+        </div>
+      </div>
+
+      {/* Filters sidebar / column + Job Cards */}
+      <div className="flex flex-col gap-6 lg:flex-row">
+        <aside className="hidden w-64 shrink-0 space-y-5 lg:block">
+          {Array.from({ length: 4 }, (_, index) => (
+            <div key={index} className="space-y-2 border-b border-border/60 pb-4">
+              <Skeleton className="h-4 w-28 rounded-md" />
+              <Skeleton className="h-3.5 w-36 rounded-md" />
+              <Skeleton className="h-3.5 w-32 rounded-md" />
+            </div>
+          ))}
+        </aside>
+        <div className="min-w-0 flex-1">
+          <JobCardListSkeleton />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Full-route skeleton matching `FindWorkGuestView` on `/job`.
+ */
+export function GuestFindWorkPageSkeleton() {
+  return (
+    <div className="flex min-h-dvh flex-col bg-background font-sans" aria-busy="true">
+      {/* Guest Header Bar */}
+      <div className="border-b border-border/80 bg-background/90">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-6">
+            <Skeleton className="h-8 w-24 rounded-md" />
+            <div className="hidden items-center gap-3 md:flex">
+              <Skeleton className="h-6 w-20 rounded-full" />
+              <Skeleton className="h-6 w-16 rounded-full" />
+              <Skeleton className="h-6 w-16 rounded-full" />
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <Skeleton className="h-8 w-20 rounded-md" />
+            <Skeleton className="h-9 w-24 rounded-none" />
+          </div>
+        </div>
+      </div>
+
+      <main className="flex-1 pt-6 pb-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {/* Toolbar */}
+          <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-1 flex-wrap items-center gap-3 sm:flex-nowrap">
+              <Skeleton className="h-10 min-w-[220px] max-w-md flex-1 rounded-xl" />
+              <Skeleton className="h-10 w-28 shrink-0 rounded-xl" />
+              <Skeleton className="h-4 w-24 rounded-md" />
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Skeleton className="h-10 w-32 rounded-xl" />
+              <Skeleton className="h-10 w-28 rounded-xl" />
+              <Skeleton className="h-10 w-28 rounded-xl" />
+            </div>
+          </div>
+
+          <JobCardListSkeleton />
+        </div>
+      </main>
+    </div>
+  );
+}
+
