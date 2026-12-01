@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  1 DEC 2026 20:21
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  1 DEC 2026 20:49
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1645,12 +1645,12 @@ Package pdftex.def Info: images/sprint1/kvy/classDiagram/ForumManagement.pdf  u
 sed on input line 35.
 (pdftex.def)             Requested size: 418.79207pt x 347.91466pt.
  [110 <./images/sprint1/kvy/sequences/UC-14.02-view-forum-category-detail.pdf>]
-<images/sprint1/kvy/sequences/UC-14.03-view-post-list.pdf, id=2480, 1085.97713p
+<images/sprint1/kvy/sequences/UC-15.01-view-post-list.pdf, id=2480, 1085.97713p
 t x 945.5325pt>
-File: images/sprint1/kvy/sequences/UC-14.03-view-post-list.pdf Graphic file (ty
+File: images/sprint1/kvy/sequences/UC-15.01-view-post-list.pdf Graphic file (ty
 pe pdf)
-<use images/sprint1/kvy/sequences/UC-14.03-view-post-list.pdf>
-Package pdftex.def Info: images/sprint1/kvy/sequences/UC-14.03-view-post-list.p
+<use images/sprint1/kvy/sequences/UC-15.01-view-post-list.pdf>
+Package pdftex.def Info: images/sprint1/kvy/sequences/UC-15.01-view-post-list.p
 df  used on input line 38.
 (pdftex.def)             Requested size: 355.07599pt x 309.1556pt.
  [111]
@@ -1660,13 +1660,13 @@ f)
 Package pdftex.def Info: images/sprint1/kvy/classDiagram/ForumManagement.pdf  u
 sed on input line 43.
 (pdftex.def)             Requested size: 418.79207pt x 347.91466pt.
- [112 <./images/sprint1/kvy/sequences/UC-14.03-view-post-list.pdf>]
-<images/sprint1/kvy/sequences/UC-14.04-view-post-detail.pdf, id=2500, 1085.9771
+ [112 <./images/sprint1/kvy/sequences/UC-15.01-view-post-list.pdf>]
+<images/sprint1/kvy/sequences/UC-15.02-view-post-detail.pdf, id=2500, 1085.9771
 3pt x 1379.1525pt>
-File: images/sprint1/kvy/sequences/UC-14.04-view-post-detail.pdf Graphic file (
+File: images/sprint1/kvy/sequences/UC-15.02-view-post-detail.pdf Graphic file (
 type pdf)
-<use images/sprint1/kvy/sequences/UC-14.04-view-post-detail.pdf>
-Package pdftex.def Info: images/sprint1/kvy/sequences/UC-14.04-view-post-detail
+<use images/sprint1/kvy/sequences/UC-15.02-view-post-detail.pdf>
+Package pdftex.def Info: images/sprint1/kvy/sequences/UC-15.02-view-post-detail
 .pdf  used on input line 46.
 (pdftex.def)             Requested size: 355.07599pt x 450.93394pt.
 
@@ -1677,13 +1677,13 @@ f)
 Package pdftex.def Info: images/sprint1/kvy/classDiagram/ForumManagement.pdf  u
 sed on input line 51.
 (pdftex.def)             Requested size: 418.79207pt x 347.91466pt.
- [114 <./images/sprint1/kvy/sequences/UC-14.04-view-post-detail.pdf>]
-<images/sprint1/kvy/sequences/UC-14.05-create-post.pdf, id=2520, 1241.59856pt x
+ [114 <./images/sprint1/kvy/sequences/UC-15.02-view-post-detail.pdf>]
+<images/sprint1/kvy/sequences/UC-15.03-create-post.pdf, id=2520, 1241.59856pt x
  2011.515pt>
-File: images/sprint1/kvy/sequences/UC-14.05-create-post.pdf Graphic file (type 
+File: images/sprint1/kvy/sequences/UC-15.03-create-post.pdf Graphic file (type 
 pdf)
-<use images/sprint1/kvy/sequences/UC-14.05-create-post.pdf>
-Package pdftex.def Info: images/sprint1/kvy/sequences/UC-14.05-create-post.pdf 
+<use images/sprint1/kvy/sequences/UC-15.03-create-post.pdf>
+Package pdftex.def Info: images/sprint1/kvy/sequences/UC-15.03-create-post.pdf 
  used on input line 54.
 (pdftex.def)             Requested size: 355.07176pt x 575.2521pt.
 
@@ -1694,13 +1694,13 @@ f)
 Package pdftex.def Info: images/sprint1/kvy/classDiagram/ForumManagement.pdf  u
 sed on input line 59.
 (pdftex.def)             Requested size: 418.79207pt x 347.91466pt.
- [116 <./images/sprint1/kvy/sequences/UC-14.05-create-post.pdf>]
-<images/sprint1/kvy/sequences/UC-14.06-update-post.pdf, id=2541, 1241.59856pt x
+ [116 <./images/sprint1/kvy/sequences/UC-15.03-create-post.pdf>]
+<images/sprint1/kvy/sequences/UC-15.04-update-post.pdf, id=2541, 1241.59856pt x
  1921.1775pt>
-File: images/sprint1/kvy/sequences/UC-14.06-update-post.pdf Graphic file (type 
+File: images/sprint1/kvy/sequences/UC-15.04-update-post.pdf Graphic file (type 
 pdf)
-<use images/sprint1/kvy/sequences/UC-14.06-update-post.pdf>
-Package pdftex.def Info: images/sprint1/kvy/sequences/UC-14.06-update-post.pdf 
+<use images/sprint1/kvy/sequences/UC-15.04-update-post.pdf>
+Package pdftex.def Info: images/sprint1/kvy/sequences/UC-15.04-update-post.pdf 
  used on input line 62.
 (pdftex.def)             Requested size: 355.07176pt x 549.41743pt.
  [117]
@@ -1711,13 +1711,13 @@ Package pdftex.def Info: images/sprint1/kvy/classDiagram/ForumManagement.pdf  u
 sed on input line 67.
 (pdftex.def)             Requested size: 418.79207pt x 347.91466pt.
 
-[118 <./images/sprint1/kvy/sequences/UC-14.06-update-post.pdf>]
-<images/sprint1/kvy/sequences/UC-14.07-delete-post.pdf, id=2561, 1085.97713pt x
+[118 <./images/sprint1/kvy/sequences/UC-15.04-update-post.pdf>]
+<images/sprint1/kvy/sequences/UC-15.05-delete-post.pdf, id=2561, 1085.97713pt x
  1643.17882pt>
-File: images/sprint1/kvy/sequences/UC-14.07-delete-post.pdf Graphic file (type 
+File: images/sprint1/kvy/sequences/UC-15.05-delete-post.pdf Graphic file (type 
 pdf)
-<use images/sprint1/kvy/sequences/UC-14.07-delete-post.pdf>
-Package pdftex.def Info: images/sprint1/kvy/sequences/UC-14.07-delete-post.pdf 
+<use images/sprint1/kvy/sequences/UC-15.05-delete-post.pdf>
+Package pdftex.def Info: images/sprint1/kvy/sequences/UC-15.05-delete-post.pdf 
  used on input line 70.
 (pdftex.def)             Requested size: 355.07599pt x 537.2612pt.
  [119]
@@ -1727,13 +1727,13 @@ f)
 Package pdftex.def Info: images/sprint1/kvy/classDiagram/ForumManagement.pdf  u
 sed on input line 75.
 (pdftex.def)             Requested size: 418.79207pt x 347.91466pt.
- [120 <./images/sprint1/kvy/sequences/UC-14.07-delete-post.pdf>]
-<images/sprint1/kvy/sequences/UC-14.08-like-post.pdf, id=2581, 1085.97713pt x 2
+ [120 <./images/sprint1/kvy/sequences/UC-15.05-delete-post.pdf>]
+<images/sprint1/kvy/sequences/UC-15.06-like-post.pdf, id=2581, 1085.97713pt x 2
 167.13644pt>
-File: images/sprint1/kvy/sequences/UC-14.08-like-post.pdf Graphic file (type pd
+File: images/sprint1/kvy/sequences/UC-15.06-like-post.pdf Graphic file (type pd
 f)
-<use images/sprint1/kvy/sequences/UC-14.08-like-post.pdf>
-Package pdftex.def Info: images/sprint1/kvy/sequences/UC-14.08-like-post.pdf  u
+<use images/sprint1/kvy/sequences/UC-15.06-like-post.pdf>
+Package pdftex.def Info: images/sprint1/kvy/sequences/UC-15.06-like-post.pdf  u
 sed on input line 78.
 (pdftex.def)             Requested size: 329.7726pt x 658.08223pt.
  [121]
@@ -1743,13 +1743,13 @@ f)
 Package pdftex.def Info: images/sprint1/kvy/classDiagram/ForumManagement.pdf  u
 sed on input line 83.
 (pdftex.def)             Requested size: 418.79207pt x 347.91466pt.
- [122 <./images/sprint1/kvy/sequences/UC-14.08-like-post.pdf>]
-<images/sprint1/kvy/sequences/UC-14.09-unlike-post.pdf, id=2602, 1085.97713pt x
+ [122 <./images/sprint1/kvy/sequences/UC-15.06-like-post.pdf>]
+<images/sprint1/kvy/sequences/UC-15.07-unlike-post.pdf, id=2602, 1085.97713pt x
  2167.13644pt>
-File: images/sprint1/kvy/sequences/UC-14.09-unlike-post.pdf Graphic file (type 
+File: images/sprint1/kvy/sequences/UC-15.07-unlike-post.pdf Graphic file (type 
 pdf)
-<use images/sprint1/kvy/sequences/UC-14.09-unlike-post.pdf>
-Package pdftex.def Info: images/sprint1/kvy/sequences/UC-14.09-unlike-post.pdf 
+<use images/sprint1/kvy/sequences/UC-15.07-unlike-post.pdf>
+Package pdftex.def Info: images/sprint1/kvy/sequences/UC-15.07-unlike-post.pdf 
  used on input line 86.
 (pdftex.def)             Requested size: 329.7726pt x 658.08223pt.
  [123]
@@ -1759,13 +1759,13 @@ f)
 Package pdftex.def Info: images/sprint1/kvy/classDiagram/ForumManagement.pdf  u
 sed on input line 91.
 (pdftex.def)             Requested size: 418.79207pt x 347.91466pt.
- [124 <./images/sprint1/kvy/sequences/UC-14.09-unlike-post.pdf>]
-<images/sprint1/kvy/sequences/UC-14.10-view-post-likes.pdf, id=2622, 1085.97713
+ [124 <./images/sprint1/kvy/sequences/UC-15.07-unlike-post.pdf>]
+<images/sprint1/kvy/sequences/UC-15.08-view-post-likes.pdf, id=2622, 1085.97713
 pt x 1140.17963pt>
-File: images/sprint1/kvy/sequences/UC-14.10-view-post-likes.pdf Graphic file (t
+File: images/sprint1/kvy/sequences/UC-15.08-view-post-likes.pdf Graphic file (t
 ype pdf)
-<use images/sprint1/kvy/sequences/UC-14.10-view-post-likes.pdf>
-Package pdftex.def Info: images/sprint1/kvy/sequences/UC-14.10-view-post-likes.
+<use images/sprint1/kvy/sequences/UC-15.08-view-post-likes.pdf>
+Package pdftex.def Info: images/sprint1/kvy/sequences/UC-15.08-view-post-likes.
 pdf  used on input line 94.
 (pdftex.def)             Requested size: 355.07599pt x 372.7983pt.
  [125]
@@ -1775,13 +1775,13 @@ f)
 Package pdftex.def Info: images/sprint1/kvy/classDiagram/ForumManagement.pdf  u
 sed on input line 99.
 (pdftex.def)             Requested size: 418.79207pt x 347.91466pt.
- [126 <./images/sprint1/kvy/sequences/UC-14.10-view-post-likes.pdf>]
-<images/sprint1/kvy/sequences/UC-14.11-view-post-comments.pdf, id=2642, 1085.97
+ [126 <./images/sprint1/kvy/sequences/UC-15.08-view-post-likes.pdf>]
+<images/sprint1/kvy/sequences/UC-16.01-view-post-comments.pdf, id=2642, 1085.97
 713pt x 1140.17963pt>
-File: images/sprint1/kvy/sequences/UC-14.11-view-post-comments.pdf Graphic file
+File: images/sprint1/kvy/sequences/UC-16.01-view-post-comments.pdf Graphic file
  (type pdf)
-<use images/sprint1/kvy/sequences/UC-14.11-view-post-comments.pdf>
-Package pdftex.def Info: images/sprint1/kvy/sequences/UC-14.11-view-post-commen
+<use images/sprint1/kvy/sequences/UC-16.01-view-post-comments.pdf>
+Package pdftex.def Info: images/sprint1/kvy/sequences/UC-16.01-view-post-commen
 ts.pdf  used on input line 102.
 (pdftex.def)             Requested size: 355.07599pt x 372.7983pt.
  [127]
@@ -1791,13 +1791,13 @@ f)
 Package pdftex.def Info: images/sprint1/kvy/classDiagram/ForumManagement.pdf  u
 sed on input line 107.
 (pdftex.def)             Requested size: 418.79207pt x 347.91466pt.
- [128 <./images/sprint1/kvy/sequences/UC-14.11-view-post-comments.pdf>]
-<images/sprint1/kvy/sequences/UC-14.12-create-comment.pdf, id=2663, 1241.59856p
+ [128 <./images/sprint1/kvy/sequences/UC-16.01-view-post-comments.pdf>]
+<images/sprint1/kvy/sequences/UC-16.02-create-comment.pdf, id=2663, 1241.59856p
 t x 1736.40712pt>
-File: images/sprint1/kvy/sequences/UC-14.12-create-comment.pdf Graphic file (ty
+File: images/sprint1/kvy/sequences/UC-16.02-create-comment.pdf Graphic file (ty
 pe pdf)
-<use images/sprint1/kvy/sequences/UC-14.12-create-comment.pdf>
-Package pdftex.def Info: images/sprint1/kvy/sequences/UC-14.12-create-comment.p
+<use images/sprint1/kvy/sequences/UC-16.02-create-comment.pdf>
+Package pdftex.def Info: images/sprint1/kvy/sequences/UC-16.02-create-comment.p
 df  used on input line 110.
 (pdftex.def)             Requested size: 355.07176pt x 496.57689pt.
  [129]
@@ -1807,13 +1807,13 @@ f)
 Package pdftex.def Info: images/sprint1/kvy/classDiagram/ForumManagement.pdf  u
 sed on input line 115.
 (pdftex.def)             Requested size: 418.79207pt x 347.91466pt.
- [130 <./images/sprint1/kvy/sequences/UC-14.12-create-comment.pdf>]
-<images/sprint1/kvy/sequences/UC-14.13-update-comment.pdf, id=2683, 1241.59856p
+ [130 <./images/sprint1/kvy/sequences/UC-16.02-create-comment.pdf>]
+<images/sprint1/kvy/sequences/UC-16.03-update-comment.pdf, id=2683, 1241.59856p
 t x 1921.1775pt>
-File: images/sprint1/kvy/sequences/UC-14.13-update-comment.pdf Graphic file (ty
+File: images/sprint1/kvy/sequences/UC-16.03-update-comment.pdf Graphic file (ty
 pe pdf)
-<use images/sprint1/kvy/sequences/UC-14.13-update-comment.pdf>
-Package pdftex.def Info: images/sprint1/kvy/sequences/UC-14.13-update-comment.p
+<use images/sprint1/kvy/sequences/UC-16.03-update-comment.pdf>
+Package pdftex.def Info: images/sprint1/kvy/sequences/UC-16.03-update-comment.p
 df  used on input line 118.
 (pdftex.def)             Requested size: 355.07176pt x 549.41743pt.
  [131]
@@ -1823,13 +1823,13 @@ f)
 Package pdftex.def Info: images/sprint1/kvy/classDiagram/ForumManagement.pdf  u
 sed on input line 123.
 (pdftex.def)             Requested size: 418.79207pt x 347.91466pt.
- [132 <./images/sprint1/kvy/sequences/UC-14.13-update-comment.pdf>]
-<images/sprint1/kvy/sequences/UC-14.14-delete-comment.pdf, id=2703, 1085.97713p
+ [132 <./images/sprint1/kvy/sequences/UC-16.03-update-comment.pdf>]
+<images/sprint1/kvy/sequences/UC-16.04-delete-comment.pdf, id=2703, 1085.97713p
 t x 1643.17882pt>
-File: images/sprint1/kvy/sequences/UC-14.14-delete-comment.pdf Graphic file (ty
+File: images/sprint1/kvy/sequences/UC-16.04-delete-comment.pdf Graphic file (ty
 pe pdf)
-<use images/sprint1/kvy/sequences/UC-14.14-delete-comment.pdf>
-Package pdftex.def Info: images/sprint1/kvy/sequences/UC-14.14-delete-comment.p
+<use images/sprint1/kvy/sequences/UC-16.04-delete-comment.pdf>
+Package pdftex.def Info: images/sprint1/kvy/sequences/UC-16.04-delete-comment.p
 df  used on input line 126.
 (pdftex.def)             Requested size: 355.07599pt x 537.2612pt.
  [133]
@@ -1839,13 +1839,13 @@ f)
 Package pdftex.def Info: images/sprint1/kvy/classDiagram/ForumManagement.pdf  u
 sed on input line 131.
 (pdftex.def)             Requested size: 418.79207pt x 347.91466pt.
- [134 <./images/sprint1/kvy/sequences/UC-14.14-delete-comment.pdf>]
-<images/sprint1/kvy/sequences/UC-14.15-like-comment.pdf, id=2724, 1085.97713pt 
+ [134 <./images/sprint1/kvy/sequences/UC-16.04-delete-comment.pdf>]
+<images/sprint1/kvy/sequences/UC-16.05-like-comment.pdf, id=2724, 1085.97713pt 
 x 2167.13644pt>
-File: images/sprint1/kvy/sequences/UC-14.15-like-comment.pdf Graphic file (type
+File: images/sprint1/kvy/sequences/UC-16.05-like-comment.pdf Graphic file (type
  pdf)
-<use images/sprint1/kvy/sequences/UC-14.15-like-comment.pdf>
-Package pdftex.def Info: images/sprint1/kvy/sequences/UC-14.15-like-comment.pdf
+<use images/sprint1/kvy/sequences/UC-16.05-like-comment.pdf>
+Package pdftex.def Info: images/sprint1/kvy/sequences/UC-16.05-like-comment.pdf
   used on input line 134.
 (pdftex.def)             Requested size: 329.7726pt x 658.08223pt.
  [135]
@@ -1855,13 +1855,13 @@ f)
 Package pdftex.def Info: images/sprint1/kvy/classDiagram/ForumManagement.pdf  u
 sed on input line 139.
 (pdftex.def)             Requested size: 418.79207pt x 347.91466pt.
- [136 <./images/sprint1/kvy/sequences/UC-14.15-like-comment.pdf>]
-<images/sprint1/kvy/sequences/UC-14.16-unlike-comment.pdf, id=2744, 1085.97713p
+ [136 <./images/sprint1/kvy/sequences/UC-16.05-like-comment.pdf>]
+<images/sprint1/kvy/sequences/UC-16.06-unlike-comment.pdf, id=2744, 1085.97713p
 t x 2167.13644pt>
-File: images/sprint1/kvy/sequences/UC-14.16-unlike-comment.pdf Graphic file (ty
+File: images/sprint1/kvy/sequences/UC-16.06-unlike-comment.pdf Graphic file (ty
 pe pdf)
-<use images/sprint1/kvy/sequences/UC-14.16-unlike-comment.pdf>
-Package pdftex.def Info: images/sprint1/kvy/sequences/UC-14.16-unlike-comment.p
+<use images/sprint1/kvy/sequences/UC-16.06-unlike-comment.pdf>
+Package pdftex.def Info: images/sprint1/kvy/sequences/UC-16.06-unlike-comment.p
 df  used on input line 142.
 (pdftex.def)             Requested size: 329.7726pt x 658.08223pt.
  [137]
@@ -1871,17 +1871,17 @@ f)
 Package pdftex.def Info: images/sprint1/kvy/classDiagram/ForumManagement.pdf  u
 sed on input line 147.
 (pdftex.def)             Requested size: 418.79207pt x 347.91466pt.
- [138 <./images/sprint1/kvy/sequences/UC-14.16-unlike-comment.pdf>]
-<images/sprint1/kvy/sequences/UC-14.17-report-content.pdf, id=2764, 1085.97713p
+ [138 <./images/sprint1/kvy/sequences/UC-16.06-unlike-comment.pdf>]
+<images/sprint1/kvy/sequences/UC-16.07-report-content.pdf, id=2764, 1085.97713p
 t x 2163.04106pt>
-File: images/sprint1/kvy/sequences/UC-14.17-report-content.pdf Graphic file (ty
+File: images/sprint1/kvy/sequences/UC-16.07-report-content.pdf Graphic file (ty
 pe pdf)
-<use images/sprint1/kvy/sequences/UC-14.17-report-content.pdf>
-Package pdftex.def Info: images/sprint1/kvy/sequences/UC-14.17-report-content.p
+<use images/sprint1/kvy/sequences/UC-16.07-report-content.pdf>
+Package pdftex.def Info: images/sprint1/kvy/sequences/UC-16.07-report-content.p
 df  used on input line 150.
 (pdftex.def)             Requested size: 330.40228pt x 658.0928pt.
 )
-(sections/nhuy/2/sprint1.tex [139] [140 <./images/sprint1/kvy/sequences/UC-14.1
+(sections/nhuy/2/sprint1.tex [139] [140 <./images/sprint1/kvy/sequences/UC-16.0
 7-report-content.pdf>]
 <images/sprint1/nhuy/classDiagram/ProfileManagement.pdf, id=2785, 1768.68776pt 
 x 619.35388pt>
@@ -2195,12 +2195,12 @@ Package pdftex.def Info: images/sprint2/kvy/classDiagram/ManageConversation.pdf
   used on input line 21.
 (pdftex.def)             Requested size: 418.82225pt x 267.45074pt.
  [170 <./images/sprint1/ntin/sequences/UC-13.12-reject-contract-offer.pdf>]
-<images/sprint2/kvy/sequences/UC-27.01-view-conversation-list.pdf, id=3255, 108
+<images/sprint2/kvy/sequences/UC-29.01-view-conversation-list.pdf, id=3255, 108
 5.97713pt x 1140.17963pt>
-File: images/sprint2/kvy/sequences/UC-27.01-view-conversation-list.pdf Graphic 
+File: images/sprint2/kvy/sequences/UC-29.01-view-conversation-list.pdf Graphic 
 file (type pdf)
-<use images/sprint2/kvy/sequences/UC-27.01-view-conversation-list.pdf>
-Package pdftex.def Info: images/sprint2/kvy/sequences/UC-27.01-view-conversatio
+<use images/sprint2/kvy/sequences/UC-29.01-view-conversation-list.pdf>
+Package pdftex.def Info: images/sprint2/kvy/sequences/UC-29.01-view-conversatio
 n-list.pdf  used on input line 24.
 (pdftex.def)             Requested size: 355.07599pt x 372.7983pt.
  [171 <./images/sprint2/kvy/classDiagram/ManageConversation.pdf>]
@@ -2210,13 +2210,13 @@ File: images/sprint2/kvy/classDiagram/ManageConversation.pdf Graphic file (type
 Package pdftex.def Info: images/sprint2/kvy/classDiagram/ManageConversation.pdf
   used on input line 29.
 (pdftex.def)             Requested size: 418.82225pt x 267.45074pt.
- [172 <./images/sprint2/kvy/sequences/UC-27.01-view-conversation-list.pdf>]
-<images/sprint2/kvy/sequences/UC-27.02-start-conversation.pdf, id=3288, 1085.97
+ [172 <./images/sprint2/kvy/sequences/UC-29.01-view-conversation-list.pdf>]
+<images/sprint2/kvy/sequences/UC-29.02-start-conversation.pdf, id=3288, 1085.97
 713pt x 1616.9208pt>
-File: images/sprint2/kvy/sequences/UC-27.02-start-conversation.pdf Graphic file
+File: images/sprint2/kvy/sequences/UC-29.02-start-conversation.pdf Graphic file
  (type pdf)
-<use images/sprint2/kvy/sequences/UC-27.02-start-conversation.pdf>
-Package pdftex.def Info: images/sprint2/kvy/sequences/UC-27.02-start-conversati
+<use images/sprint2/kvy/sequences/UC-29.02-start-conversation.pdf>
+Package pdftex.def Info: images/sprint2/kvy/sequences/UC-29.02-start-conversati
 on.pdf  used on input line 32.
 (pdftex.def)             Requested size: 355.07599pt x 528.67575pt.
  [173]
@@ -2226,13 +2226,13 @@ File: images/sprint2/kvy/classDiagram/ManageConversation.pdf Graphic file (type
 Package pdftex.def Info: images/sprint2/kvy/classDiagram/ManageConversation.pdf
   used on input line 37.
 (pdftex.def)             Requested size: 418.82225pt x 267.45074pt.
- [174 <./images/sprint2/kvy/sequences/UC-27.02-start-conversation.pdf>]
-<images/sprint2/kvy/sequences/UC-27.03-view-conversation-detail.pdf, id=3308, 1
+ [174 <./images/sprint2/kvy/sequences/UC-29.02-start-conversation.pdf>]
+<images/sprint2/kvy/sequences/UC-29.03-view-conversation-detail.pdf, id=3308, 1
 085.97713pt x 1379.1525pt>
-File: images/sprint2/kvy/sequences/UC-27.03-view-conversation-detail.pdf Graphi
+File: images/sprint2/kvy/sequences/UC-29.03-view-conversation-detail.pdf Graphi
 c file (type pdf)
-<use images/sprint2/kvy/sequences/UC-27.03-view-conversation-detail.pdf>
-Package pdftex.def Info: images/sprint2/kvy/sequences/UC-27.03-view-conversatio
+<use images/sprint2/kvy/sequences/UC-29.03-view-conversation-detail.pdf>
+Package pdftex.def Info: images/sprint2/kvy/sequences/UC-29.03-view-conversatio
 n-detail.pdf  used on input line 40.
 (pdftex.def)             Requested size: 355.07599pt x 450.93394pt.
  [175]
@@ -2242,13 +2242,13 @@ File: images/sprint2/kvy/classDiagram/ManageConversation.pdf Graphic file (type
 Package pdftex.def Info: images/sprint2/kvy/classDiagram/ManageConversation.pdf
   used on input line 45.
 (pdftex.def)             Requested size: 418.82225pt x 267.45074pt.
- [176 <./images/sprint2/kvy/sequences/UC-27.03-view-conversation-detail.pdf>]
-<images/sprint2/kvy/sequences/UC-27.04-send-message.pdf, id=3329, 1085.97713pt 
+ [176 <./images/sprint2/kvy/sequences/UC-29.03-view-conversation-detail.pdf>]
+<images/sprint2/kvy/sequences/UC-29.04-send-message.pdf, id=3329, 1085.97713pt 
 x 1851.79831pt>
-File: images/sprint2/kvy/sequences/UC-27.04-send-message.pdf Graphic file (type
+File: images/sprint2/kvy/sequences/UC-29.04-send-message.pdf Graphic file (type
  pdf)
-<use images/sprint2/kvy/sequences/UC-27.04-send-message.pdf>
-Package pdftex.def Info: images/sprint2/kvy/sequences/UC-27.04-send-message.pdf
+<use images/sprint2/kvy/sequences/UC-29.04-send-message.pdf>
+Package pdftex.def Info: images/sprint2/kvy/sequences/UC-29.04-send-message.pdf
   used on input line 48.
 (pdftex.def)             Requested size: 355.07599pt x 605.47237pt.
  [177]
@@ -2258,13 +2258,13 @@ File: images/sprint2/kvy/classDiagram/ManageConversation.pdf Graphic file (type
 Package pdftex.def Info: images/sprint2/kvy/classDiagram/ManageConversation.pdf
   used on input line 53.
 (pdftex.def)             Requested size: 418.82225pt x 267.45074pt.
- [178 <./images/sprint2/kvy/sequences/UC-27.04-send-message.pdf>]
-<images/sprint2/kvy/sequences/UC-27.05-mark-message-as-read.pdf, id=3349, 1085.
+ [178 <./images/sprint2/kvy/sequences/UC-29.04-send-message.pdf>]
+<images/sprint2/kvy/sequences/UC-29.05-mark-message-as-read.pdf, id=3349, 1085.
 97713pt x 1379.1525pt>
-File: images/sprint2/kvy/sequences/UC-27.05-mark-message-as-read.pdf Graphic fi
+File: images/sprint2/kvy/sequences/UC-29.05-mark-message-as-read.pdf Graphic fi
 le (type pdf)
-<use images/sprint2/kvy/sequences/UC-27.05-mark-message-as-read.pdf>
-Package pdftex.def Info: images/sprint2/kvy/sequences/UC-27.05-mark-message-as-
+<use images/sprint2/kvy/sequences/UC-29.05-mark-message-as-read.pdf>
+Package pdftex.def Info: images/sprint2/kvy/sequences/UC-29.05-mark-message-as-
 read.pdf  used on input line 56.
 (pdftex.def)             Requested size: 355.07599pt x 450.93394pt.
 
@@ -2275,13 +2275,13 @@ File: images/sprint2/kvy/classDiagram/ManageConversation.pdf Graphic file (type
 Package pdftex.def Info: images/sprint2/kvy/classDiagram/ManageConversation.pdf
   used on input line 61.
 (pdftex.def)             Requested size: 418.82225pt x 267.45074pt.
- [180 <./images/sprint2/kvy/sequences/UC-27.05-mark-message-as-read.pdf>]
-<images/sprint2/kvy/sequences/UC-27.06-delete-recall-message.pdf, id=3369, 1085
+ [180 <./images/sprint2/kvy/sequences/UC-29.05-mark-message-as-read.pdf>]
+<images/sprint2/kvy/sequences/UC-29.06-delete-recall-message.pdf, id=3369, 1085
 .97713pt x 1769.65132pt>
-File: images/sprint2/kvy/sequences/UC-27.06-delete-recall-message.pdf Graphic f
+File: images/sprint2/kvy/sequences/UC-29.06-delete-recall-message.pdf Graphic f
 ile (type pdf)
-<use images/sprint2/kvy/sequences/UC-27.06-delete-recall-message.pdf>
-Package pdftex.def Info: images/sprint2/kvy/sequences/UC-27.06-delete-recall-me
+<use images/sprint2/kvy/sequences/UC-29.06-delete-recall-message.pdf>
+Package pdftex.def Info: images/sprint2/kvy/sequences/UC-29.06-delete-recall-me
 ssage.pdf  used on input line 64.
 (pdftex.def)             Requested size: 355.07599pt x 578.61322pt.
 
@@ -2292,13 +2292,13 @@ File: images/sprint2/kvy/classDiagram/ManageConversation.pdf Graphic file (type
 Package pdftex.def Info: images/sprint2/kvy/classDiagram/ManageConversation.pdf
   used on input line 69.
 (pdftex.def)             Requested size: 418.82225pt x 267.45074pt.
- [182 <./images/sprint2/kvy/sequences/UC-27.06-delete-recall-message.pdf>]
-<images/sprint2/kvy/sequences/UC-27.07-pin-unpin-conversation.pdf, id=3390, 108
+ [182 <./images/sprint2/kvy/sequences/UC-29.06-delete-recall-message.pdf>]
+<images/sprint2/kvy/sequences/UC-29.07-pin-unpin-conversation.pdf, id=3390, 108
 5.97713pt x 1801.69106pt>
-File: images/sprint2/kvy/sequences/UC-27.07-pin-unpin-conversation.pdf Graphic 
+File: images/sprint2/kvy/sequences/UC-29.07-pin-unpin-conversation.pdf Graphic 
 file (type pdf)
-<use images/sprint2/kvy/sequences/UC-27.07-pin-unpin-conversation.pdf>
-Package pdftex.def Info: images/sprint2/kvy/sequences/UC-27.07-pin-unpin-conver
+<use images/sprint2/kvy/sequences/UC-29.07-pin-unpin-conversation.pdf>
+Package pdftex.def Info: images/sprint2/kvy/sequences/UC-29.07-pin-unpin-conver
 sation.pdf  used on input line 72.
 (pdftex.def)             Requested size: 355.07599pt x 589.08908pt.
 [183]
@@ -2308,13 +2308,13 @@ File: images/sprint2/kvy/classDiagram/ManageConversation.pdf Graphic file (type
 Package pdftex.def Info: images/sprint2/kvy/classDiagram/ManageConversation.pdf
   used on input line 77.
 (pdftex.def)             Requested size: 418.82225pt x 267.45074pt.
- [184 <./images/sprint2/kvy/sequences/UC-27.07-pin-unpin-conversation.pdf>]
-<images/sprint2/kvy/sequences/UC-27.08-send-file.pdf, id=3410, 1085.97713pt x 1
+ [184 <./images/sprint2/kvy/sequences/UC-29.07-pin-unpin-conversation.pdf>]
+<images/sprint2/kvy/sequences/UC-29.08-send-file.pdf, id=3410, 1085.97713pt x 1
 191.49132pt>
-File: images/sprint2/kvy/sequences/UC-27.08-send-file.pdf Graphic file (type pd
+File: images/sprint2/kvy/sequences/UC-29.08-send-file.pdf Graphic file (type pd
 f)
-<use images/sprint2/kvy/sequences/UC-27.08-send-file.pdf>
-Package pdftex.def Info: images/sprint2/kvy/sequences/UC-27.08-send-file.pdf  u
+<use images/sprint2/kvy/sequences/UC-29.08-send-file.pdf>
+Package pdftex.def Info: images/sprint2/kvy/sequences/UC-29.08-send-file.pdf  u
 sed on input line 80.
 (pdftex.def)             Requested size: 355.07599pt x 389.5754pt.
 ) (sections/nhuy/2/sprint2.tex [185]
@@ -2326,25 +2326,25 @@ ype pdf)
 Package pdftex.def Info: images/sprint2/nhuy/classDiagram/IdentityVerification.
 pdf  used on input line 10.
 (pdftex.def)             Requested size: 418.82245pt x 228.41594pt.
- [186 <./images/sprint2/kvy/sequences/UC-27.08-send-file.pdf>]
-<images/sprint2/nhuy/sequences/UC-18.01-upload-identity-documents.pdf, id=3431,
+ [186 <./images/sprint2/kvy/sequences/UC-29.08-send-file.pdf>]
+<images/sprint2/nhuy/sequences/UC-20.01-upload-identity-documents.pdf, id=3431,
  956.61388pt x 2212.18462pt>
-File: images/sprint2/nhuy/sequences/UC-18.01-upload-identity-documents.pdf Grap
+File: images/sprint2/nhuy/sequences/UC-20.01-upload-identity-documents.pdf Grap
 hic file (type pdf)
-<use images/sprint2/nhuy/sequences/UC-18.01-upload-identity-documents.pdf>
-Package pdftex.def Info: images/sprint2/nhuy/sequences/UC-18.01-upload-identity
+<use images/sprint2/nhuy/sequences/UC-20.01-upload-identity-documents.pdf>
+Package pdftex.def Info: images/sprint2/nhuy/sequences/UC-20.01-upload-identity
 -documents.pdf  used on input line 15.
 (pdftex.def)             Requested size: 284.57791pt x 658.09091pt.
  [187 <./images/sprint2/nhuy/classDiagram/IdentityVerification.pdf>]
-<images/sprint2/nhuy/sequences/UC-18.02-view-verification-status.pdf, id=3451, 
+<images/sprint2/nhuy/sequences/UC-20.02-view-verification-status.pdf, id=3451, 
 934.45107pt x 832.06856pt>
-File: images/sprint2/nhuy/sequences/UC-18.02-view-verification-status.pdf Graph
+File: images/sprint2/nhuy/sequences/UC-20.02-view-verification-status.pdf Graph
 ic file (type pdf)
-<use images/sprint2/nhuy/sequences/UC-18.02-view-verification-status.pdf>
-Package pdftex.def Info: images/sprint2/nhuy/sequences/UC-18.02-view-verificati
+<use images/sprint2/nhuy/sequences/UC-20.02-view-verification-status.pdf>
+Package pdftex.def Info: images/sprint2/nhuy/sequences/UC-20.02-view-verificati
 on-status.pdf  used on input line 18.
 (pdftex.def)             Requested size: 355.08084pt x 316.17664pt.
- [188 <./images/sprint2/nhuy/sequences/UC-18.01-upload-identity-documents.pdf>]
+ [188 <./images/sprint2/nhuy/sequences/UC-20.01-upload-identity-documents.pdf>]
 <images/sprint2/nhuy/classDiagram/ClientProfileManagement.pdf, id=3467, 1404.20
 605pt x 844.11356pt>
 File: images/sprint2/nhuy/classDiagram/ClientProfileManagement.pdf Graphic file
@@ -2353,26 +2353,26 @@ File: images/sprint2/nhuy/classDiagram/ClientProfileManagement.pdf Graphic file
 Package pdftex.def Info: images/sprint2/nhuy/classDiagram/ClientProfileManageme
 nt.pdf  used on input line 26.
 (pdftex.def)             Requested size: 418.82245pt x 251.76768pt.
- [189 <./images/sprint2/nhuy/sequences/UC-18.02-view-verification-status.pdf>]
-<images/sprint2/nhuy/sequences/UC-19.01-view-client-profile.pdf, id=3483, 956.6
+ [189 <./images/sprint2/nhuy/sequences/UC-20.02-view-verification-status.pdf>]
+<images/sprint2/nhuy/sequences/UC-21.01-view-client-profile.pdf, id=3483, 956.6
 1388pt x 1193.41856pt>
-File: images/sprint2/nhuy/sequences/UC-19.01-view-client-profile.pdf Graphic fi
+File: images/sprint2/nhuy/sequences/UC-21.01-view-client-profile.pdf Graphic fi
 le (type pdf)
-<use images/sprint2/nhuy/sequences/UC-19.01-view-client-profile.pdf>
-Package pdftex.def Info: images/sprint2/nhuy/sequences/UC-19.01-view-client-pro
+<use images/sprint2/nhuy/sequences/UC-21.01-view-client-profile.pdf>
+Package pdftex.def Info: images/sprint2/nhuy/sequences/UC-21.01-view-client-pro
 file.pdf  used on input line 31.
 (pdftex.def)             Requested size: 355.09473pt x 442.99655pt.
  [190 <./images/sprint2/nhuy/classDiagram/ClientProfileManagement.pdf>]
-<images/sprint2/nhuy/sequences/UC-19.02-update-company-information.pdf, id=3502
+<images/sprint2/nhuy/sequences/UC-21.02-update-company-information.pdf, id=3502
 , 956.61388pt x 2077.7625pt>
-File: images/sprint2/nhuy/sequences/UC-19.02-update-company-information.pdf Gra
+File: images/sprint2/nhuy/sequences/UC-21.02-update-company-information.pdf Gra
 phic file (type pdf)
-<use images/sprint2/nhuy/sequences/UC-19.02-update-company-information.pdf>
-Package pdftex.def Info: images/sprint2/nhuy/sequences/UC-19.02-update-company-
+<use images/sprint2/nhuy/sequences/UC-21.02-update-company-information.pdf>
+Package pdftex.def Info: images/sprint2/nhuy/sequences/UC-21.02-update-company-
 information.pdf  used on input line 34.
 (pdftex.def)             Requested size: 302.98439pt x 658.08122pt.
-[191 <./images/sprint2/nhuy/sequences/UC-19.01-view-client-profile.pdf>]
-[192 <./images/sprint2/nhuy/sequences/UC-19.02-update-company-information.pdf>]
+[191 <./images/sprint2/nhuy/sequences/UC-21.01-view-client-profile.pdf>]
+[192 <./images/sprint2/nhuy/sequences/UC-21.02-update-company-information.pdf>]
 <images/sprint2/nhuy/classDiagram/SocialLinkManagement.pdf, id=3533, 1155.35632
 pt x 653.56169pt>
 File: images/sprint2/nhuy/classDiagram/SocialLinkManagement.pdf Graphic file (t
@@ -2381,34 +2381,34 @@ ype pdf)
 Package pdftex.def Info: images/sprint2/nhuy/classDiagram/SocialLinkManagement.
 pdf  used on input line 42.
 (pdftex.def)             Requested size: 418.81917pt x 236.91753pt.
-<images/sprint2/nhuy/sequences/UC-20.01-view-social-link-list.pdf, id=3534, 956
+<images/sprint2/nhuy/sequences/UC-22.01-view-social-link-list.pdf, id=3534, 956
 .61388pt x 1028.88382pt>
-File: images/sprint2/nhuy/sequences/UC-20.01-view-social-link-list.pdf Graphic 
+File: images/sprint2/nhuy/sequences/UC-22.01-view-social-link-list.pdf Graphic 
 file (type pdf)
-<use images/sprint2/nhuy/sequences/UC-20.01-view-social-link-list.pdf>
-Package pdftex.def Info: images/sprint2/nhuy/sequences/UC-20.01-view-social-lin
+<use images/sprint2/nhuy/sequences/UC-22.01-view-social-link-list.pdf>
+Package pdftex.def Info: images/sprint2/nhuy/sequences/UC-22.01-view-social-lin
 k-list.pdf  used on input line 47.
 (pdftex.def)             Requested size: 355.09473pt x 381.92131pt.
 [193 <./images/sprint2/nhuy/classDiagram/SocialLinkManagement.pdf>]
-<images/sprint2/nhuy/sequences/UC-20.02-add-social-link.pdf, id=3554, 956.61388
+<images/sprint2/nhuy/sequences/UC-22.02-add-social-link.pdf, id=3554, 956.61388
 pt x 1670.15962pt>
-File: images/sprint2/nhuy/sequences/UC-20.02-add-social-link.pdf Graphic file (
+File: images/sprint2/nhuy/sequences/UC-22.02-add-social-link.pdf Graphic file (
 type pdf)
-<use images/sprint2/nhuy/sequences/UC-20.02-add-social-link.pdf>
-Package pdftex.def Info: images/sprint2/nhuy/sequences/UC-20.02-add-social-link
+<use images/sprint2/nhuy/sequences/UC-22.02-add-social-link.pdf>
+Package pdftex.def Info: images/sprint2/nhuy/sequences/UC-22.02-add-social-link
 .pdf  used on input line 50.
 (pdftex.def)             Requested size: 355.09473pt x 619.96268pt.
- [194 <./images/sprint2/nhuy/sequences/UC-20.01-view-social-link-list.pdf>]
-<images/sprint2/nhuy/sequences/UC-20.03-delete-social-link.pdf, id=3570, 956.61
+ [194 <./images/sprint2/nhuy/sequences/UC-22.01-view-social-link-list.pdf>]
+<images/sprint2/nhuy/sequences/UC-22.03-delete-social-link.pdf, id=3570, 956.61
 388pt x 1672.32776pt>
-File: images/sprint2/nhuy/sequences/UC-20.03-delete-social-link.pdf Graphic fil
+File: images/sprint2/nhuy/sequences/UC-22.03-delete-social-link.pdf Graphic fil
 e (type pdf)
-<use images/sprint2/nhuy/sequences/UC-20.03-delete-social-link.pdf>
-Package pdftex.def Info: images/sprint2/nhuy/sequences/UC-20.03-delete-social-l
+<use images/sprint2/nhuy/sequences/UC-22.03-delete-social-link.pdf>
+Package pdftex.def Info: images/sprint2/nhuy/sequences/UC-22.03-delete-social-l
 ink.pdf  used on input line 53.
 (pdftex.def)             Requested size: 355.09473pt x 620.76749pt.
- [195 <./images/sprint2/nhuy/sequences/UC-20.02-add-social-link.pdf>] [196 <./i
-mages/sprint2/nhuy/sequences/UC-20.03-delete-social-link.pdf>]
+ [195 <./images/sprint2/nhuy/sequences/UC-22.02-add-social-link.pdf>] [196 <./i
+mages/sprint2/nhuy/sequences/UC-22.03-delete-social-link.pdf>]
 <images/sprint2/nhuy/classDiagram/FavoriteFreelancerManagement.pdf, id=3601, 12
 06.42712pt x 496.9767pt>
 File: images/sprint2/nhuy/classDiagram/FavoriteFreelancerManagement.pdf Graphic
@@ -2417,35 +2417,35 @@ File: images/sprint2/nhuy/classDiagram/FavoriteFreelancerManagement.pdf Graphic
 Package pdftex.def Info: images/sprint2/nhuy/classDiagram/FavoriteFreelancerMan
 agement.pdf  used on input line 61.
 (pdftex.def)             Requested size: 418.81342pt x 172.52638pt.
-<images/sprint2/nhuy/sequences/UC-21.01-view-favorite-freelancer-list.pdf, id=3
+<images/sprint2/nhuy/sequences/UC-23.01-view-favorite-freelancer-list.pdf, id=3
 602, 934.45107pt x 827.00969pt>
-File: images/sprint2/nhuy/sequences/UC-21.01-view-favorite-freelancer-list.pdf 
+File: images/sprint2/nhuy/sequences/UC-23.01-view-favorite-freelancer-list.pdf 
 Graphic file (type pdf)
-<use images/sprint2/nhuy/sequences/UC-21.01-view-favorite-freelancer-list.pdf>
-Package pdftex.def Info: images/sprint2/nhuy/sequences/UC-21.01-view-favorite-f
+<use images/sprint2/nhuy/sequences/UC-23.01-view-favorite-freelancer-list.pdf>
+Package pdftex.def Info: images/sprint2/nhuy/sequences/UC-23.01-view-favorite-f
 reelancer-list.pdf  used on input line 66.
 (pdftex.def)             Requested size: 355.08084pt x 314.25433pt.
-<images/sprint2/nhuy/sequences/UC-21.02-add-freelancer-to-favorites.pdf, id=360
+<images/sprint2/nhuy/sequences/UC-23.02-add-freelancer-to-favorites.pdf, id=360
 3, 956.61388pt x 2360.82pt>
-File: images/sprint2/nhuy/sequences/UC-21.02-add-freelancer-to-favorites.pdf Gr
+File: images/sprint2/nhuy/sequences/UC-23.02-add-freelancer-to-favorites.pdf Gr
 aphic file (type pdf)
-<use images/sprint2/nhuy/sequences/UC-21.02-add-freelancer-to-favorites.pdf>
-Package pdftex.def Info: images/sprint2/nhuy/sequences/UC-21.02-add-freelancer-
+<use images/sprint2/nhuy/sequences/UC-23.02-add-freelancer-to-favorites.pdf>
+Package pdftex.def Info: images/sprint2/nhuy/sequences/UC-23.02-add-freelancer-
 to-favorites.pdf  used on input line 69.
 (pdftex.def)             Requested size: 266.66772pt x 658.10724pt.
  [197 <./images/sprint2/nhuy/classDiagram/FavoriteFreelancerManagement.pdf> <./
-images/sprint2/nhuy/sequences/UC-21.01-view-favorite-freelancer-list.pdf>]
-<images/sprint2/nhuy/sequences/UC-21.03-remove-freelancer-from-favorites.pdf, i
+images/sprint2/nhuy/sequences/UC-23.01-view-favorite-freelancer-list.pdf>]
+<images/sprint2/nhuy/sequences/UC-23.03-remove-freelancer-from-favorites.pdf, i
 d=3633, 956.61388pt x 1556.6958pt>
-File: images/sprint2/nhuy/sequences/UC-21.03-remove-freelancer-from-favorites.p
+File: images/sprint2/nhuy/sequences/UC-23.03-remove-freelancer-from-favorites.p
 df Graphic file (type pdf)
-<use images/sprint2/nhuy/sequences/UC-21.03-remove-freelancer-from-favorites.pd
+<use images/sprint2/nhuy/sequences/UC-23.03-remove-freelancer-from-favorites.pd
 f>
-Package pdftex.def Info: images/sprint2/nhuy/sequences/UC-21.03-remove-freelanc
+Package pdftex.def Info: images/sprint2/nhuy/sequences/UC-23.03-remove-freelanc
 er-from-favorites.pdf  used on input line 72.
 (pdftex.def)             Requested size: 355.09473pt x 577.84494pt.
 ) (sections/ntin/2/sprint2.tex
-[198 <./images/sprint2/nhuy/sequences/UC-21.02-add-freelancer-to-favorites.pdf>
+[198 <./images/sprint2/nhuy/sequences/UC-23.02-add-freelancer-to-favorites.pdf>
 ]
 <images/sprint2/ntin/classDiagram/MilestoneManagement.pdf, id=3649, 2132.92856p
 t x 677.65169pt>
@@ -2455,14 +2455,14 @@ pe pdf)
 Package pdftex.def Info: images/sprint2/ntin/classDiagram/MilestoneManagement.p
 df  used on input line 13.
 (pdftex.def)             Requested size: 418.7997pt x 133.05664pt.
- [199 <./images/sprint2/nhuy/sequences/UC-21.03-remove-freelancer-from-favorite
+ [199 <./images/sprint2/nhuy/sequences/UC-23.03-remove-freelancer-from-favorite
 s.pdf>]
-<images/sprint2/ntin/sequences/UC-24.01-view-milestone-list.pdf, id=3666, 1317.
+<images/sprint2/ntin/sequences/UC-26.01-view-milestone-list.pdf, id=3666, 1317.
 96382pt x 1718.33961pt>
-File: images/sprint2/ntin/sequences/UC-24.01-view-milestone-list.pdf Graphic fi
+File: images/sprint2/ntin/sequences/UC-26.01-view-milestone-list.pdf Graphic fi
 le (type pdf)
-<use images/sprint2/ntin/sequences/UC-24.01-view-milestone-list.pdf>
-Package pdftex.def Info: images/sprint2/ntin/sequences/UC-24.01-view-milestone-
+<use images/sprint2/ntin/sequences/UC-26.01-view-milestone-list.pdf>
+Package pdftex.def Info: images/sprint2/ntin/sequences/UC-26.01-view-milestone-
 list.pdf  used on input line 16.
 (pdftex.def)             Requested size: 355.09079pt x 462.96155pt.
  [200 <./images/sprint2/ntin/classDiagram/MilestoneManagement.pdf>]
@@ -2473,13 +2473,13 @@ Package pdftex.def Info: images/sprint2/ntin/classDiagram/MilestoneManagement.p
 df  used on input line 21.
 (pdftex.def)             Requested size: 418.7997pt x 133.05664pt.
 
-[201 <./images/sprint2/ntin/sequences/UC-24.01-view-milestone-list.pdf>]
-<images/sprint2/ntin/sequences/UC-24.02-view-milestone-detail.pdf, id=3699, 112
+[201 <./images/sprint2/ntin/sequences/UC-26.01-view-milestone-list.pdf>]
+<images/sprint2/ntin/sequences/UC-26.02-view-milestone-detail.pdf, id=3699, 112
 7.17107pt x 1770.615pt>
-File: images/sprint2/ntin/sequences/UC-24.02-view-milestone-detail.pdf Graphic 
+File: images/sprint2/ntin/sequences/UC-26.02-view-milestone-detail.pdf Graphic 
 file (type pdf)
-<use images/sprint2/ntin/sequences/UC-24.02-view-milestone-detail.pdf>
-Package pdftex.def Info: images/sprint2/ntin/sequences/UC-24.02-view-milestone-
+<use images/sprint2/ntin/sequences/UC-26.02-view-milestone-detail.pdf>
+Package pdftex.def Info: images/sprint2/ntin/sequences/UC-26.02-view-milestone-
 detail.pdf  used on input line 24.
 (pdftex.def)             Requested size: 355.07796pt x 557.7737pt.
 
@@ -2490,13 +2490,13 @@ pe pdf)
 Package pdftex.def Info: images/sprint2/ntin/classDiagram/MilestoneManagement.p
 df  used on input line 29.
 (pdftex.def)             Requested size: 418.7997pt x 133.05664pt.
- [203 <./images/sprint2/ntin/sequences/UC-24.02-view-milestone-detail.pdf>]
-<images/sprint2/ntin/sequences/UC-24.03-create-milestone.pdf, id=3718, 1131.266
+ [203 <./images/sprint2/ntin/sequences/UC-26.02-view-milestone-detail.pdf>]
+<images/sprint2/ntin/sequences/UC-26.03-create-milestone.pdf, id=3718, 1131.266
 31pt x 2237.47908pt>
-File: images/sprint2/ntin/sequences/UC-24.03-create-milestone.pdf Graphic file 
+File: images/sprint2/ntin/sequences/UC-26.03-create-milestone.pdf Graphic file 
 (type pdf)
-<use images/sprint2/ntin/sequences/UC-24.03-create-milestone.pdf>
-Package pdftex.def Info: images/sprint2/ntin/sequences/UC-24.03-create-mileston
+<use images/sprint2/ntin/sequences/UC-26.03-create-milestone.pdf>
+Package pdftex.def Info: images/sprint2/ntin/sequences/UC-26.03-create-mileston
 e.pdf  used on input line 32.
 (pdftex.def)             Requested size: 332.73676pt x 658.10458pt.
  [204]
@@ -2506,13 +2506,13 @@ pe pdf)
 Package pdftex.def Info: images/sprint2/ntin/classDiagram/MilestoneManagement.p
 df  used on input line 37.
 (pdftex.def)             Requested size: 418.7997pt x 133.05664pt.
- [205 <./images/sprint2/ntin/sequences/UC-24.03-create-milestone.pdf>]
-<images/sprint2/ntin/sequences/UC-24.04-update-milestone.pdf, id=3738, 1138.252
+ [205 <./images/sprint2/ntin/sequences/UC-26.03-create-milestone.pdf>]
+<images/sprint2/ntin/sequences/UC-26.04-update-milestone.pdf, id=3738, 1138.252
 5pt x 2415.0225pt>
-File: images/sprint2/ntin/sequences/UC-24.04-update-milestone.pdf Graphic file 
+File: images/sprint2/ntin/sequences/UC-26.04-update-milestone.pdf Graphic file 
 (type pdf)
-<use images/sprint2/ntin/sequences/UC-24.04-update-milestone.pdf>
-Package pdftex.def Info: images/sprint2/ntin/sequences/UC-24.04-update-mileston
+<use images/sprint2/ntin/sequences/UC-26.04-update-milestone.pdf>
+Package pdftex.def Info: images/sprint2/ntin/sequences/UC-26.04-update-mileston
 e.pdf  used on input line 40.
 (pdftex.def)             Requested size: 310.1807pt x 658.10825pt.
 
@@ -2523,13 +2523,13 @@ pe pdf)
 Package pdftex.def Info: images/sprint2/ntin/classDiagram/MilestoneManagement.p
 df  used on input line 45.
 (pdftex.def)             Requested size: 418.7997pt x 133.05664pt.
- [207 <./images/sprint2/ntin/sequences/UC-24.04-update-milestone.pdf>]
-<images/sprint2/ntin/sequences/UC-24.05-delete-milestone.pdf, id=3757, 1138.252
+ [207 <./images/sprint2/ntin/sequences/UC-26.04-update-milestone.pdf>]
+<images/sprint2/ntin/sequences/UC-26.05-delete-milestone.pdf, id=3757, 1138.252
 5pt x 2576.66644pt>
-File: images/sprint2/ntin/sequences/UC-24.05-delete-milestone.pdf Graphic file 
+File: images/sprint2/ntin/sequences/UC-26.05-delete-milestone.pdf Graphic file 
 (type pdf)
-<use images/sprint2/ntin/sequences/UC-24.05-delete-milestone.pdf>
-Package pdftex.def Info: images/sprint2/ntin/sequences/UC-24.05-delete-mileston
+<use images/sprint2/ntin/sequences/UC-26.05-delete-milestone.pdf>
+Package pdftex.def Info: images/sprint2/ntin/sequences/UC-26.05-delete-mileston
 e.pdf  used on input line 48.
 (pdftex.def)             Requested size: 290.71082pt x 658.08316pt.
 
@@ -2540,17 +2540,17 @@ pe pdf)
 Package pdftex.def Info: images/sprint2/ntin/classDiagram/MilestoneManagement.p
 df  used on input line 53.
 (pdftex.def)             Requested size: 418.7997pt x 133.05664pt.
- [209 <./images/sprint2/ntin/sequences/UC-24.05-delete-milestone.pdf>]
-<images/sprint2/ntin/sequences/UC-24.06-update-milestone-progress.pdf, id=3776,
+ [209 <./images/sprint2/ntin/sequences/UC-26.05-delete-milestone.pdf>]
+<images/sprint2/ntin/sequences/UC-26.06-update-milestone-progress.pdf, id=3776,
  1266.65211pt x 2843.58356pt>
-File: images/sprint2/ntin/sequences/UC-24.06-update-milestone-progress.pdf Grap
+File: images/sprint2/ntin/sequences/UC-26.06-update-milestone-progress.pdf Grap
 hic file (type pdf)
-<use images/sprint2/ntin/sequences/UC-24.06-update-milestone-progress.pdf>
-Package pdftex.def Info: images/sprint2/ntin/sequences/UC-24.06-update-mileston
+<use images/sprint2/ntin/sequences/UC-26.06-update-milestone-progress.pdf>
+Package pdftex.def Info: images/sprint2/ntin/sequences/UC-26.06-update-mileston
 e-progress.pdf  used on input line 56.
 (pdftex.def)             Requested size: 293.14064pt x 658.0891pt.
 
-[210] [211 <./images/sprint2/ntin/sequences/UC-24.06-update-milestone-progress.
+[210] [211 <./images/sprint2/ntin/sequences/UC-26.06-update-milestone-progress.
 pdf>]
 <images/sprint2/ntin/classDiagram/MilestoneFileManagement.pdf, id=3796, 1721.47
 131pt x 755.9442pt>
@@ -2560,12 +2560,12 @@ File: images/sprint2/ntin/classDiagram/MilestoneFileManagement.pdf Graphic file
 Package pdftex.def Info: images/sprint2/ntin/classDiagram/MilestoneFileManageme
 nt.pdf  used on input line 65.
 (pdftex.def)             Requested size: 418.80907pt x 183.91028pt.
-<images/sprint2/ntin/sequences/UC-25.01-view-milestone-files.pdf, id=3797, 1127
+<images/sprint2/ntin/sequences/UC-27.01-view-milestone-files.pdf, id=3797, 1127
 .17107pt x 1770.615pt>
-File: images/sprint2/ntin/sequences/UC-25.01-view-milestone-files.pdf Graphic f
+File: images/sprint2/ntin/sequences/UC-27.01-view-milestone-files.pdf Graphic f
 ile (type pdf)
-<use images/sprint2/ntin/sequences/UC-25.01-view-milestone-files.pdf>
-Package pdftex.def Info: images/sprint2/ntin/sequences/UC-25.01-view-milestone-
+<use images/sprint2/ntin/sequences/UC-27.01-view-milestone-files.pdf>
+Package pdftex.def Info: images/sprint2/ntin/sequences/UC-27.01-view-milestone-
 files.pdf  used on input line 68.
 (pdftex.def)             Requested size: 355.07796pt x 557.7737pt.
  [212 <./images/sprint2/ntin/classDiagram/MilestoneFileManagement.pdf>]
@@ -2576,13 +2576,13 @@ Package pdftex.def Info: images/sprint2/ntin/classDiagram/MilestoneFileManageme
 nt.pdf  used on input line 73.
 (pdftex.def)             Requested size: 418.80907pt x 183.91028pt.
 
-[213 <./images/sprint2/ntin/sequences/UC-25.01-view-milestone-files.pdf>]
-<images/sprint2/ntin/sequences/UC-25.02-upload-milestone-file.pdf, id=3829, 126
+[213 <./images/sprint2/ntin/sequences/UC-27.01-view-milestone-files.pdf>]
+<images/sprint2/ntin/sequences/UC-27.02-upload-milestone-file.pdf, id=3829, 126
 2.79776pt x 2045.72276pt>
-File: images/sprint2/ntin/sequences/UC-25.02-upload-milestone-file.pdf Graphic 
+File: images/sprint2/ntin/sequences/UC-27.02-upload-milestone-file.pdf Graphic 
 file (type pdf)
-<use images/sprint2/ntin/sequences/UC-25.02-upload-milestone-file.pdf>
-Package pdftex.def Info: images/sprint2/ntin/sequences/UC-25.02-upload-mileston
+<use images/sprint2/ntin/sequences/UC-27.02-upload-milestone-file.pdf>
+Package pdftex.def Info: images/sprint2/ntin/sequences/UC-27.02-upload-mileston
 e-file.pdf  used on input line 76.
 (pdftex.def)             Requested size: 355.08392pt x 575.23326pt.
 
@@ -2593,16 +2593,16 @@ File: images/sprint2/ntin/classDiagram/MilestoneFileManagement.pdf Graphic file
 Package pdftex.def Info: images/sprint2/ntin/classDiagram/MilestoneFileManageme
 nt.pdf  used on input line 81.
 (pdftex.def)             Requested size: 418.80907pt x 183.91028pt.
- [215 <./images/sprint2/ntin/sequences/UC-25.02-upload-milestone-file.pdf>]
-<images/sprint2/ntin/sequences/UC-25.03-delete-milestone-file.pdf, id=3848, 118
+ [215 <./images/sprint2/ntin/sequences/UC-27.02-upload-milestone-file.pdf>]
+<images/sprint2/ntin/sequences/UC-27.03-delete-milestone-file.pdf, id=3848, 118
 4.50525pt x 2022.59631pt>
-File: images/sprint2/ntin/sequences/UC-25.03-delete-milestone-file.pdf Graphic 
+File: images/sprint2/ntin/sequences/UC-27.03-delete-milestone-file.pdf Graphic 
 file (type pdf)
-<use images/sprint2/ntin/sequences/UC-25.03-delete-milestone-file.pdf>
-Package pdftex.def Info: images/sprint2/ntin/sequences/UC-25.03-delete-mileston
+<use images/sprint2/ntin/sequences/UC-27.03-delete-milestone-file.pdf>
+Package pdftex.def Info: images/sprint2/ntin/sequences/UC-27.03-delete-mileston
 e-file.pdf  used on input line 84.
 (pdftex.def)             Requested size: 355.0832pt x 606.32065pt.
- [216] [217 <./images/sprint2/ntin/sequences/UC-25.03-delete-milestone-file.pdf
+ [216] [217 <./images/sprint2/ntin/sequences/UC-27.03-delete-milestone-file.pdf
 >]
 <images/sprint2/ntin/classDiagram/ManagementMilestoneSub.pdf, id=3868, 1785.550
 81pt x 1005.7575pt>
@@ -2612,12 +2612,12 @@ File: images/sprint2/ntin/classDiagram/ManagementMilestoneSub.pdf Graphic file
 Package pdftex.def Info: images/sprint2/ntin/classDiagram/ManagementMilestoneSu
 b.pdf  used on input line 93.
 (pdftex.def)             Requested size: 418.81439pt x 235.90799pt.
-<images/sprint2/ntin/sequences/UC-26.01-submit-milestone.pdf, id=3869, 1262.797
+<images/sprint2/ntin/sequences/UC-28.01-submit-milestone.pdf, id=3869, 1262.797
 76pt x 1778.56462pt>
-File: images/sprint2/ntin/sequences/UC-26.01-submit-milestone.pdf Graphic file 
+File: images/sprint2/ntin/sequences/UC-28.01-submit-milestone.pdf Graphic file 
 (type pdf)
-<use images/sprint2/ntin/sequences/UC-26.01-submit-milestone.pdf>
-Package pdftex.def Info: images/sprint2/ntin/sequences/UC-26.01-submit-mileston
+<use images/sprint2/ntin/sequences/UC-28.01-submit-milestone.pdf>
+Package pdftex.def Info: images/sprint2/ntin/sequences/UC-28.01-submit-mileston
 e.pdf  used on input line 96.
 (pdftex.def)             Requested size: 355.08392pt x 500.11151pt.
  [218 <./images/sprint2/ntin/classDiagram/ManagementMilestoneSub.pdf>]
@@ -2628,14 +2628,14 @@ Package pdftex.def Info: images/sprint2/ntin/classDiagram/ManagementMilestoneSu
 b.pdf  used on input line 101.
 (pdftex.def)             Requested size: 418.81439pt x 235.90799pt.
 
-[219 <./images/sprint2/ntin/sequences/UC-26.01-submit-milestone.pdf>]
-<images/sprint2/ntin/sequences/UC-26.02-view-milestone-submission-list.pdf, id=
+[219 <./images/sprint2/ntin/sequences/UC-28.01-submit-milestone.pdf>]
+<images/sprint2/ntin/sequences/UC-28.02-view-milestone-submission-list.pdf, id=
 3901, 1127.17107pt x 1677.1458pt>
-File: images/sprint2/ntin/sequences/UC-26.02-view-milestone-submission-list.pdf
+File: images/sprint2/ntin/sequences/UC-28.02-view-milestone-submission-list.pdf
  Graphic file (type pdf)
-<use images/sprint2/ntin/sequences/UC-26.02-view-milestone-submission-list.pdf>
+<use images/sprint2/ntin/sequences/UC-28.02-view-milestone-submission-list.pdf>
 
-Package pdftex.def Info: images/sprint2/ntin/sequences/UC-26.02-view-milestone-
+Package pdftex.def Info: images/sprint2/ntin/sequences/UC-28.02-view-milestone-
 submission-list.pdf  used on input line 104.
 (pdftex.def)             Requested size: 355.07796pt x 528.32932pt.
  [220]
@@ -2646,15 +2646,15 @@ Package pdftex.def Info: images/sprint2/ntin/classDiagram/ManagementMilestoneSu
 b.pdf  used on input line 109.
 (pdftex.def)             Requested size: 418.81439pt x 235.90799pt.
 
-[221 <./images/sprint2/ntin/sequences/UC-26.02-view-milestone-submission-list.p
+[221 <./images/sprint2/ntin/sequences/UC-28.02-view-milestone-submission-list.p
 df>]
-<images/sprint2/ntin/sequences/UC-26.03-view-milestone-submission-detail.pdf, i
+<images/sprint2/ntin/sequences/UC-28.03-view-milestone-submission-detail.pdf, i
 d=3920, 1131.26631pt x 1868.90211pt>
-File: images/sprint2/ntin/sequences/UC-26.03-view-milestone-submission-detail.p
+File: images/sprint2/ntin/sequences/UC-28.03-view-milestone-submission-detail.p
 df Graphic file (type pdf)
-<use images/sprint2/ntin/sequences/UC-26.03-view-milestone-submission-detail.pd
+<use images/sprint2/ntin/sequences/UC-28.03-view-milestone-submission-detail.pd
 f>
-Package pdftex.def Info: images/sprint2/ntin/sequences/UC-26.03-view-milestone-
+Package pdftex.def Info: images/sprint2/ntin/sequences/UC-28.03-view-milestone-
 submission-detail.pdf  used on input line 112.
 (pdftex.def)             Requested size: 355.09067pt x 586.62553pt.
  [222]
@@ -2664,14 +2664,14 @@ File: images/sprint2/ntin/classDiagram/ManagementMilestoneSub.pdf Graphic file
 Package pdftex.def Info: images/sprint2/ntin/classDiagram/ManagementMilestoneSu
 b.pdf  used on input line 117.
 (pdftex.def)             Requested size: 418.81439pt x 235.90799pt.
- [223 <./images/sprint2/ntin/sequences/UC-26.03-view-milestone-submission-detai
+ [223 <./images/sprint2/ntin/sequences/UC-28.03-view-milestone-submission-detai
 l.pdf>]
-<images/sprint2/ntin/sequences/UC-26.04-request-milestone-changes.pdf, id=3940,
+<images/sprint2/ntin/sequences/UC-28.04-request-milestone-changes.pdf, id=3940,
  1266.65211pt x 2136.06013pt>
-File: images/sprint2/ntin/sequences/UC-26.04-request-milestone-changes.pdf Grap
+File: images/sprint2/ntin/sequences/UC-28.04-request-milestone-changes.pdf Grap
 hic file (type pdf)
-<use images/sprint2/ntin/sequences/UC-26.04-request-milestone-changes.pdf>
-Package pdftex.def Info: images/sprint2/ntin/sequences/UC-26.04-request-milesto
+<use images/sprint2/ntin/sequences/UC-28.04-request-milestone-changes.pdf>
+Package pdftex.def Info: images/sprint2/ntin/sequences/UC-28.04-request-milesto
 ne-changes.pdf  used on input line 120.
 (pdftex.def)             Requested size: 355.08539pt x 598.80983pt.
  [224]
@@ -2681,207 +2681,207 @@ File: images/sprint2/ntin/classDiagram/ManagementMilestoneSub.pdf Graphic file
 Package pdftex.def Info: images/sprint2/ntin/classDiagram/ManagementMilestoneSu
 b.pdf  used on input line 125.
 (pdftex.def)             Requested size: 418.81439pt x 235.90799pt.
- [225 <./images/sprint2/ntin/sequences/UC-26.04-request-milestone-changes.pdf>]
-<images/sprint2/ntin/sequences/UC-26.05-approve-milestone.pdf, id=3959, 1413.36
+ [225 <./images/sprint2/ntin/sequences/UC-28.04-request-milestone-changes.pdf>]
+<images/sprint2/ntin/sequences/UC-28.05-approve-milestone.pdf, id=3959, 1413.36
 026pt x 2241.33356pt>
-File: images/sprint2/ntin/sequences/UC-26.05-approve-milestone.pdf Graphic file
+File: images/sprint2/ntin/sequences/UC-28.05-approve-milestone.pdf Graphic file
  (type pdf)
-<use images/sprint2/ntin/sequences/UC-26.05-approve-milestone.pdf>
-Package pdftex.def Info: images/sprint2/ntin/sequences/UC-26.05-approve-milesto
+<use images/sprint2/ntin/sequences/UC-28.05-approve-milestone.pdf>
+Package pdftex.def Info: images/sprint2/ntin/sequences/UC-28.05-approve-milesto
 ne.pdf  used on input line 128.
 (pdftex.def)             Requested size: 355.08604pt x 563.10222pt.
 ) (sections/ptai/2/sprint2.tex [226]
-<images/sprint2/ptai/class-diagrams/UC-22_Saved_Search_Management_Class_Diagram
+<images/sprint2/ptai/class-diagrams/UC-24_Saved_Search_Management_Class_Diagram
 .pdf, id=3965, 1409.265pt x 582.25531pt>
-File: images/sprint2/ptai/class-diagrams/UC-22_Saved_Search_Management_Class_Di
+File: images/sprint2/ptai/class-diagrams/UC-24_Saved_Search_Management_Class_Di
 agram.pdf Graphic file (type pdf)
-<use images/sprint2/ptai/class-diagrams/UC-22_Saved_Search_Management_Class_Dia
+<use images/sprint2/ptai/class-diagrams/UC-24_Saved_Search_Management_Class_Dia
 gram.pdf>
-Package pdftex.def Info: images/sprint2/ptai/class-diagrams/UC-22_Saved_Search_
+Package pdftex.def Info: images/sprint2/ptai/class-diagrams/UC-24_Saved_Search_
 Management_Class_Diagram.pdf  used on input line 15.
 (pdftex.def)             Requested size: 418.8261pt x 173.0432pt.
- [227 <./images/sprint2/ntin/sequences/UC-26.05-approve-milestone.pdf>]
-<images/sprint2/ptai/UC-22.01_-_View_Saved_Search_List.pdf, id=3979, 956.61388p
+ [227 <./images/sprint2/ntin/sequences/UC-28.05-approve-milestone.pdf>]
+<images/sprint2/ptai/UC-24.01_-_View_Saved_Search_List.pdf, id=3979, 956.61388p
 t x 1072.005pt>
-File: images/sprint2/ptai/UC-22.01_-_View_Saved_Search_List.pdf Graphic file (t
+File: images/sprint2/ptai/UC-24.01_-_View_Saved_Search_List.pdf Graphic file (t
 ype pdf)
-<use images/sprint2/ptai/UC-22.01_-_View_Saved_Search_List.pdf>
-Package pdftex.def Info: images/sprint2/ptai/UC-22.01_-_View_Saved_Search_List.
+<use images/sprint2/ptai/UC-24.01_-_View_Saved_Search_List.pdf>
+Package pdftex.def Info: images/sprint2/ptai/UC-24.01_-_View_Saved_Search_List.
 pdf  used on input line 18.
 (pdftex.def)             Requested size: 355.09473pt x 397.92789pt.
-File: images/sprint2/ptai/class-diagrams/UC-22_Saved_Search_Management_Class_Di
+File: images/sprint2/ptai/class-diagrams/UC-24_Saved_Search_Management_Class_Di
 agram.pdf Graphic file (type pdf)
-<use images/sprint2/ptai/class-diagrams/UC-22_Saved_Search_Management_Class_Dia
+<use images/sprint2/ptai/class-diagrams/UC-24_Saved_Search_Management_Class_Dia
 gram.pdf>
-Package pdftex.def Info: images/sprint2/ptai/class-diagrams/UC-22_Saved_Search_
+Package pdftex.def Info: images/sprint2/ptai/class-diagrams/UC-24_Saved_Search_
 Management_Class_Diagram.pdf  used on input line 23.
 (pdftex.def)             Requested size: 418.8261pt x 173.0432pt.
- [228 <./images/sprint2/ptai/class-diagrams/UC-22_Saved_Search_Management_Class
-_Diagram.pdf> <./images/sprint2/ptai/UC-22.01_-_View_Saved_Search_List.pdf>]
-<images/sprint2/ptai/UC-22.02_-_View_Saved_Search_Detail.pdf, id=4008, 956.6138
+ [228 <./images/sprint2/ptai/class-diagrams/UC-24_Saved_Search_Management_Class
+_Diagram.pdf> <./images/sprint2/ptai/UC-24.01_-_View_Saved_Search_List.pdf>]
+<images/sprint2/ptai/UC-24.02_-_View_Saved_Search_Detail.pdf, id=4008, 956.6138
 8pt x 1424.4417pt>
-File: images/sprint2/ptai/UC-22.02_-_View_Saved_Search_Detail.pdf Graphic file 
+File: images/sprint2/ptai/UC-24.02_-_View_Saved_Search_Detail.pdf Graphic file 
 (type pdf)
-<use images/sprint2/ptai/UC-22.02_-_View_Saved_Search_Detail.pdf>
-Package pdftex.def Info: images/sprint2/ptai/UC-22.02_-_View_Saved_Search_Detai
+<use images/sprint2/ptai/UC-24.02_-_View_Saved_Search_Detail.pdf>
+Package pdftex.def Info: images/sprint2/ptai/UC-24.02_-_View_Saved_Search_Detai
 l.pdf  used on input line 26.
 (pdftex.def)             Requested size: 355.09473pt x 528.75226pt.
  [229]
-File: images/sprint2/ptai/class-diagrams/UC-22_Saved_Search_Management_Class_Di
+File: images/sprint2/ptai/class-diagrams/UC-24_Saved_Search_Management_Class_Di
 agram.pdf Graphic file (type pdf)
-<use images/sprint2/ptai/class-diagrams/UC-22_Saved_Search_Management_Class_Dia
+<use images/sprint2/ptai/class-diagrams/UC-24_Saved_Search_Management_Class_Dia
 gram.pdf>
-Package pdftex.def Info: images/sprint2/ptai/class-diagrams/UC-22_Saved_Search_
+Package pdftex.def Info: images/sprint2/ptai/class-diagrams/UC-24_Saved_Search_
 Management_Class_Diagram.pdf  used on input line 31.
 (pdftex.def)             Requested size: 418.8261pt x 173.0432pt.
- [230 <./images/sprint2/ptai/UC-22.02_-_View_Saved_Search_Detail.pdf>]
-<images/sprint2/ptai/UC-22.03_-_Create_Saved_Search.pdf, id=4029, 956.61388pt x
+ [230 <./images/sprint2/ptai/UC-24.02_-_View_Saved_Search_Detail.pdf>]
+<images/sprint2/ptai/UC-24.03_-_Create_Saved_Search.pdf, id=4029, 956.61388pt x
  1670.15962pt>
-File: images/sprint2/ptai/UC-22.03_-_Create_Saved_Search.pdf Graphic file (type
+File: images/sprint2/ptai/UC-24.03_-_Create_Saved_Search.pdf Graphic file (type
  pdf)
-<use images/sprint2/ptai/UC-22.03_-_Create_Saved_Search.pdf>
-Package pdftex.def Info: images/sprint2/ptai/UC-22.03_-_Create_Saved_Search.pdf
+<use images/sprint2/ptai/UC-24.03_-_Create_Saved_Search.pdf>
+Package pdftex.def Info: images/sprint2/ptai/UC-24.03_-_Create_Saved_Search.pdf
   used on input line 34.
 (pdftex.def)             Requested size: 355.09473pt x 619.96268pt.
  [231]
-File: images/sprint2/ptai/class-diagrams/UC-22_Saved_Search_Management_Class_Di
+File: images/sprint2/ptai/class-diagrams/UC-24_Saved_Search_Management_Class_Di
 agram.pdf Graphic file (type pdf)
-<use images/sprint2/ptai/class-diagrams/UC-22_Saved_Search_Management_Class_Dia
+<use images/sprint2/ptai/class-diagrams/UC-24_Saved_Search_Management_Class_Dia
 gram.pdf>
-Package pdftex.def Info: images/sprint2/ptai/class-diagrams/UC-22_Saved_Search_
+Package pdftex.def Info: images/sprint2/ptai/class-diagrams/UC-24_Saved_Search_
 Management_Class_Diagram.pdf  used on input line 39.
 (pdftex.def)             Requested size: 418.8261pt x 173.0432pt.
- [232 <./images/sprint2/ptai/UC-22.03_-_Create_Saved_Search.pdf>]
-<images/sprint2/ptai/UC-22.04_-_Delete_Saved_Search.pdf, id=4049, 956.61388pt x
+ [232 <./images/sprint2/ptai/UC-24.03_-_Create_Saved_Search.pdf>]
+<images/sprint2/ptai/UC-24.04_-_Delete_Saved_Search.pdf, id=4049, 956.61388pt x
  1857.8208pt>
-File: images/sprint2/ptai/UC-22.04_-_Delete_Saved_Search.pdf Graphic file (type
+File: images/sprint2/ptai/UC-24.04_-_Delete_Saved_Search.pdf Graphic file (type
  pdf)
-<use images/sprint2/ptai/UC-22.04_-_Delete_Saved_Search.pdf>
-Package pdftex.def Info: images/sprint2/ptai/UC-22.04_-_Delete_Saved_Search.pdf
+<use images/sprint2/ptai/UC-24.04_-_Delete_Saved_Search.pdf>
+Package pdftex.def Info: images/sprint2/ptai/UC-24.04_-_Delete_Saved_Search.pdf
   used on input line 42.
 (pdftex.def)             Requested size: 338.86316pt x 658.09944pt.
- [233] [234 <./images/sprint2/ptai/UC-22.04_-_Delete_Saved_Search.pdf>]
-<images/sprint2/ptai/class-diagrams/UC-23_Job_Alert_Management_Class_Diagram.pd
+ [233] [234 <./images/sprint2/ptai/UC-24.04_-_Delete_Saved_Search.pdf>]
+<images/sprint2/ptai/class-diagrams/UC-25_Job_Alert_Management_Class_Diagram.pd
 f, id=4069, 1580.78581pt x 1003.83026pt>
-File: images/sprint2/ptai/class-diagrams/UC-23_Job_Alert_Management_Class_Diagr
+File: images/sprint2/ptai/class-diagrams/UC-25_Job_Alert_Management_Class_Diagr
 am.pdf Graphic file (type pdf)
-<use images/sprint2/ptai/class-diagrams/UC-23_Job_Alert_Management_Class_Diagra
+<use images/sprint2/ptai/class-diagrams/UC-25_Job_Alert_Management_Class_Diagra
 m.pdf>
-Package pdftex.def Info: images/sprint2/ptai/class-diagrams/UC-23_Job_Alert_Man
+Package pdftex.def Info: images/sprint2/ptai/class-diagrams/UC-25_Job_Alert_Man
 agement_Class_Diagram.pdf  used on input line 51.
 (pdftex.def)             Requested size: 418.80977pt x 265.95248pt.
-<images/sprint2/ptai/UC-23.01_-_View_Job_Alert_List.pdf, id=4070, 956.61388pt x
+<images/sprint2/ptai/UC-25.01_-_View_Job_Alert_List.pdf, id=4070, 956.61388pt x
  1072.005pt>
-File: images/sprint2/ptai/UC-23.01_-_View_Job_Alert_List.pdf Graphic file (type
+File: images/sprint2/ptai/UC-25.01_-_View_Job_Alert_List.pdf Graphic file (type
  pdf)
-<use images/sprint2/ptai/UC-23.01_-_View_Job_Alert_List.pdf>
-Package pdftex.def Info: images/sprint2/ptai/UC-23.01_-_View_Job_Alert_List.pdf
+<use images/sprint2/ptai/UC-25.01_-_View_Job_Alert_List.pdf>
+Package pdftex.def Info: images/sprint2/ptai/UC-25.01_-_View_Job_Alert_List.pdf
   used on input line 54.
 (pdftex.def)             Requested size: 355.09473pt x 397.92789pt.
- [235 <./images/sprint2/ptai/class-diagrams/UC-23_Job_Alert_Management_Class_Di
+ [235 <./images/sprint2/ptai/class-diagrams/UC-25_Job_Alert_Management_Class_Di
 agram.pdf>]
-File: images/sprint2/ptai/class-diagrams/UC-23_Job_Alert_Management_Class_Diagr
+File: images/sprint2/ptai/class-diagrams/UC-25_Job_Alert_Management_Class_Diagr
 am.pdf Graphic file (type pdf)
-<use images/sprint2/ptai/class-diagrams/UC-23_Job_Alert_Management_Class_Diagra
+<use images/sprint2/ptai/class-diagrams/UC-25_Job_Alert_Management_Class_Diagra
 m.pdf>
-Package pdftex.def Info: images/sprint2/ptai/class-diagrams/UC-23_Job_Alert_Man
+Package pdftex.def Info: images/sprint2/ptai/class-diagrams/UC-25_Job_Alert_Man
 agement_Class_Diagram.pdf  used on input line 59.
 (pdftex.def)             Requested size: 418.80977pt x 265.95248pt.
- [236 <./images/sprint2/ptai/UC-23.01_-_View_Job_Alert_List.pdf>]
-<images/sprint2/ptai/UC-23.02_-_View_Job_Alert_Detail.pdf, id=4104, 956.61388pt
+ [236 <./images/sprint2/ptai/UC-25.01_-_View_Job_Alert_List.pdf>]
+<images/sprint2/ptai/UC-25.02_-_View_Job_Alert_Detail.pdf, id=4104, 956.61388pt
  x 1547.7825pt>
-File: images/sprint2/ptai/UC-23.02_-_View_Job_Alert_Detail.pdf Graphic file (ty
+File: images/sprint2/ptai/UC-25.02_-_View_Job_Alert_Detail.pdf Graphic file (ty
 pe pdf)
-<use images/sprint2/ptai/UC-23.02_-_View_Job_Alert_Detail.pdf>
-Package pdftex.def Info: images/sprint2/ptai/UC-23.02_-_View_Job_Alert_Detail.p
+<use images/sprint2/ptai/UC-25.02_-_View_Job_Alert_Detail.pdf>
+Package pdftex.def Info: images/sprint2/ptai/UC-25.02_-_View_Job_Alert_Detail.p
 df  used on input line 62.
 (pdftex.def)             Requested size: 355.09473pt x 574.53633pt.
  [237]
-File: images/sprint2/ptai/class-diagrams/UC-23_Job_Alert_Management_Class_Diagr
+File: images/sprint2/ptai/class-diagrams/UC-25_Job_Alert_Management_Class_Diagr
 am.pdf Graphic file (type pdf)
-<use images/sprint2/ptai/class-diagrams/UC-23_Job_Alert_Management_Class_Diagra
+<use images/sprint2/ptai/class-diagrams/UC-25_Job_Alert_Management_Class_Diagra
 m.pdf>
-Package pdftex.def Info: images/sprint2/ptai/class-diagrams/UC-23_Job_Alert_Man
+Package pdftex.def Info: images/sprint2/ptai/class-diagrams/UC-25_Job_Alert_Man
 agement_Class_Diagram.pdf  used on input line 67.
 (pdftex.def)             Requested size: 418.80977pt x 265.95248pt.
- [238 <./images/sprint2/ptai/UC-23.02_-_View_Job_Alert_Detail.pdf>]
-<images/sprint2/ptai/UC-23.03_-_Create_Job_Alert.pdf, id=4124, 956.61388pt x 12
+ [238 <./images/sprint2/ptai/UC-25.02_-_View_Job_Alert_Detail.pdf>]
+<images/sprint2/ptai/UC-25.03_-_Create_Job_Alert.pdf, id=4124, 956.61388pt x 12
 07.6317pt>
-File: images/sprint2/ptai/UC-23.03_-_Create_Job_Alert.pdf Graphic file (type pd
+File: images/sprint2/ptai/UC-25.03_-_Create_Job_Alert.pdf Graphic file (type pd
 f)
-<use images/sprint2/ptai/UC-23.03_-_Create_Job_Alert.pdf>
-Package pdftex.def Info: images/sprint2/ptai/UC-23.03_-_Create_Job_Alert.pdf  u
+<use images/sprint2/ptai/UC-25.03_-_Create_Job_Alert.pdf>
+Package pdftex.def Info: images/sprint2/ptai/UC-25.03_-_Create_Job_Alert.pdf  u
 sed on input line 70.
 (pdftex.def)             Requested size: 355.09473pt x 448.27248pt.
  [239]
-File: images/sprint2/ptai/class-diagrams/UC-23_Job_Alert_Management_Class_Diagr
+File: images/sprint2/ptai/class-diagrams/UC-25_Job_Alert_Management_Class_Diagr
 am.pdf Graphic file (type pdf)
-<use images/sprint2/ptai/class-diagrams/UC-23_Job_Alert_Management_Class_Diagra
+<use images/sprint2/ptai/class-diagrams/UC-25_Job_Alert_Management_Class_Diagra
 m.pdf>
-Package pdftex.def Info: images/sprint2/ptai/class-diagrams/UC-23_Job_Alert_Man
+Package pdftex.def Info: images/sprint2/ptai/class-diagrams/UC-25_Job_Alert_Man
 agement_Class_Diagram.pdf  used on input line 75.
 (pdftex.def)             Requested size: 418.80977pt x 265.95248pt.
- [240 <./images/sprint2/ptai/UC-23.03_-_Create_Job_Alert.pdf>]
-<images/sprint2/ptai/UC-23.04_-_Update_Job_Alert.pdf, id=4144, 956.61388pt x 18
+ [240 <./images/sprint2/ptai/UC-25.03_-_Create_Job_Alert.pdf>]
+<images/sprint2/ptai/UC-25.04_-_Update_Job_Alert.pdf, id=4144, 956.61388pt x 18
 57.8208pt>
-File: images/sprint2/ptai/UC-23.04_-_Update_Job_Alert.pdf Graphic file (type pd
+File: images/sprint2/ptai/UC-25.04_-_Update_Job_Alert.pdf Graphic file (type pd
 f)
-<use images/sprint2/ptai/UC-23.04_-_Update_Job_Alert.pdf>
-Package pdftex.def Info: images/sprint2/ptai/UC-23.04_-_Update_Job_Alert.pdf  u
+<use images/sprint2/ptai/UC-25.04_-_Update_Job_Alert.pdf>
+Package pdftex.def Info: images/sprint2/ptai/UC-25.04_-_Update_Job_Alert.pdf  u
 sed on input line 78.
 (pdftex.def)             Requested size: 338.86316pt x 658.09944pt.
  [241]
-File: images/sprint2/ptai/class-diagrams/UC-23_Job_Alert_Management_Class_Diagr
+File: images/sprint2/ptai/class-diagrams/UC-25_Job_Alert_Management_Class_Diagr
 am.pdf Graphic file (type pdf)
-<use images/sprint2/ptai/class-diagrams/UC-23_Job_Alert_Management_Class_Diagra
+<use images/sprint2/ptai/class-diagrams/UC-25_Job_Alert_Management_Class_Diagra
 m.pdf>
-Package pdftex.def Info: images/sprint2/ptai/class-diagrams/UC-23_Job_Alert_Man
+Package pdftex.def Info: images/sprint2/ptai/class-diagrams/UC-25_Job_Alert_Man
 agement_Class_Diagram.pdf  used on input line 83.
 (pdftex.def)             Requested size: 418.80977pt x 265.95248pt.
- [242 <./images/sprint2/ptai/UC-23.04_-_Update_Job_Alert.pdf>]
-<images/sprint2/ptai/UC-23.05_-_Delete_Job_Alert.pdf, id=4165, 956.61388pt x 18
+ [242 <./images/sprint2/ptai/UC-25.04_-_Update_Job_Alert.pdf>]
+<images/sprint2/ptai/UC-25.05_-_Delete_Job_Alert.pdf, id=4165, 956.61388pt x 18
 57.8208pt>
-File: images/sprint2/ptai/UC-23.05_-_Delete_Job_Alert.pdf Graphic file (type pd
+File: images/sprint2/ptai/UC-25.05_-_Delete_Job_Alert.pdf Graphic file (type pd
 f)
-<use images/sprint2/ptai/UC-23.05_-_Delete_Job_Alert.pdf>
-Package pdftex.def Info: images/sprint2/ptai/UC-23.05_-_Delete_Job_Alert.pdf  u
+<use images/sprint2/ptai/UC-25.05_-_Delete_Job_Alert.pdf>
+Package pdftex.def Info: images/sprint2/ptai/UC-25.05_-_Delete_Job_Alert.pdf  u
 sed on input line 86.
 (pdftex.def)             Requested size: 338.86316pt x 658.09944pt.
 
-[243] [244 <./images/sprint2/ptai/UC-23.05_-_Delete_Job_Alert.pdf>]
-<images/sprint2/ptai/class-diagrams/UC-46_Freelancer_Job_Category_Class_Diagram
+[243] [244 <./images/sprint2/ptai/UC-25.05_-_Delete_Job_Alert.pdf>]
+<images/sprint2/ptai/class-diagrams/UC-50_Freelancer_Job_Category_Class_Diagram
 .pdf, id=4185, 1743.39331pt x 906.26581pt>
-File: images/sprint2/ptai/class-diagrams/UC-46_Freelancer_Job_Category_Class_Di
+File: images/sprint2/ptai/class-diagrams/UC-50_Freelancer_Job_Category_Class_Di
 agram.pdf Graphic file (type pdf)
-<use images/sprint2/ptai/class-diagrams/UC-46_Freelancer_Job_Category_Class_Dia
+<use images/sprint2/ptai/class-diagrams/UC-50_Freelancer_Job_Category_Class_Dia
 gram.pdf>
-Package pdftex.def Info: images/sprint2/ptai/class-diagrams/UC-46_Freelancer_Jo
+Package pdftex.def Info: images/sprint2/ptai/class-diagrams/UC-50_Freelancer_Jo
 b_Category_Class_Diagram.pdf  used on input line 97.
 (pdftex.def)             Requested size: 418.82198pt x 217.71567pt.
-<images/sprint2/ptai/UC-46.07_-_View_Job_Category_List.pdf, id=4186, 956.61388p
+<images/sprint2/ptai/UC-50.01_-_View_Job_Category_List.pdf, id=4186, 956.61388p
 t x 1005.7575pt>
-File: images/sprint2/ptai/UC-46.07_-_View_Job_Category_List.pdf Graphic file (t
+File: images/sprint2/ptai/UC-50.01_-_View_Job_Category_List.pdf Graphic file (t
 ype pdf)
-<use images/sprint2/ptai/UC-46.07_-_View_Job_Category_List.pdf>
-Package pdftex.def Info: images/sprint2/ptai/UC-46.07_-_View_Job_Category_List.
+<use images/sprint2/ptai/UC-50.01_-_View_Job_Category_List.pdf>
+Package pdftex.def Info: images/sprint2/ptai/UC-50.01_-_View_Job_Category_List.
 pdf  used on input line 100.
 (pdftex.def)             Requested size: 355.09473pt x 373.33684pt.
- [245 <./images/sprint2/ptai/class-diagrams/UC-46_Freelancer_Job_Category_Class
+ [245 <./images/sprint2/ptai/class-diagrams/UC-50_Freelancer_Job_Category_Class
 _Diagram.pdf>]
-File: images/sprint2/ptai/class-diagrams/UC-46_Freelancer_Job_Category_Class_Di
+File: images/sprint2/ptai/class-diagrams/UC-50_Freelancer_Job_Category_Class_Di
 agram.pdf Graphic file (type pdf)
-<use images/sprint2/ptai/class-diagrams/UC-46_Freelancer_Job_Category_Class_Dia
+<use images/sprint2/ptai/class-diagrams/UC-50_Freelancer_Job_Category_Class_Dia
 gram.pdf>
-Package pdftex.def Info: images/sprint2/ptai/class-diagrams/UC-46_Freelancer_Jo
+Package pdftex.def Info: images/sprint2/ptai/class-diagrams/UC-50_Freelancer_Jo
 b_Category_Class_Diagram.pdf  used on input line 105.
 (pdftex.def)             Requested size: 418.82198pt x 217.71567pt.
- [246 <./images/sprint2/ptai/UC-46.07_-_View_Job_Category_List.pdf>]
-<images/sprint2/ptai/UC-46.08_-_View_Job_Category_Detail.pdf, id=4219, 956.6138
+ [246 <./images/sprint2/ptai/UC-50.01_-_View_Job_Category_List.pdf>]
+<images/sprint2/ptai/UC-50.02_-_View_Job_Category_Detail.pdf, id=4219, 956.6138
 8pt x 1005.7575pt>
-File: images/sprint2/ptai/UC-46.08_-_View_Job_Category_Detail.pdf Graphic file 
+File: images/sprint2/ptai/UC-50.02_-_View_Job_Category_Detail.pdf Graphic file 
 (type pdf)
-<use images/sprint2/ptai/UC-46.08_-_View_Job_Category_Detail.pdf>
-Package pdftex.def Info: images/sprint2/ptai/UC-46.08_-_View_Job_Category_Detai
+<use images/sprint2/ptai/UC-50.02_-_View_Job_Category_Detail.pdf>
+Package pdftex.def Info: images/sprint2/ptai/UC-50.02_-_View_Job_Category_Detai
 l.pdf  used on input line 108.
 (pdftex.def)             Requested size: 355.09473pt x 373.33684pt.
 )
@@ -2894,7 +2894,7 @@ File: images/sprint2/tthuan/classDiagram/PermissionManagement.pdf Graphic file
 Package pdftex.def Info: images/sprint2/tthuan/classDiagram/PermissionManagemen
 t.pdf  used on input line 16.
 (pdftex.def)             Requested size: 418.81433pt x 143.59348pt.
- [248 <./images/sprint2/ptai/UC-46.08_-_View_Job_Category_Detail.pdf>]
+ [248 <./images/sprint2/ptai/UC-50.02_-_View_Job_Category_Detail.pdf>]
 <images/sprint2/tthuan/sequences/ViewPermissionList.pdf, id=4241, 1340.1267pt x
  1170.29211pt>
 File: images/sprint2/tthuan/sequences/ViewPermissionList.pdf Graphic file (type
@@ -3078,12 +3078,12 @@ Package pdftex.def Info: images/sprint3/kvy/classDiagram/ManageModeration.pdf
 used on input line 21.
 (pdftex.def)             Requested size: 418.79207pt x 117.9619pt.
  [264 <./images/sprint2/tthuan/sequences/RestoreForumCategory.pdf>]
-<images/sprint3/kvy/sequences/UC-34.01-view-moderation-queue.pdf, id=4536, 1085
+<images/sprint3/kvy/sequences/UC-36.01-view-moderation-queue.pdf, id=4536, 1085
 .97713pt x 1140.17963pt>
-File: images/sprint3/kvy/sequences/UC-34.01-view-moderation-queue.pdf Graphic f
+File: images/sprint3/kvy/sequences/UC-36.01-view-moderation-queue.pdf Graphic f
 ile (type pdf)
-<use images/sprint3/kvy/sequences/UC-34.01-view-moderation-queue.pdf>
-Package pdftex.def Info: images/sprint3/kvy/sequences/UC-34.01-view-moderation-
+<use images/sprint3/kvy/sequences/UC-36.01-view-moderation-queue.pdf>
+Package pdftex.def Info: images/sprint3/kvy/sequences/UC-36.01-view-moderation-
 queue.pdf  used on input line 24.
 (pdftex.def)             Requested size: 355.07599pt x 372.7983pt.
 File: images/sprint3/kvy/classDiagram/ManageModeration.pdf Graphic file (type p
@@ -3093,13 +3093,13 @@ Package pdftex.def Info: images/sprint3/kvy/classDiagram/ManageModeration.pdf
 used on input line 29.
 (pdftex.def)             Requested size: 418.79207pt x 117.9619pt.
  [265 <./images/sprint3/kvy/classDiagram/ManageModeration.pdf> <./images/sprint
-3/kvy/sequences/UC-34.01-view-moderation-queue.pdf>]
-<images/sprint3/kvy/sequences/UC-34.02-view-moderation-item-detail.pdf, id=4566
+3/kvy/sequences/UC-36.01-view-moderation-queue.pdf>]
+<images/sprint3/kvy/sequences/UC-36.02-view-moderation-item-detail.pdf, id=4566
 , 1085.97713pt x 1176.31462pt>
-File: images/sprint3/kvy/sequences/UC-34.02-view-moderation-item-detail.pdf Gra
+File: images/sprint3/kvy/sequences/UC-36.02-view-moderation-item-detail.pdf Gra
 phic file (type pdf)
-<use images/sprint3/kvy/sequences/UC-34.02-view-moderation-item-detail.pdf>
-Package pdftex.def Info: images/sprint3/kvy/sequences/UC-34.02-view-moderation-
+<use images/sprint3/kvy/sequences/UC-36.02-view-moderation-item-detail.pdf>
+Package pdftex.def Info: images/sprint3/kvy/sequences/UC-36.02-view-moderation-
 item-detail.pdf  used on input line 32.
 (pdftex.def)             Requested size: 355.07599pt x 384.61316pt.
 File: images/sprint3/kvy/classDiagram/ManageModeration.pdf Graphic file (type p
@@ -3108,18 +3108,18 @@ df)
 Package pdftex.def Info: images/sprint3/kvy/classDiagram/ManageModeration.pdf  
 used on input line 37.
 (pdftex.def)             Requested size: 418.79207pt x 117.9619pt.
- [266 <./images/sprint3/kvy/sequences/UC-34.02-view-moderation-item-detail.pdf>
+ [266 <./images/sprint3/kvy/sequences/UC-36.02-view-moderation-item-detail.pdf>
 ]
-<images/sprint3/kvy/sequences/UC-34.03-resolve-moderation-item.pdf, id=4582, 10
+<images/sprint3/kvy/sequences/UC-36.03-resolve-moderation-item.pdf, id=4582, 10
 85.97713pt x 1880.94713pt>
-File: images/sprint3/kvy/sequences/UC-34.03-resolve-moderation-item.pdf Graphic
+File: images/sprint3/kvy/sequences/UC-36.03-resolve-moderation-item.pdf Graphic
  file (type pdf)
-<use images/sprint3/kvy/sequences/UC-34.03-resolve-moderation-item.pdf>
-Package pdftex.def Info: images/sprint3/kvy/sequences/UC-34.03-resolve-moderati
+<use images/sprint3/kvy/sequences/UC-36.03-resolve-moderation-item.pdf>
+Package pdftex.def Info: images/sprint3/kvy/sequences/UC-36.03-resolve-moderati
 on-item.pdf  used on input line 40.
 (pdftex.def)             Requested size: 355.07599pt x 615.00299pt.
  [267]
-[268 <./images/sprint3/kvy/sequences/UC-34.03-resolve-moderation-item.pdf>]
+[268 <./images/sprint3/kvy/sequences/UC-36.03-resolve-moderation-item.pdf>]
 <images/sprint3/kvy/classDiagram/ManageIDVerification.pdf, id=4602, 2213.38907p
 t x 663.43857pt>
 File: images/sprint3/kvy/classDiagram/ManageIDVerification.pdf Graphic file (ty
@@ -3128,13 +3128,13 @@ pe pdf)
 Package pdftex.def Info: images/sprint3/kvy/classDiagram/ManageIDVerification.p
 df  used on input line 52.
 (pdftex.def)             Requested size: 418.79207pt x 125.52823pt.
-<images/sprint3/kvy/sequences/UC-35.01-view-id-verification-request-list.pdf, i
+<images/sprint3/kvy/sequences/UC-37.01-view-id-verification-request-list.pdf, i
 d=4603, 1085.97713pt x 1140.17963pt>
-File: images/sprint3/kvy/sequences/UC-35.01-view-id-verification-request-list.p
+File: images/sprint3/kvy/sequences/UC-37.01-view-id-verification-request-list.p
 df Graphic file (type pdf)
-<use images/sprint3/kvy/sequences/UC-35.01-view-id-verification-request-list.pd
+<use images/sprint3/kvy/sequences/UC-37.01-view-id-verification-request-list.pd
 f>
-Package pdftex.def Info: images/sprint3/kvy/sequences/UC-35.01-view-id-verifica
+Package pdftex.def Info: images/sprint3/kvy/sequences/UC-37.01-view-id-verifica
 tion-request-list.pdf  used on input line 55.
 (pdftex.def)             Requested size: 355.07599pt x 372.7983pt.
 
@@ -3145,16 +3145,16 @@ pe pdf)
 Package pdftex.def Info: images/sprint3/kvy/classDiagram/ManageIDVerification.p
 df  used on input line 60.
 (pdftex.def)             Requested size: 418.79207pt x 125.52823pt.
-<images/sprint3/kvy/sequences/UC-35.02-view-id-verification-request-detail.pdf,
+<images/sprint3/kvy/sequences/UC-37.02-view-id-verification-request-detail.pdf,
  id=4622, 1085.97713pt x 1176.31462pt>
-File: images/sprint3/kvy/sequences/UC-35.02-view-id-verification-request-detail
+File: images/sprint3/kvy/sequences/UC-37.02-view-id-verification-request-detail
 .pdf Graphic file (type pdf)
-<use images/sprint3/kvy/sequences/UC-35.02-view-id-verification-request-detail.
+<use images/sprint3/kvy/sequences/UC-37.02-view-id-verification-request-detail.
 pdf>
-Package pdftex.def Info: images/sprint3/kvy/sequences/UC-35.02-view-id-verifica
+Package pdftex.def Info: images/sprint3/kvy/sequences/UC-37.02-view-id-verifica
 tion-request-detail.pdf  used on input line 63.
 (pdftex.def)             Requested size: 355.07599pt x 384.61316pt.
- [270 <./images/sprint3/kvy/sequences/UC-35.01-view-id-verification-request-lis
+ [270 <./images/sprint3/kvy/sequences/UC-37.01-view-id-verification-request-lis
 t.pdf>]
 File: images/sprint3/kvy/classDiagram/ManageIDVerification.pdf Graphic file (ty
 pe pdf)
@@ -3162,16 +3162,16 @@ pe pdf)
 Package pdftex.def Info: images/sprint3/kvy/classDiagram/ManageIDVerification.p
 df  used on input line 68.
 (pdftex.def)             Requested size: 418.79207pt x 125.52823pt.
-<images/sprint3/kvy/sequences/UC-35.03-approve-id-verification.pdf, id=4638, 10
+<images/sprint3/kvy/sequences/UC-37.03-approve-id-verification.pdf, id=4638, 10
 85.97713pt x 1866.975pt>
-File: images/sprint3/kvy/sequences/UC-35.03-approve-id-verification.pdf Graphic
+File: images/sprint3/kvy/sequences/UC-37.03-approve-id-verification.pdf Graphic
  file (type pdf)
-<use images/sprint3/kvy/sequences/UC-35.03-approve-id-verification.pdf>
-Package pdftex.def Info: images/sprint3/kvy/sequences/UC-35.03-approve-id-verif
+<use images/sprint3/kvy/sequences/UC-37.03-approve-id-verification.pdf>
+Package pdftex.def Info: images/sprint3/kvy/sequences/UC-37.03-approve-id-verif
 ication.pdf  used on input line 71.
 (pdftex.def)             Requested size: 355.07599pt x 610.43462pt.
 
-[271 <./images/sprint3/kvy/sequences/UC-35.02-view-id-verification-request-deta
+[271 <./images/sprint3/kvy/sequences/UC-37.02-view-id-verification-request-deta
 il.pdf>]
 File: images/sprint3/kvy/classDiagram/ManageIDVerification.pdf Graphic file (ty
 pe pdf)
@@ -3179,16 +3179,16 @@ pe pdf)
 Package pdftex.def Info: images/sprint3/kvy/classDiagram/ManageIDVerification.p
 df  used on input line 76.
 (pdftex.def)             Requested size: 418.79207pt x 125.52823pt.
- [272 <./images/sprint3/kvy/sequences/UC-35.03-approve-id-verification.pdf>]
-<images/sprint3/kvy/sequences/UC-35.04-reject-id-verification.pdf, id=4669, 108
+ [272 <./images/sprint3/kvy/sequences/UC-37.03-approve-id-verification.pdf>]
+<images/sprint3/kvy/sequences/UC-37.04-reject-id-verification.pdf, id=4669, 108
 5.97713pt x 1866.975pt>
-File: images/sprint3/kvy/sequences/UC-35.04-reject-id-verification.pdf Graphic 
+File: images/sprint3/kvy/sequences/UC-37.04-reject-id-verification.pdf Graphic 
 file (type pdf)
-<use images/sprint3/kvy/sequences/UC-35.04-reject-id-verification.pdf>
-Package pdftex.def Info: images/sprint3/kvy/sequences/UC-35.04-reject-id-verifi
+<use images/sprint3/kvy/sequences/UC-37.04-reject-id-verification.pdf>
+Package pdftex.def Info: images/sprint3/kvy/sequences/UC-37.04-reject-id-verifi
 cation.pdf  used on input line 79.
 (pdftex.def)             Requested size: 355.07599pt x 610.43462pt.
- [273] [274 <./images/sprint3/kvy/sequences/UC-35.04-reject-id-verification.pdf
+ [273] [274 <./images/sprint3/kvy/sequences/UC-37.04-reject-id-verification.pdf
 >]
 <images/sprint3/kvy/classDiagram/ManageForumTrash.pdf, id=4689, 1938.28131pt x 
 582.25531pt>
@@ -3198,13 +3198,13 @@ df)
 Package pdftex.def Info: images/sprint3/kvy/classDiagram/ManageForumTrash.pdf  
 used on input line 90.
 (pdftex.def)             Requested size: 418.82225pt x 125.81325pt.
-<images/sprint3/kvy/sequences/UC-36.01-view-deleted-posts-comments-list.pdf, id
+<images/sprint3/kvy/sequences/UC-38.01-view-deleted-posts-comments-list.pdf, id
 =4690, 1085.97713pt x 1671.1233pt>
-File: images/sprint3/kvy/sequences/UC-36.01-view-deleted-posts-comments-list.pd
+File: images/sprint3/kvy/sequences/UC-38.01-view-deleted-posts-comments-list.pd
 f Graphic file (type pdf)
-<use images/sprint3/kvy/sequences/UC-36.01-view-deleted-posts-comments-list.pdf
+<use images/sprint3/kvy/sequences/UC-38.01-view-deleted-posts-comments-list.pdf
 >
-Package pdftex.def Info: images/sprint3/kvy/sequences/UC-36.01-view-deleted-pos
+Package pdftex.def Info: images/sprint3/kvy/sequences/UC-38.01-view-deleted-pos
 ts-comments-list.pdf  used on input line 93.
 (pdftex.def)             Requested size: 355.07599pt x 546.39804pt.
  [275 <./images/sprint3/kvy/classDiagram/ManageForumTrash.pdf>]
@@ -3214,15 +3214,15 @@ df)
 Package pdftex.def Info: images/sprint3/kvy/classDiagram/ManageForumTrash.pdf  
 used on input line 98.
 (pdftex.def)             Requested size: 418.82225pt x 125.81325pt.
- [276 <./images/sprint3/kvy/sequences/UC-36.01-view-deleted-posts-comments-list
+ [276 <./images/sprint3/kvy/sequences/UC-38.01-view-deleted-posts-comments-list
 .pdf>]
-<images/sprint3/kvy/sequences/UC-36.02-view-deleted-posts-comments-detail.pdf, 
+<images/sprint3/kvy/sequences/UC-38.02-view-deleted-posts-comments-detail.pdf, 
 id=4723, 1085.97713pt x 1176.31462pt>
-File: images/sprint3/kvy/sequences/UC-36.02-view-deleted-posts-comments-detail.
+File: images/sprint3/kvy/sequences/UC-38.02-view-deleted-posts-comments-detail.
 pdf Graphic file (type pdf)
-<use images/sprint3/kvy/sequences/UC-36.02-view-deleted-posts-comments-detail.p
+<use images/sprint3/kvy/sequences/UC-38.02-view-deleted-posts-comments-detail.p
 df>
-Package pdftex.def Info: images/sprint3/kvy/sequences/UC-36.02-view-deleted-pos
+Package pdftex.def Info: images/sprint3/kvy/sequences/UC-38.02-view-deleted-pos
 ts-comments-detail.pdf  used on input line 101.
 (pdftex.def)             Requested size: 355.07599pt x 384.61316pt.
 File: images/sprint3/kvy/classDiagram/ManageForumTrash.pdf Graphic file (type p
@@ -3232,17 +3232,17 @@ Package pdftex.def Info: images/sprint3/kvy/classDiagram/ManageForumTrash.pdf
 used on input line 106.
 (pdftex.def)             Requested size: 418.82225pt x 125.81325pt.
 
-[277 <./images/sprint3/kvy/sequences/UC-36.02-view-deleted-posts-comments-detai
+[277 <./images/sprint3/kvy/sequences/UC-38.02-view-deleted-posts-comments-detai
 l.pdf>]
-<images/sprint3/kvy/sequences/UC-36.03-restore-deleted-posts-comments.pdf, id=4
+<images/sprint3/kvy/sequences/UC-38.03-restore-deleted-posts-comments.pdf, id=4
 740, 1085.97713pt x 2126.90607pt>
-File: images/sprint3/kvy/sequences/UC-36.03-restore-deleted-posts-comments.pdf 
+File: images/sprint3/kvy/sequences/UC-38.03-restore-deleted-posts-comments.pdf 
 Graphic file (type pdf)
-<use images/sprint3/kvy/sequences/UC-36.03-restore-deleted-posts-comments.pdf>
-Package pdftex.def Info: images/sprint3/kvy/sequences/UC-36.03-restore-deleted-
+<use images/sprint3/kvy/sequences/UC-38.03-restore-deleted-posts-comments.pdf>
+Package pdftex.def Info: images/sprint3/kvy/sequences/UC-38.03-restore-deleted-
 posts-comments.pdf  used on input line 109.
 (pdftex.def)             Requested size: 336.01974pt x 658.10083pt.
-) (sections/nhuy/2/sprint3.tex [278] [279 <./images/sprint3/kvy/sequences/UC-36
+) (sections/nhuy/2/sprint3.tex [278] [279 <./images/sprint3/kvy/sequences/UC-38
 .03-restore-deleted-posts-comments.pdf>]
 <images/sprint3/nhuy/classDiagram/FollowingManagement.pdf, id=4760, 1310.97775p
 t x 654.52525pt>
@@ -3252,33 +3252,33 @@ pe pdf)
 Package pdftex.def Info: images/sprint3/nhuy/classDiagram/FollowingManagement.p
 df  used on input line 10.
 (pdftex.def)             Requested size: 418.82132pt x 209.1028pt.
-<images/sprint3/nhuy/sequences/UC-29.01-view-following-list.pdf, id=4761, 934.4
+<images/sprint3/nhuy/sequences/UC-31.01-view-following-list.pdf, id=4761, 934.4
 5107pt x 812.07388pt>
-File: images/sprint3/nhuy/sequences/UC-29.01-view-following-list.pdf Graphic fi
+File: images/sprint3/nhuy/sequences/UC-31.01-view-following-list.pdf Graphic fi
 le (type pdf)
-<use images/sprint3/nhuy/sequences/UC-29.01-view-following-list.pdf>
-Package pdftex.def Info: images/sprint3/nhuy/sequences/UC-29.01-view-following-
+<use images/sprint3/nhuy/sequences/UC-31.01-view-following-list.pdf>
+Package pdftex.def Info: images/sprint3/nhuy/sequences/UC-31.01-view-following-
 list.pdf  used on input line 15.
 (pdftex.def)             Requested size: 355.08084pt x 308.57889pt.
-<images/sprint3/nhuy/sequences/UC-29.02-follow-freelancer.pdf, id=4762, 956.613
+<images/sprint3/nhuy/sequences/UC-31.02-follow-freelancer.pdf, id=4762, 956.613
 88pt x 2352.87013pt>
-File: images/sprint3/nhuy/sequences/UC-29.02-follow-freelancer.pdf Graphic file
+File: images/sprint3/nhuy/sequences/UC-31.02-follow-freelancer.pdf Graphic file
  (type pdf)
-<use images/sprint3/nhuy/sequences/UC-29.02-follow-freelancer.pdf>
-Package pdftex.def Info: images/sprint3/nhuy/sequences/UC-29.02-follow-freelanc
+<use images/sprint3/nhuy/sequences/UC-31.02-follow-freelancer.pdf>
+Package pdftex.def Info: images/sprint3/nhuy/sequences/UC-31.02-follow-freelanc
 er.pdf  used on input line 18.
 (pdftex.def)             Requested size: 267.57272pt x 658.11702pt.
  [280 <./images/sprint3/nhuy/classDiagram/FollowingManagement.pdf> <./images/sp
-rint3/nhuy/sequences/UC-29.01-view-following-list.pdf>]
-<images/sprint3/nhuy/sequences/UC-29.03-unfollow-freelancer.pdf, id=4792, 956.6
+rint3/nhuy/sequences/UC-31.01-view-following-list.pdf>]
+<images/sprint3/nhuy/sequences/UC-31.03-unfollow-freelancer.pdf, id=4792, 956.6
 1388pt x 1556.6958pt>
-File: images/sprint3/nhuy/sequences/UC-29.03-unfollow-freelancer.pdf Graphic fi
+File: images/sprint3/nhuy/sequences/UC-31.03-unfollow-freelancer.pdf Graphic fi
 le (type pdf)
-<use images/sprint3/nhuy/sequences/UC-29.03-unfollow-freelancer.pdf>
-Package pdftex.def Info: images/sprint3/nhuy/sequences/UC-29.03-unfollow-freela
+<use images/sprint3/nhuy/sequences/UC-31.03-unfollow-freelancer.pdf>
+Package pdftex.def Info: images/sprint3/nhuy/sequences/UC-31.03-unfollow-freela
 ncer.pdf  used on input line 21.
 (pdftex.def)             Requested size: 355.09473pt x 577.84494pt.
- [281 <./images/sprint3/nhuy/sequences/UC-29.02-follow-freelancer.pdf>]
+ [281 <./images/sprint3/nhuy/sequences/UC-31.02-follow-freelancer.pdf>]
 <images/sprint3/nhuy/classDiagram/NotificationManagement.pdf, id=4808, 1198.477
 5pt x 701.7417pt>
 File: images/sprint3/nhuy/classDiagram/NotificationManagement.pdf Graphic file 
@@ -3287,44 +3287,44 @@ File: images/sprint3/nhuy/classDiagram/NotificationManagement.pdf Graphic file
 Package pdftex.def Info: images/sprint3/nhuy/classDiagram/NotificationManagemen
 t.pdf  used on input line 29.
 (pdftex.def)             Requested size: 418.81506pt x 245.2278pt.
- [282 <./images/sprint3/nhuy/sequences/UC-29.03-unfollow-freelancer.pdf>]
-<images/sprint3/nhuy/sequences/UC-30.01-view-notification-list.pdf, id=4824, 93
+ [282 <./images/sprint3/nhuy/sequences/UC-31.03-unfollow-freelancer.pdf>]
+<images/sprint3/nhuy/sequences/UC-32.01-view-notification-list.pdf, id=4824, 93
 4.45107pt x 772.80719pt>
-File: images/sprint3/nhuy/sequences/UC-30.01-view-notification-list.pdf Graphic
+File: images/sprint3/nhuy/sequences/UC-32.01-view-notification-list.pdf Graphic
  file (type pdf)
-<use images/sprint3/nhuy/sequences/UC-30.01-view-notification-list.pdf>
-Package pdftex.def Info: images/sprint3/nhuy/sequences/UC-30.01-view-notificati
+<use images/sprint3/nhuy/sequences/UC-32.01-view-notification-list.pdf>
+Package pdftex.def Info: images/sprint3/nhuy/sequences/UC-32.01-view-notificati
 on-list.pdf  used on input line 34.
 (pdftex.def)             Requested size: 355.08084pt x 293.65799pt.
-<images/sprint3/nhuy/sequences/UC-30.02-mark-notification-as-read.pdf, id=4825,
+<images/sprint3/nhuy/sequences/UC-32.02-mark-notification-as-read.pdf, id=4825,
  956.61388pt x 1295.80106pt>
-File: images/sprint3/nhuy/sequences/UC-30.02-mark-notification-as-read.pdf Grap
+File: images/sprint3/nhuy/sequences/UC-32.02-mark-notification-as-read.pdf Grap
 hic file (type pdf)
-<use images/sprint3/nhuy/sequences/UC-30.02-mark-notification-as-read.pdf>
-Package pdftex.def Info: images/sprint3/nhuy/sequences/UC-30.02-mark-notificati
+<use images/sprint3/nhuy/sequences/UC-32.02-mark-notification-as-read.pdf>
+Package pdftex.def Info: images/sprint3/nhuy/sequences/UC-32.02-mark-notificati
 on-as-read.pdf  used on input line 37.
 (pdftex.def)             Requested size: 355.09473pt x 481.0009pt.
  [283 <./images/sprint3/nhuy/classDiagram/NotificationManagement.pdf> <./images
-/sprint3/nhuy/sequences/UC-30.01-view-notification-list.pdf>]
-<images/sprint3/nhuy/sequences/UC-30.03-mark-all-notifications-as-read.pdf, id=
+/sprint3/nhuy/sequences/UC-32.01-view-notification-list.pdf>]
+<images/sprint3/nhuy/sequences/UC-32.03-mark-all-notifications-as-read.pdf, id=
 4856, 956.61388pt x 1033.94275pt>
-File: images/sprint3/nhuy/sequences/UC-30.03-mark-all-notifications-as-read.pdf
+File: images/sprint3/nhuy/sequences/UC-32.03-mark-all-notifications-as-read.pdf
  Graphic file (type pdf)
-<use images/sprint3/nhuy/sequences/UC-30.03-mark-all-notifications-as-read.pdf>
+<use images/sprint3/nhuy/sequences/UC-32.03-mark-all-notifications-as-read.pdf>
 
-Package pdftex.def Info: images/sprint3/nhuy/sequences/UC-30.03-mark-all-notifi
+Package pdftex.def Info: images/sprint3/nhuy/sequences/UC-32.03-mark-all-notifi
 cations-as-read.pdf  used on input line 40.
 (pdftex.def)             Requested size: 355.09473pt x 383.7992pt.
- [284 <./images/sprint3/nhuy/sequences/UC-30.02-mark-notification-as-read.pdf>]
-<images/sprint3/nhuy/sequences/UC-30.04-delete-notification.pdf, id=4872, 956.6
+ [284 <./images/sprint3/nhuy/sequences/UC-32.02-mark-notification-as-read.pdf>]
+<images/sprint3/nhuy/sequences/UC-32.04-delete-notification.pdf, id=4872, 956.6
 1388pt x 1511.6475pt>
-File: images/sprint3/nhuy/sequences/UC-30.04-delete-notification.pdf Graphic fi
+File: images/sprint3/nhuy/sequences/UC-32.04-delete-notification.pdf Graphic fi
 le (type pdf)
-<use images/sprint3/nhuy/sequences/UC-30.04-delete-notification.pdf>
-Package pdftex.def Info: images/sprint3/nhuy/sequences/UC-30.04-delete-notifica
+<use images/sprint3/nhuy/sequences/UC-32.04-delete-notification.pdf>
+Package pdftex.def Info: images/sprint3/nhuy/sequences/UC-32.04-delete-notifica
 tion.pdf  used on input line 43.
 (pdftex.def)             Requested size: 355.09473pt x 561.12303pt.
- [285 <./images/sprint3/nhuy/sequences/UC-30.03-mark-all-notifications-as-read.
+ [285 <./images/sprint3/nhuy/sequences/UC-32.03-mark-all-notifications-as-read.
 pdf>]
 <images/sprint3/nhuy/classDiagram/RoleSwitching.pdf, id=4888, 1448.5317pt x 604
 .17719pt>
@@ -3335,28 +3335,28 @@ Package pdftex.def Info: images/sprint3/nhuy/classDiagram/RoleSwitching.pdf  us
 ed on input line 51.
 (pdftex.def)             Requested size: 418.82568pt x 174.69063pt.
 
-[286 <./images/sprint3/nhuy/sequences/UC-30.04-delete-notification.pdf>]
-<images/sprint3/nhuy/sequences/UC-31.01-switch-role.pdf, id=4904, 956.61388pt x
+[286 <./images/sprint3/nhuy/sequences/UC-32.04-delete-notification.pdf>]
+<images/sprint3/nhuy/sequences/UC-33.01-switch-role.pdf, id=4904, 956.61388pt x
  1396.25632pt>
-File: images/sprint3/nhuy/sequences/UC-31.01-switch-role.pdf Graphic file (type
+File: images/sprint3/nhuy/sequences/UC-33.01-switch-role.pdf Graphic file (type
  pdf)
-<use images/sprint3/nhuy/sequences/UC-31.01-switch-role.pdf>
-Package pdftex.def Info: images/sprint3/nhuy/sequences/UC-31.01-switch-role.pdf
+<use images/sprint3/nhuy/sequences/UC-33.01-switch-role.pdf>
+Package pdftex.def Info: images/sprint3/nhuy/sequences/UC-33.01-switch-role.pdf
   used on input line 56.
 (pdftex.def)             Requested size: 355.09473pt x 518.28987pt.
 
 [287 <./images/sprint3/nhuy/classDiagram/RoleSwitching.pdf>]
-<images/sprint3/nhuy/sequences/UC-31.02-join-new-role.pdf, id=4923, 956.61388pt
+<images/sprint3/nhuy/sequences/UC-33.02-join-new-role.pdf, id=4923, 956.61388pt
  x 1548.74606pt>
-File: images/sprint3/nhuy/sequences/UC-31.02-join-new-role.pdf Graphic file (ty
+File: images/sprint3/nhuy/sequences/UC-33.02-join-new-role.pdf Graphic file (ty
 pe pdf)
-<use images/sprint3/nhuy/sequences/UC-31.02-join-new-role.pdf>
-Package pdftex.def Info: images/sprint3/nhuy/sequences/UC-31.02-join-new-role.p
+<use images/sprint3/nhuy/sequences/UC-33.02-join-new-role.pdf>
+Package pdftex.def Info: images/sprint3/nhuy/sequences/UC-33.02-join-new-role.p
 df  used on input line 59.
 (pdftex.def)             Requested size: 355.09473pt x 574.894pt.
 )
-(sections/ntin/2/sprint3.tex [288 <./images/sprint3/nhuy/sequences/UC-31.01-swi
-tch-role.pdf>] [289 <./images/sprint3/nhuy/sequences/UC-31.02-join-new-role.pdf
+(sections/ntin/2/sprint3.tex [288 <./images/sprint3/nhuy/sequences/UC-33.01-swi
+tch-role.pdf>] [289 <./images/sprint3/nhuy/sequences/UC-33.02-join-new-role.pdf
 >]
 <images/sprint3/ntin/classDiagram/DisputeManagement.pdf, id=4955, 2336.73pt x 1
 153.4292pt>
@@ -3366,12 +3366,12 @@ File: images/sprint3/ntin/classDiagram/DisputeManagement.pdf Graphic file (type
 Package pdftex.def Info: images/sprint3/ntin/classDiagram/DisputeManagement.pdf
   used on input line 13.
 (pdftex.def)             Requested size: 418.81047pt x 206.7283pt.
-<images/sprint3/ntin/sequences/UC-33.01-open-dispute.pdf, id=4956, 1266.65211pt
+<images/sprint3/ntin/sequences/UC-35.01-open-dispute.pdf, id=4956, 1266.65211pt
  x 1597.88962pt>
-File: images/sprint3/ntin/sequences/UC-33.01-open-dispute.pdf Graphic file (typ
+File: images/sprint3/ntin/sequences/UC-35.01-open-dispute.pdf Graphic file (typ
 e pdf)
-<use images/sprint3/ntin/sequences/UC-33.01-open-dispute.pdf>
-Package pdftex.def Info: images/sprint3/ntin/sequences/UC-33.01-open-dispute.pd
+<use images/sprint3/ntin/sequences/UC-35.01-open-dispute.pdf>
+Package pdftex.def Info: images/sprint3/ntin/sequences/UC-35.01-open-dispute.pd
 f  used on input line 16.
 (pdftex.def)             Requested size: 355.08539pt x 447.94244pt.
  [290 <./images/sprint3/ntin/classDiagram/DisputeManagement.pdf>]
@@ -3381,13 +3381,13 @@ File: images/sprint3/ntin/classDiagram/DisputeManagement.pdf Graphic file (type
 Package pdftex.def Info: images/sprint3/ntin/classDiagram/DisputeManagement.pdf
   used on input line 21.
 (pdftex.def)             Requested size: 418.81047pt x 206.7283pt.
- [291 <./images/sprint3/ntin/sequences/UC-33.01-open-dispute.pdf>]
-<images/sprint3/ntin/sequences/UC-33.02-view-dispute-list.pdf, id=4988, 1107.17
+ [291 <./images/sprint3/ntin/sequences/UC-35.01-open-dispute.pdf>]
+<images/sprint3/ntin/sequences/UC-35.02-view-dispute-list.pdf, id=4988, 1107.17
 632pt x 965.52718pt>
-File: images/sprint3/ntin/sequences/UC-33.02-view-dispute-list.pdf Graphic file
+File: images/sprint3/ntin/sequences/UC-35.02-view-dispute-list.pdf Graphic file
  (type pdf)
-<use images/sprint3/ntin/sequences/UC-33.02-view-dispute-list.pdf>
-Package pdftex.def Info: images/sprint3/ntin/sequences/UC-33.02-view-dispute-li
+<use images/sprint3/ntin/sequences/UC-35.02-view-dispute-list.pdf>
+Package pdftex.def Info: images/sprint3/ntin/sequences/UC-35.02-view-dispute-li
 st.pdf  used on input line 24.
 (pdftex.def)             Requested size: 355.0808pt x 309.65271pt.
 File: images/sprint3/ntin/classDiagram/DisputeManagement.pdf Graphic file (type
@@ -3396,13 +3396,13 @@ File: images/sprint3/ntin/classDiagram/DisputeManagement.pdf Graphic file (type
 Package pdftex.def Info: images/sprint3/ntin/classDiagram/DisputeManagement.pdf
   used on input line 29.
 (pdftex.def)             Requested size: 418.81047pt x 206.7283pt.
- [292 <./images/sprint3/ntin/sequences/UC-33.02-view-dispute-list.pdf>]
-<images/sprint3/ntin/sequences/UC-33.03-view-dispute-detail.pdf, id=5003, 1107.
+ [292 <./images/sprint3/ntin/sequences/UC-35.02-view-dispute-list.pdf>]
+<images/sprint3/ntin/sequences/UC-35.03-view-dispute-detail.pdf, id=5003, 1107.
 17632pt x 1236.53963pt>
-File: images/sprint3/ntin/sequences/UC-33.03-view-dispute-detail.pdf Graphic fi
+File: images/sprint3/ntin/sequences/UC-35.03-view-dispute-detail.pdf Graphic fi
 le (type pdf)
-<use images/sprint3/ntin/sequences/UC-33.03-view-dispute-detail.pdf>
-Package pdftex.def Info: images/sprint3/ntin/sequences/UC-33.03-view-dispute-de
+<use images/sprint3/ntin/sequences/UC-35.03-view-dispute-detail.pdf>
+Package pdftex.def Info: images/sprint3/ntin/sequences/UC-35.03-view-dispute-de
 tail.pdf  used on input line 32.
 (pdftex.def)             Requested size: 355.0808pt x 396.5687pt.
  [293]
@@ -3412,13 +3412,13 @@ File: images/sprint3/ntin/classDiagram/DisputeManagement.pdf Graphic file (type
 Package pdftex.def Info: images/sprint3/ntin/classDiagram/DisputeManagement.pdf
   used on input line 37.
 (pdftex.def)             Requested size: 418.81047pt x 206.7283pt.
- [294 <./images/sprint3/ntin/sequences/UC-33.03-view-dispute-detail.pdf>]
-<images/sprint3/ntin/sequences/UC-33.04-view-dispute-by-milestone.pdf, id=5022,
+ [294 <./images/sprint3/ntin/sequences/UC-35.03-view-dispute-detail.pdf>]
+<images/sprint3/ntin/sequences/UC-35.04-view-dispute-by-milestone.pdf, id=5022,
  1107.17632pt x 1236.53963pt>
-File: images/sprint3/ntin/sequences/UC-33.04-view-dispute-by-milestone.pdf Grap
+File: images/sprint3/ntin/sequences/UC-35.04-view-dispute-by-milestone.pdf Grap
 hic file (type pdf)
-<use images/sprint3/ntin/sequences/UC-33.04-view-dispute-by-milestone.pdf>
-Package pdftex.def Info: images/sprint3/ntin/sequences/UC-33.04-view-dispute-by
+<use images/sprint3/ntin/sequences/UC-35.04-view-dispute-by-milestone.pdf>
+Package pdftex.def Info: images/sprint3/ntin/sequences/UC-35.04-view-dispute-by
 -milestone.pdf  used on input line 40.
 (pdftex.def)             Requested size: 355.0808pt x 396.5687pt.
  [295]
@@ -3428,13 +3428,13 @@ File: images/sprint3/ntin/classDiagram/DisputeManagement.pdf Graphic file (type
 Package pdftex.def Info: images/sprint3/ntin/classDiagram/DisputeManagement.pdf
   used on input line 45.
 (pdftex.def)             Requested size: 418.81047pt x 206.7283pt.
- [296 <./images/sprint3/ntin/sequences/UC-33.04-view-dispute-by-milestone.pdf>]
-<images/sprint3/ntin/sequences/UC-33.05-respond-to-dispute.pdf, id=5042, 1413.3
+ [296 <./images/sprint3/ntin/sequences/UC-35.04-view-dispute-by-milestone.pdf>]
+<images/sprint3/ntin/sequences/UC-35.05-respond-to-dispute.pdf, id=5042, 1413.3
 6026pt x 1759.53355pt>
-File: images/sprint3/ntin/sequences/UC-33.05-respond-to-dispute.pdf Graphic fil
+File: images/sprint3/ntin/sequences/UC-35.05-respond-to-dispute.pdf Graphic fil
 e (type pdf)
-<use images/sprint3/ntin/sequences/UC-33.05-respond-to-dispute.pdf>
-Package pdftex.def Info: images/sprint3/ntin/sequences/UC-33.05-respond-to-disp
+<use images/sprint3/ntin/sequences/UC-35.05-respond-to-dispute.pdf>
+Package pdftex.def Info: images/sprint3/ntin/sequences/UC-35.05-respond-to-disp
 ute.pdf  used on input line 48.
 (pdftex.def)             Requested size: 355.08604pt x 442.05702pt.
  [297]
@@ -3444,13 +3444,13 @@ File: images/sprint3/ntin/classDiagram/DisputeManagement.pdf Graphic file (type
 Package pdftex.def Info: images/sprint3/ntin/classDiagram/DisputeManagement.pdf
   used on input line 53.
 (pdftex.def)             Requested size: 418.81047pt x 206.7283pt.
- [298 <./images/sprint3/ntin/sequences/UC-33.05-respond-to-dispute.pdf>]
-<images/sprint3/ntin/sequences/UC-33.06-withdraw-dispute.pdf, id=5061, 1262.797
+ [298 <./images/sprint3/ntin/sequences/UC-35.05-respond-to-dispute.pdf>]
+<images/sprint3/ntin/sequences/UC-35.06-withdraw-dispute.pdf, id=5061, 1262.797
 76pt x 1417.21461pt>
-File: images/sprint3/ntin/sequences/UC-33.06-withdraw-dispute.pdf Graphic file 
+File: images/sprint3/ntin/sequences/UC-35.06-withdraw-dispute.pdf Graphic file 
 (type pdf)
-<use images/sprint3/ntin/sequences/UC-33.06-withdraw-dispute.pdf>
-Package pdftex.def Info: images/sprint3/ntin/sequences/UC-33.06-withdraw-disput
+<use images/sprint3/ntin/sequences/UC-35.06-withdraw-dispute.pdf>
+Package pdftex.def Info: images/sprint3/ntin/sequences/UC-35.06-withdraw-disput
 e.pdf  used on input line 56.
 (pdftex.def)             Requested size: 355.08392pt x 398.50414pt.
  [299]
@@ -3460,13 +3460,13 @@ File: images/sprint3/ntin/classDiagram/DisputeManagement.pdf Graphic file (type
 Package pdftex.def Info: images/sprint3/ntin/classDiagram/DisputeManagement.pdf
   used on input line 61.
 (pdftex.def)             Requested size: 418.81047pt x 206.7283pt.
- [300 <./images/sprint3/ntin/sequences/UC-33.06-withdraw-dispute.pdf>]
-<images/sprint3/ntin/sequences/UC-33.07-escalate-dispute-to-expert.pdf, id=5080
+ [300 <./images/sprint3/ntin/sequences/UC-35.06-withdraw-dispute.pdf>]
+<images/sprint3/ntin/sequences/UC-35.07-escalate-dispute-to-expert.pdf, id=5080
 , 1262.79776pt x 1417.21461pt>
-File: images/sprint3/ntin/sequences/UC-33.07-escalate-dispute-to-expert.pdf Gra
+File: images/sprint3/ntin/sequences/UC-35.07-escalate-dispute-to-expert.pdf Gra
 phic file (type pdf)
-<use images/sprint3/ntin/sequences/UC-33.07-escalate-dispute-to-expert.pdf>
-Package pdftex.def Info: images/sprint3/ntin/sequences/UC-33.07-escalate-disput
+<use images/sprint3/ntin/sequences/UC-35.07-escalate-dispute-to-expert.pdf>
+Package pdftex.def Info: images/sprint3/ntin/sequences/UC-35.07-escalate-disput
 e-to-expert.pdf  used on input line 64.
 (pdftex.def)             Requested size: 355.08392pt x 398.50414pt.
  [301]
@@ -3476,14 +3476,14 @@ File: images/sprint3/ntin/classDiagram/DisputeManagement.pdf Graphic file (type
 Package pdftex.def Info: images/sprint3/ntin/classDiagram/DisputeManagement.pdf
   used on input line 69.
 (pdftex.def)             Requested size: 418.81047pt x 206.7283pt.
- [302 <./images/sprint3/ntin/sequences/UC-33.07-escalate-dispute-to-expert.pdf>
+ [302 <./images/sprint3/ntin/sequences/UC-35.07-escalate-dispute-to-expert.pdf>
 ]
-<images/sprint3/ntin/sequences/UC-33.08-view-expert-dispute-list.pdf, id=5100, 
+<images/sprint3/ntin/sequences/UC-35.08-view-expert-dispute-list.pdf, id=5100, 
 1127.17107pt x 1303.9917pt>
-File: images/sprint3/ntin/sequences/UC-33.08-view-expert-dispute-list.pdf Graph
+File: images/sprint3/ntin/sequences/UC-35.08-view-expert-dispute-list.pdf Graph
 ic file (type pdf)
-<use images/sprint3/ntin/sequences/UC-33.08-view-expert-dispute-list.pdf>
-Package pdftex.def Info: images/sprint3/ntin/sequences/UC-33.08-view-expert-dis
+<use images/sprint3/ntin/sequences/UC-35.08-view-expert-dispute-list.pdf>
+Package pdftex.def Info: images/sprint3/ntin/sequences/UC-35.08-view-expert-dis
 pute-list.pdf  used on input line 72.
 (pdftex.def)             Requested size: 355.07796pt x 410.77946pt.
  [303]
@@ -3493,13 +3493,13 @@ File: images/sprint3/ntin/classDiagram/DisputeManagement.pdf Graphic file (type
 Package pdftex.def Info: images/sprint3/ntin/classDiagram/DisputeManagement.pdf
   used on input line 77.
 (pdftex.def)             Requested size: 418.81047pt x 206.7283pt.
- [304 <./images/sprint3/ntin/sequences/UC-33.08-view-expert-dispute-list.pdf>]
-<images/sprint3/ntin/sequences/UC-33.09-view-expert-dispute-detail.pdf, id=5119
+ [304 <./images/sprint3/ntin/sequences/UC-35.08-view-expert-dispute-list.pdf>]
+<images/sprint3/ntin/sequences/UC-35.09-view-expert-dispute-detail.pdf, id=5119
 , 1127.17107pt x 1673.29132pt>
-File: images/sprint3/ntin/sequences/UC-33.09-view-expert-dispute-detail.pdf Gra
+File: images/sprint3/ntin/sequences/UC-35.09-view-expert-dispute-detail.pdf Gra
 phic file (type pdf)
-<use images/sprint3/ntin/sequences/UC-33.09-view-expert-dispute-detail.pdf>
-Package pdftex.def Info: images/sprint3/ntin/sequences/UC-33.09-view-expert-dis
+<use images/sprint3/ntin/sequences/UC-35.09-view-expert-dispute-detail.pdf>
+Package pdftex.def Info: images/sprint3/ntin/sequences/UC-35.09-view-expert-dis
 pute-detail.pdf  used on input line 80.
 (pdftex.def)             Requested size: 355.07796pt x 527.1151pt.
  [305]
@@ -3509,14 +3509,14 @@ File: images/sprint3/ntin/classDiagram/DisputeManagement.pdf Graphic file (type
 Package pdftex.def Info: images/sprint3/ntin/classDiagram/DisputeManagement.pdf
   used on input line 85.
 (pdftex.def)             Requested size: 418.81047pt x 206.7283pt.
- [306 <./images/sprint3/ntin/sequences/UC-33.09-view-expert-dispute-detail.pdf>
+ [306 <./images/sprint3/ntin/sequences/UC-35.09-view-expert-dispute-detail.pdf>
 ]
-<images/sprint3/ntin/sequences/UC-33.10-expert-make-dispute-decision.pdf, id=51
+<images/sprint3/ntin/sequences/UC-35.10-expert-make-dispute-decision.pdf, id=51
 38, 1413.36026pt x 1838.78963pt>
-File: images/sprint3/ntin/sequences/UC-33.10-expert-make-dispute-decision.pdf G
+File: images/sprint3/ntin/sequences/UC-35.10-expert-make-dispute-decision.pdf G
 raphic file (type pdf)
-<use images/sprint3/ntin/sequences/UC-33.10-expert-make-dispute-decision.pdf>
-Package pdftex.def Info: images/sprint3/ntin/sequences/UC-33.10-expert-make-dis
+<use images/sprint3/ntin/sequences/UC-35.10-expert-make-dispute-decision.pdf>
+Package pdftex.def Info: images/sprint3/ntin/sequences/UC-35.10-expert-make-dis
 pute-decision.pdf  used on input line 88.
 (pdftex.def)             Requested size: 355.08604pt x 461.96895pt.
  [307]
@@ -3527,7 +3527,7 @@ Package pdftex.def Info: images/sprint3/ntin/classDiagram/DisputeManagement.pdf
   used on input line 93.
 (pdftex.def)             Requested size: 418.81047pt x 206.7283pt.
 
-[308 <./images/sprint3/ntin/sequences/UC-33.10-expert-make-dispute-decision.pdf
+[308 <./images/sprint3/ntin/sequences/UC-35.10-expert-make-dispute-decision.pdf
 >]
 <images/sprint3/ntin/sequences/UC-35.11-upload-dispute-evidence-file.pdf, id=51
 58, 1195.5867pt x 1405.16962pt>
@@ -3543,169 +3543,169 @@ Overfull \hbox (1.81122pt too wide) in paragraph at lines 10--11
 tween free-lancers and clients.
  []
 
-<images/sprint3/ptai/class-diagrams/UC-32_Freelancer_Proposal_Management_Class_
+<images/sprint3/ptai/class-diagrams/UC-34_Freelancer_Proposal_Management_Class_
 Diagram.pdf, id=5164, 1544.6508pt x 1223.53107pt>
-File: images/sprint3/ptai/class-diagrams/UC-32_Freelancer_Proposal_Management_C
+File: images/sprint3/ptai/class-diagrams/UC-34_Freelancer_Proposal_Management_C
 lass_Diagram.pdf Graphic file (type pdf)
-<use images/sprint3/ptai/class-diagrams/UC-32_Freelancer_Proposal_Management_Cl
+<use images/sprint3/ptai/class-diagrams/UC-34_Freelancer_Proposal_Management_Cl
 ass_Diagram.pdf>
-Package pdftex.def Info: images/sprint3/ptai/class-diagrams/UC-32_Freelancer_Pr
+Package pdftex.def Info: images/sprint3/ptai/class-diagrams/UC-34_Freelancer_Pr
 oposal_Management_Class_Diagram.pdf  used on input line 15.
 (pdftex.def)             Requested size: 418.82901pt x 331.75801pt.
 [310 <./images/sprint3/ntin/sequences/UC-35.11-upload-dispute-evidence-file.pdf
 >]
-<images/sprint3/ptai/UC-32.01_-_View_My_Proposal_List.pdf, id=5178, 956.61388pt
+<images/sprint3/ptai/UC-34.01_-_View_My_Proposal_List.pdf, id=5178, 956.61388pt
  x 1621.97961pt>
-File: images/sprint3/ptai/UC-32.01_-_View_My_Proposal_List.pdf Graphic file (ty
+File: images/sprint3/ptai/UC-34.01_-_View_My_Proposal_List.pdf Graphic file (ty
 pe pdf)
-<use images/sprint3/ptai/UC-32.01_-_View_My_Proposal_List.pdf>
-Package pdftex.def Info: images/sprint3/ptai/UC-32.01_-_View_My_Proposal_List.p
+<use images/sprint3/ptai/UC-34.01_-_View_My_Proposal_List.pdf>
+Package pdftex.def Info: images/sprint3/ptai/UC-34.01_-_View_My_Proposal_List.p
 df  used on input line 18.
 (pdftex.def)             Requested size: 355.09473pt x 602.07826pt.
- [311 <./images/sprint3/ptai/class-diagrams/UC-32_Freelancer_Proposal_Managemen
+ [311 <./images/sprint3/ptai/class-diagrams/UC-34_Freelancer_Proposal_Managemen
 t_Class_Diagram.pdf>]
-File: images/sprint3/ptai/class-diagrams/UC-32_Freelancer_Proposal_Management_C
+File: images/sprint3/ptai/class-diagrams/UC-34_Freelancer_Proposal_Management_C
 lass_Diagram.pdf Graphic file (type pdf)
-<use images/sprint3/ptai/class-diagrams/UC-32_Freelancer_Proposal_Management_Cl
+<use images/sprint3/ptai/class-diagrams/UC-34_Freelancer_Proposal_Management_Cl
 ass_Diagram.pdf>
-Package pdftex.def Info: images/sprint3/ptai/class-diagrams/UC-32_Freelancer_Pr
+Package pdftex.def Info: images/sprint3/ptai/class-diagrams/UC-34_Freelancer_Pr
 oposal_Management_Class_Diagram.pdf  used on input line 23.
 (pdftex.def)             Requested size: 418.82901pt x 331.75801pt.
- [312 <./images/sprint3/ptai/UC-32.01_-_View_My_Proposal_List.pdf>]
-<images/sprint3/ptai/UC-32.02_-_View_My_Proposal_Detail.pdf, id=5211, 956.61388
+ [312 <./images/sprint3/ptai/UC-34.01_-_View_My_Proposal_List.pdf>]
+<images/sprint3/ptai/UC-34.02_-_View_My_Proposal_Detail.pdf, id=5211, 956.61388
 pt x 1856.85712pt>
-File: images/sprint3/ptai/UC-32.02_-_View_My_Proposal_Detail.pdf Graphic file (
+File: images/sprint3/ptai/UC-34.02_-_View_My_Proposal_Detail.pdf Graphic file (
 type pdf)
-<use images/sprint3/ptai/UC-32.02_-_View_My_Proposal_Detail.pdf>
-Package pdftex.def Info: images/sprint3/ptai/UC-32.02_-_View_My_Proposal_Detail
+<use images/sprint3/ptai/UC-34.02_-_View_My_Proposal_Detail.pdf>
+Package pdftex.def Info: images/sprint3/ptai/UC-34.02_-_View_My_Proposal_Detail
 .pdf  used on input line 26.
 (pdftex.def)             Requested size: 339.03833pt x 658.09807pt.
  [313]
-File: images/sprint3/ptai/class-diagrams/UC-32_Freelancer_Proposal_Management_C
+File: images/sprint3/ptai/class-diagrams/UC-34_Freelancer_Proposal_Management_C
 lass_Diagram.pdf Graphic file (type pdf)
-<use images/sprint3/ptai/class-diagrams/UC-32_Freelancer_Proposal_Management_Cl
+<use images/sprint3/ptai/class-diagrams/UC-34_Freelancer_Proposal_Management_Cl
 ass_Diagram.pdf>
-Package pdftex.def Info: images/sprint3/ptai/class-diagrams/UC-32_Freelancer_Pr
+Package pdftex.def Info: images/sprint3/ptai/class-diagrams/UC-34_Freelancer_Pr
 oposal_Management_Class_Diagram.pdf  used on input line 31.
 (pdftex.def)             Requested size: 418.82901pt x 331.75801pt.
- [314 <./images/sprint3/ptai/UC-32.02_-_View_My_Proposal_Detail.pdf>]
-<images/sprint3/ptai/UC-32.03_-_Submit_Proposal.pdf, id=5232, 956.61388pt x 280
+ [314 <./images/sprint3/ptai/UC-34.02_-_View_My_Proposal_Detail.pdf>]
+<images/sprint3/ptai/UC-34.03_-_Submit_Proposal.pdf, id=5232, 956.61388pt x 280
 4.55763pt>
-File: images/sprint3/ptai/UC-32.03_-_Submit_Proposal.pdf Graphic file (type pdf
+File: images/sprint3/ptai/UC-34.03_-_Submit_Proposal.pdf Graphic file (type pdf
 )
-<use images/sprint3/ptai/UC-32.03_-_Submit_Proposal.pdf>
-Package pdftex.def Info: images/sprint3/ptai/UC-32.03_-_Submit_Proposal.pdf  us
+<use images/sprint3/ptai/UC-34.03_-_Submit_Proposal.pdf>
+Package pdftex.def Info: images/sprint3/ptai/UC-34.03_-_Submit_Proposal.pdf  us
 ed on input line 34.
 (pdftex.def)             Requested size: 224.46857pt x 658.08688pt.
  [315]
-File: images/sprint3/ptai/class-diagrams/UC-32_Freelancer_Proposal_Management_C
+File: images/sprint3/ptai/class-diagrams/UC-34_Freelancer_Proposal_Management_C
 lass_Diagram.pdf Graphic file (type pdf)
-<use images/sprint3/ptai/class-diagrams/UC-32_Freelancer_Proposal_Management_Cl
+<use images/sprint3/ptai/class-diagrams/UC-34_Freelancer_Proposal_Management_Cl
 ass_Diagram.pdf>
-Package pdftex.def Info: images/sprint3/ptai/class-diagrams/UC-32_Freelancer_Pr
+Package pdftex.def Info: images/sprint3/ptai/class-diagrams/UC-34_Freelancer_Pr
 oposal_Management_Class_Diagram.pdf  used on input line 39.
 (pdftex.def)             Requested size: 418.82901pt x 331.75801pt.
- [316 <./images/sprint3/ptai/UC-32.03_-_Submit_Proposal.pdf>]
-<images/sprint3/ptai/UC-32.04_-_Update_Proposal.pdf, id=5252, 956.61388pt x 258
+ [316 <./images/sprint3/ptai/UC-34.03_-_Submit_Proposal.pdf>]
+<images/sprint3/ptai/UC-34.04_-_Update_Proposal.pdf, id=5252, 956.61388pt x 258
 1.72513pt>
-File: images/sprint3/ptai/UC-32.04_-_Update_Proposal.pdf Graphic file (type pdf
+File: images/sprint3/ptai/UC-34.04_-_Update_Proposal.pdf Graphic file (type pdf
 )
-<use images/sprint3/ptai/UC-32.04_-_Update_Proposal.pdf>
-Package pdftex.def Info: images/sprint3/ptai/UC-32.04_-_Update_Proposal.pdf  us
+<use images/sprint3/ptai/UC-34.04_-_Update_Proposal.pdf>
+Package pdftex.def Info: images/sprint3/ptai/UC-34.04_-_Update_Proposal.pdf  us
 ed on input line 42.
 (pdftex.def)             Requested size: 243.85303pt x 658.11455pt.
 
 [317]
-File: images/sprint3/ptai/class-diagrams/UC-32_Freelancer_Proposal_Management_C
+File: images/sprint3/ptai/class-diagrams/UC-34_Freelancer_Proposal_Management_C
 lass_Diagram.pdf Graphic file (type pdf)
-<use images/sprint3/ptai/class-diagrams/UC-32_Freelancer_Proposal_Management_Cl
+<use images/sprint3/ptai/class-diagrams/UC-34_Freelancer_Proposal_Management_Cl
 ass_Diagram.pdf>
-Package pdftex.def Info: images/sprint3/ptai/class-diagrams/UC-32_Freelancer_Pr
+Package pdftex.def Info: images/sprint3/ptai/class-diagrams/UC-34_Freelancer_Pr
 oposal_Management_Class_Diagram.pdf  used on input line 47.
 (pdftex.def)             Requested size: 418.82901pt x 331.75801pt.
- [318 <./images/sprint3/ptai/UC-32.04_-_Update_Proposal.pdf>]
-<images/sprint3/ptai/UC-32.05_-_Withdraw_Proposal.pdf, id=5272, 956.61388pt x 2
+ [318 <./images/sprint3/ptai/UC-34.04_-_Update_Proposal.pdf>]
+<images/sprint3/ptai/UC-34.05_-_Withdraw_Proposal.pdf, id=5272, 956.61388pt x 2
 584.61606pt>
-File: images/sprint3/ptai/UC-32.05_-_Withdraw_Proposal.pdf Graphic file (type p
+File: images/sprint3/ptai/UC-34.05_-_Withdraw_Proposal.pdf Graphic file (type p
 df)
-<use images/sprint3/ptai/UC-32.05_-_Withdraw_Proposal.pdf>
-Package pdftex.def Info: images/sprint3/ptai/UC-32.05_-_Withdraw_Proposal.pdf  
+<use images/sprint3/ptai/UC-34.05_-_Withdraw_Proposal.pdf>
+Package pdftex.def Info: images/sprint3/ptai/UC-34.05_-_Withdraw_Proposal.pdf  
 used on input line 50.
 (pdftex.def)             Requested size: 243.57568pt x 658.10216pt.
  [319]
-<images/sprint3/ptai/class-diagrams/UC-32_Client_Proposal_Management_Class_Diag
+<images/sprint3/ptai/class-diagrams/UC-34_Client_Proposal_Management_Class_Diag
 ram.pdf, id=5279, 1597.88962pt x 1196.55026pt>
-File: images/sprint3/ptai/class-diagrams/UC-32_Client_Proposal_Management_Class
+File: images/sprint3/ptai/class-diagrams/UC-34_Client_Proposal_Management_Class
 _Diagram.pdf Graphic file (type pdf)
-<use images/sprint3/ptai/class-diagrams/UC-32_Client_Proposal_Management_Class_
+<use images/sprint3/ptai/class-diagrams/UC-34_Client_Proposal_Management_Class_
 Diagram.pdf>
-Package pdftex.def Info: images/sprint3/ptai/class-diagrams/UC-32_Client_Propos
+Package pdftex.def Info: images/sprint3/ptai/class-diagrams/UC-34_Client_Propos
 al_Management_Class_Diagram.pdf  used on input line 55.
 (pdftex.def)             Requested size: 418.8062pt x 313.61531pt.
 
-[320 <./images/sprint3/ptai/UC-32.05_-_Withdraw_Proposal.pdf>]
-<images/sprint3/ptai/UC-32.06_-_Accept_Proposal.pdf, id=5294, 956.61388pt x 286
+[320 <./images/sprint3/ptai/UC-34.05_-_Withdraw_Proposal.pdf>]
+<images/sprint3/ptai/UC-34.06_-_Accept_Proposal.pdf, id=5294, 956.61388pt x 286
 0.6875pt>
-File: images/sprint3/ptai/UC-32.06_-_Accept_Proposal.pdf Graphic file (type pdf
+File: images/sprint3/ptai/UC-34.06_-_Accept_Proposal.pdf Graphic file (type pdf
 )
-<use images/sprint3/ptai/UC-32.06_-_Accept_Proposal.pdf>
-Package pdftex.def Info: images/sprint3/ptai/UC-32.06_-_Accept_Proposal.pdf  us
+<use images/sprint3/ptai/UC-34.06_-_Accept_Proposal.pdf>
+Package pdftex.def Info: images/sprint3/ptai/UC-34.06_-_Accept_Proposal.pdf  us
 ed on input line 58.
 (pdftex.def)             Requested size: 220.07495pt x 658.1189pt.
- [321 <./images/sprint3/ptai/class-diagrams/UC-32_Client_Proposal_Management_Cl
+ [321 <./images/sprint3/ptai/class-diagrams/UC-34_Client_Proposal_Management_Cl
 ass_Diagram.pdf>]
-File: images/sprint3/ptai/class-diagrams/UC-32_Client_Proposal_Management_Class
+File: images/sprint3/ptai/class-diagrams/UC-34_Client_Proposal_Management_Class
 _Diagram.pdf Graphic file (type pdf)
-<use images/sprint3/ptai/class-diagrams/UC-32_Client_Proposal_Management_Class_
+<use images/sprint3/ptai/class-diagrams/UC-34_Client_Proposal_Management_Class_
 Diagram.pdf>
-Package pdftex.def Info: images/sprint3/ptai/class-diagrams/UC-32_Client_Propos
+Package pdftex.def Info: images/sprint3/ptai/class-diagrams/UC-34_Client_Propos
 al_Management_Class_Diagram.pdf  used on input line 63.
 (pdftex.def)             Requested size: 418.8062pt x 313.61531pt.
-[322 <./images/sprint3/ptai/UC-32.06_-_Accept_Proposal.pdf>]
-<images/sprint3/ptai/UC-32.07_-_Reject_Proposal.pdf, id=5327, 956.61388pt x 258
+[322 <./images/sprint3/ptai/UC-34.06_-_Accept_Proposal.pdf>]
+<images/sprint3/ptai/UC-34.07_-_Reject_Proposal.pdf, id=5327, 956.61388pt x 258
 7.74763pt>
-File: images/sprint3/ptai/UC-32.07_-_Reject_Proposal.pdf Graphic file (type pdf
+File: images/sprint3/ptai/UC-34.07_-_Reject_Proposal.pdf Graphic file (type pdf
 )
-<use images/sprint3/ptai/UC-32.07_-_Reject_Proposal.pdf>
-Package pdftex.def Info: images/sprint3/ptai/UC-32.07_-_Reject_Proposal.pdf  us
+<use images/sprint3/ptai/UC-34.07_-_Reject_Proposal.pdf>
+Package pdftex.def Info: images/sprint3/ptai/UC-34.07_-_Reject_Proposal.pdf  us
 ed on input line 66.
 (pdftex.def)             Requested size: 243.28375pt x 658.10982pt.
  [323]
-File: images/sprint3/ptai/class-diagrams/UC-32_Client_Proposal_Management_Class
+File: images/sprint3/ptai/class-diagrams/UC-34_Client_Proposal_Management_Class
 _Diagram.pdf Graphic file (type pdf)
-<use images/sprint3/ptai/class-diagrams/UC-32_Client_Proposal_Management_Class_
+<use images/sprint3/ptai/class-diagrams/UC-34_Client_Proposal_Management_Class_
 Diagram.pdf>
-Package pdftex.def Info: images/sprint3/ptai/class-diagrams/UC-32_Client_Propos
+Package pdftex.def Info: images/sprint3/ptai/class-diagrams/UC-34_Client_Propos
 al_Management_Class_Diagram.pdf  used on input line 71.
 (pdftex.def)             Requested size: 418.8062pt x 313.61531pt.
- [324 <./images/sprint3/ptai/UC-32.07_-_Reject_Proposal.pdf>]
-<images/sprint3/ptai/UC-32.08_-_View_Job_Proposal_List.pdf, id=5347, 956.61388p
+ [324 <./images/sprint3/ptai/UC-34.07_-_Reject_Proposal.pdf>]
+<images/sprint3/ptai/UC-34.08_-_View_Job_Proposal_List.pdf, id=5347, 956.61388p
 t x 2324.685pt>
-File: images/sprint3/ptai/UC-32.08_-_View_Job_Proposal_List.pdf Graphic file (t
+File: images/sprint3/ptai/UC-34.08_-_View_Job_Proposal_List.pdf Graphic file (t
 ype pdf)
-<use images/sprint3/ptai/UC-32.08_-_View_Job_Proposal_List.pdf>
-Package pdftex.def Info: images/sprint3/ptai/UC-32.08_-_View_Job_Proposal_List.
+<use images/sprint3/ptai/UC-34.08_-_View_Job_Proposal_List.pdf>
+Package pdftex.def Info: images/sprint3/ptai/UC-34.08_-_View_Job_Proposal_List.
 pdf  used on input line 74.
 (pdftex.def)             Requested size: 270.81319pt x 658.10815pt.
  [325]
-File: images/sprint3/ptai/class-diagrams/UC-32_Client_Proposal_Management_Class
+File: images/sprint3/ptai/class-diagrams/UC-34_Client_Proposal_Management_Class
 _Diagram.pdf Graphic file (type pdf)
-<use images/sprint3/ptai/class-diagrams/UC-32_Client_Proposal_Management_Class_
+<use images/sprint3/ptai/class-diagrams/UC-34_Client_Proposal_Management_Class_
 Diagram.pdf>
-Package pdftex.def Info: images/sprint3/ptai/class-diagrams/UC-32_Client_Propos
+Package pdftex.def Info: images/sprint3/ptai/class-diagrams/UC-34_Client_Propos
 al_Management_Class_Diagram.pdf  used on input line 79.
 (pdftex.def)             Requested size: 418.8062pt x 313.61531pt.
- [326 <./images/sprint3/ptai/UC-32.08_-_View_Job_Proposal_List.pdf>]
-<images/sprint3/ptai/UC-32.09_-_View_Proposal_Detail.pdf, id=5368, 956.61388pt 
+ [326 <./images/sprint3/ptai/UC-34.08_-_View_Job_Proposal_List.pdf>]
+<images/sprint3/ptai/UC-34.09_-_View_Proposal_Detail.pdf, id=5368, 956.61388pt 
 x 2099.92514pt>
-File: images/sprint3/ptai/UC-32.09_-_View_Proposal_Detail.pdf Graphic file (typ
+File: images/sprint3/ptai/UC-34.09_-_View_Proposal_Detail.pdf Graphic file (typ
 e pdf)
-<use images/sprint3/ptai/UC-32.09_-_View_Proposal_Detail.pdf>
-Package pdftex.def Info: images/sprint3/ptai/UC-32.09_-_View_Proposal_Detail.pd
+<use images/sprint3/ptai/UC-34.09_-_View_Proposal_Detail.pdf>
+Package pdftex.def Info: images/sprint3/ptai/UC-34.09_-_View_Proposal_Detail.pd
 f  used on input line 82.
 (pdftex.def)             Requested size: 299.8023pt x 658.1155pt.
 ) (sections/tthuan/2/sprint3.tex
-[327] [328 <./images/sprint3/ptai/UC-32.09_-_View_Proposal_Detail.pdf>]
+[327] [328 <./images/sprint3/ptai/UC-34.09_-_View_Proposal_Detail.pdf>]
 <images/sprint3/tthuan/classDiagram/UserManagement.pdf, id=5388, 2427.0675pt x 
 2308.54462pt>
 File: images/sprint3/tthuan/classDiagram/UserManagement.pdf Graphic file (type 
@@ -3883,53 +3883,53 @@ Package pdftex.def Info: images/sprint4/nhuy/classDiagram/ReviewManagement.pdf
  used on input line 10.
 (pdftex.def)             Requested size: 418.81247pt x 222.55424pt.
  [347 <./images/sprint4/kvy/sequences/AI_eKYC_Verification_Pipeline.pdf>]
-<images/sprint4/nhuy/sequences/UC-39.01-view-review-list.pdf, id=5669, 1394.329
+<images/sprint4/nhuy/sequences/UC-41.01-view-review-list.pdf, id=5669, 1394.329
 2pt x 1715.44882pt>
-File: images/sprint4/nhuy/sequences/UC-39.01-view-review-list.pdf Graphic file 
+File: images/sprint4/nhuy/sequences/UC-41.01-view-review-list.pdf Graphic file 
 (type pdf)
-<use images/sprint4/nhuy/sequences/UC-39.01-view-review-list.pdf>
-Package pdftex.def Info: images/sprint4/nhuy/sequences/UC-39.01-view-review-lis
+<use images/sprint4/nhuy/sequences/UC-41.01-view-review-list.pdf>
+Package pdftex.def Info: images/sprint4/nhuy/sequences/UC-41.01-view-review-lis
 t.pdf  used on input line 15.
 (pdftex.def)             Requested size: 355.09181pt x 436.8709pt.
  [348 <./images/sprint4/nhuy/classDiagram/ReviewManagement.pdf>]
-<images/sprint4/nhuy/sequences/UC-39.02-view-review-detail.pdf, id=5688, 1394.3
+<images/sprint4/nhuy/sequences/UC-41.02-view-review-detail.pdf, id=5688, 1394.3
 292pt x 1735.44356pt>
-File: images/sprint4/nhuy/sequences/UC-39.02-view-review-detail.pdf Graphic fil
+File: images/sprint4/nhuy/sequences/UC-41.02-view-review-detail.pdf Graphic fil
 e (type pdf)
-<use images/sprint4/nhuy/sequences/UC-39.02-view-review-detail.pdf>
-Package pdftex.def Info: images/sprint4/nhuy/sequences/UC-39.02-view-review-det
+<use images/sprint4/nhuy/sequences/UC-41.02-view-review-detail.pdf>
+Package pdftex.def Info: images/sprint4/nhuy/sequences/UC-41.02-view-review-det
 ail.pdf  used on input line 18.
 (pdftex.def)             Requested size: 355.09181pt x 441.96292pt.
- [349 <./images/sprint4/nhuy/sequences/UC-39.01-view-review-list.pdf>]
-<images/sprint4/nhuy/sequences/UC-39.03-write-review.pdf, id=5710, 1394.3292pt 
+ [349 <./images/sprint4/nhuy/sequences/UC-41.01-view-review-list.pdf>]
+<images/sprint4/nhuy/sequences/UC-41.03-write-review.pdf, id=5710, 1394.3292pt 
 x 2339.86157pt>
-File: images/sprint4/nhuy/sequences/UC-39.03-write-review.pdf Graphic file (typ
+File: images/sprint4/nhuy/sequences/UC-41.03-write-review.pdf Graphic file (typ
 e pdf)
-<use images/sprint4/nhuy/sequences/UC-39.03-write-review.pdf>
-Package pdftex.def Info: images/sprint4/nhuy/sequences/UC-39.03-write-review.pd
+<use images/sprint4/nhuy/sequences/UC-41.03-write-review.pdf>
+Package pdftex.def Info: images/sprint4/nhuy/sequences/UC-41.03-write-review.pd
 f  used on input line 21.
 (pdftex.def)             Requested size: 355.09181pt x 595.88919pt.
 
-[350 <./images/sprint4/nhuy/sequences/UC-39.02-view-review-detail.pdf>]
-<images/sprint4/nhuy/sequences/UC-39.04-update-review.pdf, id=5731, 1394.3292pt
+[350 <./images/sprint4/nhuy/sequences/UC-41.02-view-review-detail.pdf>]
+<images/sprint4/nhuy/sequences/UC-41.04-update-review.pdf, id=5731, 1394.3292pt
  x 1766.51962pt>
-File: images/sprint4/nhuy/sequences/UC-39.04-update-review.pdf Graphic file (ty
+File: images/sprint4/nhuy/sequences/UC-41.04-update-review.pdf Graphic file (ty
 pe pdf)
-<use images/sprint4/nhuy/sequences/UC-39.04-update-review.pdf>
-Package pdftex.def Info: images/sprint4/nhuy/sequences/UC-39.04-update-review.p
+<use images/sprint4/nhuy/sequences/UC-41.04-update-review.pdf>
+Package pdftex.def Info: images/sprint4/nhuy/sequences/UC-41.04-update-review.p
 df  used on input line 24.
 (pdftex.def)             Requested size: 355.09181pt x 449.87701pt.
 
-[351 <./images/sprint4/nhuy/sequences/UC-39.03-write-review.pdf>]
-<images/sprint4/nhuy/sequences/UC-39.05-delete-review.pdf, id=5752, 1394.3292pt
+[351 <./images/sprint4/nhuy/sequences/UC-41.03-write-review.pdf>]
+<images/sprint4/nhuy/sequences/UC-41.05-delete-review.pdf, id=5752, 1394.3292pt
  x 1746.525pt>
-File: images/sprint4/nhuy/sequences/UC-39.05-delete-review.pdf Graphic file (ty
+File: images/sprint4/nhuy/sequences/UC-41.05-delete-review.pdf Graphic file (ty
 pe pdf)
-<use images/sprint4/nhuy/sequences/UC-39.05-delete-review.pdf>
-Package pdftex.def Info: images/sprint4/nhuy/sequences/UC-39.05-delete-review.p
+<use images/sprint4/nhuy/sequences/UC-41.05-delete-review.pdf>
+Package pdftex.def Info: images/sprint4/nhuy/sequences/UC-41.05-delete-review.p
 df  used on input line 27.
 (pdftex.def)             Requested size: 355.09181pt x 444.78502pt.
- [352 <./images/sprint4/nhuy/sequences/UC-39.04-update-review.pdf>]
+ [352 <./images/sprint4/nhuy/sequences/UC-41.04-update-review.pdf>]
 <images/sprint4/nhuy/classDiagram/ReviewResponseManagement.pdf, id=5773, 1730.3
 8463pt x 767.9892pt>
 File: images/sprint4/nhuy/classDiagram/ReviewResponseManagement.pdf Graphic fil
@@ -3938,34 +3938,34 @@ e (type pdf)
 Package pdftex.def Info: images/sprint4/nhuy/classDiagram/ReviewResponseManagem
 ent.pdf  used on input line 35.
 (pdftex.def)             Requested size: 418.81247pt x 185.87973pt.
- [353 <./images/sprint4/nhuy/sequences/UC-39.05-delete-review.pdf>]
-<images/sprint4/nhuy/sequences/UC-40.01-respond-to-review.pdf, id=5794, 1394.32
+ [353 <./images/sprint4/nhuy/sequences/UC-41.05-delete-review.pdf>]
+<images/sprint4/nhuy/sequences/UC-42.01-respond-to-review.pdf, id=5794, 1394.32
 92pt x 2204.235pt>
-File: images/sprint4/nhuy/sequences/UC-40.01-respond-to-review.pdf Graphic file
+File: images/sprint4/nhuy/sequences/UC-42.01-respond-to-review.pdf Graphic file
  (type pdf)
-<use images/sprint4/nhuy/sequences/UC-40.01-respond-to-review.pdf>
-Package pdftex.def Info: images/sprint4/nhuy/sequences/UC-40.01-respond-to-revi
+<use images/sprint4/nhuy/sequences/UC-42.01-respond-to-review.pdf>
+Package pdftex.def Info: images/sprint4/nhuy/sequences/UC-42.01-respond-to-revi
 ew.pdf  used on input line 40.
 (pdftex.def)             Requested size: 355.09181pt x 561.34937pt.
  [354 <./images/sprint4/nhuy/classDiagram/ReviewResponseManagement.pdf>]
-<images/sprint4/nhuy/sequences/UC-40.02-update-review-response.pdf, id=5813, 13
+<images/sprint4/nhuy/sequences/UC-42.02-update-review-response.pdf, id=5813, 13
 94.3292pt x 1766.51962pt>
-File: images/sprint4/nhuy/sequences/UC-40.02-update-review-response.pdf Graphic
+File: images/sprint4/nhuy/sequences/UC-42.02-update-review-response.pdf Graphic
  file (type pdf)
-<use images/sprint4/nhuy/sequences/UC-40.02-update-review-response.pdf>
-Package pdftex.def Info: images/sprint4/nhuy/sequences/UC-40.02-update-review-r
+<use images/sprint4/nhuy/sequences/UC-42.02-update-review-response.pdf>
+Package pdftex.def Info: images/sprint4/nhuy/sequences/UC-42.02-update-review-r
 esponse.pdf  used on input line 43.
 (pdftex.def)             Requested size: 355.09181pt x 449.87701pt.
- [355 <./images/sprint4/nhuy/sequences/UC-40.01-respond-to-review.pdf>]
-<images/sprint4/nhuy/sequences/UC-40.03-delete-review-response.pdf, id=5835, 13
+ [355 <./images/sprint4/nhuy/sequences/UC-42.01-respond-to-review.pdf>]
+<images/sprint4/nhuy/sequences/UC-42.03-delete-review-response.pdf, id=5835, 13
 94.3292pt x 1746.525pt>
-File: images/sprint4/nhuy/sequences/UC-40.03-delete-review-response.pdf Graphic
+File: images/sprint4/nhuy/sequences/UC-42.03-delete-review-response.pdf Graphic
  file (type pdf)
-<use images/sprint4/nhuy/sequences/UC-40.03-delete-review-response.pdf>
-Package pdftex.def Info: images/sprint4/nhuy/sequences/UC-40.03-delete-review-r
+<use images/sprint4/nhuy/sequences/UC-42.03-delete-review-response.pdf>
+Package pdftex.def Info: images/sprint4/nhuy/sequences/UC-42.03-delete-review-r
 esponse.pdf  used on input line 46.
 (pdftex.def)             Requested size: 355.09181pt x 444.78502pt.
- [356 <./images/sprint4/nhuy/sequences/UC-40.02-update-review-response.pdf>]
+ [356 <./images/sprint4/nhuy/sequences/UC-42.02-update-review-response.pdf>]
 <images/sprint4/nhuy/classDiagram/AccountProfileManagement.pdf, id=5856, 2091.7
 3462pt x 962.63638pt>
 File: images/sprint4/nhuy/classDiagram/AccountProfileManagement.pdf Graphic fil
@@ -3974,45 +3974,45 @@ e (type pdf)
 Package pdftex.def Info: images/sprint4/nhuy/classDiagram/AccountProfileManagem
 ent.pdf  used on input line 54.
 (pdftex.def)             Requested size: 418.81827pt x 192.74419pt.
- [357 <./images/sprint4/nhuy/sequences/UC-40.03-delete-review-response.pdf>]
-<images/sprint4/nhuy/sequences/UC-41.01-view-profile.pdf, id=5877, 1394.3292pt 
+ [357 <./images/sprint4/nhuy/sequences/UC-42.03-delete-review-response.pdf>]
+<images/sprint4/nhuy/sequences/UC-43.01-view-profile.pdf, id=5877, 1394.3292pt 
 x 1088.14525pt>
-File: images/sprint4/nhuy/sequences/UC-41.01-view-profile.pdf Graphic file (typ
+File: images/sprint4/nhuy/sequences/UC-43.01-view-profile.pdf Graphic file (typ
 e pdf)
-<use images/sprint4/nhuy/sequences/UC-41.01-view-profile.pdf>
-Package pdftex.def Info: images/sprint4/nhuy/sequences/UC-41.01-view-profile.pd
+<use images/sprint4/nhuy/sequences/UC-43.01-view-profile.pdf>
+Package pdftex.def Info: images/sprint4/nhuy/sequences/UC-43.01-view-profile.pd
 f  used on input line 59.
 (pdftex.def)             Requested size: 355.09181pt x 277.11638pt.
-<images/sprint4/nhuy/sequences/UC-41.02-update-profile.pdf, id=5878, 1595.9625p
+<images/sprint4/nhuy/sequences/UC-43.02-update-profile.pdf, id=5878, 1595.9625p
 t x 2258.4375pt>
-File: images/sprint4/nhuy/sequences/UC-41.02-update-profile.pdf Graphic file (t
+File: images/sprint4/nhuy/sequences/UC-43.02-update-profile.pdf Graphic file (t
 ype pdf)
-<use images/sprint4/nhuy/sequences/UC-41.02-update-profile.pdf>
-Package pdftex.def Info: images/sprint4/nhuy/sequences/UC-41.02-update-profile.
+<use images/sprint4/nhuy/sequences/UC-43.02-update-profile.pdf>
+Package pdftex.def Info: images/sprint4/nhuy/sequences/UC-43.02-update-profile.
 pdf  used on input line 62.
 (pdftex.def)             Requested size: 355.08228pt x 502.47493pt.
  [358 <./images/sprint4/nhuy/classDiagram/AccountProfileManagement.pdf> <./imag
-es/sprint4/nhuy/sequences/UC-41.01-view-profile.pdf>]
-<images/sprint4/nhuy/sequences/UC-41.03-change-password.pdf, id=5913, 1595.9625
+es/sprint4/nhuy/sequences/UC-43.01-view-profile.pdf>]
+<images/sprint4/nhuy/sequences/UC-43.03-change-password.pdf, id=5913, 1595.9625
 pt x 2055.59962pt>
-File: images/sprint4/nhuy/sequences/UC-41.03-change-password.pdf Graphic file (
+File: images/sprint4/nhuy/sequences/UC-43.03-change-password.pdf Graphic file (
 type pdf)
-<use images/sprint4/nhuy/sequences/UC-41.03-change-password.pdf>
-Package pdftex.def Info: images/sprint4/nhuy/sequences/UC-41.03-change-password
+<use images/sprint4/nhuy/sequences/UC-43.03-change-password.pdf>
+Package pdftex.def Info: images/sprint4/nhuy/sequences/UC-43.03-change-password
 .pdf  used on input line 65.
 (pdftex.def)             Requested size: 355.08228pt x 457.34596pt.
 
-[359 <./images/sprint4/nhuy/sequences/UC-41.02-update-profile.pdf>]
-<images/sprint4/nhuy/sequences/UC-41.04-upload-avatar.pdf, id=5934, 1595.9625pt
+[359 <./images/sprint4/nhuy/sequences/UC-43.02-update-profile.pdf>]
+<images/sprint4/nhuy/sequences/UC-43.04-upload-avatar.pdf, id=5934, 1595.9625pt
  x 2094.86644pt>
-File: images/sprint4/nhuy/sequences/UC-41.04-upload-avatar.pdf Graphic file (ty
+File: images/sprint4/nhuy/sequences/UC-43.04-upload-avatar.pdf Graphic file (ty
 pe pdf)
-<use images/sprint4/nhuy/sequences/UC-41.04-upload-avatar.pdf>
-Package pdftex.def Info: images/sprint4/nhuy/sequences/UC-41.04-upload-avatar.p
+<use images/sprint4/nhuy/sequences/UC-43.04-upload-avatar.pdf>
+Package pdftex.def Info: images/sprint4/nhuy/sequences/UC-43.04-upload-avatar.p
 df  used on input line 68.
 (pdftex.def)             Requested size: 355.08228pt x 466.08235pt.
 )
-(sections/ntin/2/sprint4.tex [360 <./images/sprint4/nhuy/sequences/UC-41.03-cha
+(sections/ntin/2/sprint4.tex [360 <./images/sprint4/nhuy/sequences/UC-43.03-cha
 nge-password.pdf>]
 <images/sprint4/ntin/classDiagram/PaymentManagement.pdf, id=5955, 2334.80263pt 
 x 871.33525pt>
@@ -4022,13 +4022,13 @@ File: images/sprint4/ntin/classDiagram/PaymentManagement.pdf Graphic file (type
 Package pdftex.def Info: images/sprint4/ntin/classDiagram/PaymentManagement.pdf
   used on input line 13.
 (pdftex.def)             Requested size: 418.82129pt x 156.30176pt.
- [361 <./images/sprint4/nhuy/sequences/UC-41.04-upload-avatar.pdf>]
-<images/sprint4/ntin/sequences/UC-43.01-connect-stripe-account.pdf, id=5977, 11
+ [361 <./images/sprint4/nhuy/sequences/UC-43.04-upload-avatar.pdf>]
+<images/sprint4/ntin/sequences/UC-45.01-connect-stripe-account.pdf, id=5977, 11
 95.5867pt x 1911.05962pt>
-File: images/sprint4/ntin/sequences/UC-43.01-connect-stripe-account.pdf Graphic
+File: images/sprint4/ntin/sequences/UC-45.01-connect-stripe-account.pdf Graphic
  file (type pdf)
-<use images/sprint4/ntin/sequences/UC-43.01-connect-stripe-account.pdf>
-Package pdftex.def Info: images/sprint4/ntin/sequences/UC-43.01-connect-stripe-
+<use images/sprint4/ntin/sequences/UC-45.01-connect-stripe-account.pdf>
+Package pdftex.def Info: images/sprint4/ntin/sequences/UC-45.01-connect-stripe-
 account.pdf  used on input line 16.
 (pdftex.def)             Requested size: 355.08487pt x 567.57773pt.
  [362 <./images/sprint4/ntin/classDiagram/PaymentManagement.pdf>]
@@ -4039,13 +4039,13 @@ Package pdftex.def Info: images/sprint4/ntin/classDiagram/PaymentManagement.pdf
   used on input line 21.
 (pdftex.def)             Requested size: 418.82129pt x 156.30176pt.
 
-[363 <./images/sprint4/ntin/sequences/UC-43.01-connect-stripe-account.pdf>]
-<images/sprint4/ntin/sequences/UC-43.02-check-stripe-connect-status.pdf, id=600
+[363 <./images/sprint4/ntin/sequences/UC-45.01-connect-stripe-account.pdf>]
+<images/sprint4/ntin/sequences/UC-45.02-check-stripe-connect-status.pdf, id=600
 9, 1195.5867pt x 1459.37212pt>
-File: images/sprint4/ntin/sequences/UC-43.02-check-stripe-connect-status.pdf Gr
+File: images/sprint4/ntin/sequences/UC-45.02-check-stripe-connect-status.pdf Gr
 aphic file (type pdf)
-<use images/sprint4/ntin/sequences/UC-43.02-check-stripe-connect-status.pdf>
-Package pdftex.def Info: images/sprint4/ntin/sequences/UC-43.02-check-stripe-co
+<use images/sprint4/ntin/sequences/UC-45.02-check-stripe-connect-status.pdf>
+Package pdftex.def Info: images/sprint4/ntin/sequences/UC-45.02-check-stripe-co
 nnect-status.pdf  used on input line 24.
 (pdftex.def)             Requested size: 355.08487pt x 433.42818pt.
 
@@ -4056,14 +4056,14 @@ File: images/sprint4/ntin/classDiagram/PaymentManagement.pdf Graphic file (type
 Package pdftex.def Info: images/sprint4/ntin/classDiagram/PaymentManagement.pdf
   used on input line 29.
 (pdftex.def)             Requested size: 418.82129pt x 156.30176pt.
- [365 <./images/sprint4/ntin/sequences/UC-43.02-check-stripe-connect-status.pdf
+ [365 <./images/sprint4/ntin/sequences/UC-45.02-check-stripe-connect-status.pdf
 >]
-<images/sprint4/ntin/sequences/UC-43.03-view-saved-payment-methods.pdf, id=6028
+<images/sprint4/ntin/sequences/UC-45.03-view-saved-payment-methods.pdf, id=6028
 , 1157.28355pt x 1287.85132pt>
-File: images/sprint4/ntin/sequences/UC-43.03-view-saved-payment-methods.pdf Gra
+File: images/sprint4/ntin/sequences/UC-45.03-view-saved-payment-methods.pdf Gra
 phic file (type pdf)
-<use images/sprint4/ntin/sequences/UC-43.03-view-saved-payment-methods.pdf>
-Package pdftex.def Info: images/sprint4/ntin/sequences/UC-43.03-view-saved-paym
+<use images/sprint4/ntin/sequences/UC-45.03-view-saved-payment-methods.pdf>
+Package pdftex.def Info: images/sprint4/ntin/sequences/UC-45.03-view-saved-paym
 ent-methods.pdf  used on input line 32.
 (pdftex.def)             Requested size: 355.09885pt x 395.16203pt.
 File: images/sprint4/ntin/classDiagram/PaymentManagement.pdf Graphic file (type
@@ -4072,14 +4072,14 @@ File: images/sprint4/ntin/classDiagram/PaymentManagement.pdf Graphic file (type
 Package pdftex.def Info: images/sprint4/ntin/classDiagram/PaymentManagement.pdf
   used on input line 37.
 (pdftex.def)             Requested size: 418.82129pt x 156.30176pt.
- [366 <./images/sprint4/ntin/sequences/UC-43.03-view-saved-payment-methods.pdf>
+ [366 <./images/sprint4/ntin/sequences/UC-45.03-view-saved-payment-methods.pdf>
 ]
-<images/sprint4/ntin/sequences/UC-43.04-set-default-payment-method.pdf, id=6043
+<images/sprint4/ntin/sequences/UC-45.04-set-default-payment-method.pdf, id=6043
 , 1195.5867pt x 1747.48856pt>
-File: images/sprint4/ntin/sequences/UC-43.04-set-default-payment-method.pdf Gra
+File: images/sprint4/ntin/sequences/UC-45.04-set-default-payment-method.pdf Gra
 phic file (type pdf)
-<use images/sprint4/ntin/sequences/UC-43.04-set-default-payment-method.pdf>
-Package pdftex.def Info: images/sprint4/ntin/sequences/UC-43.04-set-default-pay
+<use images/sprint4/ntin/sequences/UC-45.04-set-default-payment-method.pdf>
+Package pdftex.def Info: images/sprint4/ntin/sequences/UC-45.04-set-default-pay
 ment-method.pdf  used on input line 40.
 (pdftex.def)             Requested size: 355.08487pt x 518.99771pt.
  [367]
@@ -4089,14 +4089,14 @@ File: images/sprint4/ntin/classDiagram/PaymentManagement.pdf Graphic file (type
 Package pdftex.def Info: images/sprint4/ntin/classDiagram/PaymentManagement.pdf
   used on input line 45.
 (pdftex.def)             Requested size: 418.82129pt x 156.30176pt.
- [368 <./images/sprint4/ntin/sequences/UC-43.04-set-default-payment-method.pdf>
+ [368 <./images/sprint4/ntin/sequences/UC-45.04-set-default-payment-method.pdf>
 ]
-<images/sprint4/ntin/sequences/UC-43.05-remove-saved-payment-method.pdf, id=606
+<images/sprint4/ntin/sequences/UC-45.05-remove-saved-payment-method.pdf, id=606
 3, 1157.28355pt x 1473.58525pt>
-File: images/sprint4/ntin/sequences/UC-43.05-remove-saved-payment-method.pdf Gr
+File: images/sprint4/ntin/sequences/UC-45.05-remove-saved-payment-method.pdf Gr
 aphic file (type pdf)
-<use images/sprint4/ntin/sequences/UC-43.05-remove-saved-payment-method.pdf>
-Package pdftex.def Info: images/sprint4/ntin/sequences/UC-43.05-remove-saved-pa
+<use images/sprint4/ntin/sequences/UC-45.05-remove-saved-payment-method.pdf>
+Package pdftex.def Info: images/sprint4/ntin/sequences/UC-45.05-remove-saved-pa
 yment-method.pdf  used on input line 48.
 (pdftex.def)             Requested size: 355.09885pt x 452.1523pt.
  [369]
@@ -4106,15 +4106,15 @@ File: images/sprint4/ntin/classDiagram/PaymentManagement.pdf Graphic file (type
 Package pdftex.def Info: images/sprint4/ntin/classDiagram/PaymentManagement.pdf
   used on input line 53.
 (pdftex.def)             Requested size: 418.82129pt x 156.30176pt.
- [370 <./images/sprint4/ntin/sequences/UC-43.05-remove-saved-payment-method.pdf
+ [370 <./images/sprint4/ntin/sequences/UC-45.05-remove-saved-payment-method.pdf
 >]
-<images/sprint4/ntin/sequences/UC-43.06-create-contract-hold-deposit-intent.pdf
+<images/sprint4/ntin/sequences/UC-45.06-create-contract-hold-deposit-intent.pdf
 , id=6082, 1195.5867pt x 3374.52711pt>
-File: images/sprint4/ntin/sequences/UC-43.06-create-contract-hold-deposit-inten
+File: images/sprint4/ntin/sequences/UC-45.06-create-contract-hold-deposit-inten
 t.pdf Graphic file (type pdf)
-<use images/sprint4/ntin/sequences/UC-43.06-create-contract-hold-deposit-intent
+<use images/sprint4/ntin/sequences/UC-45.06-create-contract-hold-deposit-intent
 .pdf>
-Package pdftex.def Info: images/sprint4/ntin/sequences/UC-43.06-create-contract
+Package pdftex.def Info: images/sprint4/ntin/sequences/UC-45.06-create-contract
 -hold-deposit-intent.pdf  used on input line 56.
 (pdftex.def)             Requested size: 233.16583pt x 658.10739pt.
  [371]
@@ -4124,15 +4124,15 @@ File: images/sprint4/ntin/classDiagram/PaymentManagement.pdf Graphic file (type
 Package pdftex.def Info: images/sprint4/ntin/classDiagram/PaymentManagement.pdf
   used on input line 61.
 (pdftex.def)             Requested size: 418.82129pt x 156.30176pt.
- [372 <./images/sprint4/ntin/sequences/UC-43.06-create-contract-hold-deposit-in
+ [372 <./images/sprint4/ntin/sequences/UC-45.06-create-contract-hold-deposit-in
 tent.pdf>]
-<images/sprint4/ntin/sequences/UC-43.07-fund-milestone-via-stripe-checkout.pdf,
+<images/sprint4/ntin/sequences/UC-45.07-fund-milestone-via-stripe-checkout.pdf,
  id=6101, 1195.5867pt x 1859.98882pt>
-File: images/sprint4/ntin/sequences/UC-43.07-fund-milestone-via-stripe-checkout
+File: images/sprint4/ntin/sequences/UC-45.07-fund-milestone-via-stripe-checkout
 .pdf Graphic file (type pdf)
-<use images/sprint4/ntin/sequences/UC-43.07-fund-milestone-via-stripe-checkout.
+<use images/sprint4/ntin/sequences/UC-45.07-fund-milestone-via-stripe-checkout.
 pdf>
-Package pdftex.def Info: images/sprint4/ntin/sequences/UC-43.07-fund-milestone-
+Package pdftex.def Info: images/sprint4/ntin/sequences/UC-45.07-fund-milestone-
 via-stripe-checkout.pdf  used on input line 64.
 (pdftex.def)             Requested size: 355.08487pt x 552.40988pt.
  [373]
@@ -4142,15 +4142,15 @@ File: images/sprint4/ntin/classDiagram/PaymentManagement.pdf Graphic file (type
 Package pdftex.def Info: images/sprint4/ntin/classDiagram/PaymentManagement.pdf
   used on input line 69.
 (pdftex.def)             Requested size: 418.82129pt x 156.30176pt.
- [374 <./images/sprint4/ntin/sequences/UC-43.07-fund-milestone-via-stripe-check
+ [374 <./images/sprint4/ntin/sequences/UC-45.07-fund-milestone-via-stripe-check
 out.pdf>]
-<images/sprint4/ntin/sequences/UC-43.08-fund-milestone-with-saved-card.pdf, id=
+<images/sprint4/ntin/sequences/UC-45.08-fund-milestone-with-saved-card.pdf, id=
 6121, 1195.5867pt x 2412.13158pt>
-File: images/sprint4/ntin/sequences/UC-43.08-fund-milestone-with-saved-card.pdf
+File: images/sprint4/ntin/sequences/UC-45.08-fund-milestone-with-saved-card.pdf
  Graphic file (type pdf)
-<use images/sprint4/ntin/sequences/UC-43.08-fund-milestone-with-saved-card.pdf>
+<use images/sprint4/ntin/sequences/UC-45.08-fund-milestone-with-saved-card.pdf>
 
-Package pdftex.def Info: images/sprint4/ntin/sequences/UC-43.08-fund-milestone-
+Package pdftex.def Info: images/sprint4/ntin/sequences/UC-45.08-fund-milestone-
 with-saved-card.pdf  used on input line 72.
 (pdftex.def)             Requested size: 326.18771pt x 658.09337pt.
  [375]
@@ -4160,15 +4160,15 @@ File: images/sprint4/ntin/classDiagram/PaymentManagement.pdf Graphic file (type
 Package pdftex.def Info: images/sprint4/ntin/classDiagram/PaymentManagement.pdf
   used on input line 77.
 (pdftex.def)             Requested size: 418.82129pt x 156.30176pt.
- [376 <./images/sprint4/ntin/sequences/UC-43.08-fund-milestone-with-saved-card.
+ [376 <./images/sprint4/ntin/sequences/UC-45.08-fund-milestone-with-saved-card.
 pdf>]
-<images/sprint4/ntin/sequences/UC-43.09-release-milestone-escrow-payment.pdf, i
+<images/sprint4/ntin/sequences/UC-45.09-release-milestone-escrow-payment.pdf, i
 d=6140, 1195.5867pt x 2714.22014pt>
-File: images/sprint4/ntin/sequences/UC-43.09-release-milestone-escrow-payment.p
+File: images/sprint4/ntin/sequences/UC-45.09-release-milestone-escrow-payment.p
 df Graphic file (type pdf)
-<use images/sprint4/ntin/sequences/UC-43.09-release-milestone-escrow-payment.pd
+<use images/sprint4/ntin/sequences/UC-45.09-release-milestone-escrow-payment.pd
 f>
-Package pdftex.def Info: images/sprint4/ntin/sequences/UC-43.09-release-milesto
+Package pdftex.def Info: images/sprint4/ntin/sequences/UC-45.09-release-milesto
 ne-escrow-payment.pdf  used on input line 80.
 (pdftex.def)             Requested size: 289.88382pt x 658.09407pt.
  [377]
@@ -4179,18 +4179,18 @@ Package pdftex.def Info: images/sprint4/ntin/classDiagram/PaymentManagement.pdf
   used on input line 85.
 (pdftex.def)             Requested size: 418.82129pt x 156.30176pt.
 
-[378 <./images/sprint4/ntin/sequences/UC-43.09-release-milestone-escrow-payment
+[378 <./images/sprint4/ntin/sequences/UC-45.09-release-milestone-escrow-payment
 .pdf>]
-<images/sprint4/ntin/sequences/UC-43.10-view-payment-transactions-history.pdf, 
+<images/sprint4/ntin/sequences/UC-45.10-view-payment-transactions-history.pdf, 
 id=6159, 1107.17632pt x 1078.0275pt>
-File: images/sprint4/ntin/sequences/UC-43.10-view-payment-transactions-history.
+File: images/sprint4/ntin/sequences/UC-45.10-view-payment-transactions-history.
 pdf Graphic file (type pdf)
-<use images/sprint4/ntin/sequences/UC-43.10-view-payment-transactions-history.p
+<use images/sprint4/ntin/sequences/UC-45.10-view-payment-transactions-history.p
 df>
-Package pdftex.def Info: images/sprint4/ntin/sequences/UC-43.10-view-payment-tr
+Package pdftex.def Info: images/sprint4/ntin/sequences/UC-45.10-view-payment-tr
 ansactions-history.pdf  used on input line 88.
 (pdftex.def)             Requested size: 355.0808pt x 345.73251pt.
-) (sections/tthuan/2/sprint4.tex [379 <./images/sprint4/ntin/sequences/UC-43.10
+) (sections/tthuan/2/sprint4.tex [379 <./images/sprint4/ntin/sequences/UC-45.10
 -view-payment-transactions-history.pdf>]
 <images/sprint4/tthuan/classDiagram/BannerManagement.pdf, id=6175, 1801.69106pt
  x 1336.03131pt>
@@ -4374,57 +4374,57 @@ Package pdftex.def Info: images/sprint5/nhuy/classDiagram/ProfileUpdateReview.p
 df  used on input line 10.
 (pdftex.def)             Requested size: 418.81572pt x 154.97346pt.
  [401 <./images/sprint4/tthuan/sequences/RestoreSkill.pdf>]
-<images/sprint5/nhuy/sequences/UC-47.01-view-pending-profile-update-request-lis
+<images/sprint5/nhuy/sequences/UC-49.01-view-pending-profile-update-request-lis
 t.pdf, id=6482, 1394.3292pt x 1610.8983pt>
-File: images/sprint5/nhuy/sequences/UC-47.01-view-pending-profile-update-reques
+File: images/sprint5/nhuy/sequences/UC-49.01-view-pending-profile-update-reques
 t-list.pdf Graphic file (type pdf)
-<use images/sprint5/nhuy/sequences/UC-47.01-view-pending-profile-update-request
+<use images/sprint5/nhuy/sequences/UC-49.01-view-pending-profile-update-request
 -list.pdf>
-Package pdftex.def Info: images/sprint5/nhuy/sequences/UC-47.01-view-pending-pr
+Package pdftex.def Info: images/sprint5/nhuy/sequences/UC-49.01-view-pending-pr
 ofile-update-request-list.pdf  used on input line 15.
 (pdftex.def)             Requested size: 355.09181pt x 410.24516pt.
-<images/sprint5/nhuy/sequences/UC-47.02-view-profile-update-request-detail.pdf,
+<images/sprint5/nhuy/sequences/UC-49.02-view-profile-update-request-detail.pdf,
  id=6483, 1394.3292pt x 1184.50525pt>
-File: images/sprint5/nhuy/sequences/UC-47.02-view-profile-update-request-detail
+File: images/sprint5/nhuy/sequences/UC-49.02-view-profile-update-request-detail
 .pdf Graphic file (type pdf)
-<use images/sprint5/nhuy/sequences/UC-47.02-view-profile-update-request-detail.
+<use images/sprint5/nhuy/sequences/UC-49.02-view-profile-update-request-detail.
 pdf>
-Package pdftex.def Info: images/sprint5/nhuy/sequences/UC-47.02-view-profile-up
+Package pdftex.def Info: images/sprint5/nhuy/sequences/UC-49.02-view-profile-up
 date-request-detail.pdf  used on input line 18.
 (pdftex.def)             Requested size: 355.09181pt x 301.65625pt.
  [402 <./images/sprint5/nhuy/classDiagram/ProfileUpdateReview.pdf> <./images/sp
-rint5/nhuy/sequences/UC-47.01-view-pending-profile-update-request-list.pdf>]
-<images/sprint5/nhuy/sequences/UC-47.03-approve-profile-update-request.pdf, id=
+rint5/nhuy/sequences/UC-49.01-view-pending-profile-update-request-list.pdf>]
+<images/sprint5/nhuy/sequences/UC-49.03-approve-profile-update-request.pdf, id=
 6518, 1394.3292pt x 1847.94382pt>
-File: images/sprint5/nhuy/sequences/UC-47.03-approve-profile-update-request.pdf
+File: images/sprint5/nhuy/sequences/UC-49.03-approve-profile-update-request.pdf
  Graphic file (type pdf)
-<use images/sprint5/nhuy/sequences/UC-47.03-approve-profile-update-request.pdf>
+<use images/sprint5/nhuy/sequences/UC-49.03-approve-profile-update-request.pdf>
 
-Package pdftex.def Info: images/sprint5/nhuy/sequences/UC-47.03-approve-profile
+Package pdftex.def Info: images/sprint5/nhuy/sequences/UC-49.03-approve-profile
 -update-request.pdf  used on input line 21.
 (pdftex.def)             Requested size: 355.09181pt x 470.6132pt.
- [403 <./images/sprint5/nhuy/sequences/UC-47.02-view-profile-update-request-det
+ [403 <./images/sprint5/nhuy/sequences/UC-49.02-view-profile-update-request-det
 ail.pdf>]
-<images/sprint5/nhuy/sequences/UC-47.04-reject-profile-update-request.pdf, id=6
+<images/sprint5/nhuy/sequences/UC-49.04-reject-profile-update-request.pdf, id=6
 540, 1394.3292pt x 1792.77776pt>
-File: images/sprint5/nhuy/sequences/UC-47.04-reject-profile-update-request.pdf 
+File: images/sprint5/nhuy/sequences/UC-49.04-reject-profile-update-request.pdf 
 Graphic file (type pdf)
-<use images/sprint5/nhuy/sequences/UC-47.04-reject-profile-update-request.pdf>
-Package pdftex.def Info: images/sprint5/nhuy/sequences/UC-47.04-reject-profile-
+<use images/sprint5/nhuy/sequences/UC-49.04-reject-profile-update-request.pdf>
+Package pdftex.def Info: images/sprint5/nhuy/sequences/UC-49.04-reject-profile-
 update-request.pdf  used on input line 24.
 (pdftex.def)             Requested size: 355.09181pt x 456.56413pt.
- [404 <./images/sprint5/nhuy/sequences/UC-47.03-approve-profile-update-request.
+ [404 <./images/sprint5/nhuy/sequences/UC-49.03-approve-profile-update-request.
 pdf>]
-<images/sprint5/nhuy/sequences/UC-47.05-view-profile-update-request-history.pdf
+<images/sprint5/nhuy/sequences/UC-49.05-view-profile-update-request-history.pdf
 , id=6561, 1394.3292pt x 1610.8983pt>
-File: images/sprint5/nhuy/sequences/UC-47.05-view-profile-update-request-histor
+File: images/sprint5/nhuy/sequences/UC-49.05-view-profile-update-request-histor
 y.pdf Graphic file (type pdf)
-<use images/sprint5/nhuy/sequences/UC-47.05-view-profile-update-request-history
+<use images/sprint5/nhuy/sequences/UC-49.05-view-profile-update-request-history
 .pdf>
-Package pdftex.def Info: images/sprint5/nhuy/sequences/UC-47.05-view-profile-up
+Package pdftex.def Info: images/sprint5/nhuy/sequences/UC-49.05-view-profile-up
 date-request-history.pdf  used on input line 27.
 (pdftex.def)             Requested size: 355.09181pt x 410.24516pt.
- [405 <./images/sprint5/nhuy/sequences/UC-47.04-reject-profile-update-request.p
+ [405 <./images/sprint5/nhuy/sequences/UC-49.04-reject-profile-update-request.p
 df>]
 <images/sprint5/nhuy/classDiagram/ExpertProfileUpdate.pdf, id=6582, 1919.25026p
 t x 874.22606pt>
@@ -4434,14 +4434,14 @@ pe pdf)
 Package pdftex.def Info: images/sprint5/nhuy/classDiagram/ExpertProfileUpdate.p
 df  used on input line 35.
 (pdftex.def)             Requested size: 418.80998pt x 190.76959pt.
- [406 <./images/sprint5/nhuy/sequences/UC-47.05-view-profile-update-request-his
+ [406 <./images/sprint5/nhuy/sequences/UC-49.05-view-profile-update-request-his
 tory.pdf>]
-<images/sprint5/nhuy/sequences/UC-47.06-update-profile-expert.pdf, id=6603, 159
+<images/sprint5/nhuy/sequences/UC-49.06-update-profile-expert.pdf, id=6603, 159
 5.9625pt x 2227.36143pt>
-File: images/sprint5/nhuy/sequences/UC-47.06-update-profile-expert.pdf Graphic 
+File: images/sprint5/nhuy/sequences/UC-49.06-update-profile-expert.pdf Graphic 
 file (type pdf)
-<use images/sprint5/nhuy/sequences/UC-47.06-update-profile-expert.pdf>
-Package pdftex.def Info: images/sprint5/nhuy/sequences/UC-47.06-update-profile-
+<use images/sprint5/nhuy/sequences/UC-49.06-update-profile-expert.pdf>
+Package pdftex.def Info: images/sprint5/nhuy/sequences/UC-49.06-update-profile-
 expert.pdf  used on input line 40.
 (pdftex.def)             Requested size: 355.08228pt x 495.56088pt.
 
@@ -4454,7 +4454,7 @@ File: images/sprint5/nhuy/classDiagram/CVManagement.pdf Graphic file (type pdf)
 Package pdftex.def Info: images/sprint5/nhuy/classDiagram/CVManagement.pdf  use
 d on input line 48.
 (pdftex.def)             Requested size: 418.81819pt x 178.62823pt.
- [408 <./images/sprint5/nhuy/sequences/UC-47.06-update-profile-expert.pdf>]
+ [408 <./images/sprint5/nhuy/sequences/UC-49.06-update-profile-expert.pdf>]
 <images/sprint5/nhuy/sequences/UC-07.03-upload-cv.pdf, id=6643, 1595.9625pt x 2
 168.1pt>
 File: images/sprint5/nhuy/sequences/UC-07.03-upload-cv.pdf Graphic file (type p
