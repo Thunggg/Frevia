@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  1 DEC 2026 20:21
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  1 DEC 2026 22:43
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -782,8 +782,8 @@ Package: float 2001/11/08 v1.3d Float enhancements (AL)
 \@float@everytoks=\toks30
 \@floatcapt=\box58
 )
-Package hyperref Info: Option `colorlinks' set `true' on input line 29.
-LaTeX Font Info:    Trying to load font information for T1+ptm on input line 88
+Package hyperref Info: Option `colorlinks' set `true' on input line 31.
+LaTeX Font Info:    Trying to load font information for T1+ptm on input line 90
 .
 
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1ptm.fd
@@ -796,32 +796,32 @@ File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 ) (Report5_Test_Documentation.aux)
 \openout1 = `Report5_Test_Documentation.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 88.
-LaTeX Font Info:    ... okay on input line 88.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 88.
-LaTeX Font Info:    ... okay on input line 88.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 88.
-LaTeX Font Info:    ... okay on input line 88.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 88.
-LaTeX Font Info:    ... okay on input line 88.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 88.
-LaTeX Font Info:    ... okay on input line 88.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 88.
-LaTeX Font Info:    ... okay on input line 88.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 88.
-LaTeX Font Info:    ... okay on input line 88.
-LaTeX Font Info:    Checking defaults for T5/cmr/m/n on input line 88.
-LaTeX Font Info:    Trying to load font information for T5+cmr on input line 88
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 90.
+LaTeX Font Info:    ... okay on input line 90.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 90.
+LaTeX Font Info:    ... okay on input line 90.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 90.
+LaTeX Font Info:    ... okay on input line 90.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 90.
+LaTeX Font Info:    ... okay on input line 90.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 90.
+LaTeX Font Info:    ... okay on input line 90.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 90.
+LaTeX Font Info:    ... okay on input line 90.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 90.
+LaTeX Font Info:    ... okay on input line 90.
+LaTeX Font Info:    Checking defaults for T5/cmr/m/n on input line 90.
+LaTeX Font Info:    Trying to load font information for T5+cmr on input line 90
 .
 
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/vntex\t5cmr.fd
 File: t5cmr.fd 1999/05/25 v2.5h Standard LaTeX font definitions
 )
-LaTeX Font Info:    ... okay on input line 88.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 88.
-LaTeX Font Info:    ... okay on input line 88.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 88.
-LaTeX Font Info:    ... okay on input line 88.
+LaTeX Font Info:    ... okay on input line 90.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 90.
+LaTeX Font Info:    ... okay on input line 90.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 90.
+LaTeX Font Info:    ... okay on input line 90.
 \big@size=\dimen187
 
 *geometry* driver: auto-detecting
@@ -888,7 +888,7 @@ Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: float package is loaded.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring ON on input line 88.
+Package hyperref Info: Link coloring ON on input line 90.
  (Report5_Test_Documentation.out) (Report5_Test_Documentation.out)
 \@outlinefile=\write3
 \openout3 = `Report5_Test_Documentation.out'.
@@ -896,7 +896,7 @@ Package hyperref Info: Link coloring ON on input line 88.
 <fpt_logo.png, id=85, 1284.8pt x 500.87125pt>
 File: fpt_logo.png Graphic file (type png)
 <use fpt_logo.png>
-Package pdftex.def Info: fpt_logo.png  used on input line 95.
+Package pdftex.def Info: fpt_logo.png  used on input line 97.
 (pdftex.def)             Requested size: 204.85846pt x 79.85825pt.
  [1
 
@@ -948,84 +948,84 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.104 \newpage
+l.106 \newpage
                [1] (Report5_Test_Documentation.lot)
 \tf@lot=\write5
 \openout5 = `Report5_Test_Documentation.lot'.
 
  [2] [3] [4] [5]
-Overfull \hbox (3.64307pt too wide) in paragraph at lines 218--219
-\T1/ptm/m/n/12 re-view es-ca-la-tion, ex-pert ar-bi-tra-tion with split pay-out
-s, and post-contract re-views/ratings. 
+Overfull \hbox (3.64307pt too wide) in paragraph at lines 220--221
+\T1/ptm/m/n/12 re-view es-ca-la-tion, []ex-pert ar-bi-tra-tion with split pay-o
+uts[], and post-contract re-views/ratings. 
  []
 
 
-Overfull \hbox (6.40157pt too wide) in paragraph at lines 224--225
+Overfull \hbox (6.40157pt too wide) in paragraph at lines 226--227
 \T1/ptm/m/n/12 ment zones, to-gether with bilin-gual lo-cal-iza-tion (\T1/cmtt/
 m/n/12 en\T1/ptm/m/n/12 /\T1/cmtt/m/n/12 vi\T1/ptm/m/n/12 ) and re-spon-sive li
 ght/dark themes. 
  []
 
 
-Overfull \hbox (4.46881pt too wide) in paragraph at lines 248--249
+Overfull \hbox (4.46881pt too wide) in paragraph at lines 250--251
 []\T1/ptm/b/n/12 In-charge: \T1/ptm/m/n/12 All De-vel-op-ers (\T1/cmtt/m/n/12 N
 guyen Tien Thuan\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 Vo Nhut Tin\T1/ptm/m/n/12 , \T
 1/cmtt/m/n/12 Tran Phat Tai\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 Nguyen
  []
 
 [6]
-Underfull \hbox (badness 10000) in paragraph at lines 252--252
+Underfull \hbox (badness 10000) in paragraph at lines 254--254
 \T1/cmtt/m/n/12 ForumPostsService\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 IdentityVerif
 icationsAdminService\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 AuthService\T1/ptm/m/n/12 
 ,
  []
 
 
-Underfull \hbox (badness 1675) in paragraph at lines 252--252
+Underfull \hbox (badness 1675) in paragraph at lines 254--254
 \T1/cmtt/m/n/12 UsersService\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 ExpertProfileServi
 ce\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 BannersAdminService\T1/ptm/m/n/12 , \T1/cmtt
 /m/n/12 SkillsAdmin
  []
 
 
-Overfull \hbox (27.52284pt too wide) in paragraph at lines 260--261
+Overfull \hbox (27.52284pt too wide) in paragraph at lines 262--263
 \T1/ptm/m/n/12 cov-er-age), sup-ple-mented by the live back-end Jest run (\T1/c
 mtt/m/n/12 Report5_Unit_Test_Backend.html\T1/ptm/m/n/12 :
  []
 
 
-Overfull \hbox (1.02023pt too wide) in paragraph at lines 270--271
+Overfull \hbox (1.02023pt too wide) in paragraph at lines 272--273
 []\T1/ptm/b/n/12 Infrastructure: \T1/ptm/m/n/12 Docker Com-pose stack run-ning 
 NestJS 11 API (\T1/cmtt/m/n/12 localhost:3002\T1/ptm/m/n/12 ), Next.js
  []
 
 
-Underfull \hbox (badness 1924) in paragraph at lines 273--273
+Underfull \hbox (badness 1924) in paragraph at lines 275--275
 \T1/ptm/m/n/12 unique con-straints, soft-delete fil-ter-ing (\T1/cmtt/m/n/12 de
 letedAt\T1/ptm/m/n/12 ), and trans-ac-tional roll-back
  []
 
 [7] [8] [9] [10]
-Overfull \hbox (2.64377pt too wide) in paragraph at lines 388--389
+Overfull \hbox (2.64377pt too wide) in paragraph at lines 390--391
 []\T1/ptm/b/n/12 Localization & Cross-Browser Test-ing: \T1/ptm/m/n/12 Run-ning
  au-to-mated i18n checks (\T1/cmtt/m/n/12 check-i18n
  []
 
 
-Overfull \hbox (8.32957pt too wide) in paragraph at lines 392--393
+Overfull \hbox (8.32957pt too wide) in paragraph at lines 394--395
 []\T1/ptm/m/n/12 100% of unau-tho-rized re-quests are blocked with \T1/cmtt/m/n
 /12 401 Unauthorized \T1/ptm/m/n/12 or \T1/cmtt/m/n/12 403 Forbidden\T1/ptm/m/n
 /12 . 
  []
 
 [11] [12] [13] [14] [15] [16]
-Overfull \hbox (8.06311pt too wide) in paragraph at lines 514--515
+Overfull \hbox (8.06311pt too wide) in paragraph at lines 516--517
 \T1/ptm/m/it/12 Note: Unit and Sys-tem Test-ing to-tals match \T1/cmtt/m/it/12 
 Report5_Unit Test.xls \T1/ptm/m/it/12 (v2.4) and \T1/cmtt/m/it/12 Report5_Test
  []
 
 [17]
-Overfull \hbox (1.5469pt too wide) in paragraph at lines 540--541
+Overfull \hbox (1.5469pt too wide) in paragraph at lines 542--543
 []\T1/ptm/m/n/12 Based on the recorded test re-sults across 2,005 unit test cas
 es (1,972 passed, 33 untested),
  []
@@ -1040,10 +1040,10 @@ ged.
 (rerunfilecheck)             Checksum: 10F2A7BC29B0635A2CD107B8877CE157;2884.
  ) 
 Here is how much of TeX's memory you used:
- 15227 strings out of 467871
- 243403 string characters out of 5418860
- 685317 words of memory out of 5000000
- 43810 multiletter control sequences out of 15000+600000
+ 15231 strings out of 467871
+ 243458 string characters out of 5418860
+ 685411 words of memory out of 5000000
+ 43814 multiletter control sequences out of 15000+600000
  706945 words of font info for 152 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  75i,17n,83p,926b,701s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1060,7 +1060,7 @@ Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/ASUS/AppData/L
 ocal/Programs/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/Users/ASUS/AppData/L
 ocal/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/ASUS/AppData/Lo
 cal/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on Report5_Test_Documentation.pdf (19 pages, 261545 bytes).
+Output written on Report5_Test_Documentation.pdf (19 pages, 261640 bytes).
 PDF statistics:
  441 PDF objects out of 1000 (max. 8388607)
  55 named destinations out of 1000 (max. 500000)

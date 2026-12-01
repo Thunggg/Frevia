@@ -25,6 +25,8 @@
 \definecolor{fptTocBlue}{RGB}{0,112,192}
 \definecolor{headerbg}{RGB}{255,232,225}
 \definecolor{captiongray}{RGB}{89,89,89}
+\definecolor{revBg}{HTML}{FFF3A8}
+\newcommand{\revtext}[1]{{\color{blue!75!black}#1}}
 
 \hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
 \onehalfspacing
@@ -215,7 +217,7 @@ Testing for the \textbf{Frevia: Intelligent Freelance Marketplace Platform} (Pro
   \item \textbf{Stripe Escrow Payments, Disputes, and Reviews (FE-15 to FE-17):}
   \begin{itemize}
     \item Stripe Connect Express onboarding, saved payment methods, platform fee and milestone funding via \texttt{PaymentIntent} and \texttt{Checkout Session}, milestone transfers on release, refunds, raw-body webhook signature verification, and ledger reconciliation.
-    \item Milestone dispute filing with evidence, respondent defence within deadlines, decision review escalation, expert arbitration with split payouts, and post-contract reviews/ratings.
+    \item Milestone dispute filing with evidence, respondent defence within deadlines, decision review escalation, \revtext{expert arbitration with split payouts}, and post-contract reviews/ratings.
   \end{itemize}
   \item \textbf{Real-Time Communication, Community Forum, and Administration (FE-18 to FE-21):}
   \begin{itemize}
@@ -292,7 +294,7 @@ In accordance with the project scope limitations defined in Report 1, the follow
   \end{itemize}
   \item \textbf{Acceptance Criteria:}
   \begin{itemize}
-    \item {\sloppy System test cases across all 44 functional modules in \texttt{Report5\_Test Report.xlsx} (935 total TCs: 886 passed, 49 pending) pass with zero failures (94.76\% coverage).\par}
+    \item {\sloppy System test cases across \revtext{all 44 functional modules} in \texttt{Report5\_Test Report.xlsx} (935 total TCs: 886 passed, 49 pending) pass with zero failures (94.76\% coverage).\par}
     \item {\sloppy Zero Critical or Major defects remain open, and \texttt{docker compose build} / \texttt{docker compose up -d} start healthy containers.\par}
   \end{itemize}
 \end{itemize}
@@ -354,7 +356,7 @@ In accordance with the project scope limitations defined in Report 1, the follow
   \item \textbf{Objective:} Verify that the fully integrated Frevia web application satisfies all functional and non-functional requirements specified in the Software Requirement Specification (Report 3).
   \item \textbf{Technique:}
   \begin{itemize}
-    \item \textbf{Black-Box Use-Case \& Scenario Testing:} Executing end-to-end test procedures across all 44 functional modules from the user interface through to the database.
+    \item \textbf{Black-Box Use-Case \& Scenario Testing:} Executing end-to-end test procedures across \revtext{all 44 functional modules} from the user interface through to the database.
     \item \textbf{Role-Based Negative \& Exploratory Testing:} Exercising protected pages and API endpoints with different active roles (\texttt{GUEST}, \texttt{CLIENT}, \texttt{FREELANCER}, \texttt{ADMIN}) to verify RBAC enforcement, validation feedback, and empty/error UI states.
   \end{itemize}
   \item \textbf{Completion Criteria:}
@@ -477,7 +479,7 @@ Sprint 5 Regression \& UAT & 15/11/2026 & 27/11/2026 & Job Category \& CV tests,
 
 \section{Test Cases}
 
-The detailed unit test cases are provided in the file \textbf{Report5\_Unit Test.xls} (covering 246 backend service and validation functions across sheets \texttt{UF-01} to \texttt{UF-246} with a total of 2,005 unit test cases: 664 Normal, 979 Abnormal, and 362 Boundary; supplemented by the automated Jest run report \textbf{Report5\_Unit\_Test\_Backend.html} recording 1,536/1,536 passed cases across 39 suites). The detailed system test cases are provided in the file \textbf{Report5\_Test Report.xlsx} (covering 44 functional modules with a total of 935 system test cases: 886 Passed, 0 Failed, and 49 Pending execution).
+The detailed unit test cases are provided in the file \textbf{Report5\_Unit Test.xls} (covering 246 backend service and validation functions across sheets \texttt{UF-01} to \texttt{UF-246} with a total of 2,005 unit test cases: 664 Normal, 979 Abnormal, and 362 Boundary; supplemented by the automated Jest run report \textbf{Report5\_Unit\_Test\_Backend.html} recording 1,536/1,536 passed cases across 39 suites). The detailed system test cases are provided in the file \textbf{Report5\_Test Report.xlsx} (covering \revtext{44 functional modules} with a total of 935 system test cases: 886 Passed, 0 Failed, and 49 Pending execution).
 
 \begin{table}[H]
 \caption{Summary of unit and system test cases in Report5\_Unit Test.xls and Report5\_Test Report.xlsx}
@@ -530,7 +532,7 @@ Minor & 0 open \newline (9 resolved) & Nine earlier UI/i18n/pagination minor def
 
 \begin{itemize}
   \item \textbf{Unit Testing Coverage and Distribution:} Out of 2,005 unit test cases across 246 functions (\texttt{UF-01} to \texttt{UF-246}) in \texttt{Report5\_Unit Test.xls}, 1,972 cases passed with 0 failures and 33 remain untested (\texttt{98.35\%} execution coverage). Case distribution covers 664 normal scenarios (\texttt{33.12\%}), 979 abnormal/exception paths (\texttt{48.83\%}), and 362 boundary conditions (\texttt{18.05\%}). In addition, \texttt{Report5\_Unit\_Test\_Backend.html} verifies 1,536/1,536 passing automated Jest assertions across all 39 backend \texttt{*.unit-spec.ts} suites (tagged sequentially in code prior to the unified workbook renumbering \texttt{UF-01}--\texttt{UF-246}).
-  \item \textbf{System and Integration Stability:} Across all 44 functional modules in \texttt{Report5\_Test Report.xlsx} (935 total system cases), 886 cases are recorded as Passed with 0 failures in the system workbook, and 49 cases remain Pending (49 offline AI cases assigned to Pham Kha Vy, giving \texttt{94.76\%} pass rate), alongside 84/84 passing integration workflow checks.
+  \item \textbf{System and Integration Stability:} Across \revtext{all 44 functional modules} in \texttt{Report5\_Test Report.xlsx} (935 total system cases), 886 cases are recorded as Passed with 0 failures in the system workbook, and 49 cases remain Pending (49 offline AI cases assigned to Pham Kha Vy, giving \texttt{94.76\%} pass rate), alongside 84/84 passing integration workflow checks.
   \item \textbf{Defect Prevention via Shared Contracts:} Sharing Zod schemas (\texttt{@shared/types}) between the Next.js 16 frontend and NestJS 11 backend, combined with centralized RBAC enforcement in \texttt{AccessTokenGuard}, prevented client-server payload drift and eliminated unauthorized access regressions across all five sprints.
   \item \textbf{Defect Resolution Rate:} 100\% of tracked product defects (2 Critical, 6 Major, 9 Minor) were resolved prior to Sprint 5, and the 20 \texttt{MyZodValidationPipe} HTTP 422 specification mismatches from Round 1 were synchronized and verified passing on re-execution (0 open defects).
 \end{itemize}

@@ -2,7 +2,7 @@
 
 \subsection{Major Features}
 
-The functional capabilities delivered in FREVIA are structured into ten coherent functional feature groups comprising 21 major features (\texttt{FE-01} through \texttt{FE-21}, realized in code by 33 backend API route modules). Each feature adheres to the administrative management format, detailing its concrete business operations and explicitly distinguishing between \textbf{unauthenticated visitors} (Guest), \textbf{external authenticated users} (Client, Freelancer, and Expert), and \textbf{internal platform operators} (Administrator). Crucially, unauthenticated Guests do not possess login privileges; only registered account holders authenticate into the system.
+The functional capabilities delivered in FREVIA are structured into \revtext{ten coherent functional feature groups comprising 21 major features (\texttt{FE-01} through \texttt{FE-21}, realized in code by 33 backend API route modules)}. Each feature adheres to the administrative management format, detailing its concrete business operations and explicitly distinguishing between \textbf{unauthenticated visitors} (Guest), \textbf{external authenticated users} (Client, Freelancer, and Expert), and \textbf{internal platform operators} (Administrator). Crucially, unauthenticated Guests do not possess login privileges; only registered account holders authenticate into the system.
 
 \Needspace{7\baselineskip}
 \paragraph*{Module 1: Authentication \& Authorization}
@@ -50,7 +50,7 @@ Administers resume documents and automated competency extraction, where Freelanc
 
 \Needspace{5\baselineskip}
 \item \textbf{FE-08: Manage Identity Verification (KYC)} \\*
-Ensures platform trust and account integrity, where Client and Freelancer can submit national identity documents (front and back images of CCCD/Passport) and record facial liveness video frames; external AI services perform automated OCR data parsing, facial liveness comparison, and duplicate identity detection; and Administrator inspects verification requests and approves or rejects verified identity badges.
+Ensures platform trust and account integrity, \revtext{where Client and Freelancer can submit national identity documents} (front and back images of CCCD/Passport) and record facial liveness video frames; external AI services perform automated OCR data parsing, facial liveness comparison, and duplicate identity detection; and Administrator inspects verification requests and approves or rejects verified identity badges.
 
 \end{itemize}
 
@@ -225,7 +225,7 @@ Module 4: CV Handling (\#1.24--1.26), Module 31: AI CV (\#5.1--5.4) &
 Section 3.41: Freelancer CV Management (\#3.41.1--3.41.4) & 
 \textbf{External:} Freelancer (Upload, view, replace, delete CV, run AI extraction) \\ \hline
 
-\textbf{FE-08: Manage Identity Verification (KYC)} & 
+\rowcolor{revBg}\textbf{FE-08: Manage Identity Verification (KYC)} & 
 Module 8: (\#1.45--1.48), Module 23: Review (\#3.36--3.38) & 
 Section 3.26: ID Verification (\#3.26.1--3.26.3), Section 3.38 (\#3.38.1) & 
 \textbf{External:} Client, Freelancer (Submit CCCD/selfie)\par
@@ -378,7 +378,7 @@ Each limitation below details the concrete operational boundary, its resolution 
 \Needspace{6\baselineskip}
 \item[LI-08] \textbf{Platform Arbitration vs. Statutory Legal Proceedings}
 \begin{itemize}[leftmargin=0.5cm, label=--]
-\item \textbf{Problem Statement:} Platform dispute arbitration is a contractual resolution conducted by domain expert arbitrators, not an official court of law or statutory arbitration panel. The platform cannot execute wage garnishments or legal chargeback litigation.
+\item \textbf{Problem Statement:} \revtext{Platform dispute arbitration is a contractual resolution conducted by domain expert arbitrators}, not an official court of law or statutory arbitration panel. The platform cannot execute wage garnishments or legal chargeback litigation.
 \item \textbf{Current Status:} Addressed by Terms of Service and Exportable Evidence.
 \item \textbf{Resolution / Mitigation Method:} Users agree in the Terms of Service to abide by platform escrow distribution decisions. Furthermore, every dispute generates an immutable, exportable audit trail (including contract terms, milestone submissions, timestamped communications, and filed evidence) that either party can legally submit to civil courts or external arbitration authorities.
 \end{itemize}

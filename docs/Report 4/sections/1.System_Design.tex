@@ -34,7 +34,7 @@ The Presentation Layer is implemented within the NestJS 11 Web Server Applicatio
 \end{itemize}
 
 \subsubsection*{Business Logic Layer}
-The Business Logic Layer represents the core of the Frevia platform, encapsulating business rules, ownership verifications, and deterministic domain state machines across 33 backend API route modules (\texttt{apps/api/src/routes/}):
+The Business Logic Layer represents the core of the Frevia platform, encapsulating business rules, ownership verifications, and deterministic domain state machines across \revtext{33 backend API route modules} (\texttt{apps/api/src/routes/}):
 \begin{itemize}[leftmargin=*]
     \item \textbf{Authentication and Access Control Module:} Manages user registration, OTP verification, credential login, Google OAuth federated sign-in, token refresh, device sessions, roles, and granular permissions.
     \item \textbf{User and Profile Management Module:} Handles administrator user accounts, account profiles, freelancer professional portfolios, CV uploads, and expert consultation profiles.
@@ -42,7 +42,7 @@ The Business Logic Layer represents the core of the Frevia platform, encapsulati
     \item \textbf{Contract and Milestone Module:} Enforces contract lifecycle transitions (awaiting payment, pending signature, active, completion, cancellation, rejection) and sequential milestone workflows.
     \item \textbf{Payment and Escrow Module:} Integrates Stripe Checkout for milestone escrow funding, platform fee collections, dispute fee handling, and automated Stripe Connect payouts to freelancer bank accounts.
     \item \textbf{Communication and Community Module:} Facilitates real-time direct messaging, multi-category discussion forums, post interactions, and automated user notification feeds.
-    \item \textbf{Dispute Arbitration Module:} Provides formal dispute filing, evidence attachment, and expert arbitration workflows.
+    \item \textbf{Dispute Arbitration Module:} Provides formal dispute filing, evidence attachment, and \revtext{expert arbitration workflows}.
 \end{itemize}
 
 \subsubsection*{Data Access Layer}

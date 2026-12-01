@@ -549,9 +549,9 @@ Assumptions: & \multicolumn{3}{L{11.1cm}|}{Sufficient certified domain experts a
 \\endlastfoot
 Created By: & Vo Nhut Tin & Date Created: & DD/MM/YYYY \\ \hline
 
-Primary Actor: & Expert & Secondary Actors: & N/A \\ \hline
+\rowcolor{revBg}Primary Actor: & Expert & Secondary Actors: & N/A \\ \hline
 
-Trigger: & \multicolumn{3}{L{11.1cm}|}{When an authenticated active Expert navigates to the ``Expert Arbitration'' portal.} \\ \hline
+Trigger: & \multicolumn{3}{L{11.1cm}|}{\revtext{When an authenticated active Expert navigates to the ``Expert Arbitration'' portal.}} \\ \hline
 
 Description: & \multicolumn{3}{p{11.1cm}|}{Displays a specialized arbitration worklist of escalated dispute cases filtered by domain expertise, urgency, disputed escrow value, and assignment status.} \\ \hline
 
@@ -591,7 +591,7 @@ Priority: & \multicolumn{3}{L{11.1cm}|}{Medium} \\ \hline
 Frequency of Use: & \multicolumn{3}{L{11.1cm}|}{Medium} \\ \hline
 
 Business Rules: & \multicolumn{3}{L{11.1cm}|}{
-BR-DISPUTE-15: Only users holding the \texttt{EXPERT} role (with an active Expert profile) can access \texttt{/api/expert/disputes}; Administrators and other roles receive HTTP 403 Forbidden. \newline
+\revtext{BR-DISPUTE-15: Only users holding the \texttt{EXPERT} role (with an active Expert profile) can access \texttt{/api/expert/disputes}; Administrators and other roles receive HTTP 403 Forbidden.} \newline
 BR-DISPUTE-16: Experts cannot view or arbitrate disputes involving contracts where they have an active conflict of interest.
 } \\ \hline
 
@@ -618,9 +618,9 @@ Assumptions: & \multicolumn{3}{L{11.1cm}|}{Experts maintain active certification
 \\endlastfoot
 Created By: & Vo Nhut Tin & Date Created: & DD/MM/YYYY \\ \hline
 
-Primary Actor: & Expert & Secondary Actors: & N/A \\ \hline
+\rowcolor{revBg}Primary Actor: & Expert & Secondary Actors: & N/A \\ \hline
 
-Trigger: & \multicolumn{3}{L{11.1cm}|}{When an active Expert opens a specific escalated dispute from the expert worklist.} \\ \hline
+Trigger: & \multicolumn{3}{L{11.1cm}|}{\revtext{When an active Expert opens a specific escalated dispute from the expert worklist.}} \\ \hline
 
 Description: & \multicolumn{3}{p{11.1cm}|}{Provides a specialized arbitration console allowing domain experts to inspect contract milestone requirements, examine symmetric evidence files, analyze communication logs, and prepare a binding decision.} \\ \hline
 
@@ -691,9 +691,9 @@ Assumptions: & \multicolumn{3}{L{11.1cm}|}{Evidence files are stored securely an
 \\endlastfoot
 Created By: & Vo Nhut Tin & Date Created: & DD/MM/YYYY \\ \hline
 
-Primary Actor: & Expert & Secondary Actors: & Client, Freelancer \\ \hline
+\rowcolor{revBg}Primary Actor: & Expert & Secondary Actors: & Client, Freelancer \\ \hline
 
-Trigger: & \multicolumn{3}{L{11.1cm}|}{When an active Expert completes evaluation in the arbitration console and clicks ``Issue Binding Decision''.} \\ \hline
+Trigger: & \multicolumn{3}{L{11.1cm}|}{\revtext{When an active Expert completes evaluation in the arbitration console and clicks ``Issue Binding Decision''.}} \\ \hline
 
 Description: & \multicolumn{3}{p{11.1cm}|}{Allows an active Expert arbitrator to formulate and issue the final binding decision, defining the exact percentage or financial split of milestone escrow funds between Client and Freelancer along with formal technical findings, automatically disbursing escrow funds.} \\ \hline
 

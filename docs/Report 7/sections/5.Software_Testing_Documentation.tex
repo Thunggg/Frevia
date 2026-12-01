@@ -31,7 +31,7 @@ Testing activities were structured across four coordinated verification levels t
 \begin{itemize}[leftmargin=1.0cm, itemsep=3pt]
     \item \textbf{Unit Testing:} Isolated validation of NestJS service business rules, repository queries (mocked \texttt{PrismaService}), RBAC guards, and Zod validators across normal (\texttt{N}), abnormal (\texttt{A}), and boundary (\texttt{B}) branches.
     \item \textbf{Integration Testing:} Multi-layer Controller--Service--Repository--PostgreSQL flows, transactional rollbacks (\texttt{prisma.\$transaction}), Stripe Test Mode webhooks, Socket.IO real-time messaging, and AI HTTP adapter contracts.
-    \item \textbf{System Testing:} Black-box end-to-end validation across all 44 system test modules (granular UI/API workflow suites in \texttt{Report5\_Test Report.xlsx} covering the 21 Major Features and 33 backend API route modules) exercising role permissions (\texttt{Guest}, \texttt{Client}, \texttt{Freelancer}, \texttt{Expert}, \texttt{Admin}), empty/error UI states, and bilingual formatting.
+    \item \textbf{System Testing:} Black-box end-to-end validation across \revtext{all 44 system test modules (granular UI/API workflow suites in \texttt{Report5\_Test Report.xlsx} covering the 21 Major Features and 33 backend API route modules)} exercising role permissions (\texttt{Guest}, \texttt{Client}, \texttt{Freelancer}, \texttt{Expert}, \texttt{Admin}), empty/error UI states, and bilingual formatting.
     \item \textbf{Acceptance \& Non-Functional Testing:} Sprint-end stakeholder walkthroughs verifying core business lifecycles alongside RBAC privilege-escalation checks (\texttt{401}/\texttt{403}), sub-500~ms list query checks, and \texttt{check-i18n} key parity.
 \end{itemize}
 

@@ -594,9 +594,9 @@ Assumptions: & \multicolumn{3}{L{11.1cm}|}{The saved card has not expired since 
 \\endlastfoot
 Created By: & Vo Nhut Tin & Date Created: & DD/MM/YYYY \\ \hline
 
-Primary Actor: & Client, Expert & Secondary Actors: & Stripe Connect \\ \hline
+\rowcolor{revBg}Primary Actor: & Client, Expert & Secondary Actors: & Stripe Connect \\ \hline
 
-Trigger: & \multicolumn{3}{L{11.1cm}|}{When a Client approves a milestone deliverable or an Expert issues a binding dispute settlement ruling.} \\ \hline
+Trigger: & \multicolumn{3}{L{11.1cm}|}{\revtext{When a Client approves a milestone deliverable or an Expert issues a binding dispute settlement ruling.}} \\ \hline
 
 Description: & \multicolumn{3}{p{11.1cm}|}{Automatically releases milestone escrow funds, transferring net earnings to the Freelancer's connected Stripe account via Stripe Transfer while deducting platform commission.} \\ \hline
 
@@ -642,7 +642,7 @@ Priority: & \multicolumn{3}{L{11.1cm}|}{High} \\ \hline
 Frequency of Use: & \multicolumn{3}{L{11.1cm}|}{High} \\ \hline
 
 Business Rules: & \multicolumn{3}{L{11.1cm}|}{
-BR-PAYMENT-10: Milestone escrow funds can only be released upon explicit client approval or expert dispute resolution. \newline
+\revtext{BR-PAYMENT-10: Milestone escrow funds can only be released upon explicit client approval or expert dispute resolution.} \newline
 BR-PAYMENT-11: Platform commission (5\% freelancer service fee) is deducted automatically at the moment of escrow transfer (95\% net payout).
 } \\ \hline
 

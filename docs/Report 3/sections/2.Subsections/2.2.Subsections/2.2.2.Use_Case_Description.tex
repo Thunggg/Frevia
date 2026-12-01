@@ -179,9 +179,9 @@ UC-19.05 & View Forum Category Details &  & Admin & Allows admins to view the de
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-19.06 & Restore Forum Category &  & Admin & Restore a deleted Category forum by setting deletedAt back to null. \\
 \hline
-UC-20.01 & Upload Identity Documents & \multirow{5.1}{2.75cm}{\centering\arraybackslash Identity Verification} & Client,\newline Freelancer & Upload identification documents (ID card, passport, etc.) for user identity verification. \\*
+\cellcolor{revBg}UC-20.01 & \cellcolor{revBg}Upload Identity Documents & \multirow{5.1}{2.75cm}{\centering\arraybackslash Identity Verification} & \cellcolor{revBg}Client,\newline Freelancer & \cellcolor{revBg}Upload identification documents (ID card, passport, etc.) for user identity verification. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-20.02 & View Verification Status &  & Client,\newline Freelancer & Get the current status of the identity verification process (pending, approved, rejected). \\
+\cellcolor{revBg}UC-20.02 & \cellcolor{revBg}View Verification Status &  & \cellcolor{revBg}Client,\newline Freelancer & \cellcolor{revBg}Get the current status of the identity verification process (pending, approved, rejected). \\
 \hline
 UC-21.01 & View Client Profile & \multirow{7.3}{2.75cm}{\centering\arraybackslash Client Profile Management} & Client,\newline Freelancer,\newline Expert,\newline Admin & Retrieve detailed client profile information (company name, description, website, etc.) by client user ID. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
@@ -329,11 +329,11 @@ UC-35.06 & Withdraw Dispute &  & Client,\newline Freelancer & Dispute opener can
 \hline
 UC-35.07 & Escalate Dispute to Expert & \multirow{13.1}{2.75cm}{\centering\arraybackslash Dispute Management (Part 2)} & Client,\newline Freelancer & Escalate dispute directly to Frevia Expert when mutually declined or expired \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-35.08 & View Expert Disputes List &  & Expert & Expert views list of escalated disputes requiring arbitration \\*
+\cellcolor{revBg}UC-35.08 & \cellcolor{revBg}View Expert Disputes List &  & \cellcolor{revBg}Expert & \cellcolor{revBg}Expert views list of escalated disputes requiring arbitration \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-35.09 & View Expert Dispute Details &  & Expert & Expert views dispute evidence, contract history and conversation \\*
+\cellcolor{revBg}UC-35.09 & \cellcolor{revBg}View Expert Dispute Details &  & \cellcolor{revBg}Expert & \cellcolor{revBg}Expert views dispute evidence, contract history and conversation \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-35.10 & Expert Make Dispute Decision &  & Expert & Expert issues binding split decision and executes automatic escrow settlement \\*
+\cellcolor{revBg}UC-35.10 & \cellcolor{revBg}Expert Make Dispute Decision &  & \cellcolor{revBg}Expert & \cellcolor{revBg}Expert issues binding split decision and executes automatic escrow settlement \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
 \cellcolor{revBg}UC-35.11 & \cellcolor{revBg}Upload Dispute Evidence File &  & \cellcolor{revBg}Client,\newline Freelancer & \cellcolor{revBg}Upload evidence files for dispute resolution and store file metadata, including URL, file name, size, and type \\
 \hline
@@ -351,11 +351,11 @@ UC-37.03 & Approve ID Verification &  & Admin & Approve a verification request: 
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-37.04 & Reject ID Verification &  & Admin & Reject a verification request: set status = REJECTED, record reason in review\_notes. \\
 \hline
-UC-38.01 & View Deleted Posts/Comments List & \multirow{17.7}{2.75cm}{\centering\arraybackslash Forum Trash Management} & Admin & Retrieve all soft-deleted posts/comments (deletedAt not null) plus rejected posts (moderationStatus = REJECTED); paginated via GET /api/forums/admin/trash/posts and GET /api/forums/admin/trash/comments. \\*
+UC-38.01 & View Deleted Posts/Comments List & \multirow{17.7}{2.75cm}{\centering\arraybackslash Forum Trash Management} & Admin & Retrieve all soft-deleted posts/comments (deletedAt not null) plus rejected posts (moderationStatus = REJECTED); paginated via \texttt{GET /api/\allowbreak{}forums/\allowbreak{}admin/\allowbreak{}trash/\allowbreak{}posts} and \texttt{GET /api/\allowbreak{}forums/\allowbreak{}admin/\allowbreak{}trash/\allowbreak{}comments}. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-38.02 & View Deleted Posts/Comments Details &  & Admin & View full detail of a deleted post/comment (title, content, author, moderation status, score, categories, deleted time) inside an item dialog. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-38.03 & Restore Deleted Posts/Comments &  & Admin & Restore an item back to the forum: rejected post -> moderationStatus = PENDING and clear reviewer fields; soft-deleted post/comment -> clear deletedAt -> back to public after approval; via PATCH /api/forums/admin/trash/posts/:id/restore and PATCH /api/forums/admin/trash/comments/:id/restore. \\
+UC-38.03 & Restore Deleted Posts/Comments &  & Admin & Restore an item back to the forum: rejected post $\rightarrow$ moderationStatus = PENDING and clear reviewer fields; soft-deleted post/comment $\rightarrow$ clear deletedAt $\rightarrow$ back to public after approval; via \texttt{PATCH /api/\allowbreak{}forums/\allowbreak{}admin/\allowbreak{}trash/\allowbreak{}posts/\allowbreak{}:id/\allowbreak{}restore} and \texttt{PATCH /api/\allowbreak{}forums/\allowbreak{}admin/\allowbreak{}trash/\allowbreak{}comments/\allowbreak{}:id/\allowbreak{}restore}. \\
 \hline
 UC-39.01 & View Banners List & \multirow{12.5}{2.75cm}{\centering\arraybackslash Banner Management} & Admin & Get all advertisement banners (advertisement\_banners). \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
