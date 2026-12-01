@@ -70,12 +70,18 @@ export function PostDetailView({
   const canEditPost = can("PATCH", "/api/forums/posts/:id");
   const canDeletePost = can("DELETE", "/api/forums/posts/:id");
   const canLikePost = can("POST", "/api/forums/posts/:id/like");
+  const canViewComments = can("GET", "/api/forums/posts/:postId/comments");
   const canReportPost = can("POST", "/api/forums/posts/:postId/reports");
   const resolvedCategoryId = post.category?.id ?? categoryId;
   const categoryName = post.category?.name ?? t("categoryFallback");
 
   const { data: likes } = useForumPostLikes(post.id, !!currentUserId);
-  const { data: commentsData } = useForumComments(post.id, 1, 50);
+  const { data: commentsData } = useForumComments(
+    post.id,
+    1,
+    50,
+    Boolean(currentUserId) && canViewComments,
+  );
 
   const { mutate: triggerPostLike } = useTogglePostLike(
     post.id,
