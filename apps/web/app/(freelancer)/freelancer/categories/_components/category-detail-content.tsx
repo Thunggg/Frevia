@@ -8,6 +8,7 @@ import { ArrowLeft, Loader2, Search, SearchX, X } from "@/components/icons";
 
 import { Button } from "@repo/ui/components/shadcn/button";
 import type { ViewJobCategoryDetailResponseType } from "@shared/types";
+import { JobCardListSkeleton } from "../../../_components/freelancer-browse-skeletons";
 import { JobCard } from "../../../_components/job-card";
 import { JobPagination } from "../../../_components/job-pagination";
 
@@ -184,9 +185,7 @@ export function CategoryDetailContent({
           </div>
 
           {isPending ? (
-            <div className="flex items-center justify-center rounded-xl border border-border bg-card py-16">
-              <Loader2 className="size-5 animate-spin text-muted-foreground" />
-            </div>
+            <JobCardListSkeleton />
           ) : jobs.length === 0 ? (
             <div className="flex flex-col items-center justify-center rounded-xl border border-border bg-card px-6 py-16 text-center font-sans">
               <div className="mb-3 flex size-11 items-center justify-center rounded-full bg-muted text-muted-foreground">

@@ -25,7 +25,6 @@ import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
-  Loader2,
   Search,
   SearchX,
   X,
@@ -33,6 +32,7 @@ import {
 
 import { Button } from "@repo/ui/components/shadcn/button";
 import type { JobCategoryBrowseItemType } from "@shared/types";
+import { CategoryGridSkeleton } from "../../../_components/freelancer-browse-skeletons";
 
 type CategoryListContentProps = {
   initialCategories: JobCategoryBrowseItemType[];
@@ -250,9 +250,7 @@ export function CategoryListContent({
 
           <div className="mt-4">
             {isPending ? (
-              <div className="flex items-center justify-center py-16 text-muted-foreground">
-                <Loader2 className="size-5 animate-spin" />
-              </div>
+              <CategoryGridSkeleton />
             ) : categories.length === 0 ? (
               <div className="flex flex-col items-center justify-center rounded-xl border border-border bg-card px-6 py-16 text-center font-sans">
                 <div className="mb-3 flex size-11 items-center justify-center rounded-full bg-muted text-muted-foreground">
