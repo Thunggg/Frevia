@@ -4,6 +4,10 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
 import { useActionPermission } from "@/hooks/use-action-permission";
+import {
+  SavedCardsSkeleton,
+  TransactionsRowsSkeleton,
+} from "@/components/profile/profile-skeletons";
 import { paymentApiRequest } from "@/apiRequests/payment";
 import { Button } from "@repo/ui/components/shadcn/button";
 import { Badge } from "@repo/ui/components/shadcn/badge";
@@ -340,10 +344,7 @@ export function PaymentSettings({ userRole }: PaymentSettingsProps) {
           </div>
 
           {paymentMethodsLoading ? (
-            <div className="flex items-center justify-center py-6 text-muted-foreground">
-              <Loader2 className="size-5 animate-spin mr-2" />
-              <span className="text-xs">{t("settings.loadingSavedCards")}</span>
-            </div>
+            <SavedCardsSkeleton label={t("settings.loadingSavedCards")} />
           ) : paymentMethodsData?.paymentMethods &&
             paymentMethodsData.paymentMethods.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
@@ -497,12 +498,7 @@ export function PaymentSettings({ userRole }: PaymentSettingsProps) {
             </thead>
             <tbody className="divide-y divide-border/60">
               {transactionsLoading ? (
-                <tr>
-                  <td colSpan={5} className="py-8 text-center text-muted-foreground">
-                    <Loader2 className="size-5 animate-spin mx-auto mb-2 text-[#0069D3]" />
-                    <span>{t("settings.loadingTransactions")}</span>
-                  </td>
-                </tr>
+                <TransactionsRowsSkeleton />
               ) : transactionsData?.data && transactionsData.data.length > 0 ? (
                 transactionsData.data.map((tx: TransactionType) => {
                   const typeBadge = getTypeBadge(tx.type);

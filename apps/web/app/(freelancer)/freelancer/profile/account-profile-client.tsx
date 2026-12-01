@@ -1,6 +1,7 @@
 "use client";
 
 import { FreelancerProfileSheet } from "@/app/(client)/_components/freelancer-profile-sheet";
+import { ProfileOverviewCardSkeleton } from "@/components/profile/profile-skeletons";
 import { LockKeyhole } from "lucide-react";
 
 import { accountProfileApi } from "@/apiRequests/account-profile";
@@ -567,8 +568,13 @@ export function AccountProfileClient({
 
         <div className="mx-auto w-full px-6 pt-6 pb-12 lg:px-8">
           {loading ? (
-            <div className="flex justify-center py-20">
-              <Loader2 className="size-8 animate-spin text-[#0069D3]" />
+            <div className="space-y-6">
+              <div className="flex w-full gap-1 overflow-x-auto rounded-full bg-[#F3F3F7] p-1 dark:bg-zinc-900/90">
+                {[0, 1, 2, 3, 4].map((tab) => (
+                  <Skeleton key={tab} className="h-8 flex-1 rounded-full" />
+                ))}
+              </div>
+              <ProfileOverviewCardSkeleton />
             </div>
           ) : (
             <Tabs value={defaultTab} onValueChange={changeProfileTab}>
