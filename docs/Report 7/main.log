@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  1 DEC 2026 22:46
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  1 DEC 2026 23:21
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1386,11 +1386,6 @@ Overfull \hbox (2.29936pt too wide) in paragraph at lines 264--265
  []
 
 
-Overfull \hbox (27.52774pt too wide) in paragraph at lines 278--279
-\T1/ptm/m/n/10.95 tle/description/technologies/projectUrl).|  
- []
-
-
 Overfull \hbox (2.68752pt too wide) in alignment at lines 26--427
  [] [] [] [] [] 
  []
@@ -2384,7 +2379,7 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 Here is how much of TeX's memory you used:
  19312 strings out of 467871
  351282 string characters out of 5418860
- 1092513 words of memory out of 5000000
+ 1092507 words of memory out of 5000000
  47422 multiletter control sequences out of 15000+600000
  732684 words of font info for 193 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
@@ -2402,7 +2397,7 @@ ms/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/Users/ASUS/AppData/Local/Progra
 ms/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/ASUS/AppData/Local/Program
 s/MiKTeX/fonts/type1/vntex/urwvn/utmr8v.pfb><C:/Users/ASUS/AppData/Local/Progra
 ms/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (160 pages, 13695244 bytes).
+Output written on main.pdf (160 pages, 13695461 bytes).
 PDF statistics:
  2617 PDF objects out of 2984 (max. 8388607)
  382 named destinations out of 1000 (max. 500000)

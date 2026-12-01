@@ -61,7 +61,7 @@ The Shared Library Layer provides shared definitions and cross-cutting utilities
 
 \subsubsection*{Data Storage}
 \begin{itemize}[leftmargin=*]
-    \item \textbf{PostgreSQL Database:} Stores all persistent platform data across 71 relational domain models and 43 enumerations, maintaining relational integrity with foreign keys, compound indexes, and audit timestamps.
+    \item \textbf{PostgreSQL Database:} Stores all persistent platform data across \revtext{71 relational domain models} and 43 enumerations, maintaining relational integrity with foreign keys, compound indexes, and audit timestamps.
     \item \textbf{Cloudinary Object Storage:} Dedicated cloud repository storing binary multimedia files, including user profile avatars, citizen identity document photographs (CCCD), candidate resumes, and contract deliverable archives.
 \end{itemize}
 
@@ -166,7 +166,7 @@ Tables~\ref{tab:pkg:frontend}, \ref{tab:pkg:backend}, \ref{tab:pkg:shared}, and 
 26 & \texttt{src/shared/}\newline\texttt{interceptors} & Zod response serialization and transformation interceptor. \\ \hline
 27 & \texttt{src/shared/}\newline\texttt{services} & Cross-cutting infrastructure services including Cloudinary media storage, Nodemailer email dispatch, and AI moderation client. \\ \hline
 28 & \texttt{src/shared/}\newline\texttt{repositories} & Base repository definitions and database query execution helpers. \\ \hline
-29 & \texttt{prisma} & Prisma 7 ORM persistence configuration, \texttt{schema.prisma} (71 models, 43 enums), database migrations, and seed scripts. \\ \hline
+29 & \texttt{prisma} & Prisma 7 ORM persistence configuration, \texttt{schema.prisma} (\revtext{71 models}, 43 enums), database migrations, and seed scripts. \\ \hline
 \end{longtable}
 }
 
