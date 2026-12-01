@@ -19,6 +19,13 @@ const listSelect = {
   reviewNotes: true,
   createdAt: true,
   reviewedAt: true,
+  aiStatus: true,
+  aiScore: true,
+  aiError: true,
+  aiScannedAt: true,
+  identityNumber: true,
+  aiSummary: true,
+  aiSelfieSummary: true,
   user: {
     select: {
       id: true,
@@ -43,6 +50,13 @@ const detailSelect = {
   reviewNotes: true,
   createdAt: true,
   reviewedAt: true,
+  aiStatus: true,
+  aiScore: true,
+  aiError: true,
+  aiScannedAt: true,
+  identityNumber: true,
+  aiSummary: true,
+  aiSelfieSummary: true,
   admin: {
     select: {
       id: true,

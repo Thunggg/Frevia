@@ -106,6 +106,7 @@ export function IdentityVerificationsTable({
   const [reviewNotes, setReviewNotes] = useState("");
   const [acting, setActing] = useState<"approve" | "reject" | null>(null);
   const [zoomSide, setZoomSide] = useState<"front" | "back" | null>(null);
+  const [summaryOpen, setSummaryOpen] = useState(false);
 
   const statusLabel = (status: string) => {
     if (status === "PENDING") return tCommon("pending");
@@ -434,6 +435,42 @@ export function IdentityVerificationsTable({
                   </div>
                 )}
 
+                {Boolean(viewing.aiStatus || viewing.aiScore != null || viewing.aiError || viewing.aiSummary || viewing.aiSelfieSummary) && (
+                  <div>
+                    <p className="text-xs font-medium text-muted-foreground mb-2 uppercase tracking-wide">
+                      AI logs
+                    </p>
+                    <div className="rounded-lg bg-muted/50 p-4 text-xs space-y-2">
+                      {viewing.aiStatus ? <p><strong>AI status:</strong> <span className="ml-1 rounded-md border px-2 py-0.5 text-xs">{viewing.aiStatus}</span></p> : null}
+                      {viewing.aiScore != null ? <p><strong>Face match score:</strong> <span className={viewing.aiScore < 0.3 ? "text-destructive font-semibold" : "text-foreground"}>{viewing.aiScore}</span></p> : null}
+                      {viewing.identityNumber ? <p><strong>OCR ID number:</strong> {viewing.identityNumber}</p> : null}
+                      {viewing.aiError ? <p><strong>AI error:</strong> <span className="text-destructive">{viewing.aiError}</span></p> : null}
+                      {viewing.aiSummary ? (
+                        <details>
+                          <summary className="cursor-pointer">AI summary</summary>
+                          <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap">
+                            {JSON.stringify(viewing.aiSummary, null, 2)}
+                          </pre>
+                        </details>
+                      ) : null}
+                      {viewing.aiSelfieSummary ? (
+                        <details>
+                          <summary className="cursor-pointer">Selfie summary</summary>
+                          <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap">
+                            {JSON.stringify(viewing.aiSelfieSummary, null, 2)}
+                          </pre>
+                        </details>
+                      ) : null}
+                    </div>
+                  </div>
+                )}
+
+                {Boolean(viewing.aiSummary || viewing.aiSelfieSummary) && (
+                  <Button type="button" variant="outline" size="sm" onClick={() => setSummaryOpen(true)}>
+                    View full AI logs
+                  </Button>
+                )}
+
                 <Separator />
 
                 {viewing.status === "PENDING" && (canApprove || canReject) && (
@@ -505,6 +542,52 @@ export function IdentityVerificationsTable({
               className="max-h-[70vh] w-full rounded-md object-contain"
             />
           ) : null}
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={summaryOpen} onOpenChange={setSummaryOpen}>
+        <DialogContent className="max-w-4xl">
+          <DialogHeader>
+            <DialogTitle>Full AI logs</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-6">
+            {[
+              { title: "AI summary", data: viewing?.aiSummary },
+              { title: "Selfie summary", data: viewing?.aiSelfieSummary },
+            ].map((section) => (
+              <div key={section.title}>
+                <p className="mb-2 text-sm font-semibold">{section.title}</p>
+                <div className="overflow-auto rounded-md border">
+                  <table className="w-full text-xs">
+                    <thead className="bg-muted">
+                      <tr>
+                        <th className="px-3 py-2 text-left font-medium">Field</th>
+                        <th className="px-3 py-2 text-left font-medium">Value</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {section.data && typeof section.data === "object"
+                        ? Object.entries(section.data as Record<string, unknown>).map(([key, value]) => (
+                            <tr key={key} className="border-t">
+                              <td className="px-3 py-2 font-medium">{key}</td>
+                              <td className="px-3 py-2 break-all">
+                                {typeof value === "object" ? JSON.stringify(value) : String(value ?? "")}
+                              </td>
+                            </tr>
+                          ))
+                        : (
+                            <tr>
+                              <td className="px-3 py-2" colSpan={2}>
+                                No data
+                              </td>
+                            </tr>
+                          )}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            ))}
+          </div>
         </DialogContent>
       </Dialog>
     </div>

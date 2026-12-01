@@ -11,7 +11,7 @@ const STRAIGHT_MAX = 12;
 const TURN_MIN = 18;
 const POLL_MS = 550;
 
-const PHASE_KEYS = ["phaseStraight", "phaseLeft", "phaseRight"] as const;
+const PHASE_KEYS = ["phaseStraight", "phaseLeft", "phaseRight", "phaseLight"] as const;
 
 type StatusKey =
   | "opening"
@@ -19,15 +19,12 @@ type StatusKey =
   | "straightHint"
   | "turnLeftHint"
   | "turnRightHint"
+  | "turnLeftWrong"
+  | "turnRightWrong"
+  | "lightHint"
   | "done"
   | "error";
 
-/**
- * Thử thách người thật (active liveness) — lấy từ dự án IDVerification:
- * poll AI /liveness/pose mỗi 550ms, thu frame theo 3 phase
- * (nhìn thẳng → quay trái → quay phải). Khi hoàn tất gọi onComplete(frames);
- * frame đầu tiên (nhìn thẳng) sẽ được dùng làm selfie đối chiếu khuôn mặt.
- */
 export function LivenessChallenge({
   onComplete,
 }: {
@@ -44,6 +41,7 @@ export function LivenessChallenge({
   const timerRef = useRef<number | null>(null);
   const phaseRef = useRef(0);
   const dirRef = useRef(0);
+  const lightStartedRef = useRef(false);
   const framesRef = useRef<File[]>([]);
   const busyRef = useRef(false);
   const doneRef = useRef(false);
@@ -134,28 +132,45 @@ export function LivenessChallenge({
           setStatus({ key: "straightHint" });
         }
       } else if (phase === 1) {
-        if (Math.abs(pose.yaw) >= TURN_MIN) {
-          dirRef.current = pose.yaw > 0 ? 1 : -1;
+        // Convention: yaw > 0  => user turned head to their own LEFT.
+        // So phase 1 explicitly requires a LEFT turn; turning RIGHT is rejected.
+        if (pose.yaw >= TURN_MIN) {
           await collect(2);
           phaseRef.current = 2;
           setPhaseIdx(2);
           setStatus({ key: "turnRightHint" });
+        } else if (pose.yaw <= -TURN_MIN) {
+          setStatus({ key: "turnLeftWrong" });
         } else {
           setStatus({ key: "turnLeftHint" });
         }
       } else if (phase === 2) {
-        const sameDirection =
-          dirRef.current > 0 ? pose.yaw >= TURN_MIN : pose.yaw <= -TURN_MIN;
-        if (!sameDirection && Math.abs(pose.yaw) >= TURN_MIN) {
+        // Phase 2 explicitly requires a RIGHT turn; turning LEFT is rejected.
+        if (pose.yaw <= -TURN_MIN) {
           await collect(2);
-          doneRef.current = true;
+          phaseRef.current = 3;
           setPhaseIdx(3);
-          setStatus({ key: "done" });
-          stop();
-          onComplete(framesRef.current);
+          setStatus({ key: "lightHint" });
+          if (!lightStartedRef.current) {
+            lightStartedRef.current = true;
+            window.setTimeout(() => {
+              void (async () => {
+                await collect(2);
+                doneRef.current = true;
+                setPhaseIdx(4);
+                setStatus({ key: "done" });
+                stop();
+                onComplete(framesRef.current);
+              })();
+            }, 1500);
+          }
+        } else if (pose.yaw >= TURN_MIN) {
+          setStatus({ key: "turnRightWrong" });
         } else {
           setStatus({ key: "turnRightHint" });
         }
+      } else if (phase === 3) {
+        setStatus({ key: "lightHint" });
       }
     } catch (error) {
       setStatus({
@@ -175,6 +190,7 @@ export function LivenessChallenge({
     framesRef.current = [];
     phaseRef.current = 0;
     dirRef.current = 0;
+    lightStartedRef.current = false;
     doneRef.current = false;
     busyRef.current = false;
     setPhaseIdx(0);
@@ -243,14 +259,31 @@ export function LivenessChallenge({
         </p>
       ) : null}
 
-      <div className="flex flex-wrap items-start gap-4">
-        <div className={running ? "block" : "hidden"}>
+      <div className="flex flex-col items-center gap-4">
+        <div className={running ? "relative block" : "hidden"}>
           <video
             ref={videoRef}
             playsInline
             muted
-            className="max-w-[320px] -scale-x-100 rounded-lg border border-border"
+            className="max-w-[320px] -scale-x-100 rounded-full border-4 border-primary object-cover"
+            style={{ width: 320, height: 240 }}
           />
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+            <div className="h-44 w-44 rounded-full border-4 border-white/80 shadow-[0_0_0_9999px_rgba(0,0,0,0.35)]" />
+          </div>
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+            <div className="text-6xl text-white/80">
+              {phaseIdx === 0 ? "⊙" : phaseIdx === 1 ? "←" : phaseIdx === 2 ? "→" : "✓"}
+            </div>
+          </div>
+          <div className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-black/60 px-3 py-1 text-xs text-white">
+            {status.key === "error"
+              ? t("liveness.error", { message: status.message ?? "" })
+              : t(`liveness.${status.key}`)}
+          </div>
+          {phaseIdx === 3 ? (
+            <div className="pointer-events-none absolute inset-0 animate-pulse bg-gradient-to-r from-red-500/30 via-yellow-400/30 to-blue-500/30" />
+          ) : null}
         </div>
         {running || done ? (
           <div className="min-w-[200px] space-y-2">
@@ -281,10 +314,18 @@ export function LivenessChallenge({
       </div>
 
       {running ? (
-        <p className="flex items-center gap-2 text-xs text-muted-foreground">
-          <Loader2 className="size-3 animate-spin" />
-          {t("liveness.framesHint")}
-        </p>
+        <div className="w-full max-w-[320px] space-y-2">
+          <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
+            <div
+              className="h-full bg-primary transition-all"
+              style={{ width: `${(phaseIdx / (PHASE_KEYS.length - 1 || 1)) * 100}%` }}
+            />
+          </div>
+          <p className="flex items-center gap-2 text-xs text-muted-foreground">
+            <Loader2 className="size-3 animate-spin" />
+            {t("liveness.framesHint")}
+          </p>
+        </div>
       ) : null}
     </div>
   );

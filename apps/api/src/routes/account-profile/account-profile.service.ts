@@ -37,6 +37,7 @@ import {
   IdentityAiFramesInvalidException,
   IdentityAiFrontRequiredException,
   IdentityAiImageInvalidException,
+  IdentityAiRejectedException,
   IdentityAiLivenessRequiredException,
   IdentityAiSelfieRequiredException,
   IdentityAlreadyVerifiedException,
@@ -491,6 +492,15 @@ export class AccountProfileService {
       : typeof ai.rejection_reason === 'string' && ai.rejection_reason.trim()
         ? ai.rejection_reason.trim()
         : 'AI verification failed.';
+    if (!aiVerified) {
+      const reason = (ai.rejection_reason || '').toLowerCase();
+      const score = ai.face_match?.match_score;
+      if (reason.includes('face') || reason.includes('match') || (typeof score === 'number' && score < 0.3)) {
+        reviewNotes = `Face not match, Please click retake to verify again. (face match score: ${typeof score === 'number' ? score.toFixed(3) : 'n/a'})`;
+      } else if (reviewNotes) {
+        reviewNotes = `${reviewNotes}${typeof score === 'number' ? ` (face match score: ${score.toFixed(3)})` : ''}`;
+      }
+    }
     let duplicateOfId: number | null = null;
 
     if (identityNumber) {
@@ -504,6 +514,10 @@ export class AccountProfileService {
         duplicateOfId = duplicate.id;
         reviewNotes = `This ID card (${identityNumber}) is already verified by another account.`;
       }
+    }
+
+    if (status === VerificationStatus.REJECTED) {
+      throw IdentityAiRejectedException(reviewNotes ?? 'AI verification failed.');
     }
 
     const fileUrl = await this.persistIdentityFile(userId, front);

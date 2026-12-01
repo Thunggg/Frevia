@@ -58,6 +58,7 @@ export function IdentityVerificationForm({
   const [front, setFront] = useState<File | null>(null);
   const [back, setBack] = useState<File | null>(null);
   const [frames, setFrames] = useState<File[]>([]);
+  const [aiError, setAiError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
   const documentTypeLabel = (value: string) =>
@@ -87,24 +88,20 @@ export function IdentityVerificationForm({
         liveness: frames,
       });
       const document = response.data;
+      setAiError(null);
       if (document.status === VerificationStatus.REJECTED) {
-        toastError({
-          message: t("aiSubmissionRejected", {
-            reason: document.reviewNotes || t("aiCheckFailed"),
-          }),
-        });
+        setAiError(document.reviewNotes || t("aiCheckFailed"));
       } else {
         toastSuccess({ message: t("aiSubmittedPending") });
       }
       onSubmitted();
     } catch (error) {
       if (error instanceof ApiFail) {
-        toastError({
-          message:
-            error.response.error.details?.[0]?.message ?? error.message,
-        });
+        setAiError(
+          error.response.error.details?.[0]?.message ?? error.message,
+        );
       } else {
-        toastError({ message: t("aiCheckFailed") });
+        setAiError(t("aiCheckFailed"));
       }
     } finally {
       setSubmitting(false);
@@ -162,6 +159,22 @@ export function IdentityVerificationForm({
         <p className="text-xs text-muted-foreground">{t("livenessHint")}</p>
         <LivenessChallenge onComplete={setFrames} />
       </div>
+
+      {aiError ? (
+        <div className="space-y-2 rounded-md border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
+          <p>{aiError}</p>
+          <button
+            type="button"
+            className="rounded-md border px-3 py-1 text-xs"
+            onClick={() => {
+              setAiError(null);
+              setFrames([]);
+            }}
+          >
+            Retake
+          </button>
+        </div>
+      ) : null}
 
       {canSubmitVerification && (
         <Button

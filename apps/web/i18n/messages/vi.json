@@ -2345,7 +2345,11 @@
       "phaseStraight": "Nhìn thẳng",
       "phaseLeft": "Quay trái",
       "phaseRight": "Quay phải",
-      "framesHint": "Khung hình đang được AI phân tích trực tiếp."
+      "framesHint": "Khung hình đang được AI phân tích trực tiếp.",
+      "phaseLight": "Kiểm tra ánh sáng",
+      "lightHint": "Nhìn vào màu nhấp nháy và chớp mắt",
+      "turnLeftWrong": "Sai hướng — hãy quay đầu sang TRÁI",
+      "turnRightWrong": "Sai hướng — hãy quay đầu sang PHẢI"
     },
     "yourLinksTitle": "Liên kết của bạn",
     "findFreelancersTitle": "Tìm freelancer",

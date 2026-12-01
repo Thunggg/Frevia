@@ -2345,7 +2345,11 @@
       "phaseStraight": "Look straight",
       "phaseLeft": "Turn left",
       "phaseRight": "Turn right",
-      "framesHint": "Frames are analyzed live by the AI."
+      "phaseLight": "Light check",
+      "lightHint": "Look at the flashing colors and blink",
+      "framesHint": "Frames are analyzed live by the AI.",
+      "turnLeftWrong": "Wrong direction — please turn your head to the LEFT",
+      "turnRightWrong": "Wrong direction — please turn your head to the RIGHT"
     },
     "yourLinksTitle": "Your links",
     "findFreelancersTitle": "Find freelancers",
