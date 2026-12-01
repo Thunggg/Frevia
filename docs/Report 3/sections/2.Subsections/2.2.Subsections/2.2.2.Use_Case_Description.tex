@@ -335,7 +335,7 @@ UC-35.09 & View Expert Dispute Details &  & Expert & Expert views dispute eviden
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-35.10 & Expert Make Dispute Decision &  & Expert & Expert issues binding split decision and executes automatic escrow settlement \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-35.11 & Upload Dispute Evidence File &  & Client,\newline Freelancer & Upload evidence files for dispute resolution and store file metadata, including URL, file name, size, and type \\
+\cellcolor{revBg}UC-35.11 & \cellcolor{revBg}Upload Dispute Evidence File &  & \cellcolor{revBg}Client,\newline Freelancer & \cellcolor{revBg}Upload evidence files for dispute resolution and store file metadata, including URL, file name, size, and type \\
 \hline
 UC-36.01 & View Moderation Queue & \multirow{7.9}{2.75cm}{\centering\arraybackslash Moderation Management} & Admin & Get list of moderation items from moderation\_queue (content\_type, content\_id, reporter, reason, status). \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
@@ -425,7 +425,7 @@ UC-45.09 & Release Milestone Escrow Payment &  & Client & Transfer escrow funds 
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-45.10 & View Payment Transactions History &  & Client,\newline Freelancer & View paginated transaction history (escrow deposits, releases, fees) \\
 \hline
-UC-46.01 & Moderate Content by AI & AI Content Moderation & Client,\newline Freelancer & Automatically score forum post content via AI before publishing: score >= 0.8 -> blocked (HTTP 400, no record); 0.3-0.8 -> PENDING for manual admin review; < 0.3 -> APPROVED and visible immediately. Rejected posts land in the admin trash for restore. \\
+\rowcolor{revBg}UC-46.01 & Moderate Content by AI & AI Content Moderation & Client,\newline Freelancer & Automatically score forum post content via AI before publishing: \texttt{BLOCK} $\rightarrow$ \texttt{REJECTED} (visible in admin trash for restore); \texttt{REVIEW} $\rightarrow$ \texttt{PENDING} for manual admin review; \texttt{ALLOW} (or fail-open when \texttt{ai-moderation} is unavailable) $\rightarrow$ \texttt{APPROVED} and visible immediately. \\
 \hline
 UC-47.01 & Scan Face and Detect Duplicate Identity & AI Face Scan \& Identity Check & Client,\newline Freelancer & Scan the face from the uploaded image using AI, extract identity info (full name, DOB, ID number, document type, file\_url) and store it in the database; then compare against existing verification records to detect duplicates (same ID number / same face) and flag repeated registrations. \\
 \hline

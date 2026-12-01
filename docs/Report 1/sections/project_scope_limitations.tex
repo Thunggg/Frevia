@@ -364,7 +364,7 @@ Each limitation below details the concrete operational boundary, its resolution 
 \begin{itemize}[leftmargin=0.5cm, label=--]
 \item \textbf{Problem Statement:} AI functions rely on external cloud AI APIs over HTTP. Network latency, rate limits, or external provider downtime can disrupt automated parsing, document verification, or forum scanning.
 \item \textbf{Current Status:} Solved and Mitigated.
-\item \textbf{Resolution / Mitigation Method:} The backend implements fault-tolerant exception handling, timeouts, and fallback queues. When an external AI service is unreachable, requests fail gracefully with descriptive error codes rather than corrupted states. For identity verification and forum moderation, an Administrator fallback workflow allows manual inspection and approval directly from admin dashboards.
+\item \textbf{Resolution / Mitigation Method:} \revtext{The backend implements fault-tolerant exception handling and request timeouts. When \texttt{cv-matching} or \texttt{id-verification} is unreachable, requests fail gracefully with descriptive error codes rather than corrupted states, and for identity verification an Administrator fallback workflow allows manual inspection and approval of uploaded documents from the admin KYC dashboard. For the optional external \texttt{ai-moderation} service, \texttt{AIModerationService} intentionally applies a fail-open \texttt{APPROVED} fallback (tagged \texttt{SERVICE\_UNAVAILABLE}) so community posting is not blocked, while users can still report content and Administrators retain post-hoc moderation queue and soft-delete/restore controls.}
 \end{itemize}
 
 \Needspace{6\baselineskip}
