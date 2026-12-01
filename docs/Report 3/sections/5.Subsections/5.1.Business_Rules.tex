@@ -251,7 +251,7 @@ BR-NH-CV-05 & Deleting a CV clears its metadata and triggers a search-index upda
     BR-CT-01 & Only users authenticated with the \texttt{CLIENT} role shall create new contracts. \\ \hline
     BR-CT-02 & Total contract budget shall strictly match the aggregate sum of all defined milestone amounts. \\ \hline
     BR-CT-03 & Creating a contract locks the linked proposal, preventing duplicate contracts on the same proposal. \\ \hline
-    BR-CT-04 & The contract shall be initialized in \texttt{AWAITING\_PAYMENT} status (recording the 3\% client platform fee on total contract value), moving to \texttt{PENDING\_SIGN} once the escrow hold is authorized. \\ \hline
+    \rowcolor{revBg}BR-CT-04 & The contract shall be initialized in \texttt{AWAITING\_PAYMENT} status (recording the 3\% client platform fee on total contract value), moving to \texttt{PENDING\_SIGN} once the escrow hold is authorized. \\ \hline
     BR-CT-05 & Updating editable contract terms, amount, or expiry date persists changes prior to activation without automatically resetting existing signature flags. \\ \hline
     BR-CT-06 & Active, completed, cancelled, rejected, or expired contracts cannot be modified directly. \\ \hline
     BR-CT-07 & A contract can only transition to \texttt{COMPLETED} when 100\% of its milestones have been settled and no dispute is open. \\ \hline
@@ -263,7 +263,7 @@ BR-NH-CV-05 & Deleting a CV clears its metadata and triggers a search-index upda
     BR-CT-13 & Contract financial figures must dynamically reflect verified ledger transactions. \\ \hline
     BR-CT-14 & A contract transitions to \texttt{ACTIVE} only after both parties sign sequentially (Client first, then Freelancer with Stripe Connect \texttt{payoutsEnabled}) and the authorized hold intent is captured. \\ \hline
     BR-CT-15 & Contract export generates a formatted PDF summary stored inside the contract's shared files. \\ \hline
-    BR-CT-16 & The exported PDF must display exact contractual terms, milestones, and platform fees (3\% client fee and 5\% freelancer payout fee) at the time of export. \\ \hline
+    \rowcolor{revBg}BR-CT-16 & The exported PDF must display exact contractual terms, milestones, and platform fees (3\% client fee and 5\% freelancer payout fee) at the time of export. \\ \hline
     BR-CT-17 & If the contract is signed, the PDF must render verified signature blocks with signing timestamps. \\ \hline
     BR-CT-18 & Only non-deleted files (\texttt{deletedAt = null}) belonging to the contract shall be returned. \\ \hline
     BR-CT-19 & Contract file access is strictly restricted to contract participants and system administrators. \\ \hline
@@ -322,7 +322,7 @@ BR-NH-CV-05 & Deleting a CV clears its metadata and triggers a search-index upda
     BR-MSS-05 & Submission details provide an immutable record of work deliverables submitted at that specific timestamp. \\ \hline
     BR-MS-11 & Requesting changes transitions milestone status to \texttt{CHANGES\_REQUESTED} and resets the approval timer. \\ \hline
     BR-MS-12 & The milestone remains funded in escrow while changes are being performed by the freelancer. \\ \hline
-    BR-MS-13 & Approving a milestone automatically initiates immediate escrow payout release to the freelancer (deducting the 5\% freelancer platform fee for 95\% net Stripe Connect transfer). \\ \hline
+    \rowcolor{revBg}BR-MS-13 & Approving a milestone automatically initiates immediate escrow payout release to the freelancer (deducting the 5\% freelancer platform fee for 95\% net Stripe Connect transfer). \\ \hline
     BR-MS-14 & Approved milestones are permanently locked from further revision or refund requests. \\ \hline
     BR-PERM-01 & Only active permissions with \texttt{deletedAt = null} shall be returned to the administrator. \\ \hline
     BR-PERM-02 & Keyword search queries shall match \texttt{name}, \texttt{path}, or \texttt{module} case-insensitively using partial text matching. \\ \hline
@@ -439,11 +439,11 @@ BR-NH-CV-05 & Deleting a CV clears its metadata and triggers a search-index upda
     BR-PAYMENT-04 & Full credit card numbers and CVV codes are never stored on platform servers; only PCI-compliant Stripe tokens and masked metadata are processed. \\ \hline
     BR-PAYMENT-05 & Exactly one payment method can be designated as the customer default at any given time. \\ \hline
     BR-PAYMENT-06 & Detaching a payment method does not affect active escrow deposits or already executed charges. \\ \hline
-    BR-PAYMENT-07 & Hold deposit intents must cover the selected milestone amounts plus the 3\% client platform fee (computed on total contract value) and explicitly track contract ID and client ID in Stripe metadata for auditability. \\ \hline
+    \rowcolor{revBg}BR-PAYMENT-07 & Hold deposit intents must cover the selected milestone amounts plus the 3\% client platform fee (computed on total contract value) and explicitly track contract ID and client ID in Stripe metadata for auditability. \\ \hline
     BR-PAYMENT-08 & Escrow funds deposited via Stripe Checkout are held securely in platform accounts until milestone deliverables are formally approved. \\ \hline
     BR-PAYMENT-09 & Off-session payments with saved cards must handle 3D Secure SCA (Strong Customer Authentication) challenges dynamically. \\ \hline
     BR-PAYMENT-10 & Milestone escrow funds can only be released upon explicit client approval or expert dispute resolution. \\ \hline
-    BR-PAYMENT-11 & Platform commission (5\% freelancer service fee) is deducted automatically at the moment of milestone escrow transfer (yielding 95\% net payout). \\ \hline
+    \rowcolor{revBg}BR-PAYMENT-11 & Platform commission (5\% freelancer service fee) is deducted automatically at the moment of milestone escrow transfer (yielding 95\% net payout). \\ \hline
     BR-PAYMENT-12 & Users can only inspect transaction records in which their account is directly involved as payer or payee. \\ \hline
     BR-PAYMENT-13 & Status synchronization operations must be idempotent to prevent duplicate processing. \\ \hline
     BR-PAYMENT-14 & Client-side redirect reconciliation must independently verify payment status against Stripe API server-side before updating database state. \\ \hline
