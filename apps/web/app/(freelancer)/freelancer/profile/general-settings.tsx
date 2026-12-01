@@ -1,5 +1,6 @@
 "use client";
 
+import { ProfileOverviewCardSkeleton } from "@/components/profile/profile-skeletons";
 import { accountProfileApi } from "@/apiRequests/account-profile";
 import { profileApiRequest } from "@/apiRequests/profile";
 import { ApiFail } from "@/lib/http";
@@ -505,15 +506,7 @@ export function GeneralSettings({
   };
 
   if (pending === "load") {
-    return (
-      <div
-        className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]"
-        aria-label={t("loadingProfileAria")}
-      >
-        <div className="h-80 animate-pulse rounded-xl border border-border bg-muted/30" />
-        <div className="h-96 animate-pulse rounded-xl border border-border bg-muted/30" />
-      </div>
-    );
+    return <ProfileOverviewCardSkeleton label={t("loadingProfileAria")} />;
   }
 
   if (!isPermissionLoading && !canViewAccountProfile) {

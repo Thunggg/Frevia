@@ -45,6 +45,7 @@ import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
 import { VerificationStatus, type JobType } from "@shared/types";
 
 import { JobPagination } from "@/app/(freelancer)/_components/job-pagination";
+import { JobCardSkeletonList } from "./job-list-skeleton";
 import { PostJobForm } from "./post-job-form";
 
 type JobListProps = {
@@ -201,6 +202,8 @@ export function JobList({
   }, [debouncedSearch, activeTab, router]);
 
   const handleTabChange = (tab: TabFilterType) => {
+    if (tab === activeTab) return;
+    setIsSearching(true);
     setActiveTab(tab);
     const params = new URLSearchParams(searchParams.toString());
     if (tab === "ALL") {
@@ -317,6 +320,7 @@ export function JobList({
   const handleClearSearch = () => {
     setSearchQuery("");
     setDebouncedSearch("");
+    setIsSearching(true);
     const params = new URLSearchParams(searchParams.toString());
     params.delete("search");
     params.delete("page");
@@ -334,6 +338,9 @@ export function JobList({
             setJobs(res.data.data);
             if (res.data.pagination) setPaginationState(res.data.pagination);
           }
+        })
+        .finally(() => {
+          setIsSearching(false);
         });
     }
   };
@@ -664,12 +671,9 @@ export function JobList({
         </div>
 
         {/* ── Job Cards List ── */}
-        <div className="mt-5 space-y-3">
-          {isBusy && jobs.length === 0 ? (
-            <div className="rounded-xl border border-border bg-card py-14 text-center text-muted-foreground">
-              <Loader2 className="size-6 mx-auto mb-2.5 animate-spin text-muted-foreground" />
-              <p className="text-xs text-muted-foreground">{t("searching")}</p>
-            </div>
+        <div className="mt-5 space-y-3" aria-busy={isBusy}>
+          {isBusy ? (
+            <JobCardSkeletonList />
           ) : filteredJobs.length === 0 ? (
             <div className="rounded-xl border border-border bg-card py-14 text-center text-muted-foreground">
               <Briefcase className="size-10 mx-auto mb-3 text-muted-foreground/40" />

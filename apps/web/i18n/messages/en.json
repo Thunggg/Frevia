@@ -88,7 +88,17 @@
     "detailIp": "IP Address",
     "detailCreated": "Created",
     "detailExpires": "Expires",
-    "viewAria": "View session {id}"
+    "viewAria": "View session {id}",
+    "currentCannotRevoke": "Current session can't be revoked",
+    "selectMode": "Select",
+    "selectAll": "Select all",
+    "deselectAll": "Deselect all",
+    "selectedCount": "{count} selected",
+    "revokeSelected": "Revoke ({count})",
+    "revokeSelectedTitle": "Revoke selected sessions?",
+    "revokeSelectedDescription": "The {count} selected devices will be signed out right away and must log in again.",
+    "revokedMany": "{count} sessions revoked.",
+    "selectSessionAria": "Select session"
   },
   "adminNav": {
     "brand": "Frevia Admin",
@@ -1077,7 +1087,16 @@
     "noMessagesYet": "No messages yet",
     "metaTitle": "Notifications | Frevia",
     "metaTitleFreelancer": "Notifications | Freelancer Dashboard | Frevia",
-    "metaDescription": "View all your notifications and activity updates."
+    "metaDescription": "View all your notifications and activity updates.",
+    "selectMode": "Select",
+    "selectAll": "Select all",
+    "deselectAll": "Deselect all",
+    "selectedCount": "{count} selected",
+    "deleteSelected": "Delete ({count})",
+    "deleteSelectedTitle": "Delete selected notifications?",
+    "deleteSelectedDescription": "This will permanently delete {count} selected notifications.",
+    "deletedMany": "{count} notifications deleted.",
+    "selectNotificationAria": "Select notification"
   },
   "chat": {
     "active": "Active",

@@ -1,5 +1,6 @@
 import authServerRequest from "@/apiRequests/auth.server";
 import { ReviewManager } from "@/app/(freelancer)/freelancer/profile/review-manager";
+import { ReviewManagerSkeleton } from "@/components/reviews/review-skeleton";
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -26,7 +27,7 @@ export default async function ClientReviewsPage() {
         </p>
       </header>
       <div className="mx-auto w-full max-w-7xl px-6 py-8 lg:px-8">
-        <Suspense>
+        <Suspense fallback={<ReviewManagerSkeleton />}>
           <ReviewManager userId={user.id} />
         </Suspense>
       </div>

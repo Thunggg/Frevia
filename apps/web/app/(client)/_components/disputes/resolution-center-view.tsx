@@ -8,10 +8,10 @@ import {
   Clock,
   ExternalLink,
   Eye,
-  Loader2,
   RefreshCw,
   Scale,
   Search,
+  X,
 } from "lucide-react";
 import { Button } from "@repo/ui/components/shadcn/button";
 import { disputeApiRequest } from "@/apiRequests/dispute";
@@ -19,6 +19,7 @@ import { useActionPermission } from "@/hooks/use-action-permission";
 import { useMe } from "@/hooks/use-auth";
 import type { DisputeDetailType } from "@shared/types";
 import { ResolutionDetailSheet } from "./resolution-detail-sheet";
+import { DisputeCardSkeletonList } from "./resolution-skeleton";
 import {
   DisputeStatusBadge,
   formatResolutionCurrency,
@@ -38,10 +39,6 @@ interface ResolutionCenterViewProps {
   basePath?: string;
 }
 
-/**
- * Modern, clean Resolution Center view matching the Milestone List aesthetic.
- * Minimal borders and background colors.
- */
 export function ResolutionCenterView({
   basePath = "/client",
 }: ResolutionCenterViewProps) {
@@ -61,8 +58,7 @@ export function ResolutionCenterView({
   const [selectedDispute, setSelectedDispute] =
     useState<DisputeDetailType | null>(null);
 
-  // Main paginated query
-  const { data, isLoading, isRefetching, refetch } = useQuery({
+  const { data, isLoading, isFetching, refetch } = useQuery({
     queryKey: ["my-disputes", statusFilter, page],
     queryFn: async () => {
       const res = await disputeApiRequest.getMyDisputes({
@@ -75,7 +71,6 @@ export function ResolutionCenterView({
     enabled: canViewDisputes,
   });
 
-  // Query all user disputes to compute real-time tab badge counts
   const { data: allDisputesData } = useQuery({
     queryKey: ["my-disputes-counts"],
     queryFn: async () => {
@@ -85,7 +80,6 @@ export function ResolutionCenterView({
     enabled: canViewDisputes,
   });
 
-  // Compute counts for each status tab
   const tabCounts = useMemo(() => {
     const allItems = allDisputesData?.data ?? [];
     return {
@@ -107,7 +101,6 @@ export function ResolutionCenterView({
   const totalPages = data?.pagination?.totalPages ?? 1;
   const totalItems = data?.pagination?.total ?? 0;
 
-  // Filter disputes by search query (case code, milestone title, reason, contract code)
   const filteredDisputes = useMemo(() => {
     const rawDisputes = data?.data ?? [];
     const q = searchQuery.trim().toLowerCase();
@@ -132,56 +125,62 @@ export function ResolutionCenterView({
     });
   }, [data, searchQuery]);
 
+  const showListSkeleton = isPermissionLoading || isLoading || isFetching;
+
   if (!isPermissionLoading && !canViewDisputes) {
     return (
-      <div className="rounded-xl border border-dashed border-border/60 p-12 text-center text-xs text-muted-foreground">
+      <div className="rounded-xl border border-dashed border-border p-12 text-center text-xs text-muted-foreground">
         {t("noPermission")}
       </div>
     );
   }
 
   return (
-    <div className="space-y-4 font-sans mx-auto pb-16">
-      {/* ── Top Bar: Breadcrumb + Count / Refresh ── */}
-      <div className="flex items-center justify-between gap-4 pb-1">
-        <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <Link
-            href={basePath}
-            className="hover:text-foreground transition-colors"
-          >
-            {t("breadcrumbDashboard")}
-          </Link>
-          <span>/</span>
-          <span className="text-foreground font-medium flex items-center gap-1.5">
-            <Scale className="size-3.5 text-muted-foreground" />
+    <div className="space-y-5 font-sans mx-auto pb-16">
+      {/* ── Page Header: Breadcrumb + Title + Total & Refresh ── */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border pb-5">
+        <div className="space-y-1.5">
+          <nav className="flex items-center gap-2 text-xs text-muted-foreground">
+            <Link
+              href={basePath}
+              className="hover:text-[#0069D3] transition-colors"
+            >
+              {t("breadcrumbDashboard")}
+            </Link>
+            <span className="text-muted-foreground/40">/</span>
+            <span className="text-foreground font-medium">
+              {t("breadcrumbDisputes")}
+            </span>
+          </nav>
+
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             {t("breadcrumbDisputes")}
-          </span>
+          </h1>
         </div>
 
-        <div className="flex items-center gap-2">
-          <span className="text-xs text-muted-foreground font-mono tabular-nums">
+        <div className="flex items-center gap-2 shrink-0">
+          <span className="inline-flex h-8 items-center rounded-lg border border-border bg-muted/40 px-3 font-mono text-xs font-medium tabular-nums text-muted-foreground">
             {t("casesCount", { count: totalItems })}
           </span>
-          <button
+          <Button
             type="button"
+            variant="outline"
+            size="icon"
             onClick={() => void refetch()}
-            disabled={isLoading || isRefetching}
+            disabled={showListSkeleton}
             aria-label={t("refreshAria")}
-            className="inline-flex size-7 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-colors cursor-pointer"
+            className="size-8 rounded-lg border-border cursor-pointer"
           >
             <RefreshCw
-              className={`size-3.5 ${
-                isLoading || isRefetching ? "animate-spin" : ""
-              }`}
+              className={`size-3.5 ${showListSkeleton ? "animate-spin" : ""}`}
             />
-          </button>
+          </Button>
         </div>
       </div>
 
-      {/* ── Control Bar: Status Tabs Pill Bar & Search (Minimal bg & border) ── */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pt-1">
-        {/* Status Tabs Pill Bar */}
-        <div className="flex h-8 items-center gap-1 overflow-x-auto rounded-full bg-muted/40 p-1 text-xs scrollbar-none">
+      {/* ── Control Bar: Filter Tabs & Search ── */}
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex items-center gap-1 overflow-x-auto pb-1">
           {STATUS_KEYS.map((tabKey) => {
             const isActive = statusFilter === tabKey;
             const count = tabCounts[tabKey] ?? 0;
@@ -190,23 +189,25 @@ export function ResolutionCenterView({
                 key={tabKey}
                 type="button"
                 onClick={() => {
+                  if (tabKey === statusFilter) return;
                   setStatusFilter(tabKey);
                   setPage(1);
                 }}
-                className={`
-                  inline-flex h-6 cursor-pointer items-center gap-1.5
-                  whitespace-nowrap rounded-full px-3
-                  font-medium transition-all text-xs
-                  ${
-                    isActive
-                      ? "bg-background font-semibold text-foreground shadow-xs"
-                      : "text-muted-foreground hover:text-foreground"
-                  }
-                `}
+                className={`inline-flex h-8 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-xs font-medium transition-colors shrink-0 ${
+                  isActive
+                    ? "bg-muted text-foreground font-semibold"
+                    : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
+                }`}
               >
                 <span>{t(`tabs.${tabKey}`)}</span>
                 {count > 0 && (
-                  <span className="font-mono text-[11px] text-muted-foreground">
+                  <span
+                    className={`rounded-md px-1.5 py-0.5 font-mono text-[10px] tabular-nums ${
+                      isActive
+                        ? "bg-background text-foreground"
+                        : "bg-muted/70 text-muted-foreground"
+                    }`}
+                  >
                     {count}
                   </span>
                 )}
@@ -215,52 +216,45 @@ export function ResolutionCenterView({
           })}
         </div>
 
-        {/* Search Input (Minimal border, transparent bg) */}
-        <div className="relative w-full sm:w-64 shrink-0">
-          <Search className="absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+        <div className="relative w-full lg:w-72 shrink-0">
+          <Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
           <input
             type="text"
             placeholder={t("searchPlaceholder")}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="
-              h-8 w-full rounded-full
-              border border-border/60
-              bg-transparent py-1
-              pr-3 pl-8 text-xs
-              text-foreground
-              placeholder:text-muted-foreground/60
-              focus:border-foreground/40
-              focus:ring-1
-              focus:ring-foreground/20
-              focus:outline-none
-            "
+            className="h-9 w-full rounded-lg border border-border bg-background pl-9 pr-8 text-xs text-foreground placeholder:text-muted-foreground focus:border-[#0069D3] focus:outline-none focus:ring-1 focus:ring-[#0069D3]"
           />
+          {searchQuery ? (
+            <button
+              type="button"
+              onClick={() => setSearchQuery("")}
+              aria-label="Clear search"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-muted-foreground hover:text-foreground cursor-pointer"
+            >
+              <X className="size-3.5" />
+            </button>
+          ) : null}
         </div>
       </div>
 
-      {/* ── Disputes List (Clean, borderless divide-y) ── */}
-      {isLoading ? (
-        <div className="py-20 text-center space-y-2">
-          <Loader2 className="size-5 animate-spin mx-auto text-muted-foreground" />
-          <p className="text-xs text-muted-foreground">{t("loadingCases")}</p>
-        </div>
+      {/* ── Disputes Card List / Filter Skeleton / Empty State ── */}
+      {showListSkeleton ? (
+        <DisputeCardSkeletonList count={4} />
       ) : filteredDisputes.length === 0 ? (
-        <div className="py-16 text-center space-y-2">
-          <div className="flex size-10 items-center justify-center rounded-full border border-border/60 text-muted-foreground mx-auto mb-1">
+        <div className="rounded-xl border border-border bg-card py-14 px-6 text-center space-y-2.5">
+          <div className="mx-auto flex size-10 items-center justify-center rounded-full border border-border bg-muted/40 text-muted-foreground">
             <Scale className="size-4" />
           </div>
-          <h3 className="text-sm font-medium text-foreground">
+          <h3 className="text-sm font-semibold text-foreground">
             {searchQuery ? t("noMatchingCases") : t("emptyTitle")}
           </h3>
-          <p className="text-xs text-muted-foreground max-w-sm mx-auto leading-relaxed">
-            {searchQuery
-              ? t("noMatchingCases")
-              : t("emptyDescription")}
+          <p className="text-xs text-muted-foreground max-w-md mx-auto leading-relaxed">
+            {searchQuery ? t("noMatchingCases") : t("emptyDescription")}
           </p>
         </div>
       ) : (
-        <div className="divide-y divide-border/30">
+        <div className="space-y-3">
           {filteredDisputes.map((item) => {
             const caseCode = `#RES-${String(item.id).padStart(4, "0")}`;
             const contractSlug =
@@ -282,111 +276,108 @@ export function ResolutionCenterView({
               <div
                 key={item.id}
                 onClick={() => setSelectedDispute(item)}
-                className="group relative flex flex-col md:flex-row md:items-center justify-between gap-4 py-4 sm:py-4.5 hover:bg-muted/20 transition-colors cursor-pointer rounded-lg px-2 sm:px-3 -mx-2 sm:-mx-3"
+                className="group rounded-xl border border-border bg-card p-5 space-y-3.5 transition-colors hover:border-foreground/25 cursor-pointer"
               >
-                {/* Left Side: Case Code, Milestone & Contract, Reason, Meta */}
-                <div className="flex items-start gap-3 flex-1 min-w-0">
-                  <div className="flex size-7 shrink-0 items-center justify-center rounded-full border border-border/50 text-muted-foreground mt-0.5">
-                    <Scale className="size-3.5" />
+                {/* Row 1: Case Identity Badges + Escrow Amount */}
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center rounded-md bg-muted px-2 py-0.5 font-mono text-xs font-semibold text-foreground">
+                      {caseCode}
+                    </span>
+                    <DisputeStatusBadge
+                      status={item.status}
+                      declinedAt={item.declinedAt}
+                    />
+                    <span className="inline-flex items-center rounded-md border border-border px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+                      {getTypeLabel(item.resolutionType)}
+                    </span>
+                    {contractSlug ? (
+                      <Link
+                        href={`${basePath}/contracts/${encodeURIComponent(
+                          contractSlug,
+                        )}/milestones`}
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1 font-mono text-[11px] text-muted-foreground hover:text-[#0069D3] hover:underline transition-colors"
+                      >
+                        <span>{contractCode}</span>
+                        <ExternalLink className="size-3" />
+                      </Link>
+                    ) : null}
                   </div>
 
-                  <div className="space-y-1 min-w-0 flex-1">
-                    {/* Title & Case Code Row */}
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-xs text-muted-foreground font-medium">
-                        {caseCode}
-                      </span>
-                      <span className="text-border/60">•</span>
-                      <span className="font-medium text-sm sm:text-base text-foreground line-clamp-1">
-                        {item.milestone?.title ||
-                          tDetail("milestoneFallback", {
-                            id: item.milestoneId,
-                          })}
-                      </span>
-                      {contractSlug && (
-                        <Link
-                          href={`${basePath}/contracts/${encodeURIComponent(
-                            contractSlug,
-                          )}/milestones`}
-                          onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground hover:underline transition-colors"
-                        >
-                          <span>({contractCode})</span>
-                          <ExternalLink className="size-3" />
-                        </Link>
-                      )}
-                    </div>
+                  <div className="text-left sm:text-right shrink-0">
+                    <span className="block font-mono text-base font-bold tabular-nums text-foreground leading-tight">
+                      {formatResolutionCurrency(item.milestone?.amount ?? 0)}
+                    </span>
+                    <span className="block text-[11px] text-muted-foreground">
+                      {t("escrowLabel")}
+                    </span>
+                  </div>
+                </div>
 
-                    {/* Reason & Description */}
-                    <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed max-w-2xl">
+                {/* Row 2: Milestone Title & Reason Summary */}
+                <div className="space-y-1">
+                  <h2 className="text-sm sm:text-base font-semibold text-foreground group-hover:text-[#0069D3] transition-colors line-clamp-1">
+                    {item.milestone?.title ||
+                      tDetail("milestoneFallback", {
+                        id: item.milestoneId,
+                      })}
+                  </h2>
+                  <p className="text-xs sm:text-sm text-muted-foreground line-clamp-2 leading-relaxed max-w-3xl">
+                    <strong className="font-medium text-foreground">
+                      {translateStoredReason(item.reason)}
+                    </strong>
+                    {item.description ? ` — ${item.description}` : ""}
+                  </p>
+                </div>
+
+                {/* Row 3: Clean Structured Footer */}
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-3">
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-muted-foreground">
+                    <span className="tabular-nums">
+                      {tDetail("proposedSplit")}:{" "}
                       <strong className="font-medium text-foreground">
-                        {translateStoredReason(item.reason)}
-                      </strong>
-                      {item.description ? ` — ${item.description}` : ""}
-                    </p>
-
-                    {/* Meta Row (Minimal text + dot indicators) */}
-                    <div className="flex flex-wrap items-center gap-2 pt-0.5 text-xs text-muted-foreground">
-                      <DisputeStatusBadge
-                        status={item.status}
-                        declinedAt={item.declinedAt}
-                      />
-                      <span className="text-border/60">•</span>
-                      <span>{getTypeLabel(item.resolutionType)}</span>
-                      <span className="text-border/60">•</span>
-                      <span className="tabular-nums">
-                        {t("clientLabel")}:{" "}
+                        {t("clientLabel")}{" "}
                         {formatResolutionCurrency(
                           item.proposedClientAmount ?? 0,
-                        )}{" "}
-                        · {t("freelancerLabel")}:{" "}
+                        )}
+                      </strong>{" "}
+                      ·{" "}
+                      <strong className="font-medium text-foreground">
+                        {t("freelancerLabel")}{" "}
                         {formatResolutionCurrency(
                           item.proposedFreelancerAmount ?? 0,
                         )}
-                      </span>
-                      <span className="text-border/60">•</span>
-                      <span className="inline-flex items-center gap-1 text-[11px] font-mono">
-                        <Clock className="size-3" />
-                        <span>{formatDate(item.createdAt)}</span>
-                      </span>
-                      <span className="text-border/60">•</span>
-                      <span className="text-[11px]">
-                        {t("openedByPrefix")}:{" "}
+                      </strong>
+                    </span>
+
+                    <span>
+                      {t("openedByPrefix")}:{" "}
+                      <span className="font-medium text-foreground">
                         {isOpener
                           ? t("you")
                           : item.openedBy?.email || t("counterparty")}
                       </span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Right Side: Escrow Amount & Actions */}
-                <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-start gap-2 shrink-0 pt-2 md:pt-0 pl-10 md:pl-0 border-t sm:border-t-0 border-border/30">
-                  <div className="text-left sm:text-right">
-                    <span className="font-mono text-sm sm:text-base font-semibold text-foreground block leading-tight">
-                      {formatResolutionCurrency(
-                        item.milestone?.amount ?? 0,
-                      )}
                     </span>
-                    <span className="text-[11px] text-muted-foreground block">
-                      {t("escrowLabel")}
+
+                    <span className="inline-flex items-center gap-1 font-mono text-[11px]">
+                      <Clock className="size-3 shrink-0" />
+                      <span>{formatDate(item.createdAt)}</span>
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-1.5">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setSelectedDispute(item);
-                      }}
-                      className="h-7 rounded-full border-border/60 text-xs font-normal px-3 cursor-pointer hover:bg-muted/30"
-                    >
-                      <Eye className="mr-1 size-3" />
-                      <span>{t("viewDetail")}</span>
-                    </Button>
-                  </div>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSelectedDispute(item);
+                    }}
+                    className="h-8 rounded-lg border-border px-3 text-xs font-medium cursor-pointer shrink-0"
+                  >
+                    <Eye className="mr-1.5 size-3.5" />
+                    <span>{t("viewDetail")}</span>
+                  </Button>
                 </div>
               </div>
             );
@@ -394,9 +385,9 @@ export function ResolutionCenterView({
         </div>
       )}
 
-      {/* ── Pagination (When multiple pages exist) ── */}
+      {/* ── Pagination ── */}
       {totalPages > 1 && (
-        <div className="flex items-center justify-between pt-4 border-t border-border/30 text-xs">
+        <div className="flex items-center justify-between pt-4 border-t border-border/60 text-xs">
           <span className="text-muted-foreground">
             {t("pageOf", { page, totalPages })}
           </span>
@@ -405,9 +396,9 @@ export function ResolutionCenterView({
               type="button"
               variant="outline"
               size="sm"
-              disabled={page <= 1}
+              disabled={page <= 1 || showListSkeleton}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="h-7 rounded-full border-border/60 px-3 text-xs cursor-pointer hover:bg-muted/30"
+              className="h-8 rounded-lg border-border px-3 text-xs cursor-pointer"
             >
               {t("previous")}
             </Button>
@@ -415,9 +406,9 @@ export function ResolutionCenterView({
               type="button"
               variant="outline"
               size="sm"
-              disabled={page >= totalPages}
+              disabled={page >= totalPages || showListSkeleton}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              className="h-7 rounded-full border-border/60 px-3 text-xs cursor-pointer hover:bg-muted/30"
+              className="h-8 rounded-lg border-border px-3 text-xs cursor-pointer"
             >
               {t("next")}
             </Button>

@@ -83,18 +83,16 @@ export default async function PublicJobDetailPage({
     .slice(0, 3);
 
   return (
-    <div className="mx-auto max-w-7xl">
-      <JobDetailContent
-        job={job}
-        role={role}
-        initialIsBookmarked={bookmarkStatus?.isBookmarked ?? false}
-        relatedJobs={relatedJobs}
-        relatedSkill={relatedSearch}
-        existingProposal={existingProposal}
-        embedded={false}
-        basePath="/job"
-        currentUserId={user?.id}
-      />
-    </div>
+    <JobDetailContent
+      job={job}
+      role={role}
+      initialIsBookmarked={bookmarkStatus?.isBookmarked ?? false}
+      relatedJobs={relatedJobs}
+      relatedSkill={relatedSearch}
+      existingProposal={existingProposal}
+      embedded={false}
+      basePath="/job"
+      currentUserId={user?.id}
+    />
   );
 }

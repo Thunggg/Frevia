@@ -13,12 +13,12 @@ import {
 import { Badge } from "@repo/ui/components/shadcn/badge";
 import { Button } from "@repo/ui/components/shadcn/button";
 import type { ClientProfileDetailType } from "@shared/types";
+import { ClientPublicProfileSkeleton } from "@/components/profile/profile-skeletons";
 import {
   Building2,
   ExternalLink,
   Globe2,
   Link2,
-  Loader2,
   Pencil,
   RefreshCw,
 } from "@/components/icons";
@@ -129,9 +129,7 @@ export function ClientProfileClient({
 
         <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
           {loading ? (
-            <div className="flex justify-center py-24">
-              <Loader2 className="size-8 animate-spin text-[#0069D3]" />
-            </div>
+            <ClientPublicProfileSkeleton />
           ) : error || !profile ? (
             <div className="rounded-2xl border border-dashed border-border px-6 py-16 text-center">
               <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-[#D0E1F8]/50 text-[#0069D3] dark:bg-[#0069D3]/15">

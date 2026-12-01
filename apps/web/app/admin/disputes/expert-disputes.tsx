@@ -9,12 +9,16 @@ import {
   Clock,
   Eye,
   Gavel,
-  Loader2,
   RefreshCw,
   Scale,
   Search,
   ShieldAlert,
 } from "lucide-react";
+import {
+  ExpertDisputeDetailSkeleton,
+  ExpertDisputesListSkeleton,
+  ExpertDisputesPageSkeleton,
+} from "../_components/admin-skeletons";
 import { Button } from "@repo/ui/components/shadcn/button";
 import { RoleName } from "@shared/types";
 import { disputeApiRequest } from "@/apiRequests/dispute";
@@ -123,12 +127,7 @@ export function ExpertDisputes() {
   }, [listQuery.data?.data, searchQuery]);
 
   if (isMeLoading) {
-    return (
-      <div className="flex items-center justify-center py-20 text-xs text-muted-foreground gap-2">
-        <Loader2 className="size-4 animate-spin" />
-        <span>{t("loading")}</span>
-      </div>
-    );
+    return <ExpertDisputesPageSkeleton />;
   }
 
   // Non-Expert notice
@@ -154,12 +153,7 @@ export function ExpertDisputes() {
   }
 
   if (profileQuery.isLoading) {
-    return (
-      <div className="flex items-center justify-center py-20 text-xs text-muted-foreground gap-2">
-        <Loader2 className="size-4 animate-spin" />
-        <span>{t("loading")}</span>
-      </div>
-    );
+    return <ExpertDisputesPageSkeleton />;
   }
 
   // Inactive expert profile notice
@@ -197,12 +191,7 @@ export function ExpertDisputes() {
   // Case Detail View
   if (selectedId !== null) {
     if (detailQuery.isLoading) {
-      return (
-        <div className="flex items-center justify-center py-20 text-xs text-muted-foreground gap-2">
-          <Loader2 className="size-4 animate-spin" />
-          <span>{t("loading")}</span>
-        </div>
-      );
+      return <ExpertDisputeDetailSkeleton />;
     }
 
     if (detailQuery.error || !detailQuery.data) {
@@ -370,10 +359,7 @@ export function ExpertDisputes() {
 
       {/* ── Disputes List (Clean, borderless divide-y) ── */}
       {listQuery.isLoading ? (
-        <div className="py-20 text-center space-y-2">
-          <Loader2 className="size-5 animate-spin mx-auto text-muted-foreground" />
-          <p className="text-xs text-muted-foreground">{t("loading")}</p>
-        </div>
+        <ExpertDisputesListSkeleton />
       ) : filteredDisputes.length === 0 ? (
         <div className="py-16 text-center space-y-2">
           <div className="flex size-10 items-center justify-center rounded-full border border-border/60 text-muted-foreground mx-auto mb-1">

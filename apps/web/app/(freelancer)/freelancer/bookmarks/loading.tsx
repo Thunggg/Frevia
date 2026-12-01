@@ -4,19 +4,22 @@ export default function FreelancerBookmarksLoading() {
   return (
     <div className="flex flex-1 flex-col bg-background font-sans min-h-0">
       <section className="border-b border-border bg-background">
-        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-          <Skeleton className="h-8 w-48 mb-2" />
-          <Skeleton className="h-4 w-72" />
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <Skeleton className="h-8 w-48 mb-2" />
+            <Skeleton className="h-4 w-72 max-w-full" />
+          </div>
+          <Skeleton className="h-6 w-20 rounded-full" />
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 w-full">
-        {/* Controls skeleton */}
-        <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <Skeleton className="h-10 w-full sm:w-80 rounded-full" />
-          <div className="flex gap-2">
-            <Skeleton className="h-10 w-36 rounded-full" />
-            <Skeleton className="h-10 w-28 rounded-full" />
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 w-full">
+        {/* Controls skeleton matching BookmarksContent */}
+        <div className="mb-6 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <Skeleton className="h-10 w-full max-w-md rounded-full" />
+          <div className="flex flex-wrap items-center gap-2">
+            <Skeleton className="h-9 w-56 rounded-full" />
+            <Skeleton className="h-9 w-28 rounded-full" />
           </div>
         </div>
 

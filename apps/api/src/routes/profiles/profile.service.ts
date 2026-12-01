@@ -524,9 +524,14 @@ export class ProfileService {
     );
   }
 
-  async viewProfile(profileId: number) {
+  async viewProfile(profileId: number, lookupBy?: 'auto' | 'user') {
     const profile =
-      await this.profileRepository.findFreelancerProfileById(profileId);
+      lookupBy === 'user'
+        ? await this.profileRepository.findFreelancerProfileById(
+            profileId,
+            'user',
+          )
+        : await this.profileRepository.findFreelancerProfileById(profileId);
     if (!this.isPublicFreelancerProfile(profile)) {
       throw FreelancerProfileNotFoundException();
     }

@@ -1,5 +1,9 @@
 "use client";
 
+import {
+  ReviewPromptSkeleton,
+  ReviewWorkspaceSkeleton,
+} from "@/components/reviews/review-skeleton";
 import { contractApi } from "@/apiRequests/contract";
 import { reviewApi } from "@/apiRequests/review";
 import { useActionPermission } from "@/hooks/use-action-permission";
@@ -81,26 +85,6 @@ function contractUserName(
   fallback: string,
 ) {
   return contract[key].profile?.displayName?.trim() || fallback;
-}
-
-function ReviewSkeleton({ label }: { label: string }) {
-  return (
-    <div className="space-y-4" aria-label={label}>
-      {[0, 1].map((item) => (
-        <div key={item} className="rounded-xl border border-border p-5 sm:p-6">
-          <div className="flex items-start justify-between gap-4">
-            <div className="space-y-2">
-              <Skeleton className="h-5 w-56" />
-              <Skeleton className="h-3 w-24" />
-            </div>
-            <Skeleton className="h-6 w-14" />
-          </div>
-          <Skeleton className="mt-5 h-4 w-full" />
-          <Skeleton className="mt-2 h-4 w-3/4" />
-        </div>
-      ))}
-    </div>
-  );
 }
 
 export function ReviewManager({ userId }: { userId: number }) {
@@ -461,7 +445,16 @@ export function ReviewManager({ userId }: { userId: number }) {
         ) : null}
       </section>
 
-      {contractId ? (
+      {contractsLoading ? (
+        Number.isInteger(requestedContractId) && requestedContractId > 0 ? (
+          <ReviewWorkspaceSkeleton
+            label={t("loadingReviewsAria")}
+            showEditor={canCreateReview || isPermissionLoading}
+          />
+        ) : (
+          <ReviewPromptSkeleton label={t("loadingReviewsAria")} />
+        )
+      ) : contractId ? (
         !isPermissionLoading && !canViewReviews ? (
           <div className="rounded-xl border border-dashed border-border px-6 py-12 text-center text-muted-foreground">
             <p className="font-semibold text-foreground">
@@ -471,8 +464,11 @@ export function ReviewManager({ userId }: { userId: number }) {
               {t("noPermissionViewReviews")}
             </p>
           </div>
-        ) : pending === "load" ? (
-          <ReviewSkeleton label={t("loadingReviewsAria")} />
+        ) : pending === "load" || isPermissionLoading ? (
+          <ReviewWorkspaceSkeleton
+            label={t("loadingReviewsAria")}
+            showEditor={canCreateReview || isPermissionLoading}
+          />
         ) : reviewsError ? (
           <div className="rounded-xl border border-destructive/30 bg-destructive/5 px-6 py-10 text-center">
             <p className="font-medium text-destructive">

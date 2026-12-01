@@ -31,6 +31,10 @@ import {
   SelectValue,
 } from "@repo/ui/components/shadcn/select";
 import { Textarea } from "@repo/ui/components/shadcn/textarea";
+import {
+  ClientFavoritesGridSkeleton,
+  ProfileOverviewCardSkeleton,
+} from "@/components/profile/profile-skeletons";
 import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
 import {
   Building2,
@@ -699,12 +703,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
           {/* ── Tab Content ── */}
           <div className="mt-6">
             {loading ? (
-              <div className="flex flex-col items-center justify-center py-24 gap-3">
-                <Loader2 className="size-8 animate-spin text-[#0069D3]" />
-                <p className="text-xs text-muted-foreground">
-                  {t("loadingSettings")}
-                </p>
-              </div>
+              <ProfileOverviewCardSkeleton label={t("loadingSettings")} />
             ) : (
               <AnimatePresence mode="wait">
                 {/* 1. Company Profile Tab */}
@@ -1160,10 +1159,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                     className=""
                   >
                     {favoritesQuery.isPending ? (
-                      <div className="flex items-center justify-center gap-2 py-20 text-sm text-muted-foreground" role="status">
-                        <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-                        {tCommon("loading")}
-                      </div>
+                      <ClientFavoritesGridSkeleton label={tCommon("loading")} />
                     ) : favoritesQuery.isError ? (
                       <div className="space-y-3 py-12 text-center" role="alert">
                         <p className="text-sm text-destructive">{t("somethingWentWrong")}</p>

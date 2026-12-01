@@ -3,7 +3,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { accountProfileApi } from "@/apiRequests/account-profile";
-import { Building2, ExternalLink, Globe2, Loader2 } from "@/components/icons";
+import { ClientProfileSheetSkeleton } from "@/components/profile/profile-skeletons";
+import { Building2, ExternalLink, Globe2 } from "@/components/icons";
 import {
   Avatar,
   AvatarFallback,
@@ -54,10 +55,7 @@ export function ClientProfileSheet({
         </SheetHeader>
         <div className="min-h-0 flex-1 overflow-y-auto">
           {query.isPending ? (
-            <div role="status" className="flex justify-center p-16">
-              <Loader2 className="size-6 animate-spin text-[#0069D3]" />
-              <span className="sr-only">{t("breadcrumb")}</span>
-            </div>
+            <ClientProfileSheetSkeleton label={t("breadcrumb")} />
           ) : query.isError || !profile ? (
             <div role="alert" className="space-y-4 p-8 text-center">
               <p className="text-sm text-muted-foreground">{t("loadFailed")}</p>

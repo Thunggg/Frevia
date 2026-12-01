@@ -1,12 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
 import {
   Eye,
   History,
-  Loader2,
   Percent,
   RefreshCw,
   Search,
@@ -14,6 +13,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { Button } from "@repo/ui/components/shadcn/button";
+import { Skeleton } from "@repo/ui/components/shadcn/skeleton";
 import { useActionPermission } from "@/hooks/use-action-permission";
 import { paymentApiRequest } from "@/apiRequests/payment";
 import type {
@@ -22,6 +22,7 @@ import type {
 } from "@shared/types";
 import { PaymentDetailSheet } from "./payment-detail-sheet";
 import { PaymentMethodCard } from "./payment-method-card";
+import { TransactionTableSkeletonRows } from "./payments-skeleton";
 import {
   formatCurrency,
   formatShortDate,
@@ -52,14 +53,26 @@ export function BillingPaymentsView({ mode }: BillingPaymentsViewProps) {
   const [selectedType, setSelectedType] = useState<string>("ALL");
   const [selectedStatus, setSelectedStatus] = useState<string>("ALL");
   const [contractIdFilter, setContractIdFilter] = useState<string>("");
+  const [debouncedContractIdFilter, setDebouncedContractIdFilter] =
+    useState<string>("");
   const [selectedTransaction, setSelectedTransaction] =
     useState<TransactionType | null>(null);
 
-  const parsedContractId = contractIdFilter.trim()
-    ? Number(contractIdFilter.trim())
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedContractIdFilter(contractIdFilter);
+    }, 350);
+    return () => clearTimeout(timer);
+  }, [contractIdFilter]);
+
+  const isDebouncingContractId =
+    contractIdFilter !== debouncedContractIdFilter;
+
+  const parsedContractId = debouncedContractIdFilter.trim()
+    ? Number(debouncedContractIdFilter.trim())
     : undefined;
 
-  const { data: summaryLedger } = useQuery({
+  const { data: summaryLedger, isLoading: isSummaryLoading } = useQuery({
     queryKey: ["transactions-summary", mode],
     queryFn: async () => {
       const res = await paymentApiRequest.getTransactions({
@@ -74,7 +87,7 @@ export function BillingPaymentsView({ mode }: BillingPaymentsViewProps) {
   const {
     data: transactionsData,
     isLoading,
-    isRefetching,
+    isFetching,
     refetch,
   } = useQuery({
     queryKey: [
@@ -104,6 +117,8 @@ export function BillingPaymentsView({ mode }: BillingPaymentsViewProps) {
     },
     enabled: canGetTransactions,
   });
+
+  const showTableSkeleton = isLoading || isFetching || isDebouncingContractId;
 
   const transactions = transactionsData?.data ?? [];
   const totalPages = transactionsData?.totalPages ?? 1;
@@ -193,27 +208,39 @@ export function BillingPaymentsView({ mode }: BillingPaymentsViewProps) {
                 </div>
 
                 <div className="space-y-2">
-                  <div className="flex items-baseline justify-between text-xs gap-2">
-                    <span className="text-muted-foreground">
-                      {isClient
-                        ? t("billing.releasedOfFunded")
-                        : t("billing.percentReleased")}
-                    </span>
-                    <span className="tabular-nums text-foreground font-medium">
-                      {isClient
-                        ? `${formatCurrency(totalPayouts)} / ${formatCurrency(totalEscrowDeposited)}`
-                        : `${formatCurrency(totalPayouts)} / ${formatCurrency(grossEarnings)}`}
-                    </span>
-                  </div>
+                  {isSummaryLoading ? (
+                    <>
+                      <div className="flex items-baseline justify-between gap-2">
+                        <Skeleton className="h-3.5 w-24" />
+                        <Skeleton className="h-3.5 w-24" />
+                      </div>
+                      <Skeleton className="h-1.5 w-full rounded-full" />
+                    </>
+                  ) : (
+                    <>
+                      <div className="flex items-baseline justify-between text-xs gap-2">
+                        <span className="text-muted-foreground">
+                          {isClient
+                            ? t("billing.releasedOfFunded")
+                            : t("billing.percentReleased")}
+                        </span>
+                        <span className="tabular-nums text-foreground font-medium">
+                          {isClient
+                            ? `${formatCurrency(totalPayouts)} / ${formatCurrency(totalEscrowDeposited)}`
+                            : `${formatCurrency(totalPayouts)} / ${formatCurrency(grossEarnings)}`}
+                        </span>
+                      </div>
 
-                  <div className="h-1.5 w-full rounded-full bg-zinc-200/80 dark:bg-zinc-800 overflow-hidden">
-                    <div
-                      className="h-full rounded-full bg-zinc-900 dark:bg-zinc-200 transition-all duration-300"
-                      style={{
-                        width: `${isClient ? clientReleasePercent : freelancerNetPercent}%`,
-                      }}
-                    />
-                  </div>
+                      <div className="h-1.5 w-full rounded-full bg-zinc-200/80 dark:bg-zinc-800 overflow-hidden">
+                        <div
+                          className="h-full rounded-full bg-zinc-900 dark:bg-zinc-200 transition-all duration-300"
+                          style={{
+                            width: `${isClient ? clientReleasePercent : freelancerNetPercent}%`,
+                          }}
+                        />
+                      </div>
+                    </>
+                  )}
                 </div>
               </div>
 
@@ -230,27 +257,39 @@ export function BillingPaymentsView({ mode }: BillingPaymentsViewProps) {
                 </div>
 
                 <div className="space-y-2">
-                  <div className="flex items-baseline justify-between text-xs gap-2">
-                    <span className="text-muted-foreground">
-                      {isClient
-                        ? t("billing.refundedAmount", {
-                            amount: formatCurrency(totalRefunded),
-                          })
-                        : t("billing.deductedOnRelease")}
-                    </span>
-                    <span className="tabular-nums text-foreground font-medium">
-                      {formatCurrency(totalPlatformFees)}
-                    </span>
-                  </div>
+                  {isSummaryLoading ? (
+                    <>
+                      <div className="flex items-baseline justify-between gap-2">
+                        <Skeleton className="h-3.5 w-28" />
+                        <Skeleton className="h-3.5 w-16" />
+                      </div>
+                      <Skeleton className="h-1.5 w-full rounded-full" />
+                    </>
+                  ) : (
+                    <>
+                      <div className="flex items-baseline justify-between text-xs gap-2">
+                        <span className="text-muted-foreground">
+                          {isClient
+                            ? t("billing.refundedAmount", {
+                                amount: formatCurrency(totalRefunded),
+                              })
+                            : t("billing.deductedOnRelease")}
+                        </span>
+                        <span className="tabular-nums text-foreground font-medium">
+                          {formatCurrency(totalPlatformFees)}
+                        </span>
+                      </div>
 
-                  <div className="h-1.5 w-full rounded-full bg-zinc-200/80 dark:bg-zinc-800 overflow-hidden">
-                    <div
-                      className="h-full rounded-full bg-zinc-900 dark:bg-zinc-200 transition-all duration-300"
-                      style={{
-                        width: `${isClient ? clientFeeRatioPercent : freelancerFeePercent}%`,
-                      }}
-                    />
-                  </div>
+                      <div className="h-1.5 w-full rounded-full bg-zinc-200/80 dark:border-zinc-800 dark:bg-zinc-800 overflow-hidden">
+                        <div
+                          className="h-full rounded-full bg-zinc-900 dark:bg-zinc-200 transition-all duration-300"
+                          style={{
+                            width: `${isClient ? clientFeeRatioPercent : freelancerFeePercent}%`,
+                          }}
+                        />
+                      </div>
+                    </>
+                  )}
                 </div>
               </div>
             </div>
@@ -326,12 +365,12 @@ export function BillingPaymentsView({ mode }: BillingPaymentsViewProps) {
               <button
                 type="button"
                 onClick={() => void refetch()}
-                disabled={isLoading || isRefetching}
+                disabled={showTableSkeleton}
                 aria-label={t("billing.refreshHistoryAria")}
                 className="inline-flex size-8 items-center justify-center rounded-lg border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-muted-foreground hover:text-foreground hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
               >
                 <RefreshCw
-                  className={`size-3.5 ${isLoading || isRefetching ? "animate-spin" : ""}`}
+                  className={`size-3.5 ${showTableSkeleton ? "animate-spin" : ""}`}
                 />
               </button>
             </div>
@@ -362,16 +401,8 @@ export function BillingPaymentsView({ mode }: BillingPaymentsViewProps) {
                 </tr>
               </thead>
               <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/80">
-                {isLoading ? (
-                  <tr>
-                    <td
-                      colSpan={6}
-                      className="py-14 text-center text-muted-foreground"
-                    >
-                      <Loader2 className="size-4 animate-spin mx-auto mb-2" />
-                      <span>{t("billing.loadingRecords")}</span>
-                    </td>
-                  </tr>
+                {showTableSkeleton ? (
+                  <TransactionTableSkeletonRows rows={5} />
                 ) : transactions.length === 0 ? (
                   <tr>
                     <td colSpan={6} className="py-14 text-center">
@@ -468,7 +499,7 @@ export function BillingPaymentsView({ mode }: BillingPaymentsViewProps) {
                   type="button"
                   variant="outline"
                   size="sm"
-                  disabled={page <= 1}
+                  disabled={page <= 1 || showTableSkeleton}
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
                   className="h-7 rounded-lg px-2.5 text-xs cursor-pointer"
                 >
@@ -478,7 +509,7 @@ export function BillingPaymentsView({ mode }: BillingPaymentsViewProps) {
                   type="button"
                   variant="outline"
                   size="sm"
-                  disabled={page >= totalPages}
+                  disabled={page >= totalPages || showTableSkeleton}
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                   className="h-7 rounded-lg px-2.5 text-xs cursor-pointer"
                 >

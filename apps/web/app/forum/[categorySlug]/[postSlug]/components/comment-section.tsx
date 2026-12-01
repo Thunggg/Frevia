@@ -64,25 +64,34 @@ export function CommentSection({ postId, currentUserId }: CommentSectionProps) {
   );
   const createComment = useCreateComment();
   const [newComment, setNewComment] = useState("");
-  const isSubmitting = createComment.isPending;
 
   const handleSubmitComment = useCallback(() => {
-    if (!newComment.trim() || isSubmitting) return;
+    const content = newComment.trim();
+    if (!content || !currentUserId) return;
 
+    // Xóa ô nhập và hiển thị bình luận ngay lập tức; khôi phục nếu kiểm duyệt từ chối hoặc lỗi DB
+    setNewComment("");
     createComment.mutate(
-      { postId, content: newComment.trim() },
+      {
+        postId,
+        content,
+        author: {
+          id: currentUserId,
+          displayName: me?.profile?.displayName ?? null,
+          avatarUrl: me?.profile?.avatarUrl ?? null,
+        },
+      },
       {
         onSuccess: (result) => {
-          // Bình luận bị REJECTED -> giữ form, hiện lỗi
+          // Bình luận bị REJECTED -> khôi phục nội dung vào form, hiện lỗi
           if (result?.moderationStatus === "REJECTED") {
+            setNewComment((prev) => prev || content);
             const msg =
               (result as { moderationMessage?: string | null })
                 ?.moderationMessage || t("rejectedModeration");
             toast.error(msg);
             return;
           }
-          // Xóa form sau khi PENDING hoặc APPROVED
-          setNewComment("");
           if (result?.moderationStatus === "PENDING") {
             const msg =
               (result as { moderationMessage?: string | null })
@@ -99,13 +108,14 @@ export function CommentSection({ postId, currentUserId }: CommentSectionProps) {
           }
         },
         onError: (error) => {
+          setNewComment((prev) => prev || content);
           toast.error(
             error instanceof Error ? error.message : t("genericError"),
           );
         },
       },
     );
-  }, [postId, newComment, isSubmitting, createComment, t]);
+  }, [postId, newComment, currentUserId, me, createComment, t]);
 
   const comments: ForumCommentType[] = commentsData?.comments ?? [];
   const pagination = commentsData?.pagination;
@@ -143,8 +153,7 @@ export function CommentSection({ postId, currentUserId }: CommentSectionProps) {
                   value={newComment}
                   onChange={(e) => setNewComment(e.target.value)}
                   rows={3}
-                  className="w-full resize-none rounded-lg border border-border/60 bg-white/60 px-3 py-2.5 text-[13px] text-foreground placeholder:text-muted-foreground/50 focus:border-[#0069D3]/50 focus:outline-none focus:ring-1 focus:ring-[#0069D3]/20 disabled:opacity-50 dark:bg-white/[0.03]"
-                  disabled={isSubmitting}
+                  className="w-full resize-none rounded-lg border border-border/60 bg-white/60 px-3 py-2.5 text-[13px] text-foreground placeholder:text-muted-foreground/50 focus:border-[#0069D3]/50 focus:outline-none focus:ring-1 focus:ring-[#0069D3]/20 dark:bg-white/[0.03]"
                   onKeyDown={(e) => {
                     if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
                       e.preventDefault();
@@ -163,14 +172,10 @@ export function CommentSection({ postId, currentUserId }: CommentSectionProps) {
                   <Button
                     size="sm"
                     onClick={handleSubmitComment}
-                    disabled={!newComment.trim() || isSubmitting}
+                    disabled={!newComment.trim()}
                     className="h-8 gap-1.5 bg-[#0069D3] text-[13px] text-white hover:bg-blue-600 dark:hover:bg-blue-500"
                   >
-                    {isSubmitting ? (
-                      <Loader2 className="size-3.5 animate-spin" />
-                    ) : (
-                      <Send className="size-3.5" />
-                    )}
+                    <Send className="size-3.5" />
                     {t("commentAction")}
                   </Button>
                 </div>
@@ -266,7 +271,11 @@ function CommentItem({
     "POST",
     "/api/forums/posts/:postId/comments/:commentId/reports",
   );
-  const toggleLike = useToggleCommentLike(postId);
+  const { mutate: triggerCommentLike } = useToggleCommentLike(postId, {
+    onError: (error) => {
+      toast.error(error instanceof Error ? error.message : t("genericError"));
+    },
+  });
   const updateComment = useUpdateComment();
   const deleteComment = useDeleteComment();
 
@@ -288,9 +297,9 @@ function CommentItem({
     });
 
   const handleToggleLike = useCallback(() => {
-    if (!currentUserId) return;
-    toggleLike.mutate(comment.id);
-  }, [toggleLike, comment.id, currentUserId]);
+    if (!currentUserId || comment.id <= 0) return;
+    triggerCommentLike(comment.id);
+  }, [triggerCommentLike, comment.id, currentUserId]);
 
   const handleSaveEdit = useCallback(() => {
     if (!editContent.trim() || updateComment.isPending) return;
@@ -334,8 +343,17 @@ function CommentItem({
   }, [postId, comment.id, editContent, updateComment, t]);
 
   const handleDelete = useCallback(() => {
-    deleteComment.mutate({ postId, commentId: comment.id });
-  }, [deleteComment, postId, comment.id]);
+    deleteComment.mutate(
+      { postId, commentId: comment.id },
+      {
+        onError: (error) => {
+          toast.error(
+            error instanceof Error ? error.message : t("genericError"),
+          );
+        },
+      },
+    );
+  }, [deleteComment, postId, comment.id, t]);
 
   return (
     <div className="px-4 py-4 sm:px-5">
@@ -412,88 +430,89 @@ function CommentItem({
             </p>
           )}
 
-          <div className="mt-2.5 flex flex-wrap items-center gap-0.5">
-            {currentUserId && canLikeComment ? (
-              <Button
-                variant="ghost"
-                size="xs"
-                className={
-                  liked
-                    ? "gap-1 text-red-500 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/20"
-                    : "gap-1 text-muted-foreground/50 hover:bg-[#0069D3]/5 hover:text-[#0069D3] dark:hover:bg-blue-500/10"
-                }
-                onClick={handleToggleLike}
-                disabled={toggleLike.isPending}
-              >
-                <motion.span
-                  key={liked ? "liked" : "unliked"}
-                  initial={{ scale: 0.5, rotate: -14 }}
-                  animate={{ scale: 1, rotate: 0 }}
-                  transition={{ type: "spring", stiffness: 380, damping: 14 }}
-                  className="flex items-center"
+          {comment.id > 0 ? (
+            <div className="mt-2.5 flex flex-wrap items-center gap-0.5">
+              {currentUserId && canLikeComment ? (
+                <Button
+                  variant="ghost"
+                  size="xs"
+                  className={
+                    liked
+                      ? "gap-1 text-red-500 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/20"
+                      : "gap-1 text-muted-foreground/50 hover:bg-[#0069D3]/5 hover:text-[#0069D3] dark:hover:bg-blue-500/10"
+                  }
+                  onClick={handleToggleLike}
                 >
-                  <ForumLikeHeart liked={liked} className="size-3.5" />
-                </motion.span>
-                {likeCount > 0 ? (
-                  <span className="text-xs tabular-nums">{likeCount}</span>
-                ) : null}
-                <span className="text-xs">{liked ? t("liked") : t("like")}</span>
-              </Button>
-            ) : null}
-
-            {isAuthor && !isEditing ? (
-              <>
-                {canEditComment ? (
-                  <Button
-                    variant="ghost"
-                    size="xs"
-                    className="gap-1 text-muted-foreground hover:text-foreground"
-                    onClick={() => setIsEditing(true)}
+                  <motion.span
+                    key={liked ? "liked" : "unliked"}
+                    initial={{ scale: 0.5, rotate: -14 }}
+                    animate={{ scale: 1, rotate: 0 }}
+                    transition={{ type: "spring", stiffness: 380, damping: 14 }}
+                    className="flex items-center"
                   >
-                    <Pencil className="size-3.5" />
-                    {t("edit")}
-                  </Button>
-                ) : null}
-                {canDeleteComment ? (
-                  <AlertDialog>
-                    <AlertDialogTrigger asChild>
-                      <Button
-                        variant="ghost"
-                        size="xs"
-                        className="gap-1 text-muted-foreground hover:text-red-500"
-                      >
-                        <Trash2 className="size-3.5" />
-                        {t("delete")}
-                      </Button>
-                    </AlertDialogTrigger>
-                    <AlertDialogContent>
-                      <AlertDialogHeader>
-                        <AlertDialogTitle>
-                          {t("deleteCommentTitle")}
-                        </AlertDialogTitle>
-                        <AlertDialogDescription>
-                          {t("deleteCommentDescription")}
-                        </AlertDialogDescription>
-                      </AlertDialogHeader>
-                      <AlertDialogFooter>
-                        <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
-                        <AlertDialogAction
-                          onClick={handleDelete}
-                          className="bg-destructive text-white hover:bg-destructive/90"
-                        >
-                          {t("delete")}
-                        </AlertDialogAction>
-                      </AlertDialogFooter>
-                    </AlertDialogContent>
-                  </AlertDialog>
-                ) : null}
-              </>
-            ) : null}
+                    <ForumLikeHeart liked={liked} className="size-3.5" />
+                  </motion.span>
+                  {likeCount > 0 ? (
+                    <span className="text-xs tabular-nums">{likeCount}</span>
+                  ) : null}
+                  <span className="text-xs">{liked ? t("liked") : t("like")}</span>
+                </Button>
+              ) : null}
 
-            {!isAuthor && currentUserId && !isEditing && canReportComment ? (
-              <ReportDialog postId={postId} commentId={comment.id} />
-            ) : null}
-          </div>
+              {isAuthor && !isEditing ? (
+                <>
+                  {canEditComment ? (
+                    <Button
+                      variant="ghost"
+                      size="xs"
+                      className="gap-1 text-muted-foreground hover:text-foreground"
+                      onClick={() => setIsEditing(true)}
+                    >
+                      <Pencil className="size-3.5" />
+                      {t("edit")}
+                    </Button>
+                  ) : null}
+                  {canDeleteComment ? (
+                    <AlertDialog>
+                      <AlertDialogTrigger asChild>
+                        <Button
+                          variant="ghost"
+                          size="xs"
+                          className="gap-1 text-muted-foreground hover:text-red-500"
+                        >
+                          <Trash2 className="size-3.5" />
+                          {t("delete")}
+                        </Button>
+                      </AlertDialogTrigger>
+                      <AlertDialogContent>
+                        <AlertDialogHeader>
+                          <AlertDialogTitle>
+                            {t("deleteCommentTitle")}
+                          </AlertDialogTitle>
+                          <AlertDialogDescription>
+                            {t("deleteCommentDescription")}
+                          </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
+                          <AlertDialogAction
+                            onClick={handleDelete}
+                            className="bg-destructive text-white hover:bg-destructive/90"
+                          >
+                            {t("delete")}
+                          </AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
+                  ) : null}
+                </>
+              ) : null}
+
+              {!isAuthor && currentUserId && !isEditing && canReportComment ? (
+                <ReportDialog postId={postId} commentId={comment.id} />
+              ) : null}
+            </div>
+          ) : null}
         </div>
       </div>
     </div>

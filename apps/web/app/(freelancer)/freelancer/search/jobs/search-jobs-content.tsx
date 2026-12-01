@@ -20,7 +20,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@repo/ui/components/shadcn/select";
-import { Skeleton } from "@repo/ui/components/shadcn/skeleton";
 import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
 import type {
   GetMeResType,
@@ -32,6 +31,7 @@ import type {
 } from "@shared/types";
 import { getBookmarkErrorMessage } from "@/lib/utils";
 import { useActionPermission } from "@/hooks/use-action-permission";
+import { JobCardListSkeleton } from "../../../_components/freelancer-browse-skeletons";
 import { JobCard } from "../../../_components/job-card";
 import { JobPagination } from "../../../_components/job-pagination";
 import { SearchFiltersSidebar } from "../../../_components/search-filters-sidebar";
@@ -575,23 +575,7 @@ export function SearchJobsContent({
 
           {/* Job List / Loading / Empty */}
           {isPending ? (
-            <div className="space-y-3">
-              {Array.from({ length: 4 }).map((_, index) => (
-                <div
-                  key={index}
-                  className="rounded-2xl border border-border bg-card p-5 space-y-3"
-                >
-                  <Skeleton className="h-4 w-32 rounded-full" />
-                  <Skeleton className="h-6 w-3/4 rounded-md" />
-                  <Skeleton className="h-4 w-1/3 rounded-md" />
-                  <Skeleton className="h-4 w-full rounded-md" />
-                  <div className="flex items-center gap-2 pt-2">
-                    <Skeleton className="h-6 w-16 rounded-full" />
-                    <Skeleton className="h-6 w-20 rounded-full" />
-                  </div>
-                </div>
-              ))}
-            </div>
+            <JobCardListSkeleton />
           ) : initialJobs.length === 0 ? (
             <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card/40 px-6 py-16 text-center">
               <SearchX className="size-12 text-muted-foreground mb-3" />
