@@ -8,7 +8,7 @@
 
 \subsection{System Architecture}
 
-The Frevia system follows an N-layer architecture, separating the client applications, presentation layer, business logic layer, data access layer, shared library layer, and external integration systems (Figure~\ref{fig:arch:overall}). The system also natively integrates with PostgreSQL, Cloudinary, Stripe, Google OAuth 2.0, Nodemailer, Infisical, and local Python FastAPI AI microservices backed by Ollama LLM.
+The Frevia system follows an N-layer architecture, separating the client applications, presentation layer, business logic layer, data access layer, shared library layer, \revtext{internal AI microservices}, and external integration systems (\revtext{Figure~\ref{fig:arch:overall}}). The system also natively integrates with PostgreSQL, Cloudinary, Stripe, Google OAuth 2.0, Nodemailer, Infisical, and local Python FastAPI AI microservices backed by Ollama LLM.
 
 \kfig{0.95\textwidth}{images/architecture/frevia-overall-architecture}{System Architecture Diagram}{fig:arch:overall}
 
@@ -65,16 +65,21 @@ The Shared Library Layer provides shared definitions and cross-cutting utilities
     \item \textbf{Cloudinary Object Storage:} Dedicated cloud repository storing binary multimedia files, including user profile avatars, citizen identity document photographs (CCCD), candidate resumes, and contract deliverable archives.
 \end{itemize}
 
-\subsubsection*{External Systems and Internal AI Services}
+\subsubsection*{\revtext{Internal Services (AI Microservices)}}
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Google OAuth 2.0:} Facilitates federated single sign-on. The frontend retrieves a Google authorization credential, which the backend verifies to establish an authenticated Frevia session.
-    \item \textbf{Stripe:} Processes online financial transactions, managing escrow funding via Stripe Checkout, platform fee collection, dispute deposits, and automated freelancer payouts via Stripe Connect. Status updates are synchronized securely via cryptographic webhooks.
-    \item \textbf{Internal AI Microservices (FastAPI \& Python):}
+    \item \textbf{\revtext{Internal AI Microservices (FastAPI \& Python, inside \texttt{Frevia System}):}} \revtext{Deployed as containerized internal services within the Frevia deployment stack, communicating with the NestJS backend over internal server-to-server HTTP calls:}
     \begin{itemize}[leftmargin=*]
         \item \textit{eKYC ID Verification (\texttt{id-verification}, port 8001):} Employs RapidOCR for card text extraction, UltraFace and ArcFace (ONNX Runtime) for facial detection and biometric embeddings, and MediaPipe for liveness detection to detect fraudulent identity documents.
         \item \textit{Section-Aware CV and Job Matching (\texttt{cv-matching}, port 8000):} BGE-M3 embeddings, ChromaDB vector indexing, and local Ollama LLM inference to parse candidate CVs and compute semantic candidate-to-job matching scores.
-        \item \textit{AI Content Moderation (\texttt{ai-moderation}, optional external service on port 8002):} Scores forum posts and comments when \texttt{AI\_\allowbreak{}MODERATION\_\allowbreak{}URL} is set, falling back to \texttt{APPROVED} when unavailable.
+        \item \textit{AI Content Moderation (\texttt{ai-moderation}, port 8002):} \revtext{FastAPI moderation service invoked when \texttt{AI\_\allowbreak{}MODERATION\_\allowbreak{}URL} is set to score forum posts and comments, falling back to \texttt{APPROVED} when unavailable.}
     \end{itemize}
+\end{itemize}
+
+\subsubsection*{\revtext{External Systems}}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Google OAuth 2.0:} Facilitates federated single sign-on. The frontend retrieves a Google authorization credential, which the backend verifies to establish an authenticated Frevia session.
+    \item \textbf{Stripe:} Processes online financial transactions, managing escrow funding via Stripe Checkout, platform fee collection, dispute deposits, and automated freelancer payouts via Stripe Connect. Status updates are synchronized securely via cryptographic webhooks.
+    \item \textbf{\revtext{Cloudinary:}} \revtext{Provides cloud object storage and CDN delivery for avatars, portfolios, job/dispute attachments, and KYC documents via signed URLs.}
     \item \textbf{SMTP Mail Service (Nodemailer):} Delivers transactional notifications, one-time passwords (OTP), and contract status alerts.
     \item \textbf{Infisical:} Secure secrets manager that injects environment variables and credentials into application containers at startup.
 \end{itemize}
@@ -95,7 +100,7 @@ The monorepo enforces four key architectural rules illustrated in Figure~\ref{fi
     \item \textbf{Strict Downward Dependencies:} Applications (\texttt{apps/web} and \texttt{apps/api}) depend on shared packages (\texttt{packages/*}); a shared package never imports code or types from an application.
     \item \textbf{Module Isolation:} Domain route modules inside \texttt{apps/api/src/routes/} are strictly decoupled and never import controllers, services, or repositories from sibling modules. Cross-module data flows exclusively through database relationships at the Prisma ORM schema level.
     \item \textbf{Universal Configuration:} Common configurations for linting (\texttt{@repo/eslint-config}) and TypeScript compilation (\texttt{@repo/typescript-config}) are inherited by all workspaces to guarantee uniform code quality.
-    \item \textbf{Independent AI Service Boundaries:} Containerized Python-based AI microservices (\texttt{id-\allowbreak{}verification} and \texttt{cv-\allowbreak{}matching} backed by Ollama) reside in \texttt{ai-services/}, alongside an optional external \texttt{ai-\allowbreak{}moderation} endpoint, and communicate with the backend via standard HTTP REST calls, maintaining complete independence from the TypeScript pnpm workspaces.
+    \item \textbf{Independent AI Service Boundaries:} Containerized Python-based AI microservices (\texttt{id-\allowbreak{}verification}, \texttt{cv-\allowbreak{}matching} backed by Ollama\revtext{, and \texttt{ai-\allowbreak{}moderation}}) \revtext{operate as internal AI services} and communicate with the backend via standard HTTP REST calls, maintaining complete independence from the TypeScript pnpm workspaces.
 \end{enumerate}
 
 \subsubsection*{Package Descriptions}
@@ -206,7 +211,7 @@ Tables~\ref{tab:pkg:frontend}, \ref{tab:pkg:backend}, \ref{tab:pkg:shared}, and 
 01 & \texttt{id-verification} & FastAPI microservice (port 8001) performing Vietnamese citizen identity card (CCCD) OCR via RapidOCR, facial detection and biometric embedding via UltraFace and ArcFace (ONNX Runtime), and anti-spoofing liveness verification via MediaPipe. \\ \hline
 02 & \texttt{cv-matching} & FastAPI microservice (port 8000) performing section-aware candidate CV parsing, dense semantic vector embedding with BGE-M3, ChromaDB vector indexing, and candidate-job matching supported by Ollama LLM. \\ \hline
 03 & \texttt{ollama} & Containerized local Large Language Model runtime (port 11434) running instruction-tuned models (e.g., Qwen) for structured CV extraction and semantic matching. \\ \hline
-04 & \texttt{ai-moderation} & Optional external FastAPI microservice (default external port 8002 via \texttt{AI\_MODERATION\_URL}) providing automated toxic content classification and moderation scoring with fail-open \texttt{APPROVED} fallback in \texttt{AIModerationService}. \\ \hline
+04 & \texttt{ai-moderation} & \revtext{Configurable internal/host-mounted} FastAPI microservice (port 8002 via \texttt{AI\_MODERATION\_URL}) providing automated toxic content classification and moderation scoring with fail-open \texttt{APPROVED} fallback in \texttt{AIModerationService}. \\ \hline
 \end{longtable}
 }
 

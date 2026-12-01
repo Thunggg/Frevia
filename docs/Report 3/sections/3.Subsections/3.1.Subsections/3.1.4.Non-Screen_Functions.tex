@@ -134,7 +134,7 @@ Computes contextual matching scores between job descriptions and freelancer prof
 \textbf{AI Content Moderation Pipeline} &
 \texttt{AIModerationService} \newline
 Trigger: Forum post and comment creation or update &
-Evaluates user-submitted forum posts and comments server-side against the external \texttt{AI\_MODERATION\_URL} (\texttt{/moderate}) endpoint, classifying submissions as \texttt{APPROVED}, \texttt{PENDING} (routed to the admin queue), or \texttt{REJECTED} (moved to forum trash), defaulting safely to \texttt{APPROVED} if the AI service is unreachable.
+Evaluates user-submitted forum posts and comments server-side against the \revtext{configured} \texttt{AI\_MODERATION\_URL} (\texttt{/moderate}) endpoint, classifying submissions as \texttt{APPROVED}, \texttt{PENDING} (routed to the admin queue), or \texttt{REJECTED} (moved to forum trash), defaulting safely to \texttt{APPROVED} if the AI service is unreachable.
 \\ \hline
 
 16 &

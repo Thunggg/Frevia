@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  1 DEC 2026 23:31
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  2 DEC 2026 00:42
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1098,9 +1098,21 @@ bank trans-fers,
  []
 
 [30] [31]
+Underfull \hbox (badness 1389) in paragraph at lines 365--366
+\T1/ptm/m/n/12 mi-croser-vices (\T1/cmtt/m/n/12 id-verification\T1/ptm/m/n/12 ,
+ \T1/cmtt/m/n/12 cv-matching \T1/ptm/m/n/12 backed by Ol-lama, and
+ []
+
+
 Overfull \hbox (10.41649pt too wide) in paragraph at lines 367--368
 \T1/ptm/m/n/12 cep-tion han-dling and re-quest time-outs. When \T1/cmtt/m/n/12 
 cv-matching \T1/ptm/m/n/12 or \T1/cmtt/m/n/12 id-verification
+ []
+
+
+Underfull \hbox (badness 3668) in paragraph at lines 367--368
+\T1/ptm/m/n/12 Ad-min-is-tra-tors re-tain post-hoc mod-er-a-tion queue and soft
+-delete/restore
  []
 
 [32] [33] [34] [35]) (sections/references.tex) [36] (main.aux)
@@ -1129,7 +1141,7 @@ s/type1/urw/times/utmb8a.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts
 /type1/urw/times/utmr8a.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/
 type1/vntex/urwvn/utmr8v.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts
 /type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (36 pages, 2228461 bytes).
+Output written on main.pdf (36 pages, 2228690 bytes).
 PDF statistics:
  465 PDF objects out of 1000 (max. 8388607)
  85 named destinations out of 1000 (max. 500000)

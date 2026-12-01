@@ -170,7 +170,7 @@ Open Windows PowerShell or a Unix terminal and execute the verification commands
 
 \subsection{Third-Party Services Configuration \& Environment Variables}
 
-The \textbf{Frevia} platform integrates several external cloud APIs to support authentication, asset storage, real-time communications, secure escrow payments, and AI capabilities:
+The \textbf{Frevia} platform integrates \revtext{several external cloud services (for authentication, asset storage, email notifications, and escrow payments) alongside containerized internal AI microservices}:
 
 \renewcommand{\arraystretch}{1.45}
 \setlength{\tabcolsep}{5pt}
@@ -186,7 +186,7 @@ The \textbf{Frevia} platform integrates several external cloud APIs to support a
 \textbf{Gmail SMTP} & \texttt{EMAIL\_USERNAME} \newline \texttt{EMAIL\_PASSWORD} & Gmail account credentials (\texttt{smtp.gmail.com}) for 6-digit email OTPs and transactional notifications. \\ \hline
 \textbf{Cloudinary CDN} & \texttt{CLOUDINARY\_\allowbreak{}CLOUD\_NAME} \newline \texttt{CLOUDINARY\_\allowbreak{}API\_KEY} \newline \texttt{CLOUDINARY\_\allowbreak{}API\_SECRET} & High-performance cloud hosting and image optimization for avatars, portfolios, and job attachments. \\ \hline
 \textbf{Stripe Connect} & \texttt{STRIPE\_\allowbreak{}SECRET\_KEY} \newline \texttt{STRIPE\_\allowbreak{}WEBHOOK\_SECRET} & Milestone escrow payment processing, customer checkouts, and automated freelancer payouts. \\ \hline
-\textbf{Containerized AI \& Moderation} & \texttt{AI\_SERVICE\_URL}, \texttt{FREVIA\_AI\_URL} \newline \texttt{AI\_MODERATION\_URL} (optional) & Internal FastAPI services (\texttt{id-verification} on \texttt{8001} and \texttt{cv-matching} on \texttt{8000} backed by \texttt{OLLAMA\_URL} inside \texttt{cv-matching}), plus optional external text moderation (\texttt{8002}). \\ \hline
+\textbf{Containerized AI \& Moderation} & \texttt{AI\_SERVICE\_URL}, \texttt{FREVIA\_AI\_URL} \newline \texttt{AI\_MODERATION\_URL} (optional) & Internal FastAPI services (\texttt{id-verification} on \texttt{8001} and \texttt{cv-matching} on \texttt{8000} backed by \texttt{OLLAMA\_URL} inside \texttt{cv-matching}), plus \revtext{configurable internal/host text moderation} (\texttt{8002}). \\ \hline
 \end{longtable}
 
 \subsection{Monorepo Setup, Dependencies \& Database Initialization}

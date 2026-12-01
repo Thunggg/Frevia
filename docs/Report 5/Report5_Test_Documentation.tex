@@ -305,7 +305,7 @@ In accordance with the project scope limitations defined in Report 1, the follow
 \begin{itemize}
   \item Third-party sandbox services (Stripe Test Mode API, Google OAuth 2.0 test credentials, Cloudinary media storage, and SMTP test relay) remain available and behave consistently with their documented contracts during test execution.
   \item {\sloppy The PostgreSQL test database is initialized from Prisma migrations and seeded deterministically using repository scripts (\texttt{seed}, \texttt{seed:permissions}, \texttt{seed:job-\allowbreak{}categories}, \texttt{seed:jobs-\allowbreak{}dataset}, and \texttt{seed:freelancers-\allowbreak{}dataset}) prior to system/regression runs.\par}
-  \item External AI microservices for eKYC verification and CV skill extraction are reachable over HTTP (\texttt{FREVIA\_AI\_URL}) or simulated with deterministic test fixtures so that both automated scoring and administrative manual review fallbacks can be verified.
+  \item \revtext{Internal AI microservices} for eKYC verification and CV skill extraction are reachable over \revtext{internal HTTP} (\texttt{FREVIA\_AI\_URL}) or simulated with deterministic test fixtures so that both automated scoring and administrative manual review fallbacks can be verified.
   \item Evaluators and UAT participants use modern desktop/mobile browsers (Google Chrome or Microsoft Edge) with camera permissions enabled when testing the eKYC selfie and liveness capture steps.
 \end{itemize}
 
