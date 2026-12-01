@@ -1,0 +1,437 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.3.0 Chrome/140.0.7339.249 Electron/38.7.2 Safari/537.36" version="29.3.0">
+  <diagram id="UC-20_01-upload-identity-documents" name="UC-20.01 Upload Identity Documents">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1454" pageHeight="3308" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="lf_actor" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;whiteSpace=wrap;labelBackgroundColor=none;" value="Freelancer" vertex="1">
+          <mxGeometry x="85" y="200" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="dash_actor" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;labelBackgroundColor=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="100" y="282" as="sourcePoint" />
+            <mxPoint x="100" y="3258" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="act_actor" parent="1" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry x="95" y="340" width="10" height="2766" as="geometry" />
+        </mxCell>
+        <mxCell id="lf_view" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;size=48;" value="&amp;lt;&amp;lt;boundary&amp;gt;&amp;gt;&lt;br&gt;IdentityVerificationPage" vertex="1">
+          <mxGeometry x="220" y="240" width="160" height="3018" as="geometry" />
+        </mxCell>
+        <mxCell id="act_view" parent="lf_view" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry x="75" y="100" width="10" height="2766" as="geometry" />
+        </mxCell>
+        <mxCell id="act_self_2" parent="lf_view" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};fontSize=13;fillColor=#ffffff;strokeColor=#000000;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry x="80" y="158" width="10" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="lf_controller" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;size=48;" value="&amp;lt;&amp;lt;controller&amp;gt;&amp;gt;&lt;br&gt;:IdentityVerificationController" vertex="1">
+          <mxGeometry x="430" y="240" width="160" height="3018" as="geometry" />
+        </mxCell>
+        <mxCell id="act_ctrl" parent="lf_controller" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry x="75" y="342" width="10" height="2472" as="geometry" />
+        </mxCell>
+        <mxCell id="lf_service" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;size=48;" value="&amp;lt;&amp;lt;service&amp;gt;&amp;gt;&lt;br&gt;:AccountProfileService" vertex="1">
+          <mxGeometry x="640" y="240" width="160" height="3018" as="geometry" />
+        </mxCell>
+        <mxCell id="act_svc" parent="lf_service" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry x="75" y="726" width="10" height="2036" as="geometry" />
+        </mxCell>
+        <mxCell id="act_self_20" parent="lf_service" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};fontSize=13;fillColor=#ffffff;strokeColor=#000000;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry x="80" y="1076" width="10" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="act_self_29" parent="lf_service" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};fontSize=13;fillColor=#ffffff;strokeColor=#000000;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry x="80" y="1636" width="10" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="act_self_35" parent="lf_service" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};fontSize=13;fillColor=#ffffff;strokeColor=#000000;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry x="80" y="2008" width="10" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="act_self_43" parent="lf_service" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};fontSize=13;fillColor=#ffffff;strokeColor=#000000;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry x="80" y="2396" width="10" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="lf_repo" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;size=48;" value="&amp;lt;&amp;lt;repository&amp;gt;&amp;gt;&lt;br&gt;:AccountProfileRepository" vertex="1">
+          <mxGeometry x="850" y="240" width="150" height="3018" as="geometry" />
+        </mxCell>
+        <mxCell id="act_repo_1" parent="lf_repo" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry x="70" y="790" width="10" height="238" as="geometry" />
+        </mxCell>
+        <mxCell id="act_repo_2" parent="lf_repo" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry x="70" y="2090" width="10" height="248" as="geometry" />
+        </mxCell>
+        <mxCell id="lf_prisma" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;size=48;" value="&amp;lt;&amp;lt;service&amp;gt;&amp;gt;&lt;br&gt;:PrismaService" vertex="1">
+          <mxGeometry x="1040" y="240" width="150" height="3018" as="geometry" />
+        </mxCell>
+        <mxCell id="act_prisma_1" parent="lf_prisma" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry x="70" y="842" width="10" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="act_prisma_2" parent="lf_prisma" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry x="70" y="2142" width="10" height="156" as="geometry" />
+        </mxCell>
+        <mxCell id="node_db" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.database;whiteSpace=wrap;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry x="1250" y="220" width="60" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="node_db_lbl" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;labelBackgroundColor=none;" value="Database" vertex="1">
+          <mxGeometry x="1250" y="292" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="dash_db" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;labelBackgroundColor=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1280" y="322" as="sourcePoint" />
+            <mxPoint x="1280" y="3258" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="act_db_1" parent="1" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry x="1275" y="1146" width="10" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="act_db_2" parent="1" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry x="1275" y="2446" width="10" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_opt_4" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=70;height=30;fontSize=12;fillColor=none;labelBackgroundColor=none;" value="opt" vertex="1">
+          <mxGeometry x="20" y="444" width="360" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_opt_4_g" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;labelBackgroundColor=none;" value="[invalid files]" vertex="1">
+          <mxGeometry x="115" y="446" width="250" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_alt_8" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=70;height=30;fontSize=12;fillColor=none;labelBackgroundColor=none;" value="alt" vertex="1">
+          <mxGeometry x="20" y="694" width="560" height="244" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_alt_8_g1" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;labelBackgroundColor=none;" value="[no Bearer token || verify failed&lt;br&gt;|| session is null]" vertex="1">
+          <mxGeometry x="105" y="696" width="200" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_alt_8_g2" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;labelBackgroundColor=none;" value="[user is banned || roleId is missing&lt;br&gt;|| permission denied]" vertex="1">
+          <mxGeometry x="105" y="818" width="200" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_alt_8_div1" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;labelBackgroundColor=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="816" as="sourcePoint" />
+            <mxPoint x="580" y="816" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fr_alt_45" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=70;height=30;fontSize=12;fillColor=none;labelBackgroundColor=none;" value="alt" vertex="1">
+          <mxGeometry x="36" y="2682" width="1288" height="472" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_alt_45_g1" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;labelBackgroundColor=none;" value="[upload failed]" vertex="1">
+          <mxGeometry x="124" y="2684" width="520" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_alt_45_g2" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;labelBackgroundColor=none;" value="[upload success]" vertex="1">
+          <mxGeometry x="124" y="2920" width="520" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_alt_45_div1" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;labelBackgroundColor=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="36" y="2918" as="sourcePoint" />
+            <mxPoint x="1324" y="2918" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fr_alt_31" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=70;height=30;fontSize=12;fillColor=none;labelBackgroundColor=none;" value="alt" vertex="1">
+          <mxGeometry x="28" y="1922" width="1304" height="1250" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_alt_31_g1" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;labelBackgroundColor=none;" value="[AI service unavailable]" vertex="1">
+          <mxGeometry x="116" y="1924" width="520" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_alt_31_g2" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;labelBackgroundColor=none;" value="[AI result returned]" vertex="1">
+          <mxGeometry x="116" y="2160" width="520" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_alt_31_div1" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;labelBackgroundColor=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="28" y="2158" as="sourcePoint" />
+            <mxPoint x="1332" y="2158" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fr_alt_22" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=70;height=30;fontSize=12;fillColor=none;labelBackgroundColor=none;" value="alt" vertex="1">
+          <mxGeometry x="20" y="1362" width="1320" height="1828" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_alt_22_g1" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;labelBackgroundColor=none;" value="[already APPROVED]" vertex="1">
+          <mxGeometry x="108" y="1364" width="520" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_alt_22_g2" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;labelBackgroundColor=none;" value="[already PENDING]" vertex="1">
+          <mxGeometry x="108" y="1576" width="520" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_alt_22_g3" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;labelBackgroundColor=none;" value="[eligible to submit]" vertex="1">
+          <mxGeometry x="108" y="1788" width="520" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_alt_22_div1" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;labelBackgroundColor=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="1574" as="sourcePoint" />
+            <mxPoint x="1340" y="1574" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fr_alt_22_div2" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;labelBackgroundColor=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="1786" as="sourcePoint" />
+            <mxPoint x="1340" y="1786" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fr_ref_7" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=50;height=22;fontSize=12;fillColor=#ffffff;labelBackgroundColor=none;" value="ref" vertex="1">
+          <mxGeometry x="405" y="628" width="210" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_ref_7_lbl" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;labelBackgroundColor=none;" value="3.1. Verify jwt" vertex="1">
+          <mxGeometry x="460" y="643" width="145" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="m_1" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="1. Upload front/back ID,&lt;br&gt;selfie &amp; liveness">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="105" y="340" as="sourcePoint" />
+            <mxPoint x="295" y="340" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_3" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="2. Validate image format, size &amp;&lt;br&gt;liveness frames" target="act_self_2">
+          <mxGeometry relative="1" as="geometry" x="-0.15" y="35">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="345" y="392" />
+              <mxPoint x="345" y="412" />
+            </Array>
+            <mxPoint x="305" y="392" as="sourcePoint" />
+            <mxPoint x="310" y="412" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_5" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="2.1.1. Display validation&lt;br&gt;error">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="295" y="510" as="sourcePoint" />
+            <mxPoint x="105" y="510" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_6" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="3. POST&lt;br&gt;/api/identity-verifications/ai-check">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="305" y="582" as="sourcePoint" />
+            <mxPoint x="505" y="582" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_9" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="3.1.1. Return 401 response">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="505" y="752" as="sourcePoint" />
+            <mxPoint x="305" y="752" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_10" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="3.1.2. Display error message">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="295" y="788" as="sourcePoint" />
+            <mxPoint x="105" y="788" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_11" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="3.2.1. Return 403 response">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="505" y="874" as="sourcePoint" />
+            <mxPoint x="305" y="874" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_12" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="3.2.2. Display error message">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="295" y="910" as="sourcePoint" />
+            <mxPoint x="105" y="910" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_13" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="4.&lt;br&gt;submitIdentityAiCheck(userId,&lt;br&gt;docType, files)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="515" y="966" as="sourcePoint" />
+            <mxPoint x="715" y="966" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_14" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="5.&lt;br&gt;findIdentityDocuments(userId)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="725" y="1030" as="sourcePoint" />
+            <mxPoint x="920" y="1030" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_15" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="6.&lt;br&gt;idVerificationDocument.findMany({&lt;br&gt;userId })">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="930" y="1082" as="sourcePoint" />
+            <mxPoint x="1110" y="1082" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_16" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="7. Execute SELECT query">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1120" y="1146" as="sourcePoint" />
+            <mxPoint x="1275" y="1146" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_17" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="8. Return docs">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1275" y="1188" as="sourcePoint" />
+            <mxPoint x="1120" y="1188" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_18" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="9. Return docs">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1110" y="1228" as="sourcePoint" />
+            <mxPoint x="930" y="1228" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_19" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="10. Return existing docs">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="920" y="1268" as="sourcePoint" />
+            <mxPoint x="725" y="1268" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_21" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="11. Check existing verification&lt;br&gt;status" target="act_self_20">
+          <mxGeometry relative="1" as="geometry" x="-0.15" y="35">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="765" y="1310" />
+              <mxPoint x="765" y="1330" />
+            </Array>
+            <mxPoint x="725" y="1310" as="sourcePoint" />
+            <mxPoint x="730" y="1330" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_23" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="11.1.1. throw 409&lt;br&gt;IdentityAlreadyVerifiedException">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="715" y="1446" as="sourcePoint" />
+            <mxPoint x="515" y="1446" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_24" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="11.1.2. Return 409 response">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="505" y="1498" as="sourcePoint" />
+            <mxPoint x="305" y="1498" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_25" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="11.1.3. Display error message">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="295" y="1538" as="sourcePoint" />
+            <mxPoint x="105" y="1538" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_26" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="11.2.1. throw 409&lt;br&gt;IdentityPendingReviewException">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="715" y="1658" as="sourcePoint" />
+            <mxPoint x="515" y="1658" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_27" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="11.2.2. Return 409 response">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="505" y="1710" as="sourcePoint" />
+            <mxPoint x="305" y="1710" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_28" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="11.2.3. Display error message">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="295" y="1750" as="sourcePoint" />
+            <mxPoint x="105" y="1750" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_30" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="11.3.1. identityAi.verify(front,&lt;br&gt;back, selfie, liveness)" target="act_self_29">
+          <mxGeometry relative="1" as="geometry" x="-0.15" y="35">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="765" y="1870" />
+              <mxPoint x="765" y="1890" />
+            </Array>
+            <mxPoint x="725" y="1870" as="sourcePoint" />
+            <mxPoint x="730" y="1890" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_32" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="11.3.1.1.1. throw 503&lt;br&gt;IdentityAiUnavailable">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="715" y="2006" as="sourcePoint" />
+            <mxPoint x="515" y="2006" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_33" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="11.3.1.1.2. Return 503&lt;br&gt;response">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="505" y="2058" as="sourcePoint" />
+            <mxPoint x="305" y="2058" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_34" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="11.3.1.1.3. Display error&lt;br&gt;message">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="295" y="2110" as="sourcePoint" />
+            <mxPoint x="105" y="2110" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_36" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="11.3.1.2.1. Resolve AI status &amp;&lt;br&gt;persist files" target="act_self_35">
+          <mxGeometry relative="1" as="geometry" x="-0.15" y="35">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="765" y="2242" />
+              <mxPoint x="765" y="2262" />
+            </Array>
+            <mxPoint x="725" y="2242" as="sourcePoint" />
+            <mxPoint x="730" y="2262" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_37" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="11.3.1.2.2.&lt;br&gt;createIdentityAiDocument(data)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="725" y="2330" as="sourcePoint" />
+            <mxPoint x="920" y="2330" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_38" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="11.3.1.2.3.&lt;br&gt;idVerificationDocument.create({&lt;br&gt;data })">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="930" y="2382" as="sourcePoint" />
+            <mxPoint x="1110" y="2382" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_39" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="11.3.1.2.4. Execute INSERT&lt;br&gt;query">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1120" y="2446" as="sourcePoint" />
+            <mxPoint x="1275" y="2446" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_40" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="11.3.1.2.5. Return document">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1275" y="2498" as="sourcePoint" />
+            <mxPoint x="1120" y="2498" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_41" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="11.3.1.2.6. Return document">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1110" y="2538" as="sourcePoint" />
+            <mxPoint x="930" y="2538" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_42" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="11.3.1.2.7. Return created&lt;br&gt;document">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="920" y="2578" as="sourcePoint" />
+            <mxPoint x="725" y="2578" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_44" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="11.3.1.2.8. Handle upload result" target="act_self_43">
+          <mxGeometry relative="1" as="geometry" x="-0.15" y="35">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="765" y="2630" />
+              <mxPoint x="765" y="2650" />
+            </Array>
+            <mxPoint x="725" y="2630" as="sourcePoint" />
+            <mxPoint x="730" y="2650" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_46" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="11.3.1.2.8.1.1. throw 500&lt;br&gt;FailedToUploadIdentity">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="715" y="2766" as="sourcePoint" />
+            <mxPoint x="515" y="2766" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_47" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="11.3.1.2.8.1.2. Return 500&lt;br&gt;response">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="505" y="2818" as="sourcePoint" />
+            <mxPoint x="305" y="2818" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_48" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="11.3.1.2.8.1.3. Display error&lt;br&gt;message">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="295" y="2870" as="sourcePoint" />
+            <mxPoint x="105" y="2870" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_49" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="11.3.1.2.8.2.1. Return&lt;br&gt;presented document">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="715" y="3002" as="sourcePoint" />
+            <mxPoint x="515" y="3002" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_50" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="11.3.1.2.8.2.2. Return 201&lt;br&gt;response">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="505" y="3054" as="sourcePoint" />
+            <mxPoint x="305" y="3054" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_51" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="11.3.1.2.8.2.3. Display&lt;br&gt;verification status &amp; history">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="295" y="3106" as="sourcePoint" />
+            <mxPoint x="105" y="3106" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
