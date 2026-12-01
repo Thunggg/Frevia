@@ -35,6 +35,7 @@
   "Error.CannotBookmarkUnavailableJob": "This job is closed or no longer available to save",
   "Error.CannotModifySystemRole": "System roles cannot be modified",
   "Error.CannotProposeOwnJob": "You cannot submit a proposal for your own job",
+  "Error.CannotRevokeCurrentSession": "You cannot revoke your current active session. Please log out instead",
   "Error.ClientMustSignFirst": "The client must sign the contract first before the freelancer can countersign",
   "Error.CompanyDescriptionTooLong": "Company description is too long",
   "Error.CompanyNameRequired": "Company name is required",

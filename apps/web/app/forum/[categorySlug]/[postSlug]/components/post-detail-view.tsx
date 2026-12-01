@@ -29,6 +29,7 @@ import {
   AvatarImage,
 } from "@repo/ui/components/shadcn/avatar";
 import { Button } from "@repo/ui/components/shadcn/button";
+import { toast } from "@repo/ui/components/shadcn/sonner";
 import type { ViewForumPostDetailResponseType } from "@shared/types";
 
 import {
@@ -76,7 +77,17 @@ export function PostDetailView({
   const { data: likes } = useForumPostLikes(post.id, !!currentUserId);
   const { data: commentsData } = useForumComments(post.id, 1, 50);
 
-  const toggleLike = useTogglePostLike(post.id, currentUserId);
+  const { mutate: triggerPostLike } = useTogglePostLike(
+    post.id,
+    currentUserId,
+    {
+      onError: (error) => {
+        toast.error(
+          error instanceof Error ? error.message : t("genericError"),
+        );
+      },
+    },
+  );
   const deletePost = useDeletePost();
 
   const liked =
@@ -94,8 +105,8 @@ export function PostDetailView({
       router.push("/login");
       return;
     }
-    toggleLike.mutate();
-  }, [currentUserId, router, toggleLike]);
+    triggerPostLike();
+  }, [currentUserId, router, triggerPostLike]);
 
   const handleDeletePost = useCallback(() => {
     deletePost.mutate(post.id, {
@@ -259,7 +270,6 @@ export function PostDetailView({
                 variant="ghost"
                 size="sm"
                 onClick={handleToggleLike}
-                disabled={toggleLike.isPending}
                 className={
                   liked
                     ? "gap-1.5 px-3 text-red-500 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/20"

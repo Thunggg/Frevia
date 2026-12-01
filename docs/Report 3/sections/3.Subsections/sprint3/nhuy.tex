@@ -311,8 +311,8 @@ The actor selects View Notifications List.\newline
 
 \sublabel{Interface}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
-    \item Notification list with title, content, timestamp and unread indication.
-    \item Mark as Read, Mark All as Read and Delete controls.
+    \item Filter capsule tabs (\textbf{All}, \textbf{Unread}, \textbf{Read}) with item counters and \textbf{Select} toggle for multi-selection.
+    \item Notification cards with icon, title, content, relative timestamp, unread badge, click-anywhere-to-mark-read interaction, \textbf{Mark all read}, and single/batch \textbf{Delete} controls.
 \end{itemize}
 
 \sublabel{Data Processing Overview}
@@ -326,8 +326,8 @@ The actor selects View Notifications List.\newline
 \fnhead{Screen Layout (Mock-up Description)}
 \screenfigure[0.95]{image/screenshot/sprint3/nhuy/View Notification List.png}{View Notifications List interface}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
-    \item Notification list with title, content, timestamp and unread indication.
-    \item Mark as Read, Mark All as Read and Delete controls.
+    \item Filter capsule tabs (\textbf{All}, \textbf{Unread}, \textbf{Read}) alongside the \textbf{Select} multi-selection button and header \textbf{Mark all read} button.
+    \item Notification cards showing icon, title, message, timestamp, unread indicator, direct click-to-mark-read behavior, and row delete action.
 \end{itemize}
 
 \fnhead{Function Details}
@@ -388,7 +388,7 @@ Failure & Structured error without sensitive data; no successful UI state when t
 \subsubsection{Mark Notification as Read}
 
 \fnhead{Function Trigger}
-The actor selects Mark Notification as Read.\newline
+The actor clicks directly on an unread notification card on \texttt{/\allowbreak{}notifications} (or selects an item from the Header notification menu).\newline
 \textbf{Navigation path:} Home $\rightarrow$ \texttt{Header notification menu} or \texttt{/\allowbreak{}notifications.}
 
 \fnhead{Function Description}
@@ -400,12 +400,12 @@ The actor selects Mark Notification as Read.\newline
 \end{itemize}
 
 \sublabel{Purpose}
-\noindent Set isRead to true on one owned notification.
+\noindent Set isRead to true immediately on click (optimistic UI with automatic rollback on failure).
 
 \sublabel{Interface}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
-    \item Notification list with title, content, timestamp and unread indication.
-    \item Mark as Read, Mark All as Read and Delete controls.
+    \item Filter capsule tabs (\textbf{All}, \textbf{Unread}, \textbf{Read}) with item counters and \textbf{Select} toggle for multi-selection.
+    \item Notification cards with icon, title, content, relative timestamp, unread badge, click-anywhere-to-mark-read interaction, \textbf{Mark all read}, and single/batch \textbf{Delete} controls.
 \end{itemize}
 
 \sublabel{Data Processing Overview}
@@ -419,8 +419,8 @@ The actor selects Mark Notification as Read.\newline
 \fnhead{Screen Layout (Mock-up Description)}
 \screenfigure[0.95]{image/screenshot/sprint3/nhuy/Mark Notification as Read.png}{Mark Notification as Read interface}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
-    \item Notification list with title, content, timestamp and unread indication.
-    \item Mark as Read, Mark All as Read and Delete controls.
+    \item Clickable unread notification rows with blue left accent and \textbf{New} badge; clicking any unread card marks it read instantly.
+    \item Header \textbf{Mark all read} button and per-row \textbf{Delete} control.
 \end{itemize}
 
 \fnhead{Function Details}
@@ -446,11 +446,11 @@ Accepted input & notification id\\ \hline
 
 \sublabel{Normal Flow}
 \begin{enumerate}[leftmargin=1.8em,topsep=3pt,itemsep=2pt,parsep=0pt]
-    \item The actor opens Header notification menu; \texttt{/\allowbreak{}notifications} and selects Mark Notification as Read.
-    \item The application presents the current values or action confirmation; the actor supplies the required data and submits.
+    \item The actor opens the Header notification menu or \texttt{/\allowbreak{}notifications} and clicks directly on an unread notification card (or its \textbf{View details} link).
+    \item The frontend immediately updates the UI optimistically to mark the notification as read and dispatches \texttt{PATCH /\allowbreak{}notifications/\allowbreak{}:id/\allowbreak{}read}.
     \item The API checks authentication where required, authorization, resource existence and input validity.
-    \item Set isRead to true on one owned notification.
-    \item After the transaction succeeds, the screen displays the result and reloads affected data; a pending revision is labeled as awaiting review.
+    \item Set \texttt{isRead = true} on the owned notification in PostgreSQL.
+    \item Cache and unread badge sync cleanly; if the API request fails, the optimistic update is rolled back automatically.
 \end{enumerate}
 
 \sublabel{Abnormal Flow / Exception Handling}
@@ -497,8 +497,8 @@ The actor selects Mark All Notifications as Read.\newline
 
 \sublabel{Interface}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
-    \item Notification list with title, content, timestamp and unread indication.
-    \item Mark as Read, Mark All as Read and Delete controls.
+    \item Filter capsule tabs (\textbf{All}, \textbf{Unread}, \textbf{Read}) with item counters and \textbf{Select} toggle for multi-selection.
+    \item Notification cards with icon, title, content, relative timestamp, unread badge, click-anywhere-to-mark-read interaction, \textbf{Mark all read}, and single/batch \textbf{Delete} controls.
 \end{itemize}
 
 \sublabel{Data Processing Overview}
@@ -574,8 +574,8 @@ Failure & Structured error without sensitive data; no successful UI state when t
 \subsubsection{Delete Notification}
 
 \fnhead{Function Trigger}
-The actor selects Delete Notification.\newline
-\textbf{Navigation path:} Home $\rightarrow$ \texttt{Header notification menu} or \texttt{/\allowbreak{}notifications.}
+The actor clicks a notification's trash icon or uses batch selection (\textbf{Select} $\rightarrow$ \textbf{Delete (N)}) on \texttt{/\allowbreak{}notifications}.\newline
+\textbf{Navigation path:} Home $\rightarrow$ \texttt{/\allowbreak{}notifications.}
 
 \fnhead{Function Description}
 
@@ -586,12 +586,12 @@ The actor selects Delete Notification.\newline
 \end{itemize}
 
 \sublabel{Purpose}
-\noindent Set deletedAt on the owned notification and hide it from the list.
+\noindent Set deletedAt on one or multiple selected owned notifications and hide them from the list.
 
 \sublabel{Interface}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
-    \item Notification list with title, content, timestamp and unread indication.
-    \item Mark as Read, Mark All as Read and Delete controls.
+    \item Filter capsule tabs (\textbf{All}, \textbf{Unread}, \textbf{Read}) with item counters and \textbf{Select} toggle for multi-selection.
+    \item Notification cards with icon, title, content, relative timestamp, unread badge, click-anywhere-to-mark-read interaction, \textbf{Mark all read}, and single/batch \textbf{Delete} controls.
 \end{itemize}
 
 \sublabel{Data Processing Overview}
@@ -605,8 +605,8 @@ The actor selects Delete Notification.\newline
 \fnhead{Screen Layout (Mock-up Description)}
 \screenfigure[0.95]{image/screenshot/sprint3/nhuy/Delete Notification.png}{Delete Notification interface}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
-    \item Notification list with title, content, timestamp and unread indication.
-    \item Mark as Read, Mark All as Read and Delete controls.
+    \item Notification list supporting both per-row deletion and batch multi-select mode (\textbf{Select}, row checkboxes, \textbf{Select all}, \textbf{Delete (N)} confirmation dialog).
+    \item Click-to-mark-read notification cards, filter tabs, and \textbf{Mark all read} control.
 \end{itemize}
 
 \fnhead{Function Details}
@@ -632,11 +632,11 @@ Identifier & Positive resource ID from the route; ownership is checked by the AP
 
 \sublabel{Normal Flow}
 \begin{enumerate}[leftmargin=1.8em,topsep=3pt,itemsep=2pt,parsep=0pt]
-    \item The actor opens Header notification menu; \texttt{/\allowbreak{}notifications} and selects Delete Notification.
-    \item The application presents the current values or action confirmation; the actor supplies the required data and submits.
-    \item The API checks authentication where required, authorization, resource existence and input validity.
-    \item Set deletedAt on the owned notification and hide it from the list.
-    \item After the transaction succeeds, the screen displays the result and reloads affected data; a pending revision is labeled as awaiting review.
+    \item The actor opens \texttt{/\allowbreak{}notifications} and either clicks the trash icon on one notification, or clicks \textbf{Select}, checks items (or \textbf{Select all}), and clicks \textbf{Delete (N)}.
+    \item For batch deletion, the application opens a confirmation dialog (\textit{Delete selected notifications?}); the actor confirms.
+    \item The API checks authentication where required, authorization, resource existence and input validity via \texttt{DELETE /\allowbreak{}notifications/\allowbreak{}:id} (batched for multiple selections).
+    \item Set \texttt{deletedAt} on each owned notification and hide them from the list.
+    \item After completion, the screen updates the list and unread badge and shows a confirmation toast.
 \end{enumerate}
 
 \sublabel{Abnormal Flow / Exception Handling}

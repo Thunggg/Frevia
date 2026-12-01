@@ -184,10 +184,10 @@ The Authentication and Session Management module delivers defense-in-depth secur
 
 \paragraph{Step-by-Step User Instructions:}
 \begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
-  \item Navigate to \texttt{/sessions} from the user account menu.
-  \item \rbadge{1} \textbf{Search Sessions by Device or IP (\textit{Search}):} Type a browser, device string, or IP address and click \textbf{Search} to filter listed records.
-  \item \rbadge{2} \textbf{Inspect Active Session Records (\textit{Sessions table}):} Review session attributes across columns: \textit{Device}, \textit{IP address}, \textit{Status} (\textbf{Active} and \textbf{Current} badge for the active browser), \textit{Created}, and \textit{Expires}.
-  \item \rbadge{3} \textbf{View Session Detail or Revoke (\textit{Actions column}):} Click the eye icon to inspect full device metadata (\texttt{UC-18.02}), or click the red shield icon to terminate a remote session (\texttt{UC-18.03}).
+  \item Navigate to \texttt{/sessions} from the user account menu. The modernized header displays the \textbf{My Sessions} title with an active session count badge.
+  \item \rbadge{1} \textbf{Search Sessions by Device or IP (\textit{Search}):} Type a browser, device string, or IP address into the search input (clearable via the inline \textbf{X} icon) and click the blue \textbf{Search} button to filter listed records.
+  \item \rbadge{2} \textbf{Inspect Active Session Records (\textit{Sessions table}):} Review session attributes across columns: \textit{Device} (with a device icon badge and a blue \textbf{Current} pill for the active browser), \textit{IP address} (formatted in a monospace chip), \textit{Status} (blue \textbf{Active} status pill with dot indicator), \textit{Created}, and \textit{Expires}.
+  \item \rbadge{3} \textbf{View Session Detail, Single Revoke, or Batch Selection (\textit{Actions / Select}):} Click the eye icon to inspect full device metadata (\texttt{UC-18.02}), click the shield-off icon to revoke a remote session (\texttt{UC-18.03} -- disabled on the \textbf{Current} session so you cannot accidentally lock yourself out), or click \textbf{Select} on the toolbar when revocable remote sessions exist to choose multiple devices for batch revocation.
 \end{enumerate}
 
 \begin{figure}[H]
@@ -214,19 +214,20 @@ The Authentication and Session Management module delivers defense-in-depth secur
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.86\textwidth]{images/auth/m02_06_revoke_session.png}
-  \caption{Confirmation modal dialog for revoking a remote session at \texttt{/sessions}}
+  \caption{Confirmation modal dialog for revoking single or multiple remote sessions at \texttt{/sessions}}
 \end{figure}
 
 \paragraph{Step-by-Step User Instructions:}
 \begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
-  \item In the session table, locate the target remote device row and click its red revoke icon.
-  \item \rbadge{1} \textbf{Review Revocation Prompt (\textit{Revoke this session?}):} An \texttt{AlertDialog} appears warning that the targeted device will be signed out and must log in again to continue.
-  \item \rbadge{2} \textbf{Confirm Revocation Action (\textit{Revoke}):} Click the red \textbf{Revoke} button to terminate the remote session immediately (or click \textbf{Cancel} to dismiss).
+  \item \textbf{Option A -- Single Session Revocation:} In the session table, locate a non-current remote device row and click its shield-off revoke icon (note: the revoke action on the \textbf{Current} session row is disabled to protect your active sign-in; use \textbf{Logout} in \texttt{M2.07} instead).
+  \item \textbf{Option B -- Multi-Session Batch Revocation:} Click \textbf{Select} in the toolbar to display row checkboxes (the \textbf{Current} session checkbox remains disabled), check individual remote devices or click \textbf{Select all} to select every revocable session, then click the red \textbf{Revoke (N)} button (or \textbf{Cancel} to exit selection mode).
+  \item \rbadge{1} \textbf{Review Revocation Prompt (\textit{Revoke this session? / Revoke selected sessions?}):} An \texttt{AlertDialog} appears warning that the targeted device (or all selected devices) will be signed out right away and must log in again to continue.
+  \item \rbadge{2} \textbf{Confirm Revocation Action (\textit{Revoke}):} Click the red \textbf{Revoke} button to terminate the selected session(s) immediately (or click \textbf{Cancel} to dismiss).
 \end{enumerate}
 
 \paragraph{Expected Output \& Exception Handling:}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-  \item \textbf{What Happens Next:} The backend invalidates the corresponding \texttt{Session} record in PostgreSQL so subsequent requests using the revoked token pair are rejected, redirecting the targeted device to \texttt{/login}. A green toast confirms: \textit{"Session revoked successfully"}.
+  \item \textbf{What Happens Next:} The backend deletes each targeted \texttt{Session} record in PostgreSQL and emits a real-time force-logout signal over WebSocket so subsequent requests on those devices are rejected and redirected to \texttt{/login}. A toast notification confirms completion (\textit{"Session revoked successfully"} for a single session, or \textit{"N sessions revoked."} for batch revocation).
 \end{itemize}
 
 % -----------------------------------------------------------------------------

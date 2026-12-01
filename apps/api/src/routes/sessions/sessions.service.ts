@@ -8,6 +8,7 @@ import {
   SessionListResponseType,
 } from '@shared/types';
 import {
+  CannotRevokeCurrentSessionException,
   FailedToLoadSessionDetailException,
   FailedToLoadSessionsException,
   FailedToRevokeSessionException,
@@ -79,6 +80,10 @@ export class SessionsService {
     userId: number,
     currentSessionId?: number,
   ): Promise<RevokeSessionResponseType> {
+    if (currentSessionId != null && currentSessionId === id) {
+      throw CannotRevokeCurrentSessionException();
+    }
+
     try {
       // BR-01/BR-05: chỉ xóa session thuộc userId
       // BR-02: chỉ xóa khi còn active (chưa hết hạn)
@@ -91,16 +96,13 @@ export class SessionsService {
         'Phiên đăng nhập này đã bị thu hồi từ một thiết bị khác.',
       );
 
-      // BR-04: nếu revoke đúng session đang dùng → client sẽ logout
-      const loggedOut = currentSessionId != null && currentSessionId === id;
-
       this.logger.log(
-        `Session revoked: id=${id}, userId=${userId}, loggedOut=${loggedOut}`,
+        `Session revoked: id=${id}, userId=${userId}, loggedOut=false`,
       );
 
       return {
         message: ManageSessionMessage.SESSION_REVOKED,
-        loggedOut,
+        loggedOut: false,
       };
     } catch (error) {
       if (error instanceof PrismaClientKnownRequestError) {

@@ -9,8 +9,8 @@ import {
   AlertTriangle,
   Bell,
   Briefcase,
-  Check,
   CheckCheck,
+  CheckCircle,
   ChevronRight,
   Clock,
   DollarSign,
@@ -30,11 +30,23 @@ import { Header, type UserRole } from "@/components/header";
 import { useNotificationText } from "@/hooks/use-notification-text";
 import {
   useDeleteNotification,
+  useDeleteNotifications,
   useMarkAllNotificationsRead,
   useMarkNotificationRead,
   useNotifications,
 } from "@/hooks/use-notifications";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@repo/ui/components/shadcn/alert-dialog";
 import { Button } from "@repo/ui/components/shadcn/button";
+import { Checkbox } from "@repo/ui/components/shadcn/checkbox";
 import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
 
 function notificationHref(data: unknown): string | null {
@@ -86,6 +98,8 @@ function getNotificationIcon(type?: string) {
   }
 }
 
+import { NotificationSkeletonList } from "@/components/skeletons/shared-feature-skeletons";
+
 type TabType = "ALL" | "UNREAD" | "READ";
 
 export type NotificationsClientProps = {
@@ -93,33 +107,6 @@ export type NotificationsClientProps = {
   embedded?: boolean;
   basePath?: string;
 };
-
-function NotificationSkeletonList() {
-  return (
-    <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-xs divide-y divide-border/70">
-      {Array.from({ length: 5 }).map((_, index) => (
-        <div
-          key={index}
-          className="flex items-start gap-4 px-5 py-4 sm:px-6 sm:py-5"
-        >
-          <div className="size-10 shrink-0 animate-pulse rounded-xl bg-muted" />
-          <div className="min-w-0 flex-1 space-y-2.5">
-            <div className="flex items-center gap-2">
-              <div className="h-4 w-48 animate-pulse rounded-md bg-muted" />
-              <div className="h-4 w-10 animate-pulse rounded-full bg-muted" />
-            </div>
-            <div className="h-3.5 w-full max-w-lg animate-pulse rounded-md bg-muted" />
-            <div className="h-3 w-28 animate-pulse rounded-md bg-muted" />
-          </div>
-          <div className="flex shrink-0 items-center gap-1">
-            <div className="size-8 animate-pulse rounded-xl bg-muted" />
-            <div className="size-8 animate-pulse rounded-xl bg-muted" />
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
 
 export function NotificationsClient({
   headerRole = "FREELANCER",
@@ -169,7 +156,11 @@ export function NotificationsClient({
   const markRead = useMarkNotificationRead();
   const markAllRead = useMarkAllNotificationsRead();
   const deleteNotification = useDeleteNotification();
+  const deleteNotifications = useDeleteNotifications();
   const [activeTab, setActiveTab] = useState<TabType>("ALL");
+  const [isSelecting, setIsSelecting] = useState(false);
+  const [selectedIds, setSelectedIds] = useState<number[]>([]);
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
 
   const unreadCount = notifications.filter((item) => !item.isRead).length;
   const readCount = notifications.length - unreadCount;
@@ -179,6 +170,59 @@ export function NotificationsClient({
     if (activeTab === "READ") return item.isRead;
     return true;
   });
+
+  const visibleIds = filteredNotifications.map((item) => item.id);
+  const selectedVisibleIds = visibleIds.filter((id) =>
+    selectedIds.includes(id),
+  );
+  const allVisibleSelected =
+    visibleIds.length > 0 && selectedVisibleIds.length === visibleIds.length;
+  const someVisibleSelected =
+    selectedVisibleIds.length > 0 && !allVisibleSelected;
+
+  const exitSelectionMode = () => {
+    setIsSelecting(false);
+    setSelectedIds([]);
+    setConfirmDeleteOpen(false);
+  };
+
+  const toggleSelectId = (id: number) => {
+    setSelectedIds((current) =>
+      current.includes(id)
+        ? current.filter((item) => item !== id)
+        : [...current, id],
+    );
+  };
+
+  const toggleSelectAll = () => {
+    if (allVisibleSelected) {
+      setSelectedIds((current) =>
+        current.filter((id) => !visibleIds.includes(id)),
+      );
+      return;
+    }
+    setSelectedIds((current) => Array.from(new Set([...current, ...visibleIds])));
+  };
+
+  const handleBulkDelete = () => {
+    if (selectedVisibleIds.length === 0) return;
+    deleteNotifications.mutate(selectedVisibleIds, {
+      onSuccess: ({ deletedCount, failedCount }) => {
+        if (failedCount > 0) {
+          toastError({ message: t("deleteFailed") });
+        } else {
+          toastSuccess({
+            message: t("deletedMany", { count: deletedCount }),
+          });
+        }
+        exitSelectionMode();
+      },
+      onError: () => {
+        toastError({ message: t("deleteFailed") });
+        setConfirmDeleteOpen(false);
+      },
+    });
+  };
 
   if (!canViewNotifications) {
     const deniedContent = (
@@ -265,7 +309,7 @@ export function NotificationsClient({
 
       {/* Main Inbox Body */}
       <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-        {/* Capsule Filter Bar */}
+        {/* Capsule Filter Bar & Selection Toolbar */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <div className="inline-flex max-w-full flex-wrap items-center gap-1 rounded-full border border-border/60 bg-[#F1F0F5] p-1 dark:bg-zinc-900">
             {(
@@ -301,6 +345,77 @@ export function NotificationsClient({
               );
             })}
           </div>
+
+          {canDeleteNotification &&
+          !isLoading &&
+          filteredNotifications.length > 0 ? (
+            isSelecting ? (
+              <div className="flex flex-wrap items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 shadow-xs">
+                <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-foreground select-none sm:text-sm">
+                  <Checkbox
+                    checked={
+                      allVisibleSelected
+                        ? true
+                        : someVisibleSelected
+                          ? "indeterminate"
+                          : false
+                    }
+                    onCheckedChange={toggleSelectAll}
+                  />
+                  <span>
+                    {allVisibleSelected ? t("deselectAll") : t("selectAll")}
+                  </span>
+                </label>
+
+                <span className="text-xs text-muted-foreground">
+                  {t("selectedCount", { count: selectedVisibleIds.length })}
+                </span>
+
+                <Button
+                  type="button"
+                  variant="destructive"
+                  size="sm"
+                  disabled={
+                    selectedVisibleIds.length === 0 ||
+                    deleteNotifications.isPending
+                  }
+                  onClick={() => setConfirmDeleteOpen(true)}
+                  className="h-7 rounded-full px-3 text-xs font-semibold cursor-pointer"
+                >
+                  <Trash2 className="size-3.5" />
+                  <span>
+                    {t("deleteSelected", {
+                      count: selectedVisibleIds.length,
+                    })}
+                  </span>
+                </Button>
+
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  disabled={deleteNotifications.isPending}
+                  onClick={exitSelectionMode}
+                  className="h-7 rounded-full px-2.5 text-xs font-medium text-muted-foreground hover:text-foreground cursor-pointer"
+                >
+                  {tCommon("cancel")}
+                </Button>
+              </div>
+            ) : (
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => {
+                  setIsSelecting(true);
+                  setSelectedIds([]);
+                }}
+                className="h-9 shrink-0 rounded-full border-border bg-card px-4 text-xs font-semibold text-foreground shadow-xs transition-all hover:border-[#0069D3]/40 hover:bg-[#0069D3]/5 hover:text-[#0069D3] active:scale-[0.98] dark:hover:text-blue-300 sm:text-sm cursor-pointer"
+              >
+                <CheckCircle className="size-4 text-[#0069D3] dark:text-blue-400" />
+                <span>{t("selectMode")}</span>
+              </Button>
+            )
+          ) : null}
         </div>
 
         {/* Feed States */}
@@ -358,11 +473,12 @@ export function NotificationsClient({
                     notification,
                     t("fallbackTitle"),
                   );
-                  const isRowMarkingRead =
-                    markRead.isPending && markRead.variables === notification.id;
                   const isRowDeleting =
                     deleteNotification.isPending &&
                     deleteNotification.variables === notification.id;
+                  const isSelected = selectedIds.includes(notification.id);
+                  const canClickRow =
+                    isSelecting || (isUnread && canMarkRead);
 
                   return (
                     <motion.div
@@ -374,12 +490,40 @@ export function NotificationsClient({
                         duration: 0.18,
                         delay: Math.min(index * 0.02, 0.16),
                       }}
+                      onClick={() => {
+                        if (isSelecting) {
+                          toggleSelectId(notification.id);
+                          return;
+                        }
+                        if (isUnread && canMarkRead) {
+                          markRead.mutate(notification.id);
+                        }
+                      }}
                       className={`group relative flex items-start gap-4 border-l-[3px] px-4 py-4 transition-colors sm:px-6 sm:py-5 ${
-                        isUnread
-                          ? "border-l-[#0069D3] bg-[#0069D3]/[0.03] hover:bg-[#0069D3]/[0.06] dark:bg-[#0069D3]/[0.08] dark:hover:bg-[#0069D3]/[0.12]"
-                          : "border-l-transparent bg-card hover:bg-muted/40"
+                        canClickRow ? "cursor-pointer" : ""
+                      } ${
+                        isSelected
+                          ? "border-l-[#0069D3] bg-[#0069D3]/[0.07] hover:bg-[#0069D3]/[0.1] dark:bg-[#0069D3]/[0.16]"
+                          : isUnread
+                            ? "border-l-[#0069D3] bg-[#0069D3]/[0.03] hover:bg-[#0069D3]/[0.06] dark:bg-[#0069D3]/[0.08] dark:hover:bg-[#0069D3]/[0.12]"
+                            : "border-l-transparent bg-card hover:bg-muted/40"
                       }`}
                     >
+                      {isSelecting ? (
+                        <div
+                          className="flex shrink-0 items-center pt-2.5"
+                          onClick={(event) => event.stopPropagation()}
+                        >
+                          <Checkbox
+                            checked={isSelected}
+                            onCheckedChange={() =>
+                              toggleSelectId(notification.id)
+                            }
+                            aria-label={t("selectNotificationAria")}
+                          />
+                        </div>
+                      ) : null}
+
                       {/* Context Icon */}
                       <div
                         className={`flex size-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-150 group-hover:scale-[1.03] ${
@@ -436,7 +580,13 @@ export function NotificationsClient({
                           {href && (
                             <Link
                               href={href}
-                              onClick={() => {
+                              onClick={(event) => {
+                                event.stopPropagation();
+                                if (isSelecting) {
+                                  event.preventDefault();
+                                  toggleSelectId(notification.id);
+                                  return;
+                                }
                                 if (isUnread && canMarkRead) {
                                   markRead.mutate(notification.id);
                                 }
@@ -451,26 +601,8 @@ export function NotificationsClient({
                       </div>
 
                       {/* Actions */}
-                      <div className="flex shrink-0 items-center gap-1 self-start">
-                        {isUnread && canMarkRead && (
-                          <Button
-                            type="button"
-                            variant="ghost"
-                            size="icon"
-                            title={t("markAsRead")}
-                            aria-label={t("markReadAria")}
-                            disabled={isRowMarkingRead}
-                            onClick={() => markRead.mutate(notification.id)}
-                            className="size-8 rounded-xl text-muted-foreground transition-all hover:bg-[#0069D3]/10 hover:text-[#0069D3] active:scale-[0.98] dark:hover:text-blue-300 cursor-pointer"
-                          >
-                            {isRowMarkingRead ? (
-                              <Loader2 className="size-4 animate-spin" />
-                            ) : (
-                              <Check className="size-4" />
-                            )}
-                          </Button>
-                        )}
-                        {canDeleteNotification && (
+                      {!isSelecting && canDeleteNotification ? (
+                        <div className="flex shrink-0 items-center gap-1 self-start">
                           <Button
                             type="button"
                             variant="ghost"
@@ -478,7 +610,8 @@ export function NotificationsClient({
                             title={t("delete")}
                             aria-label={t("deleteAria")}
                             disabled={isRowDeleting}
-                            onClick={() =>
+                            onClick={(event) => {
+                              event.stopPropagation();
                               deleteNotification.mutate(notification.id, {
                                 onSuccess: () =>
                                   toastSuccess({ message: t("deleted") }),
@@ -486,8 +619,8 @@ export function NotificationsClient({
                                   toastError({
                                     message: t("deleteFailed"),
                                   }),
-                              })
-                            }
+                              });
+                            }}
                             className="size-8 rounded-xl text-muted-foreground transition-all hover:bg-destructive/10 hover:text-destructive active:scale-[0.98] cursor-pointer"
                           >
                             {isRowDeleting ? (
@@ -496,8 +629,8 @@ export function NotificationsClient({
                               <Trash2 className="size-4" />
                             )}
                           </Button>
-                        )}
-                      </div>
+                        </div>
+                      ) : null}
                     </motion.div>
                   );
                 })}
@@ -506,6 +639,48 @@ export function NotificationsClient({
           </MotionConfig>
         )}
       </div>
+
+      <AlertDialog
+        open={confirmDeleteOpen}
+        onOpenChange={(open) => {
+          if (!deleteNotifications.isPending) {
+            setConfirmDeleteOpen(open);
+          }
+        }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t("deleteSelectedTitle")}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {t("deleteSelectedDescription", {
+                count: selectedVisibleIds.length,
+              })}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={deleteNotifications.isPending}>
+              {tCommon("cancel")}
+            </AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-white hover:bg-destructive/90"
+              disabled={deleteNotifications.isPending}
+              onClick={(event) => {
+                event.preventDefault();
+                handleBulkDelete();
+              }}
+            >
+              {deleteNotifications.isPending ? (
+                <Loader2 className="size-4 animate-spin" />
+              ) : (
+                <Trash2 className="size-4" />
+              )}
+              <span>
+                {t("deleteSelected", { count: selectedVisibleIds.length })}
+              </span>
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 

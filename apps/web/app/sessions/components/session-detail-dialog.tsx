@@ -73,9 +73,18 @@ export function SessionDetailDialog({
               </span>
               <div className="flex items-center gap-2">
                 {session.isCurrent && (
-                  <Badge variant="default">{t("current")}</Badge>
+                  <Badge className="rounded-full border-transparent bg-[#0069D3] text-white hover:bg-[#0069D3]">
+                    {t("current")}
+                  </Badge>
                 )}
-                <Badge variant={expired ? "destructive" : "secondary"}>
+                <Badge
+                  variant={expired ? "destructive" : "secondary"}
+                  className={
+                    expired
+                      ? "rounded-full"
+                      : "rounded-full border-transparent bg-[#0069D3]/10 text-[#0069D3] dark:bg-[#0069D3]/20 dark:text-blue-300"
+                  }
+                >
                   {expired ? t("expired") : t("active")}
                 </Badge>
               </div>
@@ -145,6 +154,7 @@ export function ViewSessionButton({
       size="icon"
       aria-label={t("viewAria", { id: sessionId })}
       onClick={() => onView(sessionId)}
+      className="size-8 rounded-xl text-muted-foreground transition-colors hover:bg-[#0069D3]/10 hover:text-[#0069D3] dark:hover:text-blue-300 cursor-pointer"
     >
       <Eye className="size-4" />
     </Button>

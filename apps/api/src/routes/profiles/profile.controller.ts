@@ -47,8 +47,14 @@ export class ProfileController {
   @Get(':id')
   @IsPublic()
   @ZodSerializerDto(FreelancerProfileDetailDto)
-  async viewProfile(@Param('id', ParseIntPipe) id: number) {
-    return this.profileService.viewProfile(id);
+  async viewProfile(
+    @Param('id', ParseIntPipe) id: number,
+    @Query('by') by?: string,
+  ) {
+    return this.profileService.viewProfile(
+      id,
+      by === 'user' ? 'user' : undefined,
+    );
   }
 
   @Put(':id')

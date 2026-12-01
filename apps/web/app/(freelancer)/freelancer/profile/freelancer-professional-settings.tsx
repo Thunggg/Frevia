@@ -1,14 +1,12 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import {
   Award,
   BriefcaseBusiness,
   Download,
   ExternalLink,
-  Eye,
   FileText,
   Loader2,
   Pencil,
@@ -20,6 +18,7 @@ import {
 } from "@/components/icons";
 import { Save } from "lucide-react";
 
+import { FreelancerProfessionalSkeleton } from "@/components/profile/profile-skeletons";
 import { profileApiRequest } from "@/apiRequests/profile";
 import { profileRevisionApiRequest } from "@/apiRequests/profile-revision";
 import { useActionPermission } from "@/hooks/use-action-permission";
@@ -531,12 +530,7 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
   };
 
   if (isLoading) {
-    return (
-      <div className="flex flex-col items-center justify-center py-20 text-muted-foreground">
-        <Loader2 className="size-8 animate-spin text-[#0069D3]" />
-        <p className="mt-3 text-sm">{t("loadingProfile")}</p>
-      </div>
-    );
+    return <FreelancerProfessionalSkeleton label={t("loadingProfile")} />;
   }
 
   if (loadError || !profile) {
@@ -573,21 +567,6 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
             <p className="mt-1 text-xs text-muted-foreground">
               {t("professionalInfoHint")}
             </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5">
-            <Button
-              variant="default"
-              size="sm"
-              asChild
-              className="bg-[#0069D3] text-white hover:bg-[#0058b3]"
-            >
-              <Link href={`/profiles/${profileId}`} target="_blank">
-                <Eye className="mr-1.5 size-4" />
-                {t("viewPublicProfile")}
-                <ExternalLink className="ml-1 size-3.5 opacity-70" />
-              </Link>
-            </Button>
           </div>
         </div>
 

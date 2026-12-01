@@ -5,6 +5,7 @@ import { canAccessAdminPortal } from "@/lib/admin-access";
 import type { UserRole } from "@/components/header";
 import { RoleName } from "@shared/types";
 import { MySessionsContent } from "./components/my-sessions-content";
+import { SessionsPageSkeleton } from "./components/sessions-skeleton";
 
 function resolveHeaderRole(
   roles: { name: string; isPrimary: boolean }[] | undefined,
@@ -31,7 +32,7 @@ export default async function SessionsPage() {
   }
 
   return (
-    <Suspense>
+    <Suspense fallback={<SessionsPageSkeleton />}>
       <MySessionsContent role={role} />
     </Suspense>
   );

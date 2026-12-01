@@ -8,8 +8,11 @@ import {
   ArrowDown,
   ArrowUp,
   ArrowUpDown,
+  CheckCircle,
+  Loader2,
   MonitorSmartphone,
   Search,
+  ShieldOff,
   X,
 } from "@/components/icons";
 
@@ -17,10 +20,22 @@ import { Footer } from "@/components/footer";
 import type { HeaderProps } from "@/components/header";
 import { Header } from "@/components/header";
 import { useActionPermission } from "@/hooks/use-action-permission";
-import { useSessions } from "@/hooks/use-session";
+import { useRevokeSessions, useSessions } from "@/hooks/use-session";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@repo/ui/components/shadcn/alert-dialog";
 import { Badge } from "@repo/ui/components/shadcn/badge";
 import { Button } from "@repo/ui/components/shadcn/button";
+import { Checkbox } from "@repo/ui/components/shadcn/checkbox";
 import { Input } from "@repo/ui/components/shadcn/input";
+import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
 import {
   Pagination,
   PaginationContent,
@@ -30,7 +45,6 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@repo/ui/components/shadcn/pagination";
-import { Skeleton } from "@repo/ui/components/shadcn/skeleton";
 import {
   Table,
   TableBody,
@@ -45,6 +59,7 @@ import {
   SessionDetailDialog,
   ViewSessionButton,
 } from "./session-detail-dialog";
+import { SessionsTableSkeleton } from "./sessions-skeleton";
 
 const PAGE_SIZE = 10;
 
@@ -132,7 +147,11 @@ export function MySessionsContent({
 
   const [searchInput, setSearchInput] = useState(searchParam);
   const [detailSessionId, setDetailSessionId] = useState<number | null>(null);
+  const [isSelecting, setIsSelecting] = useState(false);
+  const [selectedIds, setSelectedIds] = useState<number[]>([]);
+  const [confirmBulkRevokeOpen, setConfirmBulkRevokeOpen] = useState(false);
   const detailOpen = detailSessionId !== null;
+  const revokeSessions = useRevokeSessions();
 
   useEffect(() => {
     setSearchInput(searchParam);
@@ -170,6 +189,67 @@ export function MySessionsContent({
   const sessions = (data?.sessions ?? []).filter(
     (session) => !isExpired(session.expiresAt),
   );
+  const revocableIds = sessions
+    .filter((session) => !session.isCurrent && !isExpired(session.expiresAt))
+    .map((session) => session.id);
+  const selectedRevocableIds = revocableIds.filter((id) =>
+    selectedIds.includes(id),
+  );
+  const allRevocableSelected =
+    revocableIds.length > 0 &&
+    selectedRevocableIds.length === revocableIds.length;
+  const someRevocableSelected =
+    selectedRevocableIds.length > 0 && !allRevocableSelected;
+
+  const exitSelectionMode = () => {
+    setIsSelecting(false);
+    setSelectedIds([]);
+    setConfirmBulkRevokeOpen(false);
+  };
+
+  const toggleSelectId = (id: number) => {
+    if (!revocableIds.includes(id)) return;
+    setSelectedIds((current) =>
+      current.includes(id)
+        ? current.filter((item) => item !== id)
+        : [...current, id],
+    );
+  };
+
+  const toggleSelectAll = () => {
+    if (allRevocableSelected) {
+      setSelectedIds((current) =>
+        current.filter((id) => !revocableIds.includes(id)),
+      );
+      return;
+    }
+    setSelectedIds((current) =>
+      Array.from(new Set([...current, ...revocableIds])),
+    );
+  };
+
+  const handleBulkRevoke = () => {
+    if (selectedRevocableIds.length === 0) return;
+    revokeSessions.mutate(selectedRevocableIds, {
+      onSuccess: ({ revokedCount, failedCount, revokedIds }) => {
+        if (detailSessionId !== null && revokedIds.includes(detailSessionId)) {
+          setDetailSessionId(null);
+        }
+        if (failedCount > 0) {
+          toastError({ message: t("revokeFailed") });
+        } else {
+          toastSuccess({
+            message: t("revokedMany", { count: revokedCount }),
+          });
+        }
+        exitSelectionMode();
+      },
+      onError: () => {
+        toastError({ message: t("revokeFailed") });
+        setConfirmBulkRevokeOpen(false);
+      },
+    });
+  };
   const pagination = data?.pagination ?? {
     page: 1,
     limit: PAGE_SIZE,
@@ -229,108 +309,137 @@ export function MySessionsContent({
   };
 
   const searchForm = (
-    <form
-      className="mb-6 flex max-w-md gap-2"
-      onSubmit={(event) => {
-        event.preventDefault();
-        applySearch();
-      }}
-    >
-      <div className="relative flex-1">
-        <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-        <Input
-          value={searchInput}
-          onChange={(event) => setSearchInput(event.target.value)}
-          placeholder={t("searchPlaceholder")}
-          className={embedded ? "h-10 pl-9" : "h-11 pl-9"}
-        />
-      </div>
-      {searchParam ? (
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          className={embedded ? "h-10 w-10" : "h-11 w-11"}
-          onClick={() => {
-            setSearchInput("");
-            updateParams({ search: null, page: "1" });
-          }}
-          aria-label={t("clearSearch")}
-        >
-          <X className="size-4" />
-        </Button>
-      ) : null}
-      <Button
-        type="submit"
-        className={
-          embedded
-            ? "h-10 bg-[#4fae2e] text-white hover:bg-[#459928]"
-            : "h-11 bg-[#4fae2e] text-white hover:bg-[#459928]"
-        }
+    <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+      <form
+        className="flex w-full max-w-md items-center gap-2"
+        onSubmit={(event) => {
+          event.preventDefault();
+          applySearch();
+        }}
       >
-        {t("search")}
-      </Button>
-    </form>
+        <div className="relative flex-1">
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            value={searchInput}
+            onChange={(event) => setSearchInput(event.target.value)}
+            placeholder={t("searchPlaceholder")}
+            className="h-10 rounded-xl border-border bg-card pl-10 pr-9 shadow-xs focus-visible:border-[#0069D3] focus-visible:ring-[#0069D3]/20"
+          />
+          {searchInput ? (
+            <button
+              type="button"
+              onClick={() => {
+                setSearchInput("");
+                if (searchParam) {
+                  updateParams({ search: null, page: "1" });
+                }
+              }}
+              aria-label={t("clearSearch")}
+              className="absolute right-2.5 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground cursor-pointer"
+            >
+              <X className="size-3.5" />
+            </button>
+          ) : null}
+        </div>
+        <Button
+          type="submit"
+          className="h-10 shrink-0 rounded-full bg-[#0069D3] px-5 text-xs font-semibold text-white shadow-xs transition-all hover:bg-[#005bb8] active:scale-[0.98] sm:text-sm cursor-pointer"
+        >
+          {t("search")}
+        </Button>
+      </form>
+
+      {canRevokeSession && !isLoading && revocableIds.length > 0 ? (
+        isSelecting ? (
+          <div className="flex flex-wrap items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 shadow-xs">
+            <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-foreground select-none sm:text-sm">
+              <Checkbox
+                checked={
+                  allRevocableSelected
+                    ? true
+                    : someRevocableSelected
+                      ? "indeterminate"
+                      : false
+                }
+                onCheckedChange={toggleSelectAll}
+              />
+              <span>
+                {allRevocableSelected ? t("deselectAll") : t("selectAll")}
+              </span>
+            </label>
+
+            <span className="text-xs text-muted-foreground">
+              {t("selectedCount", { count: selectedRevocableIds.length })}
+            </span>
+
+            <Button
+              type="button"
+              variant="destructive"
+              size="sm"
+              disabled={
+                selectedRevocableIds.length === 0 || revokeSessions.isPending
+              }
+              onClick={() => setConfirmBulkRevokeOpen(true)}
+              className="h-7 rounded-full px-3 text-xs font-semibold cursor-pointer"
+            >
+              <ShieldOff className="size-3.5" />
+              <span>
+                {t("revokeSelected", { count: selectedRevocableIds.length })}
+              </span>
+            </Button>
+
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              disabled={revokeSessions.isPending}
+              onClick={exitSelectionMode}
+              className="h-7 rounded-full px-2.5 text-xs font-medium text-muted-foreground hover:text-foreground cursor-pointer"
+            >
+              {tCommon("cancel")}
+            </Button>
+          </div>
+        ) : (
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => {
+              setIsSelecting(true);
+              setSelectedIds([]);
+            }}
+            className="h-9 shrink-0 rounded-full border-border bg-card px-4 text-xs font-semibold text-foreground shadow-xs transition-all hover:border-[#0069D3]/40 hover:bg-[#0069D3]/5 hover:text-[#0069D3] active:scale-[0.98] dark:hover:text-blue-300 sm:text-sm cursor-pointer"
+          >
+            <CheckCircle className="size-4 text-[#0069D3] dark:text-blue-400" />
+            <span>{t("selectMode")}</span>
+          </Button>
+        )
+      ) : null}
+    </div>
   );
 
   const sessionListContent =
     !isPermissionLoading && !canViewSessions ? (
-    <div className="rounded-xl border border-border bg-card p-12 text-center text-muted-foreground shadow-sm">
-      <MonitorSmartphone className="mx-auto size-10 text-muted-foreground/60 mb-3" />
-      <p className="font-medium text-base text-foreground">
+    <div className="rounded-2xl border border-border bg-card px-6 py-14 text-center shadow-xs">
+      <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
+        <MonitorSmartphone className="size-6" />
+      </div>
+      <p className="text-base font-semibold text-foreground">
         {t("noPermissionTitle")}
       </p>
-      <p className="text-sm mt-1 text-muted-foreground">
+      <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">
         {t("noPermissionDescription")}
       </p>
     </div>
   ) : (
     <>
       {isError ? (
-        <p className="py-12 text-center text-sm text-muted-foreground">
-          {t("loadFailed")}
-        </p>
-      ) : isLoading ? (
-        <div className="overflow-hidden rounded-xl border border-border">
-          <Table>
-            <TableHeader>
-              <TableRow className="hover:bg-transparent">
-                <TableHead>{t("colDevice")}</TableHead>
-                <TableHead>{t("colIp")}</TableHead>
-                <TableHead>{t("colStatus")}</TableHead>
-                <TableHead>{t("colCreated")}</TableHead>
-                <TableHead>{t("colExpires")}</TableHead>
-                <TableHead className="w-28 text-right">
-                  {t("colActions")}
-                </TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {Array.from({ length: 5 }).map((_, index) => (
-                <TableRow key={index}>
-                  <TableCell>
-                    <Skeleton className="h-4 w-40" />
-                  </TableCell>
-                  <TableCell>
-                    <Skeleton className="h-4 w-24" />
-                  </TableCell>
-                  <TableCell>
-                    <Skeleton className="h-5 w-16" />
-                  </TableCell>
-                  <TableCell>
-                    <Skeleton className="h-4 w-32" />
-                  </TableCell>
-                  <TableCell>
-                    <Skeleton className="h-4 w-32" />
-                  </TableCell>
-                  <TableCell>
-                    <Skeleton className="ml-auto h-8 w-20" />
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+        <div className="rounded-2xl border border-destructive/25 bg-destructive/5 px-6 py-12 text-center">
+          <p className="text-sm font-medium text-destructive">
+            {t("loadFailed")}
+          </p>
         </div>
+      ) : isLoading ? (
+        <SessionsTableSkeleton />
       ) : (
         <div
           className={
@@ -338,21 +447,21 @@ export function MySessionsContent({
           }
         >
           {sessions.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-border px-6 py-16 text-center">
-              <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-[#eaf8df] text-[#4fae2e] dark:bg-[#4fae2e]/15">
-                <MonitorSmartphone className="size-7" />
+            <div className="rounded-2xl border border-dashed border-border bg-card/60 px-6 py-16 text-center">
+              <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-2xl bg-[#0069D3]/10 text-[#0069D3] dark:bg-[#0069D3]/20 dark:text-blue-300">
+                <MonitorSmartphone className="size-6" />
               </div>
-              <p className="text-lg font-medium text-foreground">
+              <p className="text-base font-semibold text-foreground">
                 {searchParam ? t("noMatchTitle") : t("emptyTitle")}
               </p>
-              <p className="mx-auto mt-2 max-w-sm text-sm text-muted-foreground">
+              <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
                 {searchParam
                   ? t("noMatchDescription")
                   : t("emptyDescription")}
               </p>
               {searchParam ? (
                 <Button
-                  className="mt-6 bg-[#4fae2e] text-white hover:bg-[#459928]"
+                  className="mt-5 h-9 rounded-full bg-[#0069D3] px-5 text-xs font-semibold text-white hover:bg-[#005bb8] active:scale-[0.98] sm:text-sm cursor-pointer"
                   onClick={() => updateParams({ search: null, page: "1" })}
                 >
                   {t("clearSearch")}
@@ -360,10 +469,29 @@ export function MySessionsContent({
               ) : null}
             </div>
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-border">
+            <div className="overflow-x-auto rounded-2xl border border-border bg-card shadow-xs">
               <Table>
                 <TableHeader>
-                  <TableRow className="bg-[#eaf8df]/40 hover:bg-[#eaf8df]/40 dark:bg-muted/40 dark:hover:bg-muted/40">
+                  <TableRow className="bg-muted/40 hover:bg-muted/40">
+                    {isSelecting ? (
+                      <TableHead className="w-11 pl-4">
+                        <Checkbox
+                          checked={
+                            allRevocableSelected
+                              ? true
+                              : someRevocableSelected
+                                ? "indeterminate"
+                                : false
+                          }
+                          onCheckedChange={toggleSelectAll}
+                          aria-label={
+                            allRevocableSelected
+                              ? t("deselectAll")
+                              : t("selectAll")
+                          }
+                        />
+                      </TableHead>
+                    ) : null}
                     <SortableHead column="id">
                       {t("colDevice")}
                     </SortableHead>
@@ -383,47 +511,107 @@ export function MySessionsContent({
                 <TableBody>
                   {sessions.map((session) => {
                     const expired = isExpired(session.expiresAt);
+                    const canSelectRow = !session.isCurrent && !expired;
+                    const isSelected =
+                      canSelectRow && selectedIds.includes(session.id);
+
                     return (
                       <TableRow
                         key={session.id}
-                        className="hover:bg-[#eaf8df]/35 dark:hover:bg-white/4"
+                        onClick={() => {
+                          if (isSelecting && canSelectRow) {
+                            toggleSelectId(session.id);
+                          }
+                        }}
+                        className={`${
+                          isSelecting && canSelectRow ? "cursor-pointer " : ""
+                        }${
+                          isSelected
+                            ? "bg-[#0069D3]/[0.07] hover:bg-[#0069D3]/[0.1] dark:bg-[#0069D3]/[0.16]"
+                            : session.isCurrent
+                              ? "bg-[#0069D3]/[0.03] hover:bg-[#0069D3]/[0.06] dark:bg-[#0069D3]/[0.08] dark:hover:bg-[#0069D3]/[0.12]"
+                              : "hover:bg-muted/40"
+                        }`}
                       >
-                        <TableCell className="min-w-48">
-                          <div className="flex flex-col gap-1.5">
-                            <span className="font-medium text-foreground">
-                              {session.deviceInfo || t("unknownDevice")}
-                            </span>
-                            {session.isCurrent ? (
-                              <Badge className="w-fit border-transparent bg-[#4fae2e] text-white hover:bg-[#4fae2e]">
-                                {t("current")}
-                              </Badge>
-                            ) : null}
+                        {isSelecting ? (
+                          <TableCell
+                            className="w-11 pl-4 py-4"
+                            onClick={(event) => event.stopPropagation()}
+                          >
+                            <Checkbox
+                              checked={isSelected}
+                              disabled={!canSelectRow}
+                              title={
+                                session.isCurrent
+                                  ? t("currentCannotRevoke")
+                                  : expired
+                                    ? t("expiredCannotRevoke")
+                                    : undefined
+                              }
+                              aria-label={
+                                session.isCurrent
+                                  ? t("currentCannotRevoke")
+                                  : t("selectSessionAria")
+                              }
+                              onCheckedChange={() =>
+                                toggleSelectId(session.id)
+                              }
+                            />
+                          </TableCell>
+                        ) : null}
+                        <TableCell className="min-w-52 py-4">
+                          <div className="flex items-center gap-3">
+                            <div
+                              className={`flex size-9 shrink-0 items-center justify-center rounded-xl ${
+                                session.isCurrent
+                                  ? "bg-[#0069D3]/10 text-[#0069D3] dark:bg-[#0069D3]/20 dark:text-blue-300"
+                                  : "bg-muted text-muted-foreground"
+                              }`}
+                            >
+                              <MonitorSmartphone className="size-4" />
+                            </div>
+                            <div className="min-w-0 space-y-1">
+                              <p className="truncate font-medium text-foreground max-w-[240px] sm:max-w-[320px]">
+                                {session.deviceInfo || t("unknownDevice")}
+                              </p>
+                              {session.isCurrent ? (
+                                <Badge className="h-5 w-fit rounded-full border-transparent bg-[#0069D3] px-2 text-[11px] font-semibold text-white hover:bg-[#0069D3]">
+                                  {t("current")}
+                                </Badge>
+                              ) : null}
+                            </div>
                           </div>
                         </TableCell>
-                        <TableCell className="font-mono text-xs text-muted-foreground whitespace-nowrap">
-                          {session.ipAddress || "—"}
+                        <TableCell className="whitespace-nowrap py-4">
+                          <span className="inline-flex rounded-md bg-muted/60 px-2 py-0.5 font-mono text-xs text-muted-foreground">
+                            {session.ipAddress || "—"}
+                          </span>
                         </TableCell>
-                        <TableCell>
+                        <TableCell className="py-4">
                           <Badge
-                            variant={
-                              expired ? "destructive" : "secondary"
-                            }
+                            variant={expired ? "destructive" : "secondary"}
                             className={
                               expired
-                                ? ""
-                                : "bg-[#eaf8df] text-[#4fae2e] dark:bg-[#4fae2e]/15"
+                                ? "rounded-full"
+                                : "inline-flex items-center gap-1.5 rounded-full border-transparent bg-[#0069D3]/10 px-2.5 py-0.5 text-xs font-semibold text-[#0069D3] dark:bg-[#0069D3]/20 dark:text-blue-300"
                             }
                           >
+                            {!expired ? (
+                              <span className="size-1.5 rounded-full bg-[#0069D3] dark:bg-blue-400" />
+                            ) : null}
                             {expired ? t("expired") : t("active")}
                           </Badge>
                         </TableCell>
-                        <TableCell className="text-sm text-muted-foreground whitespace-nowrap">
+                        <TableCell className="whitespace-nowrap py-4 text-sm text-muted-foreground">
                           {formatDate(session.createdAt)}
                         </TableCell>
-                        <TableCell className="text-sm text-muted-foreground whitespace-nowrap">
+                        <TableCell className="whitespace-nowrap py-4 text-sm text-muted-foreground">
                           {formatDate(session.expiresAt)}
                         </TableCell>
-                        <TableCell className="text-right">
+                        <TableCell
+                          className="py-4 text-right"
+                          onClick={(event) => event.stopPropagation()}
+                        >
                           <div className="inline-flex items-center justify-end gap-1">
                             {canViewSessionDetail && (
                               <ViewSessionButton
@@ -461,6 +649,52 @@ export function MySessionsContent({
               if (!open) setDetailSessionId(null);
             }}
           />
+
+          <AlertDialog
+            open={confirmBulkRevokeOpen}
+            onOpenChange={(open) => {
+              if (!revokeSessions.isPending) {
+                setConfirmBulkRevokeOpen(open);
+              }
+            }}
+          >
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>
+                  {t("revokeSelectedTitle")}
+                </AlertDialogTitle>
+                <AlertDialogDescription>
+                  {t("revokeSelectedDescription", {
+                    count: selectedRevocableIds.length,
+                  })}
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel disabled={revokeSessions.isPending}>
+                  {t("cancel")}
+                </AlertDialogCancel>
+                <AlertDialogAction
+                  className="bg-destructive text-white hover:bg-destructive/90"
+                  disabled={revokeSessions.isPending}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    handleBulkRevoke();
+                  }}
+                >
+                  {revokeSessions.isPending ? (
+                    <Loader2 className="size-4 animate-spin" />
+                  ) : (
+                    <ShieldOff className="size-4" />
+                  )}
+                  <span>
+                    {t("revokeSelected", {
+                      count: selectedRevocableIds.length,
+                    })}
+                  </span>
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
 
           {pagination.totalPages > 1 ? (
             <div className="mt-8 flex flex-col items-center justify-between gap-4 sm:flex-row">
@@ -546,14 +780,18 @@ export function MySessionsContent({
   if (embedded) {
     return (
       <div className="space-y-6">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight flex items-center gap-2">
-            <MonitorSmartphone className="h-8 w-8 text-[#4fae2e]" />
-            {t("title")}
-          </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {t("description")}
-          </p>
+        <div className="flex items-start gap-3">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#0069D3]/10 text-[#0069D3] dark:bg-[#0069D3]/20 dark:text-blue-400">
+            <MonitorSmartphone className="size-5" />
+          </div>
+          <div>
+            <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+              {t("title")}
+            </h1>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {t("description")}
+            </p>
+          </div>
         </div>
 
         {canViewSessions && searchForm}
@@ -567,27 +805,41 @@ export function MySessionsContent({
       <Header role={role ?? "GUEST"} />
 
       <main className="flex-1">
-        <section className="border-b border-[#4fae2e]/15 bg-[#eaf8df] dark:border-white/10 dark:bg-[#1a1c1a]">
-          <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
-            <nav className="text-sm text-foreground/60">
-              <Link href="/" className="transition-colors hover:text-[#4fae2e]">
+        <section className="border-b border-border bg-background">
+          <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+            <nav className="text-xs font-medium text-muted-foreground sm:text-sm">
+              <Link href="/" className="transition-colors hover:text-[#0069D3]">
                 {tCommon("home")}
               </Link>
-              <span className="mx-2 text-foreground/35">/</span>
-              <span className="font-medium text-foreground">
+              <span className="mx-2 text-border">/</span>
+              <span className="text-foreground">
                 {t("title")}
               </span>
             </nav>
-            <h1 className="mt-4 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-              {t("title")}
-            </h1>
-            <p className="mt-2 max-w-[42ch] text-base text-foreground/70 dark:text-foreground/75">
-              {t("description")}
-            </p>
+            <div className="mt-4 flex items-start gap-3.5">
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#0069D3]/10 text-[#0069D3] dark:bg-[#0069D3]/20 dark:text-blue-400">
+                <MonitorSmartphone className="size-5" />
+              </div>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                    {t("title")}
+                  </h1>
+                  {!isLoading && pagination.total > 0 ? (
+                    <span className="inline-flex items-center rounded-full bg-[#0069D3]/10 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-[#0069D3] dark:bg-[#0069D3]/20 dark:text-blue-300">
+                      {pagination.total}
+                    </span>
+                  ) : null}
+                </div>
+                <p className="mt-1 max-w-[65ch] text-sm text-muted-foreground">
+                  {t("description")}
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
           {canViewSessions && searchForm}
           {sessionListContent}
         </div>

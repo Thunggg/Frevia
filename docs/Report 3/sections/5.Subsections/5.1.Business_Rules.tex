@@ -342,7 +342,7 @@ BR-NH-CV-05 & Deleting a CV clears its metadata and triggers a search-index upda
     BR-SES-08 & Users can only revoke sessions belonging to their own user account. \\ \hline
     BR-SES-09 & Already-expired sessions (\texttt{expiresAt <= now}) cannot be revoked; attempting to do so returns HTTP 400 Bad Request (\texttt{SESSION\_ALREADY\_EXPIRED}). \\ \hline
     BR-SES-10 & Deletion of the session row immediately revokes the ability of the refresh token to issue new access tokens. \\ \hline
-    BR-SES-11 & If the user revokes their currently active session, the backend sets \texttt{loggedOut: true}, prompting the client application to terminate the current session and redirect to the sign-in screen. \\ \hline
+    BR-SES-11 & Users cannot revoke their currently active session via \texttt{DELETE /\allowbreak{}sessions/\allowbreak{}:id}; attempting to do so returns HTTP 400 Bad Request (\texttt{CANNOT\_REVOKE\_CURRENT\_SESSION}), and users must use \texttt{POST /\allowbreak{}auth/\allowbreak{}logout} instead. \\ \hline
     BR-FCAT-05 & Newly created categories start with an initial post count of 0. \\ \hline
     BR-FCAT-06 & Only Admin users can update forum categories. \\ \hline
     BR-FCAT-07 & Partial updates are supported; name and description can be updated independently or simultaneously. \\ \hline
