@@ -19,7 +19,6 @@ export type HeaderProps = {
 
 type NavLinkKey =
   | "findWork"
-  | "viewProfileFreelancer"
   | "forum"
   | "policy";
 

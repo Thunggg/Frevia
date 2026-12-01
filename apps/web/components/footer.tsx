@@ -97,14 +97,6 @@ export function Footer({ variant = "default" }: FooterProps) {
                 </li>
                 <li>
                   <Link
-                    href="/profiles"
-                    className="hover:text-zinc-950 dark:hover:text-white transition-colors"
-                  >
-                    {t("expertsAndFreelancers")}
-                  </Link>
-                </li>
-                <li>
-                  <Link
                     href="/register"
                     className="hover:text-zinc-950 dark:hover:text-white transition-colors"
                   >

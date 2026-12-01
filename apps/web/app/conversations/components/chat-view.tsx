@@ -460,18 +460,9 @@ export function ChatView({
             </AvatarFallback>
           </Avatar>
           <div className="min-w-0">
-            {otherUser?.id ? (
-              <Link
-                href={`/profiles/${otherUser.id}`}
-                className="truncate text-sm font-bold text-foreground font-sans hover:underline"
-              >
-                {displayName}
-              </Link>
-            ) : (
-              <h3 className="truncate text-sm font-bold text-foreground font-sans">
-                {displayName}
-              </h3>
-            )}
+            <h3 className="truncate text-sm font-bold text-foreground font-sans">
+              {displayName}
+            </h3>
           </div>
         </div>
       </div>
