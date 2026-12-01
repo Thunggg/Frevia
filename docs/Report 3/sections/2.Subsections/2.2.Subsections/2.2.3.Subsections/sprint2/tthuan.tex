@@ -335,28 +335,27 @@ Preconditions: & \multicolumn{3}{L{11.1cm}|}{
 Post-conditions: & \multicolumn{3}{L{11.1cm}|}{
 \textbf{POST-1} The session row is permanently deleted from the Session table. \newline
 \textbf{POST-2} The refresh token for that session can no longer refresh access tokens. \newline
-\textbf{POST-3} If the revoked session was current device, user is logged out; otherwise, session list refreshes.
+\textbf{POST-3} The targeted remote device is force-logged out and the session list refreshes; current active sessions cannot be revoked via this endpoint.
 } \\ \hline
 Normal Flow: & \multicolumn{3}{L{11.1cm}|}{
 \textbf{A. Revoke Session} \newline
-1. User clicks ``Revoke'' on an active session item. \newline
+1. User clicks ``Revoke'' on a non-current active session item. \newline
 2. Frontend displays confirmation dialog informing that the remote device will be signed out. \newline
 3. User confirms the revocation action. \newline
 4. Frontend sends \texttt{DELETE /api/sessions/:id}. \newline
 5. System verifies JWT and extracts \texttt{userId} and \texttt{sessionId}. \newline
 6. SessionsController invokes \texttt{SessionsService.revokeMySession(id, userId, sessionId)}. \newline
-7. SessionsService invokes \texttt{SessionsRepository.deleteActiveByIdForUser(id, userId)}. \newline
-8. The repository queries the session to ensure it belongs to \texttt{userId} and verifies \texttt{expiresAt > now}. \newline
-9. The repository deletes the session record (\texttt{prisma.session.delete}). \newline
-10. SessionsService determines \texttt{loggedOut = (sessionId === id)}. \newline
-11. System returns HTTP 200 with \texttt{\{ message: 'Session revoked successfully', loggedOut \}}. \newline
-12. Frontend displays success message and updates the session list (or logs out and redirects to login if \texttt{loggedOut = true}).
+7. System verifies \texttt{id !== sessionId} (rejects current session revocation with HTTP 400). \newline
+8. SessionsService invokes \texttt{SessionsRepository.deleteActiveByIdForUser(id, userId)}. \newline
+9. The repository queries the session to ensure it belongs to \texttt{userId} and verifies \texttt{expiresAt > now}. \newline
+10. The repository deletes the session record (\texttt{prisma.session.delete}) and emits a WebSocket force-logout event for \texttt{id}. \newline
+11. System returns HTTP 200 with \texttt{\{ message: 'Session revoked successfully', loggedOut: false \}}. \newline
+12. Frontend displays success message and updates the session list.
 } \\ \hline
-Alternative Flows: & \multicolumn{3}{L{11.1cm}|}{\textbf{A.2 Revoke Current Active Session} \newline
-1. User revokes the session matching their current device. \newline
-2. System sets \texttt{loggedOut = true}. \newline
-3. Frontend clears local credentials and redirects to \texttt{/login}. \newline
-4. The use case ends.} \\ \arrayrulecolor{white}\cline{2-4}\arrayrulecolor{black}
+Alternative Flows: & \multicolumn{3}{L{11.1cm}|}{\textbf{A.2 Attempt to Revoke Current Active Session} \newline
+1. User (or direct API caller) attempts to revoke the session matching their current \texttt{sessionId}. \newline
+2. System throws \texttt{CannotRevokeCurrentSessionException} (HTTP 400 Bad Request). \newline
+3. On the UI, the current session's revoke button and batch selection checkbox remain disabled; user uses Logout instead.} \\ \arrayrulecolor{white}\cline{2-4}\arrayrulecolor{black}
 & \multicolumn{3}{L{11.1cm}|}{\textbf{A.3 Session Already Expired} \newline
 1. The targeted session has already expired (\texttt{expiresAt <= now}). \newline
 2. System throws \texttt{SessionAlreadyExpiredException} (HTTP 400). \newline
@@ -386,7 +385,7 @@ Business Rules: & \multicolumn{3}{L{11.1cm}|}{
 BR-SES-08: Only sessions belonging to \texttt{userId} can be revoked. \newline
 BR-SES-09: Expired sessions cannot be revoked (returns HTTP 400). \newline
 BR-SES-10: Deleting the session row immediately revokes refresh token capabilities. \newline
-BR-SES-11: If current session is revoked, \texttt{loggedOut} is returned as true.
+BR-SES-11: Users cannot revoke their currently active session (\texttt{id === sessionId}); attempting to do so returns HTTP 400 Bad Request, and users must log out instead.
 } \\ \hline
 Other Information: & \multicolumn{3}{L{11.1cm}|}{Revoking a session invalidates the device immediately on the next token refresh attempt. On the \texttt{/sessions} UI, the current active session's revoke button and selection checkbox are disabled to prevent accidental self-logout.} \\ \hline
 Assumptions: & \multicolumn{3}{L{11.1cm}|}{The user has confirmed the intent to revoke the session.} \\ \hline

@@ -21,6 +21,14 @@ export const SessionAlreadyExpiredException = () =>
     },
   ]);
 
+export const CannotRevokeCurrentSessionException = () =>
+  new BadRequestException([
+    {
+      message: ManageSessionMessage.CANNOT_REVOKE_CURRENT_SESSION,
+      path: 'id',
+    },
+  ]);
+
 export const FailedToLoadSessionsException = () =>
   new InternalServerErrorException([
     {
