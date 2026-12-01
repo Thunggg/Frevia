@@ -3,7 +3,8 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "next-intl";
 import { reviewApi } from "@/apiRequests/review";
-import { Loader2, Star } from "@/components/icons";
+import { FreelancerReviewsSkeleton } from "@/components/reviews/review-skeleton";
+import { Star } from "@/components/icons";
 import { Button } from "@repo/ui/components/shadcn/button";
 import {
   Avatar,
@@ -39,13 +40,7 @@ export function FreelancerReviews({ userId }: { userId: number }) {
       aria-busy={query.isFetching}
     >
       {query.isPending ? (
-        <div
-          role="status"
-          className="flex items-center justify-center gap-2 py-10 text-sm text-muted-foreground"
-        >
-          <Loader2 className="size-5 animate-spin" aria-hidden="true" />
-          {t("loading")}
-        </div>
+        <FreelancerReviewsSkeleton label={t("loading")} />
       ) : null}
       {summary && summary.total > 0 && summary.avgRating !== null ? (
         <div className="flex items-center gap-3 border-b border-border pb-5">

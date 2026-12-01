@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { AuthShell } from "../components/auth-shell";
+import { AuthPageIntro } from "../components/auth-shell";
 import { LoginForm } from "./login-form";
 
 type LoginPageProps = {
@@ -11,13 +11,8 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
   const t = await getTranslations("auth.login");
 
   return (
-    <AuthShell
-      title={t("title")}
-      description={t("description")}
-      imageSrc="/auth/login.jpg"
-      panelTitle={t("panelTitle")}
-    >
+    <AuthPageIntro title={t("title")} description={t("description")}>
       <LoginForm oauthError={error} redirectTo={redirect} />
-    </AuthShell>
+    </AuthPageIntro>
   );
 }

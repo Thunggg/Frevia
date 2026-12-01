@@ -36,7 +36,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@repo/ui/components/shadcn/dialog";
-import { Skeleton } from "@repo/ui/components/shadcn/skeleton";
 import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
 import type {
   GetMeResType,
@@ -50,6 +49,10 @@ import type {
 } from "@shared/types";
 import { getBookmarkErrorMessage } from "@/lib/utils";
 import { useActionPermission } from "@/hooks/use-action-permission";
+import {
+  JobCardListSkeleton,
+  SavedSearchesListSkeleton,
+} from "../../_components/freelancer-browse-skeletons";
 import { JobCard } from "../../_components/job-card";
 import { RecommendationExplanationDialog } from "../../_components/recommendation-explanation-dialog";
 import { HomeProfileSidebar } from "../../_components/home-profile-sidebar";
@@ -100,35 +103,7 @@ const EMPTY_CATEGORIES: JobCategoryBrowseItemType[] = [];
 const EMPTY_RECOMMENDATIONS: RecommendedJobType[] = [];
 
 function JobListSkeleton() {
-  return (
-    <div className="space-y-4 font-sans" aria-hidden>
-      {Array.from({ length: 4 }).map((_, index) => (
-        <div
-          key={index}
-          className="rounded-2xl border border-border bg-card p-5 sm:p-6 space-y-3.5"
-        >
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Skeleton className="h-4 w-28 rounded-full" />
-              <Skeleton className="h-4 w-20 rounded-full" />
-            </div>
-            <div className="flex gap-2">
-              <Skeleton className="size-8 rounded-full" />
-              <Skeleton className="size-8 rounded-full" />
-            </div>
-          </div>
-          <Skeleton className="h-6 w-3/4 rounded-md" />
-          <Skeleton className="h-4 w-1/2 rounded-md" />
-          <Skeleton className="h-4 w-full rounded-md" />
-          <div className="flex items-center gap-2 pt-2">
-            <Skeleton className="h-6 w-16 rounded-full" />
-            <Skeleton className="h-6 w-20 rounded-full" />
-            <Skeleton className="h-6 w-14 rounded-full" />
-          </div>
-        </div>
-      ))}
-    </div>
-  );
+  return <JobCardListSkeleton />;
 }
 
 interface RecommendedJobFilterableExtra {
@@ -993,9 +968,7 @@ export function FindWorkContent({
                   {activeTab === "saved-searches" && canViewSavedSearches && (
                     <div className="space-y-3">
                       {isLoadingSavedSearches && savedSearches.length === 0 ? (
-                        <div className="flex items-center justify-center rounded-2xl border border-border bg-card/40 py-14">
-                          <Loader2 className="size-6 animate-spin text-muted-foreground" />
-                        </div>
+                        <SavedSearchesListSkeleton />
                       ) : savedSearches.length === 0 ? (
                         <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card/40 px-6 py-14 text-center font-sans">
                           <Bookmark className="size-10 text-muted-foreground mb-3" />

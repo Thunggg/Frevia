@@ -40,7 +40,7 @@ import {
   AvatarImage,
 } from "@repo/ui/components/shadcn/avatar";
 import { Button } from "@repo/ui/components/shadcn/button";
-import { Skeleton } from "@repo/ui/components/shadcn/skeleton";
+import { ClientJobProposalCardsSkeleton } from "@/components/skeletons/shared-feature-skeletons";
 import { Tabs, TabsList, TabsTrigger } from "@repo/ui/components/shadcn/tabs";
 import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
 import type {
@@ -124,29 +124,7 @@ function ProposalStatusBadge({ status }: { status: ProposalStatus }) {
 }
 
 function ProposalListSkeleton() {
-  return (
-    <div className="space-y-3">
-      {Array.from({ length: 3 }).map((_, index) => (
-        <div
-          key={index}
-          className="rounded-xl border border-border bg-card p-5 space-y-3"
-        >
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <Skeleton className="size-10 rounded-full" />
-              <div className="space-y-1.5">
-                <Skeleton className="h-4 w-36" />
-                <Skeleton className="h-3 w-24" />
-              </div>
-            </div>
-            <Skeleton className="h-5 w-20 rounded-md" />
-          </div>
-          <Skeleton className="h-4 w-full" />
-          <Skeleton className="h-4 w-2/3" />
-        </div>
-      ))}
-    </div>
-  );
+  return <ClientJobProposalCardsSkeleton />;
 }
 
 function ProposalEmptyState({ filtered }: { filtered: boolean }) {

@@ -519,7 +519,7 @@ A Client initiates contract creation or signs a contract requiring an upfront se
 
 \sublabel{Business Rules}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]\brrulelist
-      \item BR-PAYMENT-07: Hold deposit intents must explicitly track contract ID and client ID in Stripe metadata for auditability.
+      \item BR-PAYMENT-07: Hold deposit intents must cover selected milestone amounts plus the 3\% client platform fee (computed on total contract value) and explicitly track contract ID and client ID in Stripe metadata for auditability.
 \end{itemize}
 
 \sublabel{Normal Flow}
@@ -805,7 +805,7 @@ A Client approves and releases escrow payment for a funded milestone.\newline
 \sublabel{Business Rules}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]\brrulelist
       \item BR-PAYMENT-10: Milestone escrow funds on \texttt{/release} can only be released by the contract Client (\texttt{PaymentService.releaseMilestone()}); Expert arbitration settlements use \texttt{executeDisputeSettlementPayout()}.
-      \item BR-PAYMENT-11: Platform commission (5\%) is deducted automatically at the moment of escrow transfer.
+      \item BR-PAYMENT-11: Platform commission (5\% freelancer service fee) is deducted automatically at the moment of escrow transfer (95\% net payout).
 \end{itemize}
 
 \sublabel{Normal Flow}

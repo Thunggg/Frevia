@@ -88,7 +88,17 @@
     "detailIp": "Địa chỉ IP",
     "detailCreated": "Ngày tạo",
     "detailExpires": "Hết hạn",
-    "viewAria": "Xem phiên {id}"
+    "viewAria": "Xem phiên {id}",
+    "currentCannotRevoke": "Không thể thu hồi phiên hiện tại",
+    "selectMode": "Chọn",
+    "selectAll": "Chọn tất cả",
+    "deselectAll": "Bỏ chọn tất cả",
+    "selectedCount": "Đã chọn {count}",
+    "revokeSelected": "Thu hồi ({count})",
+    "revokeSelectedTitle": "Thu hồi các phiên đã chọn?",
+    "revokeSelectedDescription": "{count} thiết bị đã chọn sẽ bị đăng xuất ngay lập tức và phải đăng nhập lại.",
+    "revokedMany": "Đã thu hồi {count} phiên đăng nhập.",
+    "selectSessionAria": "Chọn phiên đăng nhập"
   },
   "adminNav": {
     "brand": "Frevia Admin",
@@ -1077,7 +1087,16 @@
     "noMessagesYet": "Chưa có tin nhắn",
     "metaTitle": "Thông báo | Frevia",
     "metaTitleFreelancer": "Thông báo | Bảng điều khiển Freelancer | Frevia",
-    "metaDescription": "Xem tất cả thông báo và cập nhật hoạt động của bạn."
+    "metaDescription": "Xem tất cả thông báo và cập nhật hoạt động của bạn.",
+    "selectMode": "Chọn",
+    "selectAll": "Chọn tất cả",
+    "deselectAll": "Bỏ chọn tất cả",
+    "selectedCount": "Đã chọn {count}",
+    "deleteSelected": "Xoá ({count})",
+    "deleteSelectedTitle": "Xoá các thông báo đã chọn?",
+    "deleteSelectedDescription": "Hành động này sẽ xoá vĩnh viễn {count} thông báo đã chọn.",
+    "deletedMany": "Đã xoá {count} thông báo.",
+    "selectNotificationAria": "Chọn thông báo"
   },
   "chat": {
     "active": "Đang hoạt động",
@@ -3865,7 +3884,339 @@
     "metricYears": "Năm phát triển & phục vụ",
     "metricProjects": "Dự án & Cột mốc hoàn thành",
     "metricSatisfaction": "Khách hàng hài lòng tuyệt đối",
-    "backToTop": "Lên đầu trang"
+    "backToTop": "Lên đầu trang",
+    "landing": {
+      "hero": {
+        "headline": "Đúng người, đúng việc, rõ ràng từng bước",
+        "subtext": "Đăng việc, nhận đề xuất từ freelancer phù hợp và theo dõi tiến độ ở một nơi.",
+        "bottomLine": "frevia · KẾT NỐI TRỰC TIẾP · THANH TOÁN THEO CỘT MỐC",
+        "findWorkCta": "Tìm việc",
+        "postJobCta": "Đăng việc ngay",
+        "openJobsLive": "{count} việc đang mở"
+      },
+      "manifesto": {
+        "text": "Dự án tốt bắt đầu khi đúng người nhận đúng việc, với mức giá rõ ràng."
+      },
+      "rail": {
+        "title": "Mọi thứ cho một lần hợp tác",
+        "scrollHint": "CUỘN ĐỂ DUYỆT · 0{index} — 06",
+        "prevCard": "Thẻ trước",
+        "nextCard": "Thẻ tiếp theo",
+        "cards": {
+          "matching": {
+            "title": "Gợi ý phù hợp",
+            "caption": "Xếp hạng hồ sơ theo kỹ năng và kinh nghiệm thực tế.",
+            "fitChip": "PHÙ HỢP",
+            "considerChip": "CÂN NHẮC",
+            "rows": {
+              "r0": {
+                "name": "Freelancer A",
+                "role": "Frontend · React",
+                "score": "96%"
+              },
+              "r1": {
+                "name": "Freelancer B",
+                "role": "UI/UX · Figma",
+                "score": "91%"
+              },
+              "r2": {
+                "name": "Freelancer C",
+                "role": "Backend · Node",
+                "score": "82%"
+              },
+              "r3": {
+                "name": "Freelancer D",
+                "role": "QA · Kiểm thử",
+                "score": "74%"
+              }
+            }
+          },
+          "categories": {
+            "title": "Danh mục việc",
+            "caption": "Phân bổ nhu cầu theo các nhóm chuyên môn nổi bật.",
+            "jobsCountShort": "{count} việc",
+            "fallback": {
+              "r0": {
+                "name": "Lập trình",
+                "pct": "42%",
+                "width": "84"
+              },
+              "r1": {
+                "name": "Thiết kế",
+                "pct": "26%",
+                "width": "62"
+              },
+              "r2": {
+                "name": "Nội dung",
+                "pct": "18%",
+                "width": "45"
+              },
+              "r3": {
+                "name": "Marketing",
+                "pct": "14%",
+                "width": "34"
+              }
+            }
+          },
+          "scope": {
+            "title": "Phạm vi công việc",
+            "caption": "Lưu lịch sử điều chỉnh yêu cầu rõ từng dòng.",
+            "lines": {
+              "r0": {
+                "type": "base",
+                "tag": " ",
+                "text": "v1.0: Trang giới thiệu 5 khối chính"
+              },
+              "r1": {
+                "type": "mod",
+                "tag": "~",
+                "text": "Sửa: Bổ sung bản di động 360px"
+              },
+              "r2": {
+                "type": "add",
+                "tag": "+",
+                "text": "Thêm: Tài liệu bàn giao hướng dẫn"
+              },
+              "r3": {
+                "type": "add",
+                "tag": "+",
+                "text": "Thêm: 02 vòng chỉnh sửa nghiệm thu"
+              }
+            }
+          },
+          "budget": {
+            "title": "Ngân sách",
+            "caption": "Khung tham chiếu từ thấp, trung vị đến cao.",
+            "rows": {
+              "r0": {
+                "label": "Mức thấp",
+                "value": "8.000.000 đ",
+                "width": "32"
+              },
+              "r1": {
+                "label": "Trung vị",
+                "value": "15.000.000 đ",
+                "width": "58"
+              },
+              "r2": {
+                "label": "Mức cao",
+                "value": "26.000.000 đ",
+                "width": "92"
+              }
+            },
+            "suggestedLabel": "Mốc đề xuất dự án mẫu",
+            "suggestedValue": "15,0 tr"
+          },
+          "milestones": {
+            "title": "Cột mốc thanh toán",
+            "caption": "Chia từng đợt giải ngân gắn với đầu ra.",
+            "rows": {
+              "r0": {
+                "label": "01 · Chốt phạm vi",
+                "value": "3.000.000 đ"
+              },
+              "r1": {
+                "label": "02 · Bản giao diện thử",
+                "value": "4.500.000 đ"
+              },
+              "r2": {
+                "label": "03 · Hoàn thiện mã",
+                "value": "5.500.000 đ"
+              },
+              "r3": {
+                "label": "04 · Nghiệm thu cuối",
+                "value": "2.000.000 đ"
+              }
+            },
+            "totalLabel": "TỔNG DỰ ÁN",
+            "totalValue": "15.000.000 đ"
+          },
+          "alerts": {
+            "title": "Thông báo việc mới",
+            "caption": "Nhận tin theo kỹ năng và khung ngân sách đã lọc.",
+            "onChip": "BẬT",
+            "pausedChip": "TẠM DỪNG",
+            "rows": {
+              "r0": {
+                "label": "Lập trình Web trên 10 tr",
+                "sub": "Tức thời · 12 tin/tuần"
+              },
+              "r1": {
+                "label": "Thiết kế hệ thống UI",
+                "sub": "Mỗi ngày · 6 tin/tuần"
+              },
+              "r2": {
+                "label": "Nội dung kỹ thuật",
+                "sub": "Hằng tuần · 4 tin/tuần"
+              },
+              "r3": {
+                "label": "Tối ưu hiệu năng",
+                "sub": "Tức thời · 3 tin/tuần"
+              }
+            }
+          }
+        }
+      },
+      "journey": {
+        "title": "Hành trình một dự án",
+        "cardId": "DA-0427 · mẫu",
+        "cues": {
+          "p0": "Mô tả rõ ràng",
+          "p1": "Đề xuất minh bạch",
+          "p2": "Theo dõi cột mốc",
+          "p3": "Nghiệm thu rồi thanh toán"
+        },
+        "phaseLive": {
+          "p0": "Giai đoạn 1/4: Mô tả rõ ràng — dự án mẫu đang chờ lịch trình.",
+          "p1": "Giai đoạn 2/4: Đề xuất minh bạch — chốt tổng thời lượng 14 ngày.",
+          "p2": "Giai đoạn 3/4: Theo dõi cột mốc — bước Thực hiện đang triển khai từ ngày 5.",
+          "p3": "Giai đoạn 4/4: Nghiệm thu rồi thanh toán — dự án hoàn thành và sẵn sàng quyết toán."
+        },
+        "chips": {
+          "pending": "đang chờ",
+          "scheduled": "đã lập lịch",
+          "inProgress": "ĐANG LÀM",
+          "completed": "HOÀN THÀNH",
+          "totalDuration": "14 ngày",
+          "cueCompleted": "ĐÃ HOÀN THÀNH"
+        },
+        "sidebar": {
+          "r0": {
+            "id": "DA-0427",
+            "label": "14 ngày",
+            "status": "selected"
+          },
+          "r1": {
+            "id": "DA-0426",
+            "label": "9 ngày",
+            "status": "pass"
+          },
+          "r2": {
+            "id": "DA-0425",
+            "label": "21 ngày",
+            "status": "pass"
+          },
+          "r3": {
+            "id": "DA-0424",
+            "label": "7 ngày",
+            "status": "wait"
+          },
+          "r4": {
+            "id": "DA-0423",
+            "label": "12 ngày",
+            "status": "pass"
+          },
+          "r5": {
+            "id": "DA-0422",
+            "label": "tạm dừng",
+            "status": "error"
+          }
+        },
+        "columns": {
+          "stage": "GIAI ĐOẠN",
+          "start": "BẮT ĐẦU",
+          "duration": "THỜI LƯỢNG"
+        },
+        "rows": {
+          "r0": {
+            "name": "Đăng việc",
+            "day": "Ngày 0",
+            "duration": "1 ngày"
+          },
+          "r1": {
+            "name": "Nhận đề xuất",
+            "day": "Ngày 1",
+            "duration": "3 ngày"
+          },
+          "r2": {
+            "name": "Chọn freelancer",
+            "day": "Ngày 4",
+            "duration": "1 ngày"
+          },
+          "r3": {
+            "name": "Thực hiện",
+            "day": "Ngày 5",
+            "duration": "7 ngày"
+          },
+          "r4": {
+            "name": "Nghiệm thu",
+            "day": "Ngày 12",
+            "duration": "2 ngày"
+          }
+        }
+      },
+      "band": {
+        "title": "Từ ý tưởng đến bàn giao",
+        "chapters": {
+          "c0": {
+            "idx": "01 · KHỞI TẠO",
+            "title": "Đăng việc",
+            "desc": "Nêu rõ mục tiêu, ngân sách dự kiến và thời hạn để nhận đề xuất sát nhu cầu."
+          },
+          "c1": {
+            "idx": "02 · TRIỂN KHAI",
+            "title": "Hợp tác",
+            "desc": "Trao đổi trực tiếp, chốt phạm vi minh bạch và bám sát từng cột mốc."
+          },
+          "c2": {
+            "idx": "03 · BÀN GIAO",
+            "title": "Hoàn thành",
+            "desc": "Kiểm tra sản phẩm đầu ra, xác nhận nghiệm thu và chốt thanh toán rõ ràng."
+          }
+        }
+      },
+      "pricing": {
+        "title": "Phí dịch vụ minh bạch",
+        "badge": "Biểu phí Frevia",
+        "caption": "Đăng việc miễn phí · Hoàn tiền giữ thẻ 0đ nếu hợp đồng bị từ chối hoặc hết hạn",
+        "popularChip": "PHỔ BIẾN",
+        "cta": "Bắt đầu",
+        "columns": {
+          "plan": "Vai trò",
+          "forWho": "Dành cho",
+          "fee": "Phí dịch vụ",
+          "price": "Phí duy trì",
+          "action": "Hành động"
+        },
+        "rows": {
+          "p0": {
+            "plan": "Khách hàng",
+            "forWho": "người đăng việc",
+            "fee": "3% mỗi hợp đồng",
+            "price": "0đ / tháng (đăng tin miễn phí)"
+          },
+          "p1": {
+            "plan": "Freelancer",
+            "forWho": "người nhận việc",
+            "fee": "5% khi giải ngân cột mốc",
+            "price": "0đ / tháng"
+          }
+        }
+      },
+      "faq": {
+        "eyebrow": "THÔNG TIN CƠ BẢN",
+        "title": "Câu hỏi thường gặp",
+        "intro": "Tổng hợp các quy tắc cốt lõi về đăng việc, chọn freelancer, lịch nghiệm thu và cơ chế bảo vệ giao dịch trên Frevia.",
+        "principlesTitle": "BA NGUYÊN TẮC CỐT LÕI",
+        "principles": {
+          "p0": "0% phí đăng tin",
+          "p1": "Cột mốc minh bạch",
+          "p2": "Đối chiếu rõ ràng"
+        },
+        "cta": "Xem bảng phí"
+      },
+      "sectionNav": {
+        "ariaLabel": "Điều hướng các phần",
+        "hero": "Mở đầu",
+        "manifesto": "Tuyên ngôn",
+        "features": "Tính năng",
+        "journey": "Tiến độ",
+        "workflow": "Quy trình",
+        "categories": "Danh mục",
+        "fees": "Biểu phí",
+        "faq": "Hỏi đáp"
+      }
+    }
   },
   "language": {
     "switchTo": "Đổi ngôn ngữ"
@@ -3874,7 +4225,8 @@
     "shell": {
       "tagline": "Sàn giao dịch tuyển chọn, kết nối freelancer tài năng với những khách hàng có tầm nhìn.",
       "helpCenter": "Trung tâm hỗ trợ",
-      "guidelines": "Quy định cộng đồng"
+      "guidelines": "Quy định cộng đồng",
+      "authModeNav": "Chuyển chế độ xác thực"
     },
     "fields": {
       "email": "Địa chỉ email",

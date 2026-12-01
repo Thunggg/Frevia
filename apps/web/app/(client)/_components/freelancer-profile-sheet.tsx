@@ -2,7 +2,6 @@
 
 import { useTranslations } from "next-intl";
 import { useEffect, useState, useCallback, useRef } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Sheet,
@@ -32,6 +31,7 @@ import {
   Sparkles,
   UserRound,
 } from "@/components/icons";
+import { FreelancerProfileSheetSkeleton } from "@/components/profile/profile-skeletons";
 import { profileApiRequest } from "@/apiRequests/profile";
 import { FreelancerReviews } from "./freelancer-reviews";
 import { useActionPermission } from "@/hooks/use-action-permission";
@@ -102,10 +102,15 @@ export function FreelancerProfileSheet({
           .then((res) => ({ ok: true as const, data: res.data }))
           .catch(() => ({ ok: false as const, data: null }));
 
-        if (!profileRes.ok && fallbackUserId && fallbackUserId !== activeId) {
-          activeId = fallbackUserId;
+        const userMismatch =
+          profileRes.ok &&
+          profileRes.data &&
+          fallbackUserId != null &&
+          profileRes.data.userId !== fallbackUserId;
+
+        if ((!profileRes.ok || userMismatch) && fallbackUserId) {
           profileRes = await profileApiRequest
-            .getProfileDetail(activeId)
+            .getProfileDetail(fallbackUserId, "user")
             .then((res) => ({ ok: true as const, data: res.data }))
             .catch(() => ({ ok: false as const, data: null }));
         }
@@ -245,22 +250,6 @@ export function FreelancerProfileSheet({
                     </span>
                   </Button>
                 ) : null}
-
-                {profile?.id || targetId ? (
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    asChild
-                    className="rounded-full border-border hover:bg-muted text-foreground text-xs font-medium px-3 h-8 gap-1 cursor-pointer"
-                  >
-                    <Link href={`/profiles/${profile?.id ?? targetId}`} target="_blank">
-                      <ExternalLink className="size-3.5 text-muted-foreground" />
-                      <span className="hidden sm:inline">
-                        {t("openFull")}
-                      </span>
-                    </Link>
-                  </Button>
-                ) : null}
               </div>
             </div>
 
@@ -357,12 +346,7 @@ export function FreelancerProfileSheet({
           {/* Tab Contents */}
           <div className="p-6">
             {loading ? (
-              <div className="py-20 flex flex-col items-center justify-center text-center">
-                <Loader2 className="size-7 animate-spin text-muted-foreground" />
-                <p className="mt-3 text-xs text-muted-foreground">
-                  {t("loadingDetails")}
-                </p>
-              </div>
+              <FreelancerProfileSheetSkeleton label={t("loadingDetails")} />
             ) : error ? (
               <div className="rounded-xl border border-destructive/20 p-5 text-center">
                 <p className="text-sm font-medium text-destructive">{error}</p>

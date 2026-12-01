@@ -12,7 +12,7 @@ import {
   AvatarImage,
 } from "@repo/ui/components/shadcn/avatar";
 import { Button } from "@repo/ui/components/shadcn/button";
-import { Skeleton } from "@repo/ui/components/shadcn/skeleton";
+import { ClientDirectoryGridSkeleton } from "../../_components/freelancer-browse-skeletons";
 
 export function ClientDirectory() {
   const t = useTranslations("clientDirectory");
@@ -62,15 +62,7 @@ export function ClientDirectory() {
       </form>
 
       {query.isPending ? (
-        <div
-          className="grid gap-4 sm:grid-cols-2"
-          aria-label={t("loading")}
-          aria-busy="true"
-        >
-          {Array.from({ length: 4 }, (_, index) => (
-            <Skeleton key={index} className="h-48 rounded-2xl" />
-          ))}
-        </div>
+        <ClientDirectoryGridSkeleton label={t("loading")} />
       ) : query.isError ? (
         <div
           role="alert"

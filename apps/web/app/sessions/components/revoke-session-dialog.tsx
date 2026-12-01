@@ -49,15 +49,19 @@ export function RevokeSessionDialog({
     return error.response.error.details?.[0]?.message || error.message;
   }
 
-  if (isExpired) {
+  if (isExpired || isCurrent) {
+    const blockedLabel = isCurrent
+      ? t("currentCannotRevoke")
+      : t("expiredCannotRevoke");
     return (
       <Button
         type="button"
         variant="ghost"
         size="icon"
         disabled
-        title={t("expiredCannotRevoke")}
-        aria-label={t("expiredCannotRevoke")}
+        className="size-8 rounded-xl"
+        title={blockedLabel}
+        aria-label={blockedLabel}
       >
         <ShieldOff className="size-4 opacity-40" />
       </Button>
@@ -95,7 +99,7 @@ export function RevokeSessionDialog({
           type="button"
           variant="ghost"
           size="icon"
-          className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+          className="size-8 rounded-xl text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive cursor-pointer"
           aria-label={t("revokeAria", { device: deviceLabel })}
         >
           <ShieldOff className="size-4" />

@@ -197,17 +197,19 @@ export function ConversationList({ currentUserId }: ConversationListProps) {
               {t("noPermissionViewConversations")}
             </p>
           </div>
-        ) : isLoading ? (
-          <div className="space-y-1 px-2">
+        ) : isPermissionLoading || isLoading ? (
+          <div className="space-y-0.5" role="status" aria-busy="true">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="flex items-center gap-3 rounded-2xl p-3">
-                <Skeleton className="size-10 shrink-0 rounded-full" />
-                <div className="min-w-0 flex-1 space-y-1.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <Skeleton className="h-3.5 w-24 rounded-full" />
-                    <Skeleton className="h-2.5 w-10 rounded-full" />
+              <div key={i} className="px-2">
+                <div className="flex items-center gap-3 rounded-2xl px-3 py-2.5">
+                  <Skeleton className="size-10 shrink-0 rounded-full" />
+                  <div className="min-w-0 flex-1 space-y-1.5 pr-6">
+                    <div className="flex items-center justify-between gap-2">
+                      <Skeleton className="h-3.5 w-24 rounded-full" />
+                      <Skeleton className="h-2.5 w-10 rounded-full" />
+                    </div>
+                    <Skeleton className="h-3 w-40 max-w-full rounded-full" />
                   </div>
-                  <Skeleton className="h-3 w-40 rounded-full" />
                 </div>
               </div>
             ))}

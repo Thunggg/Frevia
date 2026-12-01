@@ -24,24 +24,40 @@ Table~\ref{tab:intro_summary} summarizes the high-level project profile and core
 \textbf{Project Code / Supervisor} & \texttt{SEP490\_04} -- Supervised by Ms. Cao Hong Nga (FPT University Can Tho) \\ \hline
 \textbf{Architecture} & Turborepo Monorepo: Next.js 16 (React 19) Web App, NestJS 11 API + Socket.IO, PostgreSQL 16 (Prisma 7 ORM), FastAPI Python AI Microservices \\ \hline
 \textbf{User Roles} & Guest, Client, Freelancer, Expert, and Platform Administrator \\ \hline
-\textbf{Monetization Model} & 3\% client platform fee on initial contract escrow hold; 5\% freelancer platform fee deducted upon milestone payout (95\% net via Stripe Connect) \\ \hline
+\textbf{Monetization Model} & 3\% client platform fee (of total contract value) collected on initial contract escrow hold; 5\% freelancer platform fee deducted upon milestone payout (95\% net via Stripe Connect) \\ \hline
 \textbf{Scope Summary} & 10 Functional Modules covering 21 Major Features (\texttt{FE-01} to \texttt{FE-21}), 71 database entities, and Docker Compose deployment \\ \hline
 \end{tabular}
 \end{table}
 
 \section{Problem Statement}
 
-Contemporary freelance marketplaces have largely solved initial job discovery, yet critical trust, financial settlement, and screening inefficiencies remain widespread across major platforms (such as Upwork, Fiverr, Freelancer, and Toptal):
+Contemporary freelance marketplaces have solved initial job discovery, yet critical trust, cost-allocation, and screening challenges remain across established platforms (such as Upwork, Fiverr, Freelancer, and Toptal):
 
 \begin{enumerate}[leftmargin=1.2cm, itemsep=4pt]
-    \item \textbf{Identity Fraud and Credential Misrepresentation:} Open marketplaces often suffer from rented accounts, fabricated portfolios, and automated spam proposals, eroding client confidence in remote contractors---particularly in cross-border engagements without shared legal jurisdiction.
-    \item \textbf{Opaque and High Double-Sided Fees:} Legacy platforms deduct heavy percentage commissions from both clients and freelancers across every milestone, inflating project budgets and significantly reducing contractor net income.
+    \item \textbf{Identity Fraud and Trust Gaps in Vietnam's Domestic Remote Market:} Within Vietnam's growing domestic freelance and software outsourcing ecosystem, remote clients and independent contractors frequently transact without prior acquaintance or shared institutional oversight. Open marketplaces remain vulnerable to rented accounts, fabricated portfolios, and automated spam proposals. To address this domestic market reality, Frevia's eKYC pipeline is primarily optimized for Vietnamese Citizen Identity Cards (CCCD OCR, QR cross-checking, and facial liveness), while also having been evaluated on international multi-language ID templates via the public FantasyID benchmark~[14] and routing submissions that pass biometric face-match, liveness, and tamper checks (including foreign IDs lacking Vietnamese QR codes, or direct manual uploads) into an Admin \texttt{PENDING} queue for human inspection.
+    \item \textbf{Double-Sided Fee Structures and Cost Basis vs.\ Incumbent Platforms:} Global platforms operate double-sided percentage take-rates---for example, Upwork applies a variable 0\%--15\% Freelancer Service Fee (commonly 10\% on standard contracts) alongside a 5\% Client Marketplace Fee on Basic card/PayPal plans (3\% via eligible U.S.\ ACH, up to 7.99\% in select regions) plus a \$0.99--\$14.99 Contract Initiation Fee (approx.\ 15\% combined)~[11], while Fiverr charges a 20\% Seller Commission plus a 5.5\% Buyer Service Fee and small-order fees (25.5\%+ combined)~[12]. These higher rates reflect their global business models: massive international buyer acquisition and SEO marketing budgets, multi-currency tax/payout infrastructure, hourly desktop surveillance software, and 24/7 global customer operations. By focusing on Vietnam's fixed-price milestone market and automating core workflows, Frevia avoids heavy acquisition markups and establishes a transparent \textbf{8\% combined fee} (\textbf{3\% Client fee} on total contract value collected at initial escrow hold---voided at \$0 if declined or expired---and \textbf{5\% Freelancer fee} upon milestone payout, 0\% job-posting fee), grounded directly in Stripe card/Connect Express processing costs ($\approx 2.9\% + \$0.30$ plus Connect payouts)~[5, 13], cloud AI inference, and 2-tier expert arbitration overhead (Table~\ref{tab:fee_comparison}).
     \item \textbf{Manual Screening Fatigue:} Popular job postings attract large volumes of unstructured proposals and unformatted CVs, forcing clients to spend hours manually inspecting candidate qualifications without structured skill or experience comparisons.
     \item \textbf{Financial Settlement and Lump-Sum Risk:} Platforms lacking per-milestone escrow force clients to pay upfront for entire orders or leave freelancers working without verified funding guarantees, leading to abandoned engagements and payment disputes.
     \item \textbf{Unstructured Dispute Resolution and Scattered Communication:} When disagreements arise over deliverables, external chat logs and opaque support tickets make evidence gathering slow and arbitration decisions difficult to audit or appeal.
 \end{enumerate}
 
-Frevia addresses these problems through four concrete mechanisms: (i) \textbf{multi-step eKYC verification} combining CCCD OCR, facial liveness, and administrator review; (ii) \textbf{milestone-scoped escrow} using Stripe Checkout, hold deposits (3\% client fee), and Connect Express transfers (5\% freelancer payout fee); (iii) \textbf{rule-bound 2-tier dispute arbitration} (48-hour counterparty proposal followed by Frevia Expert ruling) with locked evidence tracking and automated split settlement; and (iv) \textbf{explainable AI assistance} that parses uploaded CVs and pre-scores forum content while leaving every final hiring and moderation decision under explicit human control.
+\begin{table}[H]
+\centering
+\caption{Objective Fee Structure and Pricing Rationale Comparison}\label{tab:fee_comparison}
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{5pt}
+\footnotesize
+\begin{tabular}{|L{2.2cm}|L{3.1cm}|L{2.5cm}|L{6.6cm}|}
+\hline
+\rowcolor{fptHeader}
+\textbf{Platform} & \textbf{Published Take-Rate} & \textbf{Combined Fee} & \textbf{Underlying Pricing Rationale / Cost Basis} \\ \hline
+\textbf{Upwork}~[11] & 0\%--15\% Freelancer (10\% std.) + 3\%--7.99\% Client (5\% std.) + \$0.99--\$14.99 init. & $\approx 15\%$ standard & Funds global buyer acquisition, multi-currency payouts, hourly time-tracking protection, and 24/7 global support. \\ \hline
+\textbf{Fiverr}~[12] & 20\% Seller + 5.5\% Buyer (+ small-order fee) & $\ge 25.5\%$ & Supports high inbound SEO/paid gig traffic generation, pre-packaged catalog discovery, and lump-sum protection. \\ \hline
+\textbf{Frevia}~[5, 13] & 3\% Client (of total contract value at hold; \$0 if voided) + 5\% Freelancer (milestone release) & \textbf{8\% total} (0\% posting) & Focused domestic Vietnam fixed-price milestone scope; priced to cover Stripe processing ($\approx 2.9\% + \$0.30$ + Connect), AI verification/matching, and expert arbitration. \\ \hline
+\end{tabular}
+\end{table}
+
+Frevia addresses these problems through four concrete mechanisms: (i) \textbf{multi-step eKYC verification} combining CCCD OCR/QR validation, facial liveness (also evaluated on FantasyID~[14]), and administrator review; (ii) \textbf{milestone-scoped escrow} using Stripe Checkout, hold deposits (3\% client fee on total contract value), and Connect Express transfers (5\% freelancer payout fee); (iii) \textbf{rule-bound 2-tier dispute arbitration} (48-hour counterparty proposal followed by Frevia Expert ruling) with locked evidence tracking and automated split settlement; and (iv) \textbf{explainable AI assistance} that parses uploaded CVs and pre-scores forum content while leaving every final hiring and moderation decision under explicit human control.
 
 \section{Report 1 -- Feature List}
 

@@ -35,6 +35,7 @@ import { useActionPermission } from "@/hooks/use-action-permission";
 import { useMe } from "@/hooks/use-auth";
 import { paymentApiRequest } from "@/apiRequests/payment";
 import type { SavedPaymentMethodType } from "@shared/types";
+import { VirtualPaymentCardSkeleton } from "./payments-skeleton";
 
 function CardBrandMark({ brand }: { brand: string }) {
   const normalized = brand.trim().toLowerCase();
@@ -172,10 +173,7 @@ export function PaymentMethodCard() {
       </div>
 
       {isLoading ? (
-        <div className="relative flex min-h-[188px] w-full flex-col justify-center items-center rounded-sm bg-gradient-to-br from-[#232326] via-[#151517] to-[#0B0B0D] text-white/70 ring-1 ring-white/10">
-          <Loader2 className="size-4 animate-spin mb-2" />
-          <span className="text-xs">{t("loadingCard")}</span>
-        </div>
+        <VirtualPaymentCardSkeleton />
       ) : defaultCard ? (
         <div className="relative flex min-h-[188px] w-full flex-col justify-between overflow-hidden rounded-xl bg-gradient-to-br from-[#242427] via-[#141416] to-[#09090B] p-5 text-white shadow-[0_10px_28px_-12px_rgba(0,0,0,0.55)] ring-1 ring-white/10">
           {/* Subtle diagonal matte sheen matching the reference card */}

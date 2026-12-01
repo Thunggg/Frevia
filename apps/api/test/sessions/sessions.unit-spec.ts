@@ -225,13 +225,14 @@ describe('Session Management (UF-50 to UF-52)', () => {
       });
     });
 
-    // Thu hồi chính phiên đang dùng thì trả về loggedOut = true.
-    it('returns loggedOut as true when the revoked session is the current one', async () => {
-      repository.deleteActiveByIdForUser.mockResolvedValue(undefined);
+    // Không cho phép thu hồi chính phiên hiện tại (phải dùng chức năng Logout).
+    it('rejects revoking the currently active session with BadRequestException', async () => {
+      await expect(
+        service.revokeMySession(101, 10, 101),
+      ).rejects.toThrow(BadRequestException);
 
-      const result = await service.revokeMySession(101, 10, 101);
-
-      expect(result.loggedOut).toBe(true);
+      expect(repository.deleteActiveByIdForUser).not.toHaveBeenCalled();
+      expect(authGateway.emitForceLogoutSession).not.toHaveBeenCalled();
     });
 
     // Phiên thuộc người dùng khác thì lỗi 404 từ repository được giữ nguyên.

@@ -6,7 +6,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowRight,
   FileText,
-  Loader2,
 } from "@/components/icons";
 import { useQuery } from "@tanstack/react-query";
 
@@ -23,6 +22,7 @@ import type {
   ProposalStatusType,
 } from "@shared/types";
 import { useActionPermission } from "@/hooks/use-action-permission";
+import { ProposalsListSkeleton } from "../../_components/freelancer-browse-skeletons";
 import { JobPagination } from "../../_components/job-pagination";
 
 const PROPOSAL_STATUSES = [
@@ -200,9 +200,7 @@ export function MyProposalsContent({
                 </p>
               </div>
             ) : proposalsQuery.isLoading && !liveResult ? (
-              <div className="flex items-center justify-center rounded-xl border border-border bg-card py-16">
-                <Loader2 className="size-6 animate-spin text-muted-foreground" />
-              </div>
+              <ProposalsListSkeleton />
             ) : proposalsQuery.isError ? (
               <div className="rounded-xl border border-destructive/30 bg-destructive/5 px-5 py-4 text-sm text-destructive">
                 {t("loadFailed")}

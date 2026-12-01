@@ -88,7 +88,17 @@
     "detailIp": "IP Address",
     "detailCreated": "Created",
     "detailExpires": "Expires",
-    "viewAria": "View session {id}"
+    "viewAria": "View session {id}",
+    "currentCannotRevoke": "Current session can't be revoked",
+    "selectMode": "Select",
+    "selectAll": "Select all",
+    "deselectAll": "Deselect all",
+    "selectedCount": "{count} selected",
+    "revokeSelected": "Revoke ({count})",
+    "revokeSelectedTitle": "Revoke selected sessions?",
+    "revokeSelectedDescription": "The {count} selected devices will be signed out right away and must log in again.",
+    "revokedMany": "{count} sessions revoked.",
+    "selectSessionAria": "Select session"
   },
   "adminNav": {
     "brand": "Frevia Admin",
@@ -1077,7 +1087,16 @@
     "noMessagesYet": "No messages yet",
     "metaTitle": "Notifications | Frevia",
     "metaTitleFreelancer": "Notifications | Freelancer Dashboard | Frevia",
-    "metaDescription": "View all your notifications and activity updates."
+    "metaDescription": "View all your notifications and activity updates.",
+    "selectMode": "Select",
+    "selectAll": "Select all",
+    "deselectAll": "Deselect all",
+    "selectedCount": "{count} selected",
+    "deleteSelected": "Delete ({count})",
+    "deleteSelectedTitle": "Delete selected notifications?",
+    "deleteSelectedDescription": "This will permanently delete {count} selected notifications.",
+    "deletedMany": "{count} notifications deleted.",
+    "selectNotificationAria": "Select notification"
   },
   "chat": {
     "active": "Active",
@@ -3865,7 +3884,339 @@
     "metricYears": "Years of Experience",
     "metricProjects": "Projects Completed",
     "metricSatisfaction": "Client Satisfaction Rate",
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "landing": {
+      "hero": {
+        "headline": "Right talent, right work, clear at every step",
+        "subtext": "Post jobs, receive tailored freelancer proposals, and track every milestone in one workspace.",
+        "bottomLine": "frevia · DIRECT COLLABORATION · MILESTONE ESCROW",
+        "findWorkCta": "Find work",
+        "postJobCta": "Post a job",
+        "openJobsLive": "{count} open jobs"
+      },
+      "manifesto": {
+        "text": "Great projects start when the right person takes the right job, at a clear price."
+      },
+      "rail": {
+        "title": "Everything for one collaboration",
+        "scrollHint": "SCROLL TO BROWSE · 0{index} — 06",
+        "prevCard": "Previous capability card",
+        "nextCard": "Next capability card",
+        "cards": {
+          "matching": {
+            "title": "Smart Matching",
+            "caption": "Rank candidate profiles by verified skills and hands-on experience.",
+            "fitChip": "GOOD FIT",
+            "considerChip": "REVIEW",
+            "rows": {
+              "r0": {
+                "name": "Freelancer A",
+                "role": "Frontend · React",
+                "score": "96%"
+              },
+              "r1": {
+                "name": "Freelancer B",
+                "role": "UI/UX · Figma",
+                "score": "91%"
+              },
+              "r2": {
+                "name": "Freelancer C",
+                "role": "Backend · Node",
+                "score": "82%"
+              },
+              "r3": {
+                "name": "Freelancer D",
+                "role": "QA · Testing",
+                "score": "74%"
+              }
+            }
+          },
+          "categories": {
+            "title": "Job Categories",
+            "caption": "Demand distribution across the top core disciplines.",
+            "jobsCountShort": "{count} jobs",
+            "fallback": {
+              "r0": {
+                "name": "Engineering",
+                "pct": "42%",
+                "width": "84"
+              },
+              "r1": {
+                "name": "Design",
+                "pct": "26%",
+                "width": "62"
+              },
+              "r2": {
+                "name": "Content",
+                "pct": "18%",
+                "width": "45"
+              },
+              "r3": {
+                "name": "Marketing",
+                "pct": "14%",
+                "width": "34"
+              }
+            }
+          },
+          "scope": {
+            "title": "Project Scope",
+            "caption": "Track requirement revisions cleanly line by line.",
+            "lines": {
+              "r0": {
+                "type": "base",
+                "tag": " ",
+                "text": "v1.0: Landing page with 5 core blocks"
+              },
+              "r1": {
+                "type": "mod",
+                "tag": "~",
+                "text": "Edit: Add 360px responsive mobile layout"
+              },
+              "r2": {
+                "type": "add",
+                "tag": "+",
+                "text": "Add: Handover guide documentation"
+              },
+              "r3": {
+                "type": "add",
+                "tag": "+",
+                "text": "Add: 02 acceptance review rounds"
+              }
+            }
+          },
+          "budget": {
+            "title": "Budget Range",
+            "caption": "Reference benchmarks from low, median, to high tiers.",
+            "rows": {
+              "r0": {
+                "label": "Low tier",
+                "value": "$320",
+                "width": "32"
+              },
+              "r1": {
+                "label": "Median",
+                "value": "$600",
+                "width": "58"
+              },
+              "r2": {
+                "label": "High tier",
+                "value": "$1,040",
+                "width": "92"
+              }
+            },
+            "suggestedLabel": "Sample project benchmark",
+            "suggestedValue": "$600"
+          },
+          "milestones": {
+            "title": "Payment Milestones",
+            "caption": "Split payouts sequentially against approved deliverables.",
+            "rows": {
+              "r0": {
+                "label": "01 · Scope sign-off",
+                "value": "$120"
+              },
+              "r1": {
+                "label": "02 · Interactive prototype",
+                "value": "$180"
+              },
+              "r2": {
+                "label": "03 · Implementation",
+                "value": "$220"
+              },
+              "r3": {
+                "label": "04 · Final acceptance",
+                "value": "$80"
+              }
+            },
+            "totalLabel": "PROJECT TOTAL",
+            "totalValue": "$600"
+          },
+          "alerts": {
+            "title": "New Job Alerts",
+            "caption": "Receive digests filtered by skills and budget thresholds.",
+            "onChip": "ON",
+            "pausedChip": "PAUSED",
+            "rows": {
+              "r0": {
+                "label": "Web Dev over $400",
+                "sub": "Instant · 12 jobs/week"
+              },
+              "r1": {
+                "label": "UI Design Systems",
+                "sub": "Daily · 6 jobs/week"
+              },
+              "r2": {
+                "label": "Technical Writing",
+                "sub": "Weekly · 4 jobs/week"
+              },
+              "r3": {
+                "label": "Performance Tuning",
+                "sub": "Instant · 3 jobs/week"
+              }
+            }
+          }
+        }
+      },
+      "journey": {
+        "title": "Journey of a project",
+        "cardId": "PRJ-0427 · sample",
+        "cues": {
+          "p0": "Clear brief",
+          "p1": "Transparent proposals",
+          "p2": "Milestone tracking",
+          "p3": "Accept and release"
+        },
+        "phaseLive": {
+          "p0": "Phase 1/4: Clear brief — sample project awaiting schedule.",
+          "p1": "Phase 2/4: Transparent proposals — 14-day total schedule locked.",
+          "p2": "Phase 3/4: Milestone tracking — Delivery phase active from day 5.",
+          "p3": "Phase 4/4: Accept and release — project completed and ready for settlement."
+        },
+        "chips": {
+          "pending": "pending",
+          "scheduled": "scheduled",
+          "inProgress": "ACTIVE",
+          "completed": "COMPLETED",
+          "totalDuration": "14 days",
+          "cueCompleted": "COMPLETED"
+        },
+        "sidebar": {
+          "r0": {
+            "id": "PRJ-0427",
+            "label": "14 days",
+            "status": "selected"
+          },
+          "r1": {
+            "id": "PRJ-0426",
+            "label": "9 days",
+            "status": "pass"
+          },
+          "r2": {
+            "id": "PRJ-0425",
+            "label": "21 days",
+            "status": "pass"
+          },
+          "r3": {
+            "id": "PRJ-0424",
+            "label": "7 days",
+            "status": "wait"
+          },
+          "r4": {
+            "id": "PRJ-0423",
+            "label": "12 days",
+            "status": "pass"
+          },
+          "r5": {
+            "id": "PRJ-0422",
+            "label": "paused",
+            "status": "error"
+          }
+        },
+        "columns": {
+          "stage": "STAGE",
+          "start": "START",
+          "duration": "DURATION"
+        },
+        "rows": {
+          "r0": {
+            "name": "Post job",
+            "day": "Day 0",
+            "duration": "1 day"
+          },
+          "r1": {
+            "name": "Receive bids",
+            "day": "Day 1",
+            "duration": "3 days"
+          },
+          "r2": {
+            "name": "Select talent",
+            "day": "Day 4",
+            "duration": "1 day"
+          },
+          "r3": {
+            "name": "Execution",
+            "day": "Day 5",
+            "duration": "7 days"
+          },
+          "r4": {
+            "name": "Acceptance",
+            "day": "Day 12",
+            "duration": "2 days"
+          }
+        }
+      },
+      "band": {
+        "title": "From idea to final delivery",
+        "chapters": {
+          "c0": {
+            "idx": "01 · INITIATE",
+            "title": "Post a Job",
+            "desc": "Define clear goals, budget expectations, and timeline to receive accurate proposals."
+          },
+          "c1": {
+            "idx": "02 · COLLABORATE",
+            "title": "Work Together",
+            "desc": "Communicate directly, lock transparent scope, and follow every agreed milestone."
+          },
+          "c2": {
+            "idx": "03 · HANDOVER",
+            "title": "Complete",
+            "desc": "Review final deliverables, confirm acceptance, and settle payment cleanly."
+          }
+        }
+      },
+      "pricing": {
+        "title": "Transparent service fees",
+        "badge": "Frevia Fee Schedule",
+        "caption": "Free job posting · $0 refund fee if a contract hold is declined or expires",
+        "popularChip": "POPULAR",
+        "cta": "Get started",
+        "columns": {
+          "plan": "Role",
+          "forWho": "For",
+          "fee": "Service Fee",
+          "price": "Monthly Fee",
+          "action": "Action"
+        },
+        "rows": {
+          "p0": {
+            "plan": "Client",
+            "forWho": "job posters",
+            "fee": "3% per contract",
+            "price": "$0 / month (free posting)"
+          },
+          "p1": {
+            "plan": "Freelancer",
+            "forWho": "service providers",
+            "fee": "5% upon milestone release",
+            "price": "$0 / month"
+          }
+        }
+      },
+      "faq": {
+        "eyebrow": "ESSENTIALS",
+        "title": "Frequently asked questions",
+        "intro": "Core rules on posting jobs, choosing freelancers, milestone acceptance, and transaction protection on Frevia.",
+        "principlesTitle": "THREE CORE PRINCIPLES",
+        "principles": {
+          "p0": "0% posting fee",
+          "p1": "Transparent milestones",
+          "p2": "Clear evidence trail"
+        },
+        "cta": "View fee schedule"
+      },
+      "sectionNav": {
+        "ariaLabel": "Page sections",
+        "hero": "Hero",
+        "manifesto": "Principle",
+        "features": "Capabilities",
+        "journey": "Progress",
+        "workflow": "Workflow",
+        "categories": "Categories",
+        "fees": "Fees",
+        "faq": "FAQ"
+      }
+    }
   },
   "language": {
     "switchTo": "Switch language"
@@ -3874,7 +4225,8 @@
     "shell": {
       "tagline": "A curated marketplace connecting talented freelancers with visionary clients.",
       "helpCenter": "Help Center",
-      "guidelines": "Guidelines"
+      "guidelines": "Guidelines",
+      "authModeNav": "Switch authentication mode"
     },
     "fields": {
       "email": "Email address",

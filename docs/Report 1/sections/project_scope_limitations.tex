@@ -102,7 +102,7 @@ Administers progressive project stages, where Client and Freelancer can define m
 
 \Needspace{5\baselineskip}
 \item \textbf{FE-15: Manage Payments \& Escrow} \\*
-Administers financial transactions via Stripe Connect, where Freelancer connects their Stripe Express payout account, checks payout readiness, and views transaction history; Client manages saved payment methods, authorizes contract hold deposits, funds milestone deposits into escrow (via Stripe Checkout or saved cards), pays flat platform fees (\$5 fixed fee per contract), and approves payment releases upon milestone sign-off; and the system executes automated webhook synchronization for escrow reconciliation.
+Administers financial transactions via Stripe Connect, where Freelancer connects their Stripe Express payout account, checks payout readiness, and views transaction history; Client manages saved payment methods, authorizes initial contract hold deposits (covering selected milestones plus the 3\% client platform fee on total contract value, voided at \$0 if rejected or expired), funds milestone deposits into escrow (via Stripe Checkout or saved cards), and approves payment releases upon milestone sign-off (deducting the 5\% freelancer service fee for 95\% net Stripe Connect transfer); and the system executes automated webhook synchronization for escrow reconciliation.
 
 \end{itemize}
 
@@ -368,11 +368,11 @@ Each limitation below details the concrete operational boundary, its resolution 
 \end{itemize}
 
 \Needspace{6\baselineskip}
-\item[LI-07] \textbf{Identity Verification Document Scope (CCCD Focus)}
+\item[LI-07] \textbf{Identity Verification Document Scope (CCCD Focus with Foreign ID Benchmark Support)}
 \begin{itemize}[leftmargin=0.5cm, label=--]
-\item \textbf{Problem Statement:} The identity verification OCR and liveness pipeline is tuned to Vietnamese National Identity Cards ({\fontencoding{T5}\selectfont Căn cước công dân} -- CCCD). International passports, driver's licenses, and foreign identity cards may have lower OCR recognition rates.
+\item \textbf{Problem Statement:} The production identity verification OCR and QR pipeline is tuned primarily to Vietnamese National Identity Cards ({\fontencoding{T5}\selectfont Căn cước công dân} -- CCCD) for Frevia's core Vietnamese market. While the tamper-detection and facial verification pipeline has also been evaluated against international multi-language ID templates using the public FantasyID dataset~[8], foreign passports, driver's licenses, and unfamiliar national ID layouts that lack a Vietnamese QR payload or a 9--12 digit document number format may return empty parsed OCR number fields.
 \item \textbf{Current Status:} Partially Mitigated.
-\item \textbf{Resolution / Mitigation Method:} Document type validation and OCR confidence scoring prevent misclassification. If an unusual or international document receives low confidence scores, the system automatically flags the submission for manual Administrator review, where admins can inspect front and back scans and approve valid credentials.
+\item \textbf{Resolution / Mitigation Method:} With default non-mandatory QR settings (\texttt{AI\_QR\_REQUIRE=false}), foreign or non-CCCD documents that satisfy facial matching, liveness, and tamper checks still enter the Administrator \texttt{PENDING} queue for manual review even when regex OCR document-number extraction returns empty, and users also have a manual upload path. Administrators inspect front and back scans alongside AI biometric/tamper results before approving or rejecting credentials.
 \end{itemize}
 
 \Needspace{6\baselineskip}

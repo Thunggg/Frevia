@@ -221,6 +221,11 @@ html.forum-theme [data-slot="skeleton"] {
     font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
 
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
   .container {
     @apply w-full mx-auto px-4 sm:px-6 lg:px-8;
     max-width: 1280px;
