@@ -193,8 +193,8 @@ The Dispute Resolution \& Expert Arbitration module provides a structured two-ti
 
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{Screen Name \& Route Path:} Expert Dispute Arbitration Queue -- \texttt{/admin/\allowbreak{}disputes}.
-  \item \textbf{Target Actor:} Expert (and Administrator with Dispute Permissions).
-  \item \Needspace{6\baselineskip}\textbf{Before You Begin:} Signed in with \texttt{EXPERT} or authorized \texttt{ADMIN} portal credentials.
+  \item \textbf{Target Actor:} Expert (using the permission-protected \texttt{/admin/disputes} back-office route; Administrators without an active \texttt{EXPERT} role and profile are denied access).
+  \item \Needspace{6\baselineskip}\textbf{Before You Begin:} Signed in with active \texttt{EXPERT} role credentials and \texttt{GET /api/expert/disputes} permission.
 \end{itemize}
 \begin{figure}[H]\centering
   \includegraphics[width=0.90\textwidth]{images/disputes/m33_08_view_expert_dispute_list_guide.png}
@@ -210,7 +210,7 @@ The Dispute Resolution \& Expert Arbitration module provides a structured two-ti
 \Needspace{6\baselineskip}\paragraph{After You Submit (Result \& Troubleshooting):}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{What Happens Next:} Escalated disputes requiring independent domain judgment load in priority order.
-  \item \textbf{Troubleshooting \& Common Messages:} Standard Client/Freelancer accounts without RBAC dispute access are redirected away from \texttt{/admin/disputes}.
+  \item \textbf{Troubleshooting \& Common Messages:} Non-\texttt{EXPERT} accounts (including Clients, Freelancers, and pure Administrators without an active \texttt{ExpertProfile}) cannot load or decide cases on \texttt{/admin/disputes}.
 \end{itemize}
 
 % -----------------------------------------------------------------------------
@@ -219,7 +219,7 @@ The Dispute Resolution \& Expert Arbitration module provides a structured two-ti
 
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{Screen Name \& Route Path:} Expert Arbitration Dossier -- \texttt{/admin/\allowbreak{}disputes/\allowbreak{}[id]}.
-  \item \textbf{Target Actor:} Expert / Administrator.
+  \item \textbf{Target Actor:} Expert.
   \item \Needspace{6\baselineskip}\textbf{Before You Begin:} Click \textbf{View} on any case inside \texttt{/admin/disputes}.
 \end{itemize}
 \begin{figure}[H]\centering
@@ -245,7 +245,7 @@ The Dispute Resolution \& Expert Arbitration module provides a structured two-ti
 
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{Screen Name \& Route Path:} Expert Arbitration Workbench -- \texttt{/admin/\allowbreak{}disputes/\allowbreak{}[id]}.
-  \item \textbf{Target Actor:} Expert / Administrator.
+  \item \textbf{Target Actor:} Expert.
   \item \Needspace{6\baselineskip}\textbf{Before You Begin:} Open an escalated case in \textit{Under Expert Review} state.
 \end{itemize}
 \begin{figure}[H]\centering

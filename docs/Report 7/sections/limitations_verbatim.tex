@@ -44,7 +44,7 @@ Each limitation below details the concrete operational boundary, its resolution 
 \begin{itemize}[leftmargin=0.5cm, label=--]
 \item \textbf{Problem Statement:} AI integration is scoped strictly to four advisory workflows: CV skill extraction, identity document OCR/liveness verification, community forum moderation scoring, and explainable job--freelancer recommendation ranking. Autonomous AI hiring, automated contract formation, and autonomous dispute adjudication are excluded.
 \item \textbf{Current Status:} Solved by Architectural Design (Human-in-the-Loop Governance).
-\item \textbf{Resolution / Mitigation Method:} Keeping AI in an advisory role is a deliberate design decision to prevent algorithmic bias, hallucination, and legal liability. All legally binding decisions (hiring candidates, verifying identity badges, banning accounts, and settling financial disputes) strictly require explicit human authorization (Client or Administrator).
+\item \textbf{Resolution / Mitigation Method:} Keeping AI in an advisory role is a deliberate design decision to prevent algorithmic bias, hallucination, and legal liability. All legally binding decisions (hiring candidates, verifying identity badges, banning accounts, and settling financial disputes) strictly require explicit human authorization (Client, Expert, or Administrator).
 \end{itemize}
 
 \Needspace{6\baselineskip}
@@ -64,9 +64,9 @@ Each limitation below details the concrete operational boundary, its resolution 
 \end{itemize}
 
 \Needspace{6\baselineskip}
-\item[LI-08] \textbf{Administrative Arbitration vs. Statutory Legal Proceedings}
+\item[LI-08] \textbf{Platform Arbitration vs. Statutory Legal Proceedings}
 \begin{itemize}[leftmargin=0.5cm, label=--]
-\item \textbf{Problem Statement:} Platform dispute arbitration is an administrative contractual resolution conducted by system administrators, not an official court of law or statutory arbitration panel. The platform cannot execute wage garnishments or legal chargeback litigation.
+\item \textbf{Problem Statement:} Platform dispute arbitration is a contractual resolution conducted by domain expert arbitrators, not an official court of law or statutory arbitration panel. The platform cannot execute wage garnishments or legal chargeback litigation.
 \item \textbf{Current Status:} Addressed by Terms of Service and Exportable Evidence.
 \item \textbf{Resolution / Mitigation Method:} Users agree in the Terms of Service to abide by platform escrow distribution decisions. Furthermore, every dispute generates an immutable, exportable audit trail (including contract terms, milestone submissions, timestamped communications, and filed evidence) that either party can legally submit to civil courts or external arbitration authorities.
 \end{itemize}

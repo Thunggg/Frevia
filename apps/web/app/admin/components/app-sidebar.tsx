@@ -7,7 +7,7 @@ import {
   SidebarContent,
   SidebarHeader,
 } from "@repo/ui/components/shadcn/sidebar";
-import type { GetMeResType } from "@shared/types";
+import { RoleName, type GetMeResType } from "@shared/types";
 import {
   FolderTree,
   LayoutDashboard,
@@ -39,6 +39,7 @@ const ALL_NAV_ITEMS: NavItem[] = [
     href: "/admin/disputes",
     icon: Scale,
     requiredPermissions: ["/api/expert/disputes"],
+    requiredRoles: [RoleName.EXPERT],
   },
   {
     titleKey: "skills",
@@ -161,7 +162,7 @@ export function AppSidebar({
   const user = me ?? initialUser;
 
   // Lọc động danh mục menu theo quyền thực tế của role
-  // - Admin (sở hữu '*') -> hiển thị toàn bộ
+  // - Admin (sở hữu '*') -> hiển thị các mục quản trị (trừ mục ràng buộc role chuyên biệt như Expert Disputes)
   // - Expert -> chỉ hiển thị các phần được cấp (Disputes...)
   // - Role mới / CSKH -> chỉ hiển thị chính xác các mục được gán quyền
   // - Nhóm menu không có mục con nào hợp lệ sẽ tự động ẩn hoàn toàn
@@ -172,16 +173,30 @@ export function AppSidebar({
 
     const userPermissions = user.permissions ?? [];
     const userModules = user.permissionModules ?? [];
+    const userRoles = user.roles ?? [];
+
+    const hasRequiredRole = (requiredRoles?: string[]) => {
+      if (!requiredRoles?.length) {
+        return true;
+      }
+      return userRoles.some((r) => requiredRoles.includes(r.name));
+    };
 
     return ALL_NAV_ITEMS.map((item) => {
+      if (!hasRequiredRole(item.requiredRoles)) {
+        return null;
+      }
+
       // Xử lý nhóm menu có danh sách con (collapsible)
       if (item.children?.length) {
-        const visibleChildren = item.children.filter((child) =>
-          hasMenuPermission(
-            userPermissions,
-            userModules,
-            child.requiredPermissions,
-          ),
+        const visibleChildren = item.children.filter(
+          (child) =>
+            hasRequiredRole(child.requiredRoles) &&
+            hasMenuPermission(
+              userPermissions,
+              userModules,
+              child.requiredPermissions,
+            ),
         );
 
         // Nếu cả nhóm không có bất kỳ trang con nào được phân quyền -> ẩn nhóm

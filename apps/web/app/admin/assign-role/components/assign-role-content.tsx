@@ -99,9 +99,9 @@ export function AssignRoleContent() {
   const permissions = useMemo(
     () =>
       (data?.permissions ?? []).filter((p) =>
-        isAssignableAdminPermission(p),
+        isAssignableAdminPermission(p, role?.name),
       ),
-    [data?.permissions],
+    [data?.permissions, role?.name],
   );
 
   const assignablePermissionIds = useMemo(
@@ -114,7 +114,7 @@ export function AssignRoleContent() {
       setSelectedIds(
         new Set(
           role.permissions
-            .filter((p) => isAssignableAdminPermission(p))
+            .filter((p) => isAssignableAdminPermission(p, role.name))
             .map((p) => p.id),
         ),
       );
@@ -126,10 +126,14 @@ export function AssignRoleContent() {
 
   const adminPermissionCount = permissions.length;
 
-  // Danh sách các Cụm chức năng thuộc Admin Portal
+  // Danh sách các Cụm chức năng thuộc Admin Portal (ẩn nhóm Disputes khi role không phải EXPERT)
   const availableGroups = useMemo(() => {
-    return getAllFeatureGroups("ADMIN");
-  }, []);
+    return getAllFeatureGroups("ADMIN").filter(
+      (g) =>
+        g.key !== "ADMIN_DISPUTES" ||
+        role?.name?.trim().toUpperCase() === RoleName.EXPERT,
+    );
+  }, [role?.name]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();

@@ -100,11 +100,11 @@ Assumptions: & \multicolumn{3}{L{11.1cm}|}{Parties have attempted direct communi
 \\endlastfoot
 Created By: & Vo Nhut Tin & Date Created: & DD/MM/YYYY \\ \hline
 
-Primary Actor: & Client, Freelancer, Admin, Expert & Secondary Actors: & N/A \\ \hline
+Primary Actor: & Client, Freelancer & Secondary Actors: & N/A \\ \hline
 
 Trigger: & \multicolumn{3}{L{11.1cm}|}{When a user navigates to the ``Disputes'' section from the main navigation menu.} \\ \hline
 
-Description: & \multicolumn{3}{p{11.1cm}|}{Allows a Client, Freelancer, Administrator, or Expert to retrieve a paginated overview of disputes relevant to their account, with status filters and deadline countdown indicators.} \\ \hline
+Description: & \multicolumn{3}{p{11.1cm}|}{Allows a Client or Freelancer to retrieve a paginated overview of disputes relevant to their contracts, with status filters and deadline countdown indicators.} \\ \hline
 
 Preconditions: & \multicolumn{3}{L{11.1cm}|}{
 \textbf{PRE-1} The user is authenticated in the system. \newline
@@ -118,7 +118,7 @@ Post-conditions: & \multicolumn{3}{L{11.1cm}|}{
 Normal Flow: & \multicolumn{3}{L{11.1cm}|}{
 \textbf{A. View Disputes List} \newline
 1. The user navigates to the Disputes page. \newline
-2. The system queries disputes where the user is either the opener or the respondent (or all platform disputes if Admin). \newline
+2. The system queries disputes where the user is either the opener or the respondent. \newline
 3. The system sorts disputes chronologically with urgent cases (pending response deadline) prioritized at the top. \newline
 4. The system renders dispute summary cards displaying: Dispute ID, Contract Title, Disputed Amount, Opener, Respondent, Status Badge, and Response Deadline.
 } \\ \hline
@@ -144,8 +144,8 @@ Priority: & \multicolumn{3}{L{11.1cm}|}{High} \\ \hline
 Frequency of Use: & \multicolumn{3}{L{11.1cm}|}{Medium} \\ \hline
 
 Business Rules: & \multicolumn{3}{L{11.1cm}|}{
-BR-DISPUTE-04: Non-admin users can only view disputes in which they are an opener or respondent. \newline
-BR-DISPUTE-05: Administrators have global visibility into all platform dispute records.
+BR-DISPUTE-04: Strict tenant-level isolation prevents users from browsing disputes outside their own contracts. \newline
+BR-DISPUTE-05: Disputes with active response deadlines must display dynamic real-time countdown badges.
 } \\ \hline
 
 Other Information: & \multicolumn{3}{L{11.1cm}|}{N/A} \\ \hline
@@ -222,7 +222,7 @@ Priority: & \multicolumn{3}{L{11.1cm}|}{High} \\ \hline
 Frequency of Use: & \multicolumn{3}{L{11.1cm}|}{High} \\ \hline
 
 Business Rules: & \multicolumn{3}{L{11.1cm}|}{
-BR-DISPUTE-06: Case evidence and claims are strictly accessible only to case participants, designated administrators, and assigned experts.
+BR-DISPUTE-06: Case evidence and claims are strictly accessible only to direct dispute participants (\texttt{openedById} or \texttt{respondentId}) on participant endpoints, and active Experts on escalated cases.
 } \\ \hline
 
 Other Information: & \multicolumn{3}{L{11.1cm}|}{N/A} \\ \hline
@@ -413,7 +413,7 @@ Preconditions: & \multicolumn{3}{L{11.1cm}|}{
 Post-conditions: & \multicolumn{3}{L{11.1cm}|}{
 \textbf{POST-1} Dispute status is transitioned to \texttt{WITHDRAWN}. \newline
 \textbf{POST-2} Milestone status is restored from \texttt{DISPUTED} to its previous active state, unfreezing escrow funds. \newline
-\textbf{POST-3} The counterpart and administrator receive a notification confirming the dispute withdrawal.
+\textbf{POST-3} The counterpart receives a notification confirming the dispute withdrawal.
 } \\ \hline
 
 Normal Flow: & \multicolumn{3}{L{11.1cm}|}{
@@ -439,7 +439,7 @@ Exceptions: & \multicolumn{3}{L{11.1cm}|}{
 2. The system rejects the action with: ``Only the user who opened this dispute can withdraw it.'' \newline
 3. The use case ends. \newline
 \textbf{EX-02: Binding Ruling Already Issued} \newline
-1. If an expert or administrator has already rendered a decision, the system displays: ``Disputes cannot be withdrawn after an arbitration ruling has been issued.'' \newline
+1. If an Expert arbitrator has already rendered a decision, the system displays: ``Disputes cannot be withdrawn after an arbitration ruling has been issued.'' \newline
 2. The use case ends.
 } \\ \hline
 
@@ -475,14 +475,14 @@ Assumptions: & \multicolumn{3}{L{11.1cm}|}{Parties may choose to withdraw follow
 \\endlastfoot
 Created By: & Vo Nhut Tin & Date Created: & DD/MM/YYYY \\ \hline
 
-Primary Actor: & Client, Freelancer, Admin & Secondary Actors: & Expert \\ \hline
+Primary Actor: & Client, Freelancer & Secondary Actors: & Expert \\ \hline
 
-Trigger: & \multicolumn{3}{L{11.1cm}|}{When parties are unable to reach bilateral agreement or an Admin refers a complex dispute to a specialized expert.} \\ \hline
+Trigger: & \multicolumn{3}{L{11.1cm}|}{When parties are unable to reach bilateral agreement (counterparty declines or the 48-hour response deadline expires) and a contract participant escalates the dispute to an Expert.} \\ \hline
 
 Description: & \multicolumn{3}{p{11.1cm}|}{Escalates an unresolved dispute to a certified domain Expert arbitrator for technical review and binding arbitration ruling.} \\ \hline
 
 Preconditions: & \multicolumn{3}{L{11.1cm}|}{
-\textbf{PRE-1} The user is an authenticated dispute participant or Administrator. \newline
+\textbf{PRE-1} The user is an authenticated direct dispute participant (\texttt{openedById} or \texttt{respondentId}). \newline
 \textbf{PRE-2} The dispute status is \texttt{UNDER\_REVIEW}. \newline
 \textbf{PRE-3} The contract category matches available expert domain specializations.
 } \\ \hline
@@ -549,14 +549,14 @@ Assumptions: & \multicolumn{3}{L{11.1cm}|}{Sufficient certified domain experts a
 \\endlastfoot
 Created By: & Vo Nhut Tin & Date Created: & DD/MM/YYYY \\ \hline
 
-Primary Actor: & Expert, Admin & Secondary Actors: & N/A \\ \hline
+Primary Actor: & Expert & Secondary Actors: & N/A \\ \hline
 
-Trigger: & \multicolumn{3}{L{11.1cm}|}{When an authenticated Expert or Administrator navigates to the ``Expert Arbitration'' portal.} \\ \hline
+Trigger: & \multicolumn{3}{L{11.1cm}|}{When an authenticated active Expert navigates to the ``Expert Arbitration'' portal.} \\ \hline
 
 Description: & \multicolumn{3}{p{11.1cm}|}{Displays a specialized arbitration worklist of escalated dispute cases filtered by domain expertise, urgency, disputed escrow value, and assignment status.} \\ \hline
 
 Preconditions: & \multicolumn{3}{L{11.1cm}|}{
-\textbf{PRE-1} The user is authenticated and holds the Expert or Admin role. \newline
+\textbf{PRE-1} The user is authenticated with \texttt{roleName === EXPERT} and holds an active \texttt{ExpertProfile}. \newline
 \textbf{PRE-2} The database connection is active.
 } \\ \hline
 
@@ -581,7 +581,7 @@ Alternative Flows: & \multicolumn{3}{L{11.1cm}|}{
 
 Exceptions: & \multicolumn{3}{L{11.1cm}|}{
 \textbf{EX-01: Unauthorized Role} \newline
-1. A standard Client or Freelancer attempts direct navigation to the expert dispute list. \newline
+1. A non-Expert user (Client, Freelancer, or Administrator without an active Expert profile) attempts direct navigation to the expert dispute list. \newline
 2. The system denies access with HTTP 403 Forbidden. \newline
 3. The use case ends.
 } \\ \hline
@@ -591,7 +591,7 @@ Priority: & \multicolumn{3}{L{11.1cm}|}{Medium} \\ \hline
 Frequency of Use: & \multicolumn{3}{L{11.1cm}|}{Medium} \\ \hline
 
 Business Rules: & \multicolumn{3}{L{11.1cm}|}{
-BR-DISPUTE-15: Only users with verified Expert or Admin roles can access the Expert Dispute List. \newline
+BR-DISPUTE-15: Only users holding the \texttt{EXPERT} role (with an active Expert profile) can access \texttt{/api/expert/disputes}; Administrators and other roles receive HTTP 403 Forbidden. \newline
 BR-DISPUTE-16: Experts cannot view or arbitrate disputes involving contracts where they have an active conflict of interest.
 } \\ \hline
 
@@ -618,14 +618,14 @@ Assumptions: & \multicolumn{3}{L{11.1cm}|}{Experts maintain active certification
 \\endlastfoot
 Created By: & Vo Nhut Tin & Date Created: & DD/MM/YYYY \\ \hline
 
-Primary Actor: & Expert, Admin & Secondary Actors: & N/A \\ \hline
+Primary Actor: & Expert & Secondary Actors: & N/A \\ \hline
 
-Trigger: & \multicolumn{3}{L{11.1cm}|}{When an Expert or Administrator opens a specific escalated dispute from the expert worklist.} \\ \hline
+Trigger: & \multicolumn{3}{L{11.1cm}|}{When an active Expert opens a specific escalated dispute from the expert worklist.} \\ \hline
 
 Description: & \multicolumn{3}{p{11.1cm}|}{Provides a specialized arbitration console allowing domain experts to inspect contract milestone requirements, examine symmetric evidence files, analyze communication logs, and prepare a binding decision.} \\ \hline
 
 Preconditions: & \multicolumn{3}{L{11.1cm}|}{
-\textbf{PRE-1} The user is an authenticated Expert or Administrator. \newline
+\textbf{PRE-1} The user is an authenticated active Expert. \newline
 \textbf{PRE-2} The dispute status is \texttt{ESCALATED\_TO\_EXPERT}. \newline
 \textbf{PRE-3} The dispute record exists.
 } \\ \hline
@@ -691,14 +691,14 @@ Assumptions: & \multicolumn{3}{L{11.1cm}|}{Evidence files are stored securely an
 \\endlastfoot
 Created By: & Vo Nhut Tin & Date Created: & DD/MM/YYYY \\ \hline
 
-Primary Actor: & Expert, Admin & Secondary Actors: & Client, Freelancer \\ \hline
+Primary Actor: & Expert & Secondary Actors: & Client, Freelancer \\ \hline
 
-Trigger: & \multicolumn{3}{L{11.1cm}|}{When an Expert or Administrator completes evaluation in the arbitration console and clicks ``Issue Binding Decision''.} \\ \hline
+Trigger: & \multicolumn{3}{L{11.1cm}|}{When an active Expert completes evaluation in the arbitration console and clicks ``Issue Binding Decision''.} \\ \hline
 
-Description: & \multicolumn{3}{p{11.1cm}|}{Allows an Expert arbitrator (or Admin) to formulate and issue the final binding decision, defining the exact percentage or financial split of milestone escrow funds between Client and Freelancer along with formal technical findings, automatically disbursing escrow funds.} \\ \hline
+Description: & \multicolumn{3}{p{11.1cm}|}{Allows an active Expert arbitrator to formulate and issue the final binding decision, defining the exact percentage or financial split of milestone escrow funds between Client and Freelancer along with formal technical findings, automatically disbursing escrow funds.} \\ \hline
 
 Preconditions: & \multicolumn{3}{L{11.1cm}|}{
-\textbf{PRE-1} The user is an authenticated Expert or Administrator assigned to this dispute. \newline
+\textbf{PRE-1} The user is authenticated with \texttt{roleName === EXPERT} and an active \texttt{ExpertProfile}. \newline
 \textbf{PRE-2} The dispute status is \texttt{ESCALATED\_TO\_EXPERT}. \newline
 \textbf{PRE-3} Total milestone escrow funds remain securely locked in escrow.
 } \\ \hline

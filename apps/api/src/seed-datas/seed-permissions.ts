@@ -217,7 +217,9 @@ async function bootstrap() {
     where: { deletedAt: null },
   });
 
-  const adminPermissionIds = updatedPermissionInDb.map((item) => item.id);
+  const adminPermissionIds = updatedPermissionInDb
+    .filter((item) => !item.path.startsWith('/api/expert/disputes'))
+    .map((item) => item.id);
   const expertPermissionIds = updatedPermissionInDb
     .filter((item) => expertDefaultRoutes.has(`${item.method} ${item.path}`))
     .map((item) => item.id);
