@@ -1,3 +1,4 @@
+\babel@toc {english}{}\relax 
 \contentsline {section}{Definition and Acronyms}{3}{Doc-Start}%
 \contentsline {section}{I. Record of Changes}{4}{Doc-Start}%
 \contentsline {section}{II. Testing Documentation}{5}{Doc-Start}%

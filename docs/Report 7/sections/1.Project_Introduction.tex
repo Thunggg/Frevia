@@ -6,7 +6,7 @@
 
 \section{Overview}
 
-\textbf{Frevia -- Verified Freelance Marketplace Platform} (Project Code: \texttt{SEP490\_04}) is a full-stack bilingual (English and Vietnamese) freelance marketplace and professional community platform developed by five FPT University students over 15 weeks (September to December 2026). Rather than relying solely on open unverified bidding, Frevia combines structured contract governance, milestone-scoped \textbf{Stripe Connect} escrow payments, transparent bilateral dispute arbitration, real-time messaging, and \textbf{explainable AI services} for electronic identity verification (eKYC) and CV-to-job matching.
+\textbf{Frevia: Intelligent Freelance Marketplace Platform} (Project Code: \texttt{SEP490\_04}) is a full-stack bilingual (English and Vietnamese) freelance marketplace and professional community platform developed by five FPT University students over 15 weeks (September to December 2026). Rather than relying solely on open unverified bidding, Frevia combines structured contract governance, milestone-scoped \textbf{Stripe Connect} escrow payments, transparent bilateral dispute arbitration, real-time messaging, and \textbf{explainable AI services} for electronic identity verification (eKYC) and CV-to-job matching.
 
 Table~\ref{tab:intro_summary} summarizes the high-level project profile and core engineering boundaries.
 
@@ -20,12 +20,12 @@ Table~\ref{tab:intro_summary} summarizes the high-level project profile and core
 \hline
 \rowcolor{fptHeader}
 \textbf{Attribute} & \textbf{Description} \\ \hline
-\textbf{Project Name} & Frevia -- Verified Freelance Marketplace Platform \\ \hline
+\textbf{Project Name} & Frevia: Intelligent Freelance Marketplace Platform \\ \hline
 \textbf{Project Code / Supervisor} & \texttt{SEP490\_04} -- Supervised by Ms. Cao Hong Nga (FPT University Can Tho) \\ \hline
 \textbf{Architecture} & Turborepo Monorepo: Next.js 16 (React 19) Web App, NestJS 11 API + Socket.IO, PostgreSQL 16 (Prisma 7 ORM), FastAPI Python AI Microservices \\ \hline
 \textbf{User Roles} & Guest, Client, Freelancer, Expert, and Platform Administrator \\ \hline
 \textbf{Monetization Model} & 3\% client platform fee (of total contract value) collected on initial contract escrow hold; 5\% freelancer platform fee deducted upon milestone payout (95\% net via Stripe Connect) \\ \hline
-\textbf{Scope Summary} & 10 Functional Modules covering 21 Major Features (\texttt{FE-01} to \texttt{FE-21}), 71 database entities, and Docker Compose deployment \\ \hline
+\textbf{Scope Summary} & Product level: 10 Functional Feature Groups / 21 Major Features (\texttt{FE-01}--\texttt{FE-21}); Code level: 33 Backend API Route Modules + 3 AI services; Data level: 71 Prisma models; QA level: 44 System-Test Modules \\ \hline
 \end{tabular}
 \end{table}
 
@@ -61,7 +61,12 @@ Frevia addresses these problems through four concrete mechanisms: (i) \textbf{mu
 
 \section{Report 1 -- Feature List}
 
-The functional scope delivered in Frevia comprises \textbf{10 cohesive modules} and \textbf{21 Major Features} (\texttt{FE-01} to \texttt{FE-21}), summarized in Table~\ref{tab:intro_features}.
+The functional scope delivered in Frevia is organized across three consistent levels of granularity throughout the report suite:
+\begin{itemize}[leftmargin=1.0cm, itemsep=2pt]
+    \item \textbf{Product Feature Taxonomy (10 Feature Groups / 21 Major Features):} High-level domain capabilities (\texttt{FE-01} to \texttt{FE-21}), summarized in Table~\ref{tab:intro_features}.
+    \item \textbf{Backend Architecture Modules (33 API Route Modules):} Physical NestJS domain packages in \texttt{apps/api/src/routes/} (grouped into 9 subsystems alongside AI microservices in Part~IV).
+    \item \textbf{QA \& User-Guide Modules (44 System-Test Modules):} Fine-grained UI workflow suites tracked in Report~5 (\texttt{Report5\_Test Report.xlsx}) and documented per screen in Report~6 (Parts~V--VI).
+\end{itemize}
 
 \begingroup
 \small
