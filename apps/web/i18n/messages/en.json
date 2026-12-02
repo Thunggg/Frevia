@@ -3275,7 +3275,21 @@
     "noCommentsYet": "No comments yet",
     "noCommentsDescription": "Be the first to share a tip, question, or experience.",
     "relatedPosts": "Related Posts",
-    "viewAllPosts": "View all posts"
+    "viewAllPosts": "View all posts",
+    "talksTitle": "Talks",
+    "tabActive": "Active",
+    "tabRecent": "Recent",
+    "tabUnanswered": "Unanswered",
+    "tabPopular": "Popular",
+    "topContributorsDesc": "People who started the most discussions on Talks.",
+    "unansweredTalks": "Unanswered Talks",
+    "unansweredTalksDesc": "Discussions with no comments. Be first to post a comment.",
+    "allTalksAnswered": "All discussions have been answered!",
+    "repliesCount": "{count, plural, =0 {0 replies} one {# reply} other {# replies}}",
+    "zeroComments": "0 comments",
+    "postedBy": "posted",
+    "categoriesTitle": "Categories",
+    "newTalk": "Create new talk"
   },
   "nav": {
     "roles": {

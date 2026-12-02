@@ -1,12 +1,11 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { Button } from "@repo/ui/components/shadcn/button";
-import { Input } from "@repo/ui/components/shadcn/input";
 import {
   Pagination,
   PaginationContent,
@@ -19,8 +18,9 @@ import type {
   JobCategoryBrowseItemType,
   ViewListJobResponseType,
 } from "@shared/types";
-import { Search, Briefcase, Filter, X } from "lucide-react";
+import { ArrowUpRight, Briefcase, Filter, Search, X } from "lucide-react";
 import { JobCard } from "../(freelancer)/_components/job-card";
+import "../components/home-landing.css";
 
 type FindWorkGuestViewProps = {
   initialData: ViewListJobResponseType | null;
@@ -98,263 +98,357 @@ export function FindWorkGuestView({
     router.push(`/login?redirect=${encodeURIComponent(currentPath)}`);
   };
 
+  const resetAllFilters = () => {
+    setSearch("");
+    setSelectedCategory("");
+    setSelectedBudget("");
+    router.push("/job");
+  };
+
   const activeCategoryObj = categories.find((c) => c.slug === currentCategory);
+  const sortedCategories = [...categories]
+    .sort((a, b) => b.jobCount - a.jobCount)
+    .slice(0, 8);
 
   return (
-    <div className="flex min-h-dvh flex-col bg-background font-sans">
-      <Header role="GUEST" />
+    <div className="frevia-landing flex min-h-dvh flex-col bg-[var(--lp-bg)] text-[var(--lp-fg)]">
+      <Header role="GUEST" variant="landing" />
 
-      <main className="flex-1 pb-16 pt-6">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Top Integrated Toolbar: Search & Find Work & Total Jobs on the Left, Filters & Sort on the Right */}
-          <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            {/* Left: Search input, Find Work button, and Showing X jobs */}
-            <form
-              onSubmit={handleSearchSubmit}
-              className="flex flex-1 flex-wrap items-center gap-3 sm:flex-nowrap"
-            >
-              <div className="relative min-w-[220px] max-w-md flex-1">
-                <Search className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-                <Input
-                  type="text"
-                  placeholder={t("searchPlaceholderGuest")}
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  className="h-10 rounded-xl border-border bg-background pl-10 pr-4 text-xs sm:text-sm focus-visible:ring-1 focus-visible:ring-[#0069D3]"
-                />
-              </div>
-
-              <Button
-                type="submit"
-                className="h-10 rounded-xl bg-[#0069D3] px-5 text-xs sm:text-sm font-semibold text-white shadow-xs hover:bg-[#005bb8] cursor-pointer shrink-0"
-              >
-                {t("findWorkBtn")}
-              </Button>
-
-              <span className="whitespace-nowrap text-xs sm:text-sm font-medium text-muted-foreground pl-1">
-                {t("showingJobsCount", { count: total })}
-              </span>
-            </form>
-
-            {/* Right: Filters (Category, Budget) next to Sort by */}
-            <div className="flex flex-wrap items-center gap-2.5 self-start lg:self-center shrink-0">
-              {/* Category Select Filter */}
-              <select
-                value={selectedCategory}
-                onChange={(e) => {
-                  setSelectedCategory(e.target.value);
-                  handleFilter({ category: e.target.value });
-                }}
-                className="h-10 rounded-xl border border-border bg-background px-3 text-xs font-medium text-foreground cursor-pointer focus:outline-hidden"
-              >
-                <option value="">{t("allCategories")}</option>
-                {categories.map((cat) => (
-                  <option key={cat.id} value={cat.slug}>
-                    {cat.name} ({cat.jobCount})
-                  </option>
-                ))}
-              </select>
-
-              {/* Budget Select Filter */}
-              <select
-                value={selectedBudget}
-                onChange={(e) => {
-                  setSelectedBudget(e.target.value);
-                  handleFilter({ budget: e.target.value });
-                }}
-                className="h-10 rounded-xl border border-border bg-background px-3 text-xs font-medium text-foreground cursor-pointer focus:outline-hidden"
-              >
-                <option value="">{t("allBudgets")}</option>
-                <option value="under-500">{t("under500")}</option>
-                <option value="500-1000">{t("500to1000")}</option>
-                <option value="1000-5000">{t("1000to5000")}</option>
-                <option value="5000-plus">{t("over5000")}</option>
-              </select>
-
-              {/* Sort by */}
-              <div className="flex items-center gap-1.5 text-xs text-muted-foreground pl-1">
-                <span className="hidden sm:inline">{t("sortByLabel")}</span>
-                <select
-                  value={selectedSort}
-                  onChange={(e) => {
-                    setSelectedSort(e.target.value);
-                    handleFilter({ sort: e.target.value });
-                  }}
-                  className="h-10 rounded-xl border border-border bg-background px-2.5 text-xs font-medium text-foreground cursor-pointer focus:outline-hidden"
+      <main className="flex-1">
+        {/* ── Search & Filter Toolbar ── */}
+        <section className="border-b border-[var(--lp-ring)] bg-[var(--lp-bg)]">
+          <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-8 lg:px-[var(--lp-gutter)]">
+            <div className="border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-3 sm:p-4">
+              <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+                <form
+                  onSubmit={handleSearchSubmit}
+                  className="flex flex-1 flex-col gap-2 sm:flex-row sm:items-center"
                 >
-                  <option value="newest">{t("newest")}</option>
-                  <option value="oldest">{t("oldest")}</option>
-                  <option value="budget-high">{t("budgetHigh")}</option>
-                  <option value="budget-low">{t("budgetLow")}</option>
-                </select>
-              </div>
-            </div>
-          </div>
+                  <div className="relative flex-1">
+                    <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[var(--lp-fg-muted)]" />
+                    <input
+                      type="text"
+                      placeholder={t("searchPlaceholderGuest")}
+                      value={search}
+                      onChange={(e) => setSearch(e.target.value)}
+                      className="h-11 w-full rounded-none border border-[var(--lp-ring)] bg-[var(--lp-bg)] pl-10 pr-4 text-xs text-[var(--lp-fg)] placeholder:text-[var(--lp-fg-muted)] focus:border-[var(--lp-accent)] focus:outline-none sm:text-sm"
+                    />
+                  </div>
 
-          {/* Active Filter Pill if active */}
-          {(currentCategory || currentKeyword || currentBudget) && (
-            <div className="mb-4 flex flex-wrap items-center gap-2">
-              <span className="text-xs text-muted-foreground">{t("filterBy")}</span>
-              {currentCategory && (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-[#0069D3] dark:border-blue-900 dark:bg-blue-950/50 dark:text-blue-300">
-                  <Filter className="size-3" />
-                  {activeCategoryObj?.name || currentCategory}
                   <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedCategory("");
-                      handleFilter({ category: "" });
-                    }}
-                    className="ml-1 rounded-full p-0.5 hover:bg-blue-200/50 cursor-pointer"
+                    type="submit"
+                    className="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-none border border-[var(--lp-accent)] bg-[var(--lp-accent)] px-6 font-mono text-xs uppercase tracking-[0.08em] text-white transition-colors hover:bg-[var(--lp-hero-cta-hover)]"
                   >
-                    <X className="size-3" />
+                    <span>{t("findWorkBtn")}</span>
+                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
                   </button>
-                </span>
-              )}
-              {currentKeyword && (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-300 bg-zinc-100 px-3 py-1 text-xs font-medium text-foreground dark:border-zinc-700 dark:bg-zinc-800">
-                  &quot;{currentKeyword}&quot;
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSearch("");
-                      handleFilter({ keyword: "" });
-                    }}
-                    className="ml-1 rounded-full p-0.5 hover:bg-zinc-200 dark:hover:bg-zinc-700 cursor-pointer"
-                  >
-                    <X className="size-3" />
-                  </button>
-                </span>
-              )}
-              <Button
-                variant="ghost"
-                size="sm"
-                className="h-7 text-xs text-muted-foreground hover:text-foreground cursor-pointer"
-                onClick={() => {
-                  setSearch("");
-                  setSelectedCategory("");
-                  setSelectedBudget("");
-                  router.push("/job");
-                }}
-              >
-                {t("clearAllFilters")}
-              </Button>
-            </div>
-          )}
 
-          {/* Content area: Job Cards */}
-          <div className="w-full space-y-4">
-            {jobs.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-border bg-white p-12 text-center dark:bg-zinc-900">
-                <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-full bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
-                  <Briefcase className="size-6" />
+                  <span className="mono-label whitespace-nowrap pl-1 tabular-nums">
+                    {t("showingJobsCount", { count: total })}
+                  </span>
+                </form>
+
+                <div className="flex flex-wrap items-center gap-2 lg:shrink-0">
+                  <select
+                    value={selectedCategory}
+                    onChange={(e) => {
+                      setSelectedCategory(e.target.value);
+                      handleFilter({ category: e.target.value });
+                    }}
+                    aria-label={t("allCategories")}
+                    className="h-11 cursor-pointer rounded-none border border-[var(--lp-ring)] bg-[var(--lp-bg)] px-3 text-xs font-medium text-[var(--lp-fg)] focus:border-[var(--lp-accent)] focus:outline-none"
+                  >
+                    <option value="">{t("allCategories")}</option>
+                    {categories.map((cat) => (
+                      <option key={cat.id} value={cat.slug}>
+                        {cat.name} ({cat.jobCount})
+                      </option>
+                    ))}
+                  </select>
+
+                  <select
+                    value={selectedBudget}
+                    onChange={(e) => {
+                      setSelectedBudget(e.target.value);
+                      handleFilter({ budget: e.target.value });
+                    }}
+                    aria-label={t("allBudgets")}
+                    className="h-11 cursor-pointer rounded-none border border-[var(--lp-ring)] bg-[var(--lp-bg)] px-3 text-xs font-medium text-[var(--lp-fg)] focus:border-[var(--lp-accent)] focus:outline-none"
+                  >
+                    <option value="">{t("allBudgets")}</option>
+                    <option value="under-500">{t("under500")}</option>
+                    <option value="500-1000">{t("500to1000")}</option>
+                    <option value="1000-5000">{t("1000to5000")}</option>
+                    <option value="5000-plus">{t("over5000")}</option>
+                  </select>
+
+                  <select
+                    value={selectedSort}
+                    onChange={(e) => {
+                      setSelectedSort(e.target.value);
+                      handleFilter({ sort: e.target.value });
+                    }}
+                    aria-label={t("sortByLabel")}
+                    className="h-11 cursor-pointer rounded-none border border-[var(--lp-ring)] bg-[var(--lp-bg)] px-3 text-xs font-medium text-[var(--lp-fg)] focus:border-[var(--lp-accent)] focus:outline-none"
+                  >
+                    <option value="newest">{t("newest")}</option>
+                    <option value="oldest">{t("oldest")}</option>
+                    <option value="budget-high">{t("budgetHigh")}</option>
+                    <option value="budget-low">{t("budgetLow")}</option>
+                  </select>
                 </div>
-                <h3 className="text-base font-semibold text-foreground">
-                  {t("emptyTitle")}
-                </h3>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  {t("emptyDescription")}
-                </p>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="mt-4 rounded-full text-xs cursor-pointer"
-                  onClick={() => {
-                    setSearch("");
-                    setSelectedCategory("");
-                    setSelectedBudget("");
-                    router.push("/job");
-                  }}
-                >
-                  {t("clearAllFilters")}
-                </Button>
               </div>
-            ) : (
-              <div className="space-y-4">
-                {jobs.map((job, idx) => (
-                  <JobCard
-                    key={job.id}
-                    job={job}
-                    index={idx}
-                    jobBaseUrl="/job"
-                    filterBasePath="/job"
-                    canBookmark={true}
-                    onToggleBookmark={handleGuestBookmark}
-                    showApplyButton={true}
-                  />
-                ))}
-              </div>
-            )}
 
-            {/* Pagination */}
-            {totalPages > 1 ? (
-              <div className="pt-6">
-                <Pagination>
-                  <PaginationContent>
-                    <PaginationItem>
-                      <PaginationPrevious
-                        href="#"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          if (currentPage > 1) handlePageChange(currentPage - 1);
+              {(currentCategory || currentKeyword || currentBudget) && (
+                <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[var(--lp-ring)] pt-3">
+                  <span className="mono-label">{t("filterBy")}</span>
+                  {currentCategory && (
+                    <span className="inline-flex items-center gap-2 border border-[var(--lp-accent)] bg-[var(--lp-accent-glow)] px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-accent)]">
+                      <Filter className="size-3 shrink-0" />
+                      {activeCategoryObj?.name || currentCategory}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedCategory("");
+                          handleFilter({ category: "" });
                         }}
-                        className={
-                          currentPage <= 1
-                            ? "pointer-events-none opacity-50"
-                            : "cursor-pointer"
-                        }
-                      />
-                    </PaginationItem>
-                    {Array.from({ length: totalPages }).map((_, idx) => {
-                      const pageNum = idx + 1;
-                      if (
-                        pageNum === 1 ||
-                        pageNum === totalPages ||
-                        (pageNum >= currentPage - 1 &&
-                          pageNum <= currentPage + 1)
-                      ) {
-                        return (
-                          <PaginationItem key={pageNum}>
-                            <PaginationLink
-                              href="#"
-                              isActive={pageNum === currentPage}
-                              onClick={(e) => {
-                                e.preventDefault();
-                                handlePageChange(pageNum);
-                              }}
-                              className="cursor-pointer"
-                            >
-                              {pageNum}
-                            </PaginationLink>
-                          </PaginationItem>
-                        );
-                      }
-                      return null;
-                    })}
-                    <PaginationItem>
-                      <PaginationNext
-                        href="#"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          if (currentPage < totalPages)
-                            handlePageChange(currentPage + 1);
+                        className="ml-0.5 cursor-pointer hover:opacity-70"
+                        aria-label={t("clearAllFilters")}
+                      >
+                        <X className="size-3" />
+                      </button>
+                    </span>
+                  )}
+                  {currentKeyword && (
+                    <span className="inline-flex items-center gap-2 border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-3 py-1.5 font-mono text-[11px] text-[var(--lp-fg)]">
+                      &quot;{currentKeyword}&quot;
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSearch("");
+                          handleFilter({ keyword: "" });
                         }}
-                        className={
-                          currentPage >= totalPages
-                            ? "pointer-events-none opacity-50"
-                            : "cursor-pointer"
-                        }
-                      />
-                    </PaginationItem>
-                  </PaginationContent>
-                </Pagination>
-              </div>
-            ) : null}
+                        className="ml-0.5 cursor-pointer hover:opacity-70"
+                        aria-label={t("clearAllFilters")}
+                      >
+                        <X className="size-3" />
+                      </button>
+                    </span>
+                  )}
+                  {currentBudget && (
+                    <span className="inline-flex items-center gap-2 border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-3 py-1.5 font-mono text-[11px] text-[var(--lp-fg)]">
+                      {currentBudget}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedBudget("");
+                          handleFilter({ budget: "" });
+                        }}
+                        className="ml-0.5 cursor-pointer hover:opacity-70"
+                        aria-label={t("clearAllFilters")}
+                      >
+                        <X className="size-3" />
+                      </button>
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={resetAllFilters}
+                    className="ml-auto cursor-pointer font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)] transition-colors hover:text-[var(--lp-accent)]"
+                  >
+                    {t("clearAllFilters")}
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
-        </div>
+        </section>
+
+        {/* ── Main Content Grid ── */}
+        <section className="mx-auto max-w-[1440px] px-4 py-10 sm:px-8 lg:px-[var(--lp-gutter)] lg:py-12">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+            {/* Left: Job Feed */}
+            <div className="lg:col-span-8">
+              {jobs.length === 0 ? (
+                <div className="border border-dashed border-[var(--lp-ring)] bg-[var(--lp-surface)] px-6 py-16 text-center">
+                  <div className="mx-auto mb-4 flex size-12 items-center justify-center border border-[var(--lp-ring)] bg-[var(--lp-bg)] text-[var(--lp-fg-muted)]">
+                    <Briefcase className="size-5" />
+                  </div>
+                  <h3 className="text-base font-medium text-[var(--lp-fg)]">
+                    {t("emptyTitle")}
+                  </h3>
+                  <p className="mx-auto mt-1.5 max-w-md text-xs leading-relaxed text-[var(--lp-fg-muted)]">
+                    {t("emptyDescription")}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={resetAllFilters}
+                    className="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-bg)] px-4 py-2 font-mono text-xs uppercase tracking-[0.06em] text-[var(--lp-fg)] transition-colors hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
+                  >
+                    {t("clearAllFilters")}
+                  </button>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {jobs.map((job, idx) => (
+                    <JobCard
+                      key={job.id}
+                      job={job}
+                      index={idx}
+                      jobBaseUrl="/job"
+                      filterBasePath="/job"
+                      canBookmark={true}
+                      onToggleBookmark={handleGuestBookmark}
+                      showApplyButton={true}
+                      variant="editorial"
+                    />
+                  ))}
+                </div>
+              )}
+
+              {/* Pagination */}
+              {totalPages > 1 ? (
+                <div className="mt-8 border-t border-[var(--lp-ring)] pt-6">
+                  <Pagination>
+                    <PaginationContent>
+                      <PaginationItem>
+                        <PaginationPrevious
+                          href="#"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            if (currentPage > 1)
+                              handlePageChange(currentPage - 1);
+                          }}
+                          className={
+                            currentPage <= 1
+                              ? "pointer-events-none rounded-none opacity-40"
+                              : "cursor-pointer rounded-none"
+                          }
+                        />
+                      </PaginationItem>
+                      {Array.from({ length: totalPages }).map((_, idx) => {
+                        const pageNum = idx + 1;
+                        if (
+                          pageNum === 1 ||
+                          pageNum === totalPages ||
+                          (pageNum >= currentPage - 1 &&
+                            pageNum <= currentPage + 1)
+                        ) {
+                          return (
+                            <PaginationItem key={pageNum}>
+                              <PaginationLink
+                                href="#"
+                                isActive={pageNum === currentPage}
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  handlePageChange(pageNum);
+                                }}
+                                className="cursor-pointer rounded-none font-mono"
+                              >
+                                {pageNum}
+                              </PaginationLink>
+                            </PaginationItem>
+                          );
+                        }
+                        return null;
+                      })}
+                      <PaginationItem>
+                        <PaginationNext
+                          href="#"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            if (currentPage < totalPages)
+                              handlePageChange(currentPage + 1);
+                          }}
+                          className={
+                            currentPage >= totalPages
+                              ? "pointer-events-none rounded-none opacity-40"
+                              : "cursor-pointer rounded-none"
+                          }
+                        />
+                      </PaginationItem>
+                    </PaginationContent>
+                  </Pagination>
+                </div>
+              ) : null}
+            </div>
+
+            {/* Right: Architectural Sidebar */}
+            <aside className="space-y-6 lg:col-span-4">
+              {/* Freelancer CTA Panel */}
+              <div className="border border-[var(--lp-ring)] bg-[var(--lp-surface)] p-6">
+                <span className="mono-label text-[var(--lp-accent)]">
+                  {t("forFreelancers")}
+                </span>
+                <h2 className="mt-2 text-lg font-medium tracking-[-0.02em] text-[var(--lp-fg)]">
+                  {t("wantToApply")}
+                </h2>
+                <p className="mt-2 text-xs leading-relaxed text-[var(--lp-fg-muted)]">
+                  {t("wantToApplyDesc")}
+                </p>
+                <div className="mt-5 flex flex-col gap-2.5">
+                  <Link
+                    href="/register?role=freelancer"
+                    className="btn-primary-themed w-full justify-between"
+                  >
+                    <span>{t("registerFreelancer")}</span>
+                    <ArrowUpRight className="size-4" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href="/login?redirect=/job"
+                    className="inline-flex items-center justify-center border border-[var(--lp-ring)] bg-[var(--lp-bg)] px-4 py-2.5 text-xs font-medium text-[var(--lp-fg)] transition-colors hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
+                  >
+                    {t("alreadyHaveAccount")}
+                  </Link>
+                </div>
+              </div>
+
+              {/* Job Categories Index */}
+              {sortedCategories.length > 0 && (
+                <div className="border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)]">
+                  <div className="flex items-center justify-between border-b border-[var(--lp-ring)] px-5 py-4">
+                    <span className="mono-label">{t("jobCategoriesTitle")}</span>
+                    <span className="mono-label tabular-nums">
+                      {categories.length}
+                    </span>
+                  </div>
+                  <div className="divide-y divide-[var(--lp-ring)]">
+                    {sortedCategories.map((cat) => {
+                      const isActive = currentCategory === cat.slug;
+                      return (
+                        <button
+                          key={cat.id}
+                          type="button"
+                          onClick={() => {
+                            const next = isActive ? "" : cat.slug;
+                            setSelectedCategory(next);
+                            handleFilter({ category: next });
+                          }}
+                          className={`group flex w-full cursor-pointer items-center justify-between gap-3 px-5 py-3 text-left transition-colors ${
+                            isActive
+                              ? "bg-[var(--lp-accent-glow)] text-[var(--lp-accent)]"
+                              : "hover:bg-[var(--lp-surface)]"
+                          }`}
+                        >
+                          <span className="truncate text-xs font-medium text-[var(--lp-fg)] group-hover:text-[var(--lp-accent)]">
+                            {cat.name}
+                          </span>
+                          <span className="flex shrink-0 items-center gap-2 font-mono text-[11px] tabular-nums text-[var(--lp-fg-muted)]">
+                            <span>{cat.jobCount}</span>
+                            <ArrowUpRight className="size-3 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--lp-accent)]" />
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </aside>
+          </div>
+        </section>
       </main>
 
-      <Footer />
+      <Footer variant="landing" />
     </div>
   );
 }
