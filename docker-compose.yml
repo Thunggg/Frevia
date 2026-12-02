@@ -33,21 +33,23 @@ services:
     container_name: frevia-cv-matching
     restart: unless-stopped
     ports:
-      - "8000:8000"
+      - "8003:8003"
     depends_on:
       ollama:
         condition: service_started
     environment:
+      - PORT=8003
       - OLLAMA_URL=http://ollama:11434
       - OLLAMA_MODEL=qwen3:4b
+      - EMBED_MODEL=BAAI/bge-m3
+      - EMBED_DIM=1024
+      - DATABASE_URL=${DATABASE_URL:-${DIRECT_URL}}
       - INTERNAL_API_KEY=frevia_ai_internal_secret_token
       - INTERNAL_API_KEY_REQUIRED=0
-      - CHROMA_PATH=/app/data/chroma
     volumes:
-      - cv_data:/app/data
       - cv_models_cache:/root/.cache/huggingface
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz')"]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8003/healthz')"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -98,7 +100,7 @@ services:
       # Trỏ đến các container AI qua DNS nội bộ Docker
       AI_SERVICE_URL: http://id-verification:8001
       AI_SERVICE_TIMEOUT_MS: 60000
-      FREVIA_AI_URL: http://cv-matching:8000
+      FREVIA_AI_URL: http://cv-matching:8003
       FREVIA_AI_TOKEN: frevia_ai_internal_secret_token
       AI_MODERATION_URL: ${AI_MODERATION_URL:-http://host.docker.internal:8002/api/v1}
       AI_MODERATION_TIMEOUT_MS: 30000
@@ -135,4 +137,3 @@ volumes:
   ollama:
   id_models_cache:
   cv_models_cache:
-  cv_data:
