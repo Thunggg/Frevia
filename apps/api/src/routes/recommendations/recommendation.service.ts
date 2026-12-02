@@ -1,4 +1,10 @@
-import { Injectable, Logger } from '@nestjs/common';
+import {
+  HttpException,
+  HttpStatus,
+  Injectable,
+  Logger,
+} from '@nestjs/common';
+import type { Response } from 'express';
 import {
   RecommendedFreelancerResponseType,
   RecommendedJobResponseType,
@@ -35,10 +41,12 @@ const RANKING_VERSION = 'hybrid-2.0.0-pgvector';
 const FALLBACK_CANDIDATES = 50;
 const PGVECTOR_POOL_SIZE = 100;
 const DEFAULT_EMBED_MODEL = 'BAAI/bge-m3';
+const REFRESH_COOLDOWN_MS = 30_000;
 
 @Injectable()
 export class RecommendationService {
   private readonly logger = new Logger(RecommendationService.name);
+  private readonly refreshTimestamps = new Map<string, number>();
 
   constructor(
     private readonly repository: RecommendationRepository,
@@ -466,7 +474,238 @@ export class RecommendationService {
       fallbackReason: explanation.fallbackReason,
       model: explanation.model,
       durationMs: explanation.durationMs,
+      cacheHit: Boolean(explanation.cacheHit),
     };
+  }
+
+  /** UC-44.02: Manually trigger recalculation of Best Matches with rate-limit + async job id */
+  async refreshBestMatches(userId: number, roleName: string) {
+    if (roleName !== RoleName.FREELANCER) {
+      throw RecommendationRoleNotAllowedException();
+    }
+    const cv = await this.repository.findFreelancerByUserId(userId);
+    if (!cv) {
+      throw FreelancerProfileNotFoundException();
+    }
+    this.enforceRefreshCooldown(`cv_${cv.profileId}`);
+
+    const version = Math.max(1, Math.floor(Date.now() / 1000) % 90000);
+    const created = await this.ai.enqueuePayloadJob({
+      documentType: 'cv',
+      documentId: `cv_${cv.profileId}`,
+      version,
+      ownerId: String(userId),
+      visibility: 'public',
+      title: cv.title ?? undefined,
+      payload: buildCvPayload(cv),
+      jobType: 'refresh_match',
+    });
+
+    return {
+      jobId: created.job_id,
+      status: created.status,
+      documentId: created.document_id,
+      version: created.version,
+      cooldownSeconds: Math.ceil(REFRESH_COOLDOWN_MS / 1000),
+    };
+  }
+
+  /** UC-44.04: Re-scan & re-rank recommended freelancers for an owned job with rate-limit */
+  async refreshRecommendedFreelancers(
+    userId: number,
+    roleName: string,
+    jobId: number,
+  ) {
+    if (roleName !== RoleName.CLIENT) {
+      throw RecommendationRoleNotAllowedException();
+    }
+    const job = await this.repository.findJobById(jobId);
+    if (!job) {
+      throw JobForRecommendationNotFoundException();
+    }
+    if (job.clientId !== userId) {
+      throw RecommendationForbiddenException();
+    }
+    this.enforceRefreshCooldown(`jd_${job.id}`);
+
+    const version = Math.max(1, Math.floor(Date.now() / 1000) % 90000);
+    const created = await this.ai.enqueuePayloadJob({
+      documentType: 'jd',
+      documentId: `jd_${job.id}`,
+      version,
+      ownerId: String(userId),
+      visibility: 'public',
+      title: job.title,
+      payload: buildJobPayload(job),
+      jobType: 'refresh_match',
+    });
+
+    return {
+      jobId: created.job_id,
+      status: created.status,
+      documentId: created.document_id,
+      version: created.version,
+      cooldownSeconds: Math.ceil(REFRESH_COOLDOWN_MS / 1000),
+    };
+  }
+
+  /** UC-44.06: Poll / cancel / retry / stream real-time matching progress */
+  getJobProgress(jobId: string) {
+    return this.ai.getJobStatus(jobId);
+  }
+
+  cancelJobProgress(jobId: string) {
+    return this.ai.cancelJob(jobId);
+  }
+
+  retryJobProgress(jobId: string) {
+    return this.ai.retryJob(jobId);
+  }
+
+  async proxyJobProgressStream(jobId: string, res: Response): Promise<void> {
+    const url = `${this.ai.getServiceBaseUrl()}/internal/jobs/${encodeURIComponent(jobId)}/stream`;
+    await this.proxySse(url, { method: 'GET' }, res);
+  }
+
+  /** UC-44.05: SSE streaming proxy for AI Match Explanation */
+  async proxyExplanationStream(
+    userId: number,
+    recommendationId: number,
+    res: Response,
+  ): Promise<void> {
+    const recommendation =
+      await this.repository.findRecommendationById(recommendationId);
+    if (!recommendation) {
+      throw RecommendationNotFoundException();
+    }
+    if (recommendation.requesterId !== userId) {
+      throw RecommendationForbiddenException();
+    }
+
+    const jobId =
+      recommendation.sourceType === 'JOB'
+        ? recommendation.sourceDocumentId
+        : recommendation.targetDocumentId;
+    const profileId =
+      recommendation.sourceType === 'CV'
+        ? recommendation.sourceDocumentId
+        : recommendation.targetDocumentId;
+
+    const [job, cv] = await Promise.all([
+      this.repository.findJobById(jobId),
+      this.repository.findFreelancerByProfileId(profileId),
+    ]);
+    if (!job || !cv) {
+      throw RecommendationNotFoundException();
+    }
+
+    const url = `${this.ai.getServiceBaseUrl()}/internal/explain/stream`;
+    await this.proxySse(
+      url,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          job: buildJobPayload(job),
+          cv: buildCvPayload(cv),
+          match: {
+            score: safe(recommendation.finalScore) * 100,
+            components: {
+              semantic: safe(recommendation.semanticScore),
+              skills: safe(recommendation.skillScore),
+              experience: safe(recommendation.experienceScore),
+              budget: safe(recommendation.budgetScore),
+              preferences: safe(recommendation.preferenceScore),
+            },
+          },
+          source_type: 'jd',
+          source_id: `jd_${job.id}`,
+          target_type: 'cv',
+          target_id: `cv_${cv.profileId}`,
+          user_id: userId,
+        }),
+      },
+      res,
+    );
+  }
+
+  /** UC-44.07: Hide irrelevant recommendation and log negative feedback */
+  async dismissMatch(
+    userId: number,
+    input: { targetType: 'cv' | 'jd'; targetId: number; reason?: string },
+  ) {
+    return this.ai.dismissRecommendation({
+      userId,
+      targetType: input.targetType,
+      targetId: input.targetId,
+      reason: input.reason,
+    });
+  }
+
+  private enforceRefreshCooldown(key: string): void {
+    const now = Date.now();
+    const last = this.refreshTimestamps.get(key) ?? 0;
+    const remainingMs = REFRESH_COOLDOWN_MS - (now - last);
+    if (remainingMs > 0) {
+      throw new HttpException(
+        {
+          message: `Vui lòng chờ ${Math.ceil(remainingMs / 1000)} giây trước khi làm mới lại.`,
+          retryAfterSeconds: Math.ceil(remainingMs / 1000),
+        },
+        HttpStatus.TOO_MANY_REQUESTS,
+      );
+    }
+    this.refreshTimestamps.set(key, now);
+  }
+
+  private async proxySse(
+    url: string,
+    init: RequestInit,
+    res: Response,
+  ): Promise<void> {
+    res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-cache, no-transform');
+    res.setHeader('Connection', 'keep-alive');
+    res.flushHeaders?.();
+
+    const controller = new AbortController();
+    res.on('close', () => controller.abort());
+
+    try {
+      const upstream = await fetch(url, {
+        ...init,
+        headers: {
+          ...(init.headers as Record<string, string> | undefined),
+          ...this.ai.getAuthHeaders(),
+        },
+        signal: controller.signal,
+      });
+
+      if (!upstream.ok || !upstream.body) {
+        const errText = await upstream.text().catch(() => 'AI stream error');
+        res.write(
+          `event: error\ndata: ${JSON.stringify({ status: upstream.status, message: errText })}\n\n`,
+        );
+        res.end();
+        return;
+      }
+
+      const reader = upstream.body.getReader();
+      const decoder = new TextDecoder();
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        res.write(decoder.decode(value, { stream: true }));
+      }
+      res.end();
+    } catch (error) {
+      if (!res.writableEnded) {
+        res.write(
+          `event: error\ndata: ${JSON.stringify({ message: error instanceof Error ? error.message : 'Stream disconnected' })}\n\n`,
+        );
+        res.end();
+      }
+    }
   }
 
   private async rank<T>(input: {
