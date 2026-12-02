@@ -26,11 +26,15 @@ import {
 } from './recommendation.payload';
 import {
   CachedRecommendationRow,
+  FreelancerDocument,
+  JobDocument,
   RecommendationRepository,
 } from './recommendation.repo';
 
-const RANKING_VERSION = 'hybrid-1.0.0';
-const MAX_CANDIDATES = 35;
+const RANKING_VERSION = 'hybrid-2.0.0-pgvector';
+const FALLBACK_CANDIDATES = 50;
+const PGVECTOR_POOL_SIZE = 100;
+const DEFAULT_EMBED_MODEL = 'BAAI/bge-m3';
 
 @Injectable()
 export class RecommendationService {
@@ -55,38 +59,70 @@ export class RecommendationService {
       throw FreelancerProfileNotFoundException();
     }
 
-    const jobs = await this.repository.listOpenJobs({
-      excludeClientId: userId,
-      limit: MAX_CANDIDATES,
-      skillNames: cv.skills.map((s) => s.name),
-    });
-
-    if (jobs.length === 0) {
-      return { data: [] };
-    }
-
     try {
-      const result = await this.rank({
-        direction: 'cv2jd',
-        queryPayload: buildCvPayload(cv),
-        queryText: buildCvText(cv),
-        candidates: jobs.map((job) => ({
-          key: `jd_${job.id}`,
-          doc: job,
-          payload: buildJobPayload(job),
-          text: buildJobText(job),
-        })),
-        topK: query.limit,
-      });
+      // Stage 1 + 2 via pgvector (HNSW + live hard filters + dismissals) when indexed
+      let rankedItems: Array<{ doc: JobDocument; item: AiRecommendItem }> = [];
+      let embeddingModel = DEFAULT_EMBED_MODEL;
 
-      if (result.items.length === 0) {
+      if (typeof this.repository.findJobsByIds === 'function') {
+        const pgResults = await this.ai.recommend({
+          direction: 'cv2jd',
+          query: { id: `cv_${cv.profileId}`, ...buildCvPayload(cv) },
+          topK: query.limit,
+          poolSize: PGVECTOR_POOL_SIZE,
+          ownerId: String(userId),
+          requesterUserId: userId,
+          applyColdStartBoost: true,
+        });
+        const jobIds = pgResults
+          .map((r) => parseEntityId(r.id, 'jd'))
+          .filter((id): id is number => id !== null);
+        if (jobIds.length > 0) {
+          const docs = await this.repository.findJobsByIds(jobIds);
+          const byId = new Map(docs.map((d) => [d.id, d] as const));
+          rankedItems = pgResults.flatMap((item) => {
+            const id = parseEntityId(item.id, 'jd');
+            const doc = id !== null ? byId.get(id) : undefined;
+            return doc ? [{ doc, item }] : [];
+          });
+        }
+      }
+
+      // Cold-start / unindexed fallback: query open jobs from PG and run stateless hybrid rank
+      if (rankedItems.length === 0) {
+        const jobs = await this.repository.listOpenJobs({
+          excludeClientId: userId,
+          excludeAppliedByUserId: userId,
+          limit: FALLBACK_CANDIDATES,
+          skillNames: cv.skills.map((s) => s.name),
+        });
+        if (jobs.length === 0) {
+          return { data: [] };
+        }
+        const result = await this.rank({
+          direction: 'cv2jd',
+          queryPayload: buildCvPayload(cv),
+          queryText: buildCvText(cv),
+          candidates: jobs.map((job) => ({
+            key: `jd_${job.id}`,
+            doc: job,
+            payload: buildJobPayload(job),
+            text: buildJobText(job),
+          })),
+          topK: query.limit,
+        });
+        rankedItems = result.items;
+        embeddingModel = result.embeddingModel || DEFAULT_EMBED_MODEL;
+      }
+
+      if (rankedItems.length === 0) {
         return { data: [] };
       }
 
       const saved: Array<{ id: number; targetDocumentId: number }> =
         await this.repository
           .saveRecommendations(
-            result.items.map(({ item, doc }) => ({
+            rankedItems.map(({ item, doc }) => ({
               requesterId: userId,
               sourceType: 'CV',
               sourceDocumentId: cv.profileId,
@@ -99,7 +135,7 @@ export class RecommendationService {
               preferenceScore: safe(item.components.preferences),
               finalScore: safe(item.score),
               rankingVersion: RANKING_VERSION,
-              embeddingModel: result.embeddingModel,
+              embeddingModel,
             })),
           )
           .catch((err) => {
@@ -112,7 +148,7 @@ export class RecommendationService {
       );
 
       return {
-        data: result.items.map(({ doc, item }) => ({
+        data: rankedItems.map(({ doc, item }) => ({
           recommendationId: savedByTarget.get(doc.id) ?? null,
           score: safe(item.score),
           components: normalizeComponents(item),
@@ -132,17 +168,24 @@ export class RecommendationService {
       };
     } catch (error) {
       this.logger.warn(
-        `Failed to rank jobs via AI service for user ${userId}, falling back to cached recommendations: ${
+        `Failed to rank jobs via AI service for user ${userId}, falling back to cached/latest jobs (Graceful Degradation): ${
           error instanceof Error ? error.message : error
         }`,
       );
+
+      const fallbackJobs = await this.repository.listOpenJobs({
+        excludeClientId: userId,
+        excludeAppliedByUserId: userId,
+        limit: FALLBACK_CANDIDATES,
+        skillNames: cv.skills.map((s) => s.name),
+      });
 
       const fallback = await this.rankFromCache({
         requesterId: userId,
         sourceType: 'CV',
         sourceDocumentId: cv.profileId,
         targetType: 'JOB',
-        candidates: jobs,
+        candidates: fallbackJobs,
         getId: (job) => job.id,
         limit: query.limit,
       });
@@ -187,38 +230,74 @@ export class RecommendationService {
       throw RecommendationForbiddenException();
     }
 
-    const freelancers = await this.repository.listFreelancers({
-      excludeUserId: userId,
-      limit: MAX_CANDIDATES,
-      skillNames: job.skills,
-    });
-
-    if (freelancers.length === 0) {
-      return { data: [] };
-    }
-
     try {
-      const result = await this.rank({
-        direction: 'jd2cv',
-        queryPayload: buildJobPayload(job),
-        queryText: buildJobText(job),
-        candidates: freelancers.map((cv) => ({
-          key: `cv_${cv.profileId}`,
-          doc: cv,
-          payload: buildCvPayload(cv),
-          text: buildCvText(cv),
-        })),
-        topK: query.limit,
-      });
+      let rankedItems: Array<{ doc: FreelancerDocument; item: AiRecommendItem }> =
+        [];
+      let embeddingModel = DEFAULT_EMBED_MODEL;
 
-      if (result.items.length === 0) {
+      if (typeof this.repository.findFreelancersByProfileIds === 'function') {
+        const pgResults = await this.ai.recommend({
+          direction: 'jd2cv',
+          query: { id: `jd_${job.id}`, ...buildJobPayload(job) },
+          topK: query.limit,
+          poolSize: PGVECTOR_POOL_SIZE,
+          ownerId: String(userId),
+          requesterUserId: userId,
+          jobId: job.id,
+          requireKyc: true,
+          excludeBusy: true,
+          applyColdStartBoost: true,
+        });
+        const profileIds = pgResults
+          .map((r) => parseEntityId(r.id, 'cv'))
+          .filter((id): id is number => id !== null);
+        if (profileIds.length > 0) {
+          const docs =
+            await this.repository.findFreelancersByProfileIds(profileIds);
+          const byId = new Map(docs.map((d) => [d.profileId, d] as const));
+          rankedItems = pgResults.flatMap((item) => {
+            const id = parseEntityId(item.id, 'cv');
+            const doc = id !== null ? byId.get(id) : undefined;
+            return doc ? [{ doc, item }] : [];
+          });
+        }
+      }
+
+      if (rankedItems.length === 0) {
+        const freelancers = await this.repository.listFreelancers({
+          excludeUserId: userId,
+          requireKyc: true,
+          excludeBusy: true,
+          limit: FALLBACK_CANDIDATES,
+          skillNames: job.skills,
+        });
+        if (freelancers.length === 0) {
+          return { data: [] };
+        }
+        const result = await this.rank({
+          direction: 'jd2cv',
+          queryPayload: buildJobPayload(job),
+          queryText: buildJobText(job),
+          candidates: freelancers.map((cv) => ({
+            key: `cv_${cv.profileId}`,
+            doc: cv,
+            payload: buildCvPayload(cv),
+            text: buildCvText(cv),
+          })),
+          topK: query.limit,
+        });
+        rankedItems = result.items;
+        embeddingModel = result.embeddingModel || DEFAULT_EMBED_MODEL;
+      }
+
+      if (rankedItems.length === 0) {
         return { data: [] };
       }
 
       const saved: Array<{ id: number; targetDocumentId: number }> =
         await this.repository
           .saveRecommendations(
-            result.items.map(({ item, doc }) => ({
+            rankedItems.map(({ item, doc }) => ({
               requesterId: userId,
               sourceType: 'JOB',
               sourceDocumentId: job.id,
@@ -231,7 +310,7 @@ export class RecommendationService {
               preferenceScore: safe(item.components.preferences),
               finalScore: safe(item.score),
               rankingVersion: RANKING_VERSION,
-              embeddingModel: result.embeddingModel,
+              embeddingModel,
             })),
           )
           .catch((err) => {
@@ -244,7 +323,7 @@ export class RecommendationService {
       );
 
       return {
-        data: result.items.map(({ doc, item }) => ({
+        data: rankedItems.map(({ doc, item }) => ({
           recommendationId: savedByTarget.get(doc.profileId) ?? null,
           score: safe(item.score),
           components: normalizeComponents(item),
@@ -261,17 +340,25 @@ export class RecommendationService {
       };
     } catch (error) {
       this.logger.warn(
-        `Failed to rank freelancers via AI service for user ${userId}, falling back to cached recommendations: ${
+        `Failed to rank freelancers via AI service for user ${userId}, falling back to cached/skill list (Graceful Degradation): ${
           error instanceof Error ? error.message : error
         }`,
       );
+
+      const fallbackFreelancers = await this.repository.listFreelancers({
+        excludeUserId: userId,
+        requireKyc: true,
+        excludeBusy: true,
+        limit: FALLBACK_CANDIDATES,
+        skillNames: job.skills,
+      });
 
       const fallback = await this.rankFromCache({
         requesterId: userId,
         sourceType: 'JOB',
         sourceDocumentId: job.id,
         targetType: 'CV',
-        candidates: freelancers,
+        candidates: fallbackFreelancers,
         getId: (doc) => doc.profileId,
         limit: query.limit,
       });
@@ -326,27 +413,43 @@ export class RecommendationService {
     }
 
     const explanation = await this.ai
-      .explain(buildJobPayload(job), buildCvPayload(cv), {
-        score: safe(recommendation.finalScore) * 100,
-        components: {
-          semantic: safe(recommendation.semanticScore),
-          skills: safe(recommendation.skillScore),
-          experience: safe(recommendation.experienceScore),
-          budget: safe(recommendation.budgetScore),
-          preferences: safe(recommendation.preferenceScore),
+      .explain(
+        buildJobPayload(job),
+        buildCvPayload(cv),
+        {
+          score: safe(recommendation.finalScore) * 100,
+          components: {
+            semantic: safe(recommendation.semanticScore),
+            skills: safe(recommendation.skillScore),
+            experience: safe(recommendation.experienceScore),
+            budget: safe(recommendation.budgetScore),
+            preferences: safe(recommendation.preferenceScore),
+          },
         },
-      })
+        {
+          sourceType: 'jd',
+          sourceId: `jd_${job.id}`,
+          targetType: 'cv',
+          targetId: `cv_${cv.profileId}`,
+          userId,
+        },
+      )
       .catch((err) => {
         this.logger.warn(
           `AI explain failed: ${err instanceof Error ? err.message : err}`,
         );
+        const disabled =
+          err instanceof Error && err.message.includes('AI_FEATURE_DISABLED');
         return {
           ready: false,
           summary: null,
           claims: [],
-          fallbackReason: 'AI service explanation unavailable',
+          fallbackReason: disabled
+            ? 'AI_FEATURE_DISABLED'
+            : 'AI service explanation unavailable',
           model: '',
           durationMs: 0,
+          cacheHit: false,
         };
       });
 
@@ -481,6 +584,13 @@ export class RecommendationService {
       })
       .slice(0, input.limit);
   }
+}
+
+function parseEntityId(raw: string, prefix: 'cv' | 'jd'): number | null {
+  const match = new RegExp(`^${prefix}_(\\d+)$`).exec(raw.trim());
+  if (!match) return null;
+  const parsed = Number(match[1]);
+  return Number.isSafeInteger(parsed) ? parsed : null;
 }
 
 function safe(value: number | null | undefined): number {

@@ -177,9 +177,44 @@ export class RecommendationRepository {
     return job ? mapJob(job) : null;
   }
 
-  /** Job OPEN còn nhận ứng viên, loại job của chính người yêu cầu. */
+  async findJobsByIds(ids: number[]): Promise<JobDocument[]> {
+    if (ids.length === 0) {
+      return [];
+    }
+    const jobs = await this.prisma.job.findMany({
+      where: {
+        id: { in: ids },
+        status: 'OPEN',
+        deletedAt: null,
+        client: { isBanned: false, deletedAt: null },
+      },
+      select: jobSelect,
+    });
+    return jobs.map(mapJob);
+  }
+
+  async findFreelancersByProfileIds(
+    profileIds: number[],
+  ): Promise<FreelancerDocument[]> {
+    if (profileIds.length === 0) {
+      return [];
+    }
+    const profiles = await this.prisma.freelancerProfile.findMany({
+      where: {
+        id: { in: profileIds },
+        profile: {
+          user: { isBanned: false, deletedAt: null },
+        },
+      },
+      select: freelancerSelect,
+    });
+    return profiles.map(mapFreelancer);
+  }
+
+  /** Job OPEN còn nhận ứng viên, loại job của chính người yêu cầu và job đã nộp proposal. */
   async listOpenJobs(options: {
     excludeClientId?: number;
+    excludeAppliedByUserId?: number;
     skillNames?: string[];
     limit: number;
   }): Promise<JobDocument[]> {
@@ -191,6 +226,15 @@ export class RecommendationRepository {
       OR: [{ expiryDate: null }, { expiryDate: { gt: new Date() } }],
       ...(options.excludeClientId !== undefined && {
         clientId: { not: options.excludeClientId },
+      }),
+      ...(options.excludeAppliedByUserId !== undefined && {
+        proposals: {
+          none: {
+            freelancerId: options.excludeAppliedByUserId,
+            deletedAt: null,
+            status: { not: 'WITHDRAWN' },
+          },
+        },
       }),
     };
 
@@ -252,18 +296,24 @@ export class RecommendationRepository {
     return jobs.map(mapJob);
   }
 
-  /** Hồ sơ freelancer có kỹ năng, loại chính người yêu cầu. */
+  /** Hồ sơ freelancer có kỹ năng, loại chính người yêu cầu, chưa KYC hoặc đang quá tải. */
   async listFreelancers(options: {
     excludeUserId?: number;
+    requireKyc?: boolean;
+    excludeBusy?: boolean;
     skillNames?: string[];
     limit: number;
   }): Promise<FreelancerDocument[]> {
     const whereBase: Prisma.FreelancerProfileWhereInput = {
       skills: { some: {} },
+      ...(options.requireKyc ? { idVerified: true } : {}),
       profile: {
         ...(options.excludeUserId !== undefined && {
           userId: { not: options.excludeUserId },
         }),
+        ...(options.excludeBusy
+          ? { availabilityStatus: { not: 'BUSY' } }
+          : {}),
         user: { isBanned: false, deletedAt: null },
       },
     };
