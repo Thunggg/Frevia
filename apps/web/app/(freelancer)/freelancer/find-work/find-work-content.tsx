@@ -27,6 +27,7 @@ import recommendationApiRequest from "@/apiRequests/recommendation";
 import savedSearchApiRequest from "@/apiRequests/saved-search";
 import { Footer } from "@/components/footer";
 import { Header, type UserRole } from "@/components/header";
+import { MatchingProgressBar } from "@/components/matching-progress-bar";
 import { Button } from "@repo/ui/components/shadcn/button";
 import {
   Dialog,
@@ -445,17 +446,49 @@ export function FindWorkContent({
     }
   }, [activeTab, canViewRecommendedJobs, hasFetchedRecs, role]);
 
-  const refreshRecommendations = async () => {
+  const [refreshJobId, setRefreshJobId] = useState<string | null>(null);
+  const [dismissingJobId, setDismissingJobId] = useState<number | null>(null);
+
+  const reloadRecommendedJobs = useCallback(async () => {
     setIsLoadingRecs(true);
     try {
       const res = await recommendationApiRequest.getRecommendedJobs(15);
       setRecommendedJobs(res.data.data ?? []);
       setHasFetchedRecs(true);
-      toastSuccess({ message: tRec("refreshRecommendations") });
     } catch {
       toastError({ message: t("refreshRecommendationsFailed") });
     } finally {
       setIsLoadingRecs(false);
+    }
+  }, [t]);
+
+  const refreshRecommendations = async () => {
+    try {
+      const res = await recommendationApiRequest.refreshJobs();
+      setRefreshJobId(res.data.jobId);
+      toastSuccess({ message: tRec("refreshRecommendations") });
+    } catch (err: unknown) {
+      const status = (err as { status?: number })?.status;
+      if (status === 429) {
+        toastError({
+          message: "Bạn vừa làm mới gần đây. Vui lòng chờ 30 giây rồi thử lại.",
+        });
+        return;
+      }
+      await reloadRecommendedJobs();
+    }
+  };
+
+  const handleDismissJob = async (jobId: number) => {
+    setDismissingJobId(jobId);
+    try {
+      await recommendationApiRequest.dismiss("jd", jobId, "not_relevant");
+      setRecommendedJobs((prev) => prev.filter((item) => item.job.id !== jobId));
+      toastSuccess({ message: "Đã ẩn gợi ý công việc này." });
+    } catch {
+      toastError({ message: "Không thể ẩn gợi ý lúc này." });
+    } finally {
+      setDismissingJobId(null);
     }
   };
 
@@ -803,6 +836,14 @@ export function FindWorkContent({
                         </button>
                       </div>
 
+                      <MatchingProgressBar
+                        jobId={refreshJobId}
+                        onComplete={() => {
+                          void reloadRecommendedJobs();
+                        }}
+                        onClose={() => setRefreshJobId(null)}
+                      />
+
                       {!hasFetchedRecs || isLoadingRecs ? (
                         <JobListSkeleton />
                       ) : filteredRecommendedJobs.length === 0 ? (
@@ -858,33 +899,46 @@ export function FindWorkContent({
                       ) : (
                         <div className="space-y-3">
                           {filteredRecommendedJobs.map((rec, index) => (
-                            <JobCard
-                              key={`rec-${rec.job.id}`}
-                              job={rec.job}
-                              index={index}
-                              jobBaseUrl={jobBaseUrl}
-                              filterBasePath={effectiveBasePath}
-                              canBookmark={canBookmark}
-                              isBookmarked={bookmarkedSlugs.has(rec.job.slug)}
-                              isBookmarkPending={
-                                pendingBookmarkSlug === rec.job.slug
-                              }
-                              onToggleBookmark={toggleBookmark}
-                              matchScore={rec.score}
-                              components={rec.components}
-                              recommendationId={rec.recommendationId}
-                              onViewExplanation={
-                                canViewRecommendationExplanation
-                                  ? (id, jobTitle) =>
-                                      handleViewExplanation(
-                                        id,
-                                        jobTitle,
-                                        rec.components,
-                                        rec.score,
-                                      )
-                                  : undefined
-                              }
-                            />
+                            <div key={`rec-${rec.job.id}`} className="space-y-1">
+                              <JobCard
+                                job={rec.job}
+                                index={index}
+                                jobBaseUrl={jobBaseUrl}
+                                filterBasePath={effectiveBasePath}
+                                canBookmark={canBookmark}
+                                isBookmarked={bookmarkedSlugs.has(rec.job.slug)}
+                                isBookmarkPending={
+                                  pendingBookmarkSlug === rec.job.slug
+                                }
+                                onToggleBookmark={toggleBookmark}
+                                matchScore={rec.score}
+                                components={rec.components}
+                                recommendationId={rec.recommendationId}
+                                onViewExplanation={
+                                  canViewRecommendationExplanation
+                                    ? (id, jobTitle) =>
+                                        handleViewExplanation(
+                                          id,
+                                          jobTitle,
+                                          rec.components,
+                                          rec.score,
+                                        )
+                                    : undefined
+                                }
+                              />
+                              <div className="flex justify-end pr-2">
+                                <button
+                                  type="button"
+                                  disabled={dismissingJobId === rec.job.id}
+                                  onClick={() => void handleDismissJob(rec.job.id)}
+                                  className="text-[11px] text-muted-foreground hover:text-foreground cursor-pointer disabled:opacity-50"
+                                >
+                                  {dismissingJobId === rec.job.id
+                                    ? "Đang ẩn..."
+                                    : "Không phù hợp • Ẩn gợi ý"}
+                                </button>
+                              </div>
+                            </div>
                           ))}
                         </div>
                       )}

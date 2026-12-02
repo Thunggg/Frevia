@@ -26,6 +26,8 @@ import recommendationApiRequest from "@/apiRequests/recommendation";
 import { useActionPermission } from "@/hooks/use-action-permission";
 import { useCreateConversation } from "@/hooks/use-conversation";
 import { RecommendationExplanationDialog } from "@/app/(freelancer)/_components/recommendation-explanation-dialog";
+import { MatchingProgressBar } from "@/components/matching-progress-bar";
+import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
 import { FreelancerProfileSheet } from "./freelancer-profile-sheet";
 
 type RecommendedFreelancersSectionProps = {
@@ -114,6 +116,9 @@ export function RecommendedFreelancersSection({
       recommendationId: null,
       candidateName: "",
     });
+  const [refreshJobId, setRefreshJobId] = useState<string | null>(null);
+  const [dismissedIds, setDismissedIds] = useState<number[]>([]);
+  const [dismissingId, setDismissingId] = useState<number | null>(null);
 
   const isClosedFinal =
     jobStatus === "CANCELLED" || jobStatus === "COMPLETED";
@@ -134,7 +139,39 @@ export function RecommendedFreelancersSection({
     return null;
   }
 
-  const candidates = recommendedQuery.data ?? [];
+  const candidates = (recommendedQuery.data ?? []).filter(
+    (c) => !dismissedIds.includes(c.profileId),
+  );
+
+  const handleRefreshCandidates = async () => {
+    try {
+      const res = await recommendationApiRequest.refreshFreelancers(jobId);
+      setRefreshJobId(res.data.jobId);
+      toastSuccess({ message: t("refreshRecommendations") });
+    } catch (err: unknown) {
+      const status = (err as { status?: number })?.status;
+      if (status === 429) {
+        toastError({
+          message: "Vui lòng chờ 30 giây trước khi quét lại ứng viên.",
+        });
+        return;
+      }
+      void recommendedQuery.refetch();
+    }
+  };
+
+  const handleDismissCandidate = async (profileId: number) => {
+    setDismissingId(profileId);
+    try {
+      await recommendationApiRequest.dismiss("cv", profileId, "not_relevant");
+      setDismissedIds((prev) => [...prev, profileId]);
+      toastSuccess({ message: "Đã ẩn ứng viên khỏi danh sách gợi ý." });
+    } catch {
+      toastError({ message: "Không thể ẩn ứng viên lúc này." });
+    } finally {
+      setDismissingId(null);
+    }
+  };
 
   const handleOpenExplanation = (candidate: RecommendedFreelancerType) => {
     setExplanationModal({
@@ -190,13 +227,21 @@ export function RecommendedFreelancersSection({
           variant="outline"
           size="sm"
           disabled={recommendedQuery.isFetching}
-          onClick={() => void recommendedQuery.refetch()}
+          onClick={() => void handleRefreshCandidates()}
           className="h-8 rounded-lg px-3 text-xs font-medium self-start sm:self-auto cursor-pointer gap-1.5"
         >
           <RefreshCw className="size-3.5" />
           <span>{t("refreshRecommendations")}</span>
         </Button>
       </div>
+
+      <MatchingProgressBar
+        jobId={refreshJobId}
+        onComplete={() => {
+          void recommendedQuery.refetch();
+        }}
+        onClose={() => setRefreshJobId(null)}
+      />
 
       {/* Content */}
       {recommendedQuery.isLoading ? (
@@ -387,6 +432,17 @@ export function RecommendedFreelancersSection({
                       {t("details")}
                     </Button>
                   )}
+
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    disabled={dismissingId === candidate.profileId}
+                    onClick={() => void handleDismissCandidate(candidate.profileId)}
+                    className="h-8 rounded-lg px-2 text-[11px] text-muted-foreground hover:text-foreground cursor-pointer"
+                  >
+                    {dismissingId === candidate.profileId ? "..." : "Ẩn"}
+                  </Button>
                 </div>
               </div>
             );

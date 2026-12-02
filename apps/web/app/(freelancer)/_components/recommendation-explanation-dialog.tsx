@@ -19,7 +19,9 @@ import type {
   RecommendationComponentsType,
   RecommendationExplanationType,
 } from "@shared/types";
-import recommendationApiRequest from "@/apiRequests/recommendation";
+import recommendationApiRequest, {
+  type ExplanationWithMeta,
+} from "@/apiRequests/recommendation";
 import { useActionPermission } from "@/hooks/use-action-permission";
 
 type RecommendationExplanationDialogProps = {
@@ -57,7 +59,7 @@ export function RecommendationExplanationDialog({
 
   const [loading, setLoading] = useState(false);
   const [explanation, setExplanation] =
-    useState<RecommendationExplanationType | null>(null);
+    useState<ExplanationWithMeta | null>(null);
 
   useEffect(() => {
     if (!open || !recommendationId || !canViewExplanation) {
@@ -169,6 +171,24 @@ export function RecommendationExplanationDialog({
             </div>
           ) : explanation ? (
             <>
+              <div className="flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground">
+                {explanation.cacheHit ? (
+                  <span className="inline-flex items-center rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 px-2.5 py-0.5 font-medium">
+                    Cache Hit • {explanation.durationMs}ms
+                  </span>
+                ) : explanation.ready ? (
+                  <span className="inline-flex items-center rounded-full bg-primary/10 text-primary px-2.5 py-0.5 font-medium">
+                    AI Generated ({explanation.model || "LLM"}) • {explanation.durationMs}ms
+                  </span>
+                ) : null}
+              </div>
+
+              {!explanation.ready && explanation.fallbackReason === "AI_FEATURE_DISABLED" && (
+                <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-800 dark:text-amber-200">
+                  Tính năng giải thích AI hiện đang tạm bảo trì bởi quản trị viên. Bảng điểm tương thích ở trên vẫn hoạt động bình thường.
+                </div>
+              )}
+
               {explanation.summary && (
                 <div className="rounded-2xl border border-border bg-card p-4">
                   <p className="text-xs font-semibold text-foreground mb-1">
