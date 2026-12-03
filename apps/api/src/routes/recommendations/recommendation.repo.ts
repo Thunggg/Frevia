@@ -27,6 +27,13 @@ export type FreelancerDocument = {
     startYear: number | null;
     endYear: number | null;
   }>;
+  portfolioItems?: Array<{
+    title: string;
+    description: string | null;
+    technologies: string[];
+  }>;
+  languages?: string[];
+  certifications?: string[];
   legacyExperience: string[];
 };
 
@@ -45,6 +52,7 @@ export type JobDocument = {
   status: Prisma.JobGetPayload<{ select: typeof jobSelect }>['status'];
   createdAt: Date;
   skills: string[];
+  categories?: string[];
 };
 
 export type RecommendationRow = {
@@ -78,6 +86,8 @@ const freelancerSelect = {
   id: true,
   title: true,
   experience: true,
+  languages: true,
+  certifications: true,
   cvUrl: true,
   profile: {
     select: {
@@ -114,6 +124,16 @@ const freelancerSelect = {
       endYear: true,
     },
   },
+  portfolioItems: {
+    where: { deletedAt: null },
+    orderBy: { createdAt: Prisma.SortOrder.desc },
+    take: 10,
+    select: {
+      title: true,
+      description: true,
+      technologies: true,
+    },
+  },
 } satisfies Prisma.FreelancerProfileSelect;
 
 const jobSelect = {
@@ -131,6 +151,7 @@ const jobSelect = {
   positionsRequired: true,
   positionsFilled: true,
   skills: { select: { skill: { select: { name: true } } } },
+  jobCategories: { select: { category: { select: { name: true } } } },
 } satisfies Prisma.JobSelect;
 
 @Injectable()
@@ -456,6 +477,9 @@ function mapFreelancer(
     })),
     experiences: profile.experiences,
     educations: profile.educations,
+    portfolioItems: profile.portfolioItems ?? [],
+    languages: profile.languages ?? [],
+    certifications: profile.certifications ?? [],
     legacyExperience: profile.experience,
   };
 }
@@ -475,5 +499,6 @@ function mapJob(
     status: job.status,
     createdAt: job.createdAt,
     skills: job.skills.map((item) => item.skill.name),
+    categories: (job.jobCategories ?? []).map((item) => item.category.name),
   };
 }
