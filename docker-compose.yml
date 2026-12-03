@@ -100,7 +100,7 @@ services:
       # Trỏ đến các container AI qua DNS nội bộ Docker
       AI_SERVICE_URL: http://id-verification:8001
       AI_SERVICE_TIMEOUT_MS: 60000
-      FREVIA_AI_URL: http://cv-matching:8003
+      FREVIA_AI_MATCHING_URL: http://cv-matching:8003
       FREVIA_AI_TOKEN: frevia_ai_internal_secret_token
       AI_MODERATION_URL: ${AI_MODERATION_URL:-http://host.docker.internal:8002/api/v1}
       AI_MODERATION_TIMEOUT_MS: 30000

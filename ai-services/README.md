@@ -33,7 +33,7 @@ Thư mục này chứa 2 microservices AI độc lập được kết nối vớ
   - `POST /internal/*`: API nội bộ tính điểm tương đồng ngữ nghĩa giữa hồ sơ và yêu cầu tuyển dụng.
   - `GET /healthz`: Healthcheck trạng thái dịch vụ.
 - **Biến môi trường trong Backend:**
-  - `FREVIA_AI_URL=http://cv-matching:8003`
+  - `FREVIA_AI_MATCHING_URL=http://cv-matching:8003`
   - `FREVIA_AI_TOKEN=frevia_ai_internal_secret_token`
   - `DATABASE_URL` / `DIRECT_URL` (quản lý tập trung trên Infisical, trỏ về Supabase PostgreSQL + `pgvector`)
 - **Phụ thuộc:** Yêu cầu service `ollama` (port 11434) để phục vụ suy luận LLM bóc tách văn bản.

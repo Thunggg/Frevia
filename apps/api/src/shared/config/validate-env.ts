@@ -31,6 +31,8 @@ const envSchema = z.object({
   // Dịch vụ AI Moderation Content (port 8001)
   AI_MODERATION_URL: z.string().default('http://127.0.0.1:8001'),
   AI_MODERATION_TIMEOUT_MS: z.coerce.number().int().positive().default(30000),
+  // Dịch vụ AI Matching & CV Analyzer (port 8003)
+  FREVIA_AI_MATCHING_URL: z.string().default('http://127.0.0.1:8003'),
   FREVIA_AI_TOKEN: z.string().optional(),
 });
 

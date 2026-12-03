@@ -2,10 +2,11 @@ import { Injectable } from '@nestjs/common';
 
 import { aiInternalAuthHeaders } from './ai-internal-auth';
 
-const FREVIA_AI_URL =
+const FREVIA_AI_MATCHING_URL = (
+  process.env.FREVIA_AI_MATCHING_URL ??
   process.env.FREVIA_AI_URL ??
-  process.env.AI_SERVICE_URL ??
-  'http://127.0.0.1:8003';
+  'http://127.0.0.1:8003'
+).replace(/\/+$/, '');
 const ANALYZE_TIMEOUT_MS = 300_000;
 
 export type AiCvSkill = {
@@ -226,7 +227,7 @@ export class AiCvAnalyzerService {
 
     let response: Response;
     try {
-      response = await fetch(`${FREVIA_AI_URL}/api/v1/ai/analyze-cv`, {
+      response = await fetch(`${FREVIA_AI_MATCHING_URL}/api/v1/ai/analyze-cv`, {
         method: 'POST',
         headers: aiInternalAuthHeaders(),
         body: form,
