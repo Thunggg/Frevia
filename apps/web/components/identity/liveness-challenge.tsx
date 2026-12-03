@@ -5,13 +5,41 @@ import { useTranslations } from "next-intl";
 import { accountProfileApi } from "@/apiRequests/account-profile";
 import { useActionPermission } from "@/hooks/use-action-permission";
 import { Button } from "@repo/ui/components/shadcn/button";
-import { Loader2 } from "lucide-react";
+import {
+  AlertTriangle,
+  Camera,
+  Check,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Eye,
+  Loader2,
+  RotateCcw,
+  ScanFace,
+  ShieldCheck,
+  Sparkles,
+  Square,
+  Sun,
+  UserCheck,
+} from "lucide-react";
 
 const STRAIGHT_MAX = 12;
 const TURN_MIN = 18;
 const POLL_MS = 550;
 
-const PHASE_KEYS = ["phaseStraight", "phaseLeft", "phaseRight", "phaseLight"] as const;
+const CANVAS_WIDTH = 320;
+const CANVAS_HEIGHT = 400;
+const OVAL_CX = 160;
+const OVAL_CY = 186;
+const OVAL_RX = 106;
+const OVAL_RY = 148;
+
+const PHASE_KEYS = [
+  "phaseStraight",
+  "phaseLeft",
+  "phaseRight",
+  "phaseLight",
+] as const;
 
 type StatusKey =
   | "opening"
@@ -40,22 +68,32 @@ export function LivenessChallenge({
   const streamRef = useRef<MediaStream | null>(null);
   const timerRef = useRef<number | null>(null);
   const phaseRef = useRef(0);
-  const dirRef = useRef(0);
   const lightStartedRef = useRef(false);
   const framesRef = useRef<File[]>([]);
   const busyRef = useRef(false);
   const doneRef = useRef(false);
   const mountedRef = useRef(true);
   const startingRef = useRef(false);
+  const previewUrlRef = useRef<string | null>(null);
   const tRef = useRef(t);
   tRef.current = t;
 
   const [running, setRunning] = useState(false);
   const [phaseIdx, setPhaseIdx] = useState(0);
+  const [liveYaw, setLiveYaw] = useState<number | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [status, setStatus] = useState<{ key: StatusKey; message?: string }>({
     key: "opening",
   });
   const [error, setError] = useState<string | null>(null);
+
+  const revokePreview = useCallback(() => {
+    if (previewUrlRef.current) {
+      URL.revokeObjectURL(previewUrlRef.current);
+      previewUrlRef.current = null;
+    }
+    setPreviewUrl(null);
+  }, []);
 
   const stop = useCallback(() => {
     if (timerRef.current) {
@@ -72,19 +110,65 @@ export function LivenessChallenge({
     return () => {
       mountedRef.current = false;
       stop();
+      revokePreview();
     };
-  }, [stop]);
+  }, [stop, revokePreview]);
 
+  /**
+   * Capture a 4:5 portrait frame matching the banking oval viewport,
+   * blurring the surrounding area outside the oval so only the single
+   * centered face is detected by the AI pipeline.
+   */
   const grabFrame = useCallback((): Promise<File | null> => {
     return new Promise((resolve) => {
       const video = videoRef.current;
-      if (!video || !video.videoWidth) return resolve(null);
+      if (!video || !video.videoWidth || !video.videoHeight) {
+        return resolve(null);
+      }
       const canvas = document.createElement("canvas");
-      canvas.width = 320;
-      canvas.height = 240;
+      canvas.width = CANVAS_WIDTH;
+      canvas.height = CANVAS_HEIGHT;
       const ctx = canvas.getContext("2d");
       if (!ctx) return resolve(null);
-      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+      const vw = video.videoWidth;
+      const vh = video.videoHeight;
+      const targetAspect = CANVAS_WIDTH / CANVAS_HEIGHT;
+      let srcW = vw;
+      let srcH = vh;
+      if (vw / vh > targetAspect) {
+        srcW = vh * targetAspect;
+      } else {
+        srcH = vw / targetAspect;
+      }
+      const sx = (vw - srcW) / 2;
+      const sy = (vh - srcH) / 2;
+
+      // 1) Draw blurred surrounding background
+      ctx.save();
+      if ("filter" in ctx) {
+        ctx.filter = "blur(16px) brightness(0.65)";
+      }
+      ctx.drawImage(video, sx, sy, srcW, srcH, 0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+      ctx.restore();
+
+      // 2) Draw sharp face inside the centered oval
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(
+        OVAL_CX,
+        OVAL_CY,
+        OVAL_RX + 6,
+        OVAL_RY + 6,
+        0,
+        0,
+        Math.PI * 2,
+      );
+      ctx.clip();
+      ctx.filter = "none";
+      ctx.drawImage(video, sx, sy, srcW, srcH, 0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+      ctx.restore();
+
       canvas.toBlob(
         (blob) => {
           if (!blob) return resolve(null);
@@ -92,7 +176,7 @@ export function LivenessChallenge({
           resolve(new File([blob], name, { type: "image/jpeg" }));
         },
         "image/jpeg",
-        0.7,
+        0.82,
       );
     });
   }, []);
@@ -117,9 +201,11 @@ export function LivenessChallenge({
       const response = await accountProfileApi.livenessPose(frame);
       const pose = response.data;
       if (!pose.face_found || pose.yaw == null) {
+        setLiveYaw(null);
         setStatus({ key: "noFace" });
         return;
       }
+      setLiveYaw(pose.yaw);
       const phase = phaseRef.current;
 
       if (phase === 0) {
@@ -132,8 +218,7 @@ export function LivenessChallenge({
           setStatus({ key: "straightHint" });
         }
       } else if (phase === 1) {
-        // Convention: yaw > 0  => user turned head to their own LEFT.
-        // So phase 1 explicitly requires a LEFT turn; turning RIGHT is rejected.
+        // Convention: yaw > 0 => user turned head to their own LEFT.
         if (pose.yaw >= TURN_MIN) {
           await collect(2);
           phaseRef.current = 2;
@@ -145,7 +230,7 @@ export function LivenessChallenge({
           setStatus({ key: "turnLeftHint" });
         }
       } else if (phase === 2) {
-        // Phase 2 explicitly requires a RIGHT turn; turning LEFT is rejected.
+        // Phase 2 requires a RIGHT turn.
         if (pose.yaw <= -TURN_MIN) {
           await collect(2);
           phaseRef.current = 3;
@@ -158,6 +243,13 @@ export function LivenessChallenge({
                 await collect(2);
                 doneRef.current = true;
                 setPhaseIdx(4);
+                const frontal = framesRef.current[0];
+                if (frontal) {
+                  revokePreview();
+                  const url = URL.createObjectURL(frontal);
+                  previewUrlRef.current = url;
+                  setPreviewUrl(url);
+                }
                 setStatus({ key: "done" });
                 stop();
                 onComplete(framesRef.current);
@@ -172,27 +264,28 @@ export function LivenessChallenge({
       } else if (phase === 3) {
         setStatus({ key: "lightHint" });
       }
-    } catch (error) {
+    } catch (err) {
       setStatus({
         key: "error",
-        message: (error as Error)?.message || "unknown",
+        message: (err as Error)?.message || "unknown",
       });
     } finally {
       busyRef.current = false;
     }
-  }, [collect, grabFrame, onComplete, stop, canLivenessPose]);
+  }, [collect, grabFrame, onComplete, revokePreview, stop, canLivenessPose]);
 
   const start = useCallback(async () => {
     if (!canLivenessPose || startingRef.current) return;
     startingRef.current = true;
     stop();
+    revokePreview();
     setError(null);
     framesRef.current = [];
     phaseRef.current = 0;
-    dirRef.current = 0;
     lightStartedRef.current = false;
     doneRef.current = false;
     busyRef.current = false;
+    setLiveYaw(null);
     setPhaseIdx(0);
     setStatus({ key: "opening" });
     try {
@@ -224,107 +317,372 @@ export function LivenessChallenge({
     } finally {
       startingRef.current = false;
     }
-  }, [tick, stop, canLivenessPose]);
+  }, [tick, stop, revokePreview, canLivenessPose]);
 
   const done = phaseIdx >= PHASE_KEYS.length;
+  const progressRatio = Math.min(phaseIdx / PHASE_KEYS.length, 1);
+  const progressPercent = Math.round(progressRatio * 100);
+  const isWarning =
+    status.key === "noFace" ||
+    status.key === "turnLeftWrong" ||
+    status.key === "turnRightWrong" ||
+    status.key === "error";
+
+  const ringColor = done
+    ? "#10b981"
+    : isWarning
+      ? "#f59e0b"
+      : "#38bdf8";
+
+  const statusMessage =
+    status.key === "error"
+      ? t("liveness.error", { message: status.message ?? "" })
+      : t(`liveness.${status.key}`);
+
+  // Map raw yaw (-35..+35) to mirrored UI gauge (-1..+1, positive = right on screen)
+  const yawPercent =
+    liveYaw != null
+      ? Math.max(8, Math.min(92, 50 - (liveYaw / 32) * 42))
+      : 50;
 
   return (
-    <div className="space-y-3">
-      <div className="flex flex-wrap items-center gap-2">
-        {!running && !done && canLivenessPose ? (
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={() => void start()}
-          >
-            {t("liveness.start")}
-          </Button>
-        ) : null}
-        {running ? (
-          <Button type="button" variant="outline" size="sm" onClick={stop}>
-            {t("liveness.stop")}
-          </Button>
-        ) : null}
-        {done && canLivenessPose ? (
-          <Button type="button" variant="outline" size="sm" onClick={() => void start()}>
-            {t("liveness.retake")}
-          </Button>
-        ) : null}
-      </div>
-
+    <div className="space-y-4">
       {error ? (
-        <p className="rounded-md border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
-          {error}
-        </p>
+        <div className="flex items-start gap-2.5 rounded-xl border border-destructive/30 bg-destructive/10 p-3.5 text-sm text-destructive">
+          <AlertTriangle className="mt-0.5 size-4 shrink-0" />
+          <span>{error}</span>
+        </div>
       ) : null}
 
-      <div className="flex flex-col items-center gap-4">
-        <div className={running ? "relative block" : "hidden"}>
-          <video
-            ref={videoRef}
-            playsInline
-            muted
-            className="max-w-[320px] -scale-x-100 rounded-full border-4 border-primary object-cover"
-            style={{ width: 320, height: 240 }}
-          />
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <div className="h-44 w-44 rounded-full border-4 border-white/80 shadow-[0_0_0_9999px_rgba(0,0,0,0.35)]" />
-          </div>
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <div className="text-6xl text-white/80">
-              {phaseIdx === 0 ? "⊙" : phaseIdx === 1 ? "←" : phaseIdx === 2 ? "→" : "✓"}
+      {/* Idle / Ready Biometric Card */}
+      {!running && !done ? (
+        <div className="relative overflow-hidden rounded-2xl border border-sky-500/25 bg-gradient-to-b from-slate-950/[0.02] via-sky-500/[0.03] to-sky-500/[0.08] px-6 py-7 text-center shadow-xs">
+          <div className="relative mx-auto mb-4 flex h-28 w-22 items-center justify-center">
+            <div className="absolute inset-0 animate-pulse rounded-full border border-sky-500/25" />
+            <div className="relative flex h-24 w-[76px] items-center justify-center rounded-full border-2 border-dashed border-sky-500/60 bg-sky-500/10 text-sky-600 shadow-inner dark:text-sky-400">
+              <ScanFace className="size-9" />
             </div>
+            <span className="absolute -right-1 bottom-1 flex size-6 items-center justify-center rounded-full bg-background shadow-md ring-1 ring-border">
+              <ShieldCheck className="size-3.5 text-emerald-500" />
+            </span>
           </div>
-          <div className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-black/60 px-3 py-1 text-xs text-white">
-            {status.key === "error"
-              ? t("liveness.error", { message: status.message ?? "" })
-              : t(`liveness.${status.key}`)}
-          </div>
-          {phaseIdx === 3 ? (
-            <div className="pointer-events-none absolute inset-0 animate-pulse bg-gradient-to-r from-red-500/30 via-yellow-400/30 to-blue-500/30" />
-          ) : null}
-        </div>
-        {running || done ? (
-          <div className="min-w-[200px] space-y-2">
-            <ol className="ml-5 list-decimal space-y-1 text-sm">
-              {PHASE_KEYS.map((phaseKey, index) => (
-                <li
-                  key={phaseKey}
-                  className={
-                    index === phaseIdx
-                      ? "font-semibold text-foreground"
-                      : index > phaseIdx
-                        ? "text-muted-foreground opacity-60"
-                        : "text-foreground"
-                  }
-                >
-                  {t(`liveness.${phaseKey}`)}
-                  {index < phaseIdx ? " ✓" : ""}
-                </li>
-              ))}
-            </ol>
-            <p className="text-xs text-muted-foreground">
-              {status.key === "error"
-                ? t("liveness.error", { message: status.message ?? "" })
-                : t(`liveness.${status.key}`)}
-            </p>
-          </div>
-        ) : null}
-      </div>
 
-      {running ? (
-        <div className="w-full max-w-[320px] space-y-2">
-          <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
-            <div
-              className="h-full bg-primary transition-all"
-              style={{ width: `${(phaseIdx / (PHASE_KEYS.length - 1 || 1)) * 100}%` }}
-            />
-          </div>
-          <p className="flex items-center gap-2 text-xs text-muted-foreground">
-            <Loader2 className="size-3 animate-spin" />
+          <p className="text-sm font-semibold text-foreground">
+            {t("liveness.singleFaceHint")}
+          </p>
+          <p className="mx-auto mt-1 max-w-xs text-xs text-muted-foreground">
             {t("liveness.framesHint")}
           </p>
+
+          <div className="mx-auto mt-4 flex max-w-md flex-wrap items-center justify-center gap-2 text-[11px] text-muted-foreground">
+            <span className="inline-flex items-center gap-1 rounded-full border bg-background/80 px-2.5 py-1">
+              <Sun className="size-3 text-amber-500" />
+              {t("liveness.tipLighting")}
+            </span>
+            <span className="inline-flex items-center gap-1 rounded-full border bg-background/80 px-2.5 py-1">
+              <Eye className="size-3 text-sky-500" />
+              {t("liveness.tipNoMask")}
+            </span>
+            <span className="inline-flex items-center gap-1 rounded-full border bg-background/80 px-2.5 py-1">
+              <UserCheck className="size-3 text-emerald-500" />
+              {t("liveness.tipOnlyYou")}
+            </span>
+          </div>
+
+          {canLivenessPose ? (
+            <Button
+              type="button"
+              size="sm"
+              className="mt-5 gap-2 rounded-xl bg-[#0069D3] px-6 py-2.5 text-white shadow-md shadow-sky-500/20 transition hover:bg-[#005bb8]"
+              onClick={() => void start()}
+            >
+              <Camera className="size-4" />
+              {t("liveness.start")}
+            </Button>
+          ) : null}
+        </div>
+      ) : null}
+
+      {/* Active Banking-style eKYC Scanner */}
+      {running ? (
+        <div className="flex flex-col items-center gap-4">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-[340px] overflow-hidden rounded-[32px] bg-slate-950 shadow-[0_24px_60px_-15px_rgba(2,6,23,0.75)] ring-1 ring-white/20">
+            <video
+              ref={videoRef}
+              playsInline
+              muted
+              className="h-full w-full -scale-x-100 object-cover"
+            />
+
+            {/* Blurred + darkened surrounding overlay with crisp oval cutout */}
+            <div
+              className="pointer-events-none absolute inset-0 bg-slate-950/75 backdrop-blur-lg"
+              style={{
+                WebkitMaskImage:
+                  "radial-gradient(ellipse 33.1% 37% at 50% 46.5%, transparent 98.5%, black 100%)",
+                maskImage:
+                  "radial-gradient(ellipse 33.1% 37% at 50% 46.5%, transparent 98.5%, black 100%)",
+              }}
+            />
+
+            {/* Light check ambient screen pulse */}
+            {phaseIdx === 3 ? (
+              <div className="pointer-events-none absolute inset-0 animate-pulse bg-gradient-to-tr from-sky-400/25 via-amber-300/20 to-emerald-400/25" />
+            ) : null}
+
+            {/* Biometric SVG Oval Frame, Rotating Reticle, Laser Line & Progress Ring */}
+            <svg
+              viewBox={`0 0 ${CANVAS_WIDTH} ${CANVAS_HEIGHT}`}
+              className="pointer-events-none absolute inset-0 h-full w-full"
+            >
+              <defs>
+                <clipPath id="ekyc-oval-clip">
+                  <ellipse cx={OVAL_CX} cy={OVAL_CY} rx={OVAL_RX} ry={OVAL_RY} />
+                </clipPath>
+                <linearGradient id="ekyc-scan-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor={ringColor} stopOpacity="0" />
+                  <stop offset="85%" stopColor={ringColor} stopOpacity="0.35" />
+                  <stop offset="100%" stopColor={ringColor} stopOpacity="0.8" />
+                </linearGradient>
+                <filter id="ekyc-glow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="3.5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              {/* Razor-sharp laser sweep inside the oval */}
+              <g clipPath="url(#ekyc-oval-clip)">
+                <g>
+                  <rect
+                    x={OVAL_CX - OVAL_RX}
+                    y={OVAL_CY - OVAL_RY}
+                    width={OVAL_RX * 2}
+                    height="36"
+                    fill="url(#ekyc-scan-grad)"
+                  />
+                  <line
+                    x1={OVAL_CX - OVAL_RX}
+                    y1={OVAL_CY - OVAL_RY + 36}
+                    x2={OVAL_CX + OVAL_RX}
+                    y2={OVAL_CY - OVAL_RY + 36}
+                    stroke={ringColor}
+                    strokeWidth="2"
+                    opacity="0.9"
+                  />
+                  <animateTransform
+                    attributeName="transform"
+                    type="translate"
+                    from="0 -36"
+                    to={`0 ${OVAL_RY * 2}`}
+                    dur="2.2s"
+                    repeatCount="indefinite"
+                  />
+                </g>
+              </g>
+
+              {/* Outer rotating biometric tick ring */}
+              <ellipse
+                cx={OVAL_CX}
+                cy={OVAL_CY}
+                rx={OVAL_RX + 8}
+                ry={OVAL_RY + 8}
+                fill="none"
+                stroke="rgba(255,255,255,0.22)"
+                strokeWidth="2"
+                strokeDasharray="2 10"
+              />
+
+              {/* Base oval guide */}
+              <ellipse
+                cx={OVAL_CX}
+                cy={OVAL_CY}
+                rx={OVAL_RX}
+                ry={OVAL_RY}
+                fill="none"
+                stroke={isWarning ? "#f59e0b" : "rgba(255,255,255,0.65)"}
+                strokeWidth="3"
+                className="transition-colors duration-300"
+              />
+            </svg>
+
+            {/* Top bar: Step badge + Stop button */}
+            <div className="absolute inset-x-3 top-3 flex items-center justify-between gap-2">
+              <div className="pointer-events-none flex items-center gap-1.5 rounded-full bg-slate-900/80 px-3 py-1.5 text-[11px] font-medium text-white ring-1 ring-white/15 backdrop-blur-md">
+                <span className="size-2 animate-pulse rounded-full bg-sky-400" />
+                <span>
+                  {t("liveness.stepOf", {
+                    current: Math.min(phaseIdx + 1, PHASE_KEYS.length),
+                    total: PHASE_KEYS.length,
+                  })}
+                </span>
+                <span className="text-white/40">•</span>
+                <span className="text-sky-300">
+                  {t(
+                    `liveness.${PHASE_KEYS[Math.min(phaseIdx, PHASE_KEYS.length - 1)]}`,
+                  )}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={stop}
+                className="flex items-center gap-1 rounded-full bg-slate-900/80 px-2.5 py-1.5 text-[11px] font-medium text-white/80 ring-1 ring-white/15 backdrop-blur-md transition hover:bg-rose-600/85 hover:text-white"
+              >
+                <Square className="size-2.5 fill-current" />
+                {t("liveness.stop")}
+              </button>
+            </div>
+
+            {/* Side-floating animated chevrons for Left / Right turn */}
+            <div className="pointer-events-none absolute inset-x-2 top-[46%] flex -translate-y-1/2 items-center justify-between">
+              {phaseIdx === 1 ? (
+                <div className="flex animate-pulse items-center gap-0.5 rounded-full bg-sky-500/95 px-2.5 py-1.5 text-[11px] font-semibold text-white shadow-lg ring-2 ring-sky-300/50">
+                  <ChevronLeft className="size-4 -ml-1" />
+                  <span>{t("liveness.turnLeftBadge")}</span>
+                </div>
+              ) : (
+                <span />
+              )}
+
+              {phaseIdx === 2 ? (
+                <div className="flex animate-pulse items-center gap-0.5 rounded-full bg-sky-500/95 px-2.5 py-1.5 text-[11px] font-semibold text-white shadow-lg ring-2 ring-sky-300/50">
+                  <span>{t("liveness.turnRightBadge")}</span>
+                  <ChevronRight className="size-4 -mr-1" />
+                </div>
+              ) : (
+                <span />
+              )}
+            </div>
+
+            {/* Bottom glassmorphism live prompt + real-time yaw indicator */}
+            <div className="pointer-events-none absolute inset-x-3 bottom-3 flex flex-col items-center gap-2">
+              {/* Live Head Yaw Bar */}
+              <div className="flex w-36 items-center gap-1.5 rounded-full bg-slate-900/75 px-2.5 py-1 ring-1 ring-white/10 backdrop-blur-sm">
+                <span className="text-[9px] font-semibold text-white/50">L</span>
+                <div className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-white/15">
+                  <div className="absolute top-0 bottom-0 left-1/2 w-0.5 -translate-x-1/2 bg-white/30" />
+                  <div
+                    className={`absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full shadow transition-all duration-200 ${
+                      liveYaw == null
+                        ? "bg-amber-400"
+                        : "bg-sky-400 ring-2 ring-sky-200/50"
+                    }`}
+                    style={{ left: `${yawPercent}%` }}
+                  />
+                </div>
+                <span className="text-[9px] font-semibold text-white/50">R</span>
+              </div>
+
+              <div
+                className={`flex w-full items-center justify-center gap-2 rounded-2xl px-3.5 py-2.5 text-center text-xs font-medium text-white shadow-xl backdrop-blur-md transition-colors ${
+                  isWarning
+                    ? "bg-amber-600/90 ring-1 ring-amber-300/50"
+                    : "bg-slate-900/85 ring-1 ring-white/15"
+                }`}
+              >
+                {isWarning ? (
+                  <AlertTriangle className="size-4 shrink-0 text-amber-100" />
+                ) : phaseIdx === 3 ? (
+                  <Eye className="size-4 shrink-0 animate-pulse text-amber-300" />
+                ) : phaseIdx === 0 ? (
+                  <ScanFace className="size-4 shrink-0 text-sky-400" />
+                ) : (
+                  <Loader2 className="size-4 shrink-0 animate-spin text-sky-400" />
+                )}
+                <span>{statusMessage}</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Connected 4-Step Biometric Timeline */}
+          <div className="w-full max-w-[340px] space-y-2.5">
+            <div className="flex items-center justify-between text-xs text-muted-foreground">
+              <span className="flex items-center gap-1.5">
+                <Sparkles className="size-3.5 text-sky-500" />
+                {t("liveness.framesHint")}
+              </span>
+              <span className="font-semibold tabular-nums text-foreground">
+                {progressPercent}%
+              </span>
+            </div>
+
+            <div className="relative flex items-start justify-between pt-1">
+              <div className="absolute top-4 right-6 left-6 h-0.5 bg-muted">
+                <div
+                  className="h-full bg-gradient-to-r from-sky-500 to-emerald-500 transition-all duration-500"
+                  style={{
+                    width: `${(Math.min(phaseIdx, PHASE_KEYS.length - 1) / (PHASE_KEYS.length - 1)) * 100}%`,
+                  }}
+                />
+              </div>
+
+              {PHASE_KEYS.map((phaseKey, index) => {
+                const isDone = index < phaseIdx;
+                const isActive = index === phaseIdx;
+                return (
+                  <div
+                    key={phaseKey}
+                    className="relative z-10 flex w-1/4 flex-col items-center gap-1.5 text-center"
+                  >
+                    <div
+                      className={`flex size-6 items-center justify-center rounded-full border text-[11px] font-semibold transition-all ${
+                        isDone
+                          ? "border-emerald-500 bg-emerald-500 text-white shadow-sm shadow-emerald-500/30"
+                          : isActive
+                            ? "border-sky-500 bg-sky-500 text-white ring-4 ring-sky-500/20"
+                            : "border-border bg-background text-muted-foreground"
+                      }`}
+                    >
+                      {isDone ? <Check className="size-3.5" /> : index + 1}
+                    </div>
+                    <span
+                      className={`text-[10px] leading-tight ${
+                        isDone
+                          ? "font-medium text-emerald-700 dark:text-emerald-300"
+                          : isActive
+                            ? "font-semibold text-foreground"
+                            : "text-muted-foreground"
+                      }`}
+                    >
+                      {t(`liveness.${phaseKey}`)}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      {/* Completed Card */}
+      {!running && done ? (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-500/35 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-900 dark:text-emerald-100">
+          <div className="flex items-center gap-3">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400">
+              <CheckCircle2 className="size-5" />
+            </div>
+            <div className="space-y-0.5">
+              <p className="font-semibold">{t("liveness.capturedReady")}</p>
+              <p className="text-xs text-emerald-800/80 dark:text-emerald-200/80">
+                {t("liveness.singleFaceHint")}
+              </p>
+            </div>
+          </div>
+          {canLivenessPose ? (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="gap-1.5 border-emerald-500/40 bg-background/80 text-xs hover:bg-background"
+              onClick={() => void start()}
+            >
+              <RotateCcw className="size-3.5" />
+              {t("liveness.retake")}
+            </Button>
+          ) : null}
         </div>
       ) : null}
     </div>

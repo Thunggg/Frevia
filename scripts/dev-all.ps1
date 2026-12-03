@@ -1,29 +1,39 @@
 param(
-  # Chi khoi dong AI service, khong chay turbo dev (dung de test script).
+  # Only start AI services, skip turbo dev (used for testing).
   [switch]$NoDev
 )
 
 $ErrorActionPreference = 'Stop'
 
-$root = Split-Path -Parent $PSScriptRoot
-Set-Location $root
+$freviaRoot = Split-Path -Parent $PSScriptRoot
+$workspaceRoot = Split-Path -Parent $freviaRoot
+Set-Location $freviaRoot
 
-$aiPort = 8002
-$aiListening = Get-NetTCPConnection -LocalPort $aiPort -State Listen -ErrorAction SilentlyContinue
+function Ensure-AiService {
+  param(
+    [string]$Name,
+    [int]$Port,
+    [string]$WorkingDir,
+    [string[]]$UvicornArgs,
+    [string]$HealthUrl
+  )
 
-if (-not $aiListening) {
-  Write-Host "[dev:all] Khoi dong AI eKYC service (port $aiPort)..." -ForegroundColor Cyan
+  $listening = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue
+  if ($listening) {
+    Write-Host "[dev:all] $Name already running on port $Port." -ForegroundColor Green
+    return
+  }
+
+  Write-Host "[dev:all] Starting $Name (port $Port)..." -ForegroundColor Cyan
   Start-Process -FilePath "python" `
-    -ArgumentList "-m", "uvicorn", "app.main:app", `
-      "--app-dir", "ai-services/id-verification/ai", `
-      "--host", "127.0.0.1", "--port", "$aiPort" `
-    -WorkingDirectory $root `
+    -ArgumentList $UvicornArgs `
+    -WorkingDirectory $WorkingDir `
     -WindowStyle Minimized
 
   $ready = $false
   for ($i = 0; $i -lt 60; $i++) {
     try {
-      Invoke-WebRequest -Uri "http://127.0.0.1:$aiPort/healthz" -TimeoutSec 2 -UseBasicParsing | Out-Null
+      Invoke-WebRequest -Uri $HealthUrl -TimeoutSec 2 -UseBasicParsing | Out-Null
       $ready = $true
       break
     } catch {
@@ -32,19 +42,41 @@ if (-not $aiListening) {
   }
 
   if ($ready) {
-    Write-Host "[dev:all] AI service san sang tai http://127.0.0.1:$aiPort" -ForegroundColor Green
+    Write-Host "[dev:all] $Name ready at http://127.0.0.1:$Port" -ForegroundColor Green
   } else {
-    Write-Warning "[dev:all] AI service chua san sang sau 60s, kiem tra cua so uvicorn."
+    Write-Warning "[dev:all] $Name did not respond within 60s, check the uvicorn window."
   }
-} else {
-  Write-Host "[dev:all] AI service da chay san tren port $aiPort." -ForegroundColor Green
 }
 
+$modDir = Join-Path $workspaceRoot "AIModerationContent"
+$idDir = Join-Path $workspaceRoot "IDVerification\ai"
+if (-not (Test-Path $idDir)) {
+  $idDir = Join-Path $freviaRoot "ai-services\id-verification\ai"
+}
+
+Ensure-AiService `
+  -Name "AIModerationContent" `
+  -Port 8000 `
+  -WorkingDir $modDir `
+  -UvicornArgs @("-m", "uvicorn", "main:app", "--host", "127.0.0.1", "--port", "8000") `
+  -HealthUrl "http://127.0.0.1:8000/health"
+
+Ensure-AiService `
+  -Name "IDVerification" `
+  -Port 8001 `
+  -WorkingDir $idDir `
+  -UvicornArgs @("-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8001") `
+  -HealthUrl "http://127.0.0.1:8001/healthz"
+
 if ($NoDev) {
-  Write-Host "[dev:all] -NoDev: bo qua 'pnpm run dev'."
+  Write-Host "[dev:all] -NoDev: skipping 'pnpm run dev'."
   exit 0
 }
 
-Write-Host "[dev:all] Chay turbo dev (web + api)..." -ForegroundColor Cyan
+$env:AI_MODERATION_URL = "http://127.0.0.1:8000/api/v1"
+$env:AI_SERVICE_URL = "http://127.0.0.1:8001"
+$env:FREVIA_AI_URL = "http://127.0.0.1:8002"
+
+Write-Host "[dev:all] Starting turbo dev (web + api)..." -ForegroundColor Cyan
 pnpm run dev
 exit $LASTEXITCODE

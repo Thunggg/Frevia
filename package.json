@@ -6,7 +6,7 @@
     "build": "turbo run build",
     "dev": "turbo run dev",
     "dev:api": "infisical run --env=dev --path=/api -- pnpm --filter api exec nest start --watch",
-    "dev:ai": "python -m uvicorn app.main:app --app-dir ai-services/id-verification/ai --host 127.0.0.1 --port 8002",
+    "dev:ai": "python -m uvicorn app.main:app --app-dir ai-services/id-verification/ai --host 127.0.0.1 --port 8001",
     "dev:all": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/dev-all.ps1",
     "dev:web": "infisical run --env=dev --path=/web -- pnpm --filter web exec next dev --port 3001",
     "lint": "turbo run lint",

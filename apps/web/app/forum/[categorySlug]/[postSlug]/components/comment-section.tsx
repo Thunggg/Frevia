@@ -12,6 +12,11 @@ import {
   Trash2,
 } from "@/components/icons";
 import { ForumLikeHeart } from "@/components/forum-like-heart";
+import {
+  AiModerationInlineError,
+  AiModerationScanBox,
+  AiModerationScanningBanner,
+} from "@/app/forum/components/ai-moderation-scan-box";
 import { toast } from "@repo/ui/components/shadcn/sonner";
 
 import {
@@ -64,58 +69,72 @@ export function CommentSection({ postId, currentUserId }: CommentSectionProps) {
   );
   const createComment = useCreateComment();
   const [newComment, setNewComment] = useState("");
+  const [commentError, setCommentError] = useState<string | null>(null);
+  const isCreatingComment = createComment.isPending;
+
+  const getSuspiciousCommentMessage = useCallback(
+    (result: unknown) => {
+      const lang = (result as { moderationLanguage?: string | null })
+        ?.moderationLanguage;
+      if (lang === "en") {
+        return "Suspected of containing sensitive language. Please edit your comment before posting.";
+      }
+      if (lang === "vi") {
+        return "Nghi ngờ có chứa từ ngữ nhạy cảm. Vui lòng chỉnh sửa bình luận trước khi đăng.";
+      }
+      if (lang === "mix") {
+        return "Nghi ngờ có chứa từ ngữ nhạy cảm. Vui lòng chỉnh sửa bình luận trước khi đăng. / Suspected of containing sensitive language. Please edit your comment before posting.";
+      }
+      return t("suspiciousCommentModeration");
+    },
+    [t],
+  );
 
   const handleSubmitComment = useCallback(() => {
     const content = newComment.trim();
-    if (!content || !currentUserId) return;
+    if (!content || !currentUserId || isCreatingComment) return;
+    setCommentError(null);
 
-    // Xóa ô nhập và hiển thị bình luận ngay lập tức; khôi phục nếu kiểm duyệt từ chối hoặc lỗi DB
-    setNewComment("");
     createComment.mutate(
       {
         postId,
         content,
-        author: {
-          id: currentUserId,
-          displayName: me?.profile?.displayName ?? null,
-          avatarUrl: me?.profile?.avatarUrl ?? null,
-        },
       },
       {
         onSuccess: (result) => {
-          // Bình luận bị REJECTED -> khôi phục nội dung vào form, hiện lỗi
+          const msg = (result as { moderationMessage?: string | null })
+            ?.moderationMessage;
+          // Bình luận bị REJECTED hoặc PENDING (nghi ngờ nhạy cảm) -> giữ nội dung trong form, hiện thông báo đỏ
           if (result?.moderationStatus === "REJECTED") {
-            setNewComment((prev) => prev || content);
-            const msg =
-              (result as { moderationMessage?: string | null })
-                ?.moderationMessage || t("rejectedModeration");
-            toast.error(msg);
+            setCommentError(msg || t("rejectedModeration"));
             return;
           }
           if (result?.moderationStatus === "PENDING") {
-            const msg =
-              (result as { moderationMessage?: string | null })
-                ?.moderationMessage || t("pendingModeration");
-            toast.info(msg);
+            setCommentError(getSuspiciousCommentMessage(result));
             return;
           }
+          setNewComment("");
+          setCommentError(null);
           if (result?.moderationStatus === "APPROVED") {
-            const msg = (result as { moderationMessage?: string | null })
-              ?.moderationMessage;
-            if (msg) {
-              toast.success(msg);
-            }
+            toast.success(msg || t("approvedModeration"));
           }
         },
         onError: (error) => {
-          setNewComment((prev) => prev || content);
-          toast.error(
+          setCommentError(
             error instanceof Error ? error.message : t("genericError"),
           );
         },
       },
     );
-  }, [postId, newComment, currentUserId, me, createComment, t]);
+  }, [
+    postId,
+    newComment,
+    currentUserId,
+    isCreatingComment,
+    createComment,
+    getSuspiciousCommentMessage,
+    t,
+  ]);
 
   const comments: ForumCommentType[] = commentsData?.comments ?? [];
   const pagination = commentsData?.pagination;
@@ -148,19 +167,34 @@ export function CommentSection({ postId, currentUserId }: CommentSectionProps) {
                 </AvatarFallback>
               </Avatar>
               <div className="flex-1 space-y-3">
-                <textarea
-                  placeholder={t("commentPlaceholder")}
-                  value={newComment}
-                  onChange={(e) => setNewComment(e.target.value)}
-                  rows={3}
-                  className="w-full resize-none rounded-lg border border-border/60 bg-white/60 px-3 py-2.5 text-[13px] text-foreground placeholder:text-muted-foreground/50 focus:border-[#0069D3]/50 focus:outline-none focus:ring-1 focus:ring-[#0069D3]/20 dark:bg-white/[0.03]"
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
-                      e.preventDefault();
-                      handleSubmitComment();
-                    }
-                  }}
+                <AiModerationScanBox
+                  scanning={isCreatingComment}
+                  scanningLabel={t("aiModerationScanningBtn")}
+                >
+                  <textarea
+                    placeholder={t("commentPlaceholder")}
+                    value={newComment}
+                    onChange={(e) => {
+                      setNewComment(e.target.value);
+                      if (commentError) setCommentError(null);
+                    }}
+                    rows={3}
+                    disabled={isCreatingComment}
+                    className="w-full resize-none rounded-lg border border-border/60 bg-white/60 px-3 py-2.5 text-[13px] text-foreground placeholder:text-muted-foreground/50 focus:border-[#0069D3]/50 focus:outline-none focus:ring-1 focus:ring-[#0069D3]/20 dark:bg-white/[0.03]"
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+                        e.preventDefault();
+                        handleSubmitComment();
+                      }
+                    }}
+                  />
+                </AiModerationScanBox>
+                <AiModerationScanningBanner
+                  scanning={isCreatingComment}
+                  title={t("aiModerationScanningTitle")}
+                  description={t("aiModerationScanningDesc")}
                 />
+                <AiModerationInlineError message={commentError} />
                 <div className="flex items-center justify-between gap-3">
                   <p className="text-[11px] text-muted-foreground/40">
                     {t("pressToSubmit")}{" "}
@@ -172,11 +206,20 @@ export function CommentSection({ postId, currentUserId }: CommentSectionProps) {
                   <Button
                     size="sm"
                     onClick={handleSubmitComment}
-                    disabled={!newComment.trim()}
+                    disabled={!newComment.trim() || isCreatingComment}
                     className="h-8 gap-1.5 bg-[#0069D3] text-[13px] text-white hover:bg-blue-600 dark:hover:bg-blue-500"
                   >
-                    <Send className="size-3.5" />
-                    {t("commentAction")}
+                    {isCreatingComment ? (
+                      <>
+                        <Loader2 className="size-3.5 animate-spin" />
+                        <span>{t("aiModerationScanningBtn")}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Send className="size-3.5" />
+                        <span>{t("commentAction")}</span>
+                      </>
+                    )}
                   </Button>
                 </div>
               </div>
@@ -281,6 +324,7 @@ function CommentItem({
 
   const [isEditing, setIsEditing] = useState(false);
   const [editContent, setEditContent] = useState(comment.content);
+  const [editError, setEditError] = useState<string | null>(null);
 
   const isAuthor = currentUserId === comment.user.id;
   const liked = comment.likedByMe;
@@ -303,38 +347,44 @@ function CommentItem({
 
   const handleSaveEdit = useCallback(() => {
     if (!editContent.trim() || updateComment.isPending) return;
+    setEditError(null);
 
     updateComment.mutate(
       { postId, commentId: comment.id, content: editContent.trim() },
       {
         onSuccess: (result) => {
-          // Bình luận edit bị REJECTED -> giữ edit mode, hiện lỗi
+          const msg = (result as { moderationMessage?: string | null })
+            ?.moderationMessage;
+          const lang = (result as { moderationLanguage?: string | null })
+            ?.moderationLanguage;
+          // Bình luận edit bị REJECTED hoặc PENDING (nghi ngờ nhạy cảm) -> giữ edit mode, hiện lỗi đỏ trực tiếp
           if (result?.moderationStatus === "REJECTED") {
-            const msg =
-              (result as { moderationMessage?: string | null })
-                ?.moderationMessage || t("rejectedModeration");
-            toast.error(msg);
+            setEditError(msg || t("rejectedModeration"));
             return;
           }
-          // PENDING hoặc APPROVED -> thoát edit mode
-          setIsEditing(false);
           if (result?.moderationStatus === "PENDING") {
-            const msg =
-              (result as { moderationMessage?: string | null })
-                ?.moderationMessage || t("pendingModeration");
-            toast.info(msg);
+            if (lang === "en") {
+              setEditError(
+                "Suspected of containing sensitive language. Please edit your comment before posting.",
+              );
+            } else if (lang === "vi") {
+              setEditError(
+                "Nghi ngờ có chứa từ ngữ nhạy cảm. Vui lòng chỉnh sửa bình luận trước khi đăng.",
+              );
+            } else {
+              setEditError(t("suspiciousCommentModeration"));
+            }
             return;
           }
+          // APPROVED -> thoát edit mode
+          setIsEditing(false);
+          setEditError(null);
           if (result?.moderationStatus === "APPROVED") {
-            const msg = (result as { moderationMessage?: string | null })
-              ?.moderationMessage;
-            if (msg) {
-              toast.success(msg);
-            }
+            toast.success(msg || t("approvedModeration"));
           }
         },
         onError: (error) => {
-          toast.error(
+          setEditError(
             error instanceof Error ? error.message : t("genericError"),
           );
         },
@@ -389,15 +439,29 @@ function CommentItem({
           </div>
 
           {isEditing ? (
-            <div className="mt-2 space-y-2">
-              <textarea
-                value={editContent}
-                onChange={(e) => setEditContent(e.target.value)}
-                rows={3}
-                className="w-full resize-none rounded-lg border border-border/60 bg-white/60 px-3 py-2 text-[13px] text-foreground placeholder:text-muted-foreground/50 focus:border-[#0069D3]/50 focus:outline-none focus:ring-1 focus:ring-[#0069D3]/20 dark:bg-white/[0.03]"
-                disabled={updateComment.isPending}
-                autoFocus
+            <div className="mt-2 space-y-2.5">
+              <AiModerationScanBox
+                scanning={updateComment.isPending}
+                scanningLabel={t("aiModerationScanningBtn")}
+              >
+                <textarea
+                  value={editContent}
+                  onChange={(e) => {
+                    setEditContent(e.target.value);
+                    if (editError) setEditError(null);
+                  }}
+                  rows={3}
+                  className="w-full resize-none rounded-lg border border-border/60 bg-white/60 px-3 py-2 text-[13px] text-foreground placeholder:text-muted-foreground/50 focus:border-[#0069D3]/50 focus:outline-none focus:ring-1 focus:ring-[#0069D3]/20 dark:bg-white/[0.03]"
+                  disabled={updateComment.isPending}
+                  autoFocus
+                />
+              </AiModerationScanBox>
+              <AiModerationScanningBanner
+                scanning={updateComment.isPending}
+                title={t("aiModerationScanningTitle")}
+                description={t("aiModerationScanningDesc")}
               />
+              <AiModerationInlineError message={editError} />
               <div className="flex items-center gap-2">
                 <Button
                   size="xs"
@@ -406,7 +470,10 @@ function CommentItem({
                   className="gap-1.5 bg-[#0069D3] text-white hover:bg-blue-600 dark:hover:bg-blue-500"
                 >
                   {updateComment.isPending ? (
-                    <Loader2 className="size-3 animate-spin" />
+                    <>
+                      <Loader2 className="size-3 animate-spin" />
+                      <span>{t("aiModerationScanningBtn")}</span>
+                    </>
                   ) : (
                     t("save")
                   )}
@@ -417,6 +484,7 @@ function CommentItem({
                   onClick={() => {
                     setIsEditing(false);
                     setEditContent(comment.content);
+                    setEditError(null);
                   }}
                   disabled={updateComment.isPending}
                 >

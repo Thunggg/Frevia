@@ -156,6 +156,7 @@ export class IdentityVerificationsAdminRepository {
         userId: true,
         fileUrl: true,
         backFileUrl: true,
+        aiSelfieSummary: true,
         status: true,
       },
     });

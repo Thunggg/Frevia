@@ -30,6 +30,10 @@ export const AiServiceFailedException = () =>
 export type IdentityAiVerifyResult = {
   status?: string | null;
   rejection_reason?: string | null;
+  retake_reason?: string | null;
+  multiple_faces?: boolean | null;
+  selfie_face_count?: number | null;
+  face?: { face_count_selfie?: number | null; face_count_id?: number | null } | null;
   face_match?: { match_score?: number | null; status?: string | null } | null;
   ocr?: { front?: { document_number?: string | null } | null } | null;
   qr?: { fields?: { document_number?: string | null } | null } | null;

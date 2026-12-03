@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
 import {
   Avatar,
   AvatarFallback,
@@ -50,6 +51,8 @@ export function ForumTalksView({
   topUsers,
   currentUserId,
 }: ForumTalksViewProps) {
+  const t = useTranslations("forum");
+  const locale = useLocale();
   const [activeTab, setActiveTab] = useState<FilterTab>("active");
 
   const categoryMap = new Map(categories.map((c) => [c.id, c]));
@@ -77,7 +80,7 @@ export function ForumTalksView({
 
   const formatDate = (dateString: string | Date) => {
     const d = new Date(dateString);
-    return d.toLocaleDateString("en-US", {
+    return d.toLocaleDateString(locale === "vi" ? "vi-VN" : "en-US", {
       month: "short",
       day: "numeric",
       year: "numeric",
@@ -92,10 +95,10 @@ export function ForumTalksView({
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      {/* ── Top Header (Matching Image 1: Talks + Create new talk button) ── */}
+      {/* ── Top Header ── */}
       <div className="flex items-center justify-between gap-4 pb-6">
         <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
-          Talks
+          {t("talksTitle")}
         </h1>
 
         <CreateTalkDialog
@@ -104,7 +107,7 @@ export function ForumTalksView({
         />
       </div>
 
-      {/* ── Filter Pills (Active, Recent, Unanswered, Popular, ...) ── */}
+      {/* ── Filter Pills (Active, Recent, Unanswered, Popular) ── */}
       <div className="flex items-center gap-2 border-b border-border/50 pb-5">
         <button
           onClick={() => setActiveTab("active")}
@@ -114,7 +117,7 @@ export function ForumTalksView({
               : "text-zinc-500 hover:text-foreground dark:text-zinc-400"
           }`}
         >
-          Active
+          {t("tabActive")}
         </button>
 
         <button
@@ -125,7 +128,7 @@ export function ForumTalksView({
               : "text-zinc-500 hover:text-foreground dark:text-zinc-400"
           }`}
         >
-          Recent
+          {t("tabRecent")}
         </button>
 
         <button
@@ -136,7 +139,7 @@ export function ForumTalksView({
               : "text-zinc-500 hover:text-foreground dark:text-zinc-400"
           }`}
         >
-          Unanswered
+          {t("tabUnanswered")}
         </button>
 
         <button
@@ -147,13 +150,11 @@ export function ForumTalksView({
               : "text-zinc-500 hover:text-foreground dark:text-zinc-400"
           }`}
         >
-          Popular
+          {t("tabPopular")}
         </button>
-
-        <span className="text-xs text-zinc-400 pl-1">•••</span>
       </div>
 
-      {/* ── Main 2-column Grid (Image 1 Layout) ── */}
+      {/* ── Main 2-column Grid ── */}
       <div className="grid grid-cols-1 gap-12 pt-8 lg:grid-cols-12 lg:gap-16">
         {/* ── Left Column: Talks List ── */}
         <div className="lg:col-span-8">
@@ -161,10 +162,10 @@ export function ForumTalksView({
             <div className="rounded-2xl border border-dashed border-border p-12 text-center">
               <MessageSquare className="mx-auto size-10 text-muted-foreground/60 mb-3" />
               <p className="text-sm font-medium text-foreground">
-                Chưa có bài thảo luận nào trong mục này.
+                {t("noTalksInTab")}
               </p>
               <p className="mt-1 text-xs text-muted-foreground">
-                Hãy là người đầu tiên tạo thảo luận để kết nối cùng mọi người!
+                {t("beFirstToTalk")}
               </p>
             </div>
           ) : (
@@ -211,23 +212,22 @@ export function ForumTalksView({
                             {authorName}
                           </span>
                           <span>{formatDate(post.createdAt)}</span>
-                          <span>{post.commentCount} replies</span>
+                          <span>
+                            {t("repliesCount", { count: post.commentCount })}
+                          </span>
                           {category ? (
-                            <>
-                              <Link
-                                href={`/forum/${buildSlugId(category.slug, category.id)}`}
-                                className="text-[#0069D3] hover:underline"
-                              >
-                                {category.name}
-                              </Link>
-                            </>
+                            <Link
+                              href={`/forum/${buildSlugId(category.slug, category.id)}`}
+                              className="text-[#0069D3] hover:underline"
+                            >
+                              {category.name}
+                            </Link>
                           ) : null}
-                          <span className="text-zinc-400">Mute</span>
                         </div>
                       </div>
                     </div>
 
-                    {/* Right: Repliers Avatar Stack (Image 1 style) */}
+                    {/* Right: Repliers Avatar Stack */}
                     <div className="shrink-0 pl-2">
                       {post.commentCount > 0 ? (
                         <div className="flex -space-x-2 overflow-hidden">
@@ -246,7 +246,7 @@ export function ForumTalksView({
                         </div>
                       ) : (
                         <span className="text-[11px] text-zinc-400 hidden sm:inline">
-                          0 comments
+                          {t("zeroComments")}
                         </span>
                       )}
                     </div>
@@ -286,14 +286,14 @@ export function ForumTalksView({
 
         {/* ── Right Column: Sidebar (Top Contributors & Unanswered Talks) ── */}
         <aside className="space-y-10 lg:col-span-4">
-          {/* 1. Top Contributors (Image 1 style) */}
+          {/* 1. Top Contributors */}
           <div className="space-y-4">
             <div>
               <h2 className="text-base font-bold text-foreground">
-                Top Contributors
+                {t("topContributors")}
               </h2>
               <p className="mt-0.5 text-xs text-muted-foreground">
-                People who started the most discussions on Talks.
+                {t("topContributorsDesc")}
               </p>
             </div>
 
@@ -332,21 +332,21 @@ export function ForumTalksView({
             </div>
           </div>
 
-          {/* 2. Unanswered Talks (Image 1 style) */}
+          {/* 2. Unanswered Talks */}
           <div className="space-y-4 border-t border-border/50 pt-8">
             <div>
               <h2 className="text-base font-bold text-foreground">
-                Unanswered Talks
+                {t("unansweredTalks")}
               </h2>
               <p className="mt-0.5 text-xs text-muted-foreground">
-                Discussions with no comments. Be first to post a comment.
+                {t("unansweredTalksDesc")}
               </p>
             </div>
 
             <div className="space-y-4 pt-1">
               {unansweredPosts.length === 0 ? (
                 <p className="text-xs text-muted-foreground">
-                  Hiện tất cả thảo luận đều đã có câu trả lời!
+                  {t("allTalksAnswered")}
                 </p>
               ) : (
                 unansweredPosts.map((post) => {
@@ -366,7 +366,8 @@ export function ForumTalksView({
                           </AvatarFallback>
                         </Avatar>
                         <span>
-                          <strong className="text-foreground">{authorName}</strong> posted
+                          <strong className="text-foreground">{authorName}</strong>{" "}
+                          {t("postedByLabel")}
                         </span>
                       </div>
 
@@ -379,7 +380,7 @@ export function ForumTalksView({
 
                       <div className="flex items-center gap-1 text-[11px] text-zinc-400">
                         <MessageSquare className="size-2.5" />
-                        <span>0 comments</span>
+                        <span>{t("zeroComments")}</span>
                       </div>
                     </div>
                   );
