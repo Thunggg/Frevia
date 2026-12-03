@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.29)  3 DEC 2026 16:36
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.29)  3 DEC 2026 17:40
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -541,39 +541,158 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 )
 \Hy@SectionHShift=\skip109
 )
-Package hyperref Info: Option `hypertexnames' set `false' on input line 83.
-Package hyperref Info: Option `colorlinks' set `true' on input line 83.
-LaTeX Font Info:    Trying to load font information for T1+ptm on input line 12
-5.
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/mdframed\mdframed.sty
+Package: mdframed 2013/07/01 1.9b: mdframed
 
-(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1ptm.fd
-File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
-)
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/l3packages/xparse\xpar
+se.sty
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/l3kernel\expl3.sty
+Package: expl3 2025-12-24 L3 programming layer (loader) 
+
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pd
 ftex.def
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count335
-) (Report6_Software_User_Guides.aux)
+))
+Package: xparse 2025-10-09 L3 Experimental document command parser
+)
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/zref\zref-abspage.sty
+Package: zref-abspage 2026-09-16 v2.38 Module abspage for zref (HO)
+
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/zref\zref-base.sty
+Package: zref-base 2026-09-16 v2.38 Module base for zref (HO)
+
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/generic/etexcmds\etexcmds.st
+y
+Package: etexcmds 2019/12/15 v1.7 Avoid name clashes with e-TeX commands (HO)
+) (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/auxhook\auxhook.sty
+Package: auxhook 2019-12-17 v1.6 Hooks for auxiliary files (HO)
+)
+Package zref Info: New property list: main on input line 772.
+Package zref Info: New property: default on input line 773.
+Package zref Info: New property: page on input line 774.
+)
+\c@abspage=\count336
+Package zref Info: New property: abspage on input line 68.
+)
+\mdf@templength=\skip110
+\c@mdf@globalstyle@cnt=\count337
+\mdf@skipabove@length=\skip111
+\mdf@skipbelow@length=\skip112
+\mdf@leftmargin@length=\skip113
+\mdf@rightmargin@length=\skip114
+\mdf@innerleftmargin@length=\skip115
+\mdf@innerrightmargin@length=\skip116
+\mdf@innertopmargin@length=\skip117
+\mdf@innerbottommargin@length=\skip118
+\mdf@splittopskip@length=\skip119
+\mdf@splitbottomskip@length=\skip120
+\mdf@outermargin@length=\skip121
+\mdf@innermargin@length=\skip122
+\mdf@linewidth@length=\skip123
+\mdf@innerlinewidth@length=\skip124
+\mdf@middlelinewidth@length=\skip125
+\mdf@outerlinewidth@length=\skip126
+\mdf@roundcorner@length=\skip127
+\mdf@footenotedistance@length=\skip128
+\mdf@userdefinedwidth@length=\skip129
+\mdf@needspace@length=\skip130
+\mdf@frametitleaboveskip@length=\skip131
+\mdf@frametitlebelowskip@length=\skip132
+\mdf@frametitlerulewidth@length=\skip133
+\mdf@frametitleleftmargin@length=\skip134
+\mdf@frametitlerightmargin@length=\skip135
+\mdf@shadowsize@length=\skip136
+\mdf@extratopheight@length=\skip137
+\mdf@subtitleabovelinewidth@length=\skip138
+\mdf@subtitlebelowlinewidth@length=\skip139
+\mdf@subtitleaboveskip@length=\skip140
+\mdf@subtitlebelowskip@length=\skip141
+\mdf@subtitleinneraboveskip@length=\skip142
+\mdf@subtitleinnerbelowskip@length=\skip143
+\mdf@subsubtitleabovelinewidth@length=\skip144
+\mdf@subsubtitlebelowlinewidth@length=\skip145
+\mdf@subsubtitleaboveskip@length=\skip146
+\mdf@subsubtitlebelowskip@length=\skip147
+\mdf@subsubtitleinneraboveskip@length=\skip148
+\mdf@subsubtitleinnerbelowskip@length=\skip149
+
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/mdframed\md-frame-0.md
+f
+File: md-frame-0.mdf 2013/07/01\ 1.9b: md-frame-0
+)
+\mdf@frametitlebox=\box68
+\mdf@footnotebox=\box69
+\mdf@splitbox@one=\box70
+\mdf@splitbox@two=\box71
+\mdf@splitbox@save=\box72
+\mdfsplitboxwidth=\skip150
+\mdfsplitboxtotalwidth=\skip151
+\mdfsplitboxheight=\skip152
+\mdfsplitboxdepth=\skip153
+\mdfsplitboxtotalheight=\skip154
+\mdfframetitleboxwidth=\skip155
+\mdfframetitleboxtotalwidth=\skip156
+\mdfframetitleboxheight=\skip157
+\mdfframetitleboxdepth=\skip158
+\mdfframetitleboxtotalheight=\skip159
+\mdffootnoteboxwidth=\skip160
+\mdffootnoteboxtotalwidth=\skip161
+\mdffootnoteboxheight=\skip162
+\mdffootnoteboxdepth=\skip163
+\mdffootnoteboxtotalheight=\skip164
+\mdftotallinewidth=\skip165
+\mdfboundingboxwidth=\skip166
+\mdfboundingboxtotalwidth=\skip167
+\mdfboundingboxheight=\skip168
+\mdfboundingboxdepth=\skip169
+\mdfboundingboxtotalheight=\skip170
+\mdf@freevspace@length=\skip171
+\mdf@horizontalwidthofbox@length=\skip172
+\mdf@verticalmarginwhole@length=\skip173
+\mdf@horizontalspaceofbox=\skip174
+\mdfsubtitleheight=\skip175
+\mdfsubsubtitleheight=\skip176
+\c@mdfcountframes=\count338
+
+****** mdframed patching \endmdf@trivlist
+
+****** -- success******
+
+\mdf@envdepth=\count339
+\c@mdf@env@i=\count340
+\c@mdf@env@ii=\count341
+\c@mdf@zref@counter=\count342
+Package zref Info: New property: mdf@pagevalue on input line 895.
+)
+Package hyperref Info: Option `hypertexnames' set `false' on input line 85.
+Package hyperref Info: Option `colorlinks' set `true' on input line 85.
+LaTeX Font Info:    Trying to load font information for T1+ptm on input line 12
+7.
+ (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1ptm.fd
+File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
+)
+(Report6_Software_User_Guides.aux)
 \openout1 = `Report6_Software_User_Guides.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 125.
-LaTeX Font Info:    ... okay on input line 125.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 125.
-LaTeX Font Info:    ... okay on input line 125.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 125.
-LaTeX Font Info:    ... okay on input line 125.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 125.
-LaTeX Font Info:    ... okay on input line 125.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 125.
-LaTeX Font Info:    ... okay on input line 125.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 125.
-LaTeX Font Info:    ... okay on input line 125.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 125.
-LaTeX Font Info:    ... okay on input line 125.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 125.
-LaTeX Font Info:    ... okay on input line 125.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 125.
-LaTeX Font Info:    ... okay on input line 125.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 127.
+LaTeX Font Info:    ... okay on input line 127.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 127.
+LaTeX Font Info:    ... okay on input line 127.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 127.
+LaTeX Font Info:    ... okay on input line 127.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 127.
+LaTeX Font Info:    ... okay on input line 127.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 127.
+LaTeX Font Info:    ... okay on input line 127.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 127.
+LaTeX Font Info:    ... okay on input line 127.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 127.
+LaTeX Font Info:    ... okay on input line 127.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 127.
+LaTeX Font Info:    ... okay on input line 127.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 127.
+LaTeX Font Info:    ... okay on input line 127.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -613,16 +732,16 @@ LaTeX Font Info:    ... okay on input line 125.
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.m
 kii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count336
+\scratchcounter=\count343
 \scratchdimen=\dimen262
-\scratchbox=\box68
-\nofMPsegments=\count337
-\nofMParguments=\count338
+\scratchbox=\box73
+\nofMPsegments=\count344
+\nofMParguments=\count345
 \everyMPshowfont=\toks35
-\MPscratchCnt=\count339
+\MPscratchCnt=\count346
 \MPscratchDim=\dimen263
-\MPnumerator=\count340
-\makeMPintoPDFobject=\count341
+\MPnumerator=\count347
+\makeMPintoPDFobject=\count348
 \everyMPtoPDFconversion=\toks36
 )
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-
@@ -635,11 +754,11 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 cfg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
-\c@lstlisting=\count342
+\c@lstlisting=\count349
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring ON on input line 125.
+Package hyperref Info: Link coloring ON on input line 127.
  (Report6_Software_User_Guides.out) (Report6_Software_User_Guides.out)
 \@outlinefile=\write3
 \openout3 = `Report6_Software_User_Guides.out'.
@@ -647,7 +766,7 @@ Package hyperref Info: Link coloring ON on input line 125.
 <fpt_logo_r6.png, id=123, 1284.8pt x 500.87125pt>
 File: fpt_logo_r6.png Graphic file (type png)
 <use fpt_logo_r6.png>
-Package pdftex.def Info: fpt_logo_r6.png  used on input line 134.
+Package pdftex.def Info: fpt_logo_r6.png  used on input line 136.
 (pdftex.def)             Requested size: 184.9429pt x 72.09329pt.
 
 [1
@@ -706,17 +825,17 @@ LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7> not available
 \openout6 = `Report6_Software_User_Guides.lot'.
 
  [8]
-Overfull \hbox (0.32083pt too wide) in alignment at lines 166--169
+Overfull \hbox (0.32083pt too wide) in alignment at lines 168--171
  [] [] [] [] 
  []
 
 
-Overfull \hbox (0.32083pt too wide) in alignment at lines 169--172
+Overfull \hbox (0.32083pt too wide) in alignment at lines 171--174
  [] [] [] [] 
  []
 
 
-Overfull \hbox (0.32083pt too wide) in alignment at lines 172--189
+Overfull \hbox (0.32083pt too wide) in alignment at lines 174--191
  [] [] [] [] 
  []
 
@@ -1042,7 +1161,7 @@ File: images/freelancer/m5_01_upload_identity_documents.png Graphic file (type
 png)
 <use images/freelancer/m5_01_upload_identity_documents.png>
 Package pdftex.def Info: images/freelancer/m5_01_upload_identity_documents.png 
- used on input line 26.
+ used on input line 28.
 (pdftex.def)             Requested size: 450.0pt x 312.49178pt.
  [50 <./images/freelancer/m5_01_upload_identity_documents.png (PNG copy)>] [51]
 <images/freelancer/m5_02_view_verification_status.png, id=1089, 1445.4pt x 1003
@@ -1051,7 +1170,7 @@ File: images/freelancer/m5_02_view_verification_status.png Graphic file (type p
 ng)
 <use images/freelancer/m5_02_view_verification_status.png>
 Package pdftex.def Info: images/freelancer/m5_02_view_verification_status.png  
-used on input line 64.
+used on input line 70.
 (pdftex.def)             Requested size: 450.0pt x 312.49178pt.
  [52 <./images/freelancer/m5_02_view_verification_status.png (PNG copy)>] [53]
 <images/expert/m13_01_expert_user_management.png, id=1105, 925.056pt x 491.436p
@@ -1059,20 +1178,20 @@ t>
 File: images/expert/m13_01_expert_user_management.png Graphic file (type png)
 <use images/expert/m13_01_expert_user_management.png>
 Package pdftex.def Info: images/expert/m13_01_expert_user_management.png  used 
-on input line 100.
+on input line 108.
 (pdftex.def)             Requested size: 450.0pt x 213.16423pt.
  [54 <./images/expert/m13_01_expert_user_management.png>]
 <images/expert/m13_02_expert_user_detail.png, id=1120, 925.056pt x 491.436pt>
 File: images/expert/m13_02_expert_user_detail.png Graphic file (type png)
 <use images/expert/m13_02_expert_user_detail.png>
 Package pdftex.def Info: images/expert/m13_02_expert_user_detail.png  used on i
-nput line 135.
+nput line 143.
 (pdftex.def)             Requested size: 450.0pt x 213.16423pt.
 <images/expert/m13_02_edit_expert_profile.png, id=1122, 925.056pt x 491.436pt>
 File: images/expert/m13_02_edit_expert_profile.png Graphic file (type png)
 <use images/expert/m13_02_edit_expert_profile.png>
 Package pdftex.def Info: images/expert/m13_02_edit_expert_profile.png  used on 
-input line 147.
+input line 155.
 (pdftex.def)             Requested size: 450.0pt x 213.16423pt.
  [55 <./images/expert/m13_02_expert_user_detail.png> <./images/expert/m13_02_ed
 it_expert_profile.png>]
@@ -1082,7 +1201,7 @@ File: images/expert/m13_03_expert_credentials_status.png Graphic file (type png
 )
 <use images/expert/m13_03_expert_credentials_status.png>
 Package pdftex.def Info: images/expert/m13_03_expert_credentials_status.png  us
-ed on input line 186.
+ed on input line 194.
 (pdftex.def)             Requested size: 450.0pt x 213.16423pt.
 )
 (sections/sec3_m10_job_browsing_management.tex [56 <./images/expert/m13_03_expe
@@ -1893,7 +2012,7 @@ Package pdftex.def Info: images/admin/identity/m35_01_guide.png  used on input
 line 90.
 (pdftex.def)             Requested size: 450.0pt x 296.48811pt.
  [147 <./images/admin/moderation/m34_03_guide.png (PNG copy)>]
-Overfull \hbox (5.32852pt too wide) in paragraph at lines 107--108
+Overfull \hbox (5.32852pt too wide) in paragraph at lines 109--110
 []\T1/ptm/b/n/12 Screen Name & Route Path: \T1/ptm/m/n/12 ID Ver-i-fi-ca-tion M
 odal -- \T1/cmtt/m/n/12 /admin/identity-verifications\T1/ptm/m/n/12 . 
  []
@@ -1904,10 +2023,10 @@ odal -- \T1/cmtt/m/n/12 /admin/identity-verifications\T1/ptm/m/n/12 .
 File: images/admin/identity/m35_02_id_review_guide.png Graphic file (type png)
 <use images/admin/identity/m35_02_id_review_guide.png>
 Package pdftex.def Info: images/admin/identity/m35_02_id_review_guide.png  used
- on input line 123.
+ on input line 125.
 (pdftex.def)             Requested size: 450.0pt x 296.48811pt.
 
-Overfull \hbox (5.32852pt too wide) in paragraph at lines 141--142
+Overfull \hbox (5.32852pt too wide) in paragraph at lines 145--146
 []\T1/ptm/b/n/12 Screen Name & Route Path: \T1/ptm/m/n/12 ID Ver-i-fi-ca-tion M
 odal -- \T1/cmtt/m/n/12 /admin/identity-verifications\T1/ptm/m/n/12 . 
  []
@@ -1917,10 +2036,10 @@ odal -- \T1/cmtt/m/n/12 /admin/identity-verifications\T1/ptm/m/n/12 .
 File: images/admin/identity/m35_03_guide.png Graphic file (type png)
 <use images/admin/identity/m35_03_guide.png>
 Package pdftex.def Info: images/admin/identity/m35_03_guide.png  used on input 
-line 155.
+line 159.
 (pdftex.def)             Requested size: 450.0pt x 296.48811pt.
 
-Overfull \hbox (5.32852pt too wide) in paragraph at lines 172--173
+Overfull \hbox (5.32852pt too wide) in paragraph at lines 178--179
 []\T1/ptm/b/n/12 Screen Name & Route Path: \T1/ptm/m/n/12 ID Ver-i-fi-ca-tion M
 odal -- \T1/cmtt/m/n/12 /admin/identity-verifications\T1/ptm/m/n/12 . 
  []
@@ -1930,27 +2049,27 @@ odal -- \T1/cmtt/m/n/12 /admin/identity-verifications\T1/ptm/m/n/12 .
 File: images/admin/identity/m35_04_guide.png Graphic file (type png)
 <use images/admin/identity/m35_04_guide.png>
 Package pdftex.def Info: images/admin/identity/m35_04_guide.png  used on input 
-line 186.
+line 192.
 (pdftex.def)             Requested size: 450.0pt x 296.48811pt.
  [151 <./images/admin/identity/m35_04_guide.png (PNG copy)>]
 <images/admin/trash/m36_01_trash_guide.png, id=2156, 1371.1225pt x 903.375pt>
 File: images/admin/trash/m36_01_trash_guide.png Graphic file (type png)
 <use images/admin/trash/m36_01_trash_guide.png>
 Package pdftex.def Info: images/admin/trash/m36_01_trash_guide.png  used on inp
-ut line 208.
+ut line 216.
 (pdftex.def)             Requested size: 409.71692pt x 269.9394pt.
 <images/admin/trash/m36_02_guide.png, id=2157, 1371.1225pt x 903.375pt>
 File: images/admin/trash/m36_02_guide.png Graphic file (type png)
 <use images/admin/trash/m36_02_guide.png>
 Package pdftex.def Info: images/admin/trash/m36_02_guide.png  used on input lin
-e 230.
+e 238.
 (pdftex.def)             Requested size: 409.71692pt x 269.9394pt.
  [152 <./images/admin/trash/m36_01_trash_guide.png (PNG copy)>]
 <images/admin/trash/m36_03_guide.png, id=2168, 1371.1225pt x 903.375pt>
 File: images/admin/trash/m36_03_guide.png Graphic file (type png)
 <use images/admin/trash/m36_03_guide.png>
 Package pdftex.def Info: images/admin/trash/m36_03_guide.png  used on input lin
-e 251.
+e 259.
 (pdftex.def)             Requested size: 409.71692pt x 269.9394pt.
  [153 <./images/admin/trash/m36_02_guide.png (PNG copy)>]) (sections/sec3_m44_a
 i_features.tex
@@ -1961,19 +2080,18 @@ Package pdftex.def Info: images/ai/ai_moderate_guide.png  used on input line 14
 .
 (pdftex.def)             Requested size: 409.71692pt x 269.9394pt.
  [154 <./images/admin/trash/m36_03_guide.png (PNG copy)>]
-Overfull \hbox (95.65692pt too wide) in paragraph at lines 32--33
+Overfull \hbox (107.65692pt too wide) in paragraph at lines 33--34
 []\T1/ptm/b/n/12 Screen Name & Route Path: \T1/ptm/m/n/12 Pro-file & Trust Set-
 tings (Iden-tity Tab) -- \T1/cmtt/m/n/12 /freelancer/profile?tab=identity
  []
 
-[155 <./images/ai/ai_moderate_guide.png (PNG copy)>]
-<images/ai/ai_face_scan_guide.png, id=2199, 1445.4pt x 1003.75pt>
+<images/ai/ai_face_scan_guide.png, id=2188, 1445.4pt x 1003.75pt>
 File: images/ai/ai_face_scan_guide.png Graphic file (type png)
 <use images/ai/ai_face_scan_guide.png>
-Package pdftex.def Info: images/ai/ai_face_scan_guide.png  used on input line 4
-8.
+Package pdftex.def Info: images/ai/ai_face_scan_guide.png  used on input line 5
+0.
 (pdftex.def)             Requested size: 450.0pt x 312.49178pt.
-)
+[155 <./images/ai/ai_moderate_guide.png (PNG copy)>])
 (sections/sec3_m13_contract_management.tex [156 <./images/ai/ai_face_scan_guide
 .png (PNG copy)>]
 <images/contracts/m13_01_create_contract_guide.png, id=2211, 1445.4pt x 903.375
@@ -2447,13 +2565,13 @@ anged.
 (rerunfilecheck)             Checksum: D866C3EC0911F5816716B856DE3CFCBB;8520.
  ) 
 Here is how much of TeX's memory you used:
- 18223 strings out of 467871
- 332876 string characters out of 5417891
- 1149385 words of memory out of 5000000
- 45347 multiletter control sequences out of 15000+600000
+ 19162 strings out of 467871
+ 352938 string characters out of 5417891
+ 1179995 words of memory out of 5000000
+ 46257 multiletter control sequences out of 15000+600000
  682055 words of font info for 99 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,14n,83p,760b,1242s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 76i,14n,83p,760b,1242s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\Lenovo\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\eci
 t1200.pk> <C:\Users\Lenovo\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi
 600\ectt1000.pk> <C:\Users\Lenovo\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen
@@ -2465,7 +2583,7 @@ l/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/Lenovo/AppData/Loc
 al/Programs/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/Users/Lenovo/AppData/L
 ocal/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/Lenovo/AppData/
 Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on Report6_Software_User_Guides.pdf (209 pages, 27513585 bytes).
+Output written on Report6_Software_User_Guides.pdf (209 pages, 27514332 bytes).
 
 PDF statistics:
  3302 PDF objects out of 3580 (max. 8388607)

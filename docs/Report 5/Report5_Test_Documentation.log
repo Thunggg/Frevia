@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.29)  3 DEC 2026 16:33
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.29)  3 DEC 2026 17:42
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -428,38 +428,161 @@ Package: float 2001/11/08 v1.3d Float enhancements (AL)
 \@float@everytoks=\toks30
 \@floatcapt=\box58
 )
-Package hyperref Info: Option `colorlinks' set `true' on input line 28.
-LaTeX Font Info:    Trying to load font information for T1+ptm on input line 87
-.
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/mdframed\mdframed.sty
+Package: mdframed 2013/07/01 1.9b: mdframed
 
-(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1ptm.fd
-File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
-)
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/l3packages/xparse\xpar
+se.sty
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/l3kernel\expl3.sty
+Package: expl3 2025-12-24 L3 programming layer (loader) 
+
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pd
 ftex.def
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count309
-) (Report5_Test_Documentation.aux)
+))
+Package: xparse 2025-10-09 L3 Experimental document command parser
+)
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/zref\zref-abspage.sty
+Package: zref-abspage 2026-09-16 v2.38 Module abspage for zref (HO)
+
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/zref\zref-base.sty
+Package: zref-base 2026-09-16 v2.38 Module base for zref (HO)
+
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/generic/etexcmds\etexcmds.st
+y
+Package: etexcmds 2019/12/15 v1.7 Avoid name clashes with e-TeX commands (HO)
+) (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/auxhook\auxhook.sty
+Package: auxhook 2019-12-17 v1.6 Hooks for auxiliary files (HO)
+)
+Package zref Info: New property list: main on input line 772.
+Package zref Info: New property: default on input line 773.
+Package zref Info: New property: page on input line 774.
+)
+\c@abspage=\count310
+Package zref Info: New property: abspage on input line 68.
+)
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/needspace\needspace.st
+y
+Package: needspace 2026/10/13 v1.3f reserve vertical space
+)
+\mdf@templength=\skip105
+\c@mdf@globalstyle@cnt=\count311
+\mdf@skipabove@length=\skip106
+\mdf@skipbelow@length=\skip107
+\mdf@leftmargin@length=\skip108
+\mdf@rightmargin@length=\skip109
+\mdf@innerleftmargin@length=\skip110
+\mdf@innerrightmargin@length=\skip111
+\mdf@innertopmargin@length=\skip112
+\mdf@innerbottommargin@length=\skip113
+\mdf@splittopskip@length=\skip114
+\mdf@splitbottomskip@length=\skip115
+\mdf@outermargin@length=\skip116
+\mdf@innermargin@length=\skip117
+\mdf@linewidth@length=\skip118
+\mdf@innerlinewidth@length=\skip119
+\mdf@middlelinewidth@length=\skip120
+\mdf@outerlinewidth@length=\skip121
+\mdf@roundcorner@length=\skip122
+\mdf@footenotedistance@length=\skip123
+\mdf@userdefinedwidth@length=\skip124
+\mdf@needspace@length=\skip125
+\mdf@frametitleaboveskip@length=\skip126
+\mdf@frametitlebelowskip@length=\skip127
+\mdf@frametitlerulewidth@length=\skip128
+\mdf@frametitleleftmargin@length=\skip129
+\mdf@frametitlerightmargin@length=\skip130
+\mdf@shadowsize@length=\skip131
+\mdf@extratopheight@length=\skip132
+\mdf@subtitleabovelinewidth@length=\skip133
+\mdf@subtitlebelowlinewidth@length=\skip134
+\mdf@subtitleaboveskip@length=\skip135
+\mdf@subtitlebelowskip@length=\skip136
+\mdf@subtitleinneraboveskip@length=\skip137
+\mdf@subtitleinnerbelowskip@length=\skip138
+\mdf@subsubtitleabovelinewidth@length=\skip139
+\mdf@subsubtitlebelowlinewidth@length=\skip140
+\mdf@subsubtitleaboveskip@length=\skip141
+\mdf@subsubtitlebelowskip@length=\skip142
+\mdf@subsubtitleinneraboveskip@length=\skip143
+\mdf@subsubtitleinnerbelowskip@length=\skip144
+
+(C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/mdframed\md-frame-0.md
+f
+File: md-frame-0.mdf 2013/07/01\ 1.9b: md-frame-0
+)
+\mdf@frametitlebox=\box59
+\mdf@footnotebox=\box60
+\mdf@splitbox@one=\box61
+\mdf@splitbox@two=\box62
+\mdf@splitbox@save=\box63
+\mdfsplitboxwidth=\skip145
+\mdfsplitboxtotalwidth=\skip146
+\mdfsplitboxheight=\skip147
+\mdfsplitboxdepth=\skip148
+\mdfsplitboxtotalheight=\skip149
+\mdfframetitleboxwidth=\skip150
+\mdfframetitleboxtotalwidth=\skip151
+\mdfframetitleboxheight=\skip152
+\mdfframetitleboxdepth=\skip153
+\mdfframetitleboxtotalheight=\skip154
+\mdffootnoteboxwidth=\skip155
+\mdffootnoteboxtotalwidth=\skip156
+\mdffootnoteboxheight=\skip157
+\mdffootnoteboxdepth=\skip158
+\mdffootnoteboxtotalheight=\skip159
+\mdftotallinewidth=\skip160
+\mdfboundingboxwidth=\skip161
+\mdfboundingboxtotalwidth=\skip162
+\mdfboundingboxheight=\skip163
+\mdfboundingboxdepth=\skip164
+\mdfboundingboxtotalheight=\skip165
+\mdf@freevspace@length=\skip166
+\mdf@horizontalwidthofbox@length=\skip167
+\mdf@verticalmarginwhole@length=\skip168
+\mdf@horizontalspaceofbox=\skip169
+\mdfsubtitleheight=\skip170
+\mdfsubsubtitleheight=\skip171
+\c@mdfcountframes=\count312
+
+****** mdframed patching \endmdf@trivlist
+
+****** -- success******
+
+\mdf@envdepth=\count313
+\c@mdf@env@i=\count314
+\c@mdf@env@ii=\count315
+\c@mdf@zref@counter=\count316
+Package zref Info: New property: mdf@pagevalue on input line 895.
+)
+Package hyperref Info: Option `colorlinks' set `true' on input line 30.
+LaTeX Font Info:    Trying to load font information for T1+ptm on input line 89
+.
+ (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1ptm.fd
+File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
+)
+(Report5_Test_Documentation.aux)
 \openout1 = `Report5_Test_Documentation.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 87.
-LaTeX Font Info:    ... okay on input line 87.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 87.
-LaTeX Font Info:    ... okay on input line 87.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 87.
-LaTeX Font Info:    ... okay on input line 87.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 87.
-LaTeX Font Info:    ... okay on input line 87.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 87.
-LaTeX Font Info:    ... okay on input line 87.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 87.
-LaTeX Font Info:    ... okay on input line 87.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 87.
-LaTeX Font Info:    ... okay on input line 87.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 87.
-LaTeX Font Info:    ... okay on input line 87.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 87.
-LaTeX Font Info:    ... okay on input line 87.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 89.
+LaTeX Font Info:    ... okay on input line 89.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 89.
+LaTeX Font Info:    ... okay on input line 89.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 89.
+LaTeX Font Info:    ... okay on input line 89.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 89.
+LaTeX Font Info:    ... okay on input line 89.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 89.
+LaTeX Font Info:    ... okay on input line 89.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 89.
+LaTeX Font Info:    ... okay on input line 89.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 89.
+LaTeX Font Info:    ... okay on input line 89.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 89.
+LaTeX Font Info:    ... okay on input line 89.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 89.
+LaTeX Font Info:    ... okay on input line 89.
 \big@size=\dimen186
 
 *geometry* driver: auto-detecting
@@ -500,16 +623,16 @@ LaTeX Font Info:    ... okay on input line 87.
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.m
 kii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count310
+\scratchcounter=\count317
 \scratchdimen=\dimen187
-\scratchbox=\box59
-\nofMPsegments=\count311
-\nofMParguments=\count312
+\scratchbox=\box64
+\nofMPsegments=\count318
+\nofMParguments=\count319
 \everyMPshowfont=\toks31
-\MPscratchCnt=\count313
+\MPscratchCnt=\count320
 \MPscratchDim=\dimen188
-\MPnumerator=\count314
-\makeMPintoPDFobject=\count315
+\MPnumerator=\count321
+\makeMPintoPDFobject=\count322
 \everyMPtoPDFconversion=\toks32
 )
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-
@@ -526,7 +649,7 @@ Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: float package is loaded.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring ON on input line 87.
+Package hyperref Info: Link coloring ON on input line 89.
  (Report5_Test_Documentation.out) (Report5_Test_Documentation.out)
 \@outlinefile=\write3
 \openout3 = `Report5_Test_Documentation.out'.
@@ -534,7 +657,7 @@ Package hyperref Info: Link coloring ON on input line 87.
 <fpt_logo.png, id=89, 1284.8pt x 500.87125pt>
 File: fpt_logo.png Graphic file (type png)
 <use fpt_logo.png>
-Package pdftex.def Info: fpt_logo.png  used on input line 94.
+Package pdftex.def Info: fpt_logo.png  used on input line 96.
 (pdftex.def)             Requested size: 204.85846pt x 79.85825pt.
 
 [1
@@ -587,111 +710,142 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.103 \newpage
-               [1] (Report5_Test_Documentation.lot)
+l.105 \newpage
+               [1] (Report5_Test_Documentation.lot
+Overfull \hbox (4.59644pt too wide) in paragraph at lines 11--11
+ [][] [][][]\T1/ptm/m/n/12 Component-level bench-marks: Lan-guage De-tec-tion, 
+Rule En-gines, and Mono- 
+ []
+
+)
 \tf@lot=\write5
 \openout5 = `Report5_Test_Documentation.lot'.
 
  [2] [3] [4] [5]
-Overfull \hbox (6.40157pt too wide) in paragraph at lines 223--224
+Overfull \hbox (6.40157pt too wide) in paragraph at lines 225--226
 \T1/ptm/m/n/12 ment zones, to-gether with bilin-gual lo-cal-iza-tion (\T1/cmtt/
 m/n/12 en\T1/ptm/m/n/12 /\T1/cmtt/m/n/12 vi\T1/ptm/m/n/12 ) and re-spon-sive li
 ght/dark themes. 
  []
 
 
-Overfull \hbox (4.46881pt too wide) in paragraph at lines 247--248
+Overfull \hbox (4.46881pt too wide) in paragraph at lines 249--250
 []\T1/ptm/b/n/12 In-charge: \T1/ptm/m/n/12 All De-vel-op-ers (\T1/cmtt/m/n/12 N
 guyen Tien Thuan\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 Vo Nhut Tin\T1/ptm/m/n/12 , \T
 1/cmtt/m/n/12 Tran Phat Tai\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 Nguyen
  []
 
 [6]
-Underfull \hbox (badness 10000) in paragraph at lines 251--251
+Underfull \hbox (badness 10000) in paragraph at lines 253--253
 \T1/cmtt/m/n/12 ForumPostsService\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 IdentityVerif
 icationsAdminService\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 AuthService\T1/ptm/m/n/12 
 ,
  []
 
 
-Underfull \hbox (badness 1675) in paragraph at lines 251--251
+Underfull \hbox (badness 1675) in paragraph at lines 253--253
 \T1/cmtt/m/n/12 UsersService\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 ExpertProfileServi
 ce\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 BannersAdminService\T1/ptm/m/n/12 , \T1/cmtt
 /m/n/12 SkillsAdmin
  []
 
 
-Overfull \hbox (27.52284pt too wide) in paragraph at lines 259--260
+Overfull \hbox (27.52284pt too wide) in paragraph at lines 261--262
 \T1/ptm/m/n/12 cov-er-age), sup-ple-mented by the live back-end Jest run (\T1/c
 mtt/m/n/12 Report5_Unit_Test_Backend.html\T1/ptm/m/n/12 :
  []
 
 
-Overfull \hbox (1.02023pt too wide) in paragraph at lines 269--270
+Overfull \hbox (1.02023pt too wide) in paragraph at lines 271--272
 []\T1/ptm/b/n/12 Infrastructure: \T1/ptm/m/n/12 Docker Com-pose stack run-ning 
 NestJS 11 API (\T1/cmtt/m/n/12 localhost:3002\T1/ptm/m/n/12 ), Next.js
  []
 
 
-Underfull \hbox (badness 1924) in paragraph at lines 272--272
+Underfull \hbox (badness 1924) in paragraph at lines 274--274
 \T1/ptm/m/n/12 unique con-straints, soft-delete fil-ter-ing (\T1/cmtt/m/n/12 de
 letedAt\T1/ptm/m/n/12 ), and trans-ac-tional roll-back
  []
 
 [7] [8] [9] [10]
-Overfull \hbox (2.64377pt too wide) in paragraph at lines 387--388
+Overfull \hbox (2.64377pt too wide) in paragraph at lines 389--390
 []\T1/ptm/b/n/12 Localization & Cross-Browser Test-ing: \T1/ptm/m/n/12 Run-ning
  au-to-mated i18n checks (\T1/cmtt/m/n/12 check-i18n
  []
 
 
-Overfull \hbox (8.32957pt too wide) in paragraph at lines 391--392
+Overfull \hbox (8.32957pt too wide) in paragraph at lines 393--394
 []\T1/ptm/m/n/12 100% of unau-tho-rized re-quests are blocked with \T1/cmtt/m/n
 /12 401 Unauthorized \T1/ptm/m/n/12 or \T1/cmtt/m/n/12 403 Forbidden\T1/ptm/m/n
 /12 . 
  []
 
 [11] [12] [13] [14] [15] [16]
-Overfull \hbox (8.06311pt too wide) in paragraph at lines 513--514
+Overfull \hbox (8.06311pt too wide) in paragraph at lines 515--516
 \T1/ptm/m/it/12 Note: Unit and Sys-tem Test-ing to-tals match \T1/cmtt/m/it/12 
 Report5_Unit Test.xls \T1/ptm/m/it/12 (v2.4) and \T1/cmtt/m/it/12 Report5_Test
  []
 
 [17]
-Overfull \hbox (2.57509pt too wide) in paragraph at lines 544--545
-[]\T1/ptm/b/n/12 FAR (False Ac-cep-tance Rate): \T1/ptm/m/n/12 Pro-por-tion of 
-different-identity (im-pos-tor) pairs er-ro-neously
+Overfull \hbox (2.81792pt too wide) in paragraph at lines 542--543
+[]\T1/ptm/m/n/12 To com-ple-ment func-tional sys-tem test-ing (in-clud-ing the 
+49 of-fline AI test cases tracked
  []
 
 
-Underfull \hbox (badness 10000) in alignment at lines 555--555
-[][][][][] 
+Overfull \hbox (11.61351pt too wide) in paragraph at lines 542--543
+\T1/ptm/m/n/12 re-sults for the eKYC (\T1/cmtt/m/n/12 IDVerification\T1/ptm/m/n
+/12 ) and AI Con-tent Mod-er-a-tion (\T1/cmtt/m/n/12 AIModerationContent\T1/ptm
+/m/n/12 )
  []
+
+
+Package caption Warning: The option `hypcap=true' will be ignored for this
+(caption)                particular \caption on input line 552.
+See the caption package documentation for explanation.
+
+
+Package caption Warning: The option `hypcap=true' will be ignored for this
+(caption)                particular \caption on input line 568.
+See the caption package documentation for explanation.
+
+LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <12> not available
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 583.
+
+Overfull \hbox (33.6685pt too wide) in paragraph at lines 584--585
+\T1/ptm/m/n/12 the 7 struc-tured fields (\T1/cmtt/m/n/12 document_number\T1/ptm
+/m/n/12 , \T1/cmtt/m/n/12 legacy_id\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 full_name\T
+1/ptm/m/n/12 , \T1/cmtt/m/n/12 dob\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 gender\T1/pt
+m/m/n/12 , \T1/cmtt/m/n/12 issue_date\T1/ptm/m/n/12 ,
+ []
+
+
+Overfull \hbox (18.11662pt too wide) in paragraph at lines 588--589
+[]\T1/ptm/m/n/12 The de-ployed mul-ti-lin-gual \T1/cmtt/m/n/12 AIModerationCont
+ent \T1/ptm/m/n/12 pipeline routes in-com-ing text through
+ []
+
+
+Package caption Warning: The option `hypcap=true' will be ignored for this
+(caption)                particular \caption on input line 591.
+See the caption package documentation for explanation.
+
+
+Package caption Warning: The option `hypcap=true' will be ignored for this
+(caption)                particular \caption on input line 609.
+See the caption package documentation for explanation.
 
 [18]
-Underfull \hbox (badness 10000) in alignment at lines 574--574
-[][][][] 
- []
-
-
-Overfull \hbox (13.24525pt too wide) in paragraph at lines 578--579
-[]\T1/ptm/m/n/12 Document ex-trac-tion (\T1/cmtt/m/n/12 RapidOcrEngine \T1/ptm/
-m/n/12 paired with \T1/cmtt/m/n/12 WeChatQRDetector \T1/ptm/m/n/12 cross-valida
-tion)
- []
-
-
-Overfull \hbox (10.34962pt too wide) in alignment at lines 592--592
-[][][][] 
- []
-
-[19]
-Overfull \hbox (1.5469pt too wide) in paragraph at lines 597--598
+Package mdframed Info: Box was splittet wrong
+ starting loop to iterate the splitting point
+(mdframed)              on input line 624.
+ [19] [20]
+Overfull \hbox (1.5469pt too wide) in paragraph at lines 628--629
 []\T1/ptm/m/n/12 Based on the recorded test re-sults across 2,005 unit test cas
 es (1,972 passed, 33 untested),
  []
 
-[20] (Report5_Test_Documentation.aux)
+[21] (Report5_Test_Documentation.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
@@ -701,13 +855,13 @@ ged.
 (rerunfilecheck)             Checksum: FEE1A248B209DF9F591A0C66C0665401;3091.
  ) 
 Here is how much of TeX's memory you used:
- 13650 strings out of 467871
- 216322 string characters out of 5417891
- 649739 words of memory out of 5000000
- 42262 multiletter control sequences out of 15000+600000
+ 14617 strings out of 467871
+ 237106 string characters out of 5417891
+ 717068 words of memory out of 5000000
+ 43193 multiletter control sequences out of 15000+600000
  707546 words of font info for 154 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,17n,83p,926b,685s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 76i,17n,83p,926b,685s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\Lenovo\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\eci
 t1200.pk> <C:\Users\Lenovo\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi
 600\ectt0800.pk> <C:\Users\Lenovo\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen
@@ -724,9 +878,9 @@ fb><C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmbi8a
 .pfb><C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8
 a.pfb><C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr
 i8a.pfb>
-Output written on Report5_Test_Documentation.pdf (21 pages, 289077 bytes).
+Output written on Report5_Test_Documentation.pdf (22 pages, 299562 bytes).
 PDF statistics:
- 483 PDF objects out of 1000 (max. 8388607)
- 64 named destinations out of 1000 (max. 500000)
+ 506 PDF objects out of 1000 (max. 8388607)
+ 67 named destinations out of 1000 (max. 500000)
  182 words of extra memory for PDF output out of 10000 (max. 10000000)
 
