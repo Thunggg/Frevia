@@ -28,4 +28,8 @@
 \contentsline {subsection}{\numberline {5.1}Test Execution Summary}{17}{subsection.5.1}%
 \contentsline {subsection}{\numberline {5.2}Defect Summary}{17}{subsection.5.2}%
 \contentsline {subsection}{\numberline {5.3}Test Analysis}{18}{subsection.5.3}%
-\contentsline {subsection}{\numberline {5.4}Test Conclusion}{18}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.4}AI Model Accuracy Evaluation}{18}{subsection.5.4}%
+\contentsline {subsubsection}{\numberline {5.4.1}Face Matching Accuracy (FAR / FRR)}{18}{subsubsection.5.4.1}%
+\contentsline {subsubsection}{\numberline {5.4.2}Liveness \& Anti-Spoofing Accuracy (ISO/IEC 30107-3)}{19}{subsubsection.5.4.2}%
+\contentsline {subsubsection}{\numberline {5.4.3}CCCD OCR Per-Field Extraction Accuracy}{19}{subsubsection.5.4.3}%
+\contentsline {subsection}{\numberline {5.5}Test Conclusion}{20}{subsection.5.5}%

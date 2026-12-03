@@ -10,31 +10,30 @@
   \item \textbf{Preconditions:} Signed in; readable document images and a working webcam are available.
   \item \textbf{Purpose:} Submit document images and live face evidence for identity verification.
 \end{itemize}
-\paragraph{Screen-Transition Workflow:} Identity $\rightarrow$ document type and images $\rightarrow$ liveness challenge $\rightarrow$ Submit for AI verification $\rightarrow$ status.
+\paragraph{Screen-Transition Workflow:} Identity $\rightarrow$ document type and images $\rightarrow$ banking-style oval liveness scan (4 steps) $\rightarrow$ Submit for AI verification $\rightarrow$ status.
 \begin{figure}[H]\centering
-\scalebox{0.5114}{%
+\scalebox{0.91}{%
 \begingroup\setlength{\unitlength}{1pt}\linethickness{0.9pt}
-\begin{picture}(450.00,254.21)
+\begin{picture}(450.00,312.50)
 \put(0,0){\includegraphics[width=450.00pt]{images/freelancer/m5_01_upload_identity_documents.png}}
-\put(87.30,116.94){\color{fptred}\framebox(344.70,15.25){}}
-\put(87.30,132.19){\colorbox{white}{\textcolor{fptred}{\scriptsize\bfseries 1}}}
-\put(87.30,79.57){\color{fptred}\framebox(50.40,11.95){}}
-\put(87.30,91.52){\colorbox{white}{\textcolor{fptred}{\scriptsize\bfseries 2}}}
-\put(87.30,58.47){\color{fptred}\framebox(67.50,12.71){}}
-\put(87.30,71.18){\colorbox{white}{\textcolor{fptred}{\scriptsize\bfseries 3}}}
+\put(88.75,200.63){\color{fptred}\framebox(202.50,22.50){}}
+\put(88.75,223.13){\colorbox{white}{\textcolor{fptred}{\scriptsize\bfseries 1}}}
+\put(88.75,174.38){\color{fptred}\framebox(202.50,22.50){}}
+\put(88.75,196.88){\colorbox{white}{\textcolor{fptred}{\scriptsize\bfseries 2}}}
+\put(88.75,4.38){\color{fptred}\framebox(202.50,139.38){}}
+\put(88.75,143.75){\colorbox{white}{\textcolor{fptred}{\scriptsize\bfseries 3}}}
 \end{picture}
 \endgroup}%
-
-\caption{Identity form: document images, liveness check and submission.}
-\label{fig:r6_m5_01_upload_identity_documents}
+  \caption{Identity verification form: document upload and biometric liveness ready card.}
+  \label{fig:r6_m5_01_upload_identity_documents}
 \end{figure}
 \paragraph{Step-by-Step User Instructions:}
 \begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
-  \item \rbadge{1} Open Identity and select the appropriate Document type.
-  \item \rbadge{2} Choose the front image and, when appropriate for the document, its back image. The form accepts JPG, PNG and WebP; each document image must be no larger than 10 MB.
-  \item \rbadge{3} Allow browser camera access and select Start liveness check. Follow the on-screen challenge until capture completes; the first captured frame supplies the selfie.
-  \item \rbadge{4} Select Submit for AI verification once. Keep the page open while verification is running.
-  \item \rbadge{5} Read the resulting status and explanation. An AI-accepted submission still requires Administrator review.
+  \item \rbadge{1} Open the \textbf{Identity} tab under \textit{Profile \& trust settings} and select the appropriate \textbf{Document type} (e.g., \textit{National ID card}).
+  \item \rbadge{2} Upload clear photos for \textbf{ID card front (photo)} and, when required, \textbf{ID card back (photo)} (JPG, PNG, or WebP, max 10\,MB each).
+  \item \rbadge{3} Review the biometric readiness hints (\textit{Bright, even lighting}, \textit{No mask or sunglasses}, \textit{Only 1 face in frame}) and click \textbf{Start liveness check}. Allow browser camera access and follow the 4-step oval scanner prompts (\textit{Look straight}, \textit{Turn left}, \textit{Turn right}, \textit{Light check}) while keeping your face centered inside the oval; use \textbf{Retake} if you need to re-capture.
+  \item \rbadge{4} Click \textbf{Submit for AI verification} once and keep the page open while AI validation progress completes.
+  \item \rbadge{5} Read the resulting status and explanation. An AI-verified submission still requires final Administrator approval.
 \end{enumerate}
 \paragraph{Expected Output \& Exception Handling:}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
@@ -51,25 +50,26 @@
   \item \textbf{Preconditions:} Signed in; a submission may or may not exist.
   \item \textbf{Purpose:} Check verification progress and review feedback.
 \end{itemize}
-\paragraph{Screen-Transition Workflow:} Identity $\rightarrow$ Verification status $\rightarrow$ Pending, Approved, Rejected or no submission.
+\paragraph{Screen-Transition Workflow:} Identity $\rightarrow$ Verification status $\rightarrow$ Show/Hide details $\rightarrow$ Pending, Approved, Rejected or Not submitted.
 \begin{figure}[H]\centering
-\scalebox{0.9556}{%
+\scalebox{0.91}{%
 \begingroup\setlength{\unitlength}{1pt}\linethickness{0.9pt}
-\begin{picture}(450.00,195.57)
+\begin{picture}(450.00,312.50)
 \put(0,0){\includegraphics[width=450.00pt]{images/freelancer/m5_02_view_verification_status.png}}
-\put(328.50,19.56){\color{fptred}\framebox(112.50,123.21){}}
-\put(328.50,142.77){\colorbox{white}{\textcolor{fptred}{\scriptsize\bfseries 1}}}
+\put(312.50,204.69){\color{fptred}\framebox(123.75,45.31){}}
+\put(312.50,250.00){\colorbox{white}{\textcolor{fptred}{\scriptsize\bfseries 1}}}
+\put(312.50,7.81){\color{fptred}\framebox(123.75,190.63){}}
+\put(312.50,198.44){\colorbox{white}{\textcolor{fptred}{\scriptsize\bfseries 2}}}
 \end{picture}
 \endgroup}%
-
-\caption{Verification status panel beside the submission form.}
-\label{fig:r6_m5_02_view_verification_status}
+  \caption{Verification status panel beside the submission form with revealed document details.}
+  \label{fig:r6_m5_02_view_verification_status}
 \end{figure}
 \paragraph{Step-by-Step User Instructions:}
 \begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
-  \item \rbadge{1} Open Identity and read the Verification status panel.
-  \item \rbadge{2} If Pending, wait for Administrator review. If Approved, use the account normally within its permissions.
-  \item \rbadge{3} If Rejected, read the review notes and correct the underlying issue before starting another allowed submission.
+  \item \rbadge{1} Open the \textbf{Identity} tab and check the \textbf{Verification status} badge (\textit{Not submitted}, \textit{Pending}, \textit{Approved}, or \textit{Rejected}) on the right-hand panel.
+  \item \rbadge{2} Click \textbf{Show details} (when documents are hidden for privacy) to inspect the submitted document type, submission timestamp, and front/back images; click \textbf{Hide details} to collapse them again.
+  \item \rbadge{3} If \textit{Pending}, wait for Administrator review. If \textit{Approved}, use the account normally within its permissions. If \textit{Rejected}, read the review notes and correct the underlying issue before submitting again.
 \end{enumerate}
 \paragraph{Expected Output \& Exception Handling:}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]

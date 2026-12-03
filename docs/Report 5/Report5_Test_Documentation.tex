@@ -534,6 +534,64 @@ Minor & 0 open \newline (9 resolved) & Nine earlier UI/i18n/pagination minor def
   \item \textbf{Defect Resolution Rate:} 100\% of tracked product defects (2 Critical, 6 Major, 9 Minor) were resolved prior to Sprint 5, and the 20 \texttt{MyZodValidationPipe} HTTP 422 specification mismatches from Round 1 were synchronized and verified passing on re-execution (0 open defects).
 \end{itemize}
 
+\subsection{AI Model Accuracy Evaluation}
+
+To complement functional system testing (including the 49 offline AI test cases tracked in the system test workbook), this subsection defines the quantitative evaluation protocol and metric tables for the three core eKYC AI components in \texttt{IDVerification}. \textit{Note: Empirical benchmark execution on the full public/self-collected datasets is currently pending; cells marked \texttt{[Pending]} are reserved for measured run outputs.}
+
+\subsubsection{Face Matching Accuracy (FAR / FRR)}
+Face verification compares L2-normalized 512-dimensional ArcFace embeddings between the aligned CCCD portrait and the frontal webcam selfie at the configured cosine similarity threshold ($\tau_{\mathrm{cos}} = 0.30$).
+\begin{itemize}
+  \item \textbf{FAR (False Acceptance Rate):} Proportion of different-identity (impostor) pairs erroneously accepted with cosine similarity $\ge \tau_{\mathrm{cos}}$.
+  \item \textbf{FRR (False Rejection Rate):} Proportion of same-identity (genuine) pairs erroneously rejected with cosine similarity $< \tau_{\mathrm{cos}}$.
+\end{itemize}
+
+\begin{table}[H]
+\caption{Face matching evaluation metrics (ArcFace, $\tau_{\mathrm{cos}} = 0.30$)}
+\begin{tabularx}{\textwidth}{|L{4.2cm}|L{3.5cm}|c|c|c|}
+\hline
+\rowcolor{headerbg}\hd{Evaluation Dataset} & \hd{Pair Composition} & \hd{FAR (\%)} & \hd{FRR (\%)} & \hd{Status} \\ \hline
+Public Benchmark (LFW / AgeDB-30 / CFP-FP) & Same-quality face-to-face pairs (6,000 pairs) & \texttt{[Pending]} & \texttt{[Pending]} & Pending Run \\ \hline
+Domain eKYC Benchmark (Self-collected) & Printed CCCD photo vs.\ live webcam selfie & \texttt{[Pending]} & \texttt{[Pending]} & Pending Run \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsubsection{Liveness \& Anti-Spoofing Accuracy (ISO/IEC 30107-3)}
+Presentation Attack Detection (PAD) combines 4-step active liveness (MediaPipe 3D Face Landmarker) with \texttt{MiniFASNetV2} passive anti-spoofing and is evaluated in accordance with \textbf{ISO/IEC 30107-3} using:
+\begin{itemize}
+  \item \textbf{APCER (Attack Presentation Classification Error Rate):} Proportion of attack presentations (PAI) incorrectly classified as bona fide (real) presentations, reported per attack instrument.
+  \item \textbf{BPCER (Bona Fide Presentation Classification Error Rate):} Proportion of bona fide (live human) presentations incorrectly classified as attack presentations.
+\end{itemize}
+
+\begin{table}[H]
+\caption{Liveness and anti-spoofing evaluation per ISO/IEC 30107-3}
+\begin{tabularx}{\textwidth}{|L{4.5cm}|L{4.2cm}|c|c|}
+\hline
+\rowcolor{headerbg}\hd{Presentation Type (PAI / Bona Fide)} & \hd{Reference Dataset / Scenario} & \hd{APCER (\%)} & \hd{BPCER (\%)} \\ \hline
+Printed Photo Attack (2D Paper) & Replay-Attack / MSU-MFSD / CASIA-FASD & \texttt{[Pending]} & -- \\ \hline
+Video Replay Attack & Replay-Attack / MSU-MFSD & \texttt{[Pending]} & -- \\ \hline
+Screen Display Attack (Phone / Tablet) & MSU-MFSD / OULU-NPU & \texttt{[Pending]} & -- \\ \hline
+Bona Fide (Live Human Webcam) & Genuine live webcam captures & -- & \texttt{[Pending]} \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsubsection{CCCD OCR Per-Field Extraction Accuracy}
+Document extraction (\texttt{RapidOcrEngine} paired with \texttt{WeChatQRDetector} cross-validation) is evaluated per structured field against ground-truth Vietnamese CCCD labels using Exact Field Match accuracy.
+
+\begin{table}[H]
+\caption{Vietnamese CCCD OCR extraction accuracy by field}
+\begin{tabularx}{\textwidth}{|L{4.5cm}|L{4.8cm}|c|c|}
+\hline
+\rowcolor{headerbg}\hd{CCCD Field (\texttt{key})} & \hd{Extraction Source / Rule} & \hd{Exact Match (\%)} & \hd{Status} \\ \hline
+Document Number (\texttt{document\_number}) & Front OCR + Back QR cross-check & \texttt{[Pending]} & Pending Run \\ \hline
+Legacy ID (\texttt{legacy\_id}) & Back QR 9-digit CMND field & \texttt{[Pending]} & Pending Run \\ \hline
+Full Name (\texttt{full\_name}) & Front OCR + Back QR payload & \texttt{[Pending]} & Pending Run \\ \hline
+Date of Birth (\texttt{dob}) & Front OCR + Back QR + age ($\ge 18$) check & \texttt{[Pending]} & Pending Run \\ \hline
+Gender (\texttt{gender}) & Front OCR + Back QR token normalization & \texttt{[Pending]} & Pending Run \\ \hline
+Issue Date (\texttt{issue\_date}) & Back QR payload (\texttt{dd/mm/yyyy}) & \texttt{[Pending]} & Pending Run \\ \hline
+Address / Native Place (\texttt{native\_place}) & Front OCR + Back QR payload & \texttt{[Pending]} & Pending Run \\ \hline
+\end{tabularx}
+\end{table}
+
 \subsection{Test Conclusion}
 
 Based on the recorded test results across 2,005 unit test cases (1,972 passed, 33 untested), 84 integration test cases (84 passed), 935 system test cases (886 passed, 0 failed, 49 pending), and 42 user acceptance test scenarios (42 passed)---achieving \textbf{2,984 passing cases across 3,066 total cases (97.33\%)} and \textbf{0 open defects}---the \textbf{Frevia -- Verified Freelance Marketplace Platform} (\texttt{SEP490\_04}) satisfies the core functional and non-functional quality gates specified in the Project Management Plan (Report 2) and Software Requirement Specification (Report 3).
