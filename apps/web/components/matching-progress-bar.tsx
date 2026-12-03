@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AlertTriangle, CheckCircle2, Loader2, RefreshCw, X } from "lucide-react";
 import { Button } from "@repo/ui/components/shadcn/button";
 import recommendationApiRequest, {
@@ -9,35 +9,53 @@ import recommendationApiRequest, {
 
 type MatchingProgressBarProps = {
   jobId: string | null;
-  onComplete?: () => void;
+  /** True while actively fetching the fresh list (also drives smooth % fallback when no jobId). */
+  isRefreshing?: boolean;
+  /** Called once the backend job reaches READY so parent can fetch fresh data while keeping old data visible. */
+  onJobReady?: () => void;
+  /** Called with live percentage (0..100) so caller can mirror % on the Refresh button. */
+  onProgressChange?: (percent: number | null) => void;
   onClose?: () => void;
 };
 
 const STEP_LABELS: Record<string, string> = {
-  RECEIVED: "Đã nhận yêu cầu",
-  EXTRACTING: "Đang chuẩn hóa dữ liệu",
-  PARSING: "Đang phân tích cấu trúc",
-  EMBEDDING: "Đang tạo vector BGE-M3 & xếp hạng",
-  FINALIZING: "Đang hoàn tất kết quả",
+  RECEIVED: "Đã nhận yêu cầu làm mới",
+  EXTRACTING: "Đang chuẩn hóa dữ liệu hồ sơ & công việc",
+  PARSING: "Đang phân tích cấu trúc dữ liệu",
+  EMBEDDING: "Đang tạo vector BGE-M3 & tính điểm tương thích",
+  FINALIZING: "Đang hoàn tất xếp hạng mới",
 };
 
 export function MatchingProgressBar({
   jobId,
-  onComplete,
+  isRefreshing = false,
+  onJobReady,
+  onProgressChange,
   onClose,
 }: MatchingProgressBarProps) {
   const [progress, setProgress] = useState<MatchingJobProgress | null>(null);
+  const [simulatedPct, setSimulatedPct] = useState<number>(0);
+  const [justFinished, setJustFinished] = useState(false);
   const [busy, setBusy] = useState(false);
 
+  const onJobReadyRef = useRef(onJobReady);
+  onJobReadyRef.current = onJobReady;
+  const onProgressChangeRef = useRef(onProgressChange);
+  onProgressChangeRef.current = onProgressChange;
+  const readyFiredRef = useRef<string | null>(null);
+
+  // Mode 1: Real-time SSE + fast polling when we have a backend jobId (UC-44.06)
   useEffect(() => {
     if (!jobId) {
       setProgress(null);
+      readyFiredRef.current = null;
       return;
     }
 
     let cancelled = false;
     let pollTimer: ReturnType<typeof setInterval> | null = null;
     let source: EventSource | null = null;
+    setJustFinished(false);
 
     const handleUpdate = (data: MatchingJobProgress) => {
       if (cancelled) return;
@@ -45,7 +63,10 @@ export function MatchingProgressBar({
       if (data.status === "READY") {
         source?.close();
         if (pollTimer) clearInterval(pollTimer);
-        onComplete?.();
+        if (readyFiredRef.current !== jobId) {
+          readyFiredRef.current = jobId;
+          onJobReadyRef.current?.();
+        }
       } else if (data.status === "FAILED" || data.status === "CANCELLED") {
         source?.close();
         if (pollTimer) clearInterval(pollTimer);
@@ -63,12 +84,12 @@ export function MatchingProgressBar({
         }
       };
       void poll();
-      pollTimer = setInterval(poll, 1000);
+      pollTimer = setInterval(poll, 500);
     };
 
     try {
       source = new EventSource(
-        `/api/recommendations/progress/${encodeURIComponent(jobId)}/stream`,
+        `/api/backend/recommendations/progress/${encodeURIComponent(jobId)}/stream`,
       );
       source.addEventListener("progress", (ev) => {
         try {
@@ -97,22 +118,85 @@ export function MatchingProgressBar({
       source?.close();
       if (pollTimer) clearInterval(pollTimer);
     };
-  }, [jobId, onComplete]);
+  }, [jobId]);
 
-  if (!jobId) return null;
+  // Mode 2: Smooth progress indicator while fetching fresh list (fallback or post-job fetch)
+  useEffect(() => {
+    if (!isRefreshing) {
+      if (simulatedPct > 0) {
+        setSimulatedPct(100);
+        setJustFinished(true);
+        const timer = setTimeout(() => {
+          setSimulatedPct(0);
+          setJustFinished(false);
+          onClose?.();
+        }, 2200);
+        return () => clearTimeout(timer);
+      }
+      return;
+    }
 
-  const pct = progress?.progress ?? 10;
-  const status = progress?.status ?? "PENDING";
+    setJustFinished(false);
+    setSimulatedPct((prev) => (prev < 15 ? 15 : prev));
+    const timer = setInterval(() => {
+      setSimulatedPct((prev) => {
+        if (prev >= 92) return prev;
+        const bump = prev < 50 ? 12 : prev < 80 ? 7 : 3;
+        return Math.min(92, prev + bump);
+      });
+    }, 350);
+    return () => clearInterval(timer);
+  }, [isRefreshing]);
+
+  // Compute unified display state
+  const isVisible = Boolean(jobId || isRefreshing || justFinished);
+  const status = jobId
+    ? progress?.status === "READY" && isRefreshing
+      ? "PROCESSING"
+      : (progress?.status ?? "PENDING")
+    : isRefreshing
+      ? "PROCESSING"
+      : "READY";
+
+  const pct = jobId
+    ? progress?.status === "READY" && isRefreshing
+      ? 95
+      : (progress?.progress ?? 10)
+    : isRefreshing
+      ? Math.max(15, simulatedPct)
+      : 100;
+
+  useEffect(() => {
+    if (!isVisible) {
+      onProgressChangeRef.current?.(null);
+    } else if (status === "PENDING" || status === "PROCESSING") {
+      onProgressChangeRef.current?.(pct);
+    } else {
+      onProgressChangeRef.current?.(null);
+    }
+  }, [isVisible, status, pct]);
+
+  if (!isVisible) return null;
+
   const stepText =
     status === "READY"
-      ? "Đã cập nhật danh sách gợi ý!"
+      ? "Đã cập nhật danh sách gợi ý mới!"
       : status === "FAILED"
         ? progress?.last_error || "Cập nhật gợi ý thất bại."
         : status === "CANCELLED"
           ? "Đã hủy tác vụ làm mới."
-          : STEP_LABELS[progress?.step ?? "RECEIVED"] || "Đang xử lý...";
+          : jobId && progress?.status === "READY" && isRefreshing
+            ? "Đang tải danh sách gợi ý mới (vẫn giữ dữ liệu cũ)..."
+            : jobId
+              ? `${STEP_LABELS[progress?.step ?? "RECEIVED"] || "Đang xử lý"} (vẫn giữ dữ liệu cũ)...`
+              : pct < 45
+                ? "Đang quét vector tương thích BGE-M3 (vẫn giữ dữ liệu cũ)..."
+                : pct < 80
+                  ? "Đang xếp hạng lại theo kỹ năng & dự án..."
+                  : "Đang tải kết quả gợi ý mới...";
 
   const handleCancel = async () => {
+    if (!jobId) return;
     setBusy(true);
     try {
       const res = await recommendationApiRequest.cancelJobProgress(jobId);
@@ -123,6 +207,7 @@ export function MatchingProgressBar({
   };
 
   const handleRetry = async () => {
+    if (!jobId) return;
     setBusy(true);
     try {
       const res = await recommendationApiRequest.retryJobProgress(jobId);
@@ -133,7 +218,7 @@ export function MatchingProgressBar({
   };
 
   return (
-    <div className="mb-3 rounded-xl border border-border bg-card p-3 space-y-2">
+    <div className="mb-3 rounded-xl border border-primary/25 bg-card p-3 shadow-xs space-y-2">
       <div className="flex items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-2 min-w-0">
           {status === "READY" ? (
@@ -147,10 +232,10 @@ export function MatchingProgressBar({
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <span className="tabular-nums font-semibold text-muted-foreground">
-            {pct}%
+          <span className="tabular-nums font-bold text-primary">
+            {Math.min(100, Math.max(0, Math.round(pct)))}%
           </span>
-          {status === "PENDING" && (
+          {jobId && status === "PENDING" && (
             <Button
               type="button"
               size="sm"
@@ -162,7 +247,7 @@ export function MatchingProgressBar({
               Hủy
             </Button>
           )}
-          {status === "FAILED" && (
+          {jobId && status === "FAILED" && (
             <Button
               type="button"
               size="sm"
@@ -180,7 +265,7 @@ export function MatchingProgressBar({
               <button
                 type="button"
                 onClick={onClose}
-                className="text-muted-foreground hover:text-foreground"
+                className="text-muted-foreground hover:text-foreground cursor-pointer"
                 aria-label="Đóng"
               >
                 <X className="size-3.5" />
@@ -189,9 +274,9 @@ export function MatchingProgressBar({
         </div>
       </div>
 
-      <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
+      <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
         <div
-          className={`h-full transition-all duration-300 ${
+          className={`h-full transition-all duration-300 ease-out ${
             status === "FAILED"
               ? "bg-destructive"
               : status === "READY"

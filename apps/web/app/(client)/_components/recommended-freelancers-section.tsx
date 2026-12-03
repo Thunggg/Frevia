@@ -117,6 +117,8 @@ export function RecommendedFreelancersSection({
       candidateName: "",
     });
   const [refreshJobId, setRefreshJobId] = useState<string | null>(null);
+  const [isRefreshingCandidates, setIsRefreshingCandidates] = useState(false);
+  const [refreshPercent, setRefreshPercent] = useState<number | null>(null);
   const [dismissedIds, setDismissedIds] = useState<number[]>([]);
   const [dismissingId, setDismissingId] = useState<number | null>(null);
 
@@ -143,20 +145,33 @@ export function RecommendedFreelancersSection({
     (c) => !dismissedIds.includes(c.profileId),
   );
 
+  const refetchCandidatesKeepOld = async () => {
+    setIsRefreshingCandidates(true);
+    try {
+      await recommendedQuery.refetch();
+      toastSuccess({ message: t("refreshRecommendations") });
+    } finally {
+      setIsRefreshingCandidates(false);
+    }
+  };
+
   const handleRefreshCandidates = async () => {
+    if (isRefreshingCandidates || refreshJobId) return;
+    setIsRefreshingCandidates(true);
     try {
       const res = await recommendationApiRequest.refreshFreelancers(jobId);
       setRefreshJobId(res.data.jobId);
-      toastSuccess({ message: t("refreshRecommendations") });
+      setIsRefreshingCandidates(false);
     } catch (err: unknown) {
       const status = (err as { status?: number })?.status;
       if (status === 429) {
+        setIsRefreshingCandidates(false);
         toastError({
           message: "Vui lòng chờ 30 giây trước khi quét lại ứng viên.",
         });
         return;
       }
-      void recommendedQuery.refetch();
+      await refetchCandidatesKeepOld();
     }
   };
 
@@ -226,20 +241,34 @@ export function RecommendedFreelancersSection({
           type="button"
           variant="outline"
           size="sm"
-          disabled={recommendedQuery.isFetching}
+          disabled={recommendedQuery.isFetching || isRefreshingCandidates || Boolean(refreshJobId)}
           onClick={() => void handleRefreshCandidates()}
           className="h-8 rounded-lg px-3 text-xs font-medium self-start sm:self-auto cursor-pointer gap-1.5"
         >
-          <RefreshCw className="size-3.5" />
-          <span>{t("refreshRecommendations")}</span>
+          <RefreshCw
+            className={`size-3.5 ${
+              recommendedQuery.isFetching || isRefreshingCandidates || refreshJobId
+                ? "animate-spin text-primary"
+                : ""
+            }`}
+          />
+          <span>
+            {refreshPercent !== null
+              ? `${t("refreshRecommendations")} (${refreshPercent}%)`
+              : t("refreshRecommendations")}
+          </span>
         </Button>
       </div>
 
       <MatchingProgressBar
         jobId={refreshJobId}
-        onComplete={() => {
-          void recommendedQuery.refetch();
+        isRefreshing={isRefreshingCandidates || (recommendedQuery.isFetching && candidates.length > 0)}
+        onJobReady={() => {
+          void refetchCandidatesKeepOld().finally(() => {
+            setRefreshJobId(null);
+          });
         }}
+        onProgressChange={setRefreshPercent}
         onClose={() => setRefreshJobId(null)}
       />
 

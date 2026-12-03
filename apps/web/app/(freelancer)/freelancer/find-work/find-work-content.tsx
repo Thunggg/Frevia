@@ -447,34 +447,41 @@ export function FindWorkContent({
   }, [activeTab, canViewRecommendedJobs, hasFetchedRecs, role]);
 
   const [refreshJobId, setRefreshJobId] = useState<string | null>(null);
+  const [isRefreshingRecs, setIsRefreshingRecs] = useState(false);
+  const [refreshPercent, setRefreshPercent] = useState<number | null>(null);
   const [dismissingJobId, setDismissingJobId] = useState<number | null>(null);
 
   const reloadRecommendedJobs = useCallback(async () => {
-    setIsLoadingRecs(true);
+    setIsRefreshingRecs(true);
     try {
       const res = await recommendationApiRequest.getRecommendedJobs(15);
       setRecommendedJobs(res.data.data ?? []);
       setHasFetchedRecs(true);
+      toastSuccess({ message: tRec("refreshRecommendations") });
     } catch {
       toastError({ message: t("refreshRecommendationsFailed") });
     } finally {
-      setIsLoadingRecs(false);
+      setIsRefreshingRecs(false);
     }
-  }, [t]);
+  }, [t, tRec]);
 
   const refreshRecommendations = async () => {
+    if (isRefreshingRecs || refreshJobId) return;
+    setIsRefreshingRecs(true);
     try {
       const res = await recommendationApiRequest.refreshJobs();
       setRefreshJobId(res.data.jobId);
-      toastSuccess({ message: tRec("refreshRecommendations") });
+      setIsRefreshingRecs(false);
     } catch (err: unknown) {
       const status = (err as { status?: number })?.status;
       if (status === 429) {
+        setIsRefreshingRecs(false);
         toastError({
           message: "Bạn vừa làm mới gần đây. Vui lòng chờ 30 giây rồi thử lại.",
         });
         return;
       }
+      // Fallback: reload trực tiếp trong khi vẫn giữ dữ liệu cũ & hiện thanh %
       await reloadRecommendedJobs();
     }
   };
@@ -827,24 +834,34 @@ export function FindWorkContent({
                         </span>
                         <button
                           type="button"
-                          disabled={isLoadingRecs}
+                          disabled={isLoadingRecs || isRefreshingRecs || Boolean(refreshJobId)}
                           onClick={refreshRecommendations}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground hover:text-foreground cursor-pointer disabled:opacity-50"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground hover:text-foreground cursor-pointer disabled:opacity-60"
                         >
-                          <RefreshCw className="size-3" />
-                          <span>{t("refresh")}</span>
+                          <RefreshCw
+                            className={`size-3 ${isRefreshingRecs || refreshJobId ? "animate-spin text-primary" : ""}`}
+                          />
+                          <span>
+                            {refreshPercent !== null
+                              ? `${t("refresh")} (${refreshPercent}%)`
+                              : t("refresh")}
+                          </span>
                         </button>
                       </div>
 
                       <MatchingProgressBar
                         jobId={refreshJobId}
-                        onComplete={() => {
-                          void reloadRecommendedJobs();
+                        isRefreshing={isRefreshingRecs}
+                        onJobReady={() => {
+                          void reloadRecommendedJobs().finally(() => {
+                            setRefreshJobId(null);
+                          });
                         }}
+                        onProgressChange={setRefreshPercent}
                         onClose={() => setRefreshJobId(null)}
                       />
 
-                      {!hasFetchedRecs || isLoadingRecs ? (
+                      {!hasFetchedRecs || (isLoadingRecs && recommendedJobs.length === 0) ? (
                         <JobListSkeleton />
                       ) : filteredRecommendedJobs.length === 0 ? (
                         <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-card px-6 py-14 text-center font-sans">
