@@ -43,6 +43,9 @@ export type AiExplainClaim = {
 export type AiExplanation = {
   ready: boolean;
   summary: string | null;
+  actionableTip?: string | null;
+  matchedSkills?: string[];
+  missingSkills?: string[];
   claims: AiExplainClaim[];
   fallbackReason: string | null;
   model: string;
@@ -247,6 +250,7 @@ export class AiRecommendationService {
       targetId?: string;
       targetVersion?: string;
       userId?: number;
+      viewerRole?: 'freelancer' | 'client';
     },
   ): Promise<AiExplanation> {
     const payload = await this.post('/internal/explain', {
@@ -260,11 +264,15 @@ export class AiRecommendationService {
       ...(meta?.targetId ? { target_id: meta.targetId } : {}),
       ...(meta?.targetVersion ? { target_version: meta.targetVersion } : {}),
       ...(meta?.userId !== undefined ? { user_id: meta.userId } : {}),
+      ...(meta?.viewerRole ? { viewer_role: meta.viewerRole } : {}),
     });
 
     const data = payload as {
       ready?: unknown;
       summary?: unknown;
+      actionable_tip?: unknown;
+      matched_skills?: unknown;
+      missing_skills?: unknown;
       claims?: unknown;
       fallback_reason?: unknown;
       model?: unknown;
@@ -277,6 +285,14 @@ export class AiRecommendationService {
     return {
       ready: Boolean(data.ready),
       summary: typeof data.summary === 'string' ? data.summary : null,
+      actionableTip:
+        typeof data.actionable_tip === 'string' ? data.actionable_tip : null,
+      matchedSkills: Array.isArray(data.matched_skills)
+        ? data.matched_skills.map((s) => String(s))
+        : [],
+      missingSkills: Array.isArray(data.missing_skills)
+        ? data.missing_skills.map((s) => String(s))
+        : [],
       claims: claims as AiExplainClaim[],
       fallbackReason:
         typeof data.fallback_reason === 'string' ? data.fallback_reason : null,

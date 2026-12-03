@@ -420,6 +420,11 @@ export class RecommendationService {
       throw RecommendationNotFoundException();
     }
 
+    const viewerRole: 'freelancer' | 'client' =
+      recommendation.sourceType === 'CV' ? 'freelancer' : 'client';
+    const { matchedSkills: localMatched, missingSkills: localMissing } =
+      computeLocalSkillOverlap(job, cv);
+
     const explanation = await this.ai
       .explain(
         buildJobPayload(job),
@@ -440,6 +445,7 @@ export class RecommendationService {
           targetType: 'cv',
           targetId: `cv_${cv.profileId}`,
           userId,
+          viewerRole,
         },
       )
       .catch((err) => {
@@ -451,6 +457,9 @@ export class RecommendationService {
         return {
           ready: false,
           summary: null,
+          actionableTip: null,
+          matchedSkills: localMatched,
+          missingSkills: localMissing,
           claims: [],
           fallbackReason: disabled
             ? 'AI_FEATURE_DISABLED'
@@ -464,6 +473,15 @@ export class RecommendationService {
     return {
       ready: explanation.ready,
       summary: explanation.summary,
+      actionableTip: explanation.actionableTip ?? null,
+      matchedSkills:
+        explanation.matchedSkills && explanation.matchedSkills.length > 0
+          ? explanation.matchedSkills
+          : localMatched,
+      missingSkills:
+        explanation.missingSkills && explanation.missingSkills.length > 0
+          ? explanation.missingSkills
+          : localMissing,
       claims: explanation.claims.map((claim) => ({
         statement: claim.statement,
         verdict: claim.verdict,
@@ -623,6 +641,8 @@ export class RecommendationService {
           target_type: 'cv',
           target_id: `cv_${cv.profileId}`,
           user_id: userId,
+          viewer_role:
+            recommendation.sourceType === 'CV' ? 'freelancer' : 'client',
         }),
       },
       res,
@@ -823,6 +843,33 @@ export class RecommendationService {
       })
       .slice(0, input.limit);
   }
+}
+
+function computeLocalSkillOverlap(
+  job: JobDocument,
+  cv: FreelancerDocument,
+): { matchedSkills: string[]; missingSkills: string[] } {
+  const cvSet = new Set<string>();
+  for (const s of cv.skills ?? []) {
+    if (s.name?.trim()) cvSet.add(s.name.trim().toLowerCase());
+  }
+  for (const proj of cv.portfolioItems ?? []) {
+    for (const tech of proj.technologies ?? []) {
+      if (tech?.trim()) cvSet.add(tech.trim().toLowerCase());
+    }
+  }
+  const matchedSkills: string[] = [];
+  const missingSkills: string[] = [];
+  const seen = new Set<string>();
+  for (const raw of job.skills ?? []) {
+    const name = raw?.trim();
+    const key = name?.toLowerCase();
+    if (!name || !key || seen.has(key)) continue;
+    seen.add(key);
+    if (cvSet.has(key)) matchedSkills.push(name);
+    else missingSkills.push(name);
+  }
+  return { matchedSkills, missingSkills };
 }
 
 function parseEntityId(raw: string, prefix: 'cv' | 'jd'): number | null {

@@ -108,6 +108,9 @@ export type AiQueueOverview = {
 
 export type ExplanationWithMeta = RecommendationExplanationType & {
   cacheHit?: boolean;
+  actionableTip?: string | null;
+  matchedSkills?: string[];
+  missingSkills?: string[];
 };
 
 export const recommendationApiRequest = {
