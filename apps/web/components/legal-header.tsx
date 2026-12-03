@@ -29,7 +29,7 @@ export function LegalHeader({ role }: LegalHeaderProps) {
   const isGuest = role === "GUEST" && !me;
 
   if (isGuest) {
-    return <Header role="GUEST" />;
+    return <Header role="GUEST" variant="landing" />;
   }
 
   return (

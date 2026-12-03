@@ -127,11 +127,11 @@ export function CreateTalkDialog({
     return (
       <Button
         asChild
-        className="rounded-lg bg-[#0069D3] hover:bg-blue-600 text-white text-xs sm:text-sm font-semibold px-4 py-2 shadow-xs transition-colors"
+        className="h-10 rounded-none bg-[#0069D3] px-5 text-xs font-medium text-white shadow-none transition-colors hover:bg-[#0056b3] sm:text-sm"
       >
-        <Link href="/login?redirect=/forum">
-          <Plus className="mr-1.5 size-4" />
-          Create new talk
+        <Link href="/login?redirect=/forum" className="inline-flex items-center gap-2">
+          <Plus className="size-4 shrink-0" />
+          <span>{t("newTalk")}</span>
         </Link>
       </Button>
     );
@@ -144,9 +144,9 @@ export function CreateTalkDialog({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button className="rounded-lg bg-[#0069D3] hover:bg-blue-600 text-white text-xs sm:text-sm font-semibold px-4 py-2 shadow-xs transition-colors">
-          <Plus className="mr-1.5 size-4" />
-          Create new talk
+        <Button className="h-10 gap-2 rounded-none bg-[#0069D3] px-5 text-xs font-medium text-white shadow-none transition-colors hover:bg-[#0056b3] sm:text-sm">
+          <Plus className="size-4 shrink-0" />
+          <span>{t("newTalk")}</span>
         </Button>
       </DialogTrigger>
 

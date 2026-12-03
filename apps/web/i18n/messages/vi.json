@@ -3275,7 +3275,21 @@
     "noCommentsYet": "Chưa có bình luận nào",
     "noCommentsDescription": "Hãy là người đầu tiên chia sẻ mẹo, câu hỏi hoặc trải nghiệm.",
     "relatedPosts": "Bài viết liên quan",
-    "viewAllPosts": "Xem tất cả bài viết"
+    "viewAllPosts": "Xem tất cả bài viết",
+    "talksTitle": "Thảo luận",
+    "tabActive": "Hoạt động",
+    "tabRecent": "Mới nhất",
+    "tabUnanswered": "Chưa trả lời",
+    "tabPopular": "Phổ biến",
+    "topContributorsDesc": "Những thành viên tích cực khởi tạo thảo luận nhất.",
+    "unansweredTalks": "Thảo luận chưa trả lời",
+    "unansweredTalksDesc": "Các thảo luận chưa có bình luận. Hãy là người đầu tiên phản hồi.",
+    "allTalksAnswered": "Hiện tất cả thảo luận đều đã có câu trả lời!",
+    "repliesCount": "{count} phản hồi",
+    "zeroComments": "0 bình luận",
+    "postedBy": "đã đăng",
+    "categoriesTitle": "Danh mục",
+    "newTalk": "Tạo thảo luận mới"
   },
   "nav": {
     "roles": {

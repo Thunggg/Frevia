@@ -47,6 +47,7 @@ import { EditPostDialog } from "./edit-post-dialog";
 import { PostLikesDialog } from "./post-likes-dialog";
 import { ReportDialog } from "./report-dialog";
 import { RelatedPostsSidebar } from "./related-posts-sidebar";
+import "@/app/components/home-landing.css";
 
 type PostDetailViewProps = {
   post: ViewForumPostDetailResponseType;
@@ -138,37 +139,37 @@ export function PostDetailView({
     });
 
   return (
-    <div>
-      <section className="border-b border-border/40 bg-background">
-        <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+    <div className="frevia-landing min-h-full bg-[var(--lp-bg)] text-[var(--lp-fg)]">
+      <section className="border-b border-[var(--lp-ring)] bg-[var(--lp-bg)]">
+        <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-8 lg:px-[var(--lp-gutter)] lg:py-10">
           <div className="flex items-center justify-between gap-4">
-            <nav className="text-[13px] text-muted-foreground/60">
+            <nav className="mono-label flex flex-wrap items-center gap-2">
               <Link
                 href="/forum"
-                className="transition-colors hover:text-[#0069D3]"
+                className="transition-colors hover:text-[var(--lp-accent)]"
               >
                 {tCommon("forum")}
               </Link>
-              <span className="mx-2 text-foreground/25">/</span>
+              <span className="text-[var(--lp-fg-dim)]">/</span>
               <Link
                 href={`/forum/${buildSlugId(categorySlug, resolvedCategoryId)}`}
-                className="transition-colors hover:text-[#0069D3]"
+                className="transition-colors hover:text-[var(--lp-accent)]"
               >
                 {categoryName}
               </Link>
-              <span className="mx-2 text-foreground/25">/</span>
-              <span className="max-w-[180px] truncate font-medium text-foreground/80 sm:max-w-[280px]">
+              <span className="text-[var(--lp-fg-dim)]">/</span>
+              <span className="max-w-[180px] truncate text-[var(--lp-fg)] sm:max-w-[320px]">
                 {displayTitle}
               </span>
             </nav>
             <LanguageSwitcher />
           </div>
 
-          <p className="mt-4 text-[13px] text-foreground/50">
+          <p className="mt-4 text-xs text-[var(--lp-fg-muted)]">
             {t("discussionIn")}{" "}
             <Link
               href={`/forum/${buildSlugId(categorySlug, resolvedCategoryId)}`}
-              className="font-medium text-[#0069D3] transition-colors hover:text-[#0069D3]/90"
+              className="font-mono uppercase tracking-[0.06em] text-[var(--lp-accent)] transition-colors hover:underline"
             >
               {categoryName}
             </Link>
@@ -176,11 +177,11 @@ export function PostDetailView({
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+      <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-8 lg:px-[var(--lp-gutter)] lg:py-12">
         <div className="flex flex-col gap-10 lg:flex-row">
           <article className="min-w-0 flex-1">
             <div className="flex items-start justify-between gap-4">
-              <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+              <h1 className="display-head text-2xl sm:text-4xl">
                 {displayTitle}
               </h1>
             {isAuthor && (canEditPost || canDeletePost) ? (
@@ -230,13 +231,14 @@ export function PostDetailView({
             ) : null}
           </div>
 
-          <div className="mt-5 flex items-center gap-3">
-            <Avatar>
+          <div className="mt-6 flex items-center gap-3 border-b border-[var(--lp-ring)] pb-6">
+            <Avatar className="rounded-none border border-[var(--lp-ring)]">
               <AvatarImage
                 src={post.user?.profile?.avatarUrl ?? undefined}
                 alt={post.user?.profile?.displayName ?? t("userAlt")}
+                className="rounded-none object-cover"
               />
-              <AvatarFallback>
+              <AvatarFallback className="rounded-none bg-[var(--lp-surface)] font-mono text-xs">
                 {post.user?.profile?.displayName?.charAt(0)?.toUpperCase() ??
                   "?"}
               </AvatarFallback>
