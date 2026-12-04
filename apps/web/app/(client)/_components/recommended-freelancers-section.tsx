@@ -219,10 +219,12 @@ export function RecommendedFreelancersSection({
         });
         return;
       }
-      if (status === 503) {
+      if (status !== 403 && status !== 404) {
         const msg =
-          (err as { message?: string })?.message ||
-          "Dịch vụ AI Matching hiện đang tắt hoặc tạm bảo trì. Đang giữ nguyên dữ liệu cũ.";
+          (err as { message?: string })?.message &&
+          !(err as { message?: string }).message?.includes("unreachable")
+            ? (err as { message?: string }).message!
+            : "Dịch vụ AI Matching hiện chưa bật hoặc không khả dụng. Đang giữ nguyên dữ liệu cũ.";
         setRefreshError(msg);
         setIsRefreshingCandidates(false);
         toastError({ message: msg });

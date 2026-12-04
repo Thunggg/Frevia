@@ -519,16 +519,18 @@ export function FindWorkContent({
         });
         return;
       }
-      if (status === 503) {
+      // 503 / 500 / lỗi mạng -> AI server đang tắt hoặc lỗi: báo lỗi ngay, giữ dữ liệu cũ, KHÔNG chạy fallback báo thành công giả
+      if (status !== 403 && status !== 404) {
         const msg =
-          (err as { message?: string })?.message ||
-          "Dịch vụ AI Matching hiện đang tắt hoặc tạm bảo trì. Đang giữ nguyên dữ liệu cũ.";
+          (err as { message?: string })?.message &&
+          !(err as { message?: string }).message?.includes("unreachable")
+            ? (err as { message?: string }).message!
+            : "Dịch vụ AI Matching hiện chưa bật hoặc không khả dụng. Đang giữ nguyên dữ liệu cũ.";
         setRefreshError(msg);
         setIsRefreshingRecs(false);
         toastError({ message: msg });
         return;
       }
-      // Fallback (vd: 403 chưa cấp quyền route refresh) -> gọi trực tiếp ?fresh=true (có check fromCache/notice)
       await reloadRecommendedJobs(true);
     }
   };
