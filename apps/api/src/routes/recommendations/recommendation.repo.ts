@@ -80,6 +80,7 @@ export type CachedRecommendationRow = {
   budgetScore: number;
   preferenceScore: number;
   finalScore: number;
+  createdAt?: Date;
 };
 
 const freelancerSelect = {
@@ -196,6 +197,125 @@ export class RecommendationRepository {
     });
 
     return job ? mapJob(job) : null;
+  }
+
+  async findOpenJobsByIdsForUser(
+    ids: number[],
+    options: { excludeClientId?: number; excludeAppliedByUserId?: number },
+  ): Promise<JobDocument[]> {
+    if (ids.length === 0) {
+      return [];
+    }
+    const jobs = await this.prisma.job.findMany({
+      where: {
+        id: { in: ids },
+        status: 'OPEN',
+        deletedAt: null,
+        client: { isBanned: false, deletedAt: null },
+        positionsFilled: { lt: this.prisma.job.fields.positionsRequired },
+        OR: [{ expiryDate: null }, { expiryDate: { gt: new Date() } }],
+        ...(options.excludeClientId !== undefined && {
+          clientId: { not: options.excludeClientId },
+        }),
+        ...(options.excludeAppliedByUserId !== undefined && {
+          proposals: {
+            none: {
+              freelancerId: options.excludeAppliedByUserId,
+              deletedAt: null,
+              status: { not: 'WITHDRAWN' },
+            },
+          },
+        }),
+      },
+      select: jobSelect,
+    });
+    return jobs.map(mapJob);
+  }
+
+  async findEligibleFreelancersByProfileIds(
+    profileIds: number[],
+    options: { excludeUserId?: number; jobId?: number },
+  ): Promise<FreelancerDocument[]> {
+    if (profileIds.length === 0) {
+      return [];
+    }
+    const profiles = await this.prisma.freelancerProfile.findMany({
+      where: {
+        id: { in: profileIds },
+        idVerified: true,
+        profile: {
+          availabilityStatus: { not: 'BUSY' },
+          ...(options.excludeUserId !== undefined && {
+            userId: { not: options.excludeUserId },
+          }),
+          user: {
+            isBanned: false,
+            deletedAt: null,
+            ...(options.jobId !== undefined && {
+              proposals: {
+                none: {
+                  jobId: options.jobId,
+                  deletedAt: null,
+                  status: { not: 'WITHDRAWN' },
+                },
+              },
+            }),
+          },
+        },
+      },
+      select: freelancerSelect,
+    });
+    return profiles.map(mapFreelancer);
+  }
+
+  async findDismissedTargetIds(
+    userId: number,
+    targetType: 'cv' | 'jd',
+  ): Promise<Set<number>> {
+    try {
+      const rows = await this.prisma.$queryRaw<Array<{ target_id: number }>>`
+        SELECT target_id
+        FROM ai.match_dismissals
+        WHERE user_id = ${userId} AND target_type = ${targetType}
+      `;
+      return new Set(rows.map((r) => Number(r.target_id)));
+    } catch {
+      return new Set();
+    }
+  }
+
+  async findLatestCachedForSource(params: {
+    requesterId: number;
+    sourceType: AiDocumentType;
+    sourceDocumentId: number;
+    targetType: AiDocumentType;
+    since?: Date;
+    limit?: number;
+  }): Promise<CachedRecommendationRow[]> {
+    const rows = await this.prisma.recommendation.findMany({
+      where: {
+        requesterId: params.requesterId,
+        sourceType: params.sourceType,
+        sourceDocumentId: params.sourceDocumentId,
+        targetType: params.targetType,
+        ...(params.since ? { createdAt: { gte: params.since } } : {}),
+      },
+      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+      distinct: ['targetDocumentId'],
+      take: Math.max(params.limit ?? 20, 20),
+      select: {
+        id: true,
+        targetDocumentId: true,
+        semanticScore: true,
+        skillScore: true,
+        experienceScore: true,
+        budgetScore: true,
+        preferenceScore: true,
+        finalScore: true,
+        createdAt: true,
+      },
+    });
+    return rows.sort((a, b) => b.finalScore - a.finalScore);
   }
 
   async findJobsByIds(ids: number[]): Promise<JobDocument[]> {

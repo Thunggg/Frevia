@@ -114,12 +114,18 @@ export type ExplanationWithMeta = RecommendationExplanationType & {
 };
 
 export const recommendationApiRequest = {
-  getRecommendedJobs: (limit: number = 5) =>
-    http.get<RecommendedJobResponseType>(`/recommendations/jobs?limit=${limit}`),
+  getRecommendedJobs: (limit: number = 5, fresh: boolean = false) =>
+    http.get<RecommendedJobResponseType>(
+      `/recommendations/jobs?limit=${limit}${fresh ? "&fresh=true" : ""}`,
+    ),
 
-  getRecommendedFreelancers: (jobId: number, limit: number = 10) =>
+  getRecommendedFreelancers: (
+    jobId: number,
+    limit: number = 10,
+    fresh: boolean = false,
+  ) =>
     http.get<RecommendedFreelancerResponseType>(
-      `/recommendations/freelancers?jobId=${jobId}&limit=${limit}`,
+      `/recommendations/freelancers?jobId=${jobId}&limit=${limit}${fresh ? "&fresh=true" : ""}`,
     ),
 
   getExplanation: (recommendationId: number) =>

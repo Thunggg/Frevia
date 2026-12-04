@@ -47,6 +47,17 @@ type ExplanationModalState = {
 
 const MAX_VISIBLE_SKILLS = 5;
 
+function formatRelativeUpdatedAt(iso: string | null | undefined): string {
+  if (!iso) return "";
+  const diffMs = Math.max(0, Date.now() - new Date(iso).getTime());
+  const mins = Math.floor(diffMs / 60_000);
+  if (mins < 1) return "Cập nhật vừa xong";
+  if (mins < 60) return `Cập nhật ${mins} phút trước`;
+  const hours = Math.floor(mins / 60);
+  if (hours < 24) return `Cập nhật ${hours} giờ trước`;
+  return `Cập nhật ${Math.floor(hours / 24)} ngày trước`;
+}
+
 function RecommendedFreelancersSkeleton() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -119,8 +130,12 @@ export function RecommendedFreelancersSection({
   const [refreshJobId, setRefreshJobId] = useState<string | null>(null);
   const [isRefreshingCandidates, setIsRefreshingCandidates] = useState(false);
   const [refreshPercent, setRefreshPercent] = useState<number | null>(null);
+  const [updatedAt, setUpdatedAt] = useState<string | null>(null);
   const [dismissedIds, setDismissedIds] = useState<number[]>([]);
   const [dismissingId, setDismissingId] = useState<number | null>(null);
+  const [freshCandidates, setFreshCandidates] = useState<
+    RecommendedFreelancerType[] | null
+  >(null);
 
   const isClosedFinal =
     jobStatus === "CANCELLED" || jobStatus === "COMPLETED";
@@ -132,7 +147,12 @@ export function RecommendedFreelancersSection({
       const res = await recommendationApiRequest.getRecommendedFreelancers(
         jobId,
         limit,
+        false,
       );
+      if (res.data?.updatedAt) {
+        setUpdatedAt(res.data.updatedAt);
+      }
+      setFreshCandidates(null);
       return res.data?.data ?? [];
     },
   });
@@ -141,15 +161,29 @@ export function RecommendedFreelancersSection({
     return null;
   }
 
-  const candidates = (recommendedQuery.data ?? []).filter(
+  const candidates = (freshCandidates ?? recommendedQuery.data ?? []).filter(
     (c) => !dismissedIds.includes(c.profileId),
   );
 
   const refetchCandidatesKeepOld = async () => {
     setIsRefreshingCandidates(true);
     try {
-      await recommendedQuery.refetch();
-      toastSuccess({ message: t("refreshRecommendations") });
+      const res = await recommendationApiRequest.getRecommendedFreelancers(
+        jobId,
+        limit,
+        true,
+      );
+      setFreshCandidates(res.data?.data ?? []);
+      if (res.data?.updatedAt !== undefined) {
+        setUpdatedAt(res.data.updatedAt ?? null);
+      }
+      if (res.data?.notice) {
+        toastError({ message: res.data.notice });
+      } else {
+        toastSuccess({ message: t("refreshRecommendations") });
+      }
+    } catch {
+      toastError({ message: t("loadRecommendedFreelancersFailed") });
     } finally {
       setIsRefreshingCandidates(false);
     }
@@ -237,27 +271,34 @@ export function RecommendedFreelancersSection({
           </p>
         </div>
 
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          disabled={recommendedQuery.isFetching || isRefreshingCandidates || Boolean(refreshJobId)}
-          onClick={() => void handleRefreshCandidates()}
-          className="h-8 rounded-lg px-3 text-xs font-medium self-start sm:self-auto cursor-pointer gap-1.5"
-        >
-          <RefreshCw
-            className={`size-3.5 ${
-              recommendedQuery.isFetching || isRefreshingCandidates || refreshJobId
-                ? "animate-spin text-primary"
-                : ""
-            }`}
-          />
-          <span>
-            {refreshPercent !== null
-              ? `${t("refreshRecommendations")} (${refreshPercent}%)`
-              : t("refreshRecommendations")}
-          </span>
-        </Button>
+        <div className="flex items-center gap-2 self-start sm:self-auto">
+          {updatedAt && (
+            <span className="text-[11px] text-muted-foreground">
+              {formatRelativeUpdatedAt(updatedAt)}
+            </span>
+          )}
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={recommendedQuery.isFetching || isRefreshingCandidates || Boolean(refreshJobId)}
+            onClick={() => void handleRefreshCandidates()}
+            className="h-8 rounded-lg px-3 text-xs font-medium cursor-pointer gap-1.5"
+          >
+            <RefreshCw
+              className={`size-3.5 ${
+                recommendedQuery.isFetching || isRefreshingCandidates || refreshJobId
+                  ? "animate-spin text-primary"
+                  : ""
+              }`}
+            />
+            <span>
+              {refreshPercent !== null
+                ? `${t("refreshRecommendations")} (${refreshPercent}%)`
+                : t("refreshRecommendations")}
+            </span>
+          </Button>
+        </div>
       </div>
 
       <MatchingProgressBar

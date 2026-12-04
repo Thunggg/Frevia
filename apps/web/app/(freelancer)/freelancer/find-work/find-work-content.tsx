@@ -113,6 +113,17 @@ interface RecommendedJobFilterableExtra {
   proposalsCount?: number;
 }
 
+function formatRelativeUpdatedAt(iso: string | null | undefined): string {
+  if (!iso) return "";
+  const diffMs = Math.max(0, Date.now() - new Date(iso).getTime());
+  const mins = Math.floor(diffMs / 60_000);
+  if (mins < 1) return "Cập nhật vừa xong";
+  if (mins < 60) return `Cập nhật ${mins} phút trước`;
+  const hours = Math.floor(mins / 60);
+  if (hours < 24) return `Cập nhật ${hours} giờ trước`;
+  return `Cập nhật ${Math.floor(hours / 24)} ngày trước`;
+}
+
 export function FindWorkContent({
   role,
   user = null,
@@ -431,9 +442,10 @@ export function FindWorkContent({
     ) {
       setIsLoadingRecs(true);
       recommendationApiRequest
-        .getRecommendedJobs(5)
+        .getRecommendedJobs(5, false)
         .then((res) => {
           setRecommendedJobs(res.data.data ?? []);
+          setRecsUpdatedAt(res.data.updatedAt ?? null);
           setHasFetchedRecs(true);
         })
         .catch(() => {
@@ -449,15 +461,23 @@ export function FindWorkContent({
   const [refreshJobId, setRefreshJobId] = useState<string | null>(null);
   const [isRefreshingRecs, setIsRefreshingRecs] = useState(false);
   const [refreshPercent, setRefreshPercent] = useState<number | null>(null);
+  const [recsUpdatedAt, setRecsUpdatedAt] = useState<string | null>(null);
   const [dismissingJobId, setDismissingJobId] = useState<number | null>(null);
 
-  const reloadRecommendedJobs = useCallback(async () => {
+  const reloadRecommendedJobs = useCallback(async (fresh = true) => {
     setIsRefreshingRecs(true);
     try {
-      const res = await recommendationApiRequest.getRecommendedJobs(5);
+      const res = await recommendationApiRequest.getRecommendedJobs(5, fresh);
       setRecommendedJobs(res.data.data ?? []);
+      if (res.data.updatedAt !== undefined) {
+        setRecsUpdatedAt(res.data.updatedAt ?? null);
+      }
       setHasFetchedRecs(true);
-      toastSuccess({ message: tRec("refreshRecommendations") });
+      if (res.data.notice) {
+        toastError({ message: res.data.notice });
+      } else {
+        toastSuccess({ message: tRec("refreshRecommendations") });
+      }
     } catch {
       toastError({ message: t("refreshRecommendationsFailed") });
     } finally {
@@ -828,25 +848,32 @@ export function FindWorkContent({
                   {/* TAB 1: BEST MATCHES */}
                   {activeTab === "best-matches" && canViewRecommendedJobs && (
                     <div>
-                      <div className="flex items-center justify-between pb-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-2">
                         <span className="text-xs text-muted-foreground">
                           {t("recsSubtitle")}
                         </span>
-                        <button
-                          type="button"
-                          disabled={isLoadingRecs || isRefreshingRecs || Boolean(refreshJobId)}
-                          onClick={refreshRecommendations}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground hover:text-foreground cursor-pointer disabled:opacity-60"
-                        >
-                          <RefreshCw
-                            className={`size-3 ${isRefreshingRecs || refreshJobId ? "animate-spin text-primary" : ""}`}
-                          />
-                          <span>
-                            {refreshPercent !== null
-                              ? `${t("refresh")} (${refreshPercent}%)`
-                              : t("refresh")}
-                          </span>
-                        </button>
+                        <div className="flex items-center gap-2">
+                          {recsUpdatedAt && (
+                            <span className="text-[11px] text-muted-foreground">
+                              {formatRelativeUpdatedAt(recsUpdatedAt)}
+                            </span>
+                          )}
+                          <button
+                            type="button"
+                            disabled={isLoadingRecs || isRefreshingRecs || Boolean(refreshJobId)}
+                            onClick={refreshRecommendations}
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground hover:text-foreground cursor-pointer disabled:opacity-60"
+                          >
+                            <RefreshCw
+                              className={`size-3 ${isRefreshingRecs || refreshJobId ? "animate-spin text-primary" : ""}`}
+                            />
+                            <span>
+                              {refreshPercent !== null
+                                ? `${t("refresh")} (${refreshPercent}%)`
+                                : t("refresh")}
+                            </span>
+                          </button>
+                        </div>
                       </div>
 
                       <MatchingProgressBar

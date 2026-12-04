@@ -42,6 +42,7 @@ const FALLBACK_CANDIDATES = 50;
 const PGVECTOR_POOL_SIZE = 100;
 const DEFAULT_EMBED_MODEL = 'BAAI/bge-m3';
 const REFRESH_COOLDOWN_MS = 30_000;
+const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
 
 @Injectable()
 export class RecommendationService {
@@ -65,6 +66,22 @@ export class RecommendationService {
     const cv = await this.repository.findFreelancerByUserId(userId);
     if (!cv) {
       throw FreelancerProfileNotFoundException();
+    }
+
+    // Cache-First (24h TTL): return saved recommendations immediately unless ?fresh=true
+    if (!query.fresh) {
+      const cached = await this.loadCachedJobs(userId, cv.profileId, query.limit, {
+        withinTtl: true,
+      });
+      if (cached && cached.data.length > 0) {
+        return {
+          data: cached.data,
+          updatedAt: cached.updatedAt,
+          fromCache: true,
+          notice: null,
+        };
+      }
+      // If cache was empty or all cached jobs were dismissed/applied/closed -> fall through to AI
     }
 
     try {
@@ -104,7 +121,7 @@ export class RecommendationService {
           skillNames: cv.skills.map((s) => s.name),
         });
         if (jobs.length === 0) {
-          return { data: [] };
+          return { data: [], updatedAt: new Date().toISOString(), fromCache: false, notice: null };
         }
         const result = await this.rank({
           direction: 'cv2jd',
@@ -123,9 +140,10 @@ export class RecommendationService {
       }
 
       if (rankedItems.length === 0) {
-        return { data: [] };
+        return { data: [], updatedAt: new Date().toISOString(), fromCache: false, notice: null };
       }
 
+      const nowIso = new Date().toISOString();
       const saved: Array<{ id: number; targetDocumentId: number }> =
         await this.repository
           .saveRecommendations(
@@ -172,13 +190,34 @@ export class RecommendationService {
             createdAt: doc.createdAt,
           },
         })),
+        updatedAt: nowIso,
+        fromCache: false,
+        notice: null,
       };
     } catch (error) {
+      const disabled =
+        error instanceof Error && error.message.includes('AI_FEATURE_DISABLED');
+      const notice = disabled
+        ? 'Tính năng AI Matching hiện đang tạm bảo trì. Đang hiển thị danh sách gợi ý đã lưu gần nhất.'
+        : 'Không thể làm mới gợi ý AI lúc này. Đang hiển thị danh sách đã lưu gần nhất.';
+
       this.logger.warn(
         `Failed to rank jobs via AI service for user ${userId}, falling back to cached/latest jobs (Graceful Degradation): ${
           error instanceof Error ? error.message : error
         }`,
       );
+
+      const cached = await this.loadCachedJobs(userId, cv.profileId, query.limit, {
+        withinTtl: false,
+      });
+      if (cached && cached.data.length > 0) {
+        return {
+          data: cached.data,
+          updatedAt: cached.updatedAt,
+          fromCache: true,
+          notice,
+        };
+      }
 
       const fallbackJobs = await this.repository.listOpenJobs({
         excludeClientId: userId,
@@ -215,6 +254,9 @@ export class RecommendationService {
             createdAt: doc.createdAt,
           },
         })),
+        updatedAt: null,
+        fromCache: true,
+        notice,
       };
     }
   }
@@ -235,6 +277,21 @@ export class RecommendationService {
 
     if (job.clientId !== userId) {
       throw RecommendationForbiddenException();
+    }
+
+    // Cache-First (24h TTL): return saved recommendations immediately unless ?fresh=true
+    if (!query.fresh) {
+      const cached = await this.loadCachedFreelancers(userId, job.id, query.limit, {
+        withinTtl: true,
+      });
+      if (cached && cached.data.length > 0) {
+        return {
+          data: cached.data,
+          updatedAt: cached.updatedAt,
+          fromCache: true,
+          notice: null,
+        };
+      }
     }
 
     try {
@@ -278,7 +335,7 @@ export class RecommendationService {
           skillNames: job.skills,
         });
         if (freelancers.length === 0) {
-          return { data: [] };
+          return { data: [], updatedAt: new Date().toISOString(), fromCache: false, notice: null };
         }
         const result = await this.rank({
           direction: 'jd2cv',
@@ -297,9 +354,10 @@ export class RecommendationService {
       }
 
       if (rankedItems.length === 0) {
-        return { data: [] };
+        return { data: [], updatedAt: new Date().toISOString(), fromCache: false, notice: null };
       }
 
+      const nowIso = new Date().toISOString();
       const saved: Array<{ id: number; targetDocumentId: number }> =
         await this.repository
           .saveRecommendations(
@@ -343,13 +401,34 @@ export class RecommendationService {
             proficiencyLevel: skill.proficiencyLevel,
           })),
         })),
+        updatedAt: nowIso,
+        fromCache: false,
+        notice: null,
       };
     } catch (error) {
+      const disabled =
+        error instanceof Error && error.message.includes('AI_FEATURE_DISABLED');
+      const notice = disabled
+        ? 'Tính năng gợi ý ứng viên AI hiện đang tạm bảo trì. Đang hiển thị danh sách đã lưu gần nhất.'
+        : 'Không thể quét lại ứng viên lúc này. Đang hiển thị danh sách đã lưu gần nhất.';
+
       this.logger.warn(
         `Failed to rank freelancers via AI service for user ${userId}, falling back to cached/skill list (Graceful Degradation): ${
           error instanceof Error ? error.message : error
         }`,
       );
+
+      const cached = await this.loadCachedFreelancers(userId, job.id, query.limit, {
+        withinTtl: false,
+      });
+      if (cached && cached.data.length > 0) {
+        return {
+          data: cached.data,
+          updatedAt: cached.updatedAt,
+          fromCache: true,
+          notice,
+        };
+      }
 
       const fallbackFreelancers = await this.repository.listFreelancers({
         excludeUserId: userId,
@@ -384,6 +463,9 @@ export class RecommendationService {
             proficiencyLevel: skill.proficiencyLevel,
           })),
         })),
+        updatedAt: null,
+        fromCache: true,
+        notice,
       };
     }
   }
@@ -724,6 +806,181 @@ export class RecommendationService {
         res.end();
       }
     }
+  }
+
+  /** Cache-First reader for Freelancer Best Matches (filters out closed, applied, and dismissed jobs). */
+  private async loadCachedJobs(
+    userId: number,
+    profileId: number,
+    limit: number,
+    options: { withinTtl: boolean },
+  ): Promise<{
+    data: RecommendedJobResponseType['data'];
+    updatedAt: string | null;
+  } | null> {
+    if (
+      typeof this.repository.findLatestCachedForSource !== 'function' ||
+      typeof this.repository.findOpenJobsByIdsForUser !== 'function'
+    ) {
+      return null;
+    }
+    const since = options.withinTtl
+      ? new Date(Date.now() - CACHE_TTL_MS)
+      : undefined;
+    const [rows, dismissed] = await Promise.all([
+      this.repository
+        .findLatestCachedForSource({
+          requesterId: userId,
+          sourceType: 'CV',
+          sourceDocumentId: profileId,
+          targetType: 'JOB',
+          since,
+          limit: Math.max(limit * 3, 20),
+        })
+        .catch(() => []),
+      typeof this.repository.findDismissedTargetIds === 'function'
+        ? this.repository.findDismissedTargetIds(userId, 'jd')
+        : Promise.resolve(new Set<number>()),
+    ]);
+
+    const candidateRows = rows.filter(
+      (r) => !dismissed.has(r.targetDocumentId),
+    );
+    if (candidateRows.length === 0) {
+      return null;
+    }
+
+    const docs = await this.repository.findOpenJobsByIdsForUser(
+      candidateRows.map((r) => r.targetDocumentId),
+      { excludeClientId: userId, excludeAppliedByUserId: userId },
+    );
+    const byId = new Map(docs.map((d) => [d.id, d] as const));
+
+    let latestTs = 0;
+    const items: RecommendedJobResponseType['data'] = [];
+    for (const row of candidateRows) {
+      const doc = byId.get(row.targetDocumentId);
+      if (!doc) continue;
+      if (row.createdAt && row.createdAt.getTime() > latestTs) {
+        latestTs = row.createdAt.getTime();
+      }
+      items.push({
+        recommendationId: row.id,
+        score: safe(row.finalScore),
+        components: {
+          semantic: safe(row.semanticScore),
+          skills: safe(row.skillScore),
+          experience: safe(row.experienceScore),
+          budget: safe(row.budgetScore),
+          preferences: safe(row.preferenceScore),
+          keyword: null,
+        },
+        job: {
+          id: doc.id,
+          slug: doc.slug,
+          title: doc.title,
+          description: doc.description,
+          budgetMin: doc.budgetMin,
+          budgetMax: doc.budgetMax,
+          budgetType: doc.budgetType,
+          status: doc.status,
+          skills: doc.skills,
+          createdAt: doc.createdAt,
+        },
+      });
+      if (items.length >= limit) break;
+    }
+
+    return {
+      data: items,
+      updatedAt: latestTs > 0 ? new Date(latestTs).toISOString() : null,
+    };
+  }
+
+  /** Cache-First reader for Client Recommended Freelancers (filters out non-KYC, BUSY, applied, and dismissed). */
+  private async loadCachedFreelancers(
+    userId: number,
+    jobId: number,
+    limit: number,
+    options: { withinTtl: boolean },
+  ): Promise<{
+    data: RecommendedFreelancerResponseType['data'];
+    updatedAt: string | null;
+  } | null> {
+    if (
+      typeof this.repository.findLatestCachedForSource !== 'function' ||
+      typeof this.repository.findEligibleFreelancersByProfileIds !== 'function'
+    ) {
+      return null;
+    }
+    const since = options.withinTtl
+      ? new Date(Date.now() - CACHE_TTL_MS)
+      : undefined;
+    const [rows, dismissed] = await Promise.all([
+      this.repository
+        .findLatestCachedForSource({
+          requesterId: userId,
+          sourceType: 'JOB',
+          sourceDocumentId: jobId,
+          targetType: 'CV',
+          since,
+          limit: Math.max(limit * 3, 20),
+        })
+        .catch(() => []),
+      typeof this.repository.findDismissedTargetIds === 'function'
+        ? this.repository.findDismissedTargetIds(userId, 'cv')
+        : Promise.resolve(new Set<number>()),
+    ]);
+
+    const candidateRows = rows.filter(
+      (r) => !dismissed.has(r.targetDocumentId),
+    );
+    if (candidateRows.length === 0) {
+      return null;
+    }
+
+    const docs = await this.repository.findEligibleFreelancersByProfileIds(
+      candidateRows.map((r) => r.targetDocumentId),
+      { excludeUserId: userId, jobId },
+    );
+    const byId = new Map(docs.map((d) => [d.profileId, d] as const));
+
+    let latestTs = 0;
+    const items: RecommendedFreelancerResponseType['data'] = [];
+    for (const row of candidateRows) {
+      const doc = byId.get(row.targetDocumentId);
+      if (!doc) continue;
+      if (row.createdAt && row.createdAt.getTime() > latestTs) {
+        latestTs = row.createdAt.getTime();
+      }
+      items.push({
+        recommendationId: row.id,
+        score: safe(row.finalScore),
+        components: {
+          semantic: safe(row.semanticScore),
+          skills: safe(row.skillScore),
+          experience: safe(row.experienceScore),
+          budget: safe(row.budgetScore),
+          preferences: safe(row.preferenceScore),
+          keyword: null,
+        },
+        profileId: doc.profileId,
+        userId: doc.userId,
+        displayName: doc.displayName,
+        avatarUrl: doc.avatarUrl,
+        title: doc.title,
+        skills: doc.skills.map((skill) => ({
+          name: skill.name,
+          proficiencyLevel: skill.proficiencyLevel,
+        })),
+      });
+      if (items.length >= limit) break;
+    }
+
+    return {
+      data: items,
+      updatedAt: latestTs > 0 ? new Date(latestTs).toISOString() : null,
+    };
   }
 
   private async rank<T>(input: {
