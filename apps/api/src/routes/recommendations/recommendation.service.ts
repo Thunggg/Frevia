@@ -898,7 +898,7 @@ export class RecommendationService {
           since,
           limit: Math.max(limit * 3, 20),
         })
-        .catch(() => []),
+        .catch((): CachedRecommendationRow[] => []),
       typeof this.repository.findDismissedTargetIds === 'function'
         ? this.repository.findDismissedTargetIds(userId, 'jd')
         : Promise.resolve(new Set<number>()),
@@ -987,7 +987,7 @@ export class RecommendationService {
           since,
           limit: Math.max(limit * 3, 20),
         })
-        .catch(() => []),
+        .catch((): CachedRecommendationRow[] => []),
       typeof this.repository.findDismissedTargetIds === 'function'
         ? this.repository.findDismissedTargetIds(userId, 'cv')
         : Promise.resolve(new Set<number>()),
