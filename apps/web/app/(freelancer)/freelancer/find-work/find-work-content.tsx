@@ -463,6 +463,7 @@ export function FindWorkContent({
   const [refreshJobId, setRefreshJobId] = useState<string | null>(null);
   const [isRefreshingRecs, setIsRefreshingRecs] = useState(false);
   const [refreshPercent, setRefreshPercent] = useState<number | null>(null);
+  const [refreshError, setRefreshError] = useState<string | null>(null);
   const [recsUpdatedAt, setRecsUpdatedAt] = useState<string | null>(
     () => initialRecommendedJobsUpdatedAt ?? null,
   );
@@ -472,25 +473,38 @@ export function FindWorkContent({
     setIsRefreshingRecs(true);
     try {
       const res = await recommendationApiRequest.getRecommendedJobs(5, fresh);
-      setRecommendedJobs(res.data.data ?? []);
+      const isFallback = Boolean(res.data.notice || (fresh && res.data.fromCache));
+      const nextItems = res.data.data ?? [];
+      if (!isFallback || nextItems.length > 0) {
+        setRecommendedJobs(nextItems);
+      }
       if (res.data.updatedAt !== undefined) {
         setRecsUpdatedAt(res.data.updatedAt ?? null);
       }
       setHasFetchedRecs(true);
-      if (res.data.notice) {
-        toastError({ message: res.data.notice });
+      if (isFallback) {
+        const msg =
+          res.data.notice ||
+          "Dịch vụ AI Matching hiện không khả dụng. Đang hiển thị danh sách đã lưu gần nhất.";
+        setRefreshError(msg);
+        toastError({ message: msg });
       } else {
+        setRefreshError(null);
         toastSuccess({ message: tRec("refreshRecommendations") });
       }
     } catch {
-      toastError({ message: t("refreshRecommendationsFailed") });
+      const msg =
+        "Không thể làm mới gợi ý AI lúc này. Đang giữ nguyên dữ liệu cũ.";
+      setRefreshError(msg);
+      toastError({ message: msg });
     } finally {
       setIsRefreshingRecs(false);
     }
-  }, [t, tRec]);
+  }, [tRec]);
 
   const refreshRecommendations = async () => {
     if (isRefreshingRecs || refreshJobId) return;
+    setRefreshError(null);
     setIsRefreshingRecs(true);
     try {
       const res = await recommendationApiRequest.refreshJobs();
@@ -505,8 +519,17 @@ export function FindWorkContent({
         });
         return;
       }
-      // Fallback: reload trực tiếp trong khi vẫn giữ dữ liệu cũ & hiện thanh %
-      await reloadRecommendedJobs();
+      if (status === 503) {
+        const msg =
+          (err as { message?: string })?.message ||
+          "Dịch vụ AI Matching hiện đang tắt hoặc tạm bảo trì. Đang giữ nguyên dữ liệu cũ.";
+        setRefreshError(msg);
+        setIsRefreshingRecs(false);
+        toastError({ message: msg });
+        return;
+      }
+      // Fallback (vd: 403 chưa cấp quyền route refresh) -> gọi trực tiếp ?fresh=true (có check fromCache/notice)
+      await reloadRecommendedJobs(true);
     }
   };
 
@@ -883,13 +906,17 @@ export function FindWorkContent({
                       <MatchingProgressBar
                         jobId={refreshJobId}
                         isRefreshing={isRefreshingRecs}
+                        refreshError={refreshError}
                         onJobReady={() => {
-                          void reloadRecommendedJobs().finally(() => {
+                          void reloadRecommendedJobs(true).finally(() => {
                             setRefreshJobId(null);
                           });
                         }}
                         onProgressChange={setRefreshPercent}
-                        onClose={() => setRefreshJobId(null)}
+                        onClose={() => {
+                          setRefreshJobId(null);
+                          setRefreshError(null);
+                        }}
                       />
 
                       {!hasFetchedRecs || (isLoadingRecs && recommendedJobs.length === 0) ? (

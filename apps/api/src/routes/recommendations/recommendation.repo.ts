@@ -284,6 +284,27 @@ export class RecommendationRepository {
     }
   }
 
+  /** UC-44.07: Write dismissal directly to Supabase ai.match_dismissals so it works even if AI server is offline. */
+  async saveDismissal(input: {
+    userId: number;
+    targetType: 'cv' | 'jd';
+    targetId: number;
+    reason?: string;
+  }): Promise<{ dismissed: boolean; targetType: 'cv' | 'jd'; targetId: number }> {
+    await this.prisma.$executeRaw`
+      INSERT INTO ai.match_dismissals (user_id, target_type, target_id, reason)
+      VALUES (${input.userId}, ${input.targetType}, ${input.targetId}, ${input.reason ?? null})
+      ON CONFLICT (user_id, target_type, target_id) DO UPDATE SET
+        reason = COALESCE(EXCLUDED.reason, ai.match_dismissals.reason),
+        created_at = NOW()
+    `;
+    return {
+      dismissed: true,
+      targetType: input.targetType,
+      targetId: input.targetId,
+    };
+  }
+
   async findLatestCachedForSource(params: {
     requesterId: number;
     sourceType: AiDocumentType;

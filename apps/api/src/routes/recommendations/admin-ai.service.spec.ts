@@ -1,5 +1,10 @@
-import { BadRequestException, ForbiddenException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ForbiddenException,
+  ServiceUnavailableException,
+} from '@nestjs/common';
 
+import { AiServiceError } from '../../shared/services/ai-recommendation.service';
 import { AdminAiService } from './admin-ai.service';
 
 function buildAdminService() {
@@ -75,5 +80,16 @@ describe('AdminAiService', () => {
     const reindex = await service.triggerBulkReindex('Admin');
     expect(reindex.enqueued).toBe(10);
     expect(indexService.enqueueBulkReindex).toHaveBeenCalled();
+  });
+
+  it('maps AiServiceError to 503 ServiceUnavailableException when AI is offline', async () => {
+    const { service, ai } = buildAdminService();
+    ai.getQueueOverview.mockRejectedValue(
+      new AiServiceError('AI service is unreachable.'),
+    );
+
+    await expect(service.getQueueOverview('Admin')).rejects.toBeInstanceOf(
+      ServiceUnavailableException,
+    );
   });
 });

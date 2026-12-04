@@ -183,9 +183,14 @@ export function RecommendationExplanationDialog({
                 ) : null}
               </div>
 
-              {!explanation.ready && explanation.fallbackReason === "AI_FEATURE_DISABLED" && (
-                <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-800 dark:text-amber-200">
-                  Tính năng giải thích AI hiện đang tạm bảo trì bởi quản trị viên. Bảng điểm tương thích và đối chiếu kỹ năng vẫn hoạt động bình thường.
+              {!explanation.ready && (
+                <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-800 dark:text-amber-200 flex items-start gap-2">
+                  <AlertTriangle className="size-4 shrink-0 mt-0.5" />
+                  <span>
+                    {explanation.fallbackReason === "AI_FEATURE_DISABLED"
+                      ? "Tính năng giải thích AI hiện đang tạm bảo trì bởi quản trị viên. Bảng điểm tương thích và đối chiếu kỹ năng vẫn hoạt động bình thường."
+                      : "Dịch vụ AI giải thích hiện chưa khả dụng (chưa bật AI server hoặc Ollama). Bảng điểm tương thích và đối chiếu kỹ năng bên dưới vẫn hoạt động bình thường."}
+                  </span>
                 </div>
               )}
 

@@ -47,6 +47,8 @@ export function AiOpsContent() {
 
   const [activeTab, setActiveTab] = useState<AdminTab>("queue");
   const [loading, setLoading] = useState(false);
+  const [aiOffline, setAiOffline] = useState(false);
+  const [offlineMessage, setOfflineMessage] = useState<string | null>(null);
 
   // UC-51.01 Queue & Bulk Re-index
   const [queue, setQueue] = useState<AiQueueOverview | null>(null);
@@ -71,8 +73,14 @@ export function AiOpsContent() {
     try {
       const res = await recommendationApiRequest.adminGetQueue();
       setQueue(res.data);
-    } catch {
-      // ignore if AI service offline
+      setAiOffline(false);
+      setOfflineMessage(null);
+    } catch (err: unknown) {
+      setAiOffline(true);
+      setOfflineMessage(
+        (err as { message?: string })?.message ||
+          "Không thể kết nối tới dịch vụ AI Matching (port 8003). Vui lòng kiểm tra server AI.",
+      );
     }
   }, []);
 
@@ -80,8 +88,14 @@ export function AiOpsContent() {
     try {
       const res = await recommendationApiRequest.adminGetFeatureFlags();
       setFlags(res.data.flags ?? []);
-    } catch {
-      // ignore
+      setAiOffline(false);
+      setOfflineMessage(null);
+    } catch (err: unknown) {
+      setAiOffline(true);
+      setOfflineMessage(
+        (err as { message?: string })?.message ||
+          "Không thể kết nối tới dịch vụ AI Matching (port 8003). Vui lòng kiểm tra server AI.",
+      );
     }
   }, []);
 
@@ -93,8 +107,14 @@ export function AiOpsContent() {
       ]);
       setUsage(summaryRes.data);
       setErrorLogs(errorsRes.data.logs ?? []);
-    } catch {
-      // ignore
+      setAiOffline(false);
+      setOfflineMessage(null);
+    } catch (err: unknown) {
+      setAiOffline(true);
+      setOfflineMessage(
+        (err as { message?: string })?.message ||
+          "Không thể kết nối tới dịch vụ AI Matching (port 8003). Vui lòng kiểm tra server AI.",
+      );
     }
   }, []);
 
@@ -240,6 +260,19 @@ export function AiOpsContent() {
           Làm mới
         </Button>
       </div>
+
+      {aiOffline && (
+        <div className="rounded-xl border border-destructive/40 bg-destructive/10 p-4 flex items-start gap-3 text-sm text-destructive">
+          <AlertTriangle className="size-5 shrink-0 mt-0.5" />
+          <div className="space-y-1">
+            <p className="font-semibold">Dịch vụ AI Matching đang ngoại tuyến (Offline)</p>
+            <p className="text-xs opacity-90">
+              {offlineMessage ||
+                "Không thể kết nối tới server AI Matching (FREVIA_AI_MATCHING_URL / port 8003). Hãy khởi động uvicorn để sử dụng quản trị hàng đợi, Kill Switch và logs."}
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* Tabs */}
       <div className="flex flex-wrap gap-2 border-b pb-3">

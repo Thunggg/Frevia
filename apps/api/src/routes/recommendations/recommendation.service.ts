@@ -3,6 +3,7 @@ import {
   HttpStatus,
   Injectable,
   Logger,
+  ServiceUnavailableException,
 } from '@nestjs/common';
 import type { Response } from 'express';
 import {
@@ -585,19 +586,26 @@ export class RecommendationService {
     if (!cv) {
       throw FreelancerProfileNotFoundException();
     }
-    this.enforceRefreshCooldown(`cv_${cv.profileId}`);
+    const cooldownKey = `cv_${cv.profileId}`;
+    this.assertRefreshCooldownReady(cooldownKey);
 
     const version = Math.max(1, Math.floor(Date.now() / 1000) % 90000);
-    const created = await this.ai.enqueuePayloadJob({
-      documentType: 'cv',
-      documentId: `cv_${cv.profileId}`,
-      version,
-      ownerId: String(userId),
-      visibility: 'public',
-      title: cv.title ?? undefined,
-      payload: buildCvPayload(cv),
-      jobType: 'refresh_match',
-    });
+    let created;
+    try {
+      created = await this.ai.enqueuePayloadJob({
+        documentType: 'cv',
+        documentId: `cv_${cv.profileId}`,
+        version,
+        ownerId: String(userId),
+        visibility: 'public',
+        title: cv.title ?? undefined,
+        payload: buildCvPayload(cv),
+        jobType: 'refresh_match',
+      });
+    } catch (error) {
+      throw this.toAiUnavailableException(error);
+    }
+    this.markRefreshCooldown(cooldownKey);
 
     return {
       jobId: created.job_id,
@@ -624,19 +632,26 @@ export class RecommendationService {
     if (job.clientId !== userId) {
       throw RecommendationForbiddenException();
     }
-    this.enforceRefreshCooldown(`jd_${job.id}`);
+    const cooldownKey = `jd_${job.id}`;
+    this.assertRefreshCooldownReady(cooldownKey);
 
     const version = Math.max(1, Math.floor(Date.now() / 1000) % 90000);
-    const created = await this.ai.enqueuePayloadJob({
-      documentType: 'jd',
-      documentId: `jd_${job.id}`,
-      version,
-      ownerId: String(userId),
-      visibility: 'public',
-      title: job.title,
-      payload: buildJobPayload(job),
-      jobType: 'refresh_match',
-    });
+    let created;
+    try {
+      created = await this.ai.enqueuePayloadJob({
+        documentType: 'jd',
+        documentId: `jd_${job.id}`,
+        version,
+        ownerId: String(userId),
+        visibility: 'public',
+        title: job.title,
+        payload: buildJobPayload(job),
+        jobType: 'refresh_match',
+      });
+    } catch (error) {
+      throw this.toAiUnavailableException(error);
+    }
+    this.markRefreshCooldown(cooldownKey);
 
     return {
       jobId: created.job_id,
@@ -648,16 +663,28 @@ export class RecommendationService {
   }
 
   /** UC-44.06: Poll / cancel / retry / stream real-time matching progress */
-  getJobProgress(jobId: string) {
-    return this.ai.getJobStatus(jobId);
+  async getJobProgress(jobId: string) {
+    try {
+      return await this.ai.getJobStatus(jobId);
+    } catch (error) {
+      throw this.toAiUnavailableException(error);
+    }
   }
 
-  cancelJobProgress(jobId: string) {
-    return this.ai.cancelJob(jobId);
+  async cancelJobProgress(jobId: string) {
+    try {
+      return await this.ai.cancelJob(jobId);
+    } catch (error) {
+      throw this.toAiUnavailableException(error);
+    }
   }
 
-  retryJobProgress(jobId: string) {
-    return this.ai.retryJob(jobId);
+  async retryJobProgress(jobId: string) {
+    try {
+      return await this.ai.retryJob(jobId);
+    } catch (error) {
+      throw this.toAiUnavailableException(error);
+    }
   }
 
   async proxyJobProgressStream(jobId: string, res: Response): Promise<void> {
@@ -729,20 +756,40 @@ export class RecommendationService {
     );
   }
 
-  /** UC-44.07: Hide irrelevant recommendation and log negative feedback */
+  /** UC-44.07: Hide irrelevant recommendation directly in Supabase PG (works even if AI server is offline) */
   async dismissMatch(
     userId: number,
     input: { targetType: 'cv' | 'jd'; targetId: number; reason?: string },
   ) {
-    return this.ai.dismissRecommendation({
-      userId,
-      targetType: input.targetType,
-      targetId: input.targetId,
-      reason: input.reason,
-    });
+    if (typeof this.repository.saveDismissal === 'function') {
+      try {
+        return await this.repository.saveDismissal({
+          userId,
+          targetType: input.targetType,
+          targetId: input.targetId,
+          reason: input.reason,
+        });
+      } catch (err) {
+        this.logger.warn(
+          `Direct PG dismissal failed, falling back to AI service: ${
+            err instanceof Error ? err.message : err
+          }`,
+        );
+      }
+    }
+    try {
+      return await this.ai.dismissRecommendation({
+        userId,
+        targetType: input.targetType,
+        targetId: input.targetId,
+        reason: input.reason,
+      });
+    } catch (error) {
+      throw this.toAiUnavailableException(error);
+    }
   }
 
-  private enforceRefreshCooldown(key: string): void {
+  private assertRefreshCooldownReady(key: string): void {
     const now = Date.now();
     const last = this.refreshTimestamps.get(key) ?? 0;
     const remainingMs = REFRESH_COOLDOWN_MS - (now - last);
@@ -755,7 +802,21 @@ export class RecommendationService {
         HttpStatus.TOO_MANY_REQUESTS,
       );
     }
-    this.refreshTimestamps.set(key, now);
+  }
+
+  private markRefreshCooldown(key: string): void {
+    this.refreshTimestamps.set(key, Date.now());
+  }
+
+  private toAiUnavailableException(error: unknown): ServiceUnavailableException {
+    const raw = error instanceof Error ? error.message : String(error);
+    const disabled = raw.includes('AI_FEATURE_DISABLED');
+    return new ServiceUnavailableException({
+      code: disabled ? 'AI_FEATURE_DISABLED' : 'AI_SERVICE_UNAVAILABLE',
+      message: disabled
+        ? 'Tính năng AI Matching hiện đang tạm tắt bởi quản trị viên.'
+        : 'Dịch vụ AI Matching hiện không khả dụng (chưa bật AI server).',
+    });
   }
 
   private async proxySse(

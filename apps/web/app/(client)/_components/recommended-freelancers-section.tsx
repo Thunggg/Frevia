@@ -130,6 +130,7 @@ export function RecommendedFreelancersSection({
   const [refreshJobId, setRefreshJobId] = useState<string | null>(null);
   const [isRefreshingCandidates, setIsRefreshingCandidates] = useState(false);
   const [refreshPercent, setRefreshPercent] = useState<number | null>(null);
+  const [refreshError, setRefreshError] = useState<string | null>(null);
   const [updatedAt, setUpdatedAt] = useState<string | null>(null);
   const [dismissedIds, setDismissedIds] = useState<number[]>([]);
   const [dismissingId, setDismissingId] = useState<number | null>(null);
@@ -173,17 +174,29 @@ export function RecommendedFreelancersSection({
         limit,
         true,
       );
-      setFreshCandidates(res.data?.data ?? []);
+      const isFallback = Boolean(res.data?.notice || res.data?.fromCache);
+      const nextItems = res.data?.data ?? [];
+      if (!isFallback || nextItems.length > 0) {
+        setFreshCandidates(nextItems);
+      }
       if (res.data?.updatedAt !== undefined) {
         setUpdatedAt(res.data.updatedAt ?? null);
       }
-      if (res.data?.notice) {
-        toastError({ message: res.data.notice });
+      if (isFallback) {
+        const msg =
+          res.data?.notice ||
+          "Dịch vụ AI Matching hiện không khả dụng. Đang giữ nguyên danh sách ứng viên cũ.";
+        setRefreshError(msg);
+        toastError({ message: msg });
       } else {
+        setRefreshError(null);
         toastSuccess({ message: t("refreshRecommendations") });
       }
     } catch {
-      toastError({ message: t("loadRecommendedFreelancersFailed") });
+      const msg =
+        "Không thể quét lại ứng viên lúc này. Đang giữ nguyên danh sách cũ.";
+      setRefreshError(msg);
+      toastError({ message: msg });
     } finally {
       setIsRefreshingCandidates(false);
     }
@@ -191,6 +204,7 @@ export function RecommendedFreelancersSection({
 
   const handleRefreshCandidates = async () => {
     if (isRefreshingCandidates || refreshJobId) return;
+    setRefreshError(null);
     setIsRefreshingCandidates(true);
     try {
       const res = await recommendationApiRequest.refreshFreelancers(jobId);
@@ -203,6 +217,15 @@ export function RecommendedFreelancersSection({
         toastError({
           message: "Vui lòng chờ 30 giây trước khi quét lại ứng viên.",
         });
+        return;
+      }
+      if (status === 503) {
+        const msg =
+          (err as { message?: string })?.message ||
+          "Dịch vụ AI Matching hiện đang tắt hoặc tạm bảo trì. Đang giữ nguyên dữ liệu cũ.";
+        setRefreshError(msg);
+        setIsRefreshingCandidates(false);
+        toastError({ message: msg });
         return;
       }
       await refetchCandidatesKeepOld();
@@ -304,13 +327,17 @@ export function RecommendedFreelancersSection({
       <MatchingProgressBar
         jobId={refreshJobId}
         isRefreshing={isRefreshingCandidates || (recommendedQuery.isFetching && candidates.length > 0)}
+        refreshError={refreshError}
         onJobReady={() => {
           void refetchCandidatesKeepOld().finally(() => {
             setRefreshJobId(null);
           });
         }}
         onProgressChange={setRefreshPercent}
-        onClose={() => setRefreshJobId(null)}
+        onClose={() => {
+          setRefreshJobId(null);
+          setRefreshError(null);
+        }}
       />
 
       {/* Content */}
