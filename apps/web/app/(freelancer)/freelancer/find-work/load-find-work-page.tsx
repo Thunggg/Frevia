@@ -175,6 +175,7 @@ export async function renderFindWorkPage({
   let initialBookmarkedSlugs: string[] = [];
   let initialSavedSearches: SavedSearchType[] = [];
   let initialRecommendedJobs: RecommendedJobType[] = [];
+  let initialRecommendedJobsUpdatedAt: string | null = null;
   let initialJobAlerts: JobAlertType[] = [];
 
   if (bookmarkedJobsRes.status === "fulfilled" && bookmarkedJobsRes.value?.data) {
@@ -188,6 +189,7 @@ export async function renderFindWorkPage({
 
   if (recommendationsRes.status === "fulfilled" && recommendationsRes.value) {
     initialRecommendedJobs = recommendationsRes.value.data ?? [];
+    initialRecommendedJobsUpdatedAt = recommendationsRes.value.updatedAt ?? null;
   }
 
   if (jobAlertsRes.status === "fulfilled" && jobAlertsRes.value) {
@@ -212,6 +214,7 @@ export async function renderFindWorkPage({
       initialBookmarkedJobs={initialBookmarkedJobs}
       initialSavedSearches={initialSavedSearches}
       initialRecommendedJobs={initialRecommendedJobs}
+      initialRecommendedJobsUpdatedAt={initialRecommendedJobsUpdatedAt}
       initialJobAlerts={initialJobAlerts}
       embedded={true}
       basePath={basePath}

@@ -90,6 +90,7 @@ type FindWorkContentProps = {
   initialJobAlerts?: JobAlertType[];
   initialCategories?: JobCategoryBrowseItemType[];
   initialRecommendedJobs?: RecommendedJobType[];
+  initialRecommendedJobsUpdatedAt?: string | null;
   embedded?: boolean;
   basePath?: string;
   initialTab?: HomeTab;
@@ -135,6 +136,7 @@ export function FindWorkContent({
   initialSavedSearches = EMPTY_SEARCHES,
   initialCategories = EMPTY_CATEGORIES,
   initialRecommendedJobs = EMPTY_RECOMMENDATIONS,
+  initialRecommendedJobsUpdatedAt = null,
   embedded = false,
   basePath,
   initialTab,
@@ -461,7 +463,9 @@ export function FindWorkContent({
   const [refreshJobId, setRefreshJobId] = useState<string | null>(null);
   const [isRefreshingRecs, setIsRefreshingRecs] = useState(false);
   const [refreshPercent, setRefreshPercent] = useState<number | null>(null);
-  const [recsUpdatedAt, setRecsUpdatedAt] = useState<string | null>(null);
+  const [recsUpdatedAt, setRecsUpdatedAt] = useState<string | null>(
+    () => initialRecommendedJobsUpdatedAt ?? null,
+  );
   const [dismissingJobId, setDismissingJobId] = useState<number | null>(null);
 
   const reloadRecommendedJobs = useCallback(async (fresh = true) => {
