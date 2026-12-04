@@ -11,8 +11,10 @@ type MatchingProgressBarProps = {
   jobId: string | null;
   /** True while actively fetching the fresh list (also drives smooth % when no jobId). */
   isRefreshing?: boolean;
-  /** Non-null when refresh failed or fell back to old cache (prevents fake green 100%!). */
+  /** Non-null when refresh failed or fell back to old cache. */
   refreshError?: string | null;
+  /** Incremented ONLY when a refresh genuinely succeeds — prevents any fake green 100% on error/429. */
+  completedToken?: number;
   /** Called once the backend job reaches READY so parent can fetch fresh data while keeping old data visible. */
   onJobReady?: () => void;
   /** Called with live percentage (0..100) so caller can mirror % on the Refresh button. */
@@ -32,6 +34,7 @@ export function MatchingProgressBar({
   jobId,
   isRefreshing = false,
   refreshError = null,
+  completedToken = 0,
   onJobReady,
   onProgressChange,
   onClose,
@@ -49,6 +52,7 @@ export function MatchingProgressBar({
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
   const readyFiredRef = useRef<string | null>(null);
+  const lastCompletedTokenRef = useRef<number>(completedToken);
 
   // Mode 1: Real-time SSE + fast polling when we have a backend jobId (UC-44.06)
   useEffect(() => {
@@ -136,29 +140,15 @@ export function MatchingProgressBar({
     };
   }, [jobId]);
 
-  // Mode 2: Smooth progress indicator while fetching fresh list (never show fake 100% if refreshError is set!)
+  // Mode 2: Smooth progress indicator ONLY while actively refreshing (never auto-succeeds on stop!)
   useEffect(() => {
     if (!isRefreshing) {
-      if (refreshError) {
-        setSimulatedPct(0);
-        setJustFinished(false);
-        return;
-      }
-      if (simulatedPct > 0) {
-        setSimulatedPct(100);
-        setJustFinished(true);
-        const timer = setTimeout(() => {
-          setSimulatedPct(0);
-          setJustFinished(false);
-          onCloseRef.current?.();
-        }, 2200);
-        return () => clearTimeout(timer);
-      }
+      setSimulatedPct(0);
       return;
     }
 
     setJustFinished(false);
-    setSimulatedPct((prev) => (prev < 15 ? 15 : prev));
+    setSimulatedPct(15);
     const timer = setInterval(() => {
       setSimulatedPct((prev) => {
         if (prev >= 92) return prev;
@@ -167,7 +157,27 @@ export function MatchingProgressBar({
       });
     }, 350);
     return () => clearInterval(timer);
-  }, [isRefreshing, refreshError]);
+  }, [isRefreshing]);
+
+  // Show green 100% ONLY when parent explicitly increments completedToken (genuine success)
+  useEffect(() => {
+    if (completedToken > lastCompletedTokenRef.current) {
+      lastCompletedTokenRef.current = completedToken;
+      setJustFinished(true);
+      const timer = setTimeout(() => {
+        setJustFinished(false);
+        onCloseRef.current?.();
+      }, 2200);
+      return () => clearTimeout(timer);
+    }
+  }, [completedToken]);
+
+  // Immediately clear green banner if an error arrives
+  useEffect(() => {
+    if (refreshError || pollError) {
+      setJustFinished(false);
+    }
+  }, [refreshError, pollError]);
 
   const effectiveError = pollError || (!isRefreshing ? refreshError : null);
   const isVisible = Boolean(

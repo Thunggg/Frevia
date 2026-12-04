@@ -464,6 +464,7 @@ export function FindWorkContent({
   const [isRefreshingRecs, setIsRefreshingRecs] = useState(false);
   const [refreshPercent, setRefreshPercent] = useState<number | null>(null);
   const [refreshError, setRefreshError] = useState<string | null>(null);
+  const [refreshCompletedToken, setRefreshCompletedToken] = useState(0);
   const [recsUpdatedAt, setRecsUpdatedAt] = useState<string | null>(
     () => initialRecommendedJobsUpdatedAt ?? null,
   );
@@ -490,6 +491,7 @@ export function FindWorkContent({
         toastError({ message: msg });
       } else {
         setRefreshError(null);
+        setRefreshCompletedToken((n) => n + 1);
         toastSuccess({ message: tRec("refreshRecommendations") });
       }
     } catch {
@@ -909,6 +911,7 @@ export function FindWorkContent({
                         jobId={refreshJobId}
                         isRefreshing={isRefreshingRecs}
                         refreshError={refreshError}
+                        completedToken={refreshCompletedToken}
                         onJobReady={() => {
                           void reloadRecommendedJobs(true).finally(() => {
                             setRefreshJobId(null);

@@ -131,6 +131,7 @@ export function RecommendedFreelancersSection({
   const [isRefreshingCandidates, setIsRefreshingCandidates] = useState(false);
   const [refreshPercent, setRefreshPercent] = useState<number | null>(null);
   const [refreshError, setRefreshError] = useState<string | null>(null);
+  const [refreshCompletedToken, setRefreshCompletedToken] = useState(0);
   const [updatedAt, setUpdatedAt] = useState<string | null>(null);
   const [dismissedIds, setDismissedIds] = useState<number[]>([]);
   const [dismissingId, setDismissingId] = useState<number | null>(null);
@@ -190,6 +191,7 @@ export function RecommendedFreelancersSection({
         toastError({ message: msg });
       } else {
         setRefreshError(null);
+        setRefreshCompletedToken((n) => n + 1);
         toastSuccess({ message: t("refreshRecommendations") });
       }
     } catch {
@@ -330,6 +332,7 @@ export function RecommendedFreelancersSection({
         jobId={refreshJobId}
         isRefreshing={isRefreshingCandidates || (recommendedQuery.isFetching && candidates.length > 0)}
         refreshError={refreshError}
+        completedToken={refreshCompletedToken}
         onJobReady={() => {
           void refetchCandidatesKeepOld().finally(() => {
             setRefreshJobId(null);

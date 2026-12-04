@@ -118,9 +118,22 @@ const proxyHandler = async (request: Request, { params }: RouteContext) => {
     }
   }
 
-  const responseBody = await nestRes.arrayBuffer();
   const responseContentType =
     nestRes.headers.get("content-type") ?? "application/json";
+
+  // Forward SSE streams directly without buffering arrayBuffer (UC-44.05, UC-44.06)
+  if (responseContentType.includes("text/event-stream") && nestRes.body) {
+    return new Response(nestRes.body, {
+      status: nestRes.status,
+      headers: {
+        "Content-Type": "text/event-stream; charset=utf-8",
+        "Cache-Control": "no-cache, no-transform",
+        Connection: "keep-alive",
+      },
+    });
+  }
+
+  const responseBody = await nestRes.arrayBuffer();
 
   const localized = localizeBody(responseBody, responseContentType, locale);
 
