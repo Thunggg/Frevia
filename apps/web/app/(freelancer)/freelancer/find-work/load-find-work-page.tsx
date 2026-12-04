@@ -125,7 +125,7 @@ export async function renderFindWorkPage({
       : Promise.resolve(null),
     savedSearchServerRequest.getSavedSearches(),
     shouldFetchRecommendations
-      ? recommendationServerRequest.getRecommendedJobs(15)
+      ? recommendationServerRequest.getRecommendedJobs(5)
       : Promise.resolve(null),
     jobAlertServerRequest.getJobAlerts(),
   ]);

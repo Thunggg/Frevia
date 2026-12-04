@@ -114,7 +114,7 @@ export type ExplanationWithMeta = RecommendationExplanationType & {
 };
 
 export const recommendationApiRequest = {
-  getRecommendedJobs: (limit: number = 10) =>
+  getRecommendedJobs: (limit: number = 5) =>
     http.get<RecommendedJobResponseType>(`/recommendations/jobs?limit=${limit}`),
 
   getRecommendedFreelancers: (jobId: number, limit: number = 10) =>

@@ -431,7 +431,7 @@ export function FindWorkContent({
     ) {
       setIsLoadingRecs(true);
       recommendationApiRequest
-        .getRecommendedJobs(15)
+        .getRecommendedJobs(5)
         .then((res) => {
           setRecommendedJobs(res.data.data ?? []);
           setHasFetchedRecs(true);
@@ -454,7 +454,7 @@ export function FindWorkContent({
   const reloadRecommendedJobs = useCallback(async () => {
     setIsRefreshingRecs(true);
     try {
-      const res = await recommendationApiRequest.getRecommendedJobs(15);
+      const res = await recommendationApiRequest.getRecommendedJobs(5);
       setRecommendedJobs(res.data.data ?? []);
       setHasFetchedRecs(true);
       toastSuccess({ message: tRec("refreshRecommendations") });

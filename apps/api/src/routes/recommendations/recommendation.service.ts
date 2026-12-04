@@ -80,7 +80,6 @@ export class RecommendationService {
           poolSize: PGVECTOR_POOL_SIZE,
           ownerId: String(userId),
           requesterUserId: userId,
-          applyColdStartBoost: true,
         });
         const jobIds = pgResults
           .map((r) => parseEntityId(r.id, 'jd'))
@@ -254,7 +253,6 @@ export class RecommendationService {
           jobId: job.id,
           requireKyc: true,
           excludeBusy: true,
-          applyColdStartBoost: true,
         });
         const profileIds = pgResults
           .map((r) => parseEntityId(r.id, 'cv'))
