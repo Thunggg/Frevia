@@ -47,17 +47,17 @@ export function AiOpsContent() {
   // UC-51.01 Queue & Bulk Re-index
   const [queue, setQueue] = useState<AiQueueOverview | null>(null);
   const [isReindexing, setIsReindexing] = useState(false);
-  const [pendingQueueAction, setPendingQueueAction] = useState<
-    "pause" | "resume" | "retry-failed" | "cancel-pending" | null
-  >(null);
+  const [pendingQueueActions, setPendingQueueActions] = useState<
+    Record<string, boolean>
+  >({});
 
   // UC-51.02 Feature Flags & Cache
   const [flags, setFlags] = useState<AiFeatureFlagItem[]>([]);
   const [reasonDrafts, setReasonDrafts] = useState<Record<string, string>>({});
   const [togglingKey, setTogglingKey] = useState<string | null>(null);
-  const [clearingCacheScope, setClearingCacheScope] = useState<
-    "all" | "explanations" | "recommendations" | null
-  >(null);
+  const [clearingCacheScopes, setClearingCacheScopes] = useState<
+    Record<string, boolean>
+  >({});
 
   // Anti-spam cooldown locks per action key
   const [cooldowns, setCooldowns] = useState<Record<string, boolean>>({});
@@ -150,11 +150,7 @@ export function AiOpsContent() {
   }
 
   const handleBulkReindex = async () => {
-    if (
-      inFlightRef.current.has("reindex") ||
-      inFlightRef.current.has("queue") ||
-      cooldowns["reindex"]
-    ) {
+    if (inFlightRef.current.has("reindex") || cooldowns["reindex"]) {
       return;
     }
     inFlightRef.current.add("reindex");
@@ -181,11 +177,8 @@ export function AiOpsContent() {
   const handleQueueAction = async (
     action: "pause" | "resume" | "retry-failed" | "cancel-pending",
   ) => {
-    if (
-      inFlightRef.current.has("queue") ||
-      inFlightRef.current.has("reindex") ||
-      cooldowns["queue"]
-    ) {
+    const lockKey = action === "pause" || action === "resume" ? "worker" : action;
+    if (inFlightRef.current.has(lockKey) || cooldowns[lockKey]) {
       return;
     }
     const actionLabelMap = {
@@ -194,23 +187,23 @@ export function AiOpsContent() {
       "retry-failed": t("actionRetryFailed"),
       "cancel-pending": t("actionCancelPending"),
     } as const;
-    inFlightRef.current.add("queue");
-    setPendingQueueAction(action);
+    inFlightRef.current.add(lockKey);
+    setPendingQueueActions((prev) => ({ ...prev, [lockKey]: true }));
     try {
       await recommendationApiRequest.adminControlQueue(action);
       toastSuccess({
         message: t("queueActionSuccess", { action: actionLabelMap[action] }),
       });
       await loadQueue();
-      startCooldown("queue", 2_500);
+      startCooldown(lockKey, 2_500);
     } catch {
       toastError({
         message: t("queueActionFailed", { action: actionLabelMap[action] }),
       });
-      startCooldown("queue", 2_500);
+      startCooldown(lockKey, 2_500);
     } finally {
-      inFlightRef.current.delete("queue");
-      setPendingQueueAction(null);
+      inFlightRef.current.delete(lockKey);
+      setPendingQueueActions((prev) => ({ ...prev, [lockKey]: false }));
     }
   };
 
@@ -253,11 +246,12 @@ export function AiOpsContent() {
   const handleClearCache = async (
     scope: "all" | "explanations" | "recommendations",
   ) => {
-    if (inFlightRef.current.has("cache") || cooldowns["cache"]) {
+    const lockKey = `cache:${scope}`;
+    if (inFlightRef.current.has(lockKey) || cooldowns[lockKey]) {
       return;
     }
-    inFlightRef.current.add("cache");
-    setClearingCacheScope(scope);
+    inFlightRef.current.add(lockKey);
+    setClearingCacheScopes((prev) => ({ ...prev, [scope]: true }));
     try {
       const res = await recommendationApiRequest.adminClearCache(scope);
       toastSuccess({
@@ -266,22 +260,15 @@ export function AiOpsContent() {
           recommendations: res.data.cleared.recommendations,
         }),
       });
-      startCooldown("cache", 3_000);
+      startCooldown(lockKey, 3_000);
     } catch {
       toastError({ message: t("clearCacheFailed") });
-      startCooldown("cache", 2_500);
+      startCooldown(lockKey, 2_500);
     } finally {
-      inFlightRef.current.delete("cache");
-      setClearingCacheScope(null);
+      inFlightRef.current.delete(lockKey);
+      setClearingCacheScopes((prev) => ({ ...prev, [scope]: false }));
     }
   };
-
-  const isQueueBusy = Boolean(
-    aiOffline || isReindexing || pendingQueueAction || cooldowns["queue"],
-  );
-  const isCacheBusy = Boolean(
-    aiOffline || clearingCacheScope || cooldowns["cache"],
-  );
 
   return (
     <div className="space-y-6 font-sans">
@@ -442,7 +429,7 @@ export function AiOpsContent() {
               <Button
                 size="sm"
                 onClick={() => void handleBulkReindex()}
-                disabled={isQueueBusy || Boolean(cooldowns["reindex"])}
+                disabled={aiOffline || isReindexing || Boolean(cooldowns["reindex"])}
                 className="h-8 text-xs gap-1.5"
               >
                 {isReindexing ? (
@@ -455,13 +442,17 @@ export function AiOpsContent() {
               <Button
                 size="sm"
                 variant="outline"
-                disabled={isQueueBusy}
+                disabled={
+                  aiOffline ||
+                  Boolean(pendingQueueActions["worker"]) ||
+                  Boolean(cooldowns["worker"])
+                }
                 onClick={() =>
                   void handleQueueAction(queue?.worker_paused ? "resume" : "pause")
                 }
                 className="h-8 text-xs gap-1.5"
               >
-                {pendingQueueAction === "pause" || pendingQueueAction === "resume" ? (
+                {pendingQueueActions["worker"] ? (
                   <Loader2 className="size-3.5 animate-spin" />
                 ) : queue?.worker_paused ? (
                   <Play className="size-3.5" />
@@ -473,11 +464,16 @@ export function AiOpsContent() {
               <Button
                 size="sm"
                 variant="outline"
-                disabled={isQueueBusy || (queue?.stats.failed_total ?? 0) === 0}
+                disabled={
+                  aiOffline ||
+                  Boolean(pendingQueueActions["retry-failed"]) ||
+                  Boolean(cooldowns["retry-failed"]) ||
+                  (queue?.stats.failed_total ?? 0) === 0
+                }
                 onClick={() => void handleQueueAction("retry-failed")}
                 className="h-8 text-xs gap-1.5"
               >
-                {pendingQueueAction === "retry-failed" ? (
+                {pendingQueueActions["retry-failed"] ? (
                   <Loader2 className="size-3.5 animate-spin" />
                 ) : (
                   <RefreshCw className="size-3.5" />
@@ -488,12 +484,15 @@ export function AiOpsContent() {
                 size="sm"
                 variant="ghost"
                 disabled={
-                  isQueueBusy || (queue?.stats.queue_depth.PENDING ?? 0) === 0
+                  aiOffline ||
+                  Boolean(pendingQueueActions["cancel-pending"]) ||
+                  Boolean(cooldowns["cancel-pending"]) ||
+                  (queue?.stats.queue_depth.PENDING ?? 0) === 0
                 }
                 onClick={() => void handleQueueAction("cancel-pending")}
                 className="h-8 text-xs gap-1.5 text-destructive hover:text-destructive hover:bg-destructive/10"
               >
-                {pendingQueueAction === "cancel-pending" ? (
+                {pendingQueueActions["cancel-pending"] ? (
                   <Loader2 className="size-3.5 animate-spin" />
                 ) : (
                   <Trash2 className="size-3.5" />
@@ -653,11 +652,15 @@ export function AiOpsContent() {
               <Button
                 size="sm"
                 variant="outline"
-                disabled={isCacheBusy}
+                disabled={
+                  aiOffline ||
+                  Boolean(clearingCacheScopes["explanations"]) ||
+                  Boolean(cooldowns["cache:explanations"])
+                }
                 onClick={() => void handleClearCache("explanations")}
                 className="h-8 text-xs gap-1.5"
               >
-                {clearingCacheScope === "explanations" && (
+                {clearingCacheScopes["explanations"] && (
                   <Loader2 className="size-3.5 animate-spin" />
                 )}
                 {t("clearExplanationsBtn")}
@@ -665,11 +668,15 @@ export function AiOpsContent() {
               <Button
                 size="sm"
                 variant="outline"
-                disabled={isCacheBusy}
+                disabled={
+                  aiOffline ||
+                  Boolean(clearingCacheScopes["recommendations"]) ||
+                  Boolean(cooldowns["cache:recommendations"])
+                }
                 onClick={() => void handleClearCache("recommendations")}
                 className="h-8 text-xs gap-1.5"
               >
-                {clearingCacheScope === "recommendations" && (
+                {clearingCacheScopes["recommendations"] && (
                   <Loader2 className="size-3.5 animate-spin" />
                 )}
                 {t("clearRecommendationsBtn")}
@@ -677,11 +684,15 @@ export function AiOpsContent() {
               <Button
                 size="sm"
                 variant="outline"
-                disabled={isCacheBusy}
+                disabled={
+                  aiOffline ||
+                  Boolean(clearingCacheScopes["all"]) ||
+                  Boolean(cooldowns["cache:all"])
+                }
                 onClick={() => void handleClearCache("all")}
                 className="h-8 text-xs gap-1.5 text-destructive border-destructive/30 hover:bg-destructive/10 hover:text-destructive"
               >
-                {clearingCacheScope === "all" && (
+                {clearingCacheScopes["all"] && (
                   <Loader2 className="size-3.5 animate-spin" />
                 )}
                 {t("clearAllCacheBtn")}
