@@ -114,15 +114,18 @@ interface RecommendedJobFilterableExtra {
   proposalsCount?: number;
 }
 
-function formatRelativeUpdatedAt(iso: string | null | undefined): string {
+function formatRelativeUpdatedAt(
+  iso: string | null | undefined,
+  tRec: ReturnType<typeof useTranslations<"recommendation">>,
+): string {
   if (!iso) return "";
   const diffMs = Math.max(0, Date.now() - new Date(iso).getTime());
   const mins = Math.floor(diffMs / 60_000);
-  if (mins < 1) return "Cập nhật vừa xong";
-  if (mins < 60) return `Cập nhật ${mins} phút trước`;
+  if (mins < 1) return tRec("updatedJustNow");
+  if (mins < 60) return tRec("updatedMinutesAgo", { count: mins });
   const hours = Math.floor(mins / 60);
-  if (hours < 24) return `Cập nhật ${hours} giờ trước`;
-  return `Cập nhật ${Math.floor(hours / 24)} ngày trước`;
+  if (hours < 24) return tRec("updatedHoursAgo", { count: hours });
+  return tRec("updatedDaysAgo", { count: Math.floor(hours / 24) });
 }
 
 export function FindWorkContent({
@@ -485,18 +488,18 @@ export function FindWorkContent({
       setHasFetchedRecs(true);
       if (isFallback) {
         const msg =
-          res.data.notice ||
-          "Dịch vụ AI Matching hiện không khả dụng. Đang hiển thị danh sách đã lưu gần nhất.";
+          res.data.notice === "AI_FEATURE_DISABLED"
+            ? tRec("refreshMaintenance")
+            : tRec("refreshUnavailable");
         setRefreshError(msg);
         toastError({ message: msg });
       } else {
         setRefreshError(null);
         setRefreshCompletedToken((n) => n + 1);
-        toastSuccess({ message: tRec("refreshRecommendations") });
+        toastSuccess({ message: tRec("refreshJobsSuccess") });
       }
     } catch {
-      const msg =
-        "Không thể làm mới gợi ý AI lúc này. Đang giữ nguyên dữ liệu cũ.";
+      const msg = tRec("refreshJobsFailed");
       setRefreshError(msg);
       toastError({ message: msg });
     } finally {
@@ -516,18 +519,16 @@ export function FindWorkContent({
       const status = (err as { status?: number })?.status;
       if (status === 429) {
         setIsRefreshingRecs(false);
-        toastError({
-          message: "Bạn vừa làm mới gần đây. Vui lòng chờ 30 giây rồi thử lại.",
-        });
+        toastError({ message: tRec("refreshCooldown") });
         return;
       }
-      // 503 / 500 / lỗi mạng -> AI server đang tắt hoặc lỗi: báo lỗi ngay, giữ dữ liệu cũ, KHÔNG chạy fallback báo thành công giả
       if (status !== 403 && status !== 404) {
+        const code = (err as { code?: string; response?: { code?: string } })?.code ??
+          (err as { response?: { code?: string } })?.response?.code;
         const msg =
-          (err as { message?: string })?.message &&
-          !(err as { message?: string }).message?.includes("unreachable")
-            ? (err as { message?: string }).message!
-            : "Dịch vụ AI Matching hiện chưa bật hoặc không khả dụng. Đang giữ nguyên dữ liệu cũ.";
+          code === "AI_FEATURE_DISABLED"
+            ? tRec("refreshMaintenance")
+            : tRec("refreshUnavailable");
         setRefreshError(msg);
         setIsRefreshingRecs(false);
         toastError({ message: msg });
@@ -542,9 +543,9 @@ export function FindWorkContent({
     try {
       await recommendationApiRequest.dismiss("jd", jobId, "not_relevant");
       setRecommendedJobs((prev) => prev.filter((item) => item.job.id !== jobId));
-      toastSuccess({ message: "Đã ẩn gợi ý công việc này." });
+      toastSuccess({ message: tRec("dismissJobSuccess") });
     } catch {
-      toastError({ message: "Không thể ẩn gợi ý lúc này." });
+      toastError({ message: tRec("dismissJobFailed") });
     } finally {
       setDismissingJobId(null);
     }
@@ -886,7 +887,7 @@ export function FindWorkContent({
                         <div className="flex items-center gap-2">
                           {recsUpdatedAt && (
                             <span className="text-[11px] text-muted-foreground">
-                              {formatRelativeUpdatedAt(recsUpdatedAt)}
+                              {formatRelativeUpdatedAt(recsUpdatedAt, tRec)}
                             </span>
                           )}
                           <button
@@ -945,14 +946,14 @@ export function FindWorkContent({
                                   href="/freelancer/profile"
                                   className="inline-flex items-center rounded-lg bg-[#0069D3] text-white hover:bg-[#005bb8] px-4 py-2 text-xs font-medium"
                                 >
-                                  Update profile
+                                  {tRec("updateProfile")}
                                 </Link>
                                 <button
                                   type="button"
                                   onClick={() => handleTabSelect("most-recent")}
                                   className="inline-flex items-center rounded-lg border border-border bg-card hover:bg-muted/50 px-4 py-2 text-xs font-medium text-foreground cursor-pointer"
                                 >
-                                  Browse recent jobs
+                                  {tRec("browseRecentJobs")}
                                 </button>
                               </>
                             ) : (
@@ -1014,8 +1015,8 @@ export function FindWorkContent({
                                   className="text-[11px] text-muted-foreground hover:text-foreground cursor-pointer disabled:opacity-50"
                                 >
                                   {dismissingJobId === rec.job.id
-                                    ? "Đang ẩn..."
-                                    : "Không phù hợp • Ẩn gợi ý"}
+                                    ? tRec("dismissing")
+                                    : tRec("dismissJob")}
                                 </button>
                               </div>
                             </div>

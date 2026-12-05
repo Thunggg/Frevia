@@ -204,8 +204,8 @@ export class RecommendationService {
       const disabled =
         error instanceof Error && error.message.includes('AI_FEATURE_DISABLED');
       const notice = disabled
-        ? 'Tính năng AI Matching hiện đang tạm bảo trì. Đang hiển thị danh sách gợi ý đã lưu gần nhất.'
-        : 'Không thể làm mới gợi ý AI lúc này. Đang hiển thị danh sách đã lưu gần nhất.';
+        ? 'AI_FEATURE_DISABLED'
+        : 'AI_SERVICE_UNAVAILABLE';
 
       this.logger.warn(
         `Failed to rank jobs via AI service for user ${userId}, falling back to cached/latest jobs (Graceful Degradation): ${
@@ -419,8 +419,8 @@ export class RecommendationService {
       const disabled =
         error instanceof Error && error.message.includes('AI_FEATURE_DISABLED');
       const notice = disabled
-        ? 'Tính năng gợi ý ứng viên AI hiện đang tạm bảo trì. Đang hiển thị danh sách đã lưu gần nhất.'
-        : 'Không thể quét lại ứng viên lúc này. Đang hiển thị danh sách đã lưu gần nhất.';
+        ? 'AI_FEATURE_DISABLED'
+        : 'AI_SERVICE_UNAVAILABLE';
 
       this.logger.warn(
         `Failed to rank freelancers via AI service for user ${userId}, falling back to cached/skill list (Graceful Degradation): ${
@@ -803,10 +803,12 @@ export class RecommendationService {
     const last = this.refreshTimestamps.get(key) ?? 0;
     const remainingMs = REFRESH_COOLDOWN_MS - (now - last);
     if (remainingMs > 0) {
+      const retryAfterSeconds = Math.ceil(remainingMs / 1000);
       throw new HttpException(
         {
-          message: `Vui lòng chờ ${Math.ceil(remainingMs / 1000)} giây trước khi làm mới lại.`,
-          retryAfterSeconds: Math.ceil(remainingMs / 1000),
+          code: 'REFRESH_COOLDOWN',
+          message: `Please wait ${retryAfterSeconds} seconds before refreshing again.`,
+          retryAfterSeconds,
         },
         HttpStatus.TOO_MANY_REQUESTS,
       );
@@ -823,8 +825,8 @@ export class RecommendationService {
     return new ServiceUnavailableException({
       code: disabled ? 'AI_FEATURE_DISABLED' : 'AI_SERVICE_UNAVAILABLE',
       message: disabled
-        ? 'Tính năng AI Matching hiện đang tạm tắt bởi quản trị viên.'
-        : 'Dịch vụ AI Matching hiện không khả dụng (chưa bật AI server).',
+        ? 'AI recommendations are temporarily under maintenance.'
+        : 'AI recommendations are temporarily unavailable. Please try again later.',
     });
   }
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { AlertTriangle, CheckCircle2, Loader2, RefreshCw, X } from "lucide-react";
 import { Button } from "@repo/ui/components/shadcn/button";
 import recommendationApiRequest, {
@@ -22,12 +23,12 @@ type MatchingProgressBarProps = {
   onClose?: () => void;
 };
 
-const STEP_LABELS: Record<string, string> = {
-  RECEIVED: "Đã nhận yêu cầu làm mới",
-  EXTRACTING: "Đang chuẩn hóa dữ liệu hồ sơ & công việc",
-  PARSING: "Đang phân tích cấu trúc dữ liệu",
-  EMBEDDING: "Đang tạo vector BGE-M3 & tính điểm tương thích",
-  FINALIZING: "Đang hoàn tất xếp hạng mới",
+const STEP_KEYS: Record<string, string> = {
+  RECEIVED: "progressReceived",
+  EXTRACTING: "progressExtracting",
+  PARSING: "progressParsing",
+  EMBEDDING: "progressEmbedding",
+  FINALIZING: "progressFinalizing",
 };
 
 export function MatchingProgressBar({
@@ -39,6 +40,7 @@ export function MatchingProgressBar({
   onProgressChange,
   onClose,
 }: MatchingProgressBarProps) {
+  const t = useTranslations("recommendation");
   const [progress, setProgress] = useState<MatchingJobProgress | null>(null);
   const [pollError, setPollError] = useState<string | null>(null);
   const [simulatedPct, setSimulatedPct] = useState<number>(0);
@@ -97,9 +99,7 @@ export function MatchingProgressBar({
           consecutivePollErrors += 1;
           if (consecutivePollErrors >= 2 && !cancelled) {
             if (pollTimer) clearInterval(pollTimer);
-            setPollError(
-              "Mất kết nối tới dịch vụ AI Matching. Đang giữ nguyên dữ liệu cũ.",
-            );
+            setPollError(t("progressConnectionLost"));
           }
         }
       };
@@ -217,22 +217,23 @@ export function MatchingProgressBar({
 
   if (!isVisible) return null;
 
+  const stepKey = STEP_KEYS[progress?.step ?? "RECEIVED"];
   const stepText =
     status === "READY"
-      ? "Đã cập nhật danh sách gợi ý mới!"
+      ? t("progressReady")
       : status === "FAILED"
-        ? effectiveError || progress?.last_error || "Cập nhật gợi ý thất bại."
+        ? effectiveError || t("progressFailed")
         : status === "CANCELLED"
-          ? "Đã hủy tác vụ làm mới."
+          ? t("progressCancelled")
           : jobId && progress?.status === "READY" && isRefreshing
-            ? "Đang tải danh sách gợi ý mới (vẫn giữ dữ liệu cũ)..."
+            ? t("progressLoadingFresh")
             : jobId
-              ? `${STEP_LABELS[progress?.step ?? "RECEIVED"] || "Đang xử lý"} (vẫn giữ dữ liệu cũ)...`
+              ? `${stepKey ? t(stepKey) : t("progressProcessing")}...`
               : pct < 45
-                ? "Đang kiểm tra & làm mới gợi ý AI (vẫn giữ dữ liệu cũ)..."
+                ? t("progressChecking")
                 : pct < 80
-                  ? "Đang xếp hạng lại theo kỹ năng & dự án..."
-                  : "Đang tải kết quả gợi ý mới...";
+                  ? t("progressRanking")
+                  : t("progressLoadingFresh");
 
   const handleCancel = async () => {
     if (!jobId) return;
@@ -241,7 +242,7 @@ export function MatchingProgressBar({
       const res = await recommendationApiRequest.cancelJobProgress(jobId);
       setProgress(res.data);
     } catch {
-      setPollError("Không thể hủy tác vụ do dịch vụ AI không khả dụng.");
+      setPollError(t("progressCancelFailed"));
     } finally {
       setBusy(false);
     }
@@ -255,7 +256,7 @@ export function MatchingProgressBar({
       setPollError(null);
       setProgress(res.data);
     } catch {
-      setPollError("Dịch vụ AI Matching hiện không khả dụng.");
+      setPollError(t("progressRetryFailed"));
     } finally {
       setBusy(false);
     }
@@ -296,7 +297,7 @@ export function MatchingProgressBar({
               onClick={handleCancel}
               className="h-6 px-2 text-xs"
             >
-              Hủy
+              {t("cancel")}
             </Button>
           )}
           {jobId && status === "FAILED" && !pollError && (
@@ -309,7 +310,7 @@ export function MatchingProgressBar({
               className="h-6 px-2 text-xs gap-1"
             >
               <RefreshCw className="size-3" />
-              Thử lại
+              {t("retry")}
             </Button>
           )}
           {(status === "READY" || status === "FAILED" || status === "CANCELLED") &&
@@ -318,7 +319,7 @@ export function MatchingProgressBar({
                 type="button"
                 onClick={onClose}
                 className="text-muted-foreground hover:text-foreground cursor-pointer"
-                aria-label="Đóng"
+                aria-label={t("close")}
               >
                 <X className="size-3.5" />
               </button>

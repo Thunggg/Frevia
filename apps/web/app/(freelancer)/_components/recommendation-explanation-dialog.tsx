@@ -171,25 +171,13 @@ export function RecommendationExplanationDialog({
             </div>
           ) : explanation ? (
             <>
-              <div className="flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground">
-                {explanation.cacheHit ? (
-                  <span className="inline-flex items-center rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 px-2.5 py-0.5 font-medium">
-                    Cache Hit • {explanation.durationMs}ms
-                  </span>
-                ) : explanation.ready ? (
-                  <span className="inline-flex items-center rounded-full bg-primary/10 text-primary px-2.5 py-0.5 font-medium">
-                    AI Generated ({explanation.model || "LLM"}) • {explanation.durationMs}ms
-                  </span>
-                ) : null}
-              </div>
-
               {!explanation.ready && (
                 <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-800 dark:text-amber-200 flex items-start gap-2">
                   <AlertTriangle className="size-4 shrink-0 mt-0.5" />
                   <span>
                     {explanation.fallbackReason === "AI_FEATURE_DISABLED"
-                      ? "Tính năng giải thích AI hiện đang tạm bảo trì bởi quản trị viên. Bảng điểm tương thích và đối chiếu kỹ năng vẫn hoạt động bình thường."
-                      : "Dịch vụ AI giải thích hiện chưa khả dụng (chưa bật AI server hoặc Ollama). Bảng điểm tương thích và đối chiếu kỹ năng bên dưới vẫn hoạt động bình thường."}
+                      ? t("explanationMaintenance")
+                      : t("explanationUnavailable")}
                   </span>
                 </div>
               )}
@@ -200,7 +188,9 @@ export function RecommendationExplanationDialog({
                   {explanation.matchedSkills && explanation.matchedSkills.length > 0 && (
                     <div className="space-y-1">
                       <p className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
-                        Kỹ năng khớp ({explanation.matchedSkills.length})
+                        {t("matchedSkillsTitle", {
+                          count: explanation.matchedSkills.length,
+                        })}
                       </p>
                       <div className="flex flex-wrap gap-1.5">
                         {explanation.matchedSkills.map((skill) => (
@@ -217,7 +207,9 @@ export function RecommendationExplanationDialog({
                   {explanation.missingSkills && explanation.missingSkills.length > 0 && (
                     <div className="space-y-1">
                       <p className="text-[11px] font-semibold text-amber-700 dark:text-amber-300">
-                        Kỹ năng còn thiếu ({explanation.missingSkills.length})
+                        {t("missingSkillsTitle", {
+                          count: explanation.missingSkills.length,
+                        })}
                       </p>
                       <div className="flex flex-wrap gap-1.5">
                         {explanation.missingSkills.map((skill) => (
@@ -237,7 +229,7 @@ export function RecommendationExplanationDialog({
               {explanation.actionableTip && (
                 <div className="rounded-2xl border border-[#0069D3]/25 bg-[#D0E1F8]/20 dark:bg-[#0069D3]/10 p-3.5 text-xs leading-relaxed">
                   <p className="font-semibold text-[#0069D3] dark:text-blue-300 mb-0.5">
-                    {isCandidateMode ? "Gợi ý khi phỏng vấn / mời ứng viên" : "Gợi ý để tăng tỷ lệ trúng Proposal"}
+                    {isCandidateMode ? t("tipForClient") : t("tipForFreelancer")}
                   </p>
                   <p className="text-foreground">{explanation.actionableTip}</p>
                 </div>

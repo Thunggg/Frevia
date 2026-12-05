@@ -47,15 +47,18 @@ type ExplanationModalState = {
 
 const MAX_VISIBLE_SKILLS = 5;
 
-function formatRelativeUpdatedAt(iso: string | null | undefined): string {
+function formatRelativeUpdatedAt(
+  iso: string | null | undefined,
+  t: ReturnType<typeof useTranslations<"recommendation">>,
+): string {
   if (!iso) return "";
   const diffMs = Math.max(0, Date.now() - new Date(iso).getTime());
   const mins = Math.floor(diffMs / 60_000);
-  if (mins < 1) return "Cập nhật vừa xong";
-  if (mins < 60) return `Cập nhật ${mins} phút trước`;
+  if (mins < 1) return t("updatedJustNow");
+  if (mins < 60) return t("updatedMinutesAgo", { count: mins });
   const hours = Math.floor(mins / 60);
-  if (hours < 24) return `Cập nhật ${hours} giờ trước`;
-  return `Cập nhật ${Math.floor(hours / 24)} ngày trước`;
+  if (hours < 24) return t("updatedHoursAgo", { count: hours });
+  return t("updatedDaysAgo", { count: Math.floor(hours / 24) });
 }
 
 function RecommendedFreelancersSkeleton() {
@@ -185,18 +188,18 @@ export function RecommendedFreelancersSection({
       }
       if (isFallback) {
         const msg =
-          res.data?.notice ||
-          "Dịch vụ AI Matching hiện không khả dụng. Đang giữ nguyên danh sách ứng viên cũ.";
+          res.data?.notice === "AI_FEATURE_DISABLED"
+            ? t("refreshMaintenance")
+            : t("refreshUnavailable");
         setRefreshError(msg);
         toastError({ message: msg });
       } else {
         setRefreshError(null);
         setRefreshCompletedToken((n) => n + 1);
-        toastSuccess({ message: t("refreshRecommendations") });
+        toastSuccess({ message: t("refreshCandidatesSuccess") });
       }
     } catch {
-      const msg =
-        "Không thể quét lại ứng viên lúc này. Đang giữ nguyên danh sách cũ.";
+      const msg = t("refreshCandidatesFailed");
       setRefreshError(msg);
       toastError({ message: msg });
     } finally {
@@ -216,17 +219,16 @@ export function RecommendedFreelancersSection({
       const status = (err as { status?: number })?.status;
       if (status === 429) {
         setIsRefreshingCandidates(false);
-        toastError({
-          message: "Vui lòng chờ 30 giây trước khi quét lại ứng viên.",
-        });
+        toastError({ message: t("refreshCooldown") });
         return;
       }
       if (status !== 403 && status !== 404) {
+        const code = (err as { code?: string; response?: { code?: string } })?.code ??
+          (err as { response?: { code?: string } })?.response?.code;
         const msg =
-          (err as { message?: string })?.message &&
-          !(err as { message?: string }).message?.includes("unreachable")
-            ? (err as { message?: string }).message!
-            : "Dịch vụ AI Matching hiện chưa bật hoặc không khả dụng. Đang giữ nguyên dữ liệu cũ.";
+          code === "AI_FEATURE_DISABLED"
+            ? t("refreshMaintenance")
+            : t("refreshUnavailable");
         setRefreshError(msg);
         setIsRefreshingCandidates(false);
         toastError({ message: msg });
@@ -241,9 +243,9 @@ export function RecommendedFreelancersSection({
     try {
       await recommendationApiRequest.dismiss("cv", profileId, "not_relevant");
       setDismissedIds((prev) => [...prev, profileId]);
-      toastSuccess({ message: "Đã ẩn ứng viên khỏi danh sách gợi ý." });
+      toastSuccess({ message: t("dismissCandidateSuccess") });
     } catch {
-      toastError({ message: "Không thể ẩn ứng viên lúc này." });
+      toastError({ message: t("dismissCandidateFailed") });
     } finally {
       setDismissingId(null);
     }
@@ -301,7 +303,7 @@ export function RecommendedFreelancersSection({
         <div className="flex items-center gap-2 self-start sm:self-auto">
           {updatedAt && (
             <span className="text-[11px] text-muted-foreground">
-              {formatRelativeUpdatedAt(updatedAt)}
+              {formatRelativeUpdatedAt(updatedAt, t)}
             </span>
           )}
           <Button
@@ -543,7 +545,7 @@ export function RecommendedFreelancersSection({
                     onClick={() => void handleDismissCandidate(candidate.profileId)}
                     className="h-8 rounded-lg px-2 text-[11px] text-muted-foreground hover:text-foreground cursor-pointer"
                   >
-                    {dismissingId === candidate.profileId ? "..." : "Ẩn"}
+                    {dismissingId === candidate.profileId ? "..." : t("hideCandidate")}
                   </Button>
                 </div>
               </div>
