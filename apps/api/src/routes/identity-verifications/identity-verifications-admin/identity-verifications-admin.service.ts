@@ -20,17 +20,42 @@ export class IdentityVerificationsAdminService {
   ) {}
 
   private presentFileUrl<
-    T extends { id: number; fileUrl: string; backFileUrl?: string | null },
+    T extends {
+      id: number;
+      fileUrl: string;
+      backFileUrl?: string | null;
+      aiSelfieSummary?: unknown;
+    },
   >(document: T) {
-    if (!document.fileUrl.startsWith('local://')) return document;
+    const selfieSummary =
+      document.aiSelfieSummary &&
+      typeof document.aiSelfieSummary === 'object' &&
+      !Array.isArray(document.aiSelfieSummary)
+        ? (document.aiSelfieSummary as Record<string, unknown>)
+        : null;
+    const rawSelfieUrl =
+      typeof selfieSummary?.fileUrl === 'string'
+        ? selfieSummary.fileUrl
+        : null;
+    const presentedSelfieSummary =
+      selfieSummary && rawSelfieUrl?.startsWith('local://')
+        ? {
+            ...selfieSummary,
+            fileUrl: `/api/backend/admin/identity-verifications/${document.id}/file?side=selfie`,
+          }
+        : document.aiSelfieSummary;
+
     return {
       ...document,
-      fileUrl: `/api/backend/admin/identity-verifications/${document.id}/file`,
+      fileUrl: document.fileUrl.startsWith('local://')
+        ? `/api/backend/admin/identity-verifications/${document.id}/file`
+        : document.fileUrl,
       backFileUrl:
         typeof document.backFileUrl === 'string' &&
         document.backFileUrl.startsWith('local://')
           ? `/api/backend/admin/identity-verifications/${document.id}/file?side=back`
           : (document.backFileUrl ?? null),
+      aiSelfieSummary: presentedSelfieSummary,
     };
   }
 
@@ -93,10 +118,26 @@ export class IdentityVerificationsAdminService {
     return this.presentFileUrl(reviewed);
   }
 
-  async getLocalFile(id: number, side: 'front' | 'back' = 'front') {
+  async getLocalFile(
+    id: number,
+    side: 'front' | 'back' | 'selfie' = 'front',
+  ) {
     const document = await this.repository.findDocumentRaw(id);
     if (!document) throw IdentityVerificationNotFoundException();
-    const source = side === 'back' ? document.backFileUrl : document.fileUrl;
+    const selfieSummary =
+      document.aiSelfieSummary &&
+      typeof document.aiSelfieSummary === 'object' &&
+      !Array.isArray(document.aiSelfieSummary)
+        ? (document.aiSelfieSummary as Record<string, unknown>)
+        : null;
+    const source =
+      side === 'back'
+        ? document.backFileUrl
+        : side === 'selfie'
+          ? (typeof selfieSummary?.fileUrl === 'string'
+              ? selfieSummary.fileUrl
+              : null)
+          : document.fileUrl;
     if (!source?.startsWith('local://')) {
       throw IdentityVerificationFileInvalidException();
     }

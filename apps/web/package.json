@@ -15,6 +15,10 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^5.4.0",
+    "@innovatrics/dot-auto-capture-ui": "^8.4.0",
+    "@innovatrics/dot-face-auto-capture": "^8.4.0",
+    "@innovatrics/dot-multi-range-liveness": "^8.4.0",
+    "@mediapipe/tasks-vision": "0.10.14",
     "@repo/ui": "workspace:*",
     "@shared/types": "workspace:*",
     "@stripe/react-stripe-js": "^6.12.0",

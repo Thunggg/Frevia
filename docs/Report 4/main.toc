@@ -242,71 +242,71 @@
 \contentsline {subsubsection}{\numberline {3.35.1}UC-46.01 -- Moderate Content by AI}{345}{subsubsection.576}%
 \contentsline {subsection}{\numberline {3.36}AI Face Scan \& Identity Extraction with Duplicate Check}{346}{subsection.579}%
 \contentsline {subsubsection}{\numberline {3.36.1}UC-47.01 -- Scan Face and Detect Duplicate Identity}{346}{subsubsection.580}%
-\contentsline {subsection}{\numberline {3.37}Review Management}{347}{subsection.583}%
-\contentsline {subsubsection}{\numberline {3.37.1}Class Diagram}{348}{subsubsection.584}%
-\contentsline {subsubsection}{\numberline {3.37.2}UC-41.01 -- View Reviews List}{349}{subsubsection.586}%
-\contentsline {subsubsection}{\numberline {3.37.3}UC-41.02 -- View Review Details}{350}{subsubsection.588}%
-\contentsline {subsubsection}{\numberline {3.37.4}UC-41.03 -- Write Review}{351}{subsubsection.590}%
-\contentsline {subsubsection}{\numberline {3.37.5}UC-41.04 -- Update Review}{352}{subsubsection.592}%
-\contentsline {subsubsection}{\numberline {3.37.6}UC-41.05 -- Delete Review}{353}{subsubsection.594}%
-\contentsline {subsection}{\numberline {3.38}Review Response Management}{353}{subsection.596}%
-\contentsline {subsubsection}{\numberline {3.38.1}Class Diagram}{354}{subsubsection.597}%
-\contentsline {subsubsection}{\numberline {3.38.2}UC-42.01 -- Respond to Review}{355}{subsubsection.599}%
-\contentsline {subsubsection}{\numberline {3.38.3}UC-42.02 -- Update Review Response}{356}{subsubsection.601}%
-\contentsline {subsubsection}{\numberline {3.38.4}UC-42.03 -- Delete Review Response}{357}{subsubsection.603}%
-\contentsline {subsection}{\numberline {3.39}Account Profile Management}{357}{subsection.605}%
-\contentsline {subsubsection}{\numberline {3.39.1}Class Diagram}{358}{subsubsection.606}%
-\contentsline {subsubsection}{\numberline {3.39.2}UC-43.01 -- View Profile}{358}{subsubsection.608}%
-\contentsline {subsubsection}{\numberline {3.39.3}UC-43.02 -- Update Profile}{359}{subsubsection.610}%
-\contentsline {subsubsection}{\numberline {3.39.4}UC-43.03 -- Change Password}{360}{subsubsection.612}%
-\contentsline {subsubsection}{\numberline {3.39.5}UC-43.04 -- Upload Avatar}{361}{subsubsection.614}%
-\contentsline {subsection}{\numberline {3.40}Payment Management}{361}{subsection.616}%
-\contentsline {subsubsection}{\numberline {3.40.1}UC-45.01 -- Connect Stripe Account}{362}{subsubsection.617}%
-\contentsline {subsubsection}{\numberline {3.40.2}UC-45.02 -- Check Stripe Connect Status}{364}{subsubsection.620}%
-\contentsline {subsubsection}{\numberline {3.40.3}UC-45.03 -- View Saved Payment Methods}{366}{subsubsection.623}%
-\contentsline {subsubsection}{\numberline {3.40.4}UC-45.04 -- Set Default Payment Method}{367}{subsubsection.626}%
-\contentsline {subsubsection}{\numberline {3.40.5}UC-45.05 -- Remove Saved Payment Method}{369}{subsubsection.629}%
-\contentsline {subsubsection}{\numberline {3.40.6}UC-45.06 -- Create Contract Hold Deposit Intent}{371}{subsubsection.632}%
-\contentsline {subsubsection}{\numberline {3.40.7}UC-45.07 -- Fund Milestone via Stripe Checkout}{373}{subsubsection.635}%
-\contentsline {subsubsection}{\numberline {3.40.8}UC-45.08 -- Fund Milestone with Saved Card}{375}{subsubsection.638}%
-\contentsline {subsubsection}{\numberline {3.40.9}UC-45.09 -- Release Milestone Escrow Payment}{377}{subsubsection.641}%
-\contentsline {subsubsection}{\numberline {3.40.10}UC-45.10 -- View Payment Transactions History}{379}{subsubsection.644}%
-\contentsline {subsection}{\numberline {3.41}Banner Management}{380}{subsection.647}%
-\contentsline {subsubsection}{\numberline {3.41.1}UC-39.01 -- View Banners List}{380}{subsubsection.648}%
-\contentsline {subsubsection}{\numberline {3.41.2}UC-39.02 -- View Banner Details}{382}{subsubsection.651}%
-\contentsline {subsubsection}{\numberline {3.41.3}UC-39.03 -- Create Banner}{384}{subsubsection.654}%
-\contentsline {subsubsection}{\numberline {3.41.4}UC-39.04 -- Update Banner}{386}{subsubsection.657}%
-\contentsline {subsubsection}{\numberline {3.41.5}UC-39.05 -- Delete Banner}{388}{subsubsection.660}%
-\contentsline {subsection}{\numberline {3.42}Skill Management}{389}{subsection.663}%
-\contentsline {subsubsection}{\numberline {3.42.1}UC-40.01 -- View Skills List}{390}{subsubsection.664}%
-\contentsline {subsubsection}{\numberline {3.42.2}UC-40.02 -- View Skill Details}{392}{subsubsection.667}%
-\contentsline {subsubsection}{\numberline {3.42.3}UC-40.03 -- Create Skill}{394}{subsubsection.670}%
-\contentsline {subsubsection}{\numberline {3.42.4}UC-40.04 -- Update Skill}{396}{subsubsection.673}%
-\contentsline {subsubsection}{\numberline {3.42.5}UC-40.05 -- Delete Skill}{398}{subsubsection.676}%
-\contentsline {subsubsection}{\numberline {3.42.6}UC-40.06 -- Restore Skill}{400}{subsubsection.679}%
-\contentsline {subsection}{\numberline {3.43}Profile Update Review}{401}{subsection.682}%
-\contentsline {subsubsection}{\numberline {3.43.1}Class Diagram}{402}{subsubsection.683}%
-\contentsline {subsubsection}{\numberline {3.43.2}UC-49.01 -- View Pending Profile Update Requests List}{402}{subsubsection.685}%
-\contentsline {subsubsection}{\numberline {3.43.3}UC-49.02 -- View Profile Update Request Details}{403}{subsubsection.687}%
-\contentsline {subsubsection}{\numberline {3.43.4}UC-49.03 -- Approve Profile Update Request}{404}{subsubsection.689}%
-\contentsline {subsubsection}{\numberline {3.43.5}UC-49.04 -- Reject Profile Update Request}{405}{subsubsection.691}%
-\contentsline {subsubsection}{\numberline {3.43.6}UC-49.05 -- View Profile Update Request History}{406}{subsubsection.693}%
-\contentsline {subsection}{\numberline {3.44}Expert Profile Update}{406}{subsection.695}%
-\contentsline {subsubsection}{\numberline {3.44.1}Class Diagram}{407}{subsubsection.696}%
-\contentsline {subsubsection}{\numberline {3.44.2}UC-49.06 -- Update Profile Expert}{408}{subsubsection.698}%
-\contentsline {subsection}{\numberline {3.45}Freelancer CV Management}{408}{subsection.700}%
-\contentsline {subsubsection}{\numberline {3.45.1}Class Diagram}{409}{subsubsection.701}%
-\contentsline {subsubsection}{\numberline {3.45.2}UC-07.03 -- Upload CV}{410}{subsubsection.703}%
-\contentsline {subsubsection}{\numberline {3.45.3}UC-07.04 -- View CV}{411}{subsubsection.705}%
-\contentsline {subsubsection}{\numberline {3.45.4}UC-07.05 -- Replace CV}{412}{subsubsection.707}%
-\contentsline {subsubsection}{\numberline {3.45.5}UC-07.06 -- Delete CV}{413}{subsubsection.709}%
-\contentsline {subsection}{\numberline {3.46}Expert Profile Management}{413}{subsection.711}%
-\contentsline {subsubsection}{\numberline {3.46.1}UC-30.09 -- Update Expert Profile}{414}{subsubsection.712}%
-\contentsline {subsection}{\numberline {3.47}Job Category Management}{415}{subsection.715}%
-\contentsline {subsubsection}{\numberline {3.47.1}UC-48.01 -- View Job Categories List}{416}{subsubsection.716}%
-\contentsline {subsubsection}{\numberline {3.47.2}UC-48.02 -- View Job Category Details}{417}{subsubsection.719}%
-\contentsline {subsubsection}{\numberline {3.47.3}UC-48.03 -- Create Job Category}{418}{subsubsection.722}%
-\contentsline {subsubsection}{\numberline {3.47.4}UC-48.04 -- Update Job Category}{420}{subsubsection.725}%
-\contentsline {subsubsection}{\numberline {3.47.5}UC-48.05 -- Delete Job Category}{422}{subsubsection.728}%
-\contentsline {subsubsection}{\numberline {3.47.6}UC-48.06 -- Restore Job Category}{424}{subsubsection.731}%
-\contentsline {section}{\numberline {4.}Reference}{426}{section.734}%
+\contentsline {subsection}{\numberline {3.37}Review Management}{348}{subsection.588}%
+\contentsline {subsubsection}{\numberline {3.37.1}Class Diagram}{349}{subsubsection.589}%
+\contentsline {subsubsection}{\numberline {3.37.2}UC-41.01 -- View Reviews List}{350}{subsubsection.591}%
+\contentsline {subsubsection}{\numberline {3.37.3}UC-41.02 -- View Review Details}{351}{subsubsection.593}%
+\contentsline {subsubsection}{\numberline {3.37.4}UC-41.03 -- Write Review}{352}{subsubsection.595}%
+\contentsline {subsubsection}{\numberline {3.37.5}UC-41.04 -- Update Review}{353}{subsubsection.597}%
+\contentsline {subsubsection}{\numberline {3.37.6}UC-41.05 -- Delete Review}{354}{subsubsection.599}%
+\contentsline {subsection}{\numberline {3.38}Review Response Management}{354}{subsection.601}%
+\contentsline {subsubsection}{\numberline {3.38.1}Class Diagram}{355}{subsubsection.602}%
+\contentsline {subsubsection}{\numberline {3.38.2}UC-42.01 -- Respond to Review}{356}{subsubsection.604}%
+\contentsline {subsubsection}{\numberline {3.38.3}UC-42.02 -- Update Review Response}{357}{subsubsection.606}%
+\contentsline {subsubsection}{\numberline {3.38.4}UC-42.03 -- Delete Review Response}{358}{subsubsection.608}%
+\contentsline {subsection}{\numberline {3.39}Account Profile Management}{358}{subsection.610}%
+\contentsline {subsubsection}{\numberline {3.39.1}Class Diagram}{359}{subsubsection.611}%
+\contentsline {subsubsection}{\numberline {3.39.2}UC-43.01 -- View Profile}{359}{subsubsection.613}%
+\contentsline {subsubsection}{\numberline {3.39.3}UC-43.02 -- Update Profile}{360}{subsubsection.615}%
+\contentsline {subsubsection}{\numberline {3.39.4}UC-43.03 -- Change Password}{361}{subsubsection.617}%
+\contentsline {subsubsection}{\numberline {3.39.5}UC-43.04 -- Upload Avatar}{362}{subsubsection.619}%
+\contentsline {subsection}{\numberline {3.40}Payment Management}{362}{subsection.621}%
+\contentsline {subsubsection}{\numberline {3.40.1}UC-45.01 -- Connect Stripe Account}{363}{subsubsection.622}%
+\contentsline {subsubsection}{\numberline {3.40.2}UC-45.02 -- Check Stripe Connect Status}{365}{subsubsection.625}%
+\contentsline {subsubsection}{\numberline {3.40.3}UC-45.03 -- View Saved Payment Methods}{367}{subsubsection.628}%
+\contentsline {subsubsection}{\numberline {3.40.4}UC-45.04 -- Set Default Payment Method}{368}{subsubsection.631}%
+\contentsline {subsubsection}{\numberline {3.40.5}UC-45.05 -- Remove Saved Payment Method}{370}{subsubsection.634}%
+\contentsline {subsubsection}{\numberline {3.40.6}UC-45.06 -- Create Contract Hold Deposit Intent}{372}{subsubsection.637}%
+\contentsline {subsubsection}{\numberline {3.40.7}UC-45.07 -- Fund Milestone via Stripe Checkout}{374}{subsubsection.640}%
+\contentsline {subsubsection}{\numberline {3.40.8}UC-45.08 -- Fund Milestone with Saved Card}{376}{subsubsection.643}%
+\contentsline {subsubsection}{\numberline {3.40.9}UC-45.09 -- Release Milestone Escrow Payment}{378}{subsubsection.646}%
+\contentsline {subsubsection}{\numberline {3.40.10}UC-45.10 -- View Payment Transactions History}{380}{subsubsection.649}%
+\contentsline {subsection}{\numberline {3.41}Banner Management}{381}{subsection.652}%
+\contentsline {subsubsection}{\numberline {3.41.1}UC-39.01 -- View Banners List}{381}{subsubsection.653}%
+\contentsline {subsubsection}{\numberline {3.41.2}UC-39.02 -- View Banner Details}{383}{subsubsection.656}%
+\contentsline {subsubsection}{\numberline {3.41.3}UC-39.03 -- Create Banner}{385}{subsubsection.659}%
+\contentsline {subsubsection}{\numberline {3.41.4}UC-39.04 -- Update Banner}{387}{subsubsection.662}%
+\contentsline {subsubsection}{\numberline {3.41.5}UC-39.05 -- Delete Banner}{389}{subsubsection.665}%
+\contentsline {subsection}{\numberline {3.42}Skill Management}{390}{subsection.668}%
+\contentsline {subsubsection}{\numberline {3.42.1}UC-40.01 -- View Skills List}{391}{subsubsection.669}%
+\contentsline {subsubsection}{\numberline {3.42.2}UC-40.02 -- View Skill Details}{393}{subsubsection.672}%
+\contentsline {subsubsection}{\numberline {3.42.3}UC-40.03 -- Create Skill}{395}{subsubsection.675}%
+\contentsline {subsubsection}{\numberline {3.42.4}UC-40.04 -- Update Skill}{397}{subsubsection.678}%
+\contentsline {subsubsection}{\numberline {3.42.5}UC-40.05 -- Delete Skill}{399}{subsubsection.681}%
+\contentsline {subsubsection}{\numberline {3.42.6}UC-40.06 -- Restore Skill}{401}{subsubsection.684}%
+\contentsline {subsection}{\numberline {3.43}Profile Update Review}{402}{subsection.687}%
+\contentsline {subsubsection}{\numberline {3.43.1}Class Diagram}{403}{subsubsection.688}%
+\contentsline {subsubsection}{\numberline {3.43.2}UC-49.01 -- View Pending Profile Update Requests List}{403}{subsubsection.690}%
+\contentsline {subsubsection}{\numberline {3.43.3}UC-49.02 -- View Profile Update Request Details}{404}{subsubsection.692}%
+\contentsline {subsubsection}{\numberline {3.43.4}UC-49.03 -- Approve Profile Update Request}{405}{subsubsection.694}%
+\contentsline {subsubsection}{\numberline {3.43.5}UC-49.04 -- Reject Profile Update Request}{406}{subsubsection.696}%
+\contentsline {subsubsection}{\numberline {3.43.6}UC-49.05 -- View Profile Update Request History}{407}{subsubsection.698}%
+\contentsline {subsection}{\numberline {3.44}Expert Profile Update}{407}{subsection.700}%
+\contentsline {subsubsection}{\numberline {3.44.1}Class Diagram}{408}{subsubsection.701}%
+\contentsline {subsubsection}{\numberline {3.44.2}UC-49.06 -- Update Profile Expert}{409}{subsubsection.703}%
+\contentsline {subsection}{\numberline {3.45}Freelancer CV Management}{409}{subsection.705}%
+\contentsline {subsubsection}{\numberline {3.45.1}Class Diagram}{410}{subsubsection.706}%
+\contentsline {subsubsection}{\numberline {3.45.2}UC-07.03 -- Upload CV}{411}{subsubsection.708}%
+\contentsline {subsubsection}{\numberline {3.45.3}UC-07.04 -- View CV}{412}{subsubsection.710}%
+\contentsline {subsubsection}{\numberline {3.45.4}UC-07.05 -- Replace CV}{413}{subsubsection.712}%
+\contentsline {subsubsection}{\numberline {3.45.5}UC-07.06 -- Delete CV}{414}{subsubsection.714}%
+\contentsline {subsection}{\numberline {3.46}Expert Profile Management}{414}{subsection.716}%
+\contentsline {subsubsection}{\numberline {3.46.1}UC-30.09 -- Update Expert Profile}{415}{subsubsection.717}%
+\contentsline {subsection}{\numberline {3.47}Job Category Management}{416}{subsection.720}%
+\contentsline {subsubsection}{\numberline {3.47.1}UC-48.01 -- View Job Categories List}{417}{subsubsection.721}%
+\contentsline {subsubsection}{\numberline {3.47.2}UC-48.02 -- View Job Category Details}{418}{subsubsection.724}%
+\contentsline {subsubsection}{\numberline {3.47.3}UC-48.03 -- Create Job Category}{419}{subsubsection.727}%
+\contentsline {subsubsection}{\numberline {3.47.4}UC-48.04 -- Update Job Category}{421}{subsubsection.730}%
+\contentsline {subsubsection}{\numberline {3.47.5}UC-48.05 -- Delete Job Category}{423}{subsubsection.733}%
+\contentsline {subsubsection}{\numberline {3.47.6}UC-48.06 -- Restore Job Category}{425}{subsubsection.736}%
+\contentsline {section}{\numberline {4.}Reference}{427}{section.739}%

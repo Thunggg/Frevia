@@ -72,7 +72,7 @@ const getMeInternal = cache(async (): Promise<GetMeResType | null> => {
         (error instanceof Error &&
           ["AbortError", "TimeoutError"].includes(error.name))
       ) {
-        console.error("Unable to read the current user: backend unavailable.");
+        console.warn("Unable to read the current user: backend unavailable.");
         return null;
       }
       throw error;

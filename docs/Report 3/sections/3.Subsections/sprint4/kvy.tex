@@ -20,11 +20,11 @@
 \Needspace{12\baselineskip}
 \subsubsection{Moderate Content by AI}
 
-\functionfield{Function Trigger} A logged-in Client or Freelancer opens a forum category, clicks \textbf{New Post}, fills in the title and content of the post and presses the \textbf{Post} button in the create-post dialog.
+\functionfield{Function Trigger} A logged-in Client or Freelancer clicks \textbf{+ Create new talk} on the Talks page (\texttt{/forum}) or \textbf{+ New Post} inside a category, fills in the category (when on Talks), title and rich-text content, and presses \textbf{Post}.
 
-\functionfield{Function Description} This function automatically scores the content of a forum post with an AI moderation service when the post is submitted. The title and content are sent to \texttt{AIModerationService} (via \texttt{AI\_MODERATION\_URL}/moderate), which returns a score, detected categories, and a moderation verdict (\texttt{BLOCK} mapped to \texttt{REJECTED}, \texttt{REVIEW} to \texttt{PENDING}, and \texttt{ALLOW} to \texttt{APPROVED}). Regardless of the verdict, the post is persisted in PostgreSQL with its moderation status: \texttt{REJECTED} posts stay hidden from public listings and appear in the administrator trash (with HTTP 201 returned and an error toast shown in the create dialog); \texttt{PENDING} posts wait in the moderation queue; and \texttt{APPROVED} posts become publicly visible immediately. When the \revtext{AI moderation service} is unavailable, the backend defaults to \texttt{APPROVED} so posting is not blocked.
+\functionfield{Function Description} This function automatically scores the content of a forum post with an AI moderation service when the post is submitted. The title and content are sent to \texttt{AIModerationService} (via \texttt{AI\_MODERATION\_URL}/moderate), which returns a score, detected categories, and a moderation verdict (\texttt{BLOCK} mapped to \texttt{REJECTED}, \texttt{REVIEW} to \texttt{PENDING}, and \texttt{ALLOW} to \texttt{APPROVED}). While scanning is in progress, the dialog displays the \texttt{AiModerationScanBox} and \texttt{AiModerationScanningBanner} status indicator. Regardless of the verdict, the post is persisted in PostgreSQL with its moderation status: \texttt{REJECTED} posts stay hidden from public listings and appear in the administrator trash (with HTTP 201 returned and an inline moderation alert shown in the dialog); \texttt{PENDING} posts wait in the moderation queue; and \texttt{APPROVED} posts become publicly visible immediately. When the \revtext{AI moderation service} is unavailable, the backend defaults to \texttt{APPROVED} so posting is not blocked.
 
-\screenfield[0.92]{image/screenshot/sprint4/kvy/CreatePostDialog.png}{Create post dialog with title and rich-text content}
+\screenfield[0.92]{image/screenshot/sprint4/kvy/CreatePostDialog.png}{Create new talk dialog with category selector, title, and rich-text content}
 \screenfield[0.92]{image/screenshot/sprint4/kvy/AdminModeration.png}{Administrator moderation queue for posts that need manual review}
 \screenfield[0.92]{image/screenshot/sprint4/kvy/AdminTrash.png}{Trash list with posts rejected during moderation}
 
@@ -102,7 +102,7 @@
 \functionfield{Function Description} This function uses an AI service (\texttt{id-verification} with RapidOCR, UltraFace/ArcFace ONNX, and MediaPipe) to verify the face from the uploaded images, extract OCR text and document number (\texttt{document\_number}), check liveness, and store the verification document in PostgreSQL. When an extracted document number matches an already-approved record of another user, the submission is recorded with status \texttt{REJECTED} and linked via \texttt{duplicateOfId}; otherwise, an AI \texttt{VERIFIED} outcome is saved as \texttt{PENDING} for administrator review, and an AI \texttt{REJECTED} or \texttt{RETRY} outcome is saved as \texttt{REJECTED}. Users can follow the request status from the Identity tab, and administrators review pending submissions from the identity verification console.
 
 \screenfield[0.92]{image/screenshot/sprint4/kvy/IdentityVerificationTab.png}{Freelancer profile with the identity verification tab}
-\screenfield[0.92]{image/screenshot/sprint4/kvy/IdentityLivenessCheck.png}{Liveness challenge while scanning the face}
+\screenfield[0.92]{image/screenshot/sprint4/kvy/IdentityLivenessCheck.png}{Oval face-scan liveness guidance while verifying identity}
 \screenfield[0.92]{image/screenshot/sprint4/kvy/AdminIdentityVerifications.png}{Administrator screen for reviewing identity verification requests}
 
 \functionfield{Function Details}
@@ -118,7 +118,7 @@
         \begin{itemize}[leftmargin=2.2em,topsep=2pt,itemsep=3pt,parsep=0pt,label=$\circ$]
             \item \textbf{Open the Identity Tab}: The user opens their profile settings and selects the \textbf{Identity} tab, which shows the current verification status and the upload form.
             \item \textbf{Upload the Documents}: The user selects the document type and uploads the front image of the document, and optionally the back image.
-            \item \textbf{Capture the Selfie and Liveness}: The user takes a selfie and completes the liveness challenge, which captures the frames used for the face scan.
+            \item \textbf{Capture the Selfie and Liveness}: The user starts the camera and follows the on-screen oval face-scan guidance (e.g., \textit{Look straight}, \textit{Turn left}, \textit{Turn right} with progress feedback) to capture the liveness frames.
             \item \textbf{Submit the Request}: The user presses the submit button. The frontend sends the document type, the images and the liveness frames to \texttt{POST /api/identity-verifications/ai-check}.
             \item \textbf{Validate the Files}: The backend checks that the required images are present, match JPEG/PNG/WebP formats, and do not exceed 10 MB.
             \item \textbf{Scan the Face and Extract Document Number}: The backend calls the AI identity service, which runs RapidOCR to extract raw text and \texttt{document\_number}, compares the card photo and selfie with UltraFace/ArcFace, and verifies liveness poses with MediaPipe.
