@@ -264,27 +264,27 @@ export function MatchingProgressBar({
 
   return (
     <div
-      className={`mb-3 rounded-xl border p-3 shadow-xs space-y-2 ${
+      className={`mb-3 rounded-lg border px-3.5 py-2.5 space-y-2 ${
         status === "FAILED"
-          ? "border-amber-500/40 bg-amber-500/10"
-          : "border-primary/25 bg-card"
+          ? "border-amber-500/30 bg-amber-500/5"
+          : "border-border bg-card"
       }`}
     >
       <div className="flex items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-2 min-w-0">
           {status === "READY" ? (
-            <CheckCircle2 className="size-4 text-emerald-600 shrink-0" />
+            <CheckCircle2 className="size-3.5 text-emerald-600 shrink-0" />
           ) : status === "FAILED" ? (
-            <AlertTriangle className="size-4 text-amber-600 dark:text-amber-400 shrink-0" />
+            <AlertTriangle className="size-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
           ) : (
-            <Loader2 className="size-4 animate-spin text-primary shrink-0" />
+            <Loader2 className="size-3.5 animate-spin text-foreground shrink-0" />
           )}
           <span className="font-medium text-foreground truncate">{stepText}</span>
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
           {status !== "FAILED" && (
-            <span className="tabular-nums font-bold text-primary">
+            <span className="tabular-nums font-medium text-muted-foreground">
               {Math.min(100, Math.max(0, Math.round(pct)))}%
             </span>
           )}
@@ -328,10 +328,10 @@ export function MatchingProgressBar({
       </div>
 
       {status !== "FAILED" && (
-        <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
+        <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
           <div
             className={`h-full transition-all duration-300 ease-out ${
-              status === "READY" ? "bg-emerald-600" : "bg-primary"
+              status === "READY" ? "bg-emerald-600" : "bg-foreground/80"
             }`}
             style={{ width: `${Math.min(100, Math.max(5, pct))}%` }}
           />

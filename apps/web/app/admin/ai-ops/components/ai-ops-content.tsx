@@ -9,14 +9,15 @@ import {
 } from "@/apiRequests/recommendation";
 import { useActionPermission } from "@/hooks/use-action-permission";
 import { Button } from "@repo/ui/components/shadcn/button";
+import { Input } from "@repo/ui/components/shadcn/input";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@repo/ui/components/shadcn/card";
-import { Badge } from "@repo/ui/components/shadcn/badge";
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@repo/ui/components/shadcn/table";
 import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
 import {
   AlertTriangle,
@@ -26,7 +27,6 @@ import {
   Play,
   Power,
   RefreshCw,
-  Sparkles,
   Trash2,
 } from "lucide-react";
 
@@ -199,14 +199,14 @@ export function AiOpsContent() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className="space-y-6 font-sans">
+      {/* Header */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <div className="flex items-center gap-2">
-            <Sparkles className="size-6 text-primary" />
-            <h1 className="text-3xl font-bold tracking-tight">{t("title")}</h1>
-          </div>
-          <p className="text-muted-foreground mt-1">{t("subtitle")}</p>
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+            {t("title")}
+          </h1>
+          <p className="text-sm text-muted-foreground mt-1">{t("subtitle")}</p>
         </div>
 
         <Button
@@ -214,249 +214,295 @@ export function AiOpsContent() {
           size="sm"
           disabled={loading}
           onClick={() => void refreshActiveTab()}
-          className="gap-1.5 self-start sm:self-auto"
+          className="h-8 gap-1.5 text-xs self-start sm:self-auto"
         >
-          <RefreshCw className={`size-4 ${loading ? "animate-spin" : ""}`} />
+          <RefreshCw className={`size-3.5 ${loading ? "animate-spin" : ""}`} />
           {t("refresh")}
         </Button>
       </div>
 
+      {/* Offline notice */}
       {aiOffline && (
-        <div className="rounded-xl border border-destructive/40 bg-destructive/10 p-4 flex items-start gap-3 text-sm text-destructive">
-          <AlertTriangle className="size-5 shrink-0 mt-0.5" />
-          <div className="space-y-1">
-            <p className="font-semibold">{t("offlineTitle")}</p>
-            <p className="text-xs opacity-90">
+        <div className="rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 flex items-start gap-3 text-sm text-destructive">
+          <AlertTriangle className="size-4 shrink-0 mt-0.5" />
+          <div className="space-y-0.5">
+            <p className="font-medium text-xs sm:text-sm">{t("offlineTitle")}</p>
+            <p className="text-xs text-destructive/80">
               {offlineMessage || t("offlineDesc")}
             </p>
           </div>
         </div>
       )}
 
-      {/* Tabs */}
-      <div className="flex flex-wrap gap-2 border-b pb-3">
-        <Button
-          variant={activeTab === "queue" ? "default" : "outline"}
-          size="sm"
+      {/* Minimalist Underline Tabs */}
+      <div className="flex items-center gap-6 border-b border-border">
+        <button
+          type="button"
           onClick={() => setActiveTab("queue")}
-          className="gap-1.5"
+          className={`inline-flex items-center gap-1.5 pb-2.5 text-sm font-medium border-b-2 transition-colors cursor-pointer ${
+            activeTab === "queue"
+              ? "border-foreground text-foreground font-semibold"
+              : "border-transparent text-muted-foreground hover:text-foreground"
+          }`}
         >
-          <Database className="size-4" />
+          <Database className="size-3.5" />
           {t("tabQueue")}
-        </Button>
-        <Button
-          variant={activeTab === "flags" ? "default" : "outline"}
-          size="sm"
+        </button>
+        <button
+          type="button"
           onClick={() => setActiveTab("flags")}
-          className="gap-1.5"
+          className={`inline-flex items-center gap-1.5 pb-2.5 text-sm font-medium border-b-2 transition-colors cursor-pointer ${
+            activeTab === "flags"
+              ? "border-foreground text-foreground font-semibold"
+              : "border-transparent text-muted-foreground hover:text-foreground"
+          }`}
         >
-          <Power className="size-4" />
+          <Power className="size-3.5" />
           {t("tabFlags")}
-        </Button>
+        </button>
       </div>
 
       {/* TAB 1: Indexing & Queue */}
       {activeTab === "queue" && (
-        <div className="space-y-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <Card>
-              <CardHeader className="pb-2">
-                <CardDescription>{t("indexedDocsLabel")}</CardDescription>
-                <CardTitle className="text-2xl tabular-nums">
-                  {queue?.embeddings.total ?? 0}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="text-xs text-muted-foreground">
+        <div className="space-y-5">
+          {/* Flat KPI strip */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div className="rounded-lg border border-border bg-card p-4 space-y-1">
+              <p className="text-xs font-medium text-muted-foreground">
+                {t("indexedDocsLabel")}
+              </p>
+              <p className="text-2xl font-semibold tabular-nums text-foreground">
+                {queue?.embeddings.total ?? 0}
+              </p>
+              <p className="text-xs text-muted-foreground">
                 {t("indexedDocsBreakdown", {
                   cv: queue?.embeddings.cv ?? 0,
                   jd: queue?.embeddings.jd ?? 0,
                 })}
-              </CardContent>
-            </Card>
+              </p>
+            </div>
 
-            <Card>
-              <CardHeader className="pb-2">
-                <CardDescription>{t("queueProgressLabel")}</CardDescription>
-                <CardTitle className="text-2xl tabular-nums">
-                  {queue?.stats.completion_pct ?? 100}%
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="text-xs text-muted-foreground">
+            <div className="rounded-lg border border-border bg-card p-4 space-y-1">
+              <p className="text-xs font-medium text-muted-foreground">
+                {t("queueProgressLabel")}
+              </p>
+              <p className="text-2xl font-semibold tabular-nums text-foreground">
+                {queue?.stats.completion_pct ?? 100}%
+              </p>
+              <p className="text-xs text-muted-foreground">
                 {t("queueProgressBreakdown", {
                   pending: queue?.stats.queue_depth.PENDING ?? 0,
                   processing: queue?.stats.queue_depth.PROCESSING ?? 0,
                 })}
-              </CardContent>
-            </Card>
+              </p>
+            </div>
 
-            <Card>
-              <CardHeader className="pb-2">
-                <CardDescription>{t("throughputLabel")}</CardDescription>
-                <CardTitle className="text-2xl tabular-nums">
-                  {t("jobsPerMin", { count: queue?.stats.jobs_per_min ?? 0 })}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="text-xs text-muted-foreground">
+            <div className="rounded-lg border border-border bg-card p-4 space-y-1">
+              <p className="text-xs font-medium text-muted-foreground">
+                {t("throughputLabel")}
+              </p>
+              <p className="text-2xl font-semibold tabular-nums text-foreground">
+                {t("jobsPerMin", { count: queue?.stats.jobs_per_min ?? 0 })}
+              </p>
+              <p className="text-xs text-muted-foreground">
                 {t("etaLabel", {
                   eta:
                     queue?.stats.eta_seconds != null
                       ? `${queue.stats.eta_seconds}s`
                       : "—",
                 })}
-              </CardContent>
-            </Card>
+              </p>
+            </div>
 
-            <Card>
-              <CardHeader className="pb-2">
-                <CardDescription>{t("workerStatusLabel")}</CardDescription>
-                <CardTitle className="text-xl flex items-center gap-2">
-                  <Badge
-                    variant={
-                      queue?.worker_paused
-                        ? "secondary"
-                        : queue?.worker_alive
-                          ? "default"
-                          : "destructive"
-                    }
-                  >
-                    {queue?.worker_paused
-                      ? t("workerPaused")
+            <div className="rounded-lg border border-border bg-card p-4 space-y-1">
+              <p className="text-xs font-medium text-muted-foreground">
+                {t("workerStatusLabel")}
+              </p>
+              <div className="flex items-center gap-2 pt-0.5">
+                <span
+                  className={`size-2 rounded-full ${
+                    queue?.worker_paused
+                      ? "bg-amber-500"
                       : queue?.worker_alive
-                        ? t("workerRunning")
-                        : t("workerOffline")}
-                  </Badge>
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="text-xs text-muted-foreground">
+                        ? "bg-emerald-500"
+                        : "bg-destructive"
+                  }`}
+                />
+                <span className="text-base font-semibold text-foreground">
+                  {queue?.worker_paused
+                    ? t("workerPaused")
+                    : queue?.worker_alive
+                      ? t("workerRunning")
+                      : t("workerOffline")}
+                </span>
+              </div>
+              <p className="text-xs text-muted-foreground">
                 {t("failedTasksCount", { count: queue?.stats.failed_total ?? 0 })}
-              </CardContent>
-            </Card>
+              </p>
+            </div>
           </div>
 
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-lg">{t("bulkControlTitle")}</CardTitle>
-              <CardDescription>{t("bulkControlDesc")}</CardDescription>
-            </CardHeader>
-            <CardContent className="flex flex-wrap gap-2">
+          {/* Queue Controls */}
+          <div className="rounded-lg border border-border bg-card p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="space-y-0.5">
+              <h2 className="text-sm font-semibold text-foreground">
+                {t("bulkControlTitle")}
+              </h2>
+              <p className="text-xs text-muted-foreground">
+                {t("bulkControlDesc")}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
               <Button
+                size="sm"
                 onClick={() => void handleBulkReindex()}
                 disabled={isReindexing}
-                className="gap-1.5"
+                className="h-8 text-xs gap-1.5"
               >
                 {isReindexing ? (
-                  <Loader2 className="size-4 animate-spin" />
+                  <Loader2 className="size-3.5 animate-spin" />
                 ) : (
-                  <Database className="size-4" />
+                  <Database className="size-3.5" />
                 )}
                 {t("bulkReindexBtn")}
               </Button>
               <Button
+                size="sm"
                 variant="outline"
                 onClick={() =>
                   void handleQueueAction(queue?.worker_paused ? "resume" : "pause")
                 }
-                className="gap-1.5"
+                className="h-8 text-xs gap-1.5"
               >
                 {queue?.worker_paused ? (
                   <>
-                    <Play className="size-4" /> {t("resumeWorker")}
+                    <Play className="size-3.5" /> {t("resumeWorker")}
                   </>
                 ) : (
                   <>
-                    <Pause className="size-4" /> {t("pauseWorker")}
+                    <Pause className="size-3.5" /> {t("pauseWorker")}
                   </>
                 )}
               </Button>
               <Button
+                size="sm"
                 variant="outline"
                 onClick={() => void handleQueueAction("retry-failed")}
-                className="gap-1.5"
+                className="h-8 text-xs gap-1.5"
               >
-                <RefreshCw className="size-4" /> {t("retryFailedBtn")}
+                <RefreshCw className="size-3.5" /> {t("retryFailedBtn")}
               </Button>
               <Button
-                variant="outline"
+                size="sm"
+                variant="ghost"
                 onClick={() => void handleQueueAction("cancel-pending")}
-                className="gap-1.5 text-destructive"
+                className="h-8 text-xs gap-1.5 text-destructive hover:text-destructive hover:bg-destructive/10"
               >
-                <Trash2 className="size-4" /> {t("cancelPendingBtn")}
+                <Trash2 className="size-3.5" /> {t("cancelPendingBtn")}
               </Button>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
 
-          {/* Recent Jobs */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-lg">{t("recentJobsTitle")}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              {!queue?.jobs?.length ? (
-                <p className="text-sm text-muted-foreground">{t("noQueueJobs")}</p>
-              ) : (
-                <div className="overflow-x-auto">
-                  <table className="w-full text-xs">
-                    <thead>
-                      <tr className="border-b text-left text-muted-foreground">
-                        <th className="py-2 pr-3">{t("colDocument")}</th>
-                        <th className="py-2 pr-3">{t("colType")}</th>
-                        <th className="py-2 pr-3">{t("colStatus")}</th>
-                        <th className="py-2 pr-3">{t("colProgress")}</th>
-                        <th className="py-2 pr-3">{t("colDuration")}</th>
-                        <th className="py-2">{t("colLastError")}</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {queue.jobs.slice(0, 20).map((job) => (
-                        <tr key={job.id} className="border-b last:border-0">
-                          <td className="py-2 pr-3 font-mono">{job.document_id} (v{job.version})</td>
-                          <td className="py-2 pr-3">{job.job_type ?? "index_doc"}</td>
-                          <td className="py-2 pr-3">
-                            <Badge variant={job.status === "FAILED" ? "destructive" : "outline"}>
-                              {job.status}
-                            </Badge>
-                          </td>
-                          <td className="py-2 pr-3 tabular-nums">
-                            {job.progress}% ({job.step})
-                          </td>
-                          <td className="py-2 pr-3 tabular-nums">
-                            {job.duration_ms != null ? `${job.duration_ms}ms` : "—"}
-                          </td>
-                          <td className="py-2 text-destructive max-w-xs truncate">
-                            {job.last_error ?? "—"}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
-            </CardContent>
-          </Card>
+          {/* Recent Jobs Table */}
+          <div className="rounded-lg border border-border bg-card">
+            <div className="px-5 py-3.5 border-b border-border">
+              <h2 className="text-sm font-semibold text-foreground">
+                {t("recentJobsTitle")}
+              </h2>
+            </div>
+
+            {!queue?.jobs?.length ? (
+              <div className="px-5 py-10 text-center text-xs text-muted-foreground">
+                {t("noQueueJobs")}
+              </div>
+            ) : (
+              <Table>
+                <TableHeader>
+                  <TableRow className="hover:bg-transparent">
+                    <TableHead className="text-xs">{t("colDocument")}</TableHead>
+                    <TableHead className="text-xs">{t("colType")}</TableHead>
+                    <TableHead className="text-xs">{t("colStatus")}</TableHead>
+                    <TableHead className="text-xs">{t("colProgress")}</TableHead>
+                    <TableHead className="text-xs">{t("colDuration")}</TableHead>
+                    <TableHead className="text-xs">{t("colLastError")}</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {queue.jobs.slice(0, 20).map((job) => (
+                    <TableRow key={job.id}>
+                      <TableCell className="font-mono text-xs text-foreground">
+                        {job.document_id} (v{job.version})
+                      </TableCell>
+                      <TableCell className="text-xs text-muted-foreground">
+                        {job.job_type ?? "index_doc"}
+                      </TableCell>
+                      <TableCell>
+                        <span
+                          className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] font-medium ${
+                            job.status === "FAILED"
+                              ? "border-destructive/30 bg-destructive/10 text-destructive"
+                              : job.status === "READY"
+                                ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                                : "border-border bg-muted/50 text-muted-foreground"
+                          }`}
+                        >
+                          {job.status}
+                        </span>
+                      </TableCell>
+                      <TableCell className="text-xs tabular-nums text-muted-foreground">
+                        {job.progress}% ({job.step})
+                      </TableCell>
+                      <TableCell className="text-xs tabular-nums text-muted-foreground">
+                        {job.duration_ms != null ? `${job.duration_ms}ms` : "—"}
+                      </TableCell>
+                      <TableCell className="text-xs text-destructive max-w-xs truncate">
+                        {job.last_error ?? "—"}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            )}
+          </div>
         </div>
       )}
 
       {/* TAB 2: Feature Controls & Cache */}
       {activeTab === "flags" && (
-        <div className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="space-y-5">
+          {/* Feature Flags List */}
+          <div className="rounded-lg border border-border bg-card divide-y divide-border">
             {flags.map((flag) => (
-              <Card key={flag.feature_key}>
-                <CardHeader className="pb-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <div>
-                      <CardTitle className="text-base">{flag.display_name}</CardTitle>
-                      <CardDescription className="font-mono text-xs">
-                        {flag.feature_key}
-                      </CardDescription>
-                    </div>
-                    <Badge variant={flag.is_enabled ? "default" : "destructive"}>
+              <div
+                key={flag.feature_key}
+                className="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+              >
+                <div className="space-y-1 min-w-0">
+                  <div className="flex items-center gap-2.5">
+                    <span
+                      className={`size-2 rounded-full shrink-0 ${
+                        flag.is_enabled ? "bg-emerald-500" : "bg-destructive"
+                      }`}
+                    />
+                    <span className="text-sm font-semibold text-foreground">
+                      {flag.display_name}
+                    </span>
+                    <span className="text-[11px] font-medium text-muted-foreground">
                       {flag.is_enabled ? t("flagEnabled") : t("flagDisabled")}
-                    </Badge>
+                    </span>
                   </div>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <input
+                  <p className="text-xs text-muted-foreground">
+                    {flag.updated_at
+                      ? t("flagUpdatedAt", {
+                          time: new Date(flag.updated_at).toLocaleString(),
+                        })
+                      : t("flagDefault")}
+                  </p>
+                </div>
+
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 lg:w-[440px]">
+                  <Input
                     type="text"
                     placeholder={t("flagReasonPlaceholder")}
                     value={reasonDrafts[flag.feature_key] ?? flag.reason ?? ""}
@@ -466,58 +512,63 @@ export function AiOpsContent() {
                         [flag.feature_key]: e.target.value,
                       }))
                     }
-                    className="h-9 w-full rounded-md border bg-background px-3 text-xs"
+                    className="h-8 text-xs flex-1"
                   />
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] text-muted-foreground">
-                      {flag.updated_at
-                        ? t("flagUpdatedAt", {
-                            time: new Date(flag.updated_at).toLocaleString(),
-                          })
-                        : t("flagDefault")}
-                    </span>
-                    <Button
-                      size="sm"
-                      variant={flag.is_enabled ? "destructive" : "default"}
-                      disabled={togglingKey === flag.feature_key}
-                      onClick={() => void handleToggleFlag(flag)}
-                      className="gap-1.5"
-                    >
-                      <Power className="size-3.5" />
-                      {flag.is_enabled ? t("flagDisableBtn") : t("flagEnableBtn")}
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={togglingKey === flag.feature_key}
+                    onClick={() => void handleToggleFlag(flag)}
+                    className={`h-8 text-xs gap-1.5 shrink-0 ${
+                      flag.is_enabled
+                        ? "text-destructive border-destructive/30 hover:bg-destructive/10 hover:text-destructive"
+                        : "text-emerald-700 dark:text-emerald-300 border-emerald-500/30 hover:bg-emerald-500/10"
+                    }`}
+                  >
+                    <Power className="size-3.5" />
+                    {flag.is_enabled ? t("flagDisableBtn") : t("flagEnableBtn")}
+                  </Button>
+                </div>
+              </div>
             ))}
           </div>
 
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-lg">{t("cacheTitle")}</CardTitle>
-              <CardDescription>{t("cacheDesc")}</CardDescription>
-            </CardHeader>
-            <CardContent className="flex flex-wrap gap-2">
+          {/* Cache Controls */}
+          <div className="rounded-lg border border-border bg-card p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="space-y-0.5">
+              <h2 className="text-sm font-semibold text-foreground">
+                {t("cacheTitle")}
+              </h2>
+              <p className="text-xs text-muted-foreground">{t("cacheDesc")}</p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
               <Button
+                size="sm"
                 variant="outline"
                 onClick={() => void handleClearCache("explanations")}
+                className="h-8 text-xs"
               >
                 {t("clearExplanationsBtn")}
               </Button>
               <Button
+                size="sm"
                 variant="outline"
                 onClick={() => void handleClearCache("recommendations")}
+                className="h-8 text-xs"
               >
                 {t("clearRecommendationsBtn")}
               </Button>
               <Button
-                variant="destructive"
+                size="sm"
+                variant="outline"
                 onClick={() => void handleClearCache("all")}
+                className="h-8 text-xs text-destructive border-destructive/30 hover:bg-destructive/10 hover:text-destructive"
               >
                 {t("clearAllCacheBtn")}
               </Button>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
         </div>
       )}
     </div>
