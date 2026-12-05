@@ -3045,6 +3045,23 @@
       "title": "Profile update rejected",
       "message": "Your profile changes were not approved.",
       "messageWithReason": "Your profile changes were not approved. Reason: {notes}"
+    },
+    "FORUM_POST_APPROVED": {
+      "title": "Forum post approved",
+      "message": "Your forum post \"{postTitle}\" has been approved and is now public."
+    },
+    "FORUM_POST_REJECTED": {
+      "title": "Forum post rejected",
+      "message": "Your forum post \"{postTitle}\" was rejected by a moderator."
+    },
+    "IDENTITY_APPROVED": {
+      "title": "Identity verification approved",
+      "message": "Your identity verification (ID card) has been approved."
+    },
+    "IDENTITY_REJECTED": {
+      "title": "Identity verification rejected",
+      "message": "Your identity verification (ID card) was rejected.",
+      "messageWithReason": "Your identity verification (ID card) was rejected. Reason: {reviewNotes}"
     }
   },
   "freelancerProfile": {

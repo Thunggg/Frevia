@@ -3045,6 +3045,23 @@
       "title": "Cập nhật hồ sơ bị từ chối",
       "message": "Các thay đổi hồ sơ của bạn chưa được duyệt.",
       "messageWithReason": "Các thay đổi hồ sơ của bạn chưa được duyệt. Lý do: {notes}"
+    },
+    "FORUM_POST_APPROVED": {
+      "title": "Bài viết diễn đàn đã được duyệt",
+      "message": "Bài viết \"{postTitle}\" của bạn đã được duyệt và hiển thị công khai."
+    },
+    "FORUM_POST_REJECTED": {
+      "title": "Bài viết diễn đàn bị từ chối",
+      "message": "Bài viết \"{postTitle}\" của bạn đã bị quản trị viên từ chối."
+    },
+    "IDENTITY_APPROVED": {
+      "title": "Xác minh CCCD đã được duyệt",
+      "message": "Hồ sơ xác minh danh tính (CCCD) của bạn đã được phê duyệt."
+    },
+    "IDENTITY_REJECTED": {
+      "title": "Xác minh CCCD bị từ chối",
+      "message": "Hồ sơ xác minh danh tính (CCCD) của bạn đã bị từ chối.",
+      "messageWithReason": "Hồ sơ xác minh danh tính (CCCD) của bạn đã bị từ chối. Lý do: {reviewNotes}"
     }
   },
   "freelancerProfile": {
