@@ -122,8 +122,8 @@ export function ContractList({
 
   if (!canViewContracts) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card/40 px-6 py-14 text-center font-sans">
-        <p className="text-sm font-medium text-muted-foreground">
+      <div className="flex flex-col items-center justify-center rounded-none border border-dashed border-[#090a0c]/15 bg-[#f4f5f7] px-6 py-14 text-center font-sans dark:border-white/12 dark:bg-[#121416]">
+        <p className="text-sm font-medium text-[#686c72] dark:text-[#9a9fa5]">
           {t("emptyList")}
         </p>
       </div>
@@ -143,23 +143,22 @@ export function ContractList({
 
         <div className="flex items-center gap-2">
           <div className="relative w-full sm:w-64">
-            <Search className="absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+            <Search className="absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-[#686c72] dark:text-[#9a9fa5]" />
             <input
               type="text"
               placeholder={t("searchPlaceholder")}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="
-                h-8 w-full rounded-full
-                border border-border
-                bg-background py-1
+                h-9 w-full rounded-none
+                border border-[#090a0c]/15 bg-[#f4f5f7] py-1
                 pr-3 pl-8 text-xs
-                text-foreground
-                placeholder:text-muted-foreground/60
-                focus:border-[#0069D3]
-                focus:ring-1
-                focus:ring-[#0069D3]
-                focus:outline-none
+                text-[#090a0c]
+                placeholder:text-[#686c72]
+                focus:border-[#0069d3] focus:outline-none
+                dark:border-white/12 dark:bg-[#1a1d21]
+                dark:text-[#f0f2f5] dark:placeholder:text-[#9a9fa5]
+                dark:focus:border-[#388efa]
               "
             />
           </div>

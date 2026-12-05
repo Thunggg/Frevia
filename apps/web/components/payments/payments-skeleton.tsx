@@ -2,23 +2,23 @@ import { Skeleton } from "@repo/ui/components/shadcn/skeleton";
 
 export function VirtualPaymentCardSkeleton() {
   return (
-    <div className="relative flex min-h-[188px] w-full flex-col justify-between overflow-hidden rounded-xl border border-zinc-800/80 bg-gradient-to-br from-[#232326] via-[#151517] to-[#0B0B0D] p-5 ring-1 ring-white/10">
+    <div className="relative flex min-h-[188px] w-full flex-col justify-between overflow-hidden rounded-none border border-white/15 bg-[#090a0c] p-5">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <Skeleton className="h-4 w-24 bg-white/15" />
-          <Skeleton className="h-4 w-14 rounded-full bg-white/10" />
+          <Skeleton className="h-4 w-24 rounded-none bg-white/15" />
+          <Skeleton className="h-4 w-14 rounded-none bg-white/10" />
         </div>
-        <Skeleton className="h-3.5 w-12 bg-white/15" />
+        <Skeleton className="h-3.5 w-12 rounded-none bg-white/15" />
       </div>
 
-      <Skeleton className="my-3 h-5 w-52 bg-white/15" />
+      <Skeleton className="my-3 h-5 w-52 rounded-none bg-white/15" />
 
       <div className="flex items-end justify-between gap-3">
         <div className="space-y-1.5">
-          <Skeleton className="h-3 w-16 bg-white/10" />
-          <Skeleton className="h-4 w-32 bg-white/15" />
+          <Skeleton className="h-3 w-16 rounded-none bg-white/10" />
+          <Skeleton className="h-4 w-32 rounded-none bg-white/15" />
         </div>
-        <Skeleton className="h-6 w-12 bg-white/15" />
+        <Skeleton className="h-6 w-12 rounded-none bg-white/15" />
       </div>
     </div>
   );
@@ -30,25 +30,25 @@ export function TransactionTableSkeletonRows({ rows = 5 }: { rows?: number }) {
       {Array.from({ length: rows }).map((_, idx) => (
         <tr key={idx}>
           <td className="px-3 py-3.5 whitespace-nowrap">
-            <Skeleton className="h-4 w-16" />
+            <Skeleton className="h-4 w-16 rounded-none" />
           </td>
           <td className="px-3 py-3.5">
             <div className="space-y-1.5">
-              <Skeleton className="h-4 w-32" />
-              <Skeleton className="h-3 w-48 max-w-full" />
+              <Skeleton className="h-4 w-32 rounded-none" />
+              <Skeleton className="h-3 w-48 max-w-full rounded-none" />
             </div>
           </td>
           <td className="px-3 py-3.5 whitespace-nowrap">
-            <Skeleton className="h-4 w-20" />
+            <Skeleton className="h-4 w-20 rounded-none" />
           </td>
           <td className="px-3 py-3.5 whitespace-nowrap">
-            <Skeleton className="h-4 w-16" />
+            <Skeleton className="h-4 w-16 rounded-none" />
           </td>
           <td className="px-3 py-3.5 whitespace-nowrap">
-            <Skeleton className="h-5 w-20 rounded-full" />
+            <Skeleton className="h-5 w-20 rounded-none" />
           </td>
-          <td className="px-3 py-3.5 whitespace-nowrap text-right">
-            <Skeleton className="ml-auto h-7 w-16 rounded-lg" />
+          <td className="px-3 py-3.5 text-right whitespace-nowrap">
+            <Skeleton className="ml-auto h-7 w-16 rounded-none" />
           </td>
         </tr>
       ))}
@@ -58,45 +58,45 @@ export function TransactionTableSkeletonRows({ rows = 5 }: { rows?: number }) {
 
 export function BillingPaymentsPageSkeleton() {
   return (
-    <div className="min-h-full bg-background font-sans">
-      <section className="border-b border-border bg-background">
-        <div className="px-6 pt-8 pb-6 lg:px-8 max-w-7xl mx-auto">
-          <Skeleton className="h-8 w-48 sm:h-9" />
+    <div className="min-h-full bg-[#ffffff] font-sans dark:bg-[#090a0c]">
+      <section className="border-b border-[#090a0c]/12 bg-[#f4f5f7] dark:border-white/10 dark:bg-[#121416]">
+        <div className="mx-auto max-w-[1440px] px-4 pt-8 pb-6 sm:px-8 lg:px-10">
+          <Skeleton className="h-8 w-48 rounded-none sm:h-9" />
         </div>
       </section>
 
-      <div className="px-6 py-8 lg:px-8 max-w-7xl mx-auto space-y-5">
+      <div className="mx-auto max-w-[1440px] space-y-5 px-4 py-8 sm:px-8 lg:px-10">
         {/* Top Row: Card + Overview Usage Skeleton */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <div className="h-full flex flex-col justify-between gap-4 rounded-sm border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-5">
+            <div className="flex h-full flex-col justify-between gap-4 rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 dark:border-white/10 dark:bg-[#121416]">
               <div className="flex items-center justify-between gap-2">
-                <Skeleton className="h-5 w-32" />
-                <Skeleton className="h-4 w-28" />
+                <Skeleton className="h-5 w-32 rounded-none" />
+                <Skeleton className="h-4 w-28 rounded-none" />
               </div>
               <VirtualPaymentCardSkeleton />
             </div>
           </div>
 
           <div className="lg:col-span-7">
-            <div className="h-full flex flex-col justify-between gap-4 rounded-sm border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-5">
-              <Skeleton className="h-5 w-40" />
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 flex-1">
+            <div className="flex h-full flex-col justify-between gap-4 rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 dark:border-white/10 dark:bg-[#121416]">
+              <Skeleton className="h-5 w-40 rounded-none" />
+              <div className="grid flex-1 grid-cols-1 gap-3.5 sm:grid-cols-2">
                 {Array.from({ length: 2 }).map((_, idx) => (
                   <div
                     key={idx}
-                    className="flex flex-col justify-between rounded-xl border border-zinc-200/70 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/30 p-4 gap-4"
+                    className="flex flex-col justify-between gap-4 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] p-4 dark:border-white/10 dark:bg-[#1a1d21]"
                   >
                     <div className="flex items-center gap-2.5">
-                      <Skeleton className="size-8 rounded-lg shrink-0" />
-                      <Skeleton className="h-4 w-28" />
+                      <Skeleton className="size-8 shrink-0 rounded-none" />
+                      <Skeleton className="h-4 w-28 rounded-none" />
                     </div>
                     <div className="space-y-2">
                       <div className="flex items-center justify-between gap-2">
-                        <Skeleton className="h-3.5 w-24" />
-                        <Skeleton className="h-3.5 w-20" />
+                        <Skeleton className="h-3.5 w-24 rounded-none" />
+                        <Skeleton className="h-3.5 w-20 rounded-none" />
                       </div>
-                      <Skeleton className="h-1.5 w-full rounded-full" />
+                      <Skeleton className="h-1.5 w-full rounded-none" />
                     </div>
                   </div>
                 ))}
@@ -106,45 +106,45 @@ export function BillingPaymentsPageSkeleton() {
         </div>
 
         {/* Bottom Section: Filter Bar + Transactions Table Skeleton */}
-        <div className="rounded-sm border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-5 sm:p-6 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="space-y-4 rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 dark:border-white/10 dark:bg-[#121416] sm:p-6">
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div className="flex items-center gap-2">
-              <Skeleton className="h-5 w-40" />
-              <Skeleton className="h-5 w-8 rounded-full" />
+              <Skeleton className="h-5 w-40 rounded-none" />
+              <Skeleton className="h-5 w-8 rounded-none" />
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <Skeleton className="h-8 w-28 rounded-lg" />
-              <Skeleton className="h-8 w-24 rounded-lg" />
-              <Skeleton className="h-8 w-24 rounded-lg" />
-              <Skeleton className="size-8 rounded-lg" />
+              <Skeleton className="h-8 w-28 rounded-none" />
+              <Skeleton className="h-8 w-24 rounded-none" />
+              <Skeleton className="h-8 w-24 rounded-none" />
+              <Skeleton className="size-8 rounded-none" />
             </div>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-zinc-200/80 dark:border-zinc-800">
+                <tr className="border-b border-[#090a0c]/12 dark:border-white/10">
                   <th className="px-3 py-2.5">
-                    <Skeleton className="h-3.5 w-20" />
+                    <Skeleton className="h-3.5 w-20 rounded-none" />
                   </th>
                   <th className="px-3 py-2.5">
-                    <Skeleton className="h-3.5 w-24" />
+                    <Skeleton className="h-3.5 w-24 rounded-none" />
                   </th>
                   <th className="px-3 py-2.5">
-                    <Skeleton className="h-3.5 w-14" />
+                    <Skeleton className="h-3.5 w-14 rounded-none" />
                   </th>
                   <th className="px-3 py-2.5">
-                    <Skeleton className="h-3.5 w-16" />
+                    <Skeleton className="h-3.5 w-16 rounded-none" />
                   </th>
                   <th className="px-3 py-2.5">
-                    <Skeleton className="h-3.5 w-14" />
+                    <Skeleton className="h-3.5 w-14 rounded-none" />
                   </th>
                   <th className="px-3 py-2.5 text-right">
-                    <Skeleton className="ml-auto h-3.5 w-12" />
+                    <Skeleton className="ml-auto h-3.5 w-12 rounded-none" />
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/80">
+              <tbody className="divide-y divide-[#090a0c]/10 dark:divide-white/10">
                 <TransactionTableSkeletonRows rows={5} />
               </tbody>
             </table>

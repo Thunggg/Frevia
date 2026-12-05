@@ -37,6 +37,7 @@ import type {
 } from "@shared/types";
 
 import { JobAlertDetailDialog } from "./job-alert-detail-dialog";
+import "@/app/components/home-landing.css";
 
 type JobAlertsContentProps = {
   initialJobAlerts: JobAlertType[];
@@ -245,23 +246,23 @@ export function JobAlertsContent({
   };
 
   return (
-    <div className="flex flex-1 flex-col bg-background font-sans min-h-0">
+    <div className="frevia-landing flex min-h-0 flex-1 flex-col bg-[var(--lp-bg)] font-sans text-[var(--lp-fg)]">
       {/* Header Banner */}
-      <section className="border-b border-border bg-background">
-        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <section className="border-b border-[var(--lp-ring)] bg-[var(--lp-bg)]">
+        <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-8 lg:px-10">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h1 className="flex items-center gap-2.5 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                <Bell className="size-6 text-[#0069D3]" />
+              <h1 className="display-head flex items-center gap-2.5 text-2xl sm:text-3xl">
+                <Bell className="size-6 text-[var(--lp-accent)]" />
                 {t("title")}
               </h1>
-              <p className="mt-1 text-xs font-normal text-muted-foreground max-w-xl">
+              <p className="mt-1.5 max-w-xl text-xs font-normal text-[var(--lp-fg-muted)] sm:text-sm">
                 {t("subtitle")}
               </p>
             </div>
             <div className="flex items-center gap-3">
               {canViewJobAlerts && (
-                <span className="rounded-full bg-black/5 dark:bg-white/10 px-3 py-1 text-xs font-semibold text-foreground">
+                <span className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] tabular-nums text-[var(--lp-fg-muted)]">
                   {t("limitIndicator", { count: alerts.length })}
                 </span>
               )}
@@ -269,7 +270,7 @@ export function JobAlertsContent({
                 <Button
                   onClick={handleOpenCreate}
                   disabled={isLimitReached}
-                  className="rounded-full bg-[#0069D3] text-white hover:bg-[#005bb8] text-xs font-semibold h-10 px-4 gap-1.5"
+                  className="h-10 cursor-pointer gap-1.5 rounded-none border border-[var(--lp-inv-bg)] bg-[var(--lp-inv-bg)] px-4 text-xs font-medium text-[var(--lp-inv-fg)] shadow-none transition-colors hover:border-[var(--lp-accent)] hover:bg-[var(--lp-accent)] hover:text-white"
                 >
                   <Plus className="size-4" />
                   {t("createAlert")}
@@ -281,24 +282,24 @@ export function JobAlertsContent({
       </section>
 
       {/* Main Content */}
-      <section className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8 flex-1">
+      <section className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-8 sm:px-8 lg:px-10">
         {/* Controls: Search */}
         {alerts.length > 0 && (
           <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="relative flex-1 max-w-md">
-              <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <div className="relative max-w-md flex-1">
+              <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-[var(--lp-fg-muted)]" />
               <Input
                 type="text"
                 placeholder={t("searchPlaceholder")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-9 pr-9 h-10 rounded-full border-border bg-card"
+                className="h-10 rounded-none border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] pr-9 pl-10 text-sm shadow-none focus-visible:border-[var(--lp-accent)] focus-visible:ring-0"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                  className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-[var(--lp-fg-muted)] hover:text-[var(--lp-fg)]"
                 >
                   <X className="size-4" />
                 </button>
@@ -309,55 +310,55 @@ export function JobAlertsContent({
 
         {/* List Content */}
         {!canViewJobAlerts ? (
-          <div className="rounded-xl border border-dashed border-border px-6 py-16 text-center">
-            <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-muted text-muted-foreground">
-              <Bell className="size-7" />
+          <div className="rounded-none border border-dashed border-[var(--lp-ring)] bg-[var(--lp-surface)] px-6 py-16 text-center">
+            <div className="mx-auto mb-4 flex size-12 items-center justify-center border border-[var(--lp-ring)] bg-[var(--lp-bg)] text-[var(--lp-fg-muted)]">
+              <Bell className="size-6" />
             </div>
-            <h2 className="text-lg font-medium text-foreground">
+            <h2 className="text-lg font-medium text-[var(--lp-fg)]">
               {t("emptyTitle")}
             </h2>
-            <p className="mx-auto mt-2 max-w-sm text-sm text-muted-foreground">
+            <p className="mx-auto mt-2 max-w-sm text-sm text-[var(--lp-fg-muted)]">
               {t("emptyHint")}
             </p>
           </div>
         ) : alerts.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-border px-6 py-16 text-center">
-            <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-[#D0E1F8] text-[#0069D3] dark:bg-blue-950/60 dark:text-blue-300">
-              <Bell className="size-7" />
+          <div className="rounded-none border border-dashed border-[var(--lp-ring)] bg-[var(--lp-surface)] px-6 py-16 text-center">
+            <div className="mx-auto mb-4 flex size-12 items-center justify-center border border-[var(--lp-accent)]/25 bg-[var(--lp-accent-glow)] text-[var(--lp-accent)]">
+              <Bell className="size-6" />
             </div>
-            <h2 className="text-lg font-medium text-foreground">
+            <h2 className="text-lg font-medium text-[var(--lp-fg)]">
               {t("emptyTitle")}
             </h2>
-            <p className="mx-auto mt-2 max-w-sm text-sm text-muted-foreground">
+            <p className="mx-auto mt-2 max-w-sm text-sm text-[var(--lp-fg-muted)]">
               {t("emptyHint")}
             </p>
             {canCreateJobAlert && (
               <Button
                 onClick={handleOpenCreate}
-                className="mt-6 rounded-full bg-[#0069D3] text-white hover:bg-[#005bb8] text-xs font-semibold"
+                className="mt-6 h-10 cursor-pointer rounded-none border border-[var(--lp-inv-bg)] bg-[var(--lp-inv-bg)] px-5 text-xs font-medium text-[var(--lp-inv-fg)] shadow-none hover:border-[var(--lp-accent)] hover:bg-[var(--lp-accent)] hover:text-white"
               >
-                <Plus className="size-4 mr-1.5" />
+                <Plus className="mr-1.5 size-4" />
                 {t("createAlert")}
               </Button>
             )}
           </div>
         ) : filteredAlerts.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-border px-6 py-12 text-center">
-            <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-muted text-muted-foreground">
-              <Search className="size-6" />
+          <div className="rounded-none border border-dashed border-[var(--lp-ring)] bg-[var(--lp-surface)] px-6 py-12 text-center">
+            <div className="mx-auto mb-3 flex size-11 items-center justify-center border border-[var(--lp-ring)] bg-[var(--lp-bg)] text-[var(--lp-fg-muted)]">
+              <Search className="size-5" />
             </div>
-            <h3 className="text-base font-medium text-foreground">
+            <h3 className="text-base font-medium text-[var(--lp-fg)]">
               {t("noResults")}
             </h3>
-            <p className="mt-1 text-xs text-muted-foreground">
+            <p className="mt-1 text-xs text-[var(--lp-fg-muted)]">
               &ldquo;{searchQuery}&rdquo;
             </p>
             <Button
               variant="outline"
-              className="mt-4 rounded-full"
+              className="mt-4 h-9 cursor-pointer rounded-none border-[var(--lp-ring)] font-mono text-xs uppercase tracking-[0.06em] shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
               onClick={() => setSearchQuery("")}
             >
-              <X className="size-3.5 mr-1.5" />
+              <X className="mr-1.5 size-3.5" />
               {t("resetFilter")}
             </Button>
           </div>
@@ -366,26 +367,30 @@ export function JobAlertsContent({
             {filteredAlerts.map((alert) => (
               <article
                 key={alert.id}
-                className="group flex min-h-60 flex-col rounded-xl border border-border bg-card p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0069D3]/40 hover:shadow-md"
+                className="group flex min-h-60 flex-col rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-5 transition-colors duration-150 hover:border-[var(--lp-accent)] hover:bg-[var(--lp-bg)]"
               >
                 {/* Header: Title & Switch */}
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2 mb-1.5">
+                    <div className="mb-1.5 flex items-center gap-2">
                       <span
-                        className={`inline-block size-2 rounded-full ${
-                          alert.isActive ? "bg-[#0069D3]" : "bg-muted-foreground/40"
+                        className={`inline-block size-2 rounded-none ${
+                          alert.isActive
+                            ? "bg-[var(--lp-accent)]"
+                            : "bg-[var(--lp-fg-muted)]/40"
                         }`}
                       />
-                      <span className="text-[11px] font-medium text-muted-foreground">
+                      <span className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
                         {alert.isActive ? t("statusActive") : t("statusPaused")}
                       </span>
-                      <span className="text-[11px] text-muted-foreground/60">•</span>
-                      <span className="text-[11px] text-muted-foreground">
+                      <span className="text-[11px] text-[var(--lp-fg-muted)]/50">
+                        •
+                      </span>
+                      <span className="font-mono text-[10.5px] text-[var(--lp-fg-muted)]">
                         {t("createdAt", { date: formatDate(alert.createdAt) })}
                       </span>
                     </div>
-                    <h2 className="text-base font-semibold tracking-tight text-foreground line-clamp-1">
+                    <h2 className="line-clamp-1 text-base font-medium tracking-[-0.01em] text-[var(--lp-fg)]">
                       {getAlertTitle(alert)}
                     </h2>
                   </div>
@@ -393,15 +398,17 @@ export function JobAlertsContent({
                     checked={alert.isActive}
                     disabled={!canUpdateJobAlert}
                     onCheckedChange={() => handleToggleActive(alert)}
-                    aria-label={alert.isActive ? t("togglePaused") : t("toggleActive")}
+                    aria-label={
+                      alert.isActive ? t("togglePaused") : t("toggleActive")
+                    }
                   />
                 </div>
 
                 {/* Criteria: Keywords & Skills */}
-                <div className="mt-3 space-y-2 flex-1">
+                <div className="mt-3 flex-1 space-y-2">
                   {alert.keywords && (
-                    <p className="text-xs text-muted-foreground">
-                      <span className="font-semibold text-foreground">
+                    <p className="text-xs text-[var(--lp-fg-muted)]">
+                      <span className="font-medium text-[var(--lp-fg)]">
                         {t("keywordsLabel")}:{" "}
                       </span>
                       {alert.keywords}
@@ -413,7 +420,7 @@ export function JobAlertsContent({
                         <Badge
                           key={skill}
                           variant="secondary"
-                          className="text-[11px] font-normal"
+                          className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] font-mono text-[10.5px] font-normal text-[var(--lp-fg-sub)]"
                         >
                           {skill}
                         </Badge>
@@ -423,8 +430,8 @@ export function JobAlertsContent({
                 </div>
 
                 {/* Configuration Meta */}
-                <div className="mt-4 pt-3 border-t border-border/60 flex items-center justify-between text-[11px] text-muted-foreground">
-                  <span className="capitalize">
+                <div className="mt-4 flex items-center justify-between border-t border-[var(--lp-ring)] pt-3 text-[11px] text-[var(--lp-fg-muted)]">
+                  <span className="font-mono uppercase tracking-[0.06em]">
                     {alert.frequency === "INSTANT"
                       ? t("frequencyInstant")
                       : alert.frequency === "WEEKLY"
@@ -433,12 +440,18 @@ export function JobAlertsContent({
                   </span>
                   <div className="flex gap-1.5">
                     {alert.channels?.includes("IN_APP") && (
-                      <Badge variant="outline" className="text-[10px] px-1.5 py-0">
+                      <Badge
+                        variant="outline"
+                        className="rounded-none border-[var(--lp-ring)] px-1.5 py-0 font-mono text-[10px] uppercase"
+                      >
                         In-App
                       </Badge>
                     )}
                     {alert.channels?.includes("EMAIL") && (
-                      <Badge variant="outline" className="text-[10px] px-1.5 py-0">
+                      <Badge
+                        variant="outline"
+                        className="rounded-none border-[var(--lp-ring)] px-1.5 py-0 font-mono text-[10px] uppercase"
+                      >
                         Email
                       </Badge>
                     )}
@@ -446,16 +459,18 @@ export function JobAlertsContent({
                 </div>
 
                 {/* Action Buttons */}
-                <div className="mt-4 pt-2 flex items-center justify-between gap-2">
+                <div className="mt-4 flex items-center justify-between gap-2 pt-1">
                   {(canViewMatchingJobs || canViewJobAlertDetail) && (
                     <Button
                       type="button"
                       variant="outline"
                       onClick={() => setViewingAlert(alert)}
-                      className="flex-1 rounded-lg text-xs font-semibold h-8 cursor-pointer"
+                      className="h-8 flex-1 cursor-pointer rounded-none border-[var(--lp-ring)] bg-transparent text-xs font-medium shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
                     >
-                      <Eye className="size-3.5 mr-1.5" />
-                      {canViewMatchingJobs ? t("viewMatchingJobs") : t("viewDetails")}
+                      <Eye className="mr-1.5 size-3.5" />
+                      {canViewMatchingJobs
+                        ? t("viewMatchingJobs")
+                        : t("viewDetails")}
                     </Button>
                   )}
                   {canUpdateJobAlert && (
@@ -463,7 +478,7 @@ export function JobAlertsContent({
                       type="button"
                       variant="ghost"
                       size="icon"
-                      className="size-8 text-muted-foreground hover:text-foreground"
+                      className="size-8 cursor-pointer rounded-none text-[var(--lp-fg-muted)] hover:bg-[var(--lp-surface)] hover:text-[var(--lp-fg)]"
                       aria-label={t("editAlert")}
                       onClick={() => handleOpenEdit(alert)}
                     >
@@ -475,7 +490,7 @@ export function JobAlertsContent({
                       type="button"
                       variant="ghost"
                       size="icon"
-                      className="size-8 text-destructive/70 hover:bg-destructive/10 hover:text-destructive"
+                      className="size-8 cursor-pointer rounded-none text-[var(--lp-error)]/75 hover:bg-[var(--lp-error)]/10 hover:text-[var(--lp-error)]"
                       aria-label={t("deleteAlert")}
                       onClick={() => setDeletingAlert(alert)}
                     >
@@ -491,12 +506,12 @@ export function JobAlertsContent({
 
       {/* Create / Edit Dialog */}
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-        <DialogContent className="sm:max-w-lg rounded-[26px] border border-border bg-card p-6 shadow-2xl font-sans">
+        <DialogContent className="rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-6 font-sans shadow-2xl sm:max-w-lg dark:border-white/12 dark:bg-[#121416]">
           <DialogHeader>
-            <DialogTitle className="text-lg font-bold text-foreground">
+            <DialogTitle className="text-lg font-medium tracking-[-0.02em] text-[#090a0c] dark:text-[#f0f2f5]">
               {editingAlert ? t("editAlert") : t("createAlert")}
             </DialogTitle>
-            <DialogDescription className="text-xs text-muted-foreground">
+            <DialogDescription className="text-xs text-[#686c72] dark:text-[#9a9fa5]">
               {t("subtitle")}
             </DialogDescription>
           </DialogHeader>
@@ -504,7 +519,7 @@ export function JobAlertsContent({
           <form onSubmit={handleSubmit} className="mt-4 space-y-4">
             {/* Alert Name */}
             <div className="space-y-1.5">
-              <Label htmlFor="alert-name" className="text-xs font-semibold">
+              <Label htmlFor="alert-name" className="text-xs font-medium">
                 {t("nameLabel")}
               </Label>
               <Input
@@ -513,13 +528,13 @@ export function JobAlertsContent({
                 onChange={(e) => setName(e.target.value)}
                 placeholder={t("namePlaceholder")}
                 maxLength={100}
-                className="rounded-full bg-background text-sm"
+                className="h-10 rounded-none border-[#090a0c]/15 bg-[#f4f5f7] text-sm shadow-none focus-visible:border-[#0069d3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21]"
               />
             </div>
 
             {/* Keywords */}
             <div className="space-y-1.5">
-              <Label htmlFor="alert-keywords" className="text-xs font-semibold">
+              <Label htmlFor="alert-keywords" className="text-xs font-medium">
                 {t("keywordsLabel")}
               </Label>
               <Input
@@ -528,13 +543,13 @@ export function JobAlertsContent({
                 onChange={(e) => setKeywords(e.target.value)}
                 placeholder={t("keywordsPlaceholder")}
                 maxLength={200}
-                className="rounded-full bg-background text-sm"
+                className="h-10 rounded-none border-[#090a0c]/15 bg-[#f4f5f7] text-sm shadow-none focus-visible:border-[#0069d3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21]"
               />
             </div>
 
             {/* Skills Tags Input */}
             <div className="space-y-1.5">
-              <Label htmlFor="skill-input" className="text-xs font-semibold">
+              <Label htmlFor="skill-input" className="text-xs font-medium">
                 {t("skillsLabel")}
               </Label>
               <div className="flex gap-2">
@@ -550,15 +565,15 @@ export function JobAlertsContent({
                   }}
                   placeholder={t("skillsPlaceholder")}
                   maxLength={100}
-                  className="rounded-full bg-background text-sm flex-1"
+                  className="h-10 flex-1 rounded-none border-[#090a0c]/15 bg-[#f4f5f7] text-sm shadow-none focus-visible:border-[#0069d3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21]"
                 />
                 <Button
                   type="button"
                   variant="outline"
                   onClick={handleAddSkill}
-                  className="rounded-full text-xs font-semibold px-4"
+                  className="h-10 cursor-pointer rounded-none border-[#090a0c]/15 px-4 font-mono text-xs uppercase tracking-[0.06em] shadow-none dark:border-white/15"
                 >
-                  <Plus className="size-3.5 mr-1" /> {t("addSkillBtn")}
+                  <Plus className="mr-1 size-3.5" /> {t("addSkillBtn")}
                 </Button>
               </div>
               {skills.length > 0 && (
@@ -566,13 +581,13 @@ export function JobAlertsContent({
                   {skills.map((skill) => (
                     <span
                       key={skill}
-                      className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-foreground"
+                      className="inline-flex items-center gap-1 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-2.5 py-1 font-mono text-[11px] text-[#090a0c] dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#f0f2f5]"
                     >
                       {skill}
                       <button
                         type="button"
                         onClick={() => handleRemoveSkill(skill)}
-                        className="text-muted-foreground hover:text-foreground"
+                        className="cursor-pointer text-[#686c72] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]"
                       >
                         <X className="size-3" />
                       </button>
@@ -584,7 +599,7 @@ export function JobAlertsContent({
 
             {/* Frequency Selection */}
             <div className="space-y-1.5">
-              <Label className="text-xs font-semibold">{t("frequencyLabel")}</Label>
+              <Label className="text-xs font-medium">{t("frequencyLabel")}</Label>
               <div className="grid grid-cols-3 gap-2">
                 {[
                   { value: "INSTANT" as const, label: t("frequencyInstant") },
@@ -595,10 +610,10 @@ export function JobAlertsContent({
                     key={opt.value}
                     type="button"
                     onClick={() => setFrequency(opt.value)}
-                    className={`rounded-xl border p-2.5 text-center text-xs font-medium transition-all ${
+                    className={`cursor-pointer rounded-none border p-2.5 text-center font-mono text-[11px] uppercase tracking-[0.06em] transition-colors ${
                       frequency === opt.value
-                        ? "border-[#0069D3] bg-[#D0E1F8]/40 text-[#0069D3] font-semibold dark:bg-blue-950/40 dark:text-blue-300"
-                        : "border-border bg-background text-muted-foreground hover:border-foreground/30"
+                        ? "border-[#0069d3] bg-[#0069d3]/10 font-semibold text-[#0069d3] dark:border-[#388efa] dark:bg-[#388efa]/15 dark:text-[#388efa]"
+                        : "border-[#090a0c]/12 bg-[#f4f5f7] text-[#686c72] hover:border-[#090a0c]/30 dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#9a9fa5]"
                     }`}
                   >
                     {opt.label}
@@ -609,9 +624,9 @@ export function JobAlertsContent({
 
             {/* Channels Selection */}
             <div className="space-y-1.5">
-              <Label className="text-xs font-semibold">{t("channelsLabel")}</Label>
+              <Label className="text-xs font-medium">{t("channelsLabel")}</Label>
               <div className="flex gap-4 pt-1">
-                <label className="flex items-center gap-2 text-xs text-foreground cursor-pointer">
+                <label className="flex cursor-pointer items-center gap-2 text-xs text-[#090a0c] dark:text-[#f0f2f5]">
                   <Checkbox
                     checked={channels.includes("IN_APP")}
                     onCheckedChange={(checked) => {
@@ -624,7 +639,7 @@ export function JobAlertsContent({
                   />
                   {t("channelInApp")}
                 </label>
-                <label className="flex items-center gap-2 text-xs text-foreground cursor-pointer">
+                <label className="flex cursor-pointer items-center gap-2 text-xs text-[#090a0c] dark:text-[#f0f2f5]">
                   <Checkbox
                     checked={channels.includes("EMAIL")}
                     onCheckedChange={(checked) => {
@@ -640,11 +655,11 @@ export function JobAlertsContent({
               </div>
             </div>
 
-            <DialogFooter className="mt-6 flex gap-2">
+            <DialogFooter className="mt-6 flex gap-2 border-t border-[#090a0c]/10 pt-4 dark:border-white/10">
               <Button
                 type="button"
-                variant="ghost"
-                className="rounded-full"
+                variant="outline"
+                className="h-9 cursor-pointer rounded-none border-[#090a0c]/15 text-xs shadow-none dark:border-white/15"
                 disabled={isSubmitting}
                 onClick={() => setIsDialogOpen(false)}
               >
@@ -652,7 +667,7 @@ export function JobAlertsContent({
               </Button>
               <Button
                 type="submit"
-                className="rounded-full bg-[#0069D3] text-white hover:bg-[#005bb8] text-xs font-semibold"
+                className="h-9 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-5 text-xs font-medium text-[#fafafa] shadow-none hover:border-[#0069d3] hover:bg-[#0069d3] dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                 disabled={isSubmitting}
               >
                 {isSubmitting ? t("saving") : t("save")}
@@ -673,19 +688,19 @@ export function JobAlertsContent({
       {/* Delete Confirmation Dialog */}
       {deletingAlert && (
         <Dialog open onOpenChange={(open) => !open && setDeletingAlert(null)}>
-          <DialogContent className="sm:max-w-sm rounded-[24px] border border-border bg-card p-6 shadow-xl font-sans">
+          <DialogContent className="rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-6 font-sans shadow-xl sm:max-w-sm dark:border-white/12 dark:bg-[#121416]">
             <DialogHeader>
-              <DialogTitle className="text-lg font-bold text-foreground">
+              <DialogTitle className="text-lg font-medium tracking-[-0.02em] text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("deleteTitle")}
               </DialogTitle>
-              <DialogDescription className="text-xs text-muted-foreground">
+              <DialogDescription className="text-xs text-[#686c72] dark:text-[#9a9fa5]">
                 {t("deleteHint", { name: getAlertTitle(deletingAlert) })}
               </DialogDescription>
             </DialogHeader>
             <DialogFooter className="mt-4 flex gap-2">
               <Button
-                variant="ghost"
-                className="rounded-full text-xs"
+                variant="outline"
+                className="h-9 cursor-pointer rounded-none border-[#090a0c]/15 text-xs shadow-none dark:border-white/15"
                 disabled={isSubmitting}
                 onClick={() => setDeletingAlert(null)}
               >
@@ -693,7 +708,7 @@ export function JobAlertsContent({
               </Button>
               <Button
                 variant="destructive"
-                className="rounded-full text-xs font-semibold"
+                className="h-9 cursor-pointer rounded-none bg-[#e7000b] text-xs font-medium text-white shadow-none hover:bg-[#c80009]"
                 disabled={isSubmitting}
                 onClick={handleDeleteConfirm}
               >

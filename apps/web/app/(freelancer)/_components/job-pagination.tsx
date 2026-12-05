@@ -80,9 +80,9 @@ export function JobPagination({
   const paginationItems = getPaginationItems(currentPage, totalPages);
 
   return (
-    <div className="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-t border-border pt-6 font-sans text-xs">
+    <div className="mt-8 flex flex-col justify-between gap-4 border-t border-[#090a0c]/12 pt-6 font-sans text-xs sm:flex-row sm:items-center dark:border-white/10">
       {/* 1. Result Count */}
-      <div className="flex items-center text-muted-foreground">
+      <div className="flex items-center font-mono text-[11px] uppercase tracking-[0.06em] tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
         <span>{t("paginationShowing", { from, to, total: totalResults })}</span>
       </div>
 
@@ -90,21 +90,29 @@ export function JobPagination({
       <div className="flex flex-wrap items-center gap-3 self-center sm:self-auto">
         {/* Page size selector: 10, 20 */}
         {onPageSizeChange && (
-          <div className="flex items-center gap-1.5">
-            <span className="text-muted-foreground">{t("paginationPerPage")}</span>
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+              {t("paginationPerPage")}
+            </span>
             <Select
               value={String(pageSize)}
               onValueChange={(val) => onPageSizeChange(Number(val))}
               disabled={isLoading}
             >
-              <SelectTrigger className="h-8 rounded-full border border-border bg-card px-3 text-xs font-medium w-[76px] cursor-pointer">
+              <SelectTrigger className="h-8 w-[76px] cursor-pointer rounded-none border border-[#090a0c]/12 bg-[#ffffff] px-3 font-mono text-xs font-medium text-[#090a0c] shadow-none dark:border-white/12 dark:bg-[#121416] dark:text-[#f0f2f5]">
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent className="rounded-xl border border-border bg-card p-1 shadow-lg">
-                <SelectItem value="10" className="rounded-md text-xs cursor-pointer">
+              <SelectContent className="rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-1 shadow-lg dark:border-white/12 dark:bg-[#121416]">
+                <SelectItem
+                  value="10"
+                  className="cursor-pointer rounded-none font-mono text-xs"
+                >
                   10
                 </SelectItem>
-                <SelectItem value="20" className="rounded-md text-xs cursor-pointer">
+                <SelectItem
+                  value="20"
+                  className="cursor-pointer rounded-none font-mono text-xs"
+                >
                   20
                 </SelectItem>
               </SelectContent>
@@ -120,7 +128,7 @@ export function JobPagination({
             size="sm"
             disabled={currentPage <= 1 || isLoading}
             onClick={() => onPageChange(currentPage - 1)}
-            className="h-8 rounded-full px-3 text-xs font-medium gap-1 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            className="h-8 cursor-pointer gap-1 rounded-none border-[#090a0c]/12 bg-transparent px-3 font-mono text-[11px] uppercase tracking-[0.06em] text-[#090a0c] shadow-none hover:border-[#0069d3] hover:bg-[#f4f5f7] hover:text-[#0069d3] disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/12 dark:text-[#f0f2f5] dark:hover:border-[#388efa] dark:hover:bg-[#1a1d21] dark:hover:text-[#388efa]"
           >
             <ChevronLeft className="size-3.5" />
             <span className="hidden sm:inline">{t("paginationPrevious")}</span>
@@ -133,7 +141,7 @@ export function JobPagination({
                 return (
                   <span
                     key={`ellipsis-${index}`}
-                    className="flex size-8 items-center justify-center text-muted-foreground select-none"
+                    className="flex size-8 items-center justify-center font-mono text-[#686c72] select-none dark:text-[#9a9fa5]"
                   >
                     …
                   </span>
@@ -148,10 +156,10 @@ export function JobPagination({
                   size="icon"
                   disabled={isLoading}
                   onClick={() => onPageChange(item)}
-                  className={`size-8 rounded-full text-xs font-semibold cursor-pointer transition-colors ${
+                  className={`size-8 cursor-pointer rounded-none font-mono text-xs tabular-nums shadow-none transition-colors ${
                     isCurrent
-                      ? "bg-[#0069D3] hover:bg-[#005bb8] text-white shadow-xs pointer-events-none"
-                      : "border border-border text-foreground hover:bg-muted font-normal"
+                      ? "pointer-events-none border border-[#090a0c] bg-[#090a0c] font-semibold text-[#fafafa] dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c]"
+                      : "border border-[#090a0c]/12 bg-transparent font-normal text-[#090a0c] hover:border-[#0069d3] hover:bg-[#f4f5f7] hover:text-[#0069d3] dark:border-white/12 dark:text-[#f0f2f5] dark:hover:border-[#388efa] dark:hover:bg-[#1a1d21] dark:hover:text-[#388efa]"
                   }`}
                 >
                   {item}
@@ -166,7 +174,7 @@ export function JobPagination({
             size="sm"
             disabled={currentPage >= totalPages || isLoading}
             onClick={() => onPageChange(currentPage + 1)}
-            className="h-8 rounded-full px-3 text-xs font-medium gap-1 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            className="h-8 cursor-pointer gap-1 rounded-none border-[#090a0c]/12 bg-transparent px-3 font-mono text-[11px] uppercase tracking-[0.06em] text-[#090a0c] shadow-none hover:border-[#0069d3] hover:bg-[#f4f5f7] hover:text-[#0069d3] disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/12 dark:text-[#f0f2f5] dark:hover:border-[#388efa] dark:hover:bg-[#1a1d21] dark:hover:text-[#388efa]"
           >
             <span className="hidden sm:inline">{t("paginationNext")}</span>
             <ChevronRight className="size-3.5" />

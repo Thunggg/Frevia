@@ -226,7 +226,7 @@ export function ForumPostList({
             <button
               type="button"
               onClick={clearSearch}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#0069D3]/20 bg-[#0069D3]/5 px-2.5 py-0.5 text-[12px] font-medium text-[#0069D3] transition-colors hover:border-[#0069D3]/40"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-none border border-[var(--lp-accent)]/30 bg-[var(--lp-accent-glow)] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[var(--lp-accent)] transition-colors hover:border-[var(--lp-accent)]"
             >
               &quot;{currentSearch}&quot;
               <X className="size-3" />
@@ -236,7 +236,7 @@ export function ForumPostList({
             <button
               type="button"
               onClick={() => navigateToPage(1, searchInput, undefined, false)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#0069D3]/20 bg-[#0069D3]/5 px-2.5 py-0.5 text-[12px] font-medium text-[#0069D3] transition-colors hover:border-[#0069D3]/40"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-none border border-[var(--lp-accent)]/30 bg-[var(--lp-accent-glow)] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[var(--lp-accent)] transition-colors hover:border-[var(--lp-accent)]"
             >
               {t("myPosts")}
               <X className="size-3" />
@@ -379,7 +379,7 @@ export function ForumPostList({
 
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2.5">
-                          <span className="size-1.5 shrink-0 rounded-full bg-[var(--lp-accent)]" />
+                          <span className="size-1.5 shrink-0 rounded-none bg-[var(--lp-accent)]" />
                           <Link
                             href={`/forum/${buildSlugId(categorySlug, categoryId)}/${buildSlugId(post.slug, post.id)}`}
                             className="line-clamp-1 text-sm font-medium tracking-[-0.015em] text-[var(--lp-fg)] transition-colors group-hover:text-[var(--lp-accent)] sm:text-base"

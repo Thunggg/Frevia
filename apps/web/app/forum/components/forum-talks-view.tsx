@@ -181,7 +181,7 @@ export function ForumTalksView({
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-2.5">
                             <span
-                              className="size-1.5 shrink-0 rounded-full bg-[var(--lp-accent)]"
+                              className="size-1.5 shrink-0 rounded-none bg-[var(--lp-accent)]"
                               aria-hidden="true"
                             />
                             <Link
@@ -227,7 +227,7 @@ export function ForumTalksView({
                                 key={i}
                                 src={avatar}
                                 alt="Replier"
-                                className="inline-block size-6 rounded-full object-cover ring-2 ring-[var(--lp-bg)] sm:size-7"
+                                className="inline-block size-6 rounded-none object-cover ring-2 ring-[var(--lp-bg)] sm:size-7"
                               />
                             ))}
                           </div>

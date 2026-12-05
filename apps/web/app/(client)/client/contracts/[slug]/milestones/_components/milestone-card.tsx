@@ -166,8 +166,8 @@ export function MilestoneCard({
         );
       case "IN_PROGRESS":
         return (
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-sky-600 dark:text-sky-400">
-            <span className="size-1.5 rounded-full bg-sky-500 animate-pulse" />
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0069d3] dark:text-[#388efa]">
+            <span className="size-1.5 rounded-none bg-[#0069d3] dark:bg-[#388efa] animate-pulse" />
             <span>{t("statusInProgress")}</span>
           </span>
         );
@@ -272,34 +272,34 @@ export function MilestoneCard({
     <div className="relative py-4 sm:py-5">
       {/* Connecting vertical timeline line */}
       {!isLastMilestone && (
-        <div className="absolute left-[13px] sm:left-[15px] top-11 bottom-0 w-[1px] bg-border/50 -z-0" />
+        <div className="absolute top-11 bottom-0 left-[13px] -z-0 w-[1px] bg-[#090a0c]/12 dark:bg-white/10 sm:left-[15px]" />
       )}
 
-      <div className="relative z-10 flex flex-col md:flex-row md:items-start justify-between gap-3">
+      <div className="relative z-10 flex flex-col justify-between gap-3 md:flex-row md:items-start">
         {/* Left Side: Subtle step indicator + Title & Description + Badges */}
-        <div className="flex items-start gap-3 flex-1 min-w-0">
+        <div className="flex flex-1 min-w-0 items-start gap-3">
           {/* Minimal Step Indicator (No heavy colored bg) */}
-          <div className="flex size-7 sm:size-8 shrink-0 items-center justify-center rounded-full border border-border text-[11px] font-mono text-muted-foreground bg-background">
-            {isCompleted ? <Check className="size-3.5 text-emerald-600" /> : stepNumber}
+          <div className="flex size-7 shrink-0 items-center justify-center rounded-none border border-[#090a0c]/15 bg-[#ffffff] font-mono text-[11px] text-[#686c72] dark:border-white/15 dark:bg-[#121416] dark:text-[#9a9fa5] sm:size-8">
+            {isCompleted ? <Check className="size-3.5 text-emerald-600 dark:text-emerald-400" /> : stepNumber}
           </div>
 
           {/* Details */}
-          <div className="space-y-1 flex-1 min-w-0">
+          <div className="flex-1 min-w-0 space-y-1">
             {/* Title & Code */}
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono text-[11px] text-muted-foreground">
+              <span className="font-mono text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
                 {milestoneCode}
               </span>
-              <span className="text-border">•</span>
+              <span className="text-[#090a0c]/20 dark:text-white/20">•</span>
               {canViewDetail ? (
                 <Link
                   href={detailUrl}
-                  className="font-medium text-sm sm:text-base text-foreground hover:text-[#0069D3] transition-colors line-clamp-1"
+                  className="line-clamp-1 text-sm font-medium text-[#090a0c] transition-colors hover:text-[#0069D3] dark:text-[#f0f2f5] dark:hover:text-[#388efa] sm:text-base"
                 >
                   {milestone.title}
                 </Link>
               ) : (
-                <span className="font-medium text-sm sm:text-base text-foreground line-clamp-1">
+                <span className="line-clamp-1 text-sm font-medium text-[#090a0c] dark:text-[#f0f2f5] sm:text-base">
                   {milestone.title}
                 </span>
               )}
@@ -307,7 +307,7 @@ export function MilestoneCard({
 
             {/* Scope / Description */}
             {milestone.description && (
-              <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed max-w-2xl">
+              <p className="line-clamp-2 max-w-2xl text-xs leading-relaxed text-[#4b5563] dark:text-[#c7ccd2]">
                 {milestone.description}
               </p>
             )}
@@ -315,15 +315,15 @@ export function MilestoneCard({
             {/* Badges & Due Date Row (Text only, no colored bg) */}
             <div className="flex flex-wrap items-center gap-2.5 pt-0.5 text-xs">
               {renderWorkStatusText()}
-              <span className="text-border">•</span>
+              <span className="text-[#090a0c]/20 dark:text-white/20">•</span>
               {renderEscrowStatusText()}
               {milestone.dueDate && (
                 <>
-                  <span className="text-border">•</span>
+                  <span className="text-[#090a0c]/20 dark:text-white/20">•</span>
                   <span
                     className={`inline-flex items-center gap-1 font-mono text-[11px] ${isOverdue || milestone.status === "LATE"
-                      ? "text-rose-600 dark:text-rose-400 font-medium"
-                      : "text-muted-foreground"
+                      ? "font-medium text-rose-600 dark:text-rose-400"
+                      : "text-[#686c72] dark:text-[#9a9fa5]"
                       }`}
                   >
                     <Clock className="size-3" />
@@ -341,10 +341,10 @@ export function MilestoneCard({
         </div>
 
         {/* Right Side: Price & Actions */}
-        <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-start gap-2 shrink-0 pt-2 md:pt-0 pl-10 md:pl-0 border-t sm:border-t-0 border-border/30">
+        <div className="flex shrink-0 items-center justify-between gap-2 border-t border-[#090a0c]/10 pt-2 pl-10 dark:border-white/10 sm:flex-col sm:items-end sm:justify-start sm:border-t-0 md:pt-0 md:pl-0">
           {/* Price */}
           <div className="text-left sm:text-right">
-            <span className="font-mono text-sm sm:text-base font-semibold text-foreground block leading-tight">
+            <span className="block font-mono text-sm font-semibold leading-tight text-[#090a0c] dark:text-[#f0f2f5] sm:text-base">
               ${Number(milestone.amount).toLocaleString("en-US", {
                 minimumFractionDigits: 2,
               })}
@@ -352,13 +352,13 @@ export function MilestoneCard({
           </div>
 
           {/* Action Buttons Row */}
-          <div className="flex items-center gap-1.5 flex-wrap justify-end">
+          <div className="flex flex-wrap items-center justify-end gap-1.5">
             {/* Client: Fund Escrow */}
             {canFundMilestone && canFundPermission && onFund && (
               <Button
                 size="sm"
                 onClick={() => onFund(milestone)}
-                className="h-7 rounded-full bg-[#0069D3] hover:bg-[#0055b3] text-white text-xs font-normal px-3 cursor-pointer"
+                className="h-7 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-3 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
               >
                 <CreditCard className="mr-1 size-3" />
                 {t("fundEscrow")}
@@ -373,7 +373,7 @@ export function MilestoneCard({
                 <Button
                   size="sm"
                   onClick={() => onReview(milestone)}
-                  className="h-7 rounded-full bg-[#0069D3] hover:bg-[#0055b3] text-white text-xs font-normal px-3 cursor-pointer"
+                  className="h-7 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-3 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                 >
                   <FileCheck className="mr-1 size-3" />
                   {t("reviewDelivery")}
@@ -385,7 +385,7 @@ export function MilestoneCard({
               <Button
                 size="sm"
                 onClick={() => onRelease(milestone)}
-                className="h-7 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-normal px-3 cursor-pointer"
+                className="h-7 cursor-pointer rounded-none bg-emerald-600 px-3 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-white hover:bg-emerald-700"
               >
                 <Check className="mr-1 size-3" />
                 {t("releasePayment")}
@@ -403,7 +403,7 @@ export function MilestoneCard({
                   disabled={Boolean(startWorkBlockedReason)}
                   title={startWorkBlockedReason ?? undefined}
                   onClick={() => onStartWork(milestone)}
-                  className="h-7 rounded-full bg-[#0069D3] hover:bg-[#0055b3] text-white text-xs font-normal px-3 cursor-pointer disabled:opacity-50"
+                  className="h-7 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-3 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white disabled:opacity-50 dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                 >
                   {startWorkBlockedReason ? (
                     <Lock className="mr-1 size-3" />
@@ -423,7 +423,7 @@ export function MilestoneCard({
                 <Button
                   size="sm"
                   onClick={() => onSubmitWork(milestone)}
-                  className="h-7 rounded-full bg-[#0069D3] hover:bg-[#0055b3] text-white text-xs font-normal px-3 cursor-pointer"
+                  className="h-7 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-3 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                 >
                   <Upload className="mr-1 size-3" />
                   {milestone.status === "LATE"
@@ -441,7 +441,7 @@ export function MilestoneCard({
                 <Button
                   size="sm"
                   onClick={() => onSubmitWork(milestone)}
-                  className="h-7 rounded-full bg-amber-600 hover:bg-amber-700 text-white text-xs font-normal px-3 cursor-pointer"
+                  className="h-7 cursor-pointer rounded-none bg-amber-600 px-3 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-white hover:bg-amber-700"
                 >
                   <RotateCcw className="mr-1 size-3" />
                   {t("resubmitWork")}
@@ -456,7 +456,7 @@ export function MilestoneCard({
                   variant="outline"
                   size="sm"
                   onClick={() => onViewDispute(milestone)}
-                  className="h-7 rounded-full border-rose-200 dark:border-rose-800 text-rose-600 hover:bg-rose-50 text-xs font-normal px-2.5 cursor-pointer"
+                  className="h-7 cursor-pointer rounded-none border-rose-500/40 px-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-rose-600 hover:bg-rose-50 dark:border-rose-800 dark:text-rose-400 dark:hover:bg-rose-950/40"
                 >
                   <Scale className="mr-1 size-3" />
                   {t("dispute")}
@@ -473,7 +473,7 @@ export function MilestoneCard({
                   variant="ghost"
                   size="sm"
                   onClick={() => onOpenDispute(milestone)}
-                  className="h-7 text-xs text-muted-foreground hover:text-rose-600 px-1.5 cursor-pointer"
+                  className="h-7 cursor-pointer rounded-none px-1.5 text-xs text-[#686c72] hover:text-rose-600 dark:text-[#9a9fa5]"
                   title={t("disputeTooltip")}
                 >
                   <Scale className="size-3.5" />
@@ -486,7 +486,7 @@ export function MilestoneCard({
                 variant="ghost"
                 size="sm"
                 onClick={() => onEdit(milestone)}
-                className="h-7 text-xs text-muted-foreground hover:text-[#0069D3] px-1.5 cursor-pointer"
+                className="h-7 cursor-pointer rounded-none px-1.5 text-xs text-[#686c72] hover:text-[#0069D3] dark:text-[#9a9fa5] dark:hover:text-[#388efa]"
                 title={t("editTooltip")}
               >
                 <Edit2 className="size-3.5" />
@@ -499,7 +499,7 @@ export function MilestoneCard({
                 variant="ghost"
                 size="sm"
                 onClick={() => onDelete(milestone)}
-                className="h-7 text-xs text-muted-foreground hover:text-rose-600 px-1.5 cursor-pointer"
+                className="h-7 cursor-pointer rounded-none px-1.5 text-xs text-[#686c72] hover:text-rose-600 dark:text-[#9a9fa5]"
                 title={t("deleteTooltip")}
               >
                 <Trash2 className="size-3.5" />
@@ -512,7 +512,7 @@ export function MilestoneCard({
                 asChild
                 variant="ghost"
                 size="sm"
-                className="h-7 text-xs font-normal text-muted-foreground hover:text-[#0069D3] px-2 cursor-pointer"
+                className="h-7 cursor-pointer rounded-none px-2 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-[#686c72] hover:text-[#0069D3] dark:text-[#9a9fa5] dark:hover:text-[#388efa]"
               >
                 <Link href={detailUrl} className="inline-flex items-center gap-1">
                   <span>{t("details")}</span>

@@ -115,9 +115,9 @@ export function ForumCategoryView({
           <ForumCategorySearch initialSearch={search} />
 
           {categories.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-border px-6 py-16 text-center">
-              <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-[#0069D3]/10 text-[#0069D3]">
-                <MessageSquare className="size-7" />
+            <div className="rounded-none border border-dashed border-[#090a0c]/15 bg-[#f4f5f7] px-6 py-16 text-center dark:border-white/15 dark:bg-[#121416]">
+              <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-none border border-[#090a0c]/12 bg-[#ffffff] text-[#0069d3] dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#388efa]">
+                <MessageSquare className="size-6" />
               </div>
               <p className="text-lg font-medium text-foreground">
                 {search ? t("noCategoriesFoundTitle") : t("noCategoriesTitle")}
@@ -144,7 +144,7 @@ export function ForumCategoryView({
                   href={`/forum/${category.slug}-${category.id}`}
                   className="group flex items-start gap-4 px-1 py-5 transition-colors hover:bg-[#0069D3]/5 sm:items-center sm:py-6 dark:hover:bg-white/[0.02]"
                 >
-                  <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#0069D3]/10 text-[#0069D3]">
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-none border border-[#090a0c]/12 bg-[#0069d3]/10 text-[#0069d3] dark:border-white/12 dark:bg-[#388efa]/15 dark:text-[#388efa]">
                     <MessageSquare className="size-5" />
                   </div>
                   <div className="min-w-0 flex-1">
@@ -239,7 +239,7 @@ export function ForumCategoryView({
 
         <aside className="space-y-6 lg:col-span-4">
           {hasTopCategories ? (
-            <section className="rounded-xl border border-border p-5 sm:p-6">
+            <section className="rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 dark:border-white/10 dark:bg-[#121416] sm:p-6">
               <h2 className="text-sm font-semibold text-foreground">
                 {t("mostActive")}
               </h2>
@@ -265,7 +265,7 @@ export function ForumCategoryView({
           ) : null}
 
           {hasTopUsers ? (
-            <section className="rounded-xl border border-border p-5 sm:p-6">
+            <section className="rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 dark:border-white/10 dark:bg-[#121416] sm:p-6">
               <h2 className="text-sm font-semibold text-foreground">
                 {t("topContributors")}
               </h2>

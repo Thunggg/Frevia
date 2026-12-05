@@ -290,17 +290,17 @@ export function SearchFiltersSidebar({
   );
 
   return (
-    <aside className="w-full lg:w-72 shrink-0 space-y-5 font-sans text-sm">
+    <aside className="w-full shrink-0 space-y-5 border border-[#090a0c]/12 bg-[#ffffff] p-5 font-sans text-sm dark:border-white/10 dark:bg-[#121416] lg:w-72">
       {/* Header with Clear Action */}
-      <div className="flex items-center justify-between pb-1 border-b border-border">
-        <h2 className="font-bold text-base text-foreground">
+      <div className="flex items-center justify-between border-b border-[#090a0c]/12 pb-3 dark:border-white/10">
+        <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
           {t("sidebar.title")}
         </h2>
         {hasActiveFilters && (
           <button
             type="button"
             onClick={handleClearAllFilters}
-            className="inline-flex items-center gap-1 text-xs font-semibold text-[#0069D3] hover:text-[#005bb8] dark:text-blue-400 cursor-pointer"
+            className="inline-flex cursor-pointer items-center gap-1 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#0069d3] hover:underline dark:text-[#388efa]"
           >
             <RotateCcw className="size-3" />
             <span>{t("sidebar.clearFilters")}</span>
@@ -309,17 +309,17 @@ export function SearchFiltersSidebar({
       </div>
 
       {/* 1. Category Filter (Popover / Dropdown with Search & Checkbox) */}
-      <div className="border-b border-border/80 pb-5">
+      <div className="border-b border-[#090a0c]/12 pb-5 dark:border-white/10">
         <button
           type="button"
           onClick={() => toggleSection("category")}
-          className="flex w-full items-center justify-between font-semibold text-foreground hover:text-[#0069D3] transition-colors cursor-pointer"
+          className="flex w-full cursor-pointer items-center justify-between text-xs font-semibold uppercase tracking-[0.06em] text-[#090a0c] transition-colors hover:text-[#0069d3] dark:text-[#f0f2f5] dark:hover:text-[#388efa]"
         >
           <span>{t("sidebar.category")}</span>
           {openSections.category ? (
-            <ChevronUp className="size-4 text-muted-foreground" />
+            <ChevronUp className="size-4 text-[#686c72] dark:text-[#9a9fa5]" />
           ) : (
-            <ChevronDown className="size-4 text-muted-foreground" />
+            <ChevronDown className="size-4 text-[#686c72] dark:text-[#9a9fa5]" />
           )}
         </button>
 
@@ -330,7 +330,7 @@ export function SearchFiltersSidebar({
               type="button"
               onClick={() => setIsCategoryOpen((prev) => !prev)}
               aria-expanded={isCategoryOpen}
-              className="flex w-full items-center justify-between rounded-xl border border-border bg-card px-3 py-2 text-xs font-medium text-foreground hover:border-[#0069D3]/60 transition-colors cursor-pointer"
+              className="flex w-full cursor-pointer items-center justify-between rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-3 py-2 text-xs font-medium text-[#090a0c] transition-colors hover:border-[#0069d3] dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:hover:border-[#388efa]"
             >
               <span className="truncate pr-2">
                 {optimisticCategorySlugs.length === 0
@@ -344,7 +344,7 @@ export function SearchFiltersSidebar({
                       })}
               </span>
               <ChevronDown
-                className={`size-4 text-muted-foreground shrink-0 transition-transform duration-200 ${
+                className={`size-4 shrink-0 text-[#686c72] transition-transform duration-200 dark:text-[#9a9fa5] ${
                   isCategoryOpen ? "rotate-180" : ""
                 }`}
               />
@@ -352,23 +352,23 @@ export function SearchFiltersSidebar({
 
             {/* Popover Content */}
             {isCategoryOpen && (
-              <div className="absolute top-full left-0 right-0 z-30 mt-1.5 rounded-2xl border border-border bg-card p-2.5 shadow-xl space-y-2">
+              <div className="absolute left-0 right-0 top-full z-30 mt-1 space-y-2 rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-2.5 shadow-lg dark:border-white/12 dark:bg-[#121416]">
                 {/* Search box inside popover */}
                 <div className="relative flex items-center">
-                  <Search className="absolute left-2.5 size-3.5 text-muted-foreground pointer-events-none" />
+                  <Search className="pointer-events-none absolute left-2.5 size-3.5 text-[#686c72] dark:text-[#9a9fa5]" />
                   <input
                     type="text"
                     placeholder={t("sidebar.searchCategory")}
                     value={categorySearch}
                     onChange={(e) => setCategorySearch(e.target.value)}
-                    className="w-full rounded-lg border border-border bg-background pl-8 pr-7 py-1.5 text-xs text-foreground placeholder:text-muted-foreground outline-none focus:border-[#0069D3]"
+                    className="w-full rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] py-1.5 pl-8 pr-7 text-xs text-[#090a0c] placeholder:text-[#686c72] outline-none focus:border-[#0069d3] dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:placeholder:text-[#9a9fa5] dark:focus:border-[#388efa]"
                     autoFocus
                   />
                   {categorySearch && (
                     <button
                       type="button"
                       onClick={() => setCategorySearch("")}
-                      className="absolute right-2 text-muted-foreground hover:text-foreground cursor-pointer"
+                      className="absolute right-2 cursor-pointer text-[#686c72] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]"
                     >
                       <X className="size-3" />
                     </button>
@@ -376,20 +376,20 @@ export function SearchFiltersSidebar({
                 </div>
 
                 {/* List with Checkboxes */}
-                <div className="max-h-56 overflow-y-auto space-y-1 pr-1 text-xs">
+                <div className="max-h-56 space-y-0.5 overflow-y-auto pr-1 text-xs">
                   {/* All Categories Option */}
-                  <label className="flex items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-muted/70 transition-colors cursor-pointer">
+                  <label className="flex cursor-pointer items-center gap-2 rounded-none px-2 py-1.5 transition-colors hover:bg-[#f4f5f7] dark:hover:bg-[#1a1d21]">
                     <Checkbox
                       checked={optimisticCategorySlugs.length === 0}
                       onCheckedChange={handleSelectAllCategories}
                     />
-                    <span className="font-medium text-foreground">
+                    <span className="font-medium text-[#090a0c] dark:text-[#f0f2f5]">
                       {t("sidebar.allCategories")}
                     </span>
                   </label>
 
                   {filteredCategories.length === 0 ? (
-                    <p className="px-2 py-3 text-center text-xs text-muted-foreground">
+                    <p className="px-2 py-3 text-center text-xs text-[#686c72] dark:text-[#9a9fa5]">
                       {t("sidebar.noCategoriesFound")}
                     </p>
                   ) : (
@@ -400,13 +400,13 @@ export function SearchFiltersSidebar({
                       return (
                         <label
                           key={cat.id}
-                          className="flex items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-muted/70 transition-colors cursor-pointer"
+                          className="flex cursor-pointer items-center gap-2 rounded-none px-2 py-1.5 transition-colors hover:bg-[#f4f5f7] dark:hover:bg-[#1a1d21]"
                         >
                           <Checkbox
                             checked={isChecked}
                             onCheckedChange={() => toggleCategory(cat.slug)}
                           />
-                          <span className="truncate text-foreground">
+                          <span className="truncate text-[#090a0c] dark:text-[#f0f2f5]">
                             {cat.name}
                           </span>
                         </label>
@@ -419,21 +419,21 @@ export function SearchFiltersSidebar({
 
             {/* Selected category chips */}
             {optimisticCategorySlugs.length > 0 && (
-              <div className="flex flex-wrap gap-1.5 mt-2.5">
+              <div className="mt-2.5 flex flex-wrap gap-1.5">
                 {optimisticCategorySlugs.map((slug) => {
                   const cat = categories.find((c) => c.slug === slug);
                   return (
                     <span
                       key={slug}
-                      className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-0.5 text-[11px] font-medium text-foreground"
+                      className="inline-flex items-center gap-1 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-2 py-0.5 font-mono text-[11px] font-medium text-[#090a0c] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#f0f2f5]"
                     >
-                      <span className="truncate max-w-[140px]">
+                      <span className="max-w-[140px] truncate">
                         {cat?.name ?? slug}
                       </span>
                       <button
                         type="button"
                         onClick={() => toggleCategory(slug)}
-                        className="hover:opacity-70 cursor-pointer"
+                        className="cursor-pointer transition-opacity hover:opacity-70"
                       >
                         <X className="size-3" />
                       </button>
@@ -447,17 +447,17 @@ export function SearchFiltersSidebar({
       </div>
 
       {/* 2. Budget Filter (Fixed-Price) */}
-      <div className="border-b border-border/80 pb-5">
+      <div className="border-b border-[#090a0c]/12 pb-5 dark:border-white/10">
         <button
           type="button"
           onClick={() => toggleSection("budget")}
-          className="flex w-full items-center justify-between font-semibold text-foreground hover:text-[#0069D3] transition-colors cursor-pointer"
+          className="flex w-full cursor-pointer items-center justify-between text-xs font-semibold uppercase tracking-[0.06em] text-[#090a0c] transition-colors hover:text-[#0069d3] dark:text-[#f0f2f5] dark:hover:text-[#388efa]"
         >
           <span>{t("sidebar.budget")}</span>
           {openSections.budget ? (
-            <ChevronUp className="size-4 text-muted-foreground" />
+            <ChevronUp className="size-4 text-[#686c72] dark:text-[#9a9fa5]" />
           ) : (
-            <ChevronDown className="size-4 text-muted-foreground" />
+            <ChevronDown className="size-4 text-[#686c72] dark:text-[#9a9fa5]" />
           )}
         </button>
 
@@ -469,7 +469,7 @@ export function SearchFiltersSidebar({
                 return (
                   <label
                     key={preset.key}
-                    className="flex items-center gap-2 cursor-pointer text-foreground hover:text-[#0069D3] transition-colors"
+                    className="flex cursor-pointer items-center gap-2 text-[#4b5563] transition-colors hover:text-[#0069d3] dark:text-[#c7ccd2] dark:hover:text-[#388efa]"
                   >
                     <Checkbox
                       checked={isSelected}
@@ -494,13 +494,13 @@ export function SearchFiltersSidebar({
             </div>
 
             {/* Custom Range Inputs */}
-            <div className="pt-2 border-t border-border/60">
-              <span className="text-[11px] font-medium text-muted-foreground block mb-1.5">
+            <div className="border-t border-[#090a0c]/10 pt-2.5 dark:border-white/10">
+              <span className="mb-1.5 block font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
                 {t("sidebar.customBudget")}
               </span>
               <div className="flex items-center gap-2">
-                <div className="flex items-center rounded-xl border border-border bg-card px-2.5 py-1.5 text-xs flex-1 focus-within:border-[#0069D3] focus-within:ring-1 focus-within:ring-[#0069D3]/20 transition-all">
-                  <span className="text-muted-foreground mr-1">$</span>
+                <div className="flex flex-1 items-center rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-2.5 py-1.5 text-xs transition-colors focus-within:border-[#0069d3] dark:border-white/12 dark:bg-[#1a1d21] dark:focus-within:border-[#388efa]">
+                  <span className="mr-1 font-mono text-[#686c72] dark:text-[#9a9fa5]">$</span>
                   <input
                     type="text"
                     inputMode="decimal"
@@ -521,12 +521,12 @@ export function SearchFiltersSidebar({
                         handleApplyCustomBudget();
                       }
                     }}
-                    className="w-full bg-transparent outline-none text-foreground placeholder:text-muted-foreground"
+                    className="w-full bg-transparent font-mono tabular-nums text-[#090a0c] placeholder:text-[#686c72] outline-none dark:text-[#f0f2f5] dark:placeholder:text-[#9a9fa5]"
                   />
                 </div>
-                <span className="text-muted-foreground text-xs">–</span>
-                <div className="flex items-center rounded-xl border border-border bg-card px-2.5 py-1.5 text-xs flex-1 focus-within:border-[#0069D3] focus-within:ring-1 focus-within:ring-[#0069D3]/20 transition-all">
-                  <span className="text-muted-foreground mr-1">$</span>
+                <span className="text-xs text-[#686c72] dark:text-[#9a9fa5]">–</span>
+                <div className="flex flex-1 items-center rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-2.5 py-1.5 text-xs transition-colors focus-within:border-[#0069d3] dark:border-white/12 dark:bg-[#1a1d21] dark:focus-within:border-[#388efa]">
+                  <span className="mr-1 font-mono text-[#686c72] dark:text-[#9a9fa5]">$</span>
                   <input
                     type="text"
                     inputMode="decimal"
@@ -547,7 +547,7 @@ export function SearchFiltersSidebar({
                         handleApplyCustomBudget();
                       }
                     }}
-                    className="w-full bg-transparent outline-none text-foreground placeholder:text-muted-foreground"
+                    className="w-full bg-transparent font-mono tabular-nums text-[#090a0c] placeholder:text-[#686c72] outline-none dark:text-[#f0f2f5] dark:placeholder:text-[#9a9fa5]"
                   />
                 </div>
               </div>
@@ -557,17 +557,17 @@ export function SearchFiltersSidebar({
       </div>
 
       {/* 3. Hiring Type Filter */}
-      <div className="border-b border-border/80 pb-5">
+      <div className="border-b border-[#090a0c]/12 pb-5 dark:border-white/10">
         <button
           type="button"
           onClick={() => toggleSection("hiringType")}
-          className="flex w-full items-center justify-between font-semibold text-foreground hover:text-[#0069D3] transition-colors cursor-pointer"
+          className="flex w-full cursor-pointer items-center justify-between text-xs font-semibold uppercase tracking-[0.06em] text-[#090a0c] transition-colors hover:text-[#0069d3] dark:text-[#f0f2f5] dark:hover:text-[#388efa]"
         >
           <span>{t("sidebar.hiringType")}</span>
           {openSections.hiringType ? (
-            <ChevronUp className="size-4 text-muted-foreground" />
+            <ChevronUp className="size-4 text-[#686c72] dark:text-[#9a9fa5]" />
           ) : (
-            <ChevronDown className="size-4 text-muted-foreground" />
+            <ChevronDown className="size-4 text-[#686c72] dark:text-[#9a9fa5]" />
           )}
         </button>
 
@@ -578,7 +578,7 @@ export function SearchFiltersSidebar({
               return (
                 <label
                   key={type.key}
-                  className="flex items-center gap-2 cursor-pointer text-foreground hover:text-[#0069D3] transition-colors"
+                  className="flex cursor-pointer items-center gap-2 text-[#4b5563] transition-colors hover:text-[#0069d3] dark:text-[#c7ccd2] dark:hover:text-[#388efa]"
                 >
                   <Checkbox
                     checked={isSelected}
@@ -597,17 +597,17 @@ export function SearchFiltersSidebar({
       </div>
 
       {/* 4. Date Posted (Time Range) */}
-      <div className="border-b border-border/80 pb-5">
+      <div className="border-b border-[#090a0c]/12 pb-5 dark:border-white/10">
         <button
           type="button"
           onClick={() => toggleSection("time")}
-          className="flex w-full items-center justify-between font-semibold text-foreground hover:text-[#0069D3] transition-colors cursor-pointer"
+          className="flex w-full cursor-pointer items-center justify-between text-xs font-semibold uppercase tracking-[0.06em] text-[#090a0c] transition-colors hover:text-[#0069d3] dark:text-[#f0f2f5] dark:hover:text-[#388efa]"
         >
           <span>{t("sidebar.datePosted")}</span>
           {openSections.time ? (
-            <ChevronUp className="size-4 text-muted-foreground" />
+            <ChevronUp className="size-4 text-[#686c72] dark:text-[#9a9fa5]" />
           ) : (
-            <ChevronDown className="size-4 text-muted-foreground" />
+            <ChevronDown className="size-4 text-[#686c72] dark:text-[#9a9fa5]" />
           )}
         </button>
 
@@ -618,7 +618,7 @@ export function SearchFiltersSidebar({
               return (
                 <label
                   key={opt.key}
-                  className="flex items-center gap-2 cursor-pointer text-foreground hover:text-[#0069D3] transition-colors"
+                  className="flex cursor-pointer items-center gap-2 text-[#4b5563] transition-colors hover:text-[#0069d3] dark:text-[#c7ccd2] dark:hover:text-[#388efa]"
                 >
                   <Checkbox
                     checked={isSelected}
@@ -637,17 +637,17 @@ export function SearchFiltersSidebar({
       </div>
 
       {/* 5. Skill Filter (Searchable Multi-select) */}
-      <div className="pb-2">
+      <div className="pb-1">
         <button
           type="button"
           onClick={() => toggleSection("skill")}
-          className="flex w-full items-center justify-between font-semibold text-foreground hover:text-[#0069D3] transition-colors cursor-pointer"
+          className="flex w-full cursor-pointer items-center justify-between text-xs font-semibold uppercase tracking-[0.06em] text-[#090a0c] transition-colors hover:text-[#0069d3] dark:text-[#f0f2f5] dark:hover:text-[#388efa]"
         >
           <span>{t("sidebar.skills")}</span>
           {openSections.skill ? (
-            <ChevronUp className="size-4 text-muted-foreground" />
+            <ChevronUp className="size-4 text-[#686c72] dark:text-[#9a9fa5]" />
           ) : (
-            <ChevronDown className="size-4 text-muted-foreground" />
+            <ChevronDown className="size-4 text-[#686c72] dark:text-[#9a9fa5]" />
           )}
         </button>
 
@@ -655,7 +655,7 @@ export function SearchFiltersSidebar({
           <div ref={skillContainerRef} className="relative mt-3 space-y-2">
             {/* Search Input for skills */}
             <div className="relative flex items-center">
-              <Search className="absolute left-3 size-3.5 text-muted-foreground pointer-events-none" />
+              <Search className="pointer-events-none absolute left-3 size-3.5 text-[#686c72] dark:text-[#9a9fa5]" />
               <input
                 type="text"
                 placeholder={t("sidebar.skillPlaceholder")}
@@ -674,15 +674,15 @@ export function SearchFiltersSidebar({
                     }
                   }
                 }}
-                className="w-full rounded-xl border border-border bg-card pl-9 pr-8 py-2 text-xs text-foreground placeholder:text-muted-foreground outline-none focus:border-[#0069D3] focus:ring-1 focus:ring-[#0069D3]"
+                className="w-full rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] py-2 pl-9 pr-8 text-xs text-[#090a0c] placeholder:text-[#686c72] outline-none transition-colors focus:border-[#0069d3] dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:placeholder:text-[#9a9fa5] dark:focus:border-[#388efa]"
               />
               {isSearchingSkills ? (
-                <Loader2 className="absolute right-2.5 size-3.5 animate-spin text-muted-foreground" />
+                <Loader2 className="absolute right-2.5 size-3.5 animate-spin text-[#686c72] dark:text-[#9a9fa5]" />
               ) : skillSearchText ? (
                 <button
                   type="button"
                   onClick={() => setSkillSearchText("")}
-                  className="absolute right-2.5 text-muted-foreground hover:text-foreground cursor-pointer"
+                  className="absolute right-2.5 cursor-pointer text-[#686c72] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]"
                 >
                   <X className="size-3.5" />
                 </button>
@@ -691,7 +691,7 @@ export function SearchFiltersSidebar({
 
             {/* Dropdown menu with search results & checkboxes */}
             {isSkillMenuOpen && (
-              <div className="absolute top-full left-0 right-0 z-30 mt-1.5 rounded-2xl border border-border bg-card p-2 shadow-2xl max-h-56 overflow-y-auto space-y-1 text-xs">
+              <div className="absolute left-0 right-0 top-full z-30 mt-1 max-h-56 space-y-0.5 overflow-y-auto rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-2 text-xs shadow-lg dark:border-white/12 dark:bg-[#121416]">
                 {/* Option to add custom skill if typed and not exactly matching */}
                 {skillSearchText.trim() &&
                   !skillOptions.some(
@@ -702,7 +702,7 @@ export function SearchFiltersSidebar({
                     <button
                       type="button"
                       onClick={() => handleAddSkill(skillSearchText.trim())}
-                      className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs font-medium text-[#0069D3] dark:text-blue-400 hover:bg-muted/70 transition-colors cursor-pointer"
+                      className="flex w-full cursor-pointer items-center gap-2 rounded-none px-2.5 py-1.5 text-left text-xs font-medium text-[#0069d3] transition-colors hover:bg-[#f4f5f7] dark:text-[#388efa] dark:hover:bg-[#1a1d21]"
                     >
                       <span className="font-bold">+</span>
                       <span className="truncate">
@@ -714,7 +714,7 @@ export function SearchFiltersSidebar({
                   )}
 
                 {skillOptions.length === 0 && !isSearchingSkills ? (
-                  <p className="px-2 py-3 text-center text-xs text-muted-foreground">
+                  <p className="px-2 py-3 text-center text-xs text-[#686c72] dark:text-[#9a9fa5]">
                     {t("sidebar.noSkillsFound")}
                   </p>
                 ) : (
@@ -725,7 +725,7 @@ export function SearchFiltersSidebar({
                     return (
                       <label
                         key={opt.id}
-                        className="flex items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-muted/70 transition-colors cursor-pointer"
+                        className="flex cursor-pointer items-center gap-2 rounded-none px-2 py-1.5 transition-colors hover:bg-[#f4f5f7] dark:hover:bg-[#1a1d21]"
                       >
                         <Checkbox
                           checked={isChecked}
@@ -737,7 +737,7 @@ export function SearchFiltersSidebar({
                             }
                           }}
                         />
-                        <span className="truncate text-foreground">
+                        <span className="truncate text-[#090a0c] dark:text-[#f0f2f5]">
                           {opt.name}
                         </span>
                       </label>
@@ -753,13 +753,13 @@ export function SearchFiltersSidebar({
                 {selectedSkills.map((sk) => (
                   <span
                     key={sk}
-                    className="inline-flex items-center gap-1 rounded-full bg-blue-50 text-blue-800 dark:bg-blue-950 dark:text-blue-200 border border-blue-200 dark:border-blue-800 px-2.5 py-0.5 text-xs font-medium"
+                    className="inline-flex items-center gap-1 rounded-none border border-[#0069d3]/30 bg-[#0069d3]/10 px-2 py-0.5 font-mono text-[11px] font-medium text-[#0069d3] dark:border-[#388efa]/30 dark:bg-[#388efa]/10 dark:text-[#388efa]"
                   >
-                    <span className="truncate max-w-[120px]">{sk}</span>
+                    <span className="max-w-[120px] truncate">{sk}</span>
                     <button
                       type="button"
                       onClick={() => handleRemoveSkill(sk)}
-                      className="hover:opacity-70 cursor-pointer"
+                      className="cursor-pointer transition-opacity hover:opacity-70"
                     >
                       <X className="size-3" />
                     </button>
@@ -771,7 +771,7 @@ export function SearchFiltersSidebar({
                     onClick={() => {
                       applyUpdates({ skill: null });
                     }}
-                    className="text-[11px] text-muted-foreground hover:text-destructive cursor-pointer px-1 py-0.5"
+                    className="cursor-pointer px-1 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] hover:text-[#e7000b] dark:text-[#9a9fa5]"
                   >
                     {t("clearSearch")}
                   </button>

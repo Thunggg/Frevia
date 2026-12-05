@@ -22,10 +22,10 @@ export function ContractStatusTabs({
 }: ContractStatusTabsProps) {
   return (
     <div className="
-      flex h-8 items-center gap-1
-      overflow-x-auto rounded-full
-      bg-[#F1F0F5] p-1 text-xs
-      dark:bg-muted scrollbar-none
+      flex items-center gap-1.5
+      overflow-x-auto border border-[#090a0c]/12
+      bg-[#f4f5f7] p-1 text-xs
+      dark:border-white/10 dark:bg-[#121416] scrollbar-none
     ">
       {tabs.map((tab) => {
         const isActive = selectedTab === tab.value;
@@ -37,15 +37,15 @@ export function ContractStatusTabs({
             type="button"
             onClick={() => onSelectTab(tab.value)}
             className={`
-              inline-flex h-6 cursor-pointer
+              inline-flex h-7 cursor-pointer
               items-center gap-1.5
-              whitespace-nowrap rounded-full
-              px-3
-              font-medium transition-all text-xs
+              whitespace-nowrap rounded-none border
+              px-3 font-mono text-[11px] uppercase tracking-[0.06em]
+              transition-colors
               ${
                 isActive
-                  ? "bg-background font-semibold text-foreground shadow-xs"
-                  : "text-muted-foreground hover:text-foreground"
+                  ? "border-[#090a0c]/15 bg-[#ffffff] font-semibold text-[#090a0c] dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#f0f2f5]"
+                  : "border-transparent font-medium text-[#686c72] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]"
               }
             `}
           >
@@ -54,13 +54,11 @@ export function ContractStatusTabs({
             {count > 0 && (
               <span
                 className={`
-                  rounded-full px-1.5
-                  py-0 text-[10px]
-                  font-semibold leading-tight
+                  font-mono text-[10px] font-semibold tabular-nums leading-tight
                   ${
                     isActive
-                      ? "bg-[#0069D3]/10 text-[#0069D3]"
-                      : "bg-muted-foreground/15 text-muted-foreground"
+                      ? "text-[#0069d3] dark:text-[#388efa]"
+                      : "text-[#686c72] dark:text-[#9a9fa5]"
                   }
                 `}
               >

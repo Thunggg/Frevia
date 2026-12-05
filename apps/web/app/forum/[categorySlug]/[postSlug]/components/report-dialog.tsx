@@ -113,7 +113,7 @@ export function ReportDialog({
   // Nếu đã report và dialog đang đóng → hiển thị badge "Reported"
   if (reported && !open) {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-md bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-600/20 dark:bg-amber-950/40 dark:text-amber-300 dark:ring-amber-400/25">
+      <span className="inline-flex items-center gap-1.5 rounded-none border border-amber-600/30 bg-amber-50 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-amber-700 dark:border-amber-400/30 dark:bg-amber-950/40 dark:text-amber-300">
         <CheckCircle2 className="size-3.5" />
         {t("reported")}
       </span>
@@ -132,17 +132,17 @@ export function ReportDialog({
           <Button
             variant="ghost"
             size="xs"
-            className="gap-1 text-muted-foreground hover:!text-amber-600"
+            className="cursor-pointer gap-1 rounded-none font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--lp-fg-muted)] hover:!text-amber-600"
           >
             <Flag className="size-3.5" />
             {t("report")}
           </Button>
         )}
       </DialogTrigger>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="rounded-none border border-[#090a0c]/15 bg-[#ffffff] text-[#090a0c] dark:border-white/12 dark:bg-[#121416] dark:text-[#f0f2f5] sm:max-w-md">
         <DialogHeader>
           <DialogTitle>{t("reportTitle")}</DialogTitle>
-          <DialogDescription>
+          <DialogDescription className="text-[#4b5563] dark:text-[#c7ccd2]">
             {reported ? t("alreadyReported") : t("reportPrompt")}
           </DialogDescription>
         </DialogHeader>
@@ -150,13 +150,15 @@ export function ReportDialog({
         {reported ? (
           <div className="flex flex-col items-center gap-3 py-6">
             <CheckCircle2 className="size-12 text-amber-500" />
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-[#4b5563] dark:text-[#c7ccd2]">
               {t("alreadyReportedDetail")}
             </p>
           </div>
         ) : (
           <div className="space-y-2">
-            <Label htmlFor="report-reason">{t("reportReason")}</Label>
+            <Label htmlFor="report-reason" className="font-mono text-xs uppercase tracking-[0.06em]">
+              {t("reportReason")}
+            </Label>
             <Textarea
               id="report-reason"
               placeholder={t("reportReasonPlaceholder")}
@@ -164,7 +166,7 @@ export function ReportDialog({
               value={reason}
               onChange={(e) => setReason(e.target.value)}
               disabled={reportMutation.isPending}
-              className="resize-none"
+              className="resize-none rounded-none border-[#090a0c]/15 bg-[#ffffff] dark:border-white/12 dark:bg-[#1a1d21]"
             />
           </div>
         )}
@@ -174,6 +176,7 @@ export function ReportDialog({
             variant="outline"
             onClick={() => setOpen(false)}
             disabled={reportMutation.isPending}
+            className="cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-xs uppercase tracking-[0.06em] dark:border-white/12"
           >
             {reported ? t("close") : t("cancel")}
           </Button>
@@ -182,6 +185,7 @@ export function ReportDialog({
               variant="destructive"
               onClick={() => reportMutation.mutate()}
               disabled={!reason.trim() || reportMutation.isPending}
+              className="cursor-pointer rounded-none font-mono text-xs uppercase tracking-[0.06em]"
             >
               {reportMutation.isPending ? (
                 <Loader2 className="size-4 animate-spin" />

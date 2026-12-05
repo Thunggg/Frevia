@@ -63,30 +63,30 @@ function formatRelativeUpdatedAt(
 
 function RecommendedFreelancersSkeleton() {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+    <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
       {Array.from({ length: 4 }).map((_, idx) => (
         <div
           key={idx}
-          className="rounded-xl border border-border bg-card p-4 space-y-3"
+          className="space-y-3 rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-4 dark:border-white/10 dark:bg-[#121416]"
         >
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3">
-              <Skeleton className="size-10 rounded-full shrink-0" />
+              <Skeleton className="size-10 shrink-0 rounded-none" />
               <div className="space-y-1.5">
-                <Skeleton className="h-4 w-32" />
-                <Skeleton className="h-3 w-24" />
+                <Skeleton className="h-4 w-32 rounded-none" />
+                <Skeleton className="h-3 w-24 rounded-none" />
               </div>
             </div>
-            <Skeleton className="h-6 w-24 rounded-full" />
+            <Skeleton className="h-6 w-24 rounded-none" />
           </div>
           <div className="flex flex-wrap gap-1.5">
-            <Skeleton className="h-5 w-16 rounded-md" />
-            <Skeleton className="h-5 w-20 rounded-md" />
-            <Skeleton className="h-5 w-14 rounded-md" />
+            <Skeleton className="h-5 w-16 rounded-none" />
+            <Skeleton className="h-5 w-20 rounded-none" />
+            <Skeleton className="h-5 w-14 rounded-none" />
           </div>
           <div className="flex items-center gap-2 pt-1">
-            <Skeleton className="h-8 w-24 rounded-lg" />
-            <Skeleton className="h-8 w-24 rounded-lg" />
+            <Skeleton className="h-8 w-24 rounded-none" />
+            <Skeleton className="h-8 w-24 rounded-none" />
           </div>
         </div>
       ))}
@@ -281,28 +281,28 @@ export function RecommendedFreelancersSection({
   };
 
   return (
-    <section className="rounded-xl border border-border bg-card p-5 font-sans">
+    <section className="rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 font-sans dark:border-white/10 dark:bg-[#121416]">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-border">
+      <div className="mb-4 flex flex-col justify-between gap-3 border-b border-[#090a0c]/12 pb-3 dark:border-white/10 sm:flex-row sm:items-center">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <h2 className="text-sm sm:text-base font-semibold text-foreground">
+            <h2 className="text-sm font-semibold text-[#090a0c] dark:text-[#f0f2f5] sm:text-base">
               {t("recommendedFreelancersTitle")}
             </h2>
             {!recommendedQuery.isLoading && candidates.length > 0 && (
-              <span className="inline-flex items-center rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground tabular-nums">
+              <span className="inline-flex items-center rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-2 py-0.5 font-mono text-[11px] font-medium tabular-nums text-[#686c72] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
                 {candidates.length}
               </span>
             )}
           </div>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-xs text-[#686c72] dark:text-[#9a9fa5]">
             {t("recommendedFreelancersDesc")}
           </p>
         </div>
 
         <div className="flex items-center gap-2 self-start sm:self-auto">
           {updatedAt && (
-            <span className="text-[11px] text-muted-foreground">
+            <span className="font-mono text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
               {formatRelativeUpdatedAt(updatedAt, t)}
             </span>
           )}
@@ -312,12 +312,12 @@ export function RecommendedFreelancersSection({
             size="sm"
             disabled={recommendedQuery.isFetching || isRefreshingCandidates || Boolean(refreshJobId)}
             onClick={() => void handleRefreshCandidates()}
-            className="h-8 rounded-lg px-3 text-xs font-medium cursor-pointer gap-1.5"
+            className="h-8 cursor-pointer gap-1.5 rounded-none border-[#090a0c]/15 px-3 font-mono text-[11px] font-medium uppercase tracking-[0.05em] hover:bg-[#f4f5f7] dark:border-white/15 dark:hover:bg-[#1a1d21]"
           >
             <RefreshCw
               className={`size-3.5 ${
                 recommendedQuery.isFetching || isRefreshingCandidates || refreshJobId
-                  ? "animate-spin text-primary"
+                  ? "animate-spin text-[#0069d3] dark:text-[#388efa]"
                   : ""
               }`}
             />
@@ -350,14 +350,14 @@ export function RecommendedFreelancersSection({
       {/* Content */}
       {recommendedQuery.isLoading ? (
         <div className="space-y-3">
-          <p className="text-xs text-muted-foreground">
+          <p className="text-xs text-[#686c72] dark:text-[#9a9fa5]">
             {t("loadingRecommendedFreelancers")}
           </p>
           <RecommendedFreelancersSkeleton />
         </div>
       ) : recommendedQuery.isError ? (
-        <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border px-6 py-10 text-center">
-          <p className="text-sm font-medium text-foreground">
+        <div className="flex flex-col items-center justify-center rounded-none border border-dashed border-[#090a0c]/15 px-6 py-10 text-center dark:border-white/15">
+          <p className="text-sm font-medium text-[#090a0c] dark:text-[#f0f2f5]">
             {t("loadRecommendedFreelancersFailed")}
           </p>
           <Button
@@ -365,23 +365,23 @@ export function RecommendedFreelancersSection({
             variant="outline"
             size="sm"
             onClick={() => void recommendedQuery.refetch()}
-            className="mt-3 h-8 rounded-lg text-xs cursor-pointer"
+            className="mt-3 h-8 cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
           >
             {t("retry")}
           </Button>
         </div>
       ) : candidates.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-muted/20 px-6 py-10 text-center">
-          <UserRound className="size-8 text-muted-foreground mb-2.5" />
-          <p className="text-sm font-semibold text-foreground">
+        <div className="flex flex-col items-center justify-center rounded-none border border-dashed border-[#090a0c]/15 bg-[#f4f5f7]/50 px-6 py-10 text-center dark:border-white/15 dark:bg-[#1a1d21]/50">
+          <UserRound className="mb-2.5 size-8 text-[#686c72] dark:text-[#9a9fa5]" />
+          <p className="text-sm font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
             {t("emptyRecommendedFreelancersTitle")}
           </p>
-          <p className="mt-1 max-w-md text-xs text-muted-foreground leading-relaxed">
+          <p className="mt-1 max-w-md text-xs leading-relaxed text-[#686c72] dark:text-[#9a9fa5]">
             {t("emptyRecommendedFreelancersDesc")}
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {candidates.map((candidate) => {
             const name = candidate.displayName || t("freelancerFallback");
             const scorePercent = Math.round(candidate.score * 100);
@@ -404,29 +404,29 @@ export function RecommendedFreelancersSection({
             return (
               <div
                 key={candidate.profileId}
-                className="flex flex-col justify-between rounded-xl border border-border bg-card p-4 space-y-3"
+                className="flex flex-col justify-between space-y-3 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7]/40 p-4 dark:border-white/10 dark:bg-[#1a1d21]/40"
               >
                 <div className="space-y-3">
                   {/* Top Row: Avatar + Name + Match Badge */}
                   <div className="flex items-start justify-between gap-2.5">
                     <div
                       onClick={() => handleOpenProfile(candidate)}
-                      className="flex items-center gap-3 min-w-0 cursor-pointer"
+                      className="flex min-w-0 cursor-pointer items-center gap-3"
                     >
-                      <Avatar className="size-10 rounded-full shrink-0 border border-border">
+                      <Avatar className="size-10 shrink-0 rounded-none border border-[#090a0c]/12 dark:border-white/10">
                         <AvatarImage
                           src={candidate.avatarUrl ?? undefined}
                           alt={name}
                         />
-                        <AvatarFallback className="bg-muted text-foreground text-xs font-semibold">
+                        <AvatarFallback className="rounded-none bg-[#f4f5f7] font-mono text-xs font-semibold text-[#090a0c] dark:bg-[#1a1d21] dark:text-[#f0f2f5]">
                           {name.slice(0, 1).toUpperCase()}
                         </AvatarFallback>
                       </Avatar>
                       <div className="min-w-0">
-                        <h3 className="text-sm font-semibold text-foreground truncate">
+                        <h3 className="truncate text-sm font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                           {name}
                         </h3>
-                        <p className="text-xs text-muted-foreground truncate">
+                        <p className="truncate text-xs text-[#686c72] dark:text-[#9a9fa5]">
                           {candidate.title || t("freelancerFallback")}
                         </p>
                       </div>
@@ -441,9 +441,9 @@ export function RecommendedFreelancersSection({
                           handleOpenExplanation(candidate);
                         }
                       }}
-                      className={`inline-flex items-center gap-1 rounded-md border border-border bg-muted/40 px-2 py-0.5 text-xs font-medium text-foreground shrink-0 ${
+                      className={`inline-flex shrink-0 items-center gap-1 rounded-none border border-[#090a0c]/15 bg-[#ffffff] px-2 py-0.5 font-mono text-[11px] font-medium text-[#090a0c] dark:border-white/12 dark:bg-[#121416] dark:text-[#f0f2f5] ${
                         canClickExplanation
-                          ? "hover:bg-muted cursor-pointer"
+                          ? "cursor-pointer hover:border-[#0069d3] hover:text-[#0069d3] dark:hover:border-[#388efa] dark:hover:text-[#388efa]"
                           : ""
                       }`}
                     >
@@ -451,7 +451,7 @@ export function RecommendedFreelancersSection({
                         {t("matchScore", { score: scorePercent })}
                       </span>
                       {canClickExplanation && (
-                        <span className="text-[11px] text-muted-foreground underline">
+                        <span className="text-[10px] text-[#686c72] underline dark:text-[#9a9fa5]">
                           {t("details")}
                         </span>
                       )}
@@ -459,17 +459,17 @@ export function RecommendedFreelancersSection({
                   </div>
 
                   {/* Quick Sub-scores */}
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
                     <span>
                       {t("skillsMatch")}:{" "}
-                      <strong className="text-foreground font-semibold tabular-nums">
+                      <strong className="font-semibold tabular-nums text-[#090a0c] dark:text-[#f0f2f5]">
                         {skillsPercent}%
                       </strong>
                     </span>
-                    <span className="text-muted-foreground/40">•</span>
+                    <span className="opacity-40">•</span>
                     <span>
                       {t("semanticMatch")}:{" "}
-                      <strong className="text-foreground font-semibold tabular-nums">
+                      <strong className="font-semibold tabular-nums text-[#090a0c] dark:text-[#f0f2f5]">
                         {semanticPercent}%
                       </strong>
                     </span>
@@ -481,13 +481,13 @@ export function RecommendedFreelancersSection({
                       {visibleSkills.map((skill) => (
                         <span
                           key={skill.name}
-                          className="rounded-md bg-muted px-2 py-0.5 text-xs text-muted-foreground"
+                          className="rounded-none border border-[#090a0c]/10 bg-[#ffffff] px-2 py-0.5 font-mono text-[10px] text-[#4b5563] dark:border-white/10 dark:bg-[#121416] dark:text-[#c7ccd2]"
                         >
                           {skill.name}
                         </span>
                       ))}
                       {extraSkillsCount > 0 && (
-                        <span className="rounded-md bg-muted px-2 py-0.5 text-xs text-muted-foreground">
+                        <span className="rounded-none border border-[#090a0c]/10 bg-[#ffffff] px-2 py-0.5 font-mono text-[10px] text-[#686c72] dark:border-white/10 dark:bg-[#121416] dark:text-[#9a9fa5]">
                           {t("moreSkills", { count: extraSkillsCount })}
                         </span>
                       )}
@@ -496,13 +496,13 @@ export function RecommendedFreelancersSection({
                 </div>
 
                 {/* Actions Footer */}
-                <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-border">
+                <div className="flex flex-wrap items-center gap-2 border-t border-[#090a0c]/12 pt-2 dark:border-white/10">
                   <Button
                     type="button"
                     variant="outline"
                     size="sm"
                     onClick={() => handleOpenProfile(candidate)}
-                    className="h-8 rounded-lg px-3 text-xs font-medium cursor-pointer gap-1.5"
+                    className="h-8 cursor-pointer gap-1.5 rounded-none border-[#090a0c]/15 px-3 font-mono text-[11px] font-medium uppercase tracking-[0.04em] hover:bg-[#ffffff] dark:border-white/15 dark:hover:bg-[#121416]"
                   >
                     <Eye className="size-3.5" />
                     <span>{t("viewProfile")}</span>
@@ -514,7 +514,7 @@ export function RecommendedFreelancersSection({
                       size="sm"
                       disabled={isMessaging}
                       onClick={() => void handleMessageCandidate(candidate)}
-                      className="h-8 rounded-lg bg-[#0069D3] hover:bg-[#005bb8] text-white px-3 text-xs font-medium cursor-pointer gap-1.5"
+                      className="h-8 cursor-pointer gap-1.5 rounded-none border border-[#090a0c] bg-[#090a0c] px-3 font-mono text-[11px] font-medium uppercase tracking-[0.04em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                     >
                       {isMessaging ? (
                         <Loader2 className="size-3.5 animate-spin" />
@@ -531,7 +531,7 @@ export function RecommendedFreelancersSection({
                       variant="ghost"
                       size="sm"
                       onClick={() => handleOpenExplanation(candidate)}
-                      className="h-8 rounded-lg px-2.5 text-xs font-medium text-muted-foreground hover:text-foreground ml-auto cursor-pointer"
+                      className="ml-auto h-8 cursor-pointer rounded-none px-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.04em] text-[#686c72] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]"
                     >
                       {t("details")}
                     </Button>
@@ -543,7 +543,7 @@ export function RecommendedFreelancersSection({
                     size="sm"
                     disabled={dismissingId === candidate.profileId}
                     onClick={() => void handleDismissCandidate(candidate.profileId)}
-                    className="h-8 rounded-lg px-2 text-[11px] text-muted-foreground hover:text-foreground cursor-pointer"
+                    className="h-8 cursor-pointer rounded-none px-2 font-mono text-[10px] uppercase tracking-[0.04em] text-[#686c72] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]"
                   >
                     {dismissingId === candidate.profileId ? "..." : t("hideCandidate")}
                   </Button>

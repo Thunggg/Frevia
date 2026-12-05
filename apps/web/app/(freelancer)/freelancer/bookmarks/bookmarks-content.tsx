@@ -44,6 +44,7 @@ import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
 import { getBookmarkErrorMessage } from "@/lib/utils";
 import { useActionPermission } from "@/hooks/use-action-permission";
 import type { ViewBookmarkedJobResponseType } from "@shared/types";
+import "@/app/components/home-landing.css";
 
 type BookmarksContentProps = {
   initialJobs: ViewBookmarkedJobResponseType["data"];
@@ -319,48 +320,50 @@ export function BookmarksContent({
   if (!canViewBookmarks) {
     return (
       <div
-        className={`flex flex-col bg-background font-sans ${
+        className={`frevia-landing flex flex-col bg-[var(--lp-bg)] font-sans text-[var(--lp-fg)] ${
           embedded ? "min-h-0 flex-1" : "min-h-dvh"
         }`}
       >
-        {!embedded && <Header role="FREELANCER" />}
+        {!embedded && <Header role="FREELANCER" variant="landing" />}
         <main className="flex-1 font-sans">
-          <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-            <div className="rounded-2xl border border-dashed border-border bg-card/40 p-12 text-center text-muted-foreground">
-              <Bookmark className="size-12 mx-auto mb-4 text-muted-foreground/60" />
-              <h2 className="text-lg font-semibold text-foreground mb-1">
+          <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-8 lg:px-10">
+            <div className="rounded-none border border-dashed border-[var(--lp-ring)] bg-[var(--lp-surface)] p-12 text-center text-[var(--lp-fg-muted)]">
+              <div className="mx-auto mb-4 flex size-12 items-center justify-center border border-[var(--lp-ring)] bg-[var(--lp-bg)]">
+                <Bookmark className="size-6" />
+              </div>
+              <h2 className="text-lg font-medium text-[var(--lp-fg)]">
                 {tBookmark("viewListAccessDenied")}
               </h2>
             </div>
           </div>
         </main>
-        {!embedded && <Footer />}
+        {!embedded && <Footer variant="landing" />}
       </div>
     );
   }
 
   return (
     <div
-      className={`flex flex-col bg-background font-sans ${
+      className={`frevia-landing flex flex-col bg-[var(--lp-bg)] font-sans text-[var(--lp-fg)] ${
         embedded ? "min-h-0 flex-1" : "min-h-dvh"
       }`}
     >
-      {!embedded && <Header role="FREELANCER" />}
+      {!embedded && <Header role="FREELANCER" variant="landing" />}
 
       <main className="flex-1 font-sans">
         {/* Page Header */}
-        <section className="border-b border-border bg-background">
-          <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+        <section className="border-b border-[var(--lp-ring)] bg-[var(--lp-bg)]">
+          <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-8 lg:px-10">
             {!embedded && (
-              <nav className="flex items-center gap-2 font-sans text-xs text-muted-foreground">
+              <nav className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
                 <Link
                   href="/"
-                  className="transition-colors hover:text-foreground font-medium"
+                  className="transition-colors hover:text-[var(--lp-accent)]"
                 >
                   {tCommon("home")}
                 </Link>
-                <span className="text-muted-foreground/30">/</span>
-                <span className="text-foreground font-medium">
+                <span className="opacity-40">/</span>
+                <span className="font-medium text-[var(--lp-fg)]">
                   {t("breadcrumb")}
                 </span>
               </nav>
@@ -372,16 +375,16 @@ export function BookmarksContent({
               } flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between`}
             >
               <div>
-                <h1 className="text-2xl font-bold tracking-tight text-foreground font-sans sm:text-3xl">
+                <h1 className="display-head text-2xl sm:text-3xl">
                   {t("title")}
                 </h1>
-                <p className="mt-1 text-xs font-normal text-muted-foreground">
+                <p className="mt-1.5 text-xs font-normal text-[var(--lp-fg-muted)] sm:text-sm">
                   {t("subtitle")}
                 </p>
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="rounded-full bg-[#F1F0F5] dark:bg-zinc-800 px-3.5 py-1 text-xs font-medium text-muted-foreground">
+                <span className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] tabular-nums text-[var(--lp-fg-muted)]">
                   {t("count", { count: totalCount })}
                 </span>
               </div>
@@ -392,21 +395,21 @@ export function BookmarksContent({
               {/* Keyword Search */}
               <form
                 onSubmit={handleSearchSubmit}
-                className="relative flex-1 max-w-md"
+                className="relative max-w-md flex-1"
               >
-                <Search className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-[var(--lp-fg-muted)]" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={t("searchPlaceholder")}
-                  className="h-10 w-full rounded-full border border-border bg-muted/40 pl-10 pr-10 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:border-[#0069D3] focus:bg-background focus:outline-none focus:ring-1 focus:ring-[#0069D3] transition-colors"
+                  className="h-10 w-full rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] pr-10 pl-10 text-xs text-[var(--lp-fg)] placeholder:text-[var(--lp-fg-muted)] transition-colors focus:border-[var(--lp-accent)] focus:outline-none sm:text-sm"
                 />
                 {searchQuery ? (
                   <button
                     type="button"
                     onClick={handleClearSearch}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
+                    className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-[var(--lp-fg-muted)] hover:text-[var(--lp-fg)]"
                   >
                     <X className="size-4" />
                   </button>
@@ -416,16 +419,16 @@ export function BookmarksContent({
               {/* Status and Sort Controls */}
               <div className="flex flex-wrap items-center gap-2">
                 {/* Status Filter Tabs */}
-                <div className="flex flex-wrap items-center gap-1 rounded-full bg-muted/50 p-1 border border-border/60">
+                <div className="flex flex-wrap items-center gap-1 border border-[var(--lp-ring)] bg-[var(--lp-surface)] p-1">
                   {STATUS_FILTERS.map((item) => (
                     <button
                       key={item.key}
                       type="button"
                       onClick={() => handleStatusFilterChange(item.value)}
-                      className={`rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                      className={`cursor-pointer rounded-none px-3 py-1 font-mono text-[11px] uppercase tracking-[0.06em] transition-colors ${
                         statusFilter === item.value
-                          ? "bg-[#0069D3] text-white shadow-xs font-semibold"
-                          : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                          ? "bg-[var(--lp-inv-bg)] font-semibold text-[var(--lp-inv-fg)]"
+                          : "text-[var(--lp-fg-muted)] hover:bg-[var(--lp-bg)] hover:text-[var(--lp-fg)]"
                       }`}
                     >
                       {item.key === "all"
@@ -443,27 +446,27 @@ export function BookmarksContent({
                 <button
                   type="button"
                   onClick={handleSortOrderToggle}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-background px-3.5 text-xs font-medium text-foreground hover:bg-muted transition-colors cursor-pointer"
+                  className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] px-3.5 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg)] transition-colors hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
                   title={sortOrder === "desc" ? t("sortNewest") : t("sortOldest")}
                 >
-                  <ArrowUpDown className="size-3.5 text-muted-foreground" />
+                  <ArrowUpDown className="size-3.5 text-[var(--lp-fg-muted)]" />
                   <span>
                     {sortOrder === "desc" ? t("sortNewest") : t("sortOldest")}
                   </span>
                 </button>
 
                 {/* Per Page (Limit) Selector */}
-                <div className="hidden sm:flex items-center gap-1 text-xs text-muted-foreground pl-1">
-                  <span>{t("perPage")}:</span>
+                <div className="hidden items-center gap-1 pl-1 font-mono text-[11px] text-[var(--lp-fg-muted)] sm:flex">
+                  <span className="uppercase">{t("perPage")}:</span>
                   {PAGE_SIZE_OPTIONS.map((size) => (
                     <button
                       key={size}
                       type="button"
                       onClick={() => handlePageSizeChange(size)}
-                      className={`h-7 min-w-7 rounded-md px-1.5 text-xs font-medium cursor-pointer transition-colors ${
+                      className={`h-8 min-w-8 cursor-pointer rounded-none border px-2 font-mono text-xs tabular-nums transition-colors ${
                         pageSize === size
-                          ? "bg-foreground text-background font-bold"
-                          : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                          ? "border-[var(--lp-inv-bg)] bg-[var(--lp-inv-bg)] font-semibold text-[var(--lp-inv-fg)]"
+                          : "border-transparent text-[var(--lp-fg-muted)] hover:border-[var(--lp-ring)] hover:text-[var(--lp-fg)]"
                       }`}
                     >
                       {size}
@@ -476,17 +479,17 @@ export function BookmarksContent({
         </section>
 
         {/* Content Area */}
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-8 lg:px-10">
           {/* Loading Transition Indicator */}
           {isPending ? (
-            <div className="mb-4 flex items-center justify-center gap-2 py-4 text-xs font-medium text-muted-foreground animate-pulse">
-              <Loader2 className="size-4 animate-spin text-[#0069D3]" />
+            <div className="mb-4 flex animate-pulse items-center justify-center gap-2 py-4 font-mono text-xs uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
+              <Loader2 className="size-4 animate-spin text-[var(--lp-accent)]" />
               <span>{tCommon("loading")}</span>
             </div>
           ) : null}
 
           {jobs.length ? (
-            <div className={`space-y-3 ${isPending ? "opacity-60 transition-opacity" : ""}`}>
+            <div className={`space-y-4 ${isPending ? "opacity-60 transition-opacity" : ""}`}>
               {jobs.map((job, index) => {
                 const availability = getAvailability(job);
                 const isAvailableToApply =
@@ -501,33 +504,42 @@ export function BookmarksContent({
                       duration: 0.35,
                       delay: index * 0.03,
                     }}
-                    className="group relative flex flex-col justify-between rounded-[28px] border border-border bg-card p-5 sm:p-6 transition-all hover:bg-accent/10 shadow-xs font-sans"
+                    className="group relative flex flex-col justify-between rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-6 font-sans transition-colors hover:border-[var(--lp-accent)] hover:bg-[var(--lp-bg)]"
                   >
                     <div>
                       {/* Top Badges & Actions */}
                       <div className="flex items-center justify-between gap-3">
                         <div className="flex flex-wrap items-center gap-2">
                           <span
-                            className={`inline-flex items-center rounded-full px-3 py-0.5 text-xs font-semibold ${
+                            className={`v-chip ${
                               availability.key === "closed"
-                                ? "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
+                                ? ""
                                 : availability.key === "expired"
-                                  ? "bg-amber-50 text-amber-600 dark:bg-amber-950/50 dark:text-amber-300"
+                                  ? ""
                                   : availability.isExpiring
-                                    ? "bg-red-50 text-red-600 dark:bg-red-950/50 dark:text-red-300"
-                                    : "bg-blue-50 text-[#0069D3] dark:bg-blue-950/50 dark:text-blue-300"
+                                    ? ""
+                                    : "v-chip--active"
                             }`}
                           >
+                            <span
+                              className={`v-chip__dot ${
+                                availability.isExpiring
+                                  ? "bg-[var(--lp-error)]!"
+                                  : availability.key === "expired"
+                                    ? "bg-amber-500!"
+                                    : ""
+                              }`}
+                            />
                             {t(availability.key)}
                           </span>
-                          <span className="inline-flex items-center rounded-full bg-[#D0E1F8] text-[#0069D3] dark:bg-blue-950/60 dark:text-blue-300 px-3 py-0.5 text-xs font-semibold">
+                          <span className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-sub)]">
                             {(JOB_STATUS_KEYS as readonly string[]).includes(
                               job.status,
                             )
                               ? tStatus(job.status)
                               : job.status}
                           </span>
-                          <span className="inline-flex items-center gap-1 text-xs text-muted-foreground font-normal">
+                          <span className="inline-flex items-center gap-1 text-xs font-normal text-[var(--lp-fg-muted)]">
                             <Clock className="size-3.5" />
                             {formatPostedTime(job.createdAt)}
                           </span>
@@ -535,21 +547,19 @@ export function BookmarksContent({
 
                         {/* Top Action Buttons (Quick View & Remove) */}
                         <div className="flex items-center gap-1.5">
-                          {/* Quick View Button */}
                           <button
                             type="button"
                             onClick={() => setQuickViewJob(job)}
-                            className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#F3F3F7] dark:bg-zinc-800 text-muted-foreground hover:text-foreground hover:bg-[#EAE9F0] dark:hover:bg-zinc-700 transition-colors cursor-pointer outline-none"
+                            className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] text-[var(--lp-fg-muted)] transition-colors outline-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
                             title={t("quickView")}
                           >
                             <Eye className="size-4" />
                           </button>
 
-                          {/* Remove button */}
                           <button
                             type="button"
                             onClick={() => setPendingRemoveJobSlug(job.slug)}
-                            className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#F3F3F7] dark:bg-zinc-800 text-muted-foreground hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors cursor-pointer outline-none"
+                            className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] text-[var(--lp-fg-muted)] transition-colors outline-none hover:border-[var(--lp-error)]/40 hover:bg-[var(--lp-error)]/8 hover:text-[var(--lp-error)]"
                             title={t("removeAria")}
                           >
                             <Trash2 className="size-4" />
@@ -558,16 +568,16 @@ export function BookmarksContent({
                       </div>
 
                       {/* Job Title & Budget */}
-                      <div className="mt-3 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                      <div className="mt-3.5 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
                         <Link
                           href={`${jobBaseUrl}/${job.slug}`}
-                          className="text-base sm:text-lg font-bold text-foreground hover:text-[#0069D3] transition-colors line-clamp-1"
+                          className="line-clamp-1 text-lg font-medium tracking-[-0.02em] text-[var(--lp-fg)] transition-colors hover:text-[var(--lp-accent)]"
                         >
                           {job.title}
                         </Link>
-                        <div className="shrink-0 text-xs sm:text-sm font-semibold text-foreground">
+                        <div className="shrink-0 font-mono text-xs font-semibold tabular-nums text-[var(--lp-fg)] sm:text-sm">
                           {formatBudget(job)}{" "}
-                          <span className="font-normal text-muted-foreground">
+                          <span className="font-normal text-[var(--lp-fg-muted)]">
                             (
                             {(JOB_BUDGET_TYPE_KEYS as readonly string[]).includes(
                               job.budgetType,
@@ -580,7 +590,7 @@ export function BookmarksContent({
                       </div>
 
                       {/* Location / Meta */}
-                      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground font-normal">
+                      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-normal text-[var(--lp-fg-muted)]">
                         <span className="inline-flex items-center gap-1">
                           <MapPin className="size-3.5" />
                           {t("remoteWorldwide")}
@@ -589,19 +599,19 @@ export function BookmarksContent({
                     </div>
 
                     {/* Bottom Row: Skills & View Action */}
-                    <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pt-2">
+                    <div className="mt-4 flex flex-col gap-3 border-t border-[var(--lp-ring)] pt-4 sm:flex-row sm:items-center sm:justify-between">
                       <div className="flex flex-wrap items-center gap-1.5">
                         {job.skills?.length > 0 ? (
                           job.skills.map((skill) => (
                             <span
                               key={skill.skillId}
-                              className="rounded-full bg-[#F1F0F5] dark:bg-zinc-800/80 px-3 py-1 text-xs font-medium text-foreground"
+                              className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--lp-fg-sub)]"
                             >
                               {skill.skill.name}
                             </span>
                           ))
                         ) : (
-                          <span className="text-xs text-muted-foreground">
+                          <span className="text-xs text-[var(--lp-fg-muted)]">
                             {t("generalProject")}
                           </span>
                         )}
@@ -612,7 +622,7 @@ export function BookmarksContent({
                           variant="ghost"
                           size="sm"
                           onClick={() => setQuickViewJob(job)}
-                          className="h-8 gap-1.5 rounded-full px-3 text-xs text-muted-foreground hover:text-foreground cursor-pointer"
+                          className="h-9 cursor-pointer gap-1.5 rounded-none border border-[var(--lp-ring)] px-3 text-xs text-[var(--lp-fg-sub)] hover:border-[var(--lp-accent)] hover:bg-transparent hover:text-[var(--lp-accent)]"
                         >
                           <Eye className="size-3.5" />
                           <span>{t("quickView")}</span>
@@ -621,7 +631,7 @@ export function BookmarksContent({
                         {isAvailableToApply ? (
                           <Link
                             href={`${jobBaseUrl}/${job.slug}`}
-                            className="inline-flex items-center gap-1.5 rounded-full bg-[#0069D3] text-white hover:bg-[#005bb8] px-4 py-2 text-xs font-semibold shadow-xs transition-all hover:translate-x-0.5"
+                            className="inline-flex h-9 items-center gap-1.5 rounded-none border border-[var(--lp-accent)] bg-[var(--lp-accent)] px-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-white transition-colors hover:bg-[var(--lp-hero-cta-hover)]"
                           >
                             <BriefcaseBusiness className="size-3.5" />
                             <span>{t("viewJob")}</span>
@@ -629,12 +639,12 @@ export function BookmarksContent({
                           </Link>
                         ) : (
                           <div className="flex items-center gap-2">
-                            <span className="text-xs text-muted-foreground font-medium italic">
+                            <span className="text-xs italic text-[var(--lp-fg-muted)]">
                               {t("applicationsClosed")}
                             </span>
                             <Link
                               href={`${jobBaseUrl}/${job.slug}`}
-                              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background hover:bg-muted text-foreground/80 px-3.5 py-1.5 text-xs font-semibold shadow-xs transition-all"
+                              className="inline-flex h-9 items-center gap-1.5 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-bg)] px-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg)] transition-colors hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
                             >
                               <span>{t("viewJob")}</span>
                               <ArrowRight className="size-3" />
@@ -653,21 +663,21 @@ export function BookmarksContent({
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35 }}
-              className="flex flex-col items-center justify-center rounded-2xl border border-border bg-card/40 px-6 py-16 text-center font-sans"
+              className="flex flex-col items-center justify-center rounded-none border border-dashed border-[var(--lp-ring)] bg-[var(--lp-surface)] px-6 py-16 text-center font-sans"
             >
-              <div className="mb-4 flex size-12 items-center justify-center rounded-full bg-muted text-muted-foreground">
-                <Search className="size-6" />
+              <div className="mb-4 flex size-12 items-center justify-center border border-[var(--lp-ring)] bg-[var(--lp-bg)] text-[var(--lp-fg-muted)]">
+                <Search className="size-5" />
               </div>
-              <p className="text-base font-semibold text-foreground">
+              <p className="text-base font-medium text-[var(--lp-fg)]">
                 {t("noFilterResultsTitle")}
               </p>
-              <p className="mx-auto mt-1 max-w-sm text-xs text-muted-foreground">
+              <p className="mx-auto mt-1.5 max-w-sm text-xs text-[var(--lp-fg-muted)]">
                 {t("noFilterResultsDesc")}
               </p>
               <Button
                 onClick={handleResetAllFilters}
                 variant="outline"
-                className="mt-6 rounded-full text-xs font-medium cursor-pointer"
+                className="mt-6 h-9 cursor-pointer rounded-none border-[var(--lp-ring)] bg-[var(--lp-bg)] px-4 font-mono text-[11px] uppercase tracking-[0.06em] shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
               >
                 {t("clearFilters")}
               </Button>
@@ -678,20 +688,20 @@ export function BookmarksContent({
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35 }}
-              className="flex flex-col items-center justify-center rounded-2xl border border-border bg-card/40 px-6 py-20 text-center font-sans"
+              className="flex flex-col items-center justify-center rounded-none border border-dashed border-[var(--lp-ring)] bg-[var(--lp-surface)] px-6 py-20 text-center font-sans"
             >
-              <div className="mb-4 flex size-12 items-center justify-center rounded-full bg-[#F1F0F5] dark:bg-zinc-800 text-muted-foreground">
-                <Bookmark className="size-6" />
+              <div className="mb-4 flex size-12 items-center justify-center border border-[var(--lp-ring)] bg-[var(--lp-bg)] text-[var(--lp-fg-muted)]">
+                <Bookmark className="size-5" />
               </div>
-              <p className="text-base font-semibold text-foreground">
+              <p className="text-base font-medium text-[var(--lp-fg)]">
                 {t("emptyTitle")}
               </p>
-              <p className="mx-auto mt-1 max-w-xs text-xs text-muted-foreground">
+              <p className="mx-auto mt-1.5 max-w-xs text-xs text-[var(--lp-fg-muted)]">
                 {t("emptyHint")}
               </p>
               <Button
                 asChild
-                className="mt-6 gap-2 rounded-full bg-[#0069D3] text-xs font-medium text-white hover:bg-[#005bb8]"
+                className="mt-6 h-10 gap-2 rounded-none border border-[var(--lp-inv-bg)] bg-[var(--lp-inv-bg)] px-5 text-xs font-medium text-[var(--lp-inv-fg)] shadow-none hover:border-[var(--lp-accent)] hover:bg-[var(--lp-accent)] hover:text-white"
               >
                 <Link href={embedded ? "/freelancer/find-work" : "/find-work"}>
                   {t("browseJobs")}
@@ -703,8 +713,8 @@ export function BookmarksContent({
 
           {/* Pagination Controls */}
           {pagination.totalPages > 1 ? (
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-t border-border pt-4 font-sans">
-              <p className="font-sans text-xs text-muted-foreground">
+            <div className="mt-8 flex flex-col justify-between gap-4 border-t border-[var(--lp-ring)] pt-5 font-sans sm:flex-row sm:items-center">
+              <p className="font-mono text-[11px] uppercase tracking-[0.06em] tabular-nums text-[var(--lp-fg-muted)]">
                 {t("showingCount", {
                   count: jobs.length,
                   total: pagination.total,
@@ -715,7 +725,7 @@ export function BookmarksContent({
                 <Button
                   variant="outline"
                   size="icon"
-                  className="size-8 rounded-full cursor-pointer"
+                  className="size-8 cursor-pointer rounded-none border-[var(--lp-ring)] bg-transparent shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
                   disabled={pagination.page <= 1 || isPending}
                   onClick={() => navigateWithFilters({ page: pagination.page - 1 })}
                 >
@@ -737,17 +747,17 @@ export function BookmarksContent({
                     return (
                       <span key={p} className="flex items-center">
                         {hasGap ? (
-                          <span className="px-1 text-xs text-muted-foreground">
+                          <span className="px-1 font-mono text-xs text-[var(--lp-fg-muted)]">
                             ...
                           </span>
                         ) : null}
                         <Button
                           variant={p === pagination.page ? "default" : "outline"}
                           size="sm"
-                          className={`size-8 rounded-full p-0 text-xs cursor-pointer ${
+                          className={`size-8 cursor-pointer rounded-none p-0 font-mono text-xs tabular-nums shadow-none ${
                             p === pagination.page
-                              ? "bg-[#0069D3] text-white hover:bg-[#005bb8]"
-                              : ""
+                              ? "border border-[var(--lp-inv-bg)] bg-[var(--lp-inv-bg)] font-semibold text-[var(--lp-inv-fg)]"
+                              : "border-[var(--lp-ring)] bg-transparent hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
                           }`}
                           disabled={isPending}
                           onClick={() => navigateWithFilters({ page: p })}
@@ -761,7 +771,7 @@ export function BookmarksContent({
                 <Button
                   variant="outline"
                   size="icon"
-                  className="size-8 rounded-full cursor-pointer"
+                  className="size-8 cursor-pointer rounded-none border-[var(--lp-ring)] bg-transparent shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
                   disabled={
                     pagination.page >= pagination.totalPages || isPending
                   }
@@ -780,67 +790,67 @@ export function BookmarksContent({
         open={Boolean(quickViewJob)}
         onOpenChange={(open) => !open && setQuickViewJob(null)}
       >
-        <DialogContent className="max-h-[min(46rem,calc(100dvh-2rem))] overflow-y-auto sm:max-w-2xl rounded-[26px] border border-border bg-white dark:bg-zinc-900 p-6 shadow-2xl font-sans">
+        <DialogContent className="max-h-[min(46rem,calc(100dvh-2rem))] overflow-y-auto rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-6 font-sans shadow-2xl sm:max-w-2xl dark:border-white/12 dark:bg-[#121416]">
           {quickViewJob ? (
             <>
               <DialogHeader>
-                <div className="flex flex-wrap items-center gap-2 mb-2">
+                <div className="mb-2 flex flex-wrap items-center gap-2">
                   <Badge
                     variant="outline"
-                    className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                    className={`rounded-none px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-[0.06em] ${
                       quickViewJob.status === "OPEN"
-                        ? "border-blue-500/40 bg-blue-50 text-[#0069D3] dark:bg-blue-950/40 dark:text-blue-300"
-                        : "border-zinc-500/30 bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
+                        ? "border-[#0069d3]/40 bg-[#0069d3]/10 text-[#0069d3] dark:border-[#388efa]/40 dark:bg-[#388efa]/15 dark:text-[#388efa]"
+                        : "border-[#090a0c]/15 bg-[#f4f5f7] text-[#686c72] dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#9a9fa5]"
                     }`}
                   >
                     {tStatus(quickViewJob.status)}
                   </Badge>
-                  <span className="text-xs text-muted-foreground flex items-center gap-1">
+                  <span className="flex items-center gap-1 text-xs text-[#686c72] dark:text-[#9a9fa5]">
                     <Clock className="size-3.5" />
                     {formatPostedTime(quickViewJob.createdAt)}
                   </span>
                 </div>
-                <DialogTitle className="text-xl font-bold text-foreground">
+                <DialogTitle className="text-xl font-medium tracking-[-0.02em] text-[#090a0c] dark:text-[#f0f2f5]">
                   {quickViewJob.title}
                 </DialogTitle>
-                <DialogDescription className="text-xs text-muted-foreground">
+                <DialogDescription className="text-xs text-[#686c72] dark:text-[#9a9fa5]">
                   {t("quickViewDescription")}
                 </DialogDescription>
               </DialogHeader>
 
               {/* Quick View Content Details */}
-              <div className="my-4 space-y-4 text-xs sm:text-sm text-foreground">
+              <div className="my-4 space-y-4 text-xs text-[#090a0c] sm:text-sm dark:text-[#f0f2f5]">
                 {/* Highlights grid */}
-                <div className="grid grid-cols-2 gap-3 rounded-2xl bg-muted/40 p-3.5">
+                <div className="grid grid-cols-2 gap-3 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] p-4 dark:border-white/10 dark:bg-[#1a1d21]">
                   <div>
-                    <span className="text-xs text-muted-foreground">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
                       {tCommon("budget", { defaultValue: "Budget" })}
                     </span>
-                    <p className="font-semibold text-foreground mt-0.5">
+                    <p className="mt-0.5 font-mono font-semibold tabular-nums">
                       {formatBudget(quickViewJob)}
                     </p>
                   </div>
                   <div>
-                    <span className="text-xs text-muted-foreground">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
                       {tCommon("deadline", { defaultValue: "Deadline" })}
                     </span>
-                    <p className="font-semibold text-foreground mt-0.5">
+                    <p className="mt-0.5 font-semibold">
                       {formatDate(quickViewJob.deadline)}
                     </p>
                   </div>
                   <div>
-                    <span className="text-xs text-muted-foreground">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
                       {tCommon("expires", { defaultValue: "Expires" })}
                     </span>
-                    <p className="font-semibold text-foreground mt-0.5">
+                    <p className="mt-0.5 font-semibold">
                       {formatDate(quickViewJob.expiryDate)}
                     </p>
                   </div>
                   <div>
-                    <span className="text-xs text-muted-foreground">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
                       {t("client")}
                     </span>
-                    <p className="font-semibold text-foreground mt-0.5">
+                    <p className="mt-0.5 font-mono font-semibold">
                       Client #{quickViewJob.clientId}
                     </p>
                   </div>
@@ -848,17 +858,17 @@ export function BookmarksContent({
 
                 {/* Description snippet */}
                 <div>
-                  <h4 className="font-semibold text-foreground mb-1.5">
+                  <h4 className="mb-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#686c72] dark:text-[#9a9fa5]">
                     {t("description")}
                   </h4>
-                  <div className="max-h-56 overflow-y-auto rounded-xl border border-border p-3 text-xs leading-relaxed text-foreground/80 whitespace-pre-wrap bg-background/50">
+                  <div className="max-h-56 overflow-y-auto rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-3.5 text-xs leading-relaxed whitespace-pre-wrap text-[#4b5563] dark:border-white/10 dark:bg-[#090a0c] dark:text-[#e4e4e7]">
                     {quickViewJob.description}
                   </div>
                 </div>
 
                 {/* Skills */}
                 <div>
-                  <h4 className="font-semibold text-foreground mb-1.5">
+                  <h4 className="mb-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#686c72] dark:text-[#9a9fa5]">
                     {t("skillsRequired")}
                   </h4>
                   <div className="flex flex-wrap gap-1.5">
@@ -866,13 +876,13 @@ export function BookmarksContent({
                       quickViewJob.skills.map((skill) => (
                         <span
                           key={skill.skillId}
-                          className="rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-foreground"
+                          className="rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.04em] text-[#090a0c] dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#f0f2f5]"
                         >
                           {skill.skill.name}
                         </span>
                       ))
                     ) : (
-                      <span className="text-xs text-muted-foreground">
+                      <span className="text-xs text-[#686c72] dark:text-[#9a9fa5]">
                         {t("generalProject")}
                       </span>
                     )}
@@ -881,11 +891,11 @@ export function BookmarksContent({
               </div>
 
               {/* Quick View Footer Actions */}
-              <div className="mt-4 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2 border-t border-border pt-4">
+              <div className="mt-4 flex flex-col-reverse gap-2 border-t border-[#090a0c]/10 pt-4 sm:flex-row sm:items-center sm:justify-between dark:border-white/10">
                 <Button
                   variant="outline"
                   onClick={() => setQuickViewJob(null)}
-                  className="rounded-full text-xs cursor-pointer"
+                  className="h-9 cursor-pointer rounded-none border-[#090a0c]/15 text-xs shadow-none dark:border-white/15"
                 >
                   {tCommon("close", { defaultValue: "Close" })}
                 </Button>
@@ -894,7 +904,7 @@ export function BookmarksContent({
                   <Button
                     variant="outline"
                     asChild
-                    className="rounded-full text-xs cursor-pointer"
+                    className="h-9 cursor-pointer rounded-none border-[#090a0c]/15 text-xs shadow-none dark:border-white/15"
                   >
                     <Link href={`${jobBaseUrl}/${quickViewJob.slug}`}>
                       {t("viewFullJob")}
@@ -904,15 +914,15 @@ export function BookmarksContent({
                   {quickViewJob.status === "OPEN" ? (
                     <Button
                       asChild
-                      className="rounded-full bg-[#0069D3] text-white hover:bg-[#005bb8] text-xs font-semibold cursor-pointer"
+                      className="h-9 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-4 text-xs font-medium text-[#fafafa] shadow-none hover:border-[#0069d3] hover:bg-[#0069d3] dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                     >
                       <Link href={`${jobBaseUrl}/${quickViewJob.slug}`}>
                         {t("applyJob")}
-                        <ArrowRight className="size-3.5 ml-1" />
+                        <ArrowRight className="ml-1 size-3.5" />
                       </Link>
                     </Button>
                   ) : (
-                    <span className="text-xs text-muted-foreground font-medium italic">
+                    <span className="text-xs italic text-[#686c72] dark:text-[#9a9fa5]">
                       {t("applicationsClosed")}
                     </span>
                   )}
@@ -923,66 +933,62 @@ export function BookmarksContent({
         </DialogContent>
       </Dialog>
 
-      {/* Modern Capsule Remove Alert Dialog */}
+      {/* Remove Bookmark Alert Dialog */}
       <AlertDialog
         open={pendingRemoveJobSlug !== null}
         onOpenChange={(open) => !open && setPendingRemoveJobSlug(null)}
       >
-        <AlertDialogContent className="max-w-sm rounded-[26px] border border-black/5 dark:border-white/10 bg-white dark:bg-zinc-900 p-5 shadow-2xl font-sans">
+        <AlertDialogContent className="max-w-sm rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-6 font-sans shadow-2xl dark:border-white/12 dark:bg-[#121416]">
           <div className="flex flex-col gap-3">
-            <div className="px-1">
-              <AlertDialogTitle className="text-base font-bold text-foreground font-sans">
+            <div>
+              <AlertDialogTitle className="font-sans text-base font-medium tracking-[-0.02em] text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("removeTitle")}
               </AlertDialogTitle>
-              <AlertDialogDescription className="mt-1 text-xs text-muted-foreground leading-normal font-sans">
+              <AlertDialogDescription className="mt-1 font-sans text-xs leading-relaxed text-[#686c72] dark:text-[#9a9fa5]">
                 {t("removeHint")}
               </AlertDialogDescription>
             </div>
 
-            <div className="mt-1 flex flex-col gap-2">
+            <div className="mt-2 flex flex-col gap-2">
               <button
                 type="button"
                 disabled={isRemoving}
                 onClick={() =>
                   pendingRemoveJobSlug && void removeBookmark(pendingRemoveJobSlug)
                 }
-                className="group flex w-full items-center justify-between rounded-full px-3.5 py-2.5 bg-red-50 hover:bg-red-100 dark:bg-red-950/40 dark:hover:bg-red-900/50 text-red-600 dark:text-red-400 cursor-pointer transition-all duration-200 outline-none disabled:opacity-50"
+                className="group flex w-full cursor-pointer items-center justify-between rounded-none border border-[#e7000b]/30 bg-[#e7000b]/8 px-3.5 py-2.5 text-[#e7000b] transition-colors outline-none hover:bg-[#e7000b] hover:text-white disabled:opacity-50 dark:border-[#ff6467]/30 dark:bg-[#ff6467]/10 dark:text-[#ff6467] dark:hover:bg-[#ff6467] dark:hover:text-[#090a0c]"
               >
                 <div className="flex items-center gap-2.5">
-                  <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-red-100 dark:bg-red-900/60 text-red-600 dark:text-red-400 shadow-xs transition-transform group-hover:scale-105">
-                    {isRemoving ? (
-                      <Loader2 className="size-3.5 animate-spin" />
-                    ) : (
-                      <Trash2 className="size-3.5" />
-                    )}
-                  </div>
-                  <span className="text-xs font-semibold">
+                  {isRemoving ? (
+                    <Loader2 className="size-3.5 animate-spin" />
+                  ) : (
+                    <Trash2 className="size-3.5" />
+                  )}
+                  <span className="text-xs font-medium">
                     {t("removeBookmark")}
                   </span>
                 </div>
-                <ChevronRight className="size-3.5 text-red-400 group-hover:text-red-600 group-hover:translate-x-0.5 transition-all" />
+                <ChevronRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
               </button>
 
               <AlertDialogCancel
                 disabled={isRemoving}
-                className="group flex w-full items-center justify-between rounded-full px-3.5 py-2.5 bg-[#F1F0F5] hover:bg-[#EAE9F0] dark:bg-zinc-800/80 dark:hover:bg-zinc-800 text-foreground cursor-pointer transition-all duration-200 outline-none border-0 m-0 disabled:opacity-50 h-auto"
+                className="m-0 flex h-auto w-full cursor-pointer items-center justify-between rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-3.5 py-2.5 text-[#090a0c] transition-colors outline-none hover:bg-[#ffffff] disabled:opacity-50 dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:hover:bg-[#121416]"
               >
                 <div className="flex items-center gap-2.5">
-                  <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-white dark:bg-zinc-700 text-muted-foreground shadow-xs transition-transform group-hover:scale-105">
-                    <X className="size-3.5" />
-                  </div>
+                  <X className="size-3.5" />
                   <span className="text-xs font-medium">
                     {tCommon("cancel")}
                   </span>
                 </div>
-                <ChevronRight className="size-3.5 text-muted-foreground/50 group-hover:text-foreground group-hover:translate-x-0.5 transition-all" />
+                <ChevronRight className="size-3.5 opacity-60" />
               </AlertDialogCancel>
             </div>
           </div>
         </AlertDialogContent>
       </AlertDialog>
 
-      {!embedded && <Footer />}
+      {!embedded && <Footer variant="landing" />}
     </div>
   );
 }

@@ -3,6 +3,7 @@
 import { useFormatter, useTranslations } from "next-intl";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
+import "@/app/components/home-landing.css";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "motion/react";
 import {
@@ -642,19 +643,19 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
   ];
 
   return (
-    <div className="min-h-full bg-background font-sans">
-      <div className="w-full px-6 pt-8 pb-12 lg:px-8">
+    <div className="frevia-landing min-h-full bg-[var(--lp-bg)] font-sans text-[var(--lp-fg)]">
+      <div className="mx-auto w-full max-w-[1440px] px-4 pt-8 pb-12 sm:px-8 lg:px-10">
         {/* ── Page Header ── */}
-        <div className="flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 border-b border-[var(--lp-ring)] pb-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl font-sans">
+            <h1 className="display-head text-2xl font-semibold tracking-tight text-[var(--lp-fg)] sm:text-3xl">
               {t("pageTitle")}
             </h1>
           </div>
         </div>
 
         <div className="mx-auto w-full">
-          {/* ── Capsule Tab Bar ── */}
+          {/* ── Editorial Tab Bar ── */}
           <div className="mt-5">
             {activeTab === "company" && (
               <ProfileReviewStatus
@@ -665,8 +666,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
           </div>
 
           <div className="mt-6 flex overflow-x-auto pb-1 scrollbar-none">
-            {/* Đổi thành flex w-full */}
-            <div className="flex w-full p-0.5 rounded-full bg-[#F3F3F7] dark:bg-zinc-900/90 dark:border-white/10 shadow-xs">
+            <div className="flex w-full rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] p-1">
               {tabs.map((tab) => {
                 const isActive = activeTab === tab.id;
                 const Icon = tab.icon;
@@ -675,20 +675,20 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                     key={tab.id}
                     type="button"
                     onClick={() => handleTabChange(tab.id)}
-                    className={`flex flex-1 justify-center items-center gap-2 rounded-full px-4 py-1.5 text-xs sm:text-sm transition-all duration-200 cursor-pointer whitespace-nowrap ${
+                    className={`flex flex-1 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-none px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.06em] transition-all duration-150 ${
                       isActive
-                        ? "bg-white dark:bg-zinc-800 text-[#0069D3] dark:text-blue-200 shadow-xs font-semibold"
-                        : "text-muted-foreground hover:text-foreground hover:bg-white/60 dark:hover:bg-zinc-800/60 font-medium"
+                        ? "bg-[var(--lp-surface-alt)] font-semibold text-[var(--lp-accent)]"
+                        : "font-medium text-[var(--lp-fg-muted)] hover:bg-[var(--lp-surface-alt)]/60 hover:text-[var(--lp-fg)]"
                     }`}
                   >
                     <Icon className="size-4" />
                     <span>{tab.label}</span>
                     {tab.count !== undefined && tab.count > 0 ? (
                       <span
-                        className={`rounded-full px-1.5 py-0.5 text-[11px] font-semibold ${
+                        className={`rounded-none px-1.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums ${
                           isActive
-                            ? "bg-[#D0E1F8] text-[#0069D3] dark:bg-[#0069D3]/30 dark:text-blue-200"
-                            : "bg-black/5 dark:bg-white/10 text-muted-foreground"
+                            ? "bg-[var(--lp-accent)]/12 text-[var(--lp-accent)]"
+                            : "bg-[var(--lp-fg)]/8 text-[var(--lp-fg-muted)]"
                         }`}
                       >
                         {tab.count}
@@ -709,7 +709,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                 {/* 1. Company Profile Tab */}
                 {activeTab === "personal" && (
                   <div className="space-y-4">
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-[var(--lp-fg-sub)]">
                       {t("personalHint")}
                     </p>
                     <GeneralSettings
@@ -743,17 +743,17 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
                     transition={{ duration: 0.2 }}
-                    className="rounded-[26px] border border-border dark:border-white/10 bg-card p-6 sm:p-8 shadow-xs"
+                    className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-6 sm:p-8"
                   >
-                    <div className="flex items-center gap-3 border-b border-border pb-5">
-                      <div className="flex size-10 items-center justify-center rounded-full   text-[#0069D3]">
+                    <div className="flex items-center gap-3 border-b border-[var(--lp-ring)] pb-5">
+                      <div className="flex size-10 items-center justify-center rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] text-[var(--lp-accent)]">
                         <Building2 className="size-5" />
                       </div>
                       <div>
-                        <h2 className="text-base font-bold text-foreground font-sans">
+                        <h2 className="text-base font-semibold text-[var(--lp-fg)]">
                           {t("companyDetails")}
                         </h2>
-                        <p className="text-xs text-muted-foreground">
+                        <p className="text-xs text-[var(--lp-fg-muted)]">
                           {t("companyDetailsHint")}
                         </p>
                       </div>
@@ -765,7 +765,11 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                         className="mt-6 space-y-3 text-sm text-destructive"
                       >
                         <p>{companyLoadError}</p>
-                        <Button variant="outline" onClick={() => void load()}>
+                        <Button
+                          variant="outline"
+                          onClick={() => void load()}
+                          className="cursor-pointer rounded-none border-[var(--lp-ring)] font-mono text-[11px] uppercase tracking-[0.06em]"
+                        >
                           {t("retryCompany")}
                         </Button>
                       </div>
@@ -774,7 +778,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                         className="mt-6 space-y-5"
                         onSubmit={handleSaveCompany}
                       >
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-sm text-[var(--lp-fg-sub)]">
                           {t(
                             profileRevision?.status === "PENDING"
                               ? "companyPendingHint"
@@ -791,7 +795,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                         <div className="space-y-2">
                           <Label
                             htmlFor="company-name"
-                            className="text-xs font-semibold"
+                            className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em]"
                           >
                             {t("companyName")}{" "}
                             <span className="text-destructive">*</span>
@@ -806,14 +810,14 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                             }
                             maxLength={255}
                             placeholder={t("companyNamePlaceholder")}
-                            className="h-10 rounded-full px-4 text-xs sm:text-sm border border-black/5 dark:border-white/10 focus-visible:ring-2 focus-visible:ring-[#0069D3]/30 disabled:opacity-60 disabled:cursor-not-allowed"
+                            className="h-10 rounded-none border-[var(--lp-ring)] bg-[var(--lp-bg)] px-4 text-xs focus-visible:border-[var(--lp-accent)] focus-visible:ring-0 disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm"
                           />
                         </div>
 
                         <div className="space-y-2">
                           <Label
                             htmlFor="company-desc"
-                            className="text-xs font-semibold"
+                            className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em]"
                           >
                             {t("companyDescription")}
                           </Label>
@@ -828,14 +832,14 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                               !canUpdateClientProfile || pending === "company"
                             }
                             placeholder={t("companyDescriptionPlaceholder")}
-                            className="rounded-2xl p-4 text-xs sm:text-sm border border-black/5 dark:border-white/10 focus-visible:ring-2 focus-visible:ring-[#0069D3]/30 leading-relaxed resize-none disabled:opacity-60 disabled:cursor-not-allowed"
+                            className="resize-none rounded-none border-[var(--lp-ring)] bg-[var(--lp-bg)] p-4 text-xs leading-relaxed focus-visible:border-[var(--lp-accent)] focus-visible:ring-0 disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm"
                           />
                         </div>
 
                         <div className="space-y-2">
                           <Label
                             htmlFor="company-website"
-                            className="text-xs font-semibold"
+                            className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em]"
                           >
                             {t("websiteUrl")}
                           </Label>
@@ -848,12 +852,12 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                             disabled={
                               !canUpdateClientProfile || pending === "company"
                             }
-                            className="h-10 rounded-full px-4 text-xs sm:text-sm border border-black/5 dark:border-white/10 focus-visible:ring-2 focus-visible:ring-[#0069D3]/30 disabled:opacity-60 disabled:cursor-not-allowed"
+                            className="h-10 rounded-none border-[var(--lp-ring)] bg-[var(--lp-bg)] px-4 text-xs focus-visible:border-[var(--lp-accent)] focus-visible:ring-0 disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm"
                           />
                         </div>
 
                         {canUpdateClientProfile ? (
-                          <div className="pt-2 flex items-center gap-3">
+                          <div className="flex items-center gap-3 pt-2">
                             <Button
                               type="submit"
                               disabled={
@@ -861,7 +865,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                                 !companyName.trim() ||
                                 !companyDirty
                               }
-                              className="gap-2 rounded-full bg-[#0069D3] text-white hover:bg-[#0058b3] px-6 py-2.5 text-xs sm:text-sm font-semibold shadow-xs cursor-pointer disabled:opacity-50"
+                              className="cursor-pointer gap-2 rounded-none border border-[#090a0c] bg-[#090a0c] px-6 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white disabled:opacity-50 dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                             >
                               {pending === "company" ? (
                                 <Loader2 className="size-4 animate-spin" />
@@ -878,6 +882,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                               type="button"
                               variant="ghost"
                               disabled={!companyDirty || pending === "company"}
+                              className="cursor-pointer rounded-none font-mono text-[11px] uppercase tracking-[0.06em]"
                               onClick={() => {
                                 setCompanyName(savedCompany.companyName);
                                 setCompanyDescription(
@@ -904,7 +909,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.2 }}
-                  className="rounded-[26px] border border-border dark:border-white/10 bg-card p-6 sm:p-8 shadow-xs"
+                  className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-6 sm:p-8"
                 >
                   <div
                     className={`grid gap-8 ${
@@ -914,11 +919,11 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                     }`}
                   >
                     {(canAiCheck || canUploadIdentityDoc) && (
-                      <div className="rounded-xl border border-border p-5 sm:p-6">
-                        <h2 className="text-base font-semibold tracking-tight text-foreground">
+                      <div className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-bg)] p-5 sm:p-6">
+                        <h2 className="text-base font-semibold tracking-tight text-[var(--lp-fg)]">
                           {tAccountProfile("aiCheckTitle")}
                         </h2>
-                        <p className="mt-1 text-sm text-muted-foreground">
+                        <p className="mt-1 text-sm text-[var(--lp-fg-muted)]">
                           {tAccountProfile("aiCheckHint")}
                         </p>
                         <IdentityVerificationForm
@@ -928,16 +933,16 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                     )}
 
                     {canViewIdentityStatus && (
-                      <div className="rounded-xl border border-border p-5 sm:p-6">
-                        <h2 className="text-base font-semibold tracking-tight text-foreground">
+                      <div className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-bg)] p-5 sm:p-6">
+                        <h2 className="text-base font-semibold tracking-tight text-[var(--lp-fg)]">
                           {tAccountProfile("verificationStatusTitle")}
                         </h2>
                         <div className="mt-5 space-y-4">
                           <Badge
                             className={
                               identity?.status === VerificationStatus.APPROVED
-                                ? "border-transparent bg-emerald-600 text-white hover:bg-emerald-600"
-                                : ""
+                                ? "rounded-none border-transparent bg-emerald-600 font-mono text-[10px] uppercase tracking-[0.06em] text-white hover:bg-emerald-600"
+                                : "rounded-none font-mono text-[10px] uppercase tracking-[0.06em]"
                             }
                             variant={
                               identity?.status === VerificationStatus.APPROVED
@@ -948,17 +953,17 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                             {verificationStatusLabel(identity?.status)}
                           </Badge>
                           {identity?.documents.length ? (
-                            <ul className="divide-y divide-border border-y border-border">
+                            <ul className="divide-y divide-[var(--lp-ring)] border-y border-[var(--lp-ring)]">
                               {identity.documents.map((document) => (
                                 <li
                                   key={document.id}
                                   className="flex items-center justify-between gap-3 py-3"
                                 >
                                   <div>
-                                    <p className="font-medium text-foreground">
+                                    <p className="font-medium text-[var(--lp-fg)]">
                                       {documentTypeLabel(document.documentType)}
                                     </p>
-                                    <p className="text-xs text-muted-foreground">
+                                    <p className="font-mono text-xs text-[var(--lp-fg-muted)]">
                                       {format.dateTime(
                                         new Date(document.createdAt),
                                         {
@@ -977,7 +982,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                               ))}
                             </ul>
                           ) : (
-                            <p className="text-xs text-muted-foreground">
+                            <p className="text-xs text-[var(--lp-fg-muted)]">
                               {tAccountProfile("noDocumentsYet")}
                             </p>
                           )}
@@ -1000,12 +1005,12 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                   >
                     {/* Add link card */}
                     {canAddSocialLink && (
-                      <div className="rounded-[26px] border border-black/5 dark:border-white/10 bg-card p-6 sm:p-7 shadow-xs">
-                        <div className="flex items-center gap-2.5 border-b border-border pb-4">
-                          <div className="flex size-8 items-center justify-center rounded-full bg-[#D0E1F8] dark:bg-[#0069D3]/20 text-[#0069D3]">
+                      <div className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-6 sm:p-7">
+                        <div className="flex items-center gap-2.5 border-b border-[var(--lp-ring)] pb-4">
+                          <div className="flex size-8 items-center justify-center rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] text-[var(--lp-accent)]">
                             <Plus className="size-4" />
                           </div>
-                          <h3 className="text-sm font-bold text-foreground font-sans">
+                          <h3 className="font-mono text-xs font-bold uppercase tracking-[0.06em] text-[var(--lp-fg)]">
                             {t("addSocialLink")}
                           </h3>
                         </div>
@@ -1015,7 +1020,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                           onSubmit={handleAddSocialLink}
                         >
                           <div className="space-y-1.5">
-                            <Label className="text-xs font-semibold">
+                            <Label className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em]">
                               {t("platform")}
                             </Label>
                             <Select
@@ -1024,10 +1029,10 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                                 setPlatform(value as SocialPlatformType)
                               }
                             >
-                              <SelectTrigger className="h-10 rounded-full px-4 text-xs sm:text-sm border border-black/5 dark:border-white/10">
+                              <SelectTrigger className="h-10 rounded-none border-[var(--lp-ring)] bg-[var(--lp-bg)] px-4 text-xs sm:text-sm">
                                 <SelectValue />
                               </SelectTrigger>
-                              <SelectContent className="rounded-2xl">
+                              <SelectContent className="rounded-none border-[#090a0c]/15 bg-[#ffffff] dark:border-white/12 dark:bg-[#121416]">
                                 {Object.values(SocialPlatform).map((val) => {
                                   const alreadyAdded = socialLinks.some(
                                     (item) => item.platform === val,
@@ -1040,7 +1045,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                                     >
                                       <span>{platformLabel(val)}</span>
                                       {alreadyAdded ? (
-                                        <span className="ml-1 text-muted-foreground">
+                                        <span className="ml-1 text-[#686c72] dark:text-[#9a9fa5]">
                                           {t("alreadyAdded")}
                                         </span>
                                       ) : null}
@@ -1052,7 +1057,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                           </div>
 
                           <div className="space-y-1.5">
-                            <Label className="text-xs font-semibold">
+                            <Label className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em]">
                               {t("profileUrl")}
                             </Label>
                             <Input
@@ -1061,19 +1066,19 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                               placeholder="https://..."
                               value={socialUrl}
                               onChange={(e) => setSocialUrl(e.target.value)}
-                              className="h-10 rounded-full px-4 text-xs sm:text-sm border border-black/5 dark:border-white/10 focus-visible:ring-2 focus-visible:ring-[#0069D3]/30"
+                              className="h-10 rounded-none border-[var(--lp-ring)] bg-[var(--lp-bg)] px-4 text-xs focus-visible:border-[var(--lp-accent)] focus-visible:ring-0 sm:text-sm"
                             />
                           </div>
 
                           <Button
                             type="submit"
                             disabled={pending === "social" || !socialUrl.trim()}
-                            className="w-full gap-1.5 rounded-full bg-[#0069D3] text-white hover:bg-[#0058b3] text-xs font-semibold py-2.5 cursor-pointer shadow-xs"
+                            className="w-full cursor-pointer gap-1.5 rounded-none border border-[#090a0c] bg-[#090a0c] py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                           >
                             {pending === "social" ? (
-                              <Loader2 className="size-3.5 animate-spin mr-1" />
+                              <Loader2 className="mr-1 size-3.5 animate-spin" />
                             ) : (
-                              <Plus className="size-3.5 mr-1" />
+                              <Plus className="mr-1 size-3.5" />
                             )}
                             {t("addLink")}
                           </Button>
@@ -1083,43 +1088,43 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
 
                     {/* Existing links list */}
                     <div
-                      className={`rounded-[26px] border border-black/5 dark:border-white/10 bg-card p-6 sm:p-7 shadow-xs ${canAddSocialLink ? "" : "lg:col-span-2"}`}
+                      className={`rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-6 sm:p-7 ${canAddSocialLink ? "" : "lg:col-span-2"}`}
                     >
-                      <div className="flex items-center justify-between border-b border-border pb-4">
-                        <h3 className="text-sm font-bold text-foreground font-sans">
+                      <div className="flex items-center justify-between border-b border-[var(--lp-ring)] pb-4">
+                        <h3 className="font-mono text-xs font-bold uppercase tracking-[0.06em] text-[var(--lp-fg)]">
                           {t("connectedLinks", { count: socialLinks.length })}
                         </h3>
                       </div>
 
                       {socialLinks.length === 0 ? (
                         <div className="py-16 text-center">
-                          <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-[#F1F0F5] dark:bg-zinc-800 text-muted-foreground">
+                          <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] text-[var(--lp-fg-muted)]">
                             <Link2 className="size-5" />
                           </div>
-                          <p className="text-xs text-muted-foreground">
+                          <p className="text-xs text-[var(--lp-fg-muted)]">
                             {t("noSocialLinks")}
                           </p>
                         </div>
                       ) : (
-                        <ul className="mt-3 divide-y divide-border">
+                        <ul className="mt-3 divide-y divide-[var(--lp-ring)]">
                           {socialLinks.map((link) => (
                             <li
                               key={link.id}
-                              className="flex items-center justify-between gap-3 py-3 px-1"
+                              className="flex items-center justify-between gap-3 px-1 py-3"
                             >
-                              <div className="flex items-center gap-3 min-w-0">
-                                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#D0E1F8] dark:bg-[#0069D3]/20 text-[#0069D3]">
+                              <div className="flex min-w-0 items-center gap-3">
+                                <span className="flex size-8 shrink-0 items-center justify-center rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] text-[var(--lp-accent)]">
                                   <Link2 className="size-3.5" />
                                 </span>
                                 <div className="min-w-0">
-                                  <p className="text-xs font-bold text-foreground">
+                                  <p className="text-xs font-bold text-[var(--lp-fg)]">
                                     {platformLabel(link.platform)}
                                   </p>
                                   <a
                                     href={link.url}
                                     target="_blank"
                                     rel="noreferrer"
-                                    className="truncate text-xs text-[#0069D3] hover:underline flex items-center gap-1"
+                                    className="flex items-center gap-1 truncate text-xs text-[var(--lp-accent)] hover:underline"
                                   >
                                     <span className="truncate">{link.url}</span>
                                     <ExternalLink className="size-2.5 shrink-0 opacity-70" />
@@ -1134,7 +1139,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                                   onClick={() =>
                                     setSocialLinkToDelete(link)
                                   }
-                                  className="size-8 rounded-full text-muted-foreground hover:bg-destructive/10 hover:text-destructive cursor-pointer"
+                                  className="size-8 cursor-pointer rounded-none text-[var(--lp-fg-muted)] hover:bg-destructive/10 hover:text-destructive"
                                   title={t("deleteLink")}
                                 >
                                   <Trash2 className="size-4" />
@@ -1163,19 +1168,24 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                     ) : favoritesQuery.isError ? (
                       <div className="space-y-3 py-12 text-center" role="alert">
                         <p className="text-sm text-destructive">{t("somethingWentWrong")}</p>
-                        <Button variant="outline" onClick={() => void favoritesQuery.refetch()} disabled={favoritesQuery.isFetching}>
+                        <Button
+                          variant="outline"
+                          onClick={() => void favoritesQuery.refetch()}
+                          disabled={favoritesQuery.isFetching}
+                          className="cursor-pointer rounded-none border-[var(--lp-ring)] font-mono text-[11px] uppercase tracking-[0.06em]"
+                        >
                           {tCommon("tryAgain")}
                         </Button>
                       </div>
                     ) : favorites.length === 0 ? (
                       <div className="py-20 text-center">
-                        <div className="mx-auto mb-3 flex size-14 items-center justify-center rounded-full text-[#0069D3]">
+                        <div className="mx-auto mb-3 flex size-14 items-center justify-center rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] text-[var(--lp-accent)]">
                           <Heart className="size-6" />
                         </div>
-                        <h4 className="text-sm font-bold text-foreground">
+                        <h4 className="text-sm font-bold text-[var(--lp-fg)]">
                           {t("noFavoritesTitle")}
                         </h4>
-                        <p className="mt-1 text-xs text-muted-foreground max-w-sm mx-auto">
+                        <p className="mx-auto mt-1 max-w-sm text-xs text-[var(--lp-fg-muted)]">
                           {t("noFavoritesHint")}
                         </p>
                       </div>
@@ -1184,7 +1194,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                         {favorites.map((favorite) => (
                           <div
                             key={favorite.freelancerId}
-                            className="flex flex-col justify-between rounded-[22px] border border-black/5 dark:border-white/10 p-4 transition-all hover:border-black/15 dark:hover:border-white/20 hover:shadow-xs"
+                            className="flex flex-col justify-between rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-4 transition-colors hover:border-[var(--lp-accent)]"
                           >
                             <div className="flex items-start justify-between gap-3">
                               <div
@@ -1197,9 +1207,9 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                                     freelancerId: favorite.freelancerId,
                                   })
                                 }
-                                className="flex items-center gap-3 min-w-0 cursor-pointer group"
+                                className="group flex min-w-0 cursor-pointer items-center gap-3"
                               >
-                                <Avatar className="size-10 rounded-full shrink-0 ring-2 ring-transparent group-hover:ring-[#0069D3]/30 transition-all">
+                                <Avatar className="size-10 shrink-0 rounded-none border border-[var(--lp-ring)]">
                                   {favorite.profile.avatarUrl ? (
                                     <AvatarImage
                                       src={favorite.profile.avatarUrl}
@@ -1209,7 +1219,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                                       }
                                     />
                                   ) : null}
-                                  <AvatarFallback className="bg-[#D0E1F8] text-xs font-bold text-[#0069D3]">
+                                  <AvatarFallback className="rounded-none bg-[var(--lp-surface)] font-mono text-xs font-bold text-[var(--lp-accent)]">
                                     {(
                                       favorite.profile.displayName ??
                                       tRole("FREELANCER")
@@ -1220,7 +1230,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                                 </Avatar>
                                 <div className="min-w-0">
                                   <div className="flex items-center gap-1.5">
-                                    <p className="truncate text-xs sm:text-sm font-bold text-foreground group-hover:text-[#0069D3] transition-colors">
+                                    <p className="truncate text-xs font-bold text-[var(--lp-fg)] transition-colors group-hover:text-[var(--lp-accent)] sm:text-sm">
                                       {favorite.profile.displayName ??
                                         tRole("FREELANCER")}
                                     </p>
@@ -1229,7 +1239,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                                       <VerifiedBadge size="xs" />
                                     ) : null}
                                   </div>
-                                  <p className="truncate text-xs text-muted-foreground">
+                                  <p className="truncate text-xs text-[var(--lp-fg-muted)]">
                                     {favorite.profile.freelancerProfile.title ??
                                       tRole("FREELANCER")}
                                   </p>
@@ -1247,7 +1257,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                                   onClick={() =>
                                     handleRemoveFavorite(favorite.freelancerId)
                                   }
-                                  className="size-8 shrink-0 rounded-full text-muted-foreground hover:bg-destructive/10 hover:text-destructive cursor-pointer"
+                                  className="size-8 shrink-0 cursor-pointer rounded-none text-[var(--lp-fg-muted)] hover:bg-destructive/10 hover:text-destructive"
                                   title={t("removeFromFavorites")}
                                 >
                                   <Trash2 className="size-3.5" />
@@ -1256,13 +1266,13 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                             </div>
 
                             {/* Skills */}
-                            <div className="mt-3 flex flex-wrap gap-1">
+                            <div className="mt-3 flex flex-wrap gap-1.5">
                               {favorite.profile.freelancerProfile.skills
                                 .slice(0, 3)
                                 .map((skill) => (
                                   <span
                                     key={skill.id}
-                                    className="rounded-full bg-[#D0E1F8]/60 dark:bg-[#0069D3]/20 text-[#0069D3] dark:text-blue-200 px-2 py-0.5 text-[10px] font-medium"
+                                    className="rounded-none border border-[var(--lp-accent)]/25 bg-[var(--lp-accent)]/10 px-2 py-0.5 font-mono text-[10px] font-medium text-[var(--lp-accent)]"
                                   >
                                     {skill.skill.name}
                                   </span>
@@ -1285,25 +1295,25 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                     transition={{ duration: 0.2 }}
                     aria-labelledby="following-heading"
                   >
-                    <div className="border-b border-black/5 pb-5 dark:border-white/10">
+                    <div className="border-b border-[var(--lp-ring)] pb-5">
                       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                         <div>
                           <h2
                             id="following-heading"
-                            className="text-lg font-bold tracking-tight text-foreground"
+                            className="text-lg font-semibold tracking-tight text-[var(--lp-fg)]"
                           >
                             {t("networkTitle")}
                           </h2>
-                          <p className="mt-1 max-w-xl text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                          <p className="mt-1 max-w-xl text-xs leading-relaxed text-[var(--lp-fg-muted)] sm:text-sm">
                             {t("networkHint")}
                           </p>
                         </div>
 
-                        <div className="text-xs font-medium text-muted-foreground">
+                        <div className="font-mono text-xs font-medium text-[var(--lp-fg-muted)]">
                           {t.rich("followingLabel", {
                             count: following.length,
                             strong: (chunks) => (
-                              <strong className="font-bold text-foreground">
+                              <strong className="font-bold text-[var(--lp-fg)]">
                                 {chunks}
                               </strong>
                             ),
@@ -1313,7 +1323,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
 
                       <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                         <div
-                          className="inline-flex w-fit rounded-full bg-[#F3F3F7] p-1 dark:bg-zinc-900/90"
+                          className="inline-flex w-fit rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] p-1"
                           aria-label={t("filterRelationships")}
                         >
                           {canDiscoverFreelancers && (
@@ -1321,10 +1331,10 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                               type="button"
                               aria-pressed={freelancerView === "discover"}
                               onClick={() => setFreelancerView("discover")}
-                              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
+                              className={`cursor-pointer rounded-none px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.05em] transition-colors ${
                                 freelancerView === "discover"
-                                  ? "bg-white text-[#0069D3] shadow-xs dark:bg-zinc-800 dark:text-blue-200"
-                                  : "text-muted-foreground hover:text-foreground"
+                                  ? "bg-[var(--lp-surface-alt)] text-[var(--lp-accent)]"
+                                  : "text-[var(--lp-fg-muted)] hover:text-[var(--lp-fg)]"
                               }`}
                             >
                               {t("discoverCount", {
@@ -1339,10 +1349,10 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                               type="button"
                               aria-pressed={freelancerView === "following"}
                               onClick={() => setFreelancerView("following")}
-                              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
+                              className={`cursor-pointer rounded-none px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.05em] transition-colors ${
                                 freelancerView === "following"
-                                  ? "bg-white text-[#0069D3] shadow-xs dark:bg-zinc-800 dark:text-blue-200"
-                                  : "text-muted-foreground hover:text-foreground"
+                                  ? "bg-[var(--lp-surface-alt)] text-[var(--lp-accent)]"
+                                  : "text-[var(--lp-fg-muted)] hover:text-[var(--lp-fg)]"
                               }`}
                             >
                               {t("followingTabCount", {
@@ -1356,7 +1366,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                           <label htmlFor="following-search" className="sr-only">
                             {t("searchFreelancers")}
                           </label>
-                          <Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+                          <Search className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-[var(--lp-fg-muted)]" />
                           <Input
                             id="following-search"
                             value={freelancerQuery}
@@ -1364,7 +1374,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                               setFreelancerQuery(event.target.value)
                             }
                             placeholder={t("searchPlaceholder")}
-                            className="h-9 rounded-full pl-9 text-xs sm:text-sm"
+                            className="h-9 rounded-none border-[var(--lp-ring)] bg-[var(--lp-bg)] pl-9 text-xs focus-visible:border-[var(--lp-accent)] focus-visible:ring-0 sm:text-sm"
                           />
                         </div>
                       </div>
@@ -1372,20 +1382,20 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
 
                     {freelancersError ? (
                       <div
-                        className="mt-6 rounded-[22px] border border-destructive/20 bg-destructive/5 px-5 py-10 text-center"
+                        className="mt-6 rounded-none border border-destructive/25 bg-destructive/5 px-5 py-10 text-center"
                         role="alert"
                       >
-                        <p className="text-sm font-bold text-foreground">
+                        <p className="text-sm font-bold text-[var(--lp-fg)]">
                           {t("freelancersLoadFailed")}
                         </p>
-                        <p className="mx-auto mt-1 max-w-md text-xs text-muted-foreground">
+                        <p className="mx-auto mt-1 max-w-md text-xs text-[var(--lp-fg-muted)]">
                           {freelancersError}
                         </p>
                         <Button
                           type="button"
                           variant="outline"
                           size="sm"
-                          className="mt-4 rounded-full"
+                          className="mt-4 cursor-pointer rounded-none border-[var(--lp-ring)] font-mono text-[11px] uppercase tracking-[0.06em]"
                           onClick={() => void load()}
                         >
                           <RefreshCw className="size-3.5" />
@@ -1394,7 +1404,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                       </div>
                     ) : filteredFreelancers.length === 0 ? (
                       <div className="py-16 text-center" aria-live="polite">
-                        <div className="mx-auto mb-3 flex size-14 items-center justify-center rounded-full bg-[#D0E1F8] text-[#0069D3] dark:bg-[#0069D3]/20 dark:text-blue-200">
+                        <div className="mx-auto mb-3 flex size-14 items-center justify-center rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] text-[var(--lp-accent)]">
                           {normalizedFreelancerQuery ? (
                             <Search className="size-6" />
                           ) : freelancerView === "following" ? (
@@ -1403,14 +1413,14 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                             <UserPlus className="size-6" />
                           )}
                         </div>
-                        <h3 className="text-sm font-bold text-foreground">
+                        <h3 className="text-sm font-bold text-[var(--lp-fg)]">
                           {normalizedFreelancerQuery
                             ? t("noMatchingFreelancers")
                             : freelancerView === "following"
                               ? t("notFollowingAnyone")
                               : t("noNewFreelancers")}
                         </h3>
-                        <p className="mx-auto mt-1 max-w-sm text-xs text-muted-foreground">
+                        <p className="mx-auto mt-1 max-w-sm text-xs text-[var(--lp-fg-muted)]">
                           {normalizedFreelancerQuery
                             ? t("noMatchHint")
                             : freelancerView === "following"
@@ -1421,7 +1431,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                           <Button
                             type="button"
                             variant="link"
-                            className="mt-2 text-[#0069D3] dark:text-blue-200"
+                            className="mt-2 cursor-pointer text-[var(--lp-accent)]"
                             onClick={() => setFreelancerQuery("")}
                           >
                             {t("clearSearch")}
@@ -1430,7 +1440,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                           <Button
                             type="button"
                             variant="link"
-                            className="mt-2 text-[#0069D3] dark:text-blue-200"
+                            className="mt-2 cursor-pointer text-[var(--lp-accent)]"
                             onClick={() => setFreelancerView("discover")}
                           >
                             {t("browseFreelancers")}
@@ -1454,7 +1464,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                           return (
                             <article
                               key={freelancer.freelancerId}
-                              className="flex min-w-0 flex-col justify-between rounded-[22px] border border-black/5 p-4 transition-colors hover:border-[#0069D3]/25 dark:border-white/10 dark:hover:border-[#0069D3]/40"
+                              className="flex min-w-0 flex-col justify-between rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-4 transition-colors hover:border-[var(--lp-accent)]"
                             >
                               <button
                                 type="button"
@@ -1466,22 +1476,22 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                                     freelancerId: freelancer.freelancerId,
                                   })
                                 }
-                                className="group flex min-w-0 items-center gap-3 text-left"
+                                className="group flex min-w-0 cursor-pointer items-center gap-3 text-left"
                               >
-                                <Avatar className="size-10 rounded-full shrink-0 ring-2 ring-transparent group-hover:ring-[#0069D3]/30 transition-all">
+                                <Avatar className="size-10 shrink-0 rounded-none border border-[var(--lp-ring)]">
                                   {freelancer.profile.avatarUrl ? (
                                     <AvatarImage
                                       src={freelancer.profile.avatarUrl}
                                       alt={displayName}
                                     />
                                   ) : null}
-                                  <AvatarFallback className="bg-[#D0E1F8] text-xs font-bold text-[#0069D3]">
+                                  <AvatarFallback className="rounded-none bg-[var(--lp-surface)] font-mono text-xs font-bold text-[var(--lp-accent)]">
                                     {displayName.charAt(0).toUpperCase()}
                                   </AvatarFallback>
                                 </Avatar>
                                 <span className="min-w-0 flex-1">
                                   <div className="flex items-center gap-1.5">
-                                    <span className="truncate text-xs font-bold text-foreground transition-colors group-hover:text-[#0069D3] sm:text-sm">
+                                    <span className="truncate text-xs font-bold text-[var(--lp-fg)] transition-colors group-hover:text-[var(--lp-accent)] sm:text-sm">
                                       {displayName}
                                     </span>
                                     {freelancer.profile.freelancerProfile
@@ -1489,24 +1499,24 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                                       <VerifiedBadge size="xs" />
                                     ) : null}
                                   </div>
-                                  <span className="block truncate text-xs text-muted-foreground">
+                                  <span className="block truncate text-xs text-[var(--lp-fg-muted)]">
                                     {title}
                                   </span>
                                 </span>
                               </button>
 
-                              <div className="mt-3 flex min-h-5 flex-wrap gap-1">
+                              <div className="mt-3 flex min-h-5 flex-wrap gap-1.5">
                                 {skills.length ? (
                                   skills.slice(0, 3).map((skill) => (
                                     <span
                                       key={skill.id}
-                                      className="rounded-full bg-[#D0E1F8]/60 px-2 py-0.5 text-[10px] font-medium text-[#0069D3] dark:bg-[#0069D3]/20 dark:text-blue-200"
+                                      className="rounded-none border border-[var(--lp-accent)]/25 bg-[var(--lp-accent)]/10 px-2 py-0.5 font-mono text-[10px] font-medium text-[var(--lp-accent)]"
                                     >
                                       {skill.skill.name}
                                     </span>
                                   ))
                                 ) : (
-                                  <span className="text-[10px] text-muted-foreground">
+                                  <span className="text-[10px] text-[var(--lp-fg-muted)]">
                                     {t("noSkills")}
                                   </span>
                                 )}
@@ -1517,7 +1527,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                                   type="button"
                                   variant="outline"
                                   size="sm"
-                                  className="flex-1 rounded-full text-xs"
+                                  className="flex-1 cursor-pointer rounded-none border-[var(--lp-ring)] font-mono text-[11px] uppercase tracking-[0.05em]"
                                   onClick={() =>
                                     handleOpenProfile(freelancer.profile.id, {
                                       displayName,
@@ -1541,7 +1551,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                                           freelancer.freelancerId,
                                         )
                                       }
-                                      className="rounded-full text-xs border-[#0069D3]/25 text-[#0069D3] hover:bg-destructive/10 hover:text-destructive dark:text-blue-200"
+                                      className="cursor-pointer rounded-none border-[var(--lp-accent)]/35 font-mono text-[11px] uppercase tracking-[0.05em] text-[var(--lp-accent)] hover:bg-destructive/10 hover:text-destructive"
                                     >
                                       {isPending ? (
                                         <Loader2 className="size-3.5 animate-spin" />
@@ -1562,7 +1572,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                                         freelancer.freelancerId,
                                       )
                                     }
-                                    className="rounded-full text-xs bg-[#0069D3] text-white hover:bg-[#0059b3]"
+                                    className="cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                                   >
                                     {isPending ? (
                                       <Loader2 className="size-3.5 animate-spin" />
@@ -1593,7 +1603,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
           if (!open && !deletingSocialLink) setSocialLinkToDelete(null);
         }}
       >
-        <AlertDialogContent>
+        <AlertDialogContent className="rounded-none border border-[#090a0c]/15 bg-[#ffffff] dark:border-white/12 dark:bg-[#121416]">
           <AlertDialogHeader>
             <AlertDialogTitle>{t("deleteLink")}</AlertDialogTitle>
             <AlertDialogDescription>
@@ -1603,12 +1613,16 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={deletingSocialLink}>
+            <AlertDialogCancel
+              disabled={deletingSocialLink}
+              className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
+            >
               {tCommon("cancel")}
             </AlertDialogCancel>
             <Button
               variant="destructive"
               disabled={deletingSocialLink || !canDeleteSocialLink}
+              className="cursor-pointer rounded-none font-mono text-[11px] uppercase tracking-[0.06em]"
               onClick={() => {
                 if (socialLinkToDelete) void handleDeleteSocialLink(socialLinkToDelete.id);
               }}

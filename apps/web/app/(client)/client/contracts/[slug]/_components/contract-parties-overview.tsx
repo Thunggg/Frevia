@@ -1,8 +1,10 @@
 "use client";
 
-import Link from "next/link";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
+import Link from "next/link";
 import { CheckCircle2, FileText } from "@/components/icons";
+import { ClientProfileSheet } from "@/components/profile/client-profile-sheet";
 import {
   Avatar,
   AvatarFallback,
@@ -41,6 +43,7 @@ export function ContractPartiesOverview({
   onOpenFullAgreement,
 }: ContractPartiesOverviewProps) {
   const tWorkspace = useTranslations("contractWorkspace");
+  const [clientProfileOpen, setClientProfileOpen] = useState(false);
   const clientFee =
     Number(contract.clientPlatformFee) ||
     Math.round(Number(contract.totalAmount) * 0.03 * 100) / 100;
@@ -49,7 +52,7 @@ export function ContractPartiesOverview({
     Math.round(Number(contract.totalAmount) * 0.05 * 100) / 100;
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-6 shadow-xs font-sans">
+    <div className="rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-6 font-sans dark:border-white/10 dark:bg-[#121416]">
       {/* Header: Title & Edit Button */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-border/60 gap-3">
         <h2 className="text-base font-bold text-foreground">
@@ -63,21 +66,21 @@ export function ContractPartiesOverview({
               variant="outline"
               size="sm"
               onClick={onOpenEditContract}
-              className="rounded-full text-xs gap-1.5 h-8 border-border hover:bg-accent self-start sm:self-auto cursor-pointer"
+              className="h-8 cursor-pointer gap-1.5 self-start rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] hover:bg-[#f4f5f7] dark:border-white/15 dark:hover:bg-[#1a1d21] sm:self-auto"
             >
-              <FileText className="size-3.5 text-[#0069D3]" />
+              <FileText className="size-3.5 text-[#0069D3] dark:text-[#388efa]" />
               {t("editContract")}
             </Button>
           )}
       </div>
 
       {/* Grid of Details */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-5">
+      <div className="grid grid-cols-1 gap-6 pt-5 md:grid-cols-2">
         {/* Left Subcolumn */}
         <div className="space-y-4">
           {/* Job Link */}
-          <div className="rounded-xl border border-border/60 bg-muted/20 p-3">
-            <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider block">
+          <div className="rounded-none border border-[#090a0c]/12 bg-[#f4f5f7]/60 p-3 dark:border-white/10 dark:bg-[#1a1d21]/60">
+            <span className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-[#686c72] dark:text-[#9a9fa5]">
               {t("jobLabel")}
             </span>
             <Link
@@ -86,7 +89,7 @@ export function ContractPartiesOverview({
                   ? `/freelancer/jobs/${contract.job?.slug || contract.jobId}`
                   : `/client/jobs/${contract.jobId}`
               }
-              className="text-sm font-bold text-[#0069D3] hover:underline mt-1 inline-block line-clamp-2"
+              className="mt-1 inline-block line-clamp-2 text-sm font-semibold text-[#0069D3] hover:underline dark:text-[#388efa]"
             >
               {contract.job?.title || t("viewJobPosting")}
             </Link>
@@ -95,51 +98,52 @@ export function ContractPartiesOverview({
           {/* Counterparty & Parties info */}
           <div className="grid grid-cols-2 gap-3">
             {/* Client Info */}
-            <div className="rounded-xl border border-border/60 p-3 bg-card">
-              <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider block">
+            <div className="rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-3 dark:border-white/10 dark:bg-[#121416]">
+              <span className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-[#686c72] dark:text-[#9a9fa5]">
                 {tRole("CLIENT")}
               </span>
-              <Link
-                href={`/clients/${contract.clientId}`}
-                className="flex items-center gap-2 mt-2 group"
+              <button
+                type="button"
+                onClick={() => setClientProfileOpen(true)}
+                className="group mt-2 flex w-full cursor-pointer items-center gap-2 text-left"
               >
-                <Avatar className="size-7 border border-border">
+                <Avatar className="size-7 rounded-none border border-[#090a0c]/12 dark:border-white/10">
                   <AvatarImage src={clientAvatarUrl || undefined} />
-                  <AvatarFallback className="text-[10px] font-bold">
+                  <AvatarFallback className="rounded-none font-mono text-[10px] font-bold">
                     {clientName.charAt(0).toUpperCase()}
                   </AvatarFallback>
                 </Avatar>
                 <div className="min-w-0 flex-1">
-                  <span className="text-xs font-bold text-foreground group-hover:text-primary transition-colors truncate block">
+                  <span className="block truncate text-xs font-semibold text-[#090a0c] transition-colors group-hover:text-[#0069d3] dark:text-[#f0f2f5] dark:group-hover:text-[#388efa]">
                     {clientName}
                   </span>
-                  <span className="text-[10px] text-muted-foreground truncate block">
+                  <span className="block truncate font-mono text-[10px] text-[#686c72] dark:text-[#9a9fa5]">
                     ID #{contract.clientId}
                   </span>
                 </div>
-              </Link>
+              </button>
             </div>
 
             {/* Freelancer Info */}
-            <div className="rounded-xl border border-border/60 p-3 bg-card">
-              <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider block">
+            <div className="rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-3 dark:border-white/10 dark:bg-[#121416]">
+              <span className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-[#686c72] dark:text-[#9a9fa5]">
                 {tRole("FREELANCER")}
               </span>
               <div
                 onClick={onOpenProfileSheet}
-                className="flex items-center gap-2 mt-2 cursor-pointer group"
+                className="group mt-2 flex cursor-pointer items-center gap-2"
               >
-                <Avatar className="size-7 border border-border">
+                <Avatar className="size-7 rounded-none border border-[#090a0c]/12 dark:border-white/10">
                   <AvatarImage src={avatarUrl || undefined} />
-                  <AvatarFallback className="text-[10px] font-bold">
+                  <AvatarFallback className="rounded-none font-mono text-[10px] font-bold">
                     {freelancerName.charAt(0).toUpperCase()}
                   </AvatarFallback>
                 </Avatar>
                 <div className="min-w-0 flex-1">
-                  <span className="text-xs font-bold text-foreground group-hover:text-[#0069D3] transition-colors truncate block">
+                  <span className="block truncate text-xs font-semibold text-[#090a0c] transition-colors group-hover:text-[#0069D3] dark:text-[#f0f2f5] dark:group-hover:text-[#388efa]">
                     {freelancerName}
                   </span>
-                  <span className="text-[10px] text-muted-foreground truncate block">
+                  <span className="block truncate font-mono text-[10px] text-[#686c72] dark:text-[#9a9fa5]">
                     ID #{contract.freelancerId}
                   </span>
                 </div>
@@ -149,76 +153,76 @@ export function ContractPartiesOverview({
 
           {/* Total Budget & Payment Method */}
           <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-xl border border-border/60 p-3 bg-card">
-              <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider block">
+            <div className="rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-3 dark:border-white/10 dark:bg-[#121416]">
+              <span className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-[#686c72] dark:text-[#9a9fa5]">
                 {t("totalAmount")}
               </span>
-              <span className="text-base font-extrabold text-foreground mt-1 block font-mono">
+              <span className="mt-1 block font-mono text-base font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                 {money(contract.totalAmount)}
               </span>
             </div>
 
-            <div className="rounded-xl border border-border/60 p-3 bg-card">
-              <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider block">
+            <div className="rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-3 dark:border-white/10 dark:bg-[#121416]">
+              <span className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-[#686c72] dark:text-[#9a9fa5]">
                 {t("paymentMethod")}
               </span>
-              <span className="text-xs font-semibold text-foreground mt-1 block">
+              <span className="mt-1 block text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                 {tWorkspace("escrowProtection")}
               </span>
             </div>
           </div>
 
           {/* Platform Fee Breakdown */}
-          <div className="rounded-xl border border-border/60 p-3.5 bg-muted/20 space-y-2">
+          <div className="space-y-2 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7]/50 p-3.5 dark:border-white/10 dark:bg-[#1a1d21]/50">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-foreground">
+              <span className="text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                 {tWorkspace("platformFees")}
               </span>
-              <span className="text-[11px] text-muted-foreground">
+              <span className="font-mono text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
                 {tWorkspace("platformFeesRatio")}
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-2 text-xs pt-1">
-              <div className="flex items-center justify-between border rounded-lg p-2 bg-card">
+            <div className="grid grid-cols-2 gap-2 pt-1 text-xs">
+              <div className="flex items-center justify-between rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-2 dark:border-white/10 dark:bg-[#121416]">
                 <div>
-                  <span className="text-[11px] text-muted-foreground block">
+                  <span className="block text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
                     {tWorkspace("clientFeeLabel")}
                   </span>
-                  <span className="text-xs font-bold font-mono text-foreground">
+                  <span className="font-mono text-xs font-bold text-[#090a0c] dark:text-[#f0f2f5]">
                     {money(clientFee)}
                   </span>
                 </div>
                 {contract.clientFeeStatus === "PAID" ? (
-                  <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 rounded">
+                  <span className="inline-flex items-center gap-1 rounded-none border border-emerald-500/30 bg-emerald-50 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400">
                     <CheckCircle2 className="size-3" /> {tWorkspace("feePaid")}
                   </span>
                 ) : contract.holdPaymentIntentId ? (
-                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#0069D3] bg-[#0069D3]/10 px-1.5 py-0.5 rounded">
+                  <span className="inline-flex items-center gap-1 rounded-none border border-[#0069d3]/30 bg-[#0069D3]/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#0069D3] dark:text-[#388efa]">
                     {tWorkspace("feeHeld")}
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-amber-600 bg-amber-50 dark:bg-amber-950/40 px-1.5 py-0.5 rounded">
+                  <span className="inline-flex items-center gap-1 rounded-none border border-amber-500/30 bg-amber-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-amber-600 dark:bg-amber-950/40 dark:text-amber-400">
                     {tWorkspace("feeAwaitingHold")}
                   </span>
                 )}
               </div>
 
-              <div className="flex items-center justify-between border rounded-lg p-2 bg-card">
+              <div className="flex items-center justify-between rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-2 dark:border-white/10 dark:bg-[#121416]">
                 <div>
-                  <span className="text-[11px] text-muted-foreground block">
+                  <span className="block text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
                     {tWorkspace("freelancerFeeLabel")}
                   </span>
-                  <span className="text-xs font-bold font-mono text-foreground">
+                  <span className="font-mono text-xs font-bold text-[#090a0c] dark:text-[#f0f2f5]">
                     {money(freelancerFee)}
                   </span>
                 </div>
                 {contract.freelancerFeeStatus === "PAID" ? (
-                  <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 rounded">
+                  <span className="inline-flex items-center gap-1 rounded-none border border-emerald-500/30 bg-emerald-50 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400">
                     <CheckCircle2 className="size-3" /> {tWorkspace("feePaid")}
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-amber-600 bg-amber-50 dark:bg-amber-950/40 px-1.5 py-0.5 rounded">
+                  <span className="inline-flex items-center gap-1 rounded-none border border-amber-500/30 bg-amber-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-amber-600 dark:bg-amber-950/40 dark:text-amber-400">
                     {tWorkspace("feeOnRelease")}
                   </span>
                 )}
@@ -228,26 +232,32 @@ export function ContractPartiesOverview({
         </div>
 
         {/* Right Subcolumn: Terms / Scope */}
-        <div className="space-y-4 flex flex-col justify-between">
-          <div className="rounded-xl border border-border/60 p-3.5 bg-card space-y-1.5 flex-1 flex flex-col">
+        <div className="flex flex-col justify-between space-y-4">
+          <div className="flex flex-1 flex-col space-y-1.5 rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-3.5 dark:border-white/10 dark:bg-[#121416]">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider block">
+              <span className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-[#686c72] dark:text-[#9a9fa5]">
                 {t("descriptionScope")}
               </span>
               <button
                 type="button"
                 onClick={onOpenFullAgreement}
-                className="text-[11px] font-medium text-[#0069D3] hover:underline cursor-pointer"
+                className="cursor-pointer font-mono text-[11px] font-medium uppercase tracking-[0.04em] text-[#0069D3] hover:underline dark:text-[#388efa]"
               >
                 {t("viewFullAgreement")}
               </button>
             </div>
-            <p className="text-xs text-muted-foreground leading-relaxed line-clamp-8 whitespace-pre-wrap flex-1">
+            <p className="flex-1 line-clamp-8 whitespace-pre-wrap text-xs leading-relaxed text-[#4b5563] dark:text-[#c7ccd2]">
               {contract.terms || t("defaultTerms")}
             </p>
           </div>
         </div>
       </div>
+
+      <ClientProfileSheet
+        userId={contract.clientId}
+        open={clientProfileOpen}
+        onOpenChange={setClientProfileOpen}
+      />
     </div>
   );
 }

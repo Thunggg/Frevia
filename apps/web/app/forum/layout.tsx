@@ -42,7 +42,7 @@ export default async function ForumLayout({
     <>
       <style>{`html, body { overflow: hidden; }`}</style>
       <ForumTheme />
-      <div className="flex h-dvh overflow-hidden bg-background font-sans">
+      <div className="flex h-dvh flex-col overflow-hidden bg-[#ffffff] font-sans text-[#090a0c] md:flex-row dark:bg-[#090a0c] dark:text-[#f0f2f5]">
         <Sidebar />
         <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
           <main className="flex min-h-0 flex-1 flex-col overflow-y-auto">

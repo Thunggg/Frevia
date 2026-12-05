@@ -177,42 +177,42 @@ export function MilestoneActivityTimeline({
     actor: clientName,
   });
 
-  // Icons: Clean transparent circles with colored stroke, NO solid background colors
+  // Icons: Clean transparent square markers with colored stroke
   const getEventIcon = (type: ActivityEvent["type"]) => {
     switch (type) {
       case "approved":
         return (
-          <div className="flex size-5 items-center justify-center rounded-full border border-border bg-background text-emerald-600">
+          <div className="flex size-5 items-center justify-center rounded-none border border-[#090a0c]/15 bg-[#ffffff] text-emerald-600 dark:border-white/15 dark:bg-[#121416] dark:text-emerald-400">
             <CheckCircle2 className="size-3" />
           </div>
         );
       case "submitted":
         return (
-          <div className="flex size-5 items-center justify-center rounded-full border border-border bg-background text-[#0069D3]">
+          <div className="flex size-5 items-center justify-center rounded-none border border-[#090a0c]/15 bg-[#ffffff] text-[#0069D3] dark:border-white/15 dark:bg-[#121416] dark:text-[#388efa]">
             <FileText className="size-3" />
           </div>
         );
       case "changes_requested":
         return (
-          <div className="flex size-5 items-center justify-center rounded-full border border-border bg-background text-amber-600">
+          <div className="flex size-5 items-center justify-center rounded-none border border-[#090a0c]/15 bg-[#ffffff] text-amber-600 dark:border-white/15 dark:bg-[#121416] dark:text-amber-400">
             <RotateCcw className="size-2.5" />
           </div>
         );
       case "started":
         return (
-          <div className="flex size-5 items-center justify-center rounded-full border border-border bg-background text-foreground">
+          <div className="flex size-5 items-center justify-center rounded-none border border-[#090a0c]/15 bg-[#ffffff] text-[#090a0c] dark:border-white/15 dark:bg-[#121416] dark:text-[#f0f2f5]">
             <Play className="size-2.5" />
           </div>
         );
       case "funded":
         return (
-          <div className="flex size-5 items-center justify-center rounded-full border border-border bg-background text-emerald-600">
+          <div className="flex size-5 items-center justify-center rounded-none border border-[#090a0c]/15 bg-[#ffffff] text-emerald-600 dark:border-white/15 dark:bg-[#121416] dark:text-emerald-400">
             <Lock className="size-2.5" />
           </div>
         );
       default:
         return (
-          <div className="flex size-5 items-center justify-center rounded-full border border-border bg-background text-muted-foreground">
+          <div className="flex size-5 items-center justify-center rounded-none border border-[#090a0c]/15 bg-[#ffffff] text-[#686c72] dark:border-white/15 dark:bg-[#121416] dark:text-[#9a9fa5]">
             <Clock className="size-2.5" />
           </div>
         );
@@ -220,24 +220,24 @@ export function MilestoneActivityTimeline({
   };
 
   return (
-    <div className="space-y-3 font-sans pt-1">
-      <div className="border-b border-border/40 pb-2">
-        <h3 className="text-xs font-semibold text-foreground">
+    <div className="space-y-3 pt-1 font-sans">
+      <div className="border-b border-[#090a0c]/12 pb-2 dark:border-white/10">
+        <h3 className="text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
           {t("heading")}
         </h3>
-        <p className="text-[11px] text-muted-foreground">
+        <p className="text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
           {t("subheading")}
         </p>
       </div>
 
-      <div className="relative pl-1 space-y-3.5 pt-1">
+      <div className="relative space-y-3.5 pt-1 pl-1">
         {/* Continuous vertical timeline connector line */}
-        <div className="absolute left-[13px] top-2 bottom-2 w-[1px] bg-border/40" />
+        <div className="absolute top-2 bottom-2 left-[13px] w-[1px] bg-[#090a0c]/12 dark:bg-white/10" />
 
         {events.map((event) => (
           <div key={event.id} className="relative flex items-start gap-2.5 text-xs">
             {/* Event Icon badge */}
-            <div className="relative z-10 shrink-0 bg-background">
+            <div className="relative z-10 shrink-0">
               {getEventIcon(event.type)}
             </div>
 

@@ -136,9 +136,9 @@ export function ContractDocumentPaper({
     canUpdateContract;
 
   return (
-    <article className="relative bg-white text-zinc-900 border border-zinc-200/90 p-6 sm:p-12 md:p-14 font-sans max-w-4xl mx-auto selection:bg-zinc-200">
+    <article className="mx-auto max-w-4xl select-text rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-6 font-sans text-[#090a0c] selection:bg-[#f4f5f7] sm:p-12 md:p-14">
       {/* ── TOP HEADER ── */}
-      <div className="flex items-start justify-between pb-4 border-b-2 border-zinc-950">
+      <div className="flex items-start justify-between border-b-2 border-[#090a0c] pb-4">
         <div>
           <span className="text-3xl font-extrabold tracking-tight text-zinc-950 font-sans lowercase">
             frevia
@@ -166,9 +166,9 @@ export function ContractDocumentPaper({
           </p>
         </div>
 
-        <div className="md:col-span-4 border-l border-zinc-200 pl-6 space-y-4 my-auto">
+        <div className="md:col-span-4 border-l border-[#090a0c]/12 pl-6 space-y-4 my-auto">
           <div className="flex items-center gap-3">
-            <div className="flex size-7 shrink-0 items-center justify-center rounded-md bg-zinc-100 text-zinc-700">
+            <div className="flex size-7 shrink-0 items-center justify-center rounded-none bg-[#f4f5f7] text-[#090a0c]">
               <Calendar className="size-4" />
             </div>
             <div>
@@ -182,7 +182,7 @@ export function ContractDocumentPaper({
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="flex size-7 shrink-0 items-center justify-center rounded-md bg-zinc-100 text-zinc-700">
+            <div className="flex size-7 shrink-0 items-center justify-center rounded-none bg-[#f4f5f7] text-[#090a0c]">
               <Clock className="size-4" />
             </div>
             <div>
@@ -196,7 +196,7 @@ export function ContractDocumentPaper({
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="flex size-7 shrink-0 items-center justify-center rounded-md bg-zinc-100 text-zinc-700">
+            <div className="flex size-7 shrink-0 items-center justify-center rounded-none bg-[#f4f5f7] text-[#090a0c]">
               <FileText className="size-4" />
             </div>
             <div>
@@ -496,7 +496,7 @@ export function ContractDocumentPaper({
                   </span>
                 </div>
               ) : (
-                <div className="inline-flex items-center gap-1 text-[11px] font-mono text-zinc-400 mt-1 border border-dashed border-zinc-300 rounded px-2 py-0.5 bg-zinc-50">
+                <div className="mt-1 inline-flex items-center gap-1 rounded-none border border-dashed border-[#090a0c]/20 bg-[#f4f5f7] px-2 py-0.5 font-mono text-[11px] text-[#686c72]">
                   <Clock className="size-3" />
                   <span>{t("pendingSignature")}</span>
                 </div>
@@ -520,7 +520,7 @@ export function ContractDocumentPaper({
                   </span>
                 </div>
               ) : (
-                <div className="inline-flex items-center gap-1 text-[11px] font-mono text-zinc-400 mt-1 border border-dashed border-zinc-300 rounded px-2 py-0.5 bg-zinc-50">
+                <div className="mt-1 inline-flex items-center gap-1 rounded-none border border-dashed border-[#090a0c]/20 bg-[#f4f5f7] px-2 py-0.5 font-mono text-[11px] text-[#686c72]">
                   <Clock className="size-3" />
                   <span>{t("pendingSignature")}</span>
                 </div>

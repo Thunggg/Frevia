@@ -183,21 +183,21 @@ export function HomeFiltersModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-xl max-h-[85vh] flex flex-col p-0 overflow-hidden rounded-3xl border border-border bg-card shadow-2xl font-sans">
+      <DialogContent className="flex max-h-[85vh] max-w-xl flex-col overflow-hidden rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-0 font-sans shadow-2xl dark:border-white/12 dark:bg-[#121416]">
         {/* Header */}
-        <DialogHeader className="p-6 pb-4 border-b border-border/60">
+        <DialogHeader className="border-b border-[#090a0c]/12 p-6 pb-4 dark:border-white/10">
           <div className="flex items-start justify-between">
             <div className="space-y-1 text-left">
-              <DialogTitle className="text-xl font-bold tracking-tight text-foreground">
+              <DialogTitle className="text-xl font-semibold tracking-tight text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("modal.title")}
               </DialogTitle>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs text-[#686c72] dark:text-[#9a9fa5]">
                 {t("modal.subtitle")}
               </p>
             </div>
           </div>
 
-          {/* Active Chips Row (as shown in Upwork UI) */}
+          {/* Active Chips Row */}
           {chips.length > 0 && (
             <div className="flex flex-wrap items-center gap-2 pt-3">
               {chips.map((chip) => (
@@ -205,11 +205,11 @@ export function HomeFiltersModal({
                   key={chip.id}
                   type="button"
                   onClick={chip.onRemove}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 border border-zinc-200 dark:border-zinc-700 px-3.5 py-1 text-xs font-semibold text-foreground transition-colors cursor-pointer"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-3 py-1 font-mono text-[11px] font-medium text-[#090a0c] transition-colors hover:border-[#0069d3] dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:hover:border-[#388efa]"
                   title={t("modal.clickToRemove")}
                 >
                   <span>{chip.label}</span>
-                  <Check className="size-3.5 text-zinc-600 dark:text-zinc-300" />
+                  <Check className="size-3.5 text-[#0069d3] dark:text-[#388efa]" />
                 </button>
               ))}
             </div>
@@ -217,25 +217,25 @@ export function HomeFiltersModal({
         </DialogHeader>
 
         {/* Scrollable Filter Body */}
-        <div className="flex-1 overflow-y-auto px-6 py-4 space-y-6">
+        <div className="flex-1 space-y-6 overflow-y-auto px-6 py-4">
           {/* Section 1: Hiring Type (Real schema field) */}
-          <div className="border-b border-border/60 pb-5">
+          <div className="border-b border-[#090a0c]/12 pb-5 dark:border-white/10">
             <button
               type="button"
               onClick={() => toggleSection("hiringType")}
-              className="flex w-full items-center justify-between font-semibold text-sm text-foreground hover:text-[#0069D3] transition-colors cursor-pointer"
+              className="flex w-full cursor-pointer items-center justify-between text-xs font-semibold uppercase tracking-[0.06em] text-[#090a0c] transition-colors hover:text-[#0069d3] dark:text-[#f0f2f5] dark:hover:text-[#388efa]"
             >
               <span>{t("modal.hiringType")}</span>
               {openSections.hiringType ? (
-                <ChevronUp className="size-4 text-muted-foreground" />
+                <ChevronUp className="size-4 text-[#686c72] dark:text-[#9a9fa5]" />
               ) : (
-                <ChevronDown className="size-4 text-muted-foreground" />
+                <ChevronDown className="size-4 text-[#686c72] dark:text-[#9a9fa5]" />
               )}
             </button>
 
             {openSections.hiringType && (
               <div className="mt-3.5 space-y-2.5">
-                <label className="flex items-center gap-3 text-xs text-foreground/80 hover:text-foreground cursor-pointer">
+                <label className="flex cursor-pointer items-center gap-3 text-xs text-[#4b5563] hover:text-[#090a0c] dark:text-[#c7ccd2] dark:hover:text-[#f0f2f5]">
                   <Checkbox
                     checked={selectedHiringType === "SINGLE"}
                     onCheckedChange={(checked) =>
@@ -244,7 +244,7 @@ export function HomeFiltersModal({
                   />
                   <span>{t("modal.hiringTypeSingle")}</span>
                 </label>
-                <label className="flex items-center gap-3 text-xs text-foreground/80 hover:text-foreground cursor-pointer">
+                <label className="flex cursor-pointer items-center gap-3 text-xs text-[#4b5563] hover:text-[#090a0c] dark:text-[#c7ccd2] dark:hover:text-[#f0f2f5]">
                   <Checkbox
                     checked={selectedHiringType === "MULTIPLE"}
                     onCheckedChange={(checked) =>
@@ -258,17 +258,17 @@ export function HomeFiltersModal({
           </div>
 
           {/* Section 2: Number of proposals */}
-          <div className="border-b border-border/60 pb-5">
+          <div className="border-b border-[#090a0c]/12 pb-5 dark:border-white/10">
             <button
               type="button"
               onClick={() => toggleSection("proposals")}
-              className="flex w-full items-center justify-between font-semibold text-sm text-foreground hover:text-[#0069D3] transition-colors cursor-pointer"
+              className="flex w-full cursor-pointer items-center justify-between text-xs font-semibold uppercase tracking-[0.06em] text-[#090a0c] transition-colors hover:text-[#0069d3] dark:text-[#f0f2f5] dark:hover:text-[#388efa]"
             >
               <span>{t("modal.proposals")}</span>
               {openSections.proposals ? (
-                <ChevronUp className="size-4 text-muted-foreground" />
+                <ChevronUp className="size-4 text-[#686c72] dark:text-[#9a9fa5]" />
               ) : (
-                <ChevronDown className="size-4 text-muted-foreground" />
+                <ChevronDown className="size-4 text-[#686c72] dark:text-[#9a9fa5]" />
               )}
             </button>
 
@@ -279,7 +279,7 @@ export function HomeFiltersModal({
                   return (
                     <label
                       key={item.id}
-                      className="flex items-center gap-3 text-xs text-foreground/80 hover:text-foreground cursor-pointer"
+                      className="flex cursor-pointer items-center gap-3 text-xs text-[#4b5563] hover:text-[#090a0c] dark:text-[#c7ccd2] dark:hover:text-[#f0f2f5]"
                     >
                       <Checkbox
                         checked={isChecked}
@@ -294,29 +294,29 @@ export function HomeFiltersModal({
           </div>
 
           {/* Section 3: Budget Range */}
-          <div className="border-b border-border/60 pb-5">
+          <div className="border-b border-[#090a0c]/12 pb-5 dark:border-white/10">
             <button
               type="button"
               onClick={() => toggleSection("budget")}
-              className="flex w-full items-center justify-between font-semibold text-sm text-foreground hover:text-[#0069D3] transition-colors cursor-pointer"
+              className="flex w-full cursor-pointer items-center justify-between text-xs font-semibold uppercase tracking-[0.06em] text-[#090a0c] transition-colors hover:text-[#0069d3] dark:text-[#f0f2f5] dark:hover:text-[#388efa]"
             >
               <span>{t("modal.budgetRange")}</span>
               {openSections.budget ? (
-                <ChevronUp className="size-4 text-muted-foreground" />
+                <ChevronUp className="size-4 text-[#686c72] dark:text-[#9a9fa5]" />
               ) : (
-                <ChevronDown className="size-4 text-muted-foreground" />
+                <ChevronDown className="size-4 text-[#686c72] dark:text-[#9a9fa5]" />
               )}
             </button>
 
             {openSections.budget && (
               <div className="mt-3.5 space-y-3">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {BUDGET_DEFS.map((item) => {
                     const isChecked = selectedBudget === item.id;
                     return (
                       <label
                         key={item.id}
-                        className="flex items-center gap-2.5 text-xs text-foreground/80 hover:text-foreground cursor-pointer"
+                        className="flex cursor-pointer items-center gap-2.5 text-xs text-[#4b5563] hover:text-[#090a0c] dark:text-[#c7ccd2] dark:hover:text-[#f0f2f5]"
                       >
                         <Checkbox
                           checked={isChecked}
@@ -334,17 +334,17 @@ export function HomeFiltersModal({
           </div>
 
           {/* Section 5: Date Posted */}
-          <div className="border-b border-border/60 pb-5">
+          <div className="border-b border-[#090a0c]/12 pb-5 dark:border-white/10">
             <button
               type="button"
               onClick={() => toggleSection("datePosted")}
-              className="flex w-full items-center justify-between font-semibold text-sm text-foreground hover:text-[#0069D3] transition-colors cursor-pointer"
+              className="flex w-full cursor-pointer items-center justify-between text-xs font-semibold uppercase tracking-[0.06em] text-[#090a0c] transition-colors hover:text-[#0069d3] dark:text-[#f0f2f5] dark:hover:text-[#388efa]"
             >
               <span>{t("modal.datePosted")}</span>
               {openSections.datePosted ? (
-                <ChevronUp className="size-4 text-muted-foreground" />
+                <ChevronUp className="size-4 text-[#686c72] dark:text-[#9a9fa5]" />
               ) : (
-                <ChevronDown className="size-4 text-muted-foreground" />
+                <ChevronDown className="size-4 text-[#686c72] dark:text-[#9a9fa5]" />
               )}
             </button>
 
@@ -355,7 +355,7 @@ export function HomeFiltersModal({
                   return (
                     <label
                       key={item.id}
-                      className="flex items-center gap-2.5 text-xs text-foreground/80 hover:text-foreground cursor-pointer"
+                      className="flex cursor-pointer items-center gap-2.5 text-xs text-[#4b5563] hover:text-[#090a0c] dark:text-[#c7ccd2] dark:hover:text-[#f0f2f5]"
                     >
                       <Checkbox
                         checked={isChecked}
@@ -377,24 +377,24 @@ export function HomeFiltersModal({
               <button
                 type="button"
                 onClick={() => toggleSection("category")}
-                className="flex w-full items-center justify-between font-semibold text-sm text-foreground hover:text-[#0069D3] transition-colors cursor-pointer"
+                className="flex w-full cursor-pointer items-center justify-between text-xs font-semibold uppercase tracking-[0.06em] text-[#090a0c] transition-colors hover:text-[#0069d3] dark:text-[#f0f2f5] dark:hover:text-[#388efa]"
               >
                 <span>{t("modal.category", { count: categories.length })}</span>
                 {openSections.category ? (
-                  <ChevronUp className="size-4 text-muted-foreground" />
+                  <ChevronUp className="size-4 text-[#686c72] dark:text-[#9a9fa5]" />
                 ) : (
-                  <ChevronDown className="size-4 text-muted-foreground" />
+                  <ChevronDown className="size-4 text-[#686c72] dark:text-[#9a9fa5]" />
                 )}
               </button>
 
               {openSections.category && (
-                <div className="mt-3.5 max-h-48 overflow-y-auto space-y-2 pr-2">
+                <div className="mt-3.5 max-h-48 space-y-2 overflow-y-auto pr-2">
                   {categories.map((cat) => {
                     const isChecked = selectedCategory === cat.slug;
                     return (
                       <label
                         key={cat.id}
-                        className="flex items-center gap-2.5 text-xs text-foreground/80 hover:text-foreground cursor-pointer"
+                        className="flex cursor-pointer items-center gap-2.5 text-xs text-[#4b5563] hover:text-[#090a0c] dark:text-[#c7ccd2] dark:hover:text-[#f0f2f5]"
                       >
                         <Checkbox
                           checked={isChecked}
@@ -413,11 +413,11 @@ export function HomeFiltersModal({
         </div>
 
         {/* Sticky Footer */}
-        <div className="p-4 px-6 border-t border-border/60 bg-muted/20 flex items-center justify-between">
+        <div className="flex items-center justify-between border-t border-[#090a0c]/12 bg-[#f4f5f7] px-6 py-4 dark:border-white/10 dark:bg-[#1a1d21]">
           <button
             type="button"
             onClick={handleClearAll}
-            className="text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+            className="cursor-pointer font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#686c72] transition-colors hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]"
           >
             {t("modal.clear")}
           </button>
@@ -425,7 +425,7 @@ export function HomeFiltersModal({
           <button
             type="button"
             onClick={handleApply}
-            className="rounded-full bg-[#0069D3] hover:bg-[#005bb8] text-white px-6 py-2 text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+            className="cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-5 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#fafafa] transition-colors hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
           >
             {activeCount > 0
               ? t("modal.applyWithCount", { count: activeCount })

@@ -11,6 +11,7 @@ import type { ViewJobCategoryDetailResponseType } from "@shared/types";
 import { JobCardListSkeleton } from "../../../_components/freelancer-browse-skeletons";
 import { JobCard } from "../../../_components/job-card";
 import { JobPagination } from "../../../_components/job-pagination";
+import "@/app/components/home-landing.css";
 
 type CategoryDetailContentProps = {
   jobCategory: ViewJobCategoryDetailResponseType;
@@ -78,38 +79,40 @@ export function CategoryDetailContent({
   };
 
   return (
-    <div className="flex flex-1 flex-col bg-background font-sans pb-[calc(5rem+env(safe-area-inset-bottom))]">
-      <div className="mx-auto w-full max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
+    <div className="frevia-landing flex flex-1 flex-col bg-[var(--lp-bg)] pb-[calc(5rem+env(safe-area-inset-bottom))] font-sans text-[var(--lp-fg)]">
+      <div className="mx-auto w-full max-w-[1440px] px-4 pt-6 sm:px-8 lg:px-10">
         {/* Breadcrumb */}
-        <nav className="flex min-w-0 items-center gap-2 text-xs text-muted-foreground">
+        <nav className="flex min-w-0 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
           <Link
             href={CATEGORY_BASE_PATH}
-            className="hover:text-foreground font-medium"
+            className="transition-colors hover:text-[var(--lp-accent)]"
           >
             {t("allCategories")}
           </Link>
-          <span className="text-muted-foreground/40">/</span>
-          <span className="truncate font-medium text-foreground">
+          <span className="opacity-40">/</span>
+          <span className="truncate font-medium text-[var(--lp-fg)]">
             {jobCategory.name}
           </span>
         </nav>
 
         {/* Category Info Card */}
-        <section className="mt-4 rounded-xl border border-border bg-card p-5 sm:p-6">
+        <section className="mt-4 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-6 sm:p-8">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
             <div className="min-w-0 max-w-3xl">
-              <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                <span className="font-semibold text-[#0069D3] dark:text-blue-400">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="v-chip v-chip--active">
+                  <span className="v-chip__dot" />
                   {t("categoryBadge")}
                 </span>
-                <span className="text-muted-foreground/40">•</span>
-                <span>{t("jobsCount", { count: jobCategory.jobCount })}</span>
+                <span className="mono-label tabular-nums">
+                  {t("jobsCount", { count: jobCategory.jobCount })}
+                </span>
               </div>
 
-              <h1 className="mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+              <h1 className="display-head mt-3 text-2xl sm:text-3xl">
                 {jobCategory.name}
               </h1>
-              <p className="mt-2 text-xs sm:text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-2 text-xs leading-relaxed text-[var(--lp-fg-muted)] sm:text-sm">
                 {jobCategory.description || t("noDescription")}
               </p>
             </div>
@@ -119,7 +122,7 @@ export function CategoryDetailContent({
                 asChild
                 variant="outline"
                 size="sm"
-                className="h-9 rounded-lg px-3.5 text-xs font-medium"
+                className="h-9 rounded-none border-[var(--lp-ring)] bg-transparent px-4 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg)] shadow-none hover:border-[var(--lp-accent)] hover:bg-[var(--lp-surface)] hover:text-[var(--lp-accent)]"
               >
                 <Link href={CATEGORY_BASE_PATH}>
                   <ArrowLeft className="mr-1.5 size-3.5" />
@@ -132,23 +135,23 @@ export function CategoryDetailContent({
           {/* Search Jobs Inside Category */}
           <form
             onSubmit={handleSearchSubmit}
-            className="mt-5 pt-5 border-t border-border"
+            className="mt-6 border-t border-[var(--lp-ring)] pt-5"
           >
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
               <div className="relative flex flex-1 items-center">
-                <Search className="pointer-events-none absolute left-3 size-4 text-muted-foreground" />
+                <Search className="pointer-events-none absolute left-3 size-4 text-[var(--lp-fg-muted)]" />
                 <input
                   type="text"
                   value={searchInput}
                   onChange={(event) => setSearchInput(event.target.value)}
                   placeholder={t("detailSearchPlaceholder")}
-                  className="h-9 w-full rounded-lg border border-border bg-background pl-9 pr-8 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground outline-none focus:ring-1 focus:ring-[#0069D3]"
+                  className="h-10 w-full rounded-none border border-[var(--lp-ring)] bg-[var(--lp-bg)] pr-8 pl-9 text-xs text-[var(--lp-fg)] placeholder:text-[var(--lp-fg-muted)] focus:border-[var(--lp-accent)] focus:outline-none sm:text-sm"
                 />
                 {searchInput ? (
                   <button
                     type="button"
                     onClick={handleClearSearch}
-                    className="absolute right-2.5 flex size-5 items-center justify-center rounded-full text-muted-foreground hover:text-foreground cursor-pointer"
+                    className="absolute right-2.5 flex size-5 cursor-pointer items-center justify-center text-[var(--lp-fg-muted)] hover:text-[var(--lp-fg)]"
                     title={t("clearSearch")}
                   >
                     <X className="size-3.5" />
@@ -160,7 +163,7 @@ export function CategoryDetailContent({
                 type="submit"
                 size="sm"
                 disabled={isPending}
-                className="h-9 rounded-lg bg-[#0069D3] hover:bg-[#005bb8] text-white px-4 text-xs font-medium shrink-0 cursor-pointer"
+                className="h-10 shrink-0 cursor-pointer rounded-none border border-[var(--lp-accent)] bg-[var(--lp-accent)] px-5 font-mono text-xs uppercase tracking-[0.08em] text-white shadow-none hover:bg-[var(--lp-hero-cta-hover)]"
               >
                 {isPending ? (
                   <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -174,12 +177,12 @@ export function CategoryDetailContent({
         </section>
 
         {/* Jobs Section */}
-        <section className="mt-6">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <h2 className="text-base sm:text-lg font-semibold tracking-tight text-foreground">
+        <section className="mt-8">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--lp-ring)] pb-3">
+            <h2 className="text-base font-medium tracking-[-0.02em] text-[var(--lp-fg)] sm:text-lg">
               {t("detailJobsTitle")}
             </h2>
-            <span className="text-xs text-muted-foreground">
+            <span className="mono-label tabular-nums">
               {t("jobsCount", { count: pagination.total })}
             </span>
           </div>
@@ -187,16 +190,16 @@ export function CategoryDetailContent({
           {isPending ? (
             <JobCardListSkeleton />
           ) : jobs.length === 0 ? (
-            <div className="flex flex-col items-center justify-center rounded-xl border border-border bg-card px-6 py-16 text-center font-sans">
-              <div className="mb-3 flex size-11 items-center justify-center rounded-full bg-muted text-muted-foreground">
-                <SearchX className="size-5 text-muted-foreground" />
+            <div className="flex flex-col items-center justify-center rounded-none border border-dashed border-[var(--lp-ring)] bg-[var(--lp-surface)] px-6 py-16 text-center font-sans">
+              <div className="mb-3 flex size-11 items-center justify-center border border-[var(--lp-ring)] bg-[var(--lp-bg)] text-[var(--lp-fg-muted)]">
+                <SearchX className="size-5" />
               </div>
-              <p className="text-sm font-semibold text-foreground">
+              <p className="text-base font-medium text-[var(--lp-fg)]">
                 {initialSearch
                   ? t("detailSearchEmptyTitle")
                   : t("detailEmptyTitle")}
               </p>
-              <p className="mx-auto mt-1 max-w-sm text-xs text-muted-foreground">
+              <p className="mx-auto mt-1.5 max-w-sm text-xs text-[var(--lp-fg-muted)]">
                 {initialSearch
                   ? t("detailSearchEmptyDescription")
                   : t("detailEmptyDescription")}
@@ -207,7 +210,7 @@ export function CategoryDetailContent({
                   variant="outline"
                   size="sm"
                   onClick={handleClearSearch}
-                  className="mt-4 rounded-lg text-xs cursor-pointer"
+                  className="mt-5 h-9 cursor-pointer rounded-none border-[var(--lp-ring)] bg-[var(--lp-bg)] px-4 font-mono text-[11px] uppercase tracking-[0.06em] shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
                 >
                   {t("clearSearch")}
                 </Button>
@@ -216,14 +219,14 @@ export function CategoryDetailContent({
                   asChild
                   variant="outline"
                   size="sm"
-                  className="mt-4 rounded-lg text-xs"
+                  className="mt-5 h-9 rounded-none border-[var(--lp-ring)] bg-[var(--lp-bg)] px-4 font-mono text-[11px] uppercase tracking-[0.06em] shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
                 >
                   <Link href={FIND_WORK_PATH}>{t("browseAllJobs")}</Link>
                 </Button>
               )}
             </div>
           ) : (
-            <div className="space-y-3">
+            <div className="space-y-4">
               {jobs.map((job, index) => (
                 <JobCard
                   key={job.id}
@@ -231,6 +234,7 @@ export function CategoryDetailContent({
                   index={index}
                   jobBaseUrl={JOB_BASE_URL}
                   filterBasePath={FIND_WORK_PATH}
+                  variant="editorial"
                 />
               ))}
             </div>

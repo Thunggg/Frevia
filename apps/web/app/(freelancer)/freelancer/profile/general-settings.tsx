@@ -511,12 +511,12 @@ export function GeneralSettings({
 
   if (!isPermissionLoading && !canViewAccountProfile) {
     return (
-      <div className="rounded-xl border border-border bg-card p-12 text-center text-muted-foreground shadow-sm">
-        <UserRound className="mx-auto size-10 text-muted-foreground/60 mb-3" />
-        <p className="font-medium text-base text-foreground">
+      <div className="rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-12 text-center text-[#686c72] dark:border-white/10 dark:bg-[#121416] dark:text-[#9a9fa5]">
+        <UserRound className="mx-auto mb-3 size-10 text-[#686c72]/60 dark:text-[#9a9fa5]/60" />
+        <p className="text-base font-medium text-[#090a0c] dark:text-[#f0f2f5]">
           {t("noPermissionTitle")}
         </p>
-        <p className="text-sm mt-1 text-muted-foreground">
+        <p className="mt-1 text-sm text-[#686c72] dark:text-[#9a9fa5]">
           {t("noPermissionViewProfile")}
         </p>
       </div>
@@ -525,13 +525,17 @@ export function GeneralSettings({
 
   if (loadError || !profile) {
     return (
-      <div className="rounded-xl border border-destructive/40 bg-destructive/5 px-6 py-12 text-center">
+      <div className="rounded-none border border-destructive/40 bg-destructive/5 px-6 py-12 text-center">
         <AlertCircle className="mx-auto size-7 text-destructive" />
-        <h2 className="mt-3 text-lg font-semibold">{t("loadFailedTitle")}</h2>
-        <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">
+        <h2 className="mt-3 text-lg font-semibold text-[#090a0c] dark:text-[#f0f2f5]">{t("loadFailedTitle")}</h2>
+        <p className="mx-auto mt-1 max-w-md text-sm text-[#686c72] dark:text-[#9a9fa5]">
           {loadError ?? t("profileUnavailable")}
         </p>
-        <Button className="mt-5" variant="outline" onClick={() => void load()}>
+        <Button
+          className="mt-5 h-9 rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
+          variant="outline"
+          onClick={() => void load()}
+        >
           <RefreshCw className="size-4" />
           {tSettings("tryAgain")}
         </Button>
@@ -540,28 +544,28 @@ export function GeneralSettings({
   }
 
   const personalFields = (
-    <div className="space-y-8">
-      <section className="rounded-xl border border-border bg-card/30 p-5 sm:p-6">
+    <div className="space-y-6">
+      <section className="rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 dark:border-white/10 dark:bg-[#121416] sm:p-6">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-          <Avatar className="size-24 border border-border shadow-sm">
+          <Avatar className="size-24 rounded-none border border-[#090a0c]/12 dark:border-white/10">
             <AvatarImage
               src={avatarPreview ?? profile.avatarUrl ?? undefined}
               alt={t("avatarAlt", {
                 name: profile.displayName ?? t("userFallback"),
               })}
             />
-            <AvatarFallback className="bg-[var(--profile-accent,#4fae2e)]/10 text-2xl font-semibold text-[var(--profile-accent,#4fae2e)]">
+            <AvatarFallback className="rounded-none bg-[#0069d3]/10 font-mono text-2xl font-semibold text-[#0069d3] dark:bg-[#388efa]/15 dark:text-[#388efa]">
               {(profile.displayName ?? profile.email).slice(0, 1).toUpperCase()}
             </AvatarFallback>
           </Avatar>
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
-              <Camera className="size-4 text-[var(--profile-accent,#4fae2e)]" />
-              <h2 className="text-lg font-semibold text-foreground">
+              <Camera className="size-4 text-[#0069d3] dark:text-[#388efa]" />
+              <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("profilePhotoTitle")}
               </h2>
             </div>
-            <p className="mt-1 truncate text-sm text-muted-foreground">
+            <p className="mt-1 truncate font-mono text-xs text-[#686c72] dark:text-[#9a9fa5]">
               {profile.email}
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -570,9 +574,9 @@ export function GeneralSettings({
                   key={role.name}
                   variant={role.isPrimary ? "default" : "secondary"}
                   className={
-                    accent === "blue" && role.isPrimary
-                      ? "bg-[#0069D3] text-white hover:bg-[#0058b3]"
-                      : undefined
+                    role.isPrimary
+                      ? "rounded-none bg-[#0069d3] font-mono text-[10px] uppercase tracking-[0.06em] text-white dark:bg-[#388efa] dark:text-[#090a0c]"
+                      : "rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] font-mono text-[10px] uppercase tracking-[0.06em] dark:border-white/10 dark:bg-[#1a1d21]"
                   }
                 >
                   {roleLabel(role.name)}
@@ -584,13 +588,16 @@ export function GeneralSettings({
         </div>
         {canUploadAvatar && (
           <form className="mt-6" onSubmit={uploadAvatar}>
-            <Label htmlFor="profile-avatar">{t("chooseNewPhoto")}</Label>
+            <Label htmlFor="profile-avatar" className="font-mono text-[11px] uppercase tracking-[0.06em]">
+              {t("chooseNewPhoto")}
+            </Label>
             <div className="mt-2 flex flex-col gap-3 sm:flex-row">
               <Input
                 ref={fileInputRef}
                 id="profile-avatar"
                 type="file"
                 accept="image/jpeg,image/png,image/webp"
+                className="h-10 rounded-none border-[#090a0c]/15 bg-[#f4f5f7] shadow-none dark:border-white/12 dark:bg-[#1a1d21]"
                 disabled={busy}
                 aria-invalid={Boolean(avatarError)}
                 aria-describedby="profile-avatar-help"
@@ -601,6 +608,7 @@ export function GeneralSettings({
               <Button
                 type="submit"
                 variant="outline"
+                className="h-10 rounded-none border-[#090a0c]/15 bg-transparent font-mono text-[11px] uppercase tracking-[0.06em] hover:border-[#0069d3] hover:text-[#0069d3] dark:border-white/12 dark:hover:border-[#388efa] dark:hover:text-[#388efa]"
                 disabled={busy || !avatar}
               >
                 {pending === "avatar" ? (
@@ -613,7 +621,7 @@ export function GeneralSettings({
             </div>
             <p
               id="profile-avatar-help"
-              className={`mt-2 text-xs ${avatarError ? "text-destructive" : "text-muted-foreground"}`}
+              className={`mt-2 text-xs ${avatarError ? "text-destructive" : "text-[#686c72] dark:text-[#9a9fa5]"}`}
             >
               {avatarError ??
                 (avatar
@@ -624,22 +632,25 @@ export function GeneralSettings({
         )}
       </section>
 
-      <section className="rounded-xl border border-border bg-card/30 p-5 sm:p-6">
+      <section className="rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 dark:border-white/10 dark:bg-[#121416] sm:p-6">
         <div className="flex items-center gap-2">
-          <UserRound className="size-5 text-[var(--profile-accent,#4fae2e)]" />
-          <h2 className="text-lg font-semibold text-foreground">
+          <UserRound className="size-4 text-[#0069d3] dark:text-[#388efa]" />
+          <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
             {t("generalInfoTitle")}
           </h2>
         </div>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <p className="mt-1 text-sm text-[#686c72] dark:text-[#9a9fa5]">
           {t("generalInfoHint")}
         </p>
         <form className="mt-6 space-y-5" onSubmit={saveProfile} noValidate>
           <div className="space-y-2">
-            <Label htmlFor="display-name">{t("displayNameLabel")}</Label>
+            <Label htmlFor="display-name" className="font-mono text-[11px] uppercase tracking-[0.06em]">
+              {t("displayNameLabel")}
+            </Label>
             <Input
               id="display-name"
               maxLength={255}
+              className="h-10 rounded-none border-[#090a0c]/15 bg-[#f4f5f7] shadow-none focus-visible:border-[#0069d3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21] dark:focus-visible:border-[#388efa]"
               value={displayName}
               disabled={busy}
               aria-invalid={Boolean(profileErrors.displayName)}
@@ -663,8 +674,10 @@ export function GeneralSettings({
           </div>
           <div className="space-y-2">
             <div className="flex items-center justify-between gap-4">
-              <Label htmlFor="profile-bio">{t("bioLabel")}</Label>
-              <span className="text-xs tabular-nums text-muted-foreground">
+              <Label htmlFor="profile-bio" className="font-mono text-[11px] uppercase tracking-[0.06em]">
+                {t("bioLabel")}
+              </Label>
+              <span className="font-mono text-[11px] tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
                 {t("bioCounter", { count: bio.length })}
               </span>
             </div>
@@ -672,6 +685,7 @@ export function GeneralSettings({
               id="profile-bio"
               rows={6}
               maxLength={5000}
+              className="rounded-none border-[#090a0c]/15 bg-[#f4f5f7] shadow-none focus-visible:border-[#0069d3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21] dark:focus-visible:border-[#388efa]"
               value={bio}
               disabled={busy}
               aria-invalid={Boolean(profileErrors.bio)}
@@ -699,7 +713,7 @@ export function GeneralSettings({
           )}
           {canUpdateAccountProfile && (
             <Button
-              className="bg-[var(--profile-accent,#4fae2e)] text-white hover:bg-[var(--profile-accent-hover,#459928)]"
+              className="h-10 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
               disabled={busy || !profileChanged}
             >
               {pending === "profile" ? (
@@ -749,10 +763,14 @@ export function GeneralSettings({
                 if (!busy) setPersonalEditorOpen(open);
               }}
             >
-              <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-2xl">
+              <DialogContent className="max-h-[85dvh] overflow-y-auto rounded-none border-[#090a0c]/15 bg-[#ffffff] dark:border-white/12 dark:bg-[#121416] sm:max-w-2xl">
                 <DialogHeader>
-                  <DialogTitle>{t("generalInfoTitle")}</DialogTitle>
-                  <DialogDescription>{t("generalInfoHint")}</DialogDescription>
+                  <DialogTitle className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
+                    {t("generalInfoTitle")}
+                  </DialogTitle>
+                  <DialogDescription className="text-xs text-[#686c72] dark:text-[#9a9fa5]">
+                    {t("generalInfoHint")}
+                  </DialogDescription>
                 </DialogHeader>
                 {personalFields}
               </DialogContent>
@@ -763,33 +781,33 @@ export function GeneralSettings({
         )}
 
         {profile && isFreelancer ? (
-          <section className="rounded-xl border border-border bg-card/30 p-5 sm:p-6">
+          <section className="rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 dark:border-white/10 dark:bg-[#121416] sm:p-6">
             <div className="flex items-center gap-2">
-              <FileText className="size-5 text-[var(--profile-accent,#4fae2e)]" />
-              <h2 className="text-lg font-semibold text-foreground">
+              <FileText className="size-4 text-[#0069d3] dark:text-[#388efa]" />
+              <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
                 Curriculum vitae
               </h2>
             </div>
-            <p className="mt-1 text-sm text-muted-foreground">
+            <p className="mt-1.5 text-sm text-[#686c72] dark:text-[#9a9fa5]">
               PDF only, up to 10 MB.
             </p>
             {cvFileName ? (
               canDownloadCv ? (
                 <a
-                  className="mt-4 flex max-w-full min-w-0 items-center gap-2 text-sm font-medium text-[#0069D3] hover:underline"
+                  className="mt-4 flex max-w-full min-w-0 items-center gap-2 font-mono text-xs font-medium text-[#0069d3] hover:underline dark:text-[#388efa]"
                   href={`/api/backend/profiles/${profile.id}/cv/file`}
                 >
                   <FileText className="size-4 shrink-0" />
                   <span className="min-w-0 truncate">{cvFileName}</span>
                 </a>
               ) : (
-                <div className="mt-4 flex max-w-full min-w-0 items-center gap-2 text-sm font-medium text-muted-foreground">
+                <div className="mt-4 flex max-w-full min-w-0 items-center gap-2 font-mono text-xs font-medium text-[#686c72] dark:text-[#9a9fa5]">
                   <FileText className="size-4 shrink-0" />
                   <span className="min-w-0 truncate">{cvFileName}</span>
                 </div>
               )
             ) : (
-              <p className="mt-4 text-sm text-muted-foreground">
+              <p className="mt-4 text-sm text-[#686c72] dark:text-[#9a9fa5]">
                 Upload a CV so it is ready when you need it.
               </p>
             )}
@@ -807,7 +825,7 @@ export function GeneralSettings({
             {canUploadCv && (
               <Button
                 type="button"
-                className="mt-4 bg-[var(--profile-accent,#4fae2e)] text-white hover:bg-[var(--profile-accent-hover,#459928)]"
+                className="mt-4 h-9 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                 disabled={busy}
                 onClick={() => cvInputRef.current?.click()}
               >
@@ -822,7 +840,8 @@ export function GeneralSettings({
             {canAnalyzeCv && cvFileName ? (
               <Button
                 type="button"
-                className="mt-4 ml-2 bg-[var(--profile-accent,#4fae2e)] text-white hover:bg-[var(--profile-accent-hover,#439c28)]"
+                variant="outline"
+                className="mt-4 ml-2 h-9 cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] font-medium uppercase tracking-[0.06em] hover:border-[#0069d3] hover:text-[#0069d3] dark:border-white/12 dark:hover:border-[#388efa] dark:hover:text-[#388efa]"
                 disabled={busy}
                 onClick={() => void handleAnalyzeCv()}
               >
@@ -842,7 +861,7 @@ export function GeneralSettings({
                   <Button
                     type="button"
                     variant="destructive"
-                    className="mt-4 ml-2"
+                    className="mt-4 ml-2 h-9 cursor-pointer rounded-none font-mono text-[11px] uppercase tracking-[0.06em]"
                     disabled={busy}
                   >
                     {pending === "cv-delete" ? (
@@ -853,7 +872,7 @@ export function GeneralSettings({
                     {t("deleteCvButton")}
                   </Button>
                 </AlertDialogTrigger>
-                <AlertDialogContent>
+                <AlertDialogContent className="rounded-none border-[#090a0c]/15 bg-[#ffffff] dark:border-white/12 dark:bg-[#121416]">
                   <AlertDialogHeader>
                     <AlertDialogTitle>{t("deleteCvTitle")}</AlertDialogTitle>
                     <AlertDialogDescription>
@@ -861,11 +880,15 @@ export function GeneralSettings({
                     </AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>
-                    <AlertDialogCancel disabled={pending === "cv-delete"}>
+                    <AlertDialogCancel
+                      disabled={pending === "cv-delete"}
+                      className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
+                    >
                       {tCommon("cancel")}
                     </AlertDialogCancel>
                     <AlertDialogAction
                       disabled={pending === "cv-delete"}
+                      className="rounded-none bg-destructive font-mono text-[11px] uppercase tracking-[0.06em] text-white hover:bg-destructive/90"
                       onClick={(event) => {
                         event.preventDefault();
                         void deleteCv();
@@ -884,7 +907,7 @@ export function GeneralSettings({
             ) : null}
             <p
               id="profile-cv-help"
-              className={`mt-2 text-xs ${cvError ? "text-destructive" : "text-muted-foreground"}`}
+              className={`mt-2 text-xs ${cvError ? "text-destructive" : "text-[#686c72] dark:text-[#9a9fa5]"}`}
             >
               {cvError ?? t("cvClientHint")}
             </p>
@@ -894,27 +917,27 @@ export function GeneralSettings({
 
       <div className="space-y-5">
         {showAppearance && (
-          <section className="rounded-xl border border-border bg-card/30 p-5 sm:p-6">
+          <section className="rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 dark:border-white/10 dark:bg-[#121416] sm:p-6">
             <div className="flex items-center gap-2">
-              <Sun className="size-5 text-[var(--profile-accent,#4fae2e)]" />
-              <h2 className="text-lg font-semibold text-foreground">
+              <Sun className="size-4 text-[#0069d3] dark:text-[#388efa]" />
+              <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
                 {tCommon("theme")} & {tCommon("language")}
               </h2>
             </div>
-            <p className="mt-2 text-sm text-muted-foreground">
+            <p className="mt-2 text-sm text-[#686c72] dark:text-[#9a9fa5]">
               {activeLocale === "vi"
                 ? "Tùy chỉnh giao diện hiển thị và ngôn ngữ hệ thống."
                 : "Customize display theme and system language."}
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-3">
-              <div className="flex items-center gap-2.5 rounded-lg border border-border bg-card px-3.5 py-2 shadow-2xs">
-                <span className="text-xs font-medium text-muted-foreground">
+              <div className="flex items-center gap-2.5 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-3.5 py-2 dark:border-white/10 dark:bg-[#1a1d21]">
+                <span className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
                   {tCommon("theme")}:
                 </span>
                 <ThemeToggle />
               </div>
-              <div className="flex items-center gap-2.5 rounded-lg border border-border bg-card px-3.5 py-2 shadow-2xs">
-                <span className="text-xs font-medium text-muted-foreground">
+              <div className="flex items-center gap-2.5 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-3.5 py-2 dark:border-white/10 dark:bg-[#1a1d21]">
+                <span className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
                   {tCommon("language")}:
                 </span>
                 <LanguageSwitcher />
@@ -924,14 +947,14 @@ export function GeneralSettings({
         )}
 
         {canChangePassword && (
-          <section className="rounded-xl border border-border bg-card/30 p-5 sm:p-6">
+          <section className="rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 dark:border-white/10 dark:bg-[#121416] sm:p-6">
             <div className="flex items-center gap-2">
-              <LockKeyhole className="size-5 text-[var(--profile-accent,#4fae2e)]" />
-              <h2 className="text-lg font-semibold text-foreground">
+              <LockKeyhole className="size-4 text-[#0069d3] dark:text-[#388efa]" />
+              <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("changePasswordTitle")}
               </h2>
             </div>
-            <p className="mt-2 text-sm text-muted-foreground">
+            <p className="mt-2 text-sm text-[#686c72] dark:text-[#9a9fa5]">
               {t("passwordHint")}
             </p>
             <form
@@ -1004,7 +1027,7 @@ export function GeneralSettings({
               )}
               <Button
                 type="submit"
-                className={hasOverview ? "md:col-span-3 md:w-fit" : "w-full"}
+                className={`h-10 rounded-none border-[#090a0c]/15 bg-transparent font-mono text-[11px] font-medium uppercase tracking-[0.06em] hover:border-[#0069d3] hover:text-[#0069d3] dark:border-white/12 dark:hover:border-[#388efa] dark:hover:text-[#388efa] ${hasOverview ? "md:col-span-3 md:w-fit" : "w-full"}`}
                 variant="outline"
                 disabled={busy}
               >
@@ -1020,7 +1043,7 @@ export function GeneralSettings({
         )}
         {!hasOverview &&
           (profile.profileCompletionPercent < 20 ? (
-            <div className="flex gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100">
+            <div className="flex gap-3 rounded-none border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100">
               <Clock3 className="mt-0.5 size-4 shrink-0" />
               <p>
                 {t("strengthLow", {
@@ -1029,9 +1052,9 @@ export function GeneralSettings({
               </p>
             </div>
           ) : (
-            <div className="flex gap-3 rounded-xl border border-[var(--profile-accent,#4fae2e)]/25 bg-[var(--profile-accent,#4fae2e)]/5 p-4 text-sm">
-              <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[var(--profile-accent,#4fae2e)]" />
-              <p className="text-muted-foreground">{t("strengthOk")}</p>
+            <div className="flex gap-3 rounded-none border border-[#0069d3]/25 bg-[#0069d3]/5 p-4 text-sm dark:border-[#388efa]/25 dark:bg-[#388efa]/10">
+              <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#0069d3] dark:text-[#388efa]" />
+              <p className="text-[#4b5563] dark:text-[#c7ccd2]">{t("strengthOk")}</p>
             </div>
           ))}
       </div>
