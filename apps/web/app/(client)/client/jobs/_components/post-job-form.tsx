@@ -20,6 +20,7 @@ import jobCategoryApiRequest from "@/apiRequests/job-category";
 import { proposalApiRequest } from "@/apiRequests/proposal";
 import { useActionPermission } from "@/hooks/use-action-permission";
 import { ApiFail } from "@/lib/http";
+import { toDateInputValue, toEndOfDayIso } from "@/lib/format";
 import { handleErrorApi } from "@/lib/utils";
 import {
   AlertDialog,
@@ -98,8 +99,12 @@ function getJobFormValues(job?: JobType): JobFormValues {
     budgetMin: job.budgetMin,
     budgetMax: job.budgetMax,
     budgetType: job.budgetType,
-    deadline: job.deadline ? new Date(job.deadline) : null,
-    expiryDate: job.expiryDate ? new Date(job.expiryDate) : null,
+    deadline: job.deadline
+      ? new Date(toEndOfDayIso(toDateInputValue(job.deadline)))
+      : null,
+    expiryDate: job.expiryDate
+      ? new Date(toEndOfDayIso(toDateInputValue(job.expiryDate)))
+      : null,
     skills: job.skills?.map((skill) => skill.skillId) ?? [],
     jobCategories: job.jobCategories?.map((jobCategory) => jobCategory.id) ?? [],
     hiringType: job.hiringType,
@@ -899,14 +904,12 @@ export function PostJobForm({
               </FieldLabel>
               <Input
                 type="date"
-                value={
-                  field.value
-                    ? new Date(field.value).toISOString().slice(0, 10)
-                    : ""
-                }
+                value={toDateInputValue(field.value)}
                 onChange={(event) =>
                   field.onChange(
-                    event.target.value ? new Date(event.target.value) : null,
+                    event.target.value
+                      ? new Date(toEndOfDayIso(event.target.value))
+                      : null,
                   )
                 }
                 aria-invalid={fieldState.invalid}
@@ -929,14 +932,12 @@ export function PostJobForm({
               </FieldLabel>
               <Input
                 type="date"
-                value={
-                  field.value
-                    ? new Date(field.value).toISOString().slice(0, 10)
-                    : ""
-                }
+                value={toDateInputValue(field.value)}
                 onChange={(event) =>
                   field.onChange(
-                    event.target.value ? new Date(event.target.value) : null,
+                    event.target.value
+                      ? new Date(toEndOfDayIso(event.target.value))
+                      : null,
                   )
                 }
                 aria-invalid={fieldState.invalid}

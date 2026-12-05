@@ -71,6 +71,22 @@ export const JobSchema = z.object({
   proposalsCount: z.number().int().optional(),
 });
 
+const DATE_ONLY_REGEX = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+function preprocessEndOfDayDate(val: unknown): unknown {
+  if (val === null || val === "") return undefined;
+  if (typeof val === "string") {
+    const match = DATE_ONLY_REGEX.exec(val.trim());
+    if (match) {
+      const year = Number(match[1]);
+      const month = Number(match[2]) - 1;
+      const day = Number(match[3]);
+      return new Date(year, month, day, 23, 59, 59, 999);
+    }
+  }
+  return val;
+}
+
 export const CreateJobBodySchema = z
   .object({
     title: z
@@ -112,14 +128,14 @@ export const CreateJobBodySchema = z
     budgetType: JobBudgetTypeSchema,
 
     deadline: z.preprocess(
-      (val) => (val === null || val === "" ? undefined : val),
+      preprocessEndOfDayDate,
       z.coerce.date({
         error: ManageJobMessage.DEADLINE_REQUIRED,
       }),
     ),
 
     expiryDate: z.preprocess(
-      (val) => (val === null || val === "" ? undefined : val),
+      preprocessEndOfDayDate,
       z.coerce.date({
         error: ManageJobMessage.EXPIRY_DATE_REQUIRED,
       }),

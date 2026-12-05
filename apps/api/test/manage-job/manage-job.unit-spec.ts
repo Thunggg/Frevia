@@ -381,6 +381,26 @@ describe('Job Management (UF-87 to UF-93)', () => {
       expect(parsed.success).toBe(false);
     });
 
+    // Chuỗi ngày YYYY-MM-DD cho deadline và expiryDate được chuẩn hóa về cuối ngày (23:59:59.999).
+    it('normalizes date-only deadline and expiryDate strings to end of day', () => {
+      const parsed = CreateJobBodySchema.safeParse({
+        ...validBody,
+        expiryDate: '2026-12-15',
+        deadline: '2026-12-31',
+      });
+      expect(parsed.success).toBe(true);
+      if (parsed.success) {
+        expect(parsed.data.expiryDate.getHours()).toBe(23);
+        expect(parsed.data.expiryDate.getMinutes()).toBe(59);
+        expect(parsed.data.expiryDate.getSeconds()).toBe(59);
+        expect(parsed.data.expiryDate.getMilliseconds()).toBe(999);
+        expect(parsed.data.deadline.getHours()).toBe(23);
+        expect(parsed.data.deadline.getMinutes()).toBe(59);
+        expect(parsed.data.deadline.getSeconds()).toBe(59);
+        expect(parsed.data.deadline.getMilliseconds()).toBe(999);
+      }
+    });
+
     // Schema từ chối khi kiểu tuyển dụng SINGLE nhưng số vị trí tuyển khác 1.
     it('rejects positionsRequired not equal to 1 for SINGLE hiring type', () => {
       const parsed = CreateJobBodySchema.safeParse({
