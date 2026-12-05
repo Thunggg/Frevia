@@ -43,29 +43,6 @@ export class AdminAiController {
     return this.service.controlQueue(roleName, action);
   }
 
-  @Post('debug-score')
-  debugScore(
-    @UserActive('roleName') roleName: string,
-    @Body()
-    body: { jobId?: number; profileId?: number; direction?: 'jd2cv' | 'cv2jd' },
-  ) {
-    if (
-      typeof body.jobId !== 'number' ||
-      typeof body.profileId !== 'number' ||
-      body.jobId <= 0 ||
-      body.profileId <= 0
-    ) {
-      throw new BadRequestException(
-        'jobId and profileId must be positive numbers.',
-      );
-    }
-    return this.service.debugMatchScore(roleName, {
-      jobId: body.jobId,
-      profileId: body.profileId,
-      direction: body.direction,
-    });
-  }
-
   @Get('feature-flags')
   listFeatureFlags(@UserActive('roleName') roleName: string) {
     return this.service.listFeatureFlags(roleName);

@@ -143,17 +143,6 @@ export const recommendationApiRequest = {
     action: "pause" | "resume" | "retry-failed" | "cancel-pending",
   ) => http.post<Record<string, unknown>>(`/admin/ai/queue/${action}`, {}),
 
-  adminDebugScore: (
-    jobId: number,
-    profileId: number,
-    direction: "cv2jd" | "jd2cv" = "cv2jd",
-  ) =>
-    http.post<Record<string, unknown>>("/admin/ai/debug-score", {
-      jobId,
-      profileId,
-      direction,
-    }),
-
   adminGetFeatureFlags: () =>
     http.get<{ flags: AiFeatureFlagItem[] }>("/admin/ai/feature-flags"),
 

@@ -20,7 +20,6 @@ import { Badge } from "@repo/ui/components/shadcn/badge";
 import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
 import {
   AlertTriangle,
-  Cpu,
   Database,
   Loader2,
   Pause,
@@ -48,11 +47,6 @@ export function AiOpsContent() {
   // UC-51.01 Queue & Bulk Re-index
   const [queue, setQueue] = useState<AiQueueOverview | null>(null);
   const [isReindexing, setIsReindexing] = useState(false);
-  const [debugJobId, setDebugJobId] = useState("");
-  const [debugProfileId, setDebugProfileId] = useState("");
-  const [debugResult, setDebugResult] = useState<Record<string, unknown> | null>(
-    null,
-  );
 
   // UC-51.02 Feature Flags & Cache
   const [flags, setFlags] = useState<AiFeatureFlagItem[]>([]);
@@ -157,21 +151,6 @@ export function AiOpsContent() {
       toastError({
         message: t("queueActionFailed", { action: actionLabelMap[action] }),
       });
-    }
-  };
-
-  const handleDebugScore = async () => {
-    const jId = Number(debugJobId);
-    const pId = Number(debugProfileId);
-    if (!Number.isInteger(jId) || jId <= 0 || !Number.isInteger(pId) || pId <= 0) {
-      toastError({ message: t("invalidIdsError") });
-      return;
-    }
-    try {
-      const res = await recommendationApiRequest.adminDebugScore(jId, pId);
-      setDebugResult(res.data);
-    } catch {
-      toastError({ message: t("scoreCheckFailed") });
     }
   };
 
@@ -403,41 +382,6 @@ export function AiOpsContent() {
               >
                 <Trash2 className="size-4" /> {t("cancelPendingBtn")}
               </Button>
-            </CardContent>
-          </Card>
-
-          {/* Match Score Inspector */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-lg flex items-center gap-2">
-                <Cpu className="size-5" /> {t("scoreCheckTitle")}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <input
-                  type="number"
-                  placeholder={t("jobIdPlaceholder")}
-                  value={debugJobId}
-                  onChange={(e) => setDebugJobId(e.target.value)}
-                  className="h-9 w-36 rounded-md border bg-background px-3 text-sm"
-                />
-                <input
-                  type="number"
-                  placeholder={t("profileIdPlaceholder")}
-                  value={debugProfileId}
-                  onChange={(e) => setDebugProfileId(e.target.value)}
-                  className="h-9 w-36 rounded-md border bg-background px-3 text-sm"
-                />
-                <Button size="sm" onClick={() => void handleDebugScore()}>
-                  {t("calculateScoreBtn")}
-                </Button>
-              </div>
-              {debugResult && (
-                <pre className="rounded-lg bg-muted p-3 text-xs overflow-x-auto">
-                  {JSON.stringify(debugResult, null, 2)}
-                </pre>
-              )}
             </CardContent>
           </Card>
 

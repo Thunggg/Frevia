@@ -11,7 +11,6 @@ function buildAdminService() {
   const ai = {
     getQueueOverview: jest.fn().mockResolvedValue({ worker_alive: true }),
     controlQueue: jest.fn().mockResolvedValue({ worker_paused: true }),
-    debugScore: jest.fn().mockResolvedValue({ result: { score: 0.85 } }),
     listFeatureFlags: jest.fn().mockResolvedValue({ flags: [] }),
     updateFeatureFlag: jest
       .fn()
@@ -25,17 +24,9 @@ function buildAdminService() {
       .fn()
       .mockResolvedValue({ enqueued: 10, deduplicated: 0, total: 10 }),
   };
-  const repository = {
-    findJobById: jest.fn(),
-    findFreelancerByProfileId: jest.fn(),
-  };
 
-  const service = new AdminAiService(
-    ai as never,
-    indexService as never,
-    repository as never,
-  );
-  return { service, ai, indexService, repository };
+  const service = new AdminAiService(ai as never, indexService as never);
+  return { service, ai, indexService };
 }
 
 describe('AdminAiService', () => {
