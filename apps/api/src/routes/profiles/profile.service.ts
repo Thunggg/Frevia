@@ -198,7 +198,7 @@ export class ProfileService {
       if (errMsg.includes('CV_ENCRYPTED')) {
         throw CvEncryptedException();
       }
-      throw CvAiUnavailableException(errMsg);
+      throw CvAiUnavailableException();
     }
 
     const suggestedNames = analysis.skills.map((skill) => skill.name);

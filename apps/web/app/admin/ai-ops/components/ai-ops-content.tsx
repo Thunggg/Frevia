@@ -75,14 +75,11 @@ export function AiOpsContent() {
       setQueue(res.data);
       setAiOffline(false);
       setOfflineMessage(null);
-    } catch (err: unknown) {
+    } catch {
       setAiOffline(true);
-      setOfflineMessage(
-        (err as { message?: string })?.message ||
-          "Không thể kết nối tới dịch vụ AI Matching (port 8003). Vui lòng kiểm tra server AI.",
-      );
+      setOfflineMessage(t("offlineDesc"));
     }
-  }, []);
+  }, [t]);
 
   const loadFlags = useCallback(async () => {
     try {
@@ -90,14 +87,11 @@ export function AiOpsContent() {
       setFlags(res.data.flags ?? []);
       setAiOffline(false);
       setOfflineMessage(null);
-    } catch (err: unknown) {
+    } catch {
       setAiOffline(true);
-      setOfflineMessage(
-        (err as { message?: string })?.message ||
-          "Không thể kết nối tới dịch vụ AI Matching (port 8003). Vui lòng kiểm tra server AI.",
-      );
+      setOfflineMessage(t("offlineDesc"));
     }
-  }, []);
+  }, [t]);
 
   const loadLogs = useCallback(async (days: number) => {
     try {
@@ -109,14 +103,11 @@ export function AiOpsContent() {
       setErrorLogs(errorsRes.data.logs ?? []);
       setAiOffline(false);
       setOfflineMessage(null);
-    } catch (err: unknown) {
+    } catch {
       setAiOffline(true);
-      setOfflineMessage(
-        (err as { message?: string })?.message ||
-          "Không thể kết nối tới dịch vụ AI Matching (port 8003). Vui lòng kiểm tra server AI.",
-      );
+      setOfflineMessage(t("offlineDesc"));
     }
-  }, []);
+  }, [t]);
 
   const refreshActiveTab = useCallback(async () => {
     setLoading(true);
@@ -161,7 +152,10 @@ export function AiOpsContent() {
     try {
       const res = await recommendationApiRequest.adminBulkReindex();
       toastSuccess({
-        message: `Đã đưa ${res.data.enqueued} tài liệu vào hàng đợi pgvector (tổng ${res.data.total}).`,
+        message: t("bulkReindexSuccess", {
+          enqueued: res.data.enqueued,
+          total: res.data.total,
+        }),
       });
       await loadQueue();
     } catch {
@@ -174,12 +168,22 @@ export function AiOpsContent() {
   const handleQueueAction = async (
     action: "pause" | "resume" | "retry-failed" | "cancel-pending",
   ) => {
+    const actionLabelMap = {
+      pause: t("actionPause"),
+      resume: t("actionResume"),
+      "retry-failed": t("actionRetryFailed"),
+      "cancel-pending": t("actionCancelPending"),
+    } as const;
     try {
       await recommendationApiRequest.adminControlQueue(action);
-      toastSuccess({ message: `Đã thực hiện lệnh hàng đợi: ${action}` });
+      toastSuccess({
+        message: t("queueActionSuccess", { action: actionLabelMap[action] }),
+      });
       await loadQueue();
     } catch {
-      toastError({ message: `Thao tác ${action} thất bại.` });
+      toastError({
+        message: t("queueActionFailed", { action: actionLabelMap[action] }),
+      });
     }
   };
 
@@ -187,14 +191,14 @@ export function AiOpsContent() {
     const jId = Number(debugJobId);
     const pId = Number(debugProfileId);
     if (!Number.isInteger(jId) || jId <= 0 || !Number.isInteger(pId) || pId <= 0) {
-      toastError({ message: "Vui lòng nhập Job ID và Profile ID hợp lệ." });
+      toastError({ message: t("invalidIdsError") });
       return;
     }
     try {
       const res = await recommendationApiRequest.adminDebugScore(jId, pId);
       setDebugResult(res.data);
     } catch {
-      toastError({ message: "Không tính được điểm gỡ lỗi cho cặp Job/Profile này." });
+      toastError({ message: t("scoreCheckFailed") });
     }
   };
 
@@ -214,10 +218,13 @@ export function AiOpsContent() {
         ),
       );
       toastSuccess({
-        message: `${flag.display_name}: ${nextEnabled ? "ĐÃ BẬT" : "ĐÃ TẮT (Kill Switch)"}`,
+        message: t("flagToggleSuccess", {
+          name: flag.display_name,
+          state: nextEnabled ? t("flagEnabled") : t("flagDisabled"),
+        }),
       });
     } catch {
-      toastError({ message: "Không thể cập nhật trạng thái Kill Switch." });
+      toastError({ message: t("flagToggleFailed") });
     } finally {
       setTogglingKey(null);
     }
@@ -229,10 +236,13 @@ export function AiOpsContent() {
     try {
       const res = await recommendationApiRequest.adminClearCache(scope);
       toastSuccess({
-        message: `Đã xóa cache (${res.data.cleared.explanations} explanations, ${res.data.cleared.recommendations} recommendations).`,
+        message: t("clearCacheSuccess", {
+          explanations: res.data.cleared.explanations,
+          recommendations: res.data.cleared.recommendations,
+        }),
       });
     } catch {
-      toastError({ message: "Xóa cache AI thất bại." });
+      toastError({ message: t("clearCacheFailed") });
     }
   };
 
@@ -244,9 +254,7 @@ export function AiOpsContent() {
             <Sparkles className="size-6 text-primary" />
             <h1 className="text-3xl font-bold tracking-tight">{t("title")}</h1>
           </div>
-          <p className="text-muted-foreground mt-1">
-            Quản trị Supabase pgvector (BAAI/bge-m3 1024d), hàng đợi AI, Kill Switch và giám sát vận hành.
-          </p>
+          <p className="text-muted-foreground mt-1">{t("subtitle")}</p>
         </div>
 
         <Button
@@ -257,7 +265,7 @@ export function AiOpsContent() {
           className="gap-1.5 self-start sm:self-auto"
         >
           <RefreshCw className={`size-4 ${loading ? "animate-spin" : ""}`} />
-          Làm mới
+          {t("refresh")}
         </Button>
       </div>
 
@@ -265,10 +273,9 @@ export function AiOpsContent() {
         <div className="rounded-xl border border-destructive/40 bg-destructive/10 p-4 flex items-start gap-3 text-sm text-destructive">
           <AlertTriangle className="size-5 shrink-0 mt-0.5" />
           <div className="space-y-1">
-            <p className="font-semibold">Dịch vụ AI Matching đang ngoại tuyến (Offline)</p>
+            <p className="font-semibold">{t("offlineTitle")}</p>
             <p className="text-xs opacity-90">
-              {offlineMessage ||
-                "Không thể kết nối tới server AI Matching (FREVIA_AI_MATCHING_URL / port 8003). Hãy khởi động uvicorn để sử dụng quản trị hàng đợi, Kill Switch và logs."}
+              {offlineMessage || t("offlineDesc")}
             </p>
           </div>
         </div>
@@ -283,7 +290,7 @@ export function AiOpsContent() {
           className="gap-1.5"
         >
           <Database className="size-4" />
-          Queue & Bulk Re-index (UC-51.01)
+          {t("tabQueue")}
         </Button>
         <Button
           variant={activeTab === "flags" ? "default" : "outline"}
@@ -292,7 +299,7 @@ export function AiOpsContent() {
           className="gap-1.5"
         >
           <Power className="size-4" />
-          Kill Switch & Cache (UC-51.02)
+          {t("tabFlags")}
         </Button>
         <Button
           variant={activeTab === "logs" ? "default" : "outline"}
@@ -301,57 +308,64 @@ export function AiOpsContent() {
           className="gap-1.5"
         >
           <Activity className="size-4" />
-          Usage & Error Logs (UC-51.03)
+          {t("tabLogs")}
         </Button>
       </div>
 
-      {/* TAB 1: UC-51.01 Queue & Bulk Re-indexing */}
+      {/* TAB 1: Indexing & Queue */}
       {activeTab === "queue" && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <Card>
               <CardHeader className="pb-2">
-                <CardDescription>Vector pgvector (BGE-M3)</CardDescription>
+                <CardDescription>{t("indexedDocsLabel")}</CardDescription>
                 <CardTitle className="text-2xl tabular-nums">
                   {queue?.embeddings.total ?? 0}
                 </CardTitle>
               </CardHeader>
               <CardContent className="text-xs text-muted-foreground">
-                CV: {queue?.embeddings.cv ?? 0} • Job: {queue?.embeddings.jd ?? 0}
+                {t("indexedDocsBreakdown", {
+                  cv: queue?.embeddings.cv ?? 0,
+                  jd: queue?.embeddings.jd ?? 0,
+                })}
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader className="pb-2">
-                <CardDescription>Tiến độ hàng đợi</CardDescription>
+                <CardDescription>{t("queueProgressLabel")}</CardDescription>
                 <CardTitle className="text-2xl tabular-nums">
                   {queue?.stats.completion_pct ?? 100}%
                 </CardTitle>
               </CardHeader>
               <CardContent className="text-xs text-muted-foreground">
-                Chờ: {queue?.stats.queue_depth.PENDING ?? 0} • Đang chạy:{" "}
-                {queue?.stats.queue_depth.PROCESSING ?? 0}
+                {t("queueProgressBreakdown", {
+                  pending: queue?.stats.queue_depth.PENDING ?? 0,
+                  processing: queue?.stats.queue_depth.PROCESSING ?? 0,
+                })}
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader className="pb-2">
-                <CardDescription>Tốc độ & ETA</CardDescription>
+                <CardDescription>{t("throughputLabel")}</CardDescription>
                 <CardTitle className="text-2xl tabular-nums">
-                  {queue?.stats.jobs_per_min ?? 0} job/phút
+                  {t("jobsPerMin", { count: queue?.stats.jobs_per_min ?? 0 })}
                 </CardTitle>
               </CardHeader>
               <CardContent className="text-xs text-muted-foreground">
-                ETA:{" "}
-                {queue?.stats.eta_seconds != null
-                  ? `${queue.stats.eta_seconds}s`
-                  : "—"}
+                {t("etaLabel", {
+                  eta:
+                    queue?.stats.eta_seconds != null
+                      ? `${queue.stats.eta_seconds}s`
+                      : "—",
+                })}
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader className="pb-2">
-                <CardDescription>Trạng thái Worker</CardDescription>
+                <CardDescription>{t("workerStatusLabel")}</CardDescription>
                 <CardTitle className="text-xl flex items-center gap-2">
                   <Badge
                     variant={
@@ -363,25 +377,23 @@ export function AiOpsContent() {
                     }
                   >
                     {queue?.worker_paused
-                      ? "TẠM DỪNG"
+                      ? t("workerPaused")
                       : queue?.worker_alive
-                        ? "ĐANG CHẠY"
-                        : "OFFLINE"}
+                        ? t("workerRunning")
+                        : t("workerOffline")}
                   </Badge>
                 </CardTitle>
               </CardHeader>
               <CardContent className="text-xs text-muted-foreground">
-                Lỗi: {queue?.stats.failed_total ?? 0} tác vụ
+                {t("failedTasksCount", { count: queue?.stats.failed_total ?? 0 })}
               </CardContent>
             </Card>
           </div>
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-lg">Điều khiển Bulk Re-indexing & Hàng đợi</CardTitle>
-              <CardDescription>
-                Kích hoạt tạo lại vector hàng loạt vào Supabase pgvector và quản lý worker xử lý nền.
-              </CardDescription>
+              <CardTitle className="text-lg">{t("bulkControlTitle")}</CardTitle>
+              <CardDescription>{t("bulkControlDesc")}</CardDescription>
             </CardHeader>
             <CardContent className="flex flex-wrap gap-2">
               <Button
@@ -394,7 +406,7 @@ export function AiOpsContent() {
                 ) : (
                   <Database className="size-4" />
                 )}
-                Re-index toàn bộ Job & CV
+                {t("bulkReindexBtn")}
               </Button>
               <Button
                 variant="outline"
@@ -405,11 +417,11 @@ export function AiOpsContent() {
               >
                 {queue?.worker_paused ? (
                   <>
-                    <Play className="size-4" /> Tiếp tục Worker
+                    <Play className="size-4" /> {t("resumeWorker")}
                   </>
                 ) : (
                   <>
-                    <Pause className="size-4" /> Tạm dừng Worker
+                    <Pause className="size-4" /> {t("pauseWorker")}
                   </>
                 )}
               </Button>
@@ -418,43 +430,43 @@ export function AiOpsContent() {
                 onClick={() => void handleQueueAction("retry-failed")}
                 className="gap-1.5"
               >
-                <RefreshCw className="size-4" /> Chạy lại tác vụ lỗi
+                <RefreshCw className="size-4" /> {t("retryFailedBtn")}
               </Button>
               <Button
                 variant="outline"
                 onClick={() => void handleQueueAction("cancel-pending")}
                 className="gap-1.5 text-destructive"
               >
-                <Trash2 className="size-4" /> Hủy tác vụ đang chờ
+                <Trash2 className="size-4" /> {t("cancelPendingBtn")}
               </Button>
             </CardContent>
           </Card>
 
-          {/* Debug Score Tool */}
+          {/* Match Score Inspector */}
           <Card>
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
-                <Cpu className="size-5" /> Kiểm tra nhanh điểm khớp (Debug Score)
+                <Cpu className="size-5" /> {t("scoreCheckTitle")}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               <div className="flex flex-wrap items-center gap-2">
                 <input
                   type="number"
-                  placeholder="Job ID"
+                  placeholder={t("jobIdPlaceholder")}
                   value={debugJobId}
                   onChange={(e) => setDebugJobId(e.target.value)}
                   className="h-9 w-36 rounded-md border bg-background px-3 text-sm"
                 />
                 <input
                   type="number"
-                  placeholder="Profile ID"
+                  placeholder={t("profileIdPlaceholder")}
                   value={debugProfileId}
                   onChange={(e) => setDebugProfileId(e.target.value)}
                   className="h-9 w-36 rounded-md border bg-background px-3 text-sm"
                 />
                 <Button size="sm" onClick={() => void handleDebugScore()}>
-                  Tính điểm Hybrid
+                  {t("calculateScoreBtn")}
                 </Button>
               </div>
               {debugResult && (
@@ -468,22 +480,22 @@ export function AiOpsContent() {
           {/* Recent Jobs */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-lg">Tác vụ hàng đợi gần nhất</CardTitle>
+              <CardTitle className="text-lg">{t("recentJobsTitle")}</CardTitle>
             </CardHeader>
             <CardContent>
               {!queue?.jobs?.length ? (
-                <p className="text-sm text-muted-foreground">Chưa có tác vụ nào trong hàng đợi.</p>
+                <p className="text-sm text-muted-foreground">{t("noQueueJobs")}</p>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-xs">
                     <thead>
                       <tr className="border-b text-left text-muted-foreground">
-                        <th className="py-2 pr-3">Tài liệu</th>
-                        <th className="py-2 pr-3">Loại</th>
-                        <th className="py-2 pr-3">Trạng thái</th>
-                        <th className="py-2 pr-3">Tiến độ</th>
-                        <th className="py-2 pr-3">Thời gian</th>
-                        <th className="py-2">Lỗi gần nhất</th>
+                        <th className="py-2 pr-3">{t("colDocument")}</th>
+                        <th className="py-2 pr-3">{t("colType")}</th>
+                        <th className="py-2 pr-3">{t("colStatus")}</th>
+                        <th className="py-2 pr-3">{t("colProgress")}</th>
+                        <th className="py-2 pr-3">{t("colDuration")}</th>
+                        <th className="py-2">{t("colLastError")}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -516,7 +528,7 @@ export function AiOpsContent() {
         </div>
       )}
 
-      {/* TAB 2: UC-51.02 Kill Switch & Cache */}
+      {/* TAB 2: Feature Controls & Cache */}
       {activeTab === "flags" && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -531,14 +543,14 @@ export function AiOpsContent() {
                       </CardDescription>
                     </div>
                     <Badge variant={flag.is_enabled ? "default" : "destructive"}>
-                      {flag.is_enabled ? "ĐANG BẬT" : "ĐÃ TẮT"}
+                      {flag.is_enabled ? t("flagEnabled") : t("flagDisabled")}
                     </Badge>
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   <input
                     type="text"
-                    placeholder="Lý do bật/tắt (vd: Ollama timeout > 30s)"
+                    placeholder={t("flagReasonPlaceholder")}
                     value={reasonDrafts[flag.feature_key] ?? flag.reason ?? ""}
                     onChange={(e) =>
                       setReasonDrafts((prev) => ({
@@ -551,8 +563,10 @@ export function AiOpsContent() {
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[11px] text-muted-foreground">
                       {flag.updated_at
-                        ? `Cập nhật: ${new Date(flag.updated_at).toLocaleString()}`
-                        : "Mặc định"}
+                        ? t("flagUpdatedAt", {
+                            time: new Date(flag.updated_at).toLocaleString(),
+                          })
+                        : t("flagDefault")}
                     </span>
                     <Button
                       size="sm"
@@ -562,7 +576,7 @@ export function AiOpsContent() {
                       className="gap-1.5"
                     >
                       <Power className="size-3.5" />
-                      {flag.is_enabled ? "Tắt khẩn cấp" : "Bật lại"}
+                      {flag.is_enabled ? t("flagDisableBtn") : t("flagEnableBtn")}
                     </Button>
                   </div>
                 </CardContent>
@@ -572,36 +586,34 @@ export function AiOpsContent() {
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-lg">Xóa Cache AI</CardTitle>
-              <CardDescription>
-                Xóa cache giải thích AI (`ai.match_explanations`) hoặc cache điểm gợi ý khi cập nhật prompt/model.
-              </CardDescription>
+              <CardTitle className="text-lg">{t("cacheTitle")}</CardTitle>
+              <CardDescription>{t("cacheDesc")}</CardDescription>
             </CardHeader>
             <CardContent className="flex flex-wrap gap-2">
               <Button
                 variant="outline"
                 onClick={() => void handleClearCache("explanations")}
               >
-                Xóa Cache Giải thích AI
+                {t("clearExplanationsBtn")}
               </Button>
               <Button
                 variant="outline"
                 onClick={() => void handleClearCache("recommendations")}
               >
-                Xóa Cache Điểm Gợi ý
+                {t("clearRecommendationsBtn")}
               </Button>
               <Button
                 variant="destructive"
                 onClick={() => void handleClearCache("all")}
               >
-                Xóa Toàn bộ Cache AI
+                {t("clearAllCacheBtn")}
               </Button>
             </CardContent>
           </Card>
         </div>
       )}
 
-      {/* TAB 3: UC-51.03 Usage & Error Logs */}
+      {/* TAB 3: Usage & Error Logs */}
       {activeTab === "logs" && (
         <div className="space-y-6">
           <div className="flex items-center gap-2">
@@ -612,7 +624,7 @@ export function AiOpsContent() {
                 variant={windowDays === d ? "default" : "outline"}
                 onClick={() => setWindowDays(d)}
               >
-                {d === 1 ? "Hôm nay (24h)" : `${d} ngày`}
+                {d === 1 ? t("windowToday") : t("windowDays", { days: d })}
               </Button>
             ))}
           </div>
@@ -620,74 +632,82 @@ export function AiOpsContent() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <Card>
               <CardHeader className="pb-2">
-                <CardDescription>Tổng lượt gọi AI</CardDescription>
+                <CardDescription>{t("totalCallsLabel")}</CardDescription>
                 <CardTitle className="text-2xl tabular-nums">
                   {usage?.total_calls ?? 0}
                 </CardTitle>
               </CardHeader>
               <CardContent className="text-xs text-muted-foreground flex items-center gap-2">
                 <CheckCircle2 className="size-3.5 text-emerald-600" />
-                OK: {usage?.success_calls ?? 0} • Blocked: {usage?.blocked_calls ?? 0}
+                {t("callsBreakdown", {
+                  success: usage?.success_calls ?? 0,
+                  blocked: usage?.blocked_calls ?? 0,
+                })}
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader className="pb-2">
-                <CardDescription>Token LLM tiêu thụ</CardDescription>
+                <CardDescription>{t("tokensUsedLabel")}</CardDescription>
                 <CardTitle className="text-2xl tabular-nums">
                   {(usage?.total_tokens ?? 0).toLocaleString()}
                 </CardTitle>
               </CardHeader>
               <CardContent className="text-xs text-muted-foreground">
-                Prompt: {(usage?.prompt_tokens ?? 0).toLocaleString()} • Completion:{" "}
-                {(usage?.completion_tokens ?? 0).toLocaleString()}
+                {t("tokensBreakdown", {
+                  prompt: (usage?.prompt_tokens ?? 0).toLocaleString(),
+                  completion: (usage?.completion_tokens ?? 0).toLocaleString(),
+                })}
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader className="pb-2">
-                <CardDescription>Tỷ lệ Cache Hit</CardDescription>
+                <CardDescription>{t("cacheHitRateLabel")}</CardDescription>
                 <CardTitle className="text-2xl tabular-nums text-emerald-600">
                   {usage?.cache_hit_rate ?? 0}%
                 </CardTitle>
               </CardHeader>
               <CardContent className="text-xs text-muted-foreground">
-                {usage?.cache_hits ?? 0} lượt trả từ cache
+                {t("cacheHitsCount", { count: usage?.cache_hits ?? 0 })}
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader className="pb-2">
-                <CardDescription>Tỷ lệ lỗi & Latency</CardDescription>
+                <CardDescription>{t("errorLatencyLabel")}</CardDescription>
                 <CardTitle className="text-2xl tabular-nums">
                   {usage?.error_rate ?? 0}%
                 </CardTitle>
               </CardHeader>
               <CardContent className="text-xs text-muted-foreground">
-                Avg: {usage?.avg_latency_ms ?? 0}ms • P95: {usage?.p95_latency_ms ?? 0}ms
+                {t("latencyBreakdown", {
+                  avg: usage?.avg_latency_ms ?? 0,
+                  p95: usage?.p95_latency_ms ?? 0,
+                })}
               </CardContent>
             </Card>
           </div>
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-lg">Thống kê theo từng tính năng AI</CardTitle>
+              <CardTitle className="text-lg">{t("usageByFeatureTitle")}</CardTitle>
             </CardHeader>
             <CardContent>
               {!usage?.by_feature?.length ? (
-                <p className="text-sm text-muted-foreground">Chưa có dữ liệu gọi AI trong khoảng thời gian này.</p>
+                <p className="text-sm text-muted-foreground">{t("noUsageData")}</p>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-xs">
                     <thead>
                       <tr className="border-b text-left text-muted-foreground">
-                        <th className="py-2 pr-3">Feature</th>
-                        <th className="py-2 pr-3">Lượt gọi</th>
-                        <th className="py-2 pr-3">Thành công</th>
-                        <th className="py-2 pr-3">Lỗi</th>
-                        <th className="py-2 pr-3">Cache Hit</th>
-                        <th className="py-2 pr-3">Tokens</th>
-                        <th className="py-2">Avg Latency</th>
+                        <th className="py-2 pr-3">{t("colFeature")}</th>
+                        <th className="py-2 pr-3">{t("colCalls")}</th>
+                        <th className="py-2 pr-3">{t("colSuccess")}</th>
+                        <th className="py-2 pr-3">{t("colErrors")}</th>
+                        <th className="py-2 pr-3">{t("colCacheHits")}</th>
+                        <th className="py-2 pr-3">{t("colTokens")}</th>
+                        <th className="py-2">{t("colAvgLatency")}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -712,25 +732,25 @@ export function AiOpsContent() {
           <Card>
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
-                <ShieldAlert className="size-5 text-destructive" /> Danh sách lỗi API / Worker gần nhất
+                <ShieldAlert className="size-5 text-destructive" /> {t("recentErrorsTitle")}
               </CardTitle>
             </CardHeader>
             <CardContent>
               {!errorLogs.length ? (
                 <div className="flex items-center gap-2 text-sm text-emerald-600">
-                  <CheckCircle2 className="size-4" /> Không ghi nhận lỗi AI nào gần đây.
+                  <CheckCircle2 className="size-4" /> {t("noRecentErrors")}
                 </div>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-xs">
                     <thead>
                       <tr className="border-b text-left text-muted-foreground">
-                        <th className="py-2 pr-3">Thời gian</th>
-                        <th className="py-2 pr-3">Feature</th>
-                        <th className="py-2 pr-3">Trạng thái</th>
-                        <th className="py-2 pr-3">Mã lỗi</th>
-                        <th className="py-2 pr-3">Chi tiết (đã ẩn PII)</th>
-                        <th className="py-2">Entity</th>
+                        <th className="py-2 pr-3">{t("colTime")}</th>
+                        <th className="py-2 pr-3">{t("colFeature")}</th>
+                        <th className="py-2 pr-3">{t("colStatus")}</th>
+                        <th className="py-2 pr-3">{t("colErrorCode")}</th>
+                        <th className="py-2 pr-3">{t("colErrorDetails")}</th>
+                        <th className="py-2">{t("colEntity")}</th>
                       </tr>
                     </thead>
                     <tbody>
