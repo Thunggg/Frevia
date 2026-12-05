@@ -3346,7 +3346,13 @@
     "zeroComments": "0 bình luận",
     "postedBy": "đã đăng",
     "categoriesTitle": "Danh mục",
-    "newTalk": "Tạo thảo luận mới"
+    "newTalk": "Tạo thảo luận mới",
+    "createNewTalkTitle": "Tạo thảo luận mới",
+    "createNewTalkDesc": "Chia sẻ ý kiến hoặc bắt đầu một chủ đề thảo luận với cộng đồng.",
+    "discussionCategory": "Danh mục thảo luận",
+    "aiModerationScanningBtn": "Đang quét nội dung bằng AI...",
+    "aiModerationScanningTitle": "Đang kiểm duyệt nội dung bằng AI",
+    "aiModerationScanningDesc": "Bài viết đang được kiểm tra an toàn và tuân thủ chính sách trước khi đăng."
   },
   "nav": {
     "roles": {

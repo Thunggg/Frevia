@@ -3346,7 +3346,13 @@
     "zeroComments": "0 comments",
     "postedBy": "posted",
     "categoriesTitle": "Categories",
-    "newTalk": "Create new talk"
+    "newTalk": "Create new talk",
+    "createNewTalkTitle": "Create new talk",
+    "createNewTalkDesc": "Share your thoughts or start a discussion with the community.",
+    "discussionCategory": "Discussion category",
+    "aiModerationScanningBtn": "Scanning content with AI...",
+    "aiModerationScanningTitle": "AI Content Moderation in progress",
+    "aiModerationScanningDesc": "Your post is being checked for safety and policy compliance before publishing."
   },
   "nav": {
     "roles": {

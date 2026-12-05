@@ -78,6 +78,26 @@
     \label{#4}
 \end{figure}}
 
+\newcommand{\kfigyellow}[4]{%
+\begin{figure}[H]
+    \centering
+    \colorbox{yellow!30}{%
+    \IfFileExists{#2.pdf}{%
+        \includegraphics[width=#1,height=0.9\textheight,keepaspectratio]{"#2.pdf"}%
+    }{%
+        \IfFileExists{#2.png}{%
+            \includegraphics[width=#1,height=0.9\textheight,keepaspectratio]{"#2.png"}%
+        }{%
+            \setlength{\fboxsep}{10pt}%
+            \fbox{\parbox[c][5.5cm][c]{0.82\textwidth}{\centering
+                \textit{Diagram pending export}\\[6pt]
+                \texttt{#2.pdf}}}%
+        }%
+    }}%
+    \caption{#3}
+    \label{#4}
+\end{figure}}
+
 %====================================================
 % TABLES
 %====================================================

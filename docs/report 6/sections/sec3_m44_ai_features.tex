@@ -4,33 +4,50 @@
 % =============================================================================
 \subsection{Module 44--45: AI Content Moderation \& Face Scan}
 
+\begin{yellowhl}
 \subsubsection{M44.01 -- Moderate Content by AI (UC-46.01)}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-  \item \textbf{Screen Name \& Route Path:} Create Post Modal -- \texttt{/forum/\{categorySlug\}}.
-  \item \textbf{Who Can Use This:} Client, Freelancer, AI System.
-  \item \Needspace{6\baselineskip}\textbf{Before You Begin:} User is creating a new forum post.
+  \item \textbf{Screen Name \& Route Path:} Talks Forum (\textbf{Create new talk} Modal) -- \texttt{/forum}.
+  \item \textbf{Who Can Use This:} Client, Freelancer, Expert, AI System.
+  \item \Needspace{6\baselineskip}\textbf{Before You Begin:} Signed in with permission to create a forum post; click \textbf{+ Create new talk} on the Talks page.
 \end{itemize}
+\end{yellowhl}
 \begin{figure}[H]\centering
-  \includegraphics[width=0.90\textwidth]{images/ai/ai_moderate_guide.png}
-  \caption{AI Content Moderation scoring during post creation}
+\colorbox{yellow!30}{\scalebox{0.91}{%
+\begingroup\setlength{\unitlength}{1pt}\linethickness{0.9pt}
+\begin{picture}(450.00,300.00)
+\put(0,0){\includegraphics[width=450.00pt]{images/ai/ai_moderate_guide.png}}
+\put(126.81,183.38){\color{fptred}\framebox(196.38,13.88){}}
+\put(115.00,186.00){\colorbox{white}{\textcolor{fptred}{\scriptsize\bfseries 1}}}
+\put(126.81,160.25){\color{fptred}\framebox(196.38,13.25){}}
+\put(115.00,162.50){\colorbox{white}{\textcolor{fptred}{\scriptsize\bfseries 2}}}
+\put(126.81,92.44){\color{fptred}\framebox(196.38,57.94){}}
+\put(115.00,136.00){\colorbox{white}{\textcolor{fptred}{\scriptsize\bfseries 3}}}
+\put(301.81,74.00){\color{fptred}\framebox(21.38,13.25){}}
+\put(309.50,62.50){\colorbox{white}{\textcolor{fptred}{\scriptsize\bfseries 4}}}
+\end{picture}
+\endgroup}}%
+  \caption{AI Content Moderation scoring during forum post creation}
 \end{figure}
+\begin{yellowhl}
 \Needspace{6\baselineskip}\paragraph{Step-by-Step User Guide:}
 \begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
-  \item \rbadge{1} \textbf{Enter Post Title:} Type your post title in the \textbf{Create Post} dialog.
-  \item \rbadge{2} \textbf{Compose Content for AI Scoring:} Write your post body; upon submission, the AI service computes a toxicity score from 0.0 to 1.0.
-  \item \rbadge{3} \textbf{Submit Post:} Click \textbf{+ Post} to run the automated FastAPI content moderation pipeline.
-  \item \rbadge{4} \textbf{Observe AI Routing Outcome:} Review the live toast notification: score $<0.3$ publishes immediately; $0.3$--$0.8$ queues as \texttt{PENDING} for Admin Moderation; $\ge 0.8$ is blocked.
+  \item \rbadge{1} \textbf{Select Discussion Category:} Choose the target category from the dropdown (e.g., \textit{Career Advice}).
+  \item \rbadge{2} \textbf{Enter Post Title:} Type your post title in the \textbf{Title} input.
+  \item \rbadge{3} \textbf{Compose Content for AI Scoring:} Write your post body in the rich-text editor; upon submission, the multilingual FastAPI moderation service (Language Detection + Rule/Lexicon Engine + AI Classifier) computes a risk score from $0.0$ to $1.0$.
+  \item \rbadge{4} \textbf{Submit \& Observe AI Routing Outcome:} Click \textbf{Post} to trigger content moderation: score $< 0.30$ (\texttt{ALLOW}) publishes immediately; $0.30$--$0.50$ (\texttt{REVIEW}) queues as \texttt{PENDING} for Admin Moderation; $\ge 0.50$ (\texttt{BLOCK}) rejects the post with a localized policy notice.
 \end{enumerate}
 \Needspace{6\baselineskip}\paragraph{After You Submit (Result \& Troubleshooting):}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{What Happens Next:} Safe content goes live instantly while borderline content is routed to Admin Moderation.
-  \item \textbf{Troubleshooting \& Common Messages:} Posts scoring $\ge 0.8$ return HTTP 400 with a policy violation alert and are not stored.
+  \item \textbf{Troubleshooting \& Common Messages:} Blocked posts ($\ge 0.50$) display an inline policy-violation alert (Vietnamese/English) inside the dialog and are not published.
 \end{itemize}
+\end{yellowhl}
 
 \begin{yellowhl}
 \subsubsection{M45.01 -- Scan Face and Detect Duplicate Identity (UC-47.01)}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-  \item \textbf{Screen Name \& Route Path:} Profile \& Trust Settings (Identity Tab) -- \texttt{/freelancer/profile?tab=identity} or \texttt{/client/profile?tab=identity}.
+  \item \textbf{Screen Name \& Route Path:} Profile \& Trust Settings (Identity Tab) --\newline \texttt{/freelancer/profile?tab=identity} or \texttt{/client/profile?tab=identity}.
   \item \textbf{Who Can Use This:} Freelancer, Client, Expert, AI System.
   \item \Needspace{6\baselineskip}\textbf{Before You Begin:} Prepare clear CCCD front/back photos and allow browser camera access in a brightly lit environment.
 \end{itemize}
