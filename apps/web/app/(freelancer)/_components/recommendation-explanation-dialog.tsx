@@ -19,7 +19,9 @@ import type {
   RecommendationComponentsType,
   RecommendationExplanationType,
 } from "@shared/types";
-import recommendationApiRequest from "@/apiRequests/recommendation";
+import recommendationApiRequest, {
+  type ExplanationWithMeta,
+} from "@/apiRequests/recommendation";
 import { useActionPermission } from "@/hooks/use-action-permission";
 
 type RecommendationExplanationDialogProps = {
@@ -57,7 +59,7 @@ export function RecommendationExplanationDialog({
 
   const [loading, setLoading] = useState(false);
   const [explanation, setExplanation] =
-    useState<RecommendationExplanationType | null>(null);
+    useState<ExplanationWithMeta | null>(null);
 
   useEffect(() => {
     if (!open || !recommendationId || !canViewExplanation) {
@@ -169,6 +171,70 @@ export function RecommendationExplanationDialog({
             </div>
           ) : explanation ? (
             <>
+              {!explanation.ready && (
+                <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-800 dark:text-amber-200 flex items-start gap-2">
+                  <AlertTriangle className="size-4 shrink-0 mt-0.5" />
+                  <span>
+                    {explanation.fallbackReason === "AI_FEATURE_DISABLED"
+                      ? t("explanationMaintenance")
+                      : t("explanationUnavailable")}
+                  </span>
+                </div>
+              )}
+
+              {((explanation.matchedSkills && explanation.matchedSkills.length > 0) ||
+                (explanation.missingSkills && explanation.missingSkills.length > 0)) && (
+                <div className="rounded-2xl border border-border bg-card p-4 space-y-2.5">
+                  {explanation.matchedSkills && explanation.matchedSkills.length > 0 && (
+                    <div className="space-y-1">
+                      <p className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+                        {t("matchedSkillsTitle", {
+                          count: explanation.matchedSkills.length,
+                        })}
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {explanation.matchedSkills.map((skill) => (
+                          <span
+                            key={`hit-${skill}`}
+                            className="inline-flex items-center rounded-md bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300"
+                          >
+                            ✓ {skill}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {explanation.missingSkills && explanation.missingSkills.length > 0 && (
+                    <div className="space-y-1">
+                      <p className="text-[11px] font-semibold text-amber-700 dark:text-amber-300">
+                        {t("missingSkillsTitle", {
+                          count: explanation.missingSkills.length,
+                        })}
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {explanation.missingSkills.map((skill) => (
+                          <span
+                            key={`miss-${skill}`}
+                            className="inline-flex items-center rounded-md bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-300"
+                          >
+                            • {skill}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {explanation.actionableTip && (
+                <div className="rounded-2xl border border-[#0069D3]/25 bg-[#D0E1F8]/20 dark:bg-[#0069D3]/10 p-3.5 text-xs leading-relaxed">
+                  <p className="font-semibold text-[#0069D3] dark:text-blue-300 mb-0.5">
+                    {isCandidateMode ? t("tipForClient") : t("tipForFreelancer")}
+                  </p>
+                  <p className="text-foreground">{explanation.actionableTip}</p>
+                </div>
+              )}
+
               {explanation.summary && (
                 <div className="rounded-2xl border border-border bg-card p-4">
                   <p className="text-xs font-semibold text-foreground mb-1">

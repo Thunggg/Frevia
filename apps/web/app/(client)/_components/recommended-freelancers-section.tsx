@@ -26,6 +26,8 @@ import recommendationApiRequest from "@/apiRequests/recommendation";
 import { useActionPermission } from "@/hooks/use-action-permission";
 import { useCreateConversation } from "@/hooks/use-conversation";
 import { RecommendationExplanationDialog } from "@/app/(freelancer)/_components/recommendation-explanation-dialog";
+import { MatchingProgressBar } from "@/components/matching-progress-bar";
+import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
 import { FreelancerProfileSheet } from "./freelancer-profile-sheet";
 
 type RecommendedFreelancersSectionProps = {
@@ -44,6 +46,20 @@ type ExplanationModalState = {
 };
 
 const MAX_VISIBLE_SKILLS = 5;
+
+function formatRelativeUpdatedAt(
+  iso: string | null | undefined,
+  t: ReturnType<typeof useTranslations<"recommendation">>,
+): string {
+  if (!iso) return "";
+  const diffMs = Math.max(0, Date.now() - new Date(iso).getTime());
+  const mins = Math.floor(diffMs / 60_000);
+  if (mins < 1) return t("updatedJustNow");
+  if (mins < 60) return t("updatedMinutesAgo", { count: mins });
+  const hours = Math.floor(mins / 60);
+  if (hours < 24) return t("updatedHoursAgo", { count: hours });
+  return t("updatedDaysAgo", { count: Math.floor(hours / 24) });
+}
 
 function RecommendedFreelancersSkeleton() {
   return (
@@ -114,6 +130,17 @@ export function RecommendedFreelancersSection({
       recommendationId: null,
       candidateName: "",
     });
+  const [refreshJobId, setRefreshJobId] = useState<string | null>(null);
+  const [isRefreshingCandidates, setIsRefreshingCandidates] = useState(false);
+  const [refreshPercent, setRefreshPercent] = useState<number | null>(null);
+  const [refreshError, setRefreshError] = useState<string | null>(null);
+  const [refreshCompletedToken, setRefreshCompletedToken] = useState(0);
+  const [updatedAt, setUpdatedAt] = useState<string | null>(null);
+  const [dismissedIds, setDismissedIds] = useState<number[]>([]);
+  const [dismissingId, setDismissingId] = useState<number | null>(null);
+  const [freshCandidates, setFreshCandidates] = useState<
+    RecommendedFreelancerType[] | null
+  >(null);
 
   const isClosedFinal =
     jobStatus === "CANCELLED" || jobStatus === "COMPLETED";
@@ -125,7 +152,12 @@ export function RecommendedFreelancersSection({
       const res = await recommendationApiRequest.getRecommendedFreelancers(
         jobId,
         limit,
+        false,
       );
+      if (res.data?.updatedAt) {
+        setUpdatedAt(res.data.updatedAt);
+      }
+      setFreshCandidates(null);
       return res.data?.data ?? [];
     },
   });
@@ -134,7 +166,90 @@ export function RecommendedFreelancersSection({
     return null;
   }
 
-  const candidates = recommendedQuery.data ?? [];
+  const candidates = (freshCandidates ?? recommendedQuery.data ?? []).filter(
+    (c) => !dismissedIds.includes(c.profileId),
+  );
+
+  const refetchCandidatesKeepOld = async () => {
+    setIsRefreshingCandidates(true);
+    try {
+      const res = await recommendationApiRequest.getRecommendedFreelancers(
+        jobId,
+        limit,
+        true,
+      );
+      const isFallback = Boolean(res.data?.notice || res.data?.fromCache);
+      const nextItems = res.data?.data ?? [];
+      if (!isFallback || nextItems.length > 0) {
+        setFreshCandidates(nextItems);
+      }
+      if (res.data?.updatedAt !== undefined) {
+        setUpdatedAt(res.data.updatedAt ?? null);
+      }
+      if (isFallback) {
+        const msg =
+          res.data?.notice === "AI_FEATURE_DISABLED"
+            ? t("refreshMaintenance")
+            : t("refreshUnavailable");
+        setRefreshError(msg);
+        toastError({ message: msg });
+      } else {
+        setRefreshError(null);
+        setRefreshCompletedToken((n) => n + 1);
+        toastSuccess({ message: t("refreshCandidatesSuccess") });
+      }
+    } catch {
+      const msg = t("refreshCandidatesFailed");
+      setRefreshError(msg);
+      toastError({ message: msg });
+    } finally {
+      setIsRefreshingCandidates(false);
+    }
+  };
+
+  const handleRefreshCandidates = async () => {
+    if (isRefreshingCandidates || refreshJobId) return;
+    setRefreshError(null);
+    setIsRefreshingCandidates(true);
+    try {
+      const res = await recommendationApiRequest.refreshFreelancers(jobId);
+      setRefreshJobId(res.data.jobId);
+      setIsRefreshingCandidates(false);
+    } catch (err: unknown) {
+      const status = (err as { status?: number })?.status;
+      if (status === 429) {
+        setIsRefreshingCandidates(false);
+        toastError({ message: t("refreshCooldown") });
+        return;
+      }
+      if (status !== 403 && status !== 404) {
+        const code = (err as { code?: string; response?: { code?: string } })?.code ??
+          (err as { response?: { code?: string } })?.response?.code;
+        const msg =
+          code === "AI_FEATURE_DISABLED"
+            ? t("refreshMaintenance")
+            : t("refreshUnavailable");
+        setRefreshError(msg);
+        setIsRefreshingCandidates(false);
+        toastError({ message: msg });
+        return;
+      }
+      await refetchCandidatesKeepOld();
+    }
+  };
+
+  const handleDismissCandidate = async (profileId: number) => {
+    setDismissingId(profileId);
+    try {
+      await recommendationApiRequest.dismiss("cv", profileId, "not_relevant");
+      setDismissedIds((prev) => [...prev, profileId]);
+      toastSuccess({ message: t("dismissCandidateSuccess") });
+    } catch {
+      toastError({ message: t("dismissCandidateFailed") });
+    } finally {
+      setDismissingId(null);
+    }
+  };
 
   const handleOpenExplanation = (candidate: RecommendedFreelancerType) => {
     setExplanationModal({
@@ -185,18 +300,52 @@ export function RecommendedFreelancersSection({
           </p>
         </div>
 
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          disabled={recommendedQuery.isFetching}
-          onClick={() => void recommendedQuery.refetch()}
-          className="h-8 rounded-lg px-3 text-xs font-medium self-start sm:self-auto cursor-pointer gap-1.5"
-        >
-          <RefreshCw className="size-3.5" />
-          <span>{t("refreshRecommendations")}</span>
-        </Button>
+        <div className="flex items-center gap-2 self-start sm:self-auto">
+          {updatedAt && (
+            <span className="text-[11px] text-muted-foreground">
+              {formatRelativeUpdatedAt(updatedAt, t)}
+            </span>
+          )}
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={recommendedQuery.isFetching || isRefreshingCandidates || Boolean(refreshJobId)}
+            onClick={() => void handleRefreshCandidates()}
+            className="h-8 rounded-lg px-3 text-xs font-medium cursor-pointer gap-1.5"
+          >
+            <RefreshCw
+              className={`size-3.5 ${
+                recommendedQuery.isFetching || isRefreshingCandidates || refreshJobId
+                  ? "animate-spin text-primary"
+                  : ""
+              }`}
+            />
+            <span>
+              {refreshPercent !== null
+                ? `${t("refreshRecommendations")} (${refreshPercent}%)`
+                : t("refreshRecommendations")}
+            </span>
+          </Button>
+        </div>
       </div>
+
+      <MatchingProgressBar
+        jobId={refreshJobId}
+        isRefreshing={isRefreshingCandidates || (recommendedQuery.isFetching && candidates.length > 0)}
+        refreshError={refreshError}
+        completedToken={refreshCompletedToken}
+        onJobReady={() => {
+          void refetchCandidatesKeepOld().finally(() => {
+            setRefreshJobId(null);
+          });
+        }}
+        onProgressChange={setRefreshPercent}
+        onClose={() => {
+          setRefreshJobId(null);
+          setRefreshError(null);
+        }}
+      />
 
       {/* Content */}
       {recommendedQuery.isLoading ? (
@@ -387,6 +536,17 @@ export function RecommendedFreelancersSection({
                       {t("details")}
                     </Button>
                   )}
+
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    disabled={dismissingId === candidate.profileId}
+                    onClick={() => void handleDismissCandidate(candidate.profileId)}
+                    className="h-8 rounded-lg px-2 text-[11px] text-muted-foreground hover:text-foreground cursor-pointer"
+                  >
+                    {dismissingId === candidate.profileId ? "..." : t("hideCandidate")}
+                  </Button>
                 </div>
               </div>
             );

@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Get,
@@ -6,7 +7,9 @@ import {
   ParseIntPipe,
   Post,
   Query,
+  Res,
 } from '@nestjs/common';
+import type { Response } from 'express';
 import { ZodSerializerDto } from 'nestjs-zod';
 
 import { UserActive } from '../../shared/decorators/user-active.decorators';
@@ -70,6 +73,86 @@ export class RecommendationController {
     @Param('id', ParseIntPipe) id: number,
   ) {
     return this.recommendationService.getExplanation(userId, id);
+  }
+
+  @Get(':id/explanation/stream')
+  streamExplanation(
+    @UserActive('userId') userId: number,
+    @Param('id', ParseIntPipe) id: number,
+    @Res() res: Response,
+  ) {
+    return this.recommendationService.proxyExplanationStream(userId, id, res);
+  }
+
+  @Post('jobs/refresh')
+  refreshBestMatches(
+    @UserActive('userId') userId: number,
+    @UserActive('roleName') roleName: string,
+  ) {
+    return this.recommendationService.refreshBestMatches(userId, roleName);
+  }
+
+  @Post('freelancers/refresh')
+  refreshRecommendedFreelancers(
+    @UserActive('userId') userId: number,
+    @UserActive('roleName') roleName: string,
+    @Body('jobId', ParseIntPipe) jobId: number,
+  ) {
+    return this.recommendationService.refreshRecommendedFreelancers(
+      userId,
+      roleName,
+      jobId,
+    );
+  }
+
+  @Get('progress/:jobId')
+  getMatchingProgress(@Param('jobId') jobId: string) {
+    return this.recommendationService.getJobProgress(jobId);
+  }
+
+  @Get('progress/:jobId/stream')
+  streamMatchingProgress(
+    @Param('jobId') jobId: string,
+    @Res() res: Response,
+  ) {
+    return this.recommendationService.proxyJobProgressStream(jobId, res);
+  }
+
+  @Post('progress/:jobId/cancel')
+  cancelMatchingProgress(@Param('jobId') jobId: string) {
+    return this.recommendationService.cancelJobProgress(jobId);
+  }
+
+  @Post('progress/:jobId/retry')
+  retryMatchingProgress(@Param('jobId') jobId: string) {
+    return this.recommendationService.retryJobProgress(jobId);
+  }
+
+  @Post('dismiss')
+  dismissRecommendation(
+    @UserActive('userId') userId: number,
+    @Body()
+    body: {
+      targetType?: 'cv' | 'jd';
+      targetId?: number;
+      reason?: string;
+    },
+  ) {
+    if (
+      (body.targetType !== 'cv' && body.targetType !== 'jd') ||
+      typeof body.targetId !== 'number' ||
+      !Number.isInteger(body.targetId) ||
+      body.targetId <= 0
+    ) {
+      throw new BadRequestException(
+        'targetType must be "cv" or "jd" and targetId must be a positive integer.',
+      );
+    }
+    return this.recommendationService.dismissMatch(userId, {
+      targetType: body.targetType,
+      targetId: body.targetId,
+      reason: body.reason,
+    });
   }
 
   @Post('reindex')

@@ -462,6 +462,20 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
         });
       }
     } catch (err) {
+      if (err instanceof ApiFail) {
+        if (err.status === 422) {
+          toastError({ message: t("aiAnalyzeTextEmpty") });
+          return;
+        }
+        if (err.status === 400) {
+          toastError({ message: t("aiAnalyzeEncrypted") });
+          return;
+        }
+        if (err.status >= 500) {
+          toastError({ message: t("aiAnalyzeFailed") });
+          return;
+        }
+      }
       toastError({
         message: getErrorMessage(err, t("aiAnalyzeFailed")),
       });

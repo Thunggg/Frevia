@@ -7,19 +7,117 @@ import type {
   RecommendationOutboxProcessResponseType,
 } from "@shared/types";
 
-export const recommendationApiRequest = {
-  getRecommendedJobs: (limit: number = 10) =>
-    http.get<RecommendedJobResponseType>(`/recommendations/jobs?limit=${limit}`),
+export type RefreshJobResponse = {
+  jobId: string;
+  status: string;
+  documentId: string;
+  version: number;
+  cooldownSeconds: number;
+};
 
-  getRecommendedFreelancers: (jobId: number, limit: number = 10) =>
+export type MatchingJobProgress = {
+  job_id: string;
+  status: "PENDING" | "PROCESSING" | "READY" | "FAILED" | "CANCELLED";
+  step: string;
+  progress: number;
+  attempt_count: number;
+  max_attempts: number;
+  last_error: string | null;
+  warnings: string[];
+  document_type: "cv" | "jd";
+  document_id: string;
+  version: number;
+  duration_ms: number | null;
+};
+
+export type AiFeatureFlagItem = {
+  feature_key: string;
+  display_name: string;
+  is_enabled: boolean;
+  reason: string | null;
+  updated_by: number | null;
+  updated_at: string | null;
+};
+
+export type AiQueueOverview = {
+  worker_alive: boolean;
+  worker_paused: boolean;
+  active_bulk_reindex?: number;
+  embeddings: { cv: number; jd: number; total: number };
+  stats: {
+    counts: Record<string, number>;
+    queue_depth: { PENDING: number; PROCESSING: number };
+    failed_total: number;
+    completion_pct?: number;
+    jobs_per_min?: number;
+    eta_seconds?: number | null;
+  };
+  jobs: Array<{
+    id: string;
+    job_type?: string;
+    document_type: string;
+    document_id: string;
+    version: number;
+    status: string;
+    step: string;
+    progress: number;
+    attempt_count: number;
+    last_error: string | null;
+    duration_ms: number | null;
+    updated_at: number;
+  }>;
+};
+
+export type ExplanationWithMeta = RecommendationExplanationType & {
+  cacheHit?: boolean;
+  actionableTip?: string | null;
+  matchedSkills?: string[];
+  missingSkills?: string[];
+};
+
+export const recommendationApiRequest = {
+  getRecommendedJobs: (limit: number = 5, fresh: boolean = false) =>
+    http.get<RecommendedJobResponseType>(
+      `/recommendations/jobs?limit=${limit}${fresh ? "&fresh=true" : ""}`,
+    ),
+
+  getRecommendedFreelancers: (
+    jobId: number,
+    limit: number = 10,
+    fresh: boolean = false,
+  ) =>
     http.get<RecommendedFreelancerResponseType>(
-      `/recommendations/freelancers?jobId=${jobId}&limit=${limit}`,
+      `/recommendations/freelancers?jobId=${jobId}&limit=${limit}${fresh ? "&fresh=true" : ""}`,
     ),
 
   getExplanation: (recommendationId: number) =>
-    http.get<RecommendationExplanationType>(
+    http.get<ExplanationWithMeta>(
       `/recommendations/${recommendationId}/explanation`,
     ),
+
+  refreshJobs: () =>
+    http.post<RefreshJobResponse>("/recommendations/jobs/refresh", {}),
+
+  refreshFreelancers: (jobId: number) =>
+    http.post<RefreshJobResponse>("/recommendations/freelancers/refresh", {
+      jobId,
+    }),
+
+  getJobProgress: (jobId: string) =>
+    http.get<MatchingJobProgress>(`/recommendations/progress/${jobId}`),
+
+  cancelJobProgress: (jobId: string) =>
+    http.post<MatchingJobProgress>(`/recommendations/progress/${jobId}/cancel`, {}),
+
+  retryJobProgress: (jobId: string) =>
+    http.post<MatchingJobProgress>(`/recommendations/progress/${jobId}/retry`, {}),
+
+  dismiss: (targetType: "cv" | "jd", targetId: number, reason?: string) =>
+    http.post<{ dismissed: boolean }>("/recommendations/dismiss", {
+      targetType,
+      targetId,
+      ...(reason ? { reason } : {}),
+    }),
 
   reindex: () =>
     http.post<RecommendationReindexResponseType>("/recommendations/reindex", {}),
@@ -29,7 +127,41 @@ export const recommendationApiRequest = {
       "/recommendations/outbox/process",
       {},
     ),
+
+  // Admin AI Management (UC-51.01, UC-51.02)
+  adminBulkReindex: () =>
+    http.post<{ enqueued: number; deduplicated: number; total: number }>(
+      "/admin/ai/reindex",
+      {},
+    ),
+
+  adminGetQueue: (status?: string, limit = 50) =>
+    http.get<AiQueueOverview>(
+      `/admin/ai/queue?limit=${limit}${status ? `&status=${encodeURIComponent(status)}` : ""}`,
+    ),
+
+  adminControlQueue: (
+    action: "pause" | "resume" | "retry-failed" | "cancel-pending",
+  ) => http.post<Record<string, unknown>>(`/admin/ai/queue/${action}`, {}),
+
+  adminGetFeatureFlags: () =>
+    http.get<{ flags: AiFeatureFlagItem[] }>("/admin/ai/feature-flags"),
+
+  adminUpdateFeatureFlag: (
+    featureKey: string,
+    isEnabled: boolean,
+    reason?: string,
+  ) =>
+    http.patch<{ flag: AiFeatureFlagItem }>(
+      `/admin/ai/feature-flags/${encodeURIComponent(featureKey)}`,
+      { isEnabled, ...(reason !== undefined ? { reason } : {}) },
+    ),
+
+  adminClearCache: (scope: "all" | "explanations" | "recommendations" = "all") =>
+    http.post<{ cleared: { explanations: number; recommendations: number } }>(
+      "/admin/ai/cache/clear",
+      { scope },
+    ),
 };
 
 export default recommendationApiRequest;
-

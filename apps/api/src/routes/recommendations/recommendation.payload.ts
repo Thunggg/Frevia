@@ -1,9 +1,8 @@
 import type { FreelancerDocument, JobDocument } from './recommendation.repo';
 
 /**
- * Dựng payload CV/JD cho AI service (Hybrid Ranking §7). Dùng chung cho cả
- * luồng xếp hạng stateless (`recommendation.service`) và luồng index Chroma
- * (`recommendation-index.service`) để đảm bảo hai bên chấm cùng một cấu trúc.
+ * Dựng payload CV/JD cho AI service (4 Freelance Sections + Hybrid Ranking).
+ * Dùng chung cho luồng retrieval/stateless và indexing pgvector để đồng bộ schema.
  */
 export function buildCvPayload(
   cv: FreelancerDocument,
@@ -23,10 +22,18 @@ export function buildCvPayload(
       end_date: experience.endDate,
       is_current: experience.isCurrent,
     })),
+    projects: (cv.portfolioItems ?? []).map((item) => ({
+      name: item.title,
+      description: item.description,
+      technologies: item.technologies ?? [],
+    })),
+    languages: cv.languages ?? [],
+    certifications: cv.certifications ?? [],
     education: (cv.educations ?? []).map((education) => ({
       degree: education.degree,
       school: education.school,
     })),
+    legacy_experience: cv.legacyExperience ?? [],
   };
 }
 
@@ -34,6 +41,7 @@ export function buildJobPayload(job: JobDocument): Record<string, unknown> {
   return {
     title: job.title,
     summary: job.description,
+    categories: job.categories ?? [],
     required_skills: (job.skills ?? []).map((name) => ({ name })),
     budget:
       job.budgetMin === null && job.budgetMax === null
@@ -54,6 +62,15 @@ export function buildCvText(cv: FreelancerDocument): string {
           .join(' '),
       )
       .join('\n'),
+    (cv.portfolioItems ?? [])
+      .map((item) =>
+        [item.title, (item.technologies ?? []).join(', '), item.description]
+          .filter(Boolean)
+          .join(' '),
+      )
+      .join('\n'),
+    (cv.languages ?? []).join(', '),
+    (cv.certifications ?? []).join(', '),
     (cv.legacyExperience ?? []).join('\n'),
   ];
 
@@ -63,7 +80,12 @@ export function buildCvText(cv: FreelancerDocument): string {
 }
 
 export function buildJobText(job: JobDocument): string {
-  return [job.title, job.description, (job.skills ?? []).join(', ')]
+  return [
+    job.title,
+    (job.categories ?? []).join(', '),
+    job.description,
+    (job.skills ?? []).join(', '),
+  ]
     .filter((part) => Boolean(part && part.trim()))
     .join('\n');
 }

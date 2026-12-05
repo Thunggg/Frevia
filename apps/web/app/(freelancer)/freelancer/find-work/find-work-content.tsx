@@ -27,6 +27,7 @@ import recommendationApiRequest from "@/apiRequests/recommendation";
 import savedSearchApiRequest from "@/apiRequests/saved-search";
 import { Footer } from "@/components/footer";
 import { Header, type UserRole } from "@/components/header";
+import { MatchingProgressBar } from "@/components/matching-progress-bar";
 import { Button } from "@repo/ui/components/shadcn/button";
 import {
   Dialog,
@@ -89,6 +90,7 @@ type FindWorkContentProps = {
   initialJobAlerts?: JobAlertType[];
   initialCategories?: JobCategoryBrowseItemType[];
   initialRecommendedJobs?: RecommendedJobType[];
+  initialRecommendedJobsUpdatedAt?: string | null;
   embedded?: boolean;
   basePath?: string;
   initialTab?: HomeTab;
@@ -112,6 +114,20 @@ interface RecommendedJobFilterableExtra {
   proposalsCount?: number;
 }
 
+function formatRelativeUpdatedAt(
+  iso: string | null | undefined,
+  tRec: ReturnType<typeof useTranslations<"recommendation">>,
+): string {
+  if (!iso) return "";
+  const diffMs = Math.max(0, Date.now() - new Date(iso).getTime());
+  const mins = Math.floor(diffMs / 60_000);
+  if (mins < 1) return tRec("updatedJustNow");
+  if (mins < 60) return tRec("updatedMinutesAgo", { count: mins });
+  const hours = Math.floor(mins / 60);
+  if (hours < 24) return tRec("updatedHoursAgo", { count: hours });
+  return tRec("updatedDaysAgo", { count: Math.floor(hours / 24) });
+}
+
 export function FindWorkContent({
   role,
   user = null,
@@ -123,6 +139,7 @@ export function FindWorkContent({
   initialSavedSearches = EMPTY_SEARCHES,
   initialCategories = EMPTY_CATEGORIES,
   initialRecommendedJobs = EMPTY_RECOMMENDATIONS,
+  initialRecommendedJobsUpdatedAt = null,
   embedded = false,
   basePath,
   initialTab,
@@ -430,9 +447,10 @@ export function FindWorkContent({
     ) {
       setIsLoadingRecs(true);
       recommendationApiRequest
-        .getRecommendedJobs(15)
+        .getRecommendedJobs(5, false)
         .then((res) => {
           setRecommendedJobs(res.data.data ?? []);
+          setRecsUpdatedAt(res.data.updatedAt ?? null);
           setHasFetchedRecs(true);
         })
         .catch(() => {
@@ -445,17 +463,91 @@ export function FindWorkContent({
     }
   }, [activeTab, canViewRecommendedJobs, hasFetchedRecs, role]);
 
-  const refreshRecommendations = async () => {
-    setIsLoadingRecs(true);
+  const [refreshJobId, setRefreshJobId] = useState<string | null>(null);
+  const [isRefreshingRecs, setIsRefreshingRecs] = useState(false);
+  const [refreshPercent, setRefreshPercent] = useState<number | null>(null);
+  const [refreshError, setRefreshError] = useState<string | null>(null);
+  const [refreshCompletedToken, setRefreshCompletedToken] = useState(0);
+  const [recsUpdatedAt, setRecsUpdatedAt] = useState<string | null>(
+    () => initialRecommendedJobsUpdatedAt ?? null,
+  );
+  const [dismissingJobId, setDismissingJobId] = useState<number | null>(null);
+
+  const reloadRecommendedJobs = useCallback(async (fresh = true) => {
+    setIsRefreshingRecs(true);
     try {
-      const res = await recommendationApiRequest.getRecommendedJobs(15);
-      setRecommendedJobs(res.data.data ?? []);
+      const res = await recommendationApiRequest.getRecommendedJobs(5, fresh);
+      const isFallback = Boolean(res.data.notice || (fresh && res.data.fromCache));
+      const nextItems = res.data.data ?? [];
+      if (!isFallback || nextItems.length > 0) {
+        setRecommendedJobs(nextItems);
+      }
+      if (res.data.updatedAt !== undefined) {
+        setRecsUpdatedAt(res.data.updatedAt ?? null);
+      }
       setHasFetchedRecs(true);
-      toastSuccess({ message: tRec("refreshRecommendations") });
+      if (isFallback) {
+        const msg =
+          res.data.notice === "AI_FEATURE_DISABLED"
+            ? tRec("refreshMaintenance")
+            : tRec("refreshUnavailable");
+        setRefreshError(msg);
+        toastError({ message: msg });
+      } else {
+        setRefreshError(null);
+        setRefreshCompletedToken((n) => n + 1);
+        toastSuccess({ message: tRec("refreshJobsSuccess") });
+      }
     } catch {
-      toastError({ message: t("refreshRecommendationsFailed") });
+      const msg = tRec("refreshJobsFailed");
+      setRefreshError(msg);
+      toastError({ message: msg });
     } finally {
-      setIsLoadingRecs(false);
+      setIsRefreshingRecs(false);
+    }
+  }, [tRec]);
+
+  const refreshRecommendations = async () => {
+    if (isRefreshingRecs || refreshJobId) return;
+    setRefreshError(null);
+    setIsRefreshingRecs(true);
+    try {
+      const res = await recommendationApiRequest.refreshJobs();
+      setRefreshJobId(res.data.jobId);
+      setIsRefreshingRecs(false);
+    } catch (err: unknown) {
+      const status = (err as { status?: number })?.status;
+      if (status === 429) {
+        setIsRefreshingRecs(false);
+        toastError({ message: tRec("refreshCooldown") });
+        return;
+      }
+      if (status !== 403 && status !== 404) {
+        const code = (err as { code?: string; response?: { code?: string } })?.code ??
+          (err as { response?: { code?: string } })?.response?.code;
+        const msg =
+          code === "AI_FEATURE_DISABLED"
+            ? tRec("refreshMaintenance")
+            : tRec("refreshUnavailable");
+        setRefreshError(msg);
+        setIsRefreshingRecs(false);
+        toastError({ message: msg });
+        return;
+      }
+      await reloadRecommendedJobs(true);
+    }
+  };
+
+  const handleDismissJob = async (jobId: number) => {
+    setDismissingJobId(jobId);
+    try {
+      await recommendationApiRequest.dismiss("jd", jobId, "not_relevant");
+      setRecommendedJobs((prev) => prev.filter((item) => item.job.id !== jobId));
+      toastSuccess({ message: tRec("dismissJobSuccess") });
+    } catch {
+      toastError({ message: tRec("dismissJobFailed") });
+    } finally {
+      setDismissingJobId(null);
     }
   };
 
@@ -788,22 +880,52 @@ export function FindWorkContent({
                   {/* TAB 1: BEST MATCHES */}
                   {activeTab === "best-matches" && canViewRecommendedJobs && (
                     <div>
-                      <div className="flex items-center justify-between pb-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-2">
                         <span className="text-xs text-muted-foreground">
                           {t("recsSubtitle")}
                         </span>
-                        <button
-                          type="button"
-                          disabled={isLoadingRecs}
-                          onClick={refreshRecommendations}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground hover:text-foreground cursor-pointer disabled:opacity-50"
-                        >
-                          <RefreshCw className="size-3" />
-                          <span>{t("refresh")}</span>
-                        </button>
+                        <div className="flex items-center gap-2">
+                          {recsUpdatedAt && (
+                            <span className="text-[11px] text-muted-foreground">
+                              {formatRelativeUpdatedAt(recsUpdatedAt, tRec)}
+                            </span>
+                          )}
+                          <button
+                            type="button"
+                            disabled={isLoadingRecs || isRefreshingRecs || Boolean(refreshJobId)}
+                            onClick={refreshRecommendations}
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground hover:text-foreground cursor-pointer disabled:opacity-60"
+                          >
+                            <RefreshCw
+                              className={`size-3 ${isRefreshingRecs || refreshJobId ? "animate-spin text-primary" : ""}`}
+                            />
+                            <span>
+                              {refreshPercent !== null
+                                ? `${t("refresh")} (${refreshPercent}%)`
+                                : t("refresh")}
+                            </span>
+                          </button>
+                        </div>
                       </div>
 
-                      {!hasFetchedRecs || isLoadingRecs ? (
+                      <MatchingProgressBar
+                        jobId={refreshJobId}
+                        isRefreshing={isRefreshingRecs}
+                        refreshError={refreshError}
+                        completedToken={refreshCompletedToken}
+                        onJobReady={() => {
+                          void reloadRecommendedJobs(true).finally(() => {
+                            setRefreshJobId(null);
+                          });
+                        }}
+                        onProgressChange={setRefreshPercent}
+                        onClose={() => {
+                          setRefreshJobId(null);
+                          setRefreshError(null);
+                        }}
+                      />
+
+                      {!hasFetchedRecs || (isLoadingRecs && recommendedJobs.length === 0) ? (
                         <JobListSkeleton />
                       ) : filteredRecommendedJobs.length === 0 ? (
                         <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-card px-6 py-14 text-center font-sans">
@@ -824,14 +946,14 @@ export function FindWorkContent({
                                   href="/freelancer/profile"
                                   className="inline-flex items-center rounded-lg bg-[#0069D3] text-white hover:bg-[#005bb8] px-4 py-2 text-xs font-medium"
                                 >
-                                  Update profile
+                                  {tRec("updateProfile")}
                                 </Link>
                                 <button
                                   type="button"
                                   onClick={() => handleTabSelect("most-recent")}
                                   className="inline-flex items-center rounded-lg border border-border bg-card hover:bg-muted/50 px-4 py-2 text-xs font-medium text-foreground cursor-pointer"
                                 >
-                                  Browse recent jobs
+                                  {tRec("browseRecentJobs")}
                                 </button>
                               </>
                             ) : (
@@ -858,33 +980,46 @@ export function FindWorkContent({
                       ) : (
                         <div className="space-y-3">
                           {filteredRecommendedJobs.map((rec, index) => (
-                            <JobCard
-                              key={`rec-${rec.job.id}`}
-                              job={rec.job}
-                              index={index}
-                              jobBaseUrl={jobBaseUrl}
-                              filterBasePath={effectiveBasePath}
-                              canBookmark={canBookmark}
-                              isBookmarked={bookmarkedSlugs.has(rec.job.slug)}
-                              isBookmarkPending={
-                                pendingBookmarkSlug === rec.job.slug
-                              }
-                              onToggleBookmark={toggleBookmark}
-                              matchScore={rec.score}
-                              components={rec.components}
-                              recommendationId={rec.recommendationId}
-                              onViewExplanation={
-                                canViewRecommendationExplanation
-                                  ? (id, jobTitle) =>
-                                      handleViewExplanation(
-                                        id,
-                                        jobTitle,
-                                        rec.components,
-                                        rec.score,
-                                      )
-                                  : undefined
-                              }
-                            />
+                            <div key={`rec-${rec.job.id}`} className="space-y-1">
+                              <JobCard
+                                job={rec.job}
+                                index={index}
+                                jobBaseUrl={jobBaseUrl}
+                                filterBasePath={effectiveBasePath}
+                                canBookmark={canBookmark}
+                                isBookmarked={bookmarkedSlugs.has(rec.job.slug)}
+                                isBookmarkPending={
+                                  pendingBookmarkSlug === rec.job.slug
+                                }
+                                onToggleBookmark={toggleBookmark}
+                                matchScore={rec.score}
+                                components={rec.components}
+                                recommendationId={rec.recommendationId}
+                                onViewExplanation={
+                                  canViewRecommendationExplanation
+                                    ? (id, jobTitle) =>
+                                        handleViewExplanation(
+                                          id,
+                                          jobTitle,
+                                          rec.components,
+                                          rec.score,
+                                        )
+                                    : undefined
+                                }
+                              />
+                              <div className="flex justify-end pr-2">
+                                <button
+                                  type="button"
+                                  disabled={dismissingJobId === rec.job.id}
+                                  onClick={() => void handleDismissJob(rec.job.id)}
+                                  className="text-[11px] text-muted-foreground hover:text-foreground cursor-pointer disabled:opacity-50"
+                                >
+                                  {dismissingJobId === rec.job.id
+                                    ? tRec("dismissing")
+                                    : tRec("dismissJob")}
+                                </button>
+                              </div>
+                            </div>
                           ))}
                         </div>
                       )}

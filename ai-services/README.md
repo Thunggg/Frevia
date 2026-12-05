@@ -24,8 +24,8 @@ Thư mục này chứa 2 microservices AI độc lập được kết nối vớ
 ## 2. Dịch vụ AI Trích xuất & Khớp nối CV - Việc làm (Section-Aware CV & Job Matching)
 - **Repository nguồn:** [`tptai1314/section-aware-cv-job-matching`](https://github.com/tptai1314/section-aware-cv-job-matching)
 - **Thư mục local:** `ai-services/cv-matching`
-- **Công nghệ:** Python 3.11, FastAPI, Sentence-Transformers (BGE-M3), ChromaDB, Ollama LLM
-- **Cổng hoạt động:** Container port `8000` (Host port `8000`)
+- **Công nghệ:** Python 3.11, FastAPI, Sentence-Transformers (`BAAI/bge-m3`, 1024-dim), Supabase PostgreSQL + `pgvector`, Ollama LLM
+- **Cổng hoạt động:** Container port `8003` (Host port `8003`)
 - **Build context trong Docker Compose:** `./ai-services/cv-matching`
 - **Dockerfile:** `apps/ai/Dockerfile`
 - **Endpoints chính được Backend Frevia gọi:**
@@ -33,8 +33,9 @@ Thư mục này chứa 2 microservices AI độc lập được kết nối vớ
   - `POST /internal/*`: API nội bộ tính điểm tương đồng ngữ nghĩa giữa hồ sơ và yêu cầu tuyển dụng.
   - `GET /healthz`: Healthcheck trạng thái dịch vụ.
 - **Biến môi trường trong Backend:**
-  - `FREVIA_AI_URL=http://cv-matching:8000`
+  - `FREVIA_AI_MATCHING_URL=http://cv-matching:8003`
   - `FREVIA_AI_TOKEN=frevia_ai_internal_secret_token`
+  - `DATABASE_URL` / `DIRECT_URL` (quản lý tập trung trên Infisical, trỏ về Supabase PostgreSQL + `pgvector`)
 - **Phụ thuộc:** Yêu cầu service `ollama` (port 11434) để phục vụ suy luận LLM bóc tách văn bản.
 
 ---
