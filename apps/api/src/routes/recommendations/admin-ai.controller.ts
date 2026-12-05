@@ -12,7 +12,7 @@ import {
 import { UserActive } from '../../shared/decorators/user-active.decorators';
 import { AdminAiService } from './admin-ai.service';
 
-// Admin AI Matching Management (UC-51.01, UC-51.02, UC-51.03)
+// Admin AI Matching Management (UC-51.01, UC-51.02)
 @Controller('admin/ai')
 export class AdminAiController {
   constructor(private readonly service: AdminAiService) {}
@@ -99,24 +99,5 @@ export class AdminAiController {
       );
     }
     return this.service.clearCache(roleName, scope);
-  }
-
-  @Get('usage-summary')
-  getUsageSummary(
-    @UserActive('roleName') roleName: string,
-    @Query('days') daysRaw?: string,
-  ) {
-    const days = daysRaw ? Math.min(90, Math.max(1, Number(daysRaw) || 1)) : 1;
-    return this.service.getUsageSummary(roleName, days);
-  }
-
-  @Get('error-logs')
-  getErrorLogs(
-    @UserActive('roleName') roleName: string,
-    @Query('limit') limitRaw?: string,
-    @Query('featureKey') featureKey?: string,
-  ) {
-    const limit = limitRaw ? Math.min(200, Math.max(1, Number(limitRaw) || 50)) : 50;
-    return this.service.getErrorLogs(roleName, limit, featureKey);
   }
 }

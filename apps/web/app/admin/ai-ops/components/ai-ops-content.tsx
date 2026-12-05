@@ -4,10 +4,8 @@ import { useCallback, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import {
   recommendationApiRequest,
-  type AiErrorLogItem,
   type AiFeatureFlagItem,
   type AiQueueOverview,
-  type AiUsageSummary,
 } from "@/apiRequests/recommendation";
 import { useActionPermission } from "@/hooks/use-action-permission";
 import { Button } from "@repo/ui/components/shadcn/button";
@@ -21,9 +19,7 @@ import {
 import { Badge } from "@repo/ui/components/shadcn/badge";
 import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
 import {
-  Activity,
   AlertTriangle,
-  CheckCircle2,
   Cpu,
   Database,
   Loader2,
@@ -31,12 +27,11 @@ import {
   Play,
   Power,
   RefreshCw,
-  ShieldAlert,
   Sparkles,
   Trash2,
 } from "lucide-react";
 
-type AdminTab = "queue" | "flags" | "logs";
+type AdminTab = "queue" | "flags";
 
 export function AiOpsContent() {
   const t = useTranslations("adminAiOps");
@@ -64,11 +59,6 @@ export function AiOpsContent() {
   const [reasonDrafts, setReasonDrafts] = useState<Record<string, string>>({});
   const [togglingKey, setTogglingKey] = useState<string | null>(null);
 
-  // UC-51.03 Usage & Error Logs
-  const [windowDays, setWindowDays] = useState<number>(1);
-  const [usage, setUsage] = useState<AiUsageSummary | null>(null);
-  const [errorLogs, setErrorLogs] = useState<AiErrorLogItem[]>([]);
-
   const loadQueue = useCallback(async () => {
     try {
       const res = await recommendationApiRequest.adminGetQueue();
@@ -93,32 +83,15 @@ export function AiOpsContent() {
     }
   }, [t]);
 
-  const loadLogs = useCallback(async (days: number) => {
-    try {
-      const [summaryRes, errorsRes] = await Promise.all([
-        recommendationApiRequest.adminGetUsageSummary(days),
-        recommendationApiRequest.adminGetErrorLogs(50),
-      ]);
-      setUsage(summaryRes.data);
-      setErrorLogs(errorsRes.data.logs ?? []);
-      setAiOffline(false);
-      setOfflineMessage(null);
-    } catch {
-      setAiOffline(true);
-      setOfflineMessage(t("offlineDesc"));
-    }
-  }, [t]);
-
   const refreshActiveTab = useCallback(async () => {
     setLoading(true);
     try {
       if (activeTab === "queue") await loadQueue();
-      else if (activeTab === "flags") await loadFlags();
-      else await loadLogs(windowDays);
+      else await loadFlags();
     } finally {
       setLoading(false);
     }
-  }, [activeTab, loadQueue, loadFlags, loadLogs, windowDays]);
+  }, [activeTab, loadQueue, loadFlags]);
 
   useEffect(() => {
     void refreshActiveTab();
@@ -300,15 +273,6 @@ export function AiOpsContent() {
         >
           <Power className="size-4" />
           {t("tabFlags")}
-        </Button>
-        <Button
-          variant={activeTab === "logs" ? "default" : "outline"}
-          size="sm"
-          onClick={() => setActiveTab("logs")}
-          className="gap-1.5"
-        >
-          <Activity className="size-4" />
-          {t("tabLogs")}
         </Button>
       </div>
 
@@ -608,172 +572,6 @@ export function AiOpsContent() {
               >
                 {t("clearAllCacheBtn")}
               </Button>
-            </CardContent>
-          </Card>
-        </div>
-      )}
-
-      {/* TAB 3: Usage & Error Logs */}
-      {activeTab === "logs" && (
-        <div className="space-y-6">
-          <div className="flex items-center gap-2">
-            {[1, 7, 30].map((d) => (
-              <Button
-                key={d}
-                size="sm"
-                variant={windowDays === d ? "default" : "outline"}
-                onClick={() => setWindowDays(d)}
-              >
-                {d === 1 ? t("windowToday") : t("windowDays", { days: d })}
-              </Button>
-            ))}
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <Card>
-              <CardHeader className="pb-2">
-                <CardDescription>{t("totalCallsLabel")}</CardDescription>
-                <CardTitle className="text-2xl tabular-nums">
-                  {usage?.total_calls ?? 0}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="text-xs text-muted-foreground flex items-center gap-2">
-                <CheckCircle2 className="size-3.5 text-emerald-600" />
-                {t("callsBreakdown", {
-                  success: usage?.success_calls ?? 0,
-                  blocked: usage?.blocked_calls ?? 0,
-                })}
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader className="pb-2">
-                <CardDescription>{t("tokensUsedLabel")}</CardDescription>
-                <CardTitle className="text-2xl tabular-nums">
-                  {(usage?.total_tokens ?? 0).toLocaleString()}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="text-xs text-muted-foreground">
-                {t("tokensBreakdown", {
-                  prompt: (usage?.prompt_tokens ?? 0).toLocaleString(),
-                  completion: (usage?.completion_tokens ?? 0).toLocaleString(),
-                })}
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader className="pb-2">
-                <CardDescription>{t("cacheHitRateLabel")}</CardDescription>
-                <CardTitle className="text-2xl tabular-nums text-emerald-600">
-                  {usage?.cache_hit_rate ?? 0}%
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="text-xs text-muted-foreground">
-                {t("cacheHitsCount", { count: usage?.cache_hits ?? 0 })}
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader className="pb-2">
-                <CardDescription>{t("errorLatencyLabel")}</CardDescription>
-                <CardTitle className="text-2xl tabular-nums">
-                  {usage?.error_rate ?? 0}%
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="text-xs text-muted-foreground">
-                {t("latencyBreakdown", {
-                  avg: usage?.avg_latency_ms ?? 0,
-                  p95: usage?.p95_latency_ms ?? 0,
-                })}
-              </CardContent>
-            </Card>
-          </div>
-
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-lg">{t("usageByFeatureTitle")}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              {!usage?.by_feature?.length ? (
-                <p className="text-sm text-muted-foreground">{t("noUsageData")}</p>
-              ) : (
-                <div className="overflow-x-auto">
-                  <table className="w-full text-xs">
-                    <thead>
-                      <tr className="border-b text-left text-muted-foreground">
-                        <th className="py-2 pr-3">{t("colFeature")}</th>
-                        <th className="py-2 pr-3">{t("colCalls")}</th>
-                        <th className="py-2 pr-3">{t("colSuccess")}</th>
-                        <th className="py-2 pr-3">{t("colErrors")}</th>
-                        <th className="py-2 pr-3">{t("colCacheHits")}</th>
-                        <th className="py-2 pr-3">{t("colTokens")}</th>
-                        <th className="py-2">{t("colAvgLatency")}</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {usage.by_feature.map((f) => (
-                        <tr key={f.feature_key} className="border-b last:border-0">
-                          <td className="py-2 pr-3 font-mono">{f.feature_key}</td>
-                          <td className="py-2 pr-3 tabular-nums">{f.calls}</td>
-                          <td className="py-2 pr-3 tabular-nums">{f.success_calls}</td>
-                          <td className="py-2 pr-3 tabular-nums text-destructive">{f.error_calls}</td>
-                          <td className="py-2 pr-3 tabular-nums">{f.cache_hits}</td>
-                          <td className="py-2 pr-3 tabular-nums">{f.total_tokens.toLocaleString()}</td>
-                          <td className="py-2 tabular-nums">{f.avg_latency_ms}ms</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-lg flex items-center gap-2">
-                <ShieldAlert className="size-5 text-destructive" /> {t("recentErrorsTitle")}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              {!errorLogs.length ? (
-                <div className="flex items-center gap-2 text-sm text-emerald-600">
-                  <CheckCircle2 className="size-4" /> {t("noRecentErrors")}
-                </div>
-              ) : (
-                <div className="overflow-x-auto">
-                  <table className="w-full text-xs">
-                    <thead>
-                      <tr className="border-b text-left text-muted-foreground">
-                        <th className="py-2 pr-3">{t("colTime")}</th>
-                        <th className="py-2 pr-3">{t("colFeature")}</th>
-                        <th className="py-2 pr-3">{t("colStatus")}</th>
-                        <th className="py-2 pr-3">{t("colErrorCode")}</th>
-                        <th className="py-2 pr-3">{t("colErrorDetails")}</th>
-                        <th className="py-2">{t("colEntity")}</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {errorLogs.map((log) => (
-                        <tr key={log.id} className="border-b last:border-0">
-                          <td className="py-2 pr-3 whitespace-nowrap">
-                            {new Date(log.created_at).toLocaleString()}
-                          </td>
-                          <td className="py-2 pr-3 font-mono">{log.feature_key}</td>
-                          <td className="py-2 pr-3">
-                            <Badge variant="destructive">{log.status}</Badge>
-                          </td>
-                          <td className="py-2 pr-3 font-mono">{log.error_code ?? "—"}</td>
-                          <td className="py-2 pr-3 max-w-md truncate">
-                            {log.error_message ?? "—"}
-                          </td>
-                          <td className="py-2 font-mono">{log.entity_ref ?? "—"}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
             </CardContent>
           </Card>
         </div>

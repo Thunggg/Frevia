@@ -19,8 +19,6 @@ function buildAdminService() {
     clearAiCache: jest
       .fn()
       .mockResolvedValue({ cleared: { explanations: 4, recommendations: 2 } }),
-    getUsageSummary: jest.fn().mockResolvedValue({ total_calls: 12, cache_hit_rate: 50 }),
-    getErrorLogs: jest.fn().mockResolvedValue({ logs: [] }),
   };
   const indexService = {
     enqueueBulkReindex: jest
@@ -46,7 +44,7 @@ describe('AdminAiService', () => {
     await expect(service.listFeatureFlags('Freelancer')).rejects.toBeInstanceOf(
       ForbiddenException,
     );
-    await expect(service.getUsageSummary('Client')).rejects.toBeInstanceOf(
+    await expect(service.getQueueOverview('Client')).rejects.toBeInstanceOf(
       ForbiddenException,
     );
   });

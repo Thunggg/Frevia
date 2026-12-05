@@ -39,45 +39,6 @@ export type AiFeatureFlagItem = {
   updated_at: string | null;
 };
 
-export type AiUsageSummary = {
-  window_days: number;
-  total_calls: number;
-  success_calls: number;
-  error_calls: number;
-  blocked_calls: number;
-  cache_hits: number;
-  cache_hit_rate: number;
-  error_rate: number;
-  prompt_tokens: number;
-  completion_tokens: number;
-  total_tokens: number;
-  avg_latency_ms: number;
-  p95_latency_ms: number;
-  by_feature: Array<{
-    feature_key: string;
-    calls: number;
-    success_calls: number;
-    error_calls: number;
-    cache_hits: number;
-    total_tokens: number;
-    avg_latency_ms: number;
-  }>;
-};
-
-export type AiErrorLogItem = {
-  id: number;
-  feature_key: string;
-  source: string;
-  model_name: string | null;
-  status: string;
-  latency_ms: number;
-  error_code: string | null;
-  error_message: string | null;
-  user_id: number | null;
-  entity_ref: string | null;
-  created_at: string;
-};
-
 export type AiQueueOverview = {
   worker_alive: boolean;
   worker_paused: boolean;
@@ -166,7 +127,7 @@ export const recommendationApiRequest = {
       {},
     ),
 
-  // Admin AI Management (UC-51.01, UC-51.02, UC-51.03)
+  // Admin AI Management (UC-51.01, UC-51.02)
   adminBulkReindex: () =>
     http.post<{ enqueued: number; deduplicated: number; total: number }>(
       "/admin/ai/reindex",
@@ -210,14 +171,6 @@ export const recommendationApiRequest = {
     http.post<{ cleared: { explanations: number; recommendations: number } }>(
       "/admin/ai/cache/clear",
       { scope },
-    ),
-
-  adminGetUsageSummary: (days = 1) =>
-    http.get<AiUsageSummary>(`/admin/ai/usage-summary?days=${days}`),
-
-  adminGetErrorLogs: (limit = 50, featureKey?: string) =>
-    http.get<{ logs: AiErrorLogItem[] }>(
-      `/admin/ai/error-logs?limit=${limit}${featureKey ? `&featureKey=${encodeURIComponent(featureKey)}` : ""}`,
     ),
 };
 

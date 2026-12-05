@@ -44,7 +44,7 @@ export class AdminAiService {
         throw new ServiceUnavailableException({
           code: error.errorCode ?? 'AI_SERVICE_UNAVAILABLE',
           message:
-            'Không thể kết nối tới dịch vụ AI Matching (FREVIA_AI_MATCHING_URL). Vui lòng kiểm tra server AI.',
+            'Unable to reach the AI Matching service right now. Please try again later.',
         });
       }
       throw error;
@@ -129,16 +129,5 @@ export class AdminAiService {
   ) {
     this.assertAdmin(roleName);
     return this.runAi(() => this.ai.clearAiCache(scope));
-  }
-
-  // UC-51.03: View AI Usage & Error Logs
-  async getUsageSummary(roleName: string, days = 1) {
-    this.assertAdmin(roleName);
-    return this.runAi(() => this.ai.getUsageSummary(days));
-  }
-
-  async getErrorLogs(roleName: string, limit = 50, featureKey?: string) {
-    this.assertAdmin(roleName);
-    return this.runAi(() => this.ai.getErrorLogs(limit, featureKey));
   }
 }
