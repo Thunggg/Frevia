@@ -6,6 +6,13 @@ import { accountProfileApi } from "@/apiRequests/account-profile";
 import { useActionPermission } from "@/hooks/use-action-permission";
 import { Button } from "@repo/ui/components/shadcn/button";
 import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@repo/ui/components/shadcn/dialog";
+import {
   AlertTriangle,
   Camera,
   Check,
@@ -55,8 +62,10 @@ type StatusKey =
 
 export function LivenessChallenge({
   onComplete,
+  onBeforeStart,
 }: {
   onComplete: (frames: File[]) => void;
+  onBeforeStart?: () => boolean;
 }) {
   const t = useTranslations("accountProfile");
   const { can } = useActionPermission();
@@ -198,11 +207,21 @@ export function LivenessChallenge({
     try {
       const frame = await grabFrame();
       if (!frame) return;
-      const response = await accountProfileApi.livenessPose(frame);
+      const refFrame = phaseRef.current >= 1 ? framesRef.current[0] : undefined;
+      const response = await accountProfileApi.livenessPose(frame, refFrame);
       const pose = response.data;
       if (!pose.face_found || pose.yaw == null) {
         setLiveYaw(null);
         setStatus({ key: "noFace" });
+        return;
+      }
+      if (pose.same_person === false) {
+        framesRef.current = [];
+        phaseRef.current = 0;
+        setPhaseIdx(0);
+        setLiveYaw(null);
+        setError(tRef.current("liveness.faceChangedError"));
+        stop();
         return;
       }
       setLiveYaw(pose.yaw);
@@ -274,8 +293,23 @@ export function LivenessChallenge({
     }
   }, [collect, grabFrame, onComplete, revokePreview, stop, canLivenessPose]);
 
+  useEffect(() => {
+    if (!running || !streamRef.current) return;
+    const attach = () => {
+      if (videoRef.current && streamRef.current) {
+        if (videoRef.current.srcObject !== streamRef.current) {
+          videoRef.current.srcObject = streamRef.current;
+        }
+        videoRef.current.play().catch(() => {});
+      }
+    };
+    const id = window.requestAnimationFrame(attach);
+    return () => window.cancelAnimationFrame(id);
+  }, [running]);
+
   const start = useCallback(async () => {
     if (!canLivenessPose || startingRef.current) return;
+    if (onBeforeStart && !onBeforeStart()) return;
     startingRef.current = true;
     stop();
     revokePreview();
@@ -317,7 +351,7 @@ export function LivenessChallenge({
     } finally {
       startingRef.current = false;
     }
-  }, [tick, stop, revokePreview, canLivenessPose]);
+  }, [tick, stop, revokePreview, canLivenessPose, onBeforeStart]);
 
   const done = phaseIdx >= PHASE_KEYS.length;
   const progressRatio = Math.min(phaseIdx / PHASE_KEYS.length, 1);
@@ -403,9 +437,19 @@ export function LivenessChallenge({
         </div>
       ) : null}
 
-      {/* Active Banking-style eKYC Scanner */}
-      {running ? (
-        <div className="flex flex-col items-center gap-4">
+      {/* Active Banking-style eKYC Scanner inside a locked modal dialog */}
+      <Dialog open={running}>
+        <DialogContent
+          className="max-w-md border-border/60 bg-background/95 p-5 backdrop-blur-md [&>button[aria-label='Close']]:hidden"
+          onPointerDownOutside={(e) => e.preventDefault()}
+          onInteractOutside={(e) => e.preventDefault()}
+          onEscapeKeyDown={(e) => e.preventDefault()}
+        >
+          <DialogHeader className="sr-only">
+            <DialogTitle>{t("livenessTitle")}</DialogTitle>
+            <DialogDescription>{t("livenessHint")}</DialogDescription>
+          </DialogHeader>
+          <div className="flex flex-col items-center gap-4">
           <div className="relative mx-auto aspect-[4/5] w-full max-w-[340px] overflow-hidden rounded-[32px] bg-slate-950 shadow-[0_24px_60px_-15px_rgba(2,6,23,0.75)] ring-1 ring-white/20">
             <video
               ref={videoRef}
@@ -654,8 +698,9 @@ export function LivenessChallenge({
               })}
             </div>
           </div>
-        </div>
-      ) : null}
+          </div>
+        </DialogContent>
+      </Dialog>
 
       {/* Completed Card */}
       {!running && done ? (

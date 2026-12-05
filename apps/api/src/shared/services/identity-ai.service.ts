@@ -46,6 +46,8 @@ export type IdentityAiPoseResult = {
   pitch: number | null;
   roll: number | null;
   blink?: boolean;
+  same_person?: boolean;
+  identity_score?: number | null;
 };
 
 const toBlob = (file: Express.Multer.File) =>
@@ -109,9 +111,19 @@ export class IdentityAiService {
   /**
    * POST /liveness/pose — chấm 1 khung webcam (dùng trong lúc polling thử thách).
    */
-  async livenessPose(file: Express.Multer.File): Promise<IdentityAiPoseResult> {
+  async livenessPose(
+    file: Express.Multer.File,
+    reference?: Express.Multer.File,
+  ): Promise<IdentityAiPoseResult> {
     const form = new FormData();
     form.append('file', toBlob(file), file.originalname || 'frame.jpg');
+    if (reference) {
+      form.append(
+        'reference',
+        toBlob(reference),
+        reference.originalname || 'reference.jpg',
+      );
+    }
     const result = await this.postForm<IdentityAiPoseResult>(
       '/liveness/pose',
       form,
@@ -122,6 +134,11 @@ export class IdentityAiService {
       pitch: typeof result?.pitch === 'number' ? result.pitch : null,
       roll: typeof result?.roll === 'number' ? result.roll : null,
       blink: Boolean(result?.blink),
+      same_person: result?.same_person ?? true,
+      identity_score:
+        typeof result?.identity_score === 'number'
+          ? result.identity_score
+          : null,
     };
   }
 

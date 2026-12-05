@@ -2394,6 +2394,7 @@
       "turnRightHint": "Turn your head to the right and hold ~1 second",
       "done": "Liveness check completed",
       "error": "Liveness check error: {message}",
+      "faceChangedError": "Face mismatch detected! You must keep the same person in front of the camera throughout the scan.",
       "phaseStraight": "Look straight",
       "phaseLeft": "Turn left",
       "phaseRight": "Turn right",

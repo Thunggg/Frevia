@@ -589,11 +589,16 @@ export class AccountProfileService {
   }
 
   /** Proxy 1 khung webcam → AI /liveness/pose (poll trong lúc làm thử thách). */
-  async livenessPose(userId: number, file?: Express.Multer.File) {
+  async livenessPose(
+    userId: number,
+    file?: Express.Multer.File,
+    reference?: Express.Multer.File,
+  ) {
     await this.requireAnyRole(userId, [RoleName.FREELANCER, RoleName.CLIENT]);
     if (!file) throw IdentityAiFramesInvalidException();
     this.assertAiImage(file, 'file');
-    return this.identityAi.livenessPose(file);
+    if (reference) this.assertAiImage(reference, 'reference');
+    return this.identityAi.livenessPose(file, reference);
   }
 
   async getIdentityStatus(userId: number) {

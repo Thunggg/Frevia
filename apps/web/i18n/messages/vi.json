@@ -2394,6 +2394,7 @@
       "turnRightHint": "Quay đầu sang phải và giữ ~1 giây",
       "done": "Hoàn tất kiểm tra người thật",
       "error": "Lỗi kiểm tra: {message}",
+      "faceChangedError": "Phát hiện đổi gương mặt! Vui lòng giữ nguyên cùng một người trong suốt quá trình quét.",
       "phaseStraight": "Nhìn thẳng",
       "phaseLeft": "Quay trái",
       "phaseRight": "Quay phải",

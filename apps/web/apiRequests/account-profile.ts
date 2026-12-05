@@ -56,9 +56,12 @@ export const accountProfileApi = {
   },
 
   /** Chấm 1 khung webcam qua AI (poll trong lúc làm thử thách liveness). */
-  async livenessPose(file: File) {
+  async livenessPose(file: File, reference?: File) {
     const formData = new FormData();
     formData.set("file", file);
+    if (reference) {
+      formData.set("reference", reference);
+    }
     const response = await fetch(
       "/api/backend/identity-verifications/liveness-pose",
       { method: "POST", body: formData },
@@ -73,6 +76,8 @@ export const accountProfileApi = {
         pitch: number | null;
         roll: number | null;
         blink?: boolean;
+        same_person?: boolean;
+        identity_score?: number | null;
       };
     };
   },
