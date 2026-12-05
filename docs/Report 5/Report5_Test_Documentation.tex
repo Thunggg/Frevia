@@ -20,6 +20,8 @@
 \usepackage{fancyhdr}
 \usepackage{amssymb}
 \usepackage{float}
+\usepackage{mdframed}
+\newmdenv[backgroundcolor=yellow!30,hidealllines=true,innerleftmargin=6pt,innerrightmargin=6pt,innertopmargin=4pt,innerbottommargin=4pt,skipabove=4pt,skipbelow=4pt]{yellowhl}
 
 \definecolor{fptred}{RGB}{192,0,0}
 \definecolor{fptTocBlue}{RGB}{0,112,192}
@@ -536,6 +538,93 @@ Minor & 0 open \newline (9 resolved) & Nine earlier UI/i18n/pagination minor def
   \item \textbf{Defect Prevention via Shared Contracts:} Sharing Zod schemas (\texttt{@shared/types}) between the Next.js 16 frontend and NestJS 11 backend, combined with centralized RBAC enforcement in \texttt{AccessTokenGuard}, prevented client-server payload drift and eliminated unauthorized access regressions across all five sprints.
   \item \textbf{Defect Resolution Rate:} 100\% of tracked product defects (2 Critical, 6 Major, 9 Minor) were resolved prior to Sprint 5, and the 20 \texttt{MyZodValidationPipe} HTTP 422 specification mismatches from Round 1 were synchronized and verified passing on re-execution (0 open defects).
 \end{itemize}
+
+\begin{yellowhl}
+\subsection{AI Model Accuracy Evaluation}
+
+To complement functional system testing (including the 49 offline AI test cases tracked in the system test workbook), this subsection reports the measured experimental evaluation results for the eKYC (\texttt{IDVerification}) and AI Content Moderation (\texttt{AIModerationContent}) components deployed in Frevia.
+
+\subsubsection{Face Matching Accuracy (FAR / FRR)}
+Face verification compares L2-normalized 512-dimensional ArcFace embeddings between aligned $112 \times 112$ face crops at the configured production cosine similarity threshold ($\tau_{\mathrm{cos}} = 0.30$).
+\begin{itemize}
+  \item \textbf{FAR (False Acceptance Rate):} Proportion of different-identity (impostor) pairs erroneously accepted with cosine similarity $\ge \tau_{\mathrm{cos}}$.
+  \item \textbf{FRR (False Rejection Rate):} Proportion of same-identity (genuine) pairs erroneously rejected with cosine similarity $< \tau_{\mathrm{cos}}$.
+\end{itemize}
+
+\begin{center}
+\captionof{table}{Face matching evaluation metrics (ArcFace, $\tau_{\mathrm{cos}} = 0.30$)}
+\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{|Y|L{3.5cm}|c|c|c|c|}
+\hline
+\rowcolor{headerbg}\hd{Evaluation Dataset} & \hd{Split / Composition} & \hd{FAR} & \hd{FRR} & \hd{EER} & \hd{AUC} \\ \hline
+LFW View 1 (deep-funneled) & DevTrain Val (2,200 pairs: 1,100G / 1,100I) & 0.00\% & 2.82\% & 1.45\% & 0.9933 \\ \hline
+LFW View 1 (deep-funneled) & DevTest Test (1,000 pairs: 500G / 500I) & 0.00\% & 3.40\% & 2.00\% & 0.9918 \\ \hline
+\end{tabularx}
+\end{center}
+
+\noindent\textit{Note: On LFW DevTest at $\tau_{\mathrm{cos}} = 0.30$, True Acceptance Rate (TAR) is 96.60\% and overall accuracy is 98.30\%. Cross-domain evaluation on real consented Vietnamese CCCD-to-webcam pairs is scoped for post-deployment data collection.}
+
+\subsubsection{Liveness \& Anti-Spoofing Accuracy (ISO/IEC 30107-3)}
+Presentation Attack Detection (PAD) combines 4-step active liveness (MediaPipe 3D Face Landmarker) with \texttt{MiniFASNetV2} passive anti-spoofing and is evaluated in accordance with \textbf{ISO/IEC 30107-3} using \textbf{APCER}, \textbf{BPCER}, and \textbf{ACER} on deduplicated CASIA-FASD crops (2,660 unique frames: 674 bona fide / 1,986 attack across 30 subjects and 360 videos: 90 bona fide / 270 attack; threshold $0.50$).
+
+\begin{center}
+\captionof{table}{Liveness and anti-spoofing evaluation per ISO/IEC 30107-3 (CASIA-FASD crops)}
+\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{|Y|L{3.8cm}|c|c|c|c|}
+\hline
+\rowcolor{headerbg}\hd{Evaluation Unit} & \hd{Configuration} & \hd{APCER} & \hd{BPCER} & \hd{ACER} & \hd{EER} \\ \hline
+Frame-level (Aggregate Attacks) & TTA enabled (2,660 frames) & 1.36\% & 12.31\% & 6.84\% & 6.39\% \\ \hline
+Video-level (Aggregate Attacks) & TTA enabled (360 videos) & 0.00\% & 10.00\% & 5.00\% & 3.33\% \\ \hline
+Video-level (Aggregate Attacks) & TTA disabled (\texttt{AI\_FAS\_TTA=false}) & 0.00\% & 7.78\% & 3.89\% & 2.22\% \\ \hline
+\end{tabularx}
+\end{center}
+
+\noindent\textit{Note: The deduplicated CASIA-FASD crop package merges print and replay attack labels into an aggregate attack class; with TTA disabled, video AUC reaches 0.9981 at 8.48\,ms median latency, and a Laplacian blur gate (\texttt{AI\_FAS\_BLUR\_GATE=25}) prevents blurry genuine frames from being misclassified as spoofs.}
+
+\subsubsection{Document Tampering \& CCCD OCR Verification}
+\begin{itemize}
+  \item \textbf{Document Tampering (\texttt{TamperNetTriStreamCNN}):} Evaluated on FantasyID (284 validation images: Best F1 = 0.8113 at threshold $0.570$; 1,385 held-out test images: F1 = 0.4481 at threshold $0.550$, AP = 0.7429, face-attack recall = 79.33\%) and deployed in advisory mode (\texttt{AI\_TAMPER\_ADVISORY=true}) to assist manual Admin inspection.
+  \item \textbf{CCCD OCR \& QR Cross-Validation (\texttt{RapidOcrEngine} + \texttt{WeChatQRDetector}):} Verified via unit/integration tests (\texttt{test\_ocr\_service.py}, \texttt{test\_qr\_service.py}) across the 7 structured fields (\texttt{document\_number}, \texttt{legacy\_id}, \texttt{full\_name}, \texttt{dob}, \texttt{gender}, \texttt{issue\_date}, \texttt{native\_place}) with strict QR/OCR cross-checking; large-scale per-field Exact Match benchmarking on real consented CCCDs is deferred due to PII privacy constraints.
+\end{itemize}
+
+\subsubsection{AI Content Moderation Evaluation (Full Multilingual System)}
+The deployed multilingual \texttt{AIModerationContent} pipeline routes incoming text through a language detector (\texttt{FastText} / \texttt{langid}), applies language-specific Lexicon/Rule engines alongside Vietnamese (\texttt{sensitiveai-vi-custom}) and English (\texttt{sensitiveai-en-stage2}) transformer classifiers, and fuses scores via per-channel thresholds. Tables~\ref{tab:r5-mod-components} and~\ref{tab:r5-mod-e2e} summarize the measured component-level and full multilingual system results across all evaluated datasets.
+
+\begin{center}
+\captionof{table}{Component-level benchmarks: Language Detection, Rule Engines, and Monolingual Classifiers}
+\label{tab:r5-mod-components}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{|Y|L{3.5cm}|c|c|c|c|c|}
+\hline
+\rowcolor{headerbg}\hd{Component} & \hd{Test Dataset (Size)} & \hd{Acc / Spec.} & \hd{M-F1} & \hd{HATE} & \hd{OFF.} & \hd{CLEAN} \\ \hline
+Language Detection (VI) & ViNLI (29,934 sents) & 99.97\% & -- & -- & -- & -- \\ \hline
+Language Detection (EN) & Wortschatz 2015 (29,934 sents) & 99.64\% & -- & -- & -- & -- \\ \hline
+Language Detection (Overall) & ViNLI + Wortschatz (59,868) & 99.81\% & -- & -- & -- & -- \\ \hline
+Rule/Lexicon Engine (VI) & UIT-ViHSD Test (6,680) & 84.21\% & 52.58\% & 41.02\% & 23.89\% & 92.84\% \\ \hline
+Rule/Lexicon Engine (EN) & Hate Speech EN (2,477) & 72.99\% & 53.93\% & 22.54\% & 81.92\% & 57.32\% \\ \hline
+AI Classifier Only (VI) & UIT-ViHSD Test (6,680) & 87.11\% & 66.08\% & 61.97\% & 42.51\% & 93.75\% \\ \hline
+AI Classifier Only (EN) & Hate Speech EN (2,478) & 90.84\% & 76.76\% & 45.05\% & 94.39\% & 90.83\% \\ \hline
+Clean EN News False-Positive Check & Wortschatz News (9,879) & 99.89\% & -- & -- & -- & -- \\ \hline
+\end{tabularx}
+\end{center}
+
+\begin{center}
+\captionof{table}{Full multilingual hybrid and end-to-end (E2E) moderation performance}
+\label{tab:r5-mod-e2e}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{|Y|L{3.6cm}|c|c|c|c|c|}
+\hline
+\rowcolor{headerbg}\hd{System / Scope} & \hd{Test Dataset (Size)} & \hd{Acc (\%)} & \hd{M-F1} & \hd{HATE} & \hd{OFF.} & \hd{CLEAN} \\ \hline
+VI Hybrid (Fusion + Thresholds) & UIT-ViHSD Test (6,680) & 87.74\% & 66.02\% & 59.06\% & 44.94\% & 94.07\% \\ \hline
+Full E2E Multilingual (VI + EN) & Mixed E2E (9,158) & 87.10\% & 77.81\% & -- & -- & -- \\ \hline
+-- E2E VI Subset (routed) & Mixed E2E VI (6,680) & 86.65\% & 65.12\% & 60.51\% & 41.42\% & 93.44\% \\ \hline
+-- E2E EN Subset (routed) & Mixed E2E EN (2,478) & 88.34\% & 74.49\% & 45.37\% & 92.70\% & 85.41\% \\ \hline
+Bilingual Mixed (VI+EN) & Mixed Bilingual (1,000) & 87.20\% & 78.29\% & -- & -- & -- \\ \hline
+\end{tabularx}
+\end{center}
+
+\noindent\textit{Note: In the full 9,158-sample E2E multilingual run (6,680 VI + 2,478 EN), noisy social-media language routing achieved 94.11\% accuracy with 9.21\,ms median end-to-end latency (p95: 12.69\,ms) and ECE = 0.0759. Monolingual inference throughput reaches 198.26 texts/s (5.04\,ms/text) on Vietnamese and 408.50 texts/s (2.45\,ms/text) on English.}
+\end{yellowhl}
 
 \subsection{Test Conclusion}
 

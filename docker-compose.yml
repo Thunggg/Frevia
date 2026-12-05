@@ -102,7 +102,7 @@ services:
       AI_SERVICE_TIMEOUT_MS: 60000
       FREVIA_AI_MATCHING_URL: http://cv-matching:8003
       FREVIA_AI_TOKEN: frevia_ai_internal_secret_token
-      AI_MODERATION_URL: ${AI_MODERATION_URL:-http://host.docker.internal:8002/api/v1}
+      AI_MODERATION_URL: ${AI_MODERATION_URL:-http://host.docker.internal:8000/api/v1}
       AI_MODERATION_TIMEOUT_MS: 30000
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://localhost:3000/api || exit 1"]

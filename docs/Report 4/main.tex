@@ -50,6 +50,8 @@
 %====================================================
 \usepackage{graphicx}
 \usepackage{pdflscape}
+\usepackage{mdframed}
+\newmdenv[backgroundcolor=yellow!30,hidealllines=true,innerleftmargin=6pt,innerrightmargin=6pt,innertopmargin=4pt,innerbottommargin=4pt,skipabove=4pt,skipbelow=4pt]{yellowhl}
 
 %----- diagram placeholder macro ---------------------
 % \kfig{width}{path WITHOUT extension}{caption}{label}
@@ -72,6 +74,26 @@
                 \texttt{#2.pdf}}}%
         }%
     }
+    \caption{#3}
+    \label{#4}
+\end{figure}}
+
+\newcommand{\kfigyellow}[4]{%
+\begin{figure}[H]
+    \centering
+    \colorbox{yellow!30}{%
+    \IfFileExists{#2.pdf}{%
+        \includegraphics[width=#1,height=0.9\textheight,keepaspectratio]{"#2.pdf"}%
+    }{%
+        \IfFileExists{#2.png}{%
+            \includegraphics[width=#1,height=0.9\textheight,keepaspectratio]{"#2.png"}%
+        }{%
+            \setlength{\fboxsep}{10pt}%
+            \fbox{\parbox[c][5.5cm][c]{0.82\textwidth}{\centering
+                \textit{Diagram pending export}\\[6pt]
+                \texttt{#2.pdf}}}%
+        }%
+    }}%
     \caption{#3}
     \label{#4}
 \end{figure}}

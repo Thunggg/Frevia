@@ -27,11 +27,11 @@ export default async function ForumLayout({
   // Guest & Admin/Staff: public site header/footer (khong dung Client/Freelancer sidebar)
   if (role === 'GUEST' || role === 'STAFF') {
     return (
-      <div className="flex min-h-dvh flex-col bg-background font-sans">
+      <div className="flex min-h-dvh flex-col bg-white text-[#090a0c] dark:bg-[#090a0c] dark:text-[#f0f2f5] font-sans">
         <ForumTheme />
-        <Header role={role} />
+        <Header role={role} variant="landing" />
         <main className="flex-1">{children}</main>
-        <Footer />
+        <Footer variant="landing" />
       </div>
     );
   }

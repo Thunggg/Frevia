@@ -49,6 +49,7 @@ import {
 } from "@shared/types";
 import { ProposalDialog } from "./proposal-dialog";
 import { ClientProfileSheet } from "../../../_components/client-profile-sheet";
+import "@/app/components/home-landing.css";
 
 type JobDetailContentProps = {
   job: ViewJobDetailResType;
@@ -521,8 +522,8 @@ export function JobDetailContent({
             size={compact ? "sm" : "default"}
             className={
               compact
-                ? "bg-black text-white hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200 font-semibold cursor-pointer"
-                : "w-full h-10 rounded-xl bg-[#0069D3] px-5 text-xs font-semibold text-white hover:bg-[#005bb8] cursor-pointer shadow-xs"
+                ? `${!embedded ? "rounded-none px-4" : ""} bg-black text-white hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200 font-semibold cursor-pointer`
+                : `w-full ${!embedded ? "h-11 rounded-none" : "h-10 rounded-xl"} bg-[#0069D3] px-5 text-xs font-semibold text-white hover:bg-[#005bb8] cursor-pointer shadow-xs`
             }
             disabled={canBookmark && activeProposalQuery.isFetching}
             onClick={openProposalAction}
@@ -539,8 +540,8 @@ export function JobDetailContent({
             variant="outline"
             className={
               compact
-                ? "size-9 border-zinc-300 dark:border-zinc-700 cursor-pointer"
-                : "w-full h-10 rounded-xl border-zinc-300 px-4 text-xs font-semibold hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800 cursor-pointer"
+                ? `${!embedded ? "size-10 rounded-none border-[var(--lp-ring)]" : "size-9 border-zinc-300 dark:border-zinc-700"} cursor-pointer`
+                : `w-full ${!embedded ? "h-11 rounded-none border-[var(--lp-ring)] px-5 gap-2" : "h-10 rounded-xl border-zinc-300 px-4 dark:border-zinc-700"} text-xs font-semibold hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer`
             }
             onClick={toggleBookmark}
             disabled={isBookmarkLoading}
@@ -562,14 +563,34 @@ export function JobDetailContent({
     );
   };
 
+  const isEditorial = !embedded;
+
   return (
-    <div className="flex min-h-screen flex-col bg-background font-sans">
-      {!embedded ? <Header role={role} /> : null}
+    <div
+      className={
+        isEditorial
+          ? "frevia-landing flex min-h-screen flex-col bg-[var(--lp-bg)] font-sans text-[var(--lp-fg)]"
+          : "flex min-h-screen flex-col bg-background font-sans"
+      }
+    >
+      {!embedded ? <Header role={role} variant="landing" /> : null}
 
       <main className="flex-1 pb-24 lg:pb-16">
-        <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
+        <div
+          className={
+            isEditorial
+              ? "mx-auto max-w-[1440px] px-4 pt-6 sm:px-8 lg:px-[var(--lp-gutter)]"
+              : "mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8"
+          }
+        >
           {/* Top Breadcrumb & Back Link */}
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-4 text-xs sm:text-sm text-muted-foreground">
+          <div
+            className={
+              isEditorial
+                ? "mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--lp-ring)] pb-4 text-xs sm:text-sm text-[var(--lp-fg-muted)]"
+                : "mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-4 text-xs sm:text-sm text-muted-foreground"
+            }
+          >
             <nav className="flex min-w-0 items-center gap-2">
               <Link href="/" className="hover:text-[#0069D3] transition-colors">
                 {tCommon("home")}
@@ -617,7 +638,11 @@ export function JobDetailContent({
                     {job.jobCategories?.map((cat) => (
                       <span
                         key={cat.id}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 px-3 py-0.5 text-xs font-medium text-muted-foreground"
+                        className={
+                          isEditorial
+                            ? "v-chip"
+                            : "inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 px-3 py-0.5 text-xs font-medium text-muted-foreground"
+                        }
                       >
                         <Tag className="size-3" />
                         {cat.name}
@@ -626,7 +651,13 @@ export function JobDetailContent({
                   </div>
                 )}
 
-                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground leading-tight">
+                <h1
+                  className={
+                    isEditorial
+                      ? "display-head text-2xl sm:text-4xl lg:text-5xl leading-tight"
+                      : "text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground leading-tight"
+                  }
+                >
                   {job.title}
                 </h1>
 
@@ -690,7 +721,11 @@ export function JobDetailContent({
                     job.skills.map((skill) => (
                       <span
                         key={skill.skillId}
-                        className="rounded-full bg-zinc-100 px-3.5 py-1.5 text-xs font-medium text-zinc-900 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700 transition-colors"
+                        className={
+                          isEditorial
+                            ? "rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-3 py-1.5 font-mono text-xs uppercase tracking-[0.04em] text-[var(--lp-fg-sub)]"
+                            : "rounded-full bg-zinc-100 px-3.5 py-1.5 text-xs font-medium text-zinc-900 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700 transition-colors"
+                        }
                       >
                         {skill.skill.name}
                       </span>
@@ -705,7 +740,13 @@ export function JobDetailContent({
 
               {/* 4. Similar Projects */}
               {relatedJobs.length > 0 && (
-                <section className="border-t border-border/60 pt-6">
+                <section
+                  className={
+                    isEditorial
+                      ? "border-t border-[var(--lp-ring)] pt-6"
+                      : "border-t border-border/60 pt-6"
+                  }
+                >
                   <div className="flex items-center justify-between pb-3">
                     <h2 className="text-base sm:text-lg font-bold text-foreground">
                       {t("similarProjects")}
@@ -720,7 +761,13 @@ export function JobDetailContent({
                       </Link>
                     )}
                   </div>
-                  <ul className="divide-y divide-border rounded-xl border border-border bg-card">
+                  <ul
+                    className={
+                      isEditorial
+                        ? "divide-y divide-[var(--lp-ring)] border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)]"
+                        : "divide-y divide-border rounded-xl border border-border bg-card"
+                    }
+                  >
                     {relatedJobs.map((item) => (
                       <li key={item.id}>
                         <Link
@@ -748,7 +795,13 @@ export function JobDetailContent({
             {/* ── Right Column: Sticky Budget, Primary Actions, Key Specs & Client Card ── */}
             <aside className="space-y-5 lg:sticky lg:top-20">
               {/* Primary Action & Job Specifications Card */}
-              <div className="rounded-2xl border border-border bg-card p-5 space-y-5">
+              <div
+                className={
+                  isEditorial
+                    ? "space-y-5 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-6"
+                    : "rounded-2xl border border-border bg-card p-5 space-y-5"
+                }
+              >
                 <div className="space-y-1">
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
@@ -787,7 +840,13 @@ export function JobDetailContent({
               </div>
 
               {/* About the Client Card */}
-              <div className="rounded-2xl border border-border bg-card p-5 space-y-4">
+              <div
+                className={
+                  isEditorial
+                    ? "space-y-4 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-6"
+                    : "rounded-2xl border border-border bg-card p-5 space-y-4"
+                }
+              >
                 <div className="flex items-center justify-between gap-2">
                   <h2 className="text-sm font-bold text-foreground">
                     {t("aboutTheClient")}
@@ -825,11 +884,15 @@ export function JobDetailContent({
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-2 pt-1">
+                <div className="flex flex-col gap-2.5 pt-1">
                   <Button
                     variant="outline"
                     size="sm"
-                    className="w-full rounded-xl text-xs font-semibold border-zinc-300 dark:border-zinc-700 cursor-pointer"
+                    className={
+                      isEditorial
+                        ? "h-10 w-full rounded-none border-[var(--lp-ring)] px-4 text-xs font-semibold cursor-pointer"
+                        : "w-full rounded-xl text-xs font-semibold border-zinc-300 dark:border-zinc-700 cursor-pointer"
+                    }
                     onClick={() => setIsClientProfileOpen(true)}
                   >
                     {t("viewClientProfile")}
@@ -839,7 +902,11 @@ export function JobDetailContent({
                     <Button
                       variant="outline"
                       size="sm"
-                      className="w-full rounded-xl text-xs font-semibold border-zinc-300 dark:border-zinc-700 cursor-pointer"
+                      className={
+                        isEditorial
+                          ? "h-10 w-full gap-2 rounded-none border-[var(--lp-ring)] px-4 text-xs font-semibold cursor-pointer"
+                          : "w-full rounded-xl text-xs font-semibold border-zinc-300 dark:border-zinc-700 cursor-pointer"
+                      }
                       onClick={() => {
                         requireFreelancer(() => {
                           router.push(
@@ -848,7 +915,7 @@ export function JobDetailContent({
                         });
                       }}
                     >
-                      <MessageSquare className="mr-1.5 size-3.5" />
+                      <MessageSquare className="size-3.5 shrink-0" />
                       {t("connectWithClient")}
                     </Button>
                   )}
@@ -856,7 +923,13 @@ export function JobDetailContent({
               </div>
 
               {/* Escrow Protection Trust Notice */}
-              <div className="rounded-2xl border border-border/80 bg-muted/30 p-4 flex items-start gap-3">
+              <div
+                className={
+                  isEditorial
+                    ? "flex items-start gap-3 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] p-5"
+                    : "rounded-2xl border border-border/80 bg-muted/30 p-4 flex items-start gap-3"
+                }
+              >
                 <ShieldCheck className="size-4 text-[#0069D3] dark:text-[#388efa] mt-0.5 shrink-0" />
                 <div className="space-y-1">
                   <p className="text-xs font-semibold text-foreground">
@@ -948,7 +1021,7 @@ export function JobDetailContent({
         onOpenChange={setIsProposalDialogOpen}
       />
 
-      {!embedded ? <Footer /> : null}
+      {!embedded ? <Footer variant="landing" /> : null}
     </div>
   );
 }

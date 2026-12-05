@@ -7,6 +7,7 @@ const AI_SERVICE_URL = (
   process.env.FREVIA_AI_MATCHING_URL ??
   process.env.FREVIA_AI_URL ??
   envConfig.FREVIA_AI_MATCHING_URL ??
+  envConfig.FREVIA_AI_URL ??
   'http://127.0.0.1:8003'
 ).replace(/\/+$/, '');
 const REQUEST_TIMEOUT_MS = Math.max(

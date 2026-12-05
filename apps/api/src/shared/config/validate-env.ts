@@ -25,14 +25,15 @@ const envSchema = z.object({
     .default('whsec_dummy_webhook_secret_frevia'),
   STRIPE_ACCOUNT_COUNTRY: z.string().default('US'),
   STRIPE_ACCOUNT_TYPE: z.enum(['standard', 'express']).default('standard'),
-  // Dịch vụ AI xác minh CCCD (FastAPI của IDVerification, port 8000)
-  AI_SERVICE_URL: z.string().default('http://127.0.0.1:8000'),
-  AI_SERVICE_TIMEOUT_MS: z.coerce.number().int().positive().default(60000),
-  // Dịch vụ AI Moderation Content (port 8001)
-  AI_MODERATION_URL: z.string().default('http://127.0.0.1:8001'),
+  // Dịch vụ AI Moderation Content (port 8000)
+  AI_MODERATION_URL: z.string().default('http://127.0.0.1:8000/api/v1'),
   AI_MODERATION_TIMEOUT_MS: z.coerce.number().int().positive().default(30000),
+  // Dịch vụ AI xác minh CCCD (FastAPI của IDVerification, port 8001)
+  AI_SERVICE_URL: z.string().default('http://127.0.0.1:8001'),
+  AI_SERVICE_TIMEOUT_MS: z.coerce.number().int().positive().default(60000),
   // Dịch vụ AI Matching & CV Analyzer (port 8003)
   FREVIA_AI_MATCHING_URL: z.string().default('http://127.0.0.1:8003'),
+  FREVIA_AI_URL: z.string().optional(),
   FREVIA_AI_TOKEN: z.string().optional(),
 });
 

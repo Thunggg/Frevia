@@ -17,6 +17,11 @@ import { Button } from "@repo/ui/components/shadcn/button";
 import { Input } from "@repo/ui/components/shadcn/input";
 import { Label } from "@repo/ui/components/shadcn/label";
 import { Loader2, Plus } from "@/components/icons";
+import {
+  AiModerationInlineError,
+  AiModerationScanBox,
+  AiModerationScanningBanner,
+} from "./ai-moderation-scan-box";
 import { toast } from "@repo/ui/components/shadcn/sonner";
 import { useCreatePost } from "@/hooks/use-forum";
 import { useActionPermission } from "@/hooks/use-action-permission";
@@ -55,11 +60,13 @@ export function CreateTalkDialog({
   );
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
+  const [moderationError, setModerationError] = useState<string | null>(null);
 
   const isSubmitting = createPost.isPending;
 
   const handleSubmit = useCallback(() => {
     if (!title.trim() || !content.trim() || isSubmitting) return;
+    setModerationError(null);
 
     createPost.mutate(
       {
@@ -69,31 +76,26 @@ export function CreateTalkDialog({
       },
       {
         onSuccess: (result) => {
+          const msg = (result as { moderationMessage?: string | null })
+            ?.moderationMessage;
           if (result?.moderationStatus === "REJECTED") {
-            const msg =
-              (result as { moderationMessage?: string | null })
-                ?.moderationMessage || t("rejectedModeration");
-            toast.error(msg);
+            setModerationError(msg || t("rejectedModeration"));
             return;
           }
           if (result?.moderationStatus === "PENDING") {
-            const msg =
-              (result as { moderationMessage?: string | null })
-                ?.moderationMessage || t("pendingModeration");
             setOpen(false);
             setTitle("");
             setContent("");
-            toast.info(msg);
+            setModerationError(null);
+            toast.info(msg || t("pendingModeration"));
             return;
           }
           if (result?.moderationStatus === "APPROVED") {
-            const msg =
-              (result as { moderationMessage?: string | null })
-                ?.moderationMessage || t("approvedModeration");
             setOpen(false);
             setTitle("");
             setContent("");
-            toast.success(msg);
+            setModerationError(null);
+            toast.success(msg || t("approvedModeration"));
             const foundCategory = categories.find(
               (c) => c.id === selectedCategoryId,
             );
@@ -106,7 +108,7 @@ export function CreateTalkDialog({
           }
         },
         onError: (error) => {
-          toast.error(
+          setModerationError(
             error instanceof Error ? error.message : t("genericError"),
           );
         },
@@ -127,11 +129,11 @@ export function CreateTalkDialog({
     return (
       <Button
         asChild
-        className="rounded-lg bg-[#0069D3] hover:bg-blue-600 text-white text-xs sm:text-sm font-semibold px-4 py-2 shadow-xs transition-colors"
+        className="h-10 rounded-none bg-[#0069D3] px-5 text-xs font-medium text-white shadow-none transition-colors hover:bg-[#0056b3] sm:text-sm"
       >
-        <Link href="/login?redirect=/forum">
-          <Plus className="mr-1.5 size-4" />
-          Create new talk
+        <Link href="/login?redirect=/forum" className="inline-flex items-center gap-2">
+          <Plus className="size-4 shrink-0" />
+          <span>{t("newTalk")}</span>
         </Link>
       </Button>
     );
@@ -144,24 +146,24 @@ export function CreateTalkDialog({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button className="rounded-lg bg-[#0069D3] hover:bg-blue-600 text-white text-xs sm:text-sm font-semibold px-4 py-2 shadow-xs transition-colors">
-          <Plus className="mr-1.5 size-4" />
-          Create new talk
+        <Button className="h-10 gap-2 rounded-none bg-[#0069D3] px-5 text-xs font-medium text-white shadow-none transition-colors hover:bg-[#0056b3] sm:text-sm">
+          <Plus className="size-4 shrink-0" />
+          <span>{t("newTalk")}</span>
         </Button>
       </DialogTrigger>
 
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
-          <DialogTitle>Tạo cuộc thảo luận mới</DialogTitle>
+          <DialogTitle>{t("createNewTalkTitle")}</DialogTitle>
           <DialogDescription>
-            Chia sẻ ý tưởng, đặt câu hỏi hoặc trao đổi cùng cộng đồng chuyên gia Frevia.
+            {t("createNewTalkDesc")}
           </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-4 py-2">
           {/* Category selection */}
           <div className="space-y-2">
-            <Label htmlFor="category-select">Chuyên mục thảo luận</Label>
+            <Label htmlFor="category-select">{t("discussionCategory")}</Label>
             <select
               id="category-select"
               value={selectedCategoryId}
@@ -176,29 +178,51 @@ export function CreateTalkDialog({
             </select>
           </div>
 
-          {/* Title */}
-          <div className="space-y-2">
-            <Label htmlFor="post-title">{t("postTitle")}</Label>
-            <Input
-              id="post-title"
-              placeholder={t("postTitlePlaceholder")}
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              maxLength={200}
-            />
-          </div>
+          <AiModerationScanBox
+            scanning={isSubmitting}
+            scanningLabel={t("aiModerationScanningBtn")}
+          >
+            <div className="space-y-4">
+              {/* Title */}
+              <div className="space-y-2">
+                <Label htmlFor="post-title">{t("postTitle")}</Label>
+                <Input
+                  id="post-title"
+                  placeholder={t("postTitlePlaceholder")}
+                  value={title}
+                  onChange={(e) => {
+                    setTitle(e.target.value);
+                    if (moderationError) setModerationError(null);
+                  }}
+                  maxLength={200}
+                  disabled={isSubmitting}
+                />
+              </div>
 
-          {/* Content */}
-          <div className="space-y-2">
-            <Label>{t("postContent")}</Label>
-            <RichTextEditor
-              value={content}
-              onChange={setContent}
-              placeholder={t("postContentPlaceholder")}
-              minHeight="180px"
-            />
-          </div>
+              {/* Content */}
+              <div className="space-y-2">
+                <Label>{t("postContent")}</Label>
+                <RichTextEditor
+                  value={content}
+                  onChange={(val) => {
+                    setContent(val);
+                    if (moderationError) setModerationError(null);
+                  }}
+                  placeholder={t("postContentPlaceholder")}
+                  minHeight="180px"
+                  disabled={isSubmitting}
+                />
+              </div>
+            </div>
+          </AiModerationScanBox>
         </div>
+
+        <AiModerationScanningBanner
+          scanning={isSubmitting}
+          title={t("aiModerationScanningTitle")}
+          description={t("aiModerationScanningDesc")}
+        />
+        <AiModerationInlineError message={moderationError} />
 
         <DialogFooter className="gap-2 sm:gap-0">
           <Button
@@ -216,7 +240,7 @@ export function CreateTalkDialog({
             {isSubmitting ? (
               <>
                 <Loader2 className="mr-2 size-4 animate-spin" />
-                {t("creating")}
+                {t("aiModerationScanningBtn")}
               </>
             ) : (
               t("createPost")

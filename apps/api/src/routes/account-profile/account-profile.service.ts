@@ -37,6 +37,7 @@ import {
   IdentityAiFramesInvalidException,
   IdentityAiFrontRequiredException,
   IdentityAiImageInvalidException,
+  IdentityAiRejectedException,
   IdentityAiLivenessRequiredException,
   IdentityAiSelfieRequiredException,
   IdentityAlreadyVerifiedException,
@@ -486,11 +487,42 @@ export class AccountProfileService {
     let status = aiVerified
       ? VerificationStatus.PENDING
       : VerificationStatus.REJECTED;
-    let reviewNotes = aiVerified
-      ? null
-      : typeof ai.rejection_reason === 'string' && ai.rejection_reason.trim()
+    const rawReason =
+      typeof ai.rejection_reason === 'string' && ai.rejection_reason.trim()
         ? ai.rejection_reason.trim()
-        : 'AI verification failed.';
+        : typeof ai.retake_reason === 'string' && ai.retake_reason.trim()
+          ? ai.retake_reason.trim()
+          : '';
+    let reviewNotes: string | null = aiVerified
+      ? null
+      : rawReason || 'AI verification failed.';
+    if (!aiVerified) {
+      const reason = rawReason.toLowerCase();
+      const score = ai.face_match?.match_score;
+      const isFaceMismatch =
+        ai.face_match?.status === 'NO_MATCH' ||
+        ai.face_match?.status === 'WEAK' ||
+        reason.includes('face mismatch') ||
+        reason.includes('face match too weak') ||
+        (typeof score === 'number' &&
+          score < 0.3 &&
+          !reason.includes('no face') &&
+          !reason.includes('multiple faces'));
+
+      if (ai.multiple_faces || reason.includes('multiple faces')) {
+        reviewNotes =
+          'Multiple faces detected. Please ensure only your face is in the frame and retake.';
+      } else if (ai.face?.face_count_id === 0) {
+        reviewNotes =
+          'No face detected on the ID card photo. Please upload a clearer photo of the front of your ID card.';
+      } else if (ai.face?.face_count_selfie === 0) {
+        reviewNotes =
+          'No face detected in the camera. Please position your face inside the oval frame and retake.';
+      } else if (isFaceMismatch) {
+        reviewNotes =
+          'Face does not match your ID card photo. Please click retake in good lighting.';
+      }
+    }
     let duplicateOfId: number | null = null;
 
     if (identityNumber) {
@@ -504,6 +536,10 @@ export class AccountProfileService {
         duplicateOfId = duplicate.id;
         reviewNotes = `This ID card (${identityNumber}) is already verified by another account.`;
       }
+    }
+
+    if (status === VerificationStatus.REJECTED) {
+      throw IdentityAiRejectedException(reviewNotes ?? 'AI verification failed.');
     }
 
     const fileUrl = await this.persistIdentityFile(userId, front);
