@@ -149,8 +149,14 @@ export function AiOpsContent() {
     );
   }
 
+  const hasActiveBulkReindex = (queue?.active_bulk_reindex ?? 0) > 0;
+
   const handleBulkReindex = async () => {
-    if (inFlightRef.current.has("reindex") || cooldowns["reindex"]) {
+    if (
+      hasActiveBulkReindex ||
+      inFlightRef.current.has("reindex") ||
+      cooldowns["reindex"]
+    ) {
       return;
     }
     inFlightRef.current.add("reindex");
@@ -165,8 +171,13 @@ export function AiOpsContent() {
       });
       await loadQueue();
       startCooldown("reindex", 10_000);
-    } catch {
-      toastError({ message: t("reindexFailed") });
+    } catch (err: unknown) {
+      const status = (err as { status?: number })?.status;
+      toastError({
+        message:
+          status === 409 ? t("bulkReindexAlreadyRunning") : t("reindexFailed"),
+      });
+      await loadQueue();
       startCooldown("reindex", 3_000);
     } finally {
       inFlightRef.current.delete("reindex");
@@ -190,10 +201,22 @@ export function AiOpsContent() {
     inFlightRef.current.add(lockKey);
     setPendingQueueActions((prev) => ({ ...prev, [lockKey]: true }));
     try {
-      await recommendationApiRequest.adminControlQueue(action);
-      toastSuccess({
-        message: t("queueActionSuccess", { action: actionLabelMap[action] }),
-      });
+      const res = await recommendationApiRequest.adminControlQueue(action);
+      const data = res.data ?? {};
+      if ((action === "pause" || action === "resume") && data.changed === false) {
+        // BR-10: Idempotent no-op when already in target state
+      } else if (action === "retry-failed" && Number(data.retried ?? 0) === 0) {
+        toastSuccess({ message: t("noFailedToRetry") });
+      } else if (
+        action === "cancel-pending" &&
+        Number(data.cancelled ?? 0) === 0
+      ) {
+        toastSuccess({ message: t("noPendingToCancel") });
+      } else {
+        toastSuccess({
+          message: t("queueActionSuccess", { action: actionLabelMap[action] }),
+        });
+      }
       await loadQueue();
       startCooldown(lockKey, 2_500);
     } catch {
@@ -429,7 +452,12 @@ export function AiOpsContent() {
               <Button
                 size="sm"
                 onClick={() => void handleBulkReindex()}
-                disabled={aiOffline || isReindexing || Boolean(cooldowns["reindex"])}
+                disabled={
+                  aiOffline ||
+                  hasActiveBulkReindex ||
+                  isReindexing ||
+                  Boolean(cooldowns["reindex"])
+                }
                 className="h-8 text-xs gap-1.5"
               >
                 {isReindexing ? (

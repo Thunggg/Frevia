@@ -42,6 +42,7 @@ export type AiFeatureFlagItem = {
 export type AiQueueOverview = {
   worker_alive: boolean;
   worker_paused: boolean;
+  active_bulk_reindex?: number;
   embeddings: { cv: number; jd: number; total: number };
   stats: {
     counts: Record<string, number>;

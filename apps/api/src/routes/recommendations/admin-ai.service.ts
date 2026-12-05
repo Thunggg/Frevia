@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ConflictException,
   ForbiddenException,
   Injectable,
   ServiceUnavailableException,
@@ -21,6 +22,8 @@ const ALLOWED_QUEUE_ACTIONS = new Set([
 
 @Injectable()
 export class AdminAiService {
+  private bulkReindexInFlight = false;
+
   constructor(
     private readonly ai: AiRecommendationService,
     private readonly indexService: RecommendationIndexService,
@@ -37,6 +40,12 @@ export class AdminAiService {
       return await fn();
     } catch (error) {
       if (error instanceof AiServiceError) {
+        if (error.statusCode === 409) {
+          throw new ConflictException({
+            code: 'BULK_REINDEX_ALREADY_RUNNING',
+            message: 'A bulk re-index batch is already in progress.',
+          });
+        }
         throw new ServiceUnavailableException({
           code: error.errorCode ?? 'AI_SERVICE_UNAVAILABLE',
           message:
@@ -47,10 +56,21 @@ export class AdminAiService {
     }
   }
 
-  // UC-51.01: Bulk Re-indexing & AI Queue
+  // UC-51.01: Bulk Re-indexing & AI Queue (BR-01: prevent concurrent bulk re-index)
   async triggerBulkReindex(roleName: string, version?: number) {
     this.assertAdmin(roleName);
-    return this.runAi(() => this.indexService.enqueueBulkReindex(version));
+    if (this.bulkReindexInFlight) {
+      throw new ConflictException({
+        code: 'BULK_REINDEX_ALREADY_RUNNING',
+        message: 'A bulk re-index batch is already in progress.',
+      });
+    }
+    this.bulkReindexInFlight = true;
+    try {
+      return await this.runAi(() => this.indexService.enqueueBulkReindex(version));
+    } finally {
+      this.bulkReindexInFlight = false;
+    }
   }
 
   async getQueueOverview(roleName: string, status?: string, limit = 50) {

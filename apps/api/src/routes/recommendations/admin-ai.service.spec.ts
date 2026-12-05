@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ConflictException,
   ForbiddenException,
   ServiceUnavailableException,
 } from '@nestjs/common';
@@ -79,6 +80,17 @@ describe('AdminAiService', () => {
 
     await expect(service.getQueueOverview('Admin')).rejects.toBeInstanceOf(
       ServiceUnavailableException,
+    );
+  });
+
+  it('maps 409 bulk reindex conflict to ConflictException (BR-01)', async () => {
+    const { service, indexService } = buildAdminService();
+    indexService.enqueueBulkReindex.mockRejectedValue(
+      new AiServiceError('BULK_REINDEX_ALREADY_RUNNING', 409),
+    );
+
+    await expect(service.triggerBulkReindex('Admin')).rejects.toBeInstanceOf(
+      ConflictException,
     );
   });
 });
