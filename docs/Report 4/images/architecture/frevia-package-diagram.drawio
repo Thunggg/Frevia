@@ -97,7 +97,7 @@
         <mxCell id="sDb" value="prisma client" style="shape=folder;tabWidth=24;tabHeight=7;tabPosition=left;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;verticalAlign=middle;spacingTop=5;fontSize=10;" vertex="1" parent="aShared">
           <mxGeometry x="334" y="66" width="72" height="40" as="geometry"/>
         </mxCell>
-        <mxCell id="aPrisma" value="&lt;b&gt;prisma/&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;schema.prisma (72 models)&lt;br&gt;migrations · seed&lt;/font&gt;" style="shape=folder;tabWidth=50;tabHeight=12;tabPosition=left;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;verticalAlign=middle;spacingTop=10;fontSize=12;" vertex="1" parent="api">
+        <mxCell id="aPrisma" value="&lt;b&gt;prisma/&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;schema.prisma (71 models)&lt;br&gt;migrations · seed&lt;/font&gt;" style="shape=folder;tabWidth=50;tabHeight=12;tabPosition=left;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;verticalAlign=middle;spacingTop=10;fontSize=12;" vertex="1" parent="api">
           <mxGeometry x="500" y="270" width="200" height="120" as="geometry"/>
         </mxCell>
 

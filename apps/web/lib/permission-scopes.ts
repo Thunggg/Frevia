@@ -1,3 +1,4 @@
+import { RoleName } from "@shared/types";
 import { isAdminPermissionPath } from "./admin-access";
 
 export type PermissionScope = "ALL" | "ADMIN";
@@ -88,13 +89,13 @@ export const FEATURE_GROUPS = {
   },
   ADMIN_DISPUTES: {
     key: "ADMIN_DISPUTES",
-    code: "DISPUTES (ADMIN)",
-    titleVi: "Phán quyết tranh chấp",
-    titleEn: "Disputes Arbitration (Admin)",
+    code: "DISPUTES (EXPERT)",
+    titleVi: "Phán quyết tranh chấp (Expert)",
+    titleEn: "Disputes Arbitration (Expert Only)",
     descriptionVi:
-      "Xem chi tiết tranh chấp hợp đồng, đưa ra phán quyết và tất toán ký quỹ",
+      "Chỉ dành cho Expert: xem chi tiết tranh chấp hợp đồng, đưa ra phán quyết và tất toán ký quỹ",
     descriptionEn:
-      "Review contract disputes, issue binding decisions, and settle escrow",
+      "Expert only: review escalated contract disputes, issue binding rulings, and settle escrow",
     scope: "ADMIN",
     order: 50,
   },
@@ -170,13 +171,45 @@ export const FEATURE_GROUPS = {
 } satisfies Record<string, FeatureGroupDefinition>;
 
 /**
- * Kiểm tra một permission từ API có thuộc danh mục quyền Admin Portal gán động hay không.
+ * Các endpoint phân xử tranh chấp chỉ dành riêng cho vai trò Expert (Admin không được phép gán/gọi).
  */
-export function isAssignableAdminPermission(permission: {
-  path: string;
-  method?: string;
-}): boolean {
-  return isAdminPermissionPath(permission.path, permission.method);
+export function isExpertOnlyDisputePermission(path: string): boolean {
+  const clean = (path.trim().split("?")[0] || "").replace(/\/+$/, "");
+  const normalized = clean.startsWith("/api")
+    ? clean
+    : clean.startsWith("/")
+      ? `/api${clean}`
+      : `/api/${clean}`;
+  return (
+    normalized === "/api/expert/disputes" ||
+    normalized.startsWith("/api/expert/disputes/")
+  );
+}
+
+/**
+ * Kiểm tra một permission từ API có thuộc danh mục quyền Admin Portal gán động hay không.
+ * Quyền phân xử tranh chấp (/api/expert/disputes) chỉ cho phép gán cho vai trò EXPERT.
+ */
+export function isAssignableAdminPermission(
+  permission: {
+    path: string;
+    method?: string;
+  },
+  targetRoleName?: string,
+): boolean {
+  if (!isAdminPermissionPath(permission.path, permission.method)) {
+    return false;
+  }
+
+  if (
+    targetRoleName !== undefined &&
+    targetRoleName.trim().toUpperCase() !== RoleName.EXPERT &&
+    isExpertOnlyDisputePermission(permission.path)
+  ) {
+    return false;
+  }
+
+  return true;
 }
 
 /**

@@ -20,21 +20,27 @@ export type HeaderProps = {
 type NavLinkKey =
   | "findWork"
   | "forum"
-  | "policy";
+  | "policy"
+  | "userAgreement";
 
-type NavLink = {
+export type NavLink = {
   href: string;
   labelKey: NavLinkKey;
   exact?: boolean;
 };
 
+export const legalNavLinks: NavLink[] = [
+  { href: "/privacy-policy", labelKey: "policy" },
+  { href: "/user-agreement", labelKey: "userAgreement" },
+];
+
 const guestLinks: NavLink[] = [
   { href: "/job", labelKey: "findWork" },
   { href: "/forum", labelKey: "forum" },
-  { href: "/privacy-policy", labelKey: "policy" },
+  ...legalNavLinks,
 ];
 
-function isNavLinkActive(link: NavLink, pathname: string) {
+export function isNavLinkActive(link: NavLink, pathname: string) {
   if (link.exact) return pathname === link.href;
   return pathname === link.href || pathname.startsWith(`${link.href}/`);
 }

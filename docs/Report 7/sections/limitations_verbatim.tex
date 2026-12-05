@@ -44,29 +44,29 @@ Each limitation below details the concrete operational boundary, its resolution 
 \begin{itemize}[leftmargin=0.5cm, label=--]
 \item \textbf{Problem Statement:} AI integration is scoped strictly to four advisory workflows: CV skill extraction, identity document OCR/liveness verification, community forum moderation scoring, and explainable job--freelancer recommendation ranking. Autonomous AI hiring, automated contract formation, and autonomous dispute adjudication are excluded.
 \item \textbf{Current Status:} Solved by Architectural Design (Human-in-the-Loop Governance).
-\item \textbf{Resolution / Mitigation Method:} Keeping AI in an advisory role is a deliberate design decision to prevent algorithmic bias, hallucination, and legal liability. All legally binding decisions (hiring candidates, verifying identity badges, banning accounts, and settling financial disputes) strictly require explicit human authorization (Client or Administrator).
+\item \textbf{Resolution / Mitigation Method:} Keeping AI in an advisory role is a deliberate design decision to prevent algorithmic bias, hallucination, and legal liability. All legally binding decisions (hiring candidates, verifying identity badges, banning accounts, and settling financial disputes) strictly require explicit human authorization \revtext{(Client, Expert, or Administrator)}.
 \end{itemize}
 
 \Needspace{6\baselineskip}
-\item[LI-06] \textbf{External AI Service Availability and Fault Tolerance}
+\item[LI-06] \textbf{\revtext{Internal AI Microservice Availability and Resource Tolerance}}
 \begin{itemize}[leftmargin=0.5cm, label=--]
-\item \textbf{Problem Statement:} AI functions rely on external cloud AI APIs over HTTP. Network latency, rate limits, or external provider downtime can disrupt automated parsing, document verification, or forum scanning.
+\item \textbf{Problem Statement:} \revtext{AI functions rely on containerized internal FastAPI microservices (\texttt{id-verification}, \texttt{cv-matching} backed by Ollama, and \texttt{ai-moderation}) invoked over internal HTTP within the Frevia deployment stack. Container downtime, request timeouts, or local CPU/GPU resource contention during model inference can delay or disrupt automated CV parsing, document verification, or forum moderation.}
 \item \textbf{Current Status:} Solved and Mitigated.
-\item \textbf{Resolution / Mitigation Method:} The backend implements fault-tolerant exception handling, timeouts, and fallback queues. When an external AI service is unreachable, requests fail gracefully with descriptive error codes rather than corrupted states. For identity verification and forum moderation, an Administrator fallback workflow allows manual inspection and approval directly from admin dashboards.
+\item \textbf{Resolution / Mitigation Method:} \revtext{The backend implements fault-tolerant exception handling and request timeouts. When \texttt{cv-matching} or \texttt{id-verification} is unreachable, requests fail gracefully with descriptive error codes rather than corrupted states, and for identity verification an Administrator fallback workflow allows manual inspection and approval of uploaded documents from the admin KYC dashboard. For \texttt{ai-moderation}, \texttt{AIModerationService} intentionally applies a fail-open \texttt{APPROVED} fallback (tagged \texttt{SERVICE\_UNAVAILABLE}) so community posting is not blocked, while users can still report content and Administrators retain post-hoc moderation queue and soft-delete/restore controls.}
 \end{itemize}
 
 \Needspace{6\baselineskip}
-\item[LI-07] \textbf{Identity Verification Document Scope (CCCD Focus with Foreign ID Benchmark Support)}
+\item[LI-07] \textbf{Identity Verification Document Scope \revtext{(CCCD Focus with Foreign ID Benchmark Support)}}
 \begin{itemize}[leftmargin=0.5cm, label=--]
-\item \textbf{Problem Statement:} The production identity verification OCR and QR pipeline is tuned primarily to Vietnamese National Identity Cards ({\fontencoding{T5}\selectfont Căn cước công dân} -- CCCD) to serve Frevia's core Vietnamese market. While the tamper-detection and facial verification pipeline has also been tested against international multi-language ID templates using the public FantasyID dataset~[14], foreign passports, driver's licenses, and unfamiliar national ID layouts that lack a Vietnamese QR payload or a 9--12 digit document number format may return empty parsed OCR number fields.
+\item \textbf{Problem Statement:} \revtext{The production identity verification OCR and QR pipeline is tuned primarily to Vietnamese National Identity Cards ({\fontencoding{T5}\selectfont Căn cước công dân} -- CCCD) to serve Frevia's core Vietnamese market. While the tamper-detection and facial verification pipeline has also been tested against international multi-language ID templates using the public FantasyID dataset~[14], foreign passports, driver's licenses, and unfamiliar national ID layouts that lack a Vietnamese QR payload or a 9--12 digit document number format may return empty parsed OCR number fields.}
 \item \textbf{Current Status:} Partially Mitigated.
-\item \textbf{Resolution / Mitigation Method:} With default non-mandatory QR settings (\texttt{AI\_QR\_REQUIRE=false}), foreign or non-CCCD documents that satisfy facial matching, liveness, and tamper checks still enter the Administrator \texttt{PENDING} queue for manual review even when regex OCR document-number extraction returns empty, and users also have a manual upload path. Administrators inspect front and back scans alongside AI biometric/tamper results before approving or rejecting credentials.
+\item \textbf{Resolution / Mitigation Method:} \revtext{With default non-mandatory QR settings (\texttt{AI\_QR\_REQUIRE=false}), foreign or non-CCCD documents that satisfy facial matching, liveness, and tamper checks still enter the Administrator \texttt{PENDING} queue for manual review even when regex OCR document-number extraction returns empty, and users also have a manual upload path. Administrators inspect front and back scans alongside AI biometric/tamper results before approving or rejecting credentials.}
 \end{itemize}
 
 \Needspace{6\baselineskip}
-\item[LI-08] \textbf{Administrative Arbitration vs. Statutory Legal Proceedings}
+\item[LI-08] \textbf{\revtext{Platform Arbitration vs. Statutory Legal Proceedings}}
 \begin{itemize}[leftmargin=0.5cm, label=--]
-\item \textbf{Problem Statement:} Platform dispute arbitration is an administrative contractual resolution conducted by system administrators, not an official court of law or statutory arbitration panel. The platform cannot execute wage garnishments or legal chargeback litigation.
+\item \textbf{Problem Statement:} \revtext{Platform dispute arbitration is a contractual resolution conducted by domain expert arbitrators, not an official court of law or statutory arbitration panel.} The platform cannot execute wage garnishments or legal chargeback litigation.
 \item \textbf{Current Status:} Addressed by Terms of Service and Exportable Evidence.
 \item \textbf{Resolution / Mitigation Method:} Users agree in the Terms of Service to abide by platform escrow distribution decisions. Furthermore, every dispute generates an immutable, exportable audit trail (including contract terms, milestone submissions, timestamped communications, and filed evidence) that either party can legally submit to civil courts or external arbitration authorities.
 \end{itemize}

@@ -45,7 +45,7 @@ type CreatePostDialogProps = {
 };
 
 const brandButtonClass =
-  "h-11 gap-1.5 bg-[#0069D3] text-white hover:bg-blue-600 dark:bg-[#0069D3] dark:text-white dark:hover:bg-blue-500";
+  "h-11 gap-2 rounded-none bg-[#0069D3] px-5 text-white hover:bg-[#0056b3] dark:bg-[#0069D3] dark:text-white dark:hover:bg-[#0056b3]";
 
 export function CreatePostDialog({
   categoryId,

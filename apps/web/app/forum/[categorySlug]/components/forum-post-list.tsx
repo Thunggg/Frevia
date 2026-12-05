@@ -164,7 +164,7 @@ export function ForumPostList({
               placeholder={t("searchPlaceholder")}
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              className="h-11 rounded-lg border-border bg-transparent pl-9 pr-9 text-sm focus:border-[#0069D3]/50 focus:ring-1 focus:ring-[#0069D3]/20"
+              className="h-11 rounded-none border-[var(--lp-ring)] bg-[var(--lp-bg)] pl-9 pr-9 text-sm focus:border-[var(--lp-accent)] focus:ring-0"
             />
             {searchInput ? (
               <button
@@ -184,15 +184,15 @@ export function ForumPostList({
             <Button
               variant={isMyPosts ? "default" : "outline"}
               size="sm"
-              className={`h-11 w-28 gap-1.5 text-sm ${
+              className={`h-11 gap-2 rounded-none px-4 text-sm ${
                 isMyPosts
-                  ? "bg-[#0069D3] text-white hover:bg-blue-600"
-                  : "border-border text-foreground/60 hover:border-[#0069D3]/40 hover:text-foreground"
+                  ? "bg-[#0069D3] text-white hover:bg-[#0056b3]"
+                  : "border-[var(--lp-ring)] text-[var(--lp-fg-sub)] hover:border-[var(--lp-accent)] hover:text-[var(--lp-fg)]"
               }`}
               onClick={toggleMyPosts}
               aria-pressed={isMyPosts}
             >
-              <User className="size-4" />
+              <User className="size-4 shrink-0" />
               {t("myPosts")}
             </Button>
           ) : null}
@@ -203,7 +203,7 @@ export function ForumPostList({
             currentUserId={currentUserId}
           />
           <Select value={String(limit)} onValueChange={handleLimitChange}>
-            <SelectTrigger className="h-11 w-[120px] rounded-lg border-border bg-transparent text-sm text-foreground/60">
+            <SelectTrigger className="h-11 w-[120px] rounded-none border-[var(--lp-ring)] bg-[var(--lp-bg)] font-mono text-xs text-[var(--lp-fg-sub)]">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -256,32 +256,34 @@ export function ForumPostList({
       <div className="grid gap-8 lg:grid-cols-12">
         {/* Trending sidebar */}
         <aside className="order-2 lg:order-1 lg:col-span-4">
-          <div className="space-y-4 rounded-xl border border-border p-5 sm:p-6">
-            <h2 className="text-base font-semibold text-foreground">
-              {t("trendingIn", { category: categoryName })}
-            </h2>
+          <div className="border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)]">
+            <div className="border-b border-[var(--lp-ring)] px-5 py-4">
+              <h2 className="mono-label text-[var(--lp-accent)]">
+                {t("trendingIn", { category: categoryName })}
+              </h2>
+            </div>
             {topPosts.length === 0 ? (
-              <p className="text-sm text-muted-foreground/60">
+              <p className="px-5 py-4 text-xs text-[var(--lp-fg-muted)]">
                 {t("noTrendingPosts")}
               </p>
             ) : (
-              <ul className="space-y-1">
+              <ul className="divide-y divide-[var(--lp-ring)]">
                 {topPosts.map((post, index) => (
                   <li key={post.id}>
                     <Link
                       href={`/forum/${buildSlugId(categorySlug, post.categoryId ?? categoryId)}/${buildSlugId(post.slug, post.id)}`}
-                      className="group flex items-start gap-3 rounded-lg px-1 py-2 transition-colors hover:bg-[#0069D3]/5 dark:hover:bg-white/[0.02]"
+                      className="group flex items-start gap-3 px-5 py-3.5 transition-colors hover:bg-[var(--lp-surface)]"
                     >
-                      <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[#0069D3]/10 text-[11px] font-semibold text-[#0069D3]">
-                        {index + 1}
+                      <span className="mt-0.5 w-5 shrink-0 font-mono text-[11px] tabular-nums text-[var(--lp-fg-muted)]">
+                        {String(index + 1).padStart(2, "0")}
                       </span>
                       <div className="min-w-0 flex-1 space-y-1.5">
-                        <p className="line-clamp-2 text-sm font-medium leading-snug text-foreground/80 transition-colors group-hover:text-[#0069D3]">
+                        <p className="line-clamp-2 text-xs font-medium leading-snug text-[var(--lp-fg)] transition-colors group-hover:text-[var(--lp-accent)]">
                           {post.title}
                         </p>
-                        <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground/50">
+                        <div className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] tabular-nums text-[var(--lp-fg-muted)]">
                           <span className="inline-flex items-center gap-1">
-                            <Heart className="size-3 text-[#0069D3]/60" />
+                            <Heart className="size-3 text-[var(--lp-accent)]" />
                             {post.likeCount}
                           </span>
                           <span className="inline-flex items-center gap-1">
@@ -322,18 +324,18 @@ export function ForumPostList({
             }`}
           >
             {posts.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-border/60 px-6 py-16 text-center">
-                <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-[#0069D3]/10 text-[#0069D3]">
-                  <Inbox className="size-7" strokeWidth={1.5} />
+              <div className="border border-dashed border-[var(--lp-ring)] bg-[var(--lp-surface)] px-6 py-16 text-center">
+                <div className="mx-auto mb-4 flex size-12 items-center justify-center border border-[var(--lp-ring)] bg-[var(--lp-bg)] text-[var(--lp-fg-muted)]">
+                  <Inbox className="size-5" strokeWidth={1.5} />
                 </div>
-                <p className="text-lg font-medium text-foreground">
+                <p className="text-base font-medium text-[var(--lp-fg)]">
                   {isMyPosts
                     ? t("noPostsHere")
                     : currentSearch
                       ? t("noPostsFound")
                       : t("noPostsYet")}
                 </p>
-                <p className="mx-auto mt-2 max-w-sm text-sm text-muted-foreground/60">
+                <p className="mx-auto mt-1.5 max-w-sm text-xs text-[var(--lp-fg-muted)]">
                   {isMyPosts
                     ? t("createToStart")
                     : currentSearch
@@ -343,7 +345,7 @@ export function ForumPostList({
                 {hasActiveFilters ? (
                   <Button
                     size="sm"
-                    className="mt-6 h-9 bg-[#0069D3] text-sm text-white hover:bg-blue-600 dark:hover:bg-blue-500"
+                    className="mt-6 h-9 rounded-none bg-[var(--lp-accent)] font-mono text-xs uppercase tracking-[0.06em] text-white hover:bg-[var(--lp-hero-cta-hover)]"
                     onClick={clearAllFilters}
                   >
                     {t("clearFilters")}
@@ -351,23 +353,24 @@ export function ForumPostList({
                 ) : null}
               </div>
             ) : (
-              <div className="divide-y divide-border border-y border-border">
+              <div className="divide-y divide-[var(--lp-ring)] border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)]">
                 {posts.map((post) => (
                   <div
                     key={post.id}
-                    className="flex items-center justify-between gap-4 py-4 sm:py-5 px-2 transition-colors hover:bg-black/[0.01] dark:hover:bg-white/[0.01]"
+                    className="group flex items-center justify-between gap-4 px-5 py-5 transition-colors hover:bg-[var(--lp-bg)] hover:outline-1 hover:-outline-offset-1 hover:outline-[var(--lp-accent)] sm:px-6"
                   >
                     {/* Left: Author Avatar + Title + Meta */}
-                    <div className="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
-                      <Avatar className="size-10 shrink-0 ring-1 ring-border/80">
+                    <div className="flex min-w-0 flex-1 items-start gap-4 sm:items-center">
+                      <Avatar className="size-10 shrink-0 rounded-none border border-[var(--lp-ring)]">
                         <AvatarImage
                           src={post.user?.profile?.avatarUrl ?? undefined}
                           alt={
                             post.user?.profile?.displayName ??
                             t("userFallback", { id: post.userId })
                           }
+                          className="rounded-none object-cover"
                         />
-                        <AvatarFallback className="text-xs font-semibold bg-zinc-100 dark:bg-zinc-800">
+                        <AvatarFallback className="rounded-none bg-[var(--lp-surface)] font-mono text-xs font-semibold text-[var(--lp-fg)]">
                           {post.user?.profile?.displayName
                             ?.charAt(0)
                             ?.toUpperCase() ?? "?"}
@@ -375,30 +378,31 @@ export function ForumPostList({
                       </Avatar>
 
                       <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-2">
-                          <span className="size-2 shrink-0 rounded-full bg-[#0069D3]" />
+                        <div className="flex items-center gap-2.5">
+                          <span className="size-1.5 shrink-0 rounded-full bg-[var(--lp-accent)]" />
                           <Link
                             href={`/forum/${buildSlugId(categorySlug, categoryId)}/${buildSlugId(post.slug, post.id)}`}
-                            className="font-bold text-sm sm:text-base text-zinc-900 transition-colors hover:text-[#0069D3] line-clamp-1 dark:text-zinc-100"
+                            className="line-clamp-1 text-sm font-medium tracking-[-0.015em] text-[var(--lp-fg)] transition-colors group-hover:text-[var(--lp-accent)] sm:text-base"
                           >
                             {post.title}
                           </Link>
                         </div>
 
-                        <div className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-zinc-500 dark:text-zinc-400">
-                          <span className="font-medium text-zinc-700 dark:text-zinc-300">
+                        <div className="mt-1.5 flex flex-wrap items-center gap-x-3 text-xs text-[var(--lp-fg-muted)]">
+                          <span className="font-medium text-[var(--lp-fg-sub)]">
                             {post.user?.profile?.displayName ??
                               t("userFallback", { id: post.userId })}
                           </span>
-                          <span>
+                          <span className="font-mono text-[11px] uppercase tracking-[0.04em]">
                             {format.dateTime(new Date(post.createdAt), {
                               month: "short",
                               day: "numeric",
                               year: "numeric",
                             })}
                           </span>
-                          <span>{post.commentCount} replies</span>
-                          <span className="text-zinc-400">Mute</span>
+                          <span className="font-mono text-[11px] tabular-nums uppercase tracking-[0.04em]">
+                            {t("repliesCount", { count: post.commentCount })}
+                          </span>
                         </div>
                       </div>
                     </div>
@@ -406,21 +410,14 @@ export function ForumPostList({
                     {/* Right: Repliers / interactions */}
                     <div className="shrink-0 pl-2">
                       {post.commentCount > 0 ? (
-                        <div className="flex -space-x-2 overflow-hidden">
-                          {Array.from({
-                            length: Math.min(3, post.commentCount),
-                          }).map((_, i) => (
-                            <div
-                              key={i}
-                              className="inline-flex size-6 sm:size-7 items-center justify-center rounded-full bg-blue-100 text-[10px] font-bold text-blue-700 ring-2 ring-white dark:bg-zinc-800 dark:text-blue-400 dark:ring-zinc-950"
-                            >
-                              💬
-                            </div>
-                          ))}
-                        </div>
+                        <span className="v-chip v-chip--active">
+                          <span className="v-chip__dot" />
+                          {t("repliesCount", { count: post.commentCount })}
+                        </span>
                       ) : (
-                        <span className="text-[11px] text-zinc-400 hidden sm:inline">
-                          0 comments
+                        <span className="v-chip hidden sm:inline-flex">
+                          <span className="v-chip__dot" />
+                          {t("zeroComments")}
                         </span>
                       )}
                     </div>

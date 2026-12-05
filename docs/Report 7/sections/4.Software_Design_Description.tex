@@ -8,7 +8,7 @@
 
 \subsection{System Architecture}
 
-The Frevia system follows an N-layer architecture, separating the client applications, presentation layer, business logic layer, data access layer, shared library layer, and external integration systems (Figure~\ref{fig:arch:overall}). The system also natively integrates with PostgreSQL, Cloudinary, Stripe, Google OAuth 2.0, Nodemailer, Infisical, and local Python FastAPI AI microservices backed by Ollama LLM.
+The Frevia system follows an N-layer architecture, separating the client applications, presentation layer, business logic layer, data access layer, shared library layer, \revtext{internal AI microservices}, and external integration systems (\revtext{Figure~\ref{fig:arch:overall}}). The system also natively integrates with PostgreSQL, Cloudinary, Stripe, Google OAuth 2.0, Nodemailer, Infisical, and local Python FastAPI AI microservices backed by Ollama LLM.
 
 \kfig{0.95\textwidth}{images/architecture/frevia-overall-architecture}{System Architecture Diagram}{fig:arch:overall}
 
@@ -34,13 +34,13 @@ The Presentation Layer is implemented within the NestJS 11 Web Server Applicatio
 \end{itemize}
 
 \subsubsection*{Business Logic Layer}
-The Business Logic Layer represents the core of the Frevia platform, encapsulating business rules, ownership verifications, and deterministic domain state machines across 33 route modules:
+The Business Logic Layer represents the core of the Frevia platform, encapsulating business rules, ownership verifications, and deterministic domain state machines across \revtext{\textbf{33 backend API route modules} (\texttt{apps/api/src/routes/}), organized conceptually into seven logical domain areas (and grouped into nine subsystems alongside the AI microservices in Table~\ref{tab:sdd_module_overview})}:
 \begin{itemize}[leftmargin=*]
     \item \textbf{Authentication and Access Control Module:} Manages user registration, OTP verification, credential login, Google OAuth federated sign-in, token refresh, device sessions, roles, and granular permissions.
     \item \textbf{User and Profile Management Module:} Handles administrator user accounts, account profiles, freelancer professional portfolios, CV uploads, and expert consultation profiles.
     \item \textbf{Job and Proposal Management Module:} Governs client job postings, faceted job browsing, bookmarking, freelancer proposal submissions, and proposal acceptance/rejection workflows.
     \item \textbf{Contract and Milestone Module:} Enforces contract lifecycle transitions (awaiting payment, pending signature, active, completion, cancellation, rejection) and sequential milestone workflows.
-    \item \textbf{Payment and Escrow Module:} Integrates Stripe Checkout and off-session saved cards for contract hold deposits and milestone escrow funding, platform fee collections (3\% client / 5\% freelancer), and automated Stripe Connect payouts to freelancer bank accounts.
+    \item \textbf{Payment and Escrow Module:} Integrates Stripe Checkout and off-session saved cards for contract hold deposits and milestone escrow funding, \revtext{platform fee collections (3\% client / 5\% freelancer)}, and automated Stripe Connect payouts to freelancer bank accounts.
     \item \textbf{Communication and Community Module:} Facilitates real-time direct messaging, multi-category discussion forums, post interactions, and automated user notification feeds.
     \item \textbf{Dispute Arbitration Module:} Provides formal 2-tier milestone dispute filing, locked evidence attachment, counterparty response, expert escalation, and binding arbitration split rulings.
 \end{itemize}
@@ -61,20 +61,25 @@ The Shared Library Layer provides shared definitions and cross-cutting utilities
 
 \subsubsection*{Data Storage}
 \begin{itemize}[leftmargin=*]
-    \item \textbf{PostgreSQL Database:} Stores all persistent platform data across 71 relational domain models and 43 enumerations, maintaining relational integrity with foreign keys, compound indexes, and audit timestamps.
+    \item \textbf{PostgreSQL Database:} Stores all persistent platform data across \revtext{71 relational domain models} and 43 enumerations, maintaining relational integrity with foreign keys, compound indexes, and audit timestamps.
     \item \textbf{Cloudinary Object Storage:} Dedicated cloud repository storing binary multimedia files, including user profile avatars, citizen identity document photographs (CCCD), candidate resumes, and contract deliverable archives.
 \end{itemize}
 
-\subsubsection*{External Systems and Internal AI Services}
+\subsubsection*{\revtext{Internal Services (AI Microservices)}}
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Google OAuth 2.0:} Facilitates federated single sign-on. The frontend retrieves a Google authorization credential, which the backend verifies to establish an authenticated Frevia session.
-    \item \textbf{Stripe:} Processes online financial transactions, managing escrow funding via Stripe Checkout, platform fee collection, dispute deposits, and automated freelancer payouts via Stripe Connect. Status updates are synchronized securely via cryptographic webhooks.
-    \item \textbf{Internal AI Microservices (FastAPI \& Python):}
+    \item \textbf{\revtext{Internal AI Microservices (FastAPI \& Python, inside \texttt{Frevia System}):}} \revtext{Deployed as containerized internal services within the Frevia deployment stack, communicating with the NestJS backend over internal server-to-server HTTP calls:}
     \begin{itemize}[leftmargin=*]
         \item \textit{eKYC ID Verification (\texttt{id-verification}, port 8001):} Employs RapidOCR for card text extraction, UltraFace and ArcFace (ONNX Runtime) for facial detection and biometric embeddings, and MediaPipe for liveness detection to detect fraudulent identity documents.
         \item \textit{Section-Aware CV and Job Matching (\texttt{cv-matching}, port 8000):} BGE-M3 embeddings, ChromaDB vector indexing, and local Ollama LLM inference to parse candidate CVs and compute semantic candidate-to-job matching scores.
-        \item \textit{AI Content Moderation (\texttt{ai-moderation}, optional external service on port 8002):} Scores forum posts and comments when \texttt{AI\_\allowbreak{}MODERATION\_\allowbreak{}URL} is set, falling back to \texttt{APPROVED} when unavailable.
+        \item \textit{AI Content Moderation (\texttt{ai-moderation}, port 8002):} \revtext{FastAPI moderation service invoked when \texttt{AI\_\allowbreak{}MODERATION\_\allowbreak{}URL} is set to score forum posts and comments, falling back to \texttt{APPROVED} when unavailable.}
     \end{itemize}
+\end{itemize}
+
+\subsubsection*{\revtext{External Systems}}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Google OAuth 2.0:} Facilitates federated single sign-on. The frontend retrieves a Google authorization credential, which the backend verifies to establish an authenticated Frevia session.
+    \item \textbf{Stripe:} Processes online financial transactions, managing escrow funding via Stripe Checkout, platform fee collection, dispute deposits, and automated freelancer payouts via Stripe Connect. Status updates are synchronized securely via cryptographic webhooks.
+    \item \textbf{\revtext{Cloudinary:}} \revtext{Provides cloud object storage and CDN delivery for avatars, portfolios, job/dispute attachments, and KYC documents via signed URLs.}
     \item \textbf{SMTP Mail Service (Nodemailer):} Delivers transactional notifications, one-time passwords (OTP), and contract status alerts.
     \item \textbf{Infisical:} Secure secrets manager that injects environment variables and credentials into application containers at startup.
 \end{itemize}
@@ -85,7 +90,7 @@ A typical user request originates on a Next.js Page or Screen, triggers a TanSta
 \subsection{Package Diagram}
 \label{subsec:package-diagram}
 
-The Frevia repository is organized as a high-cohesion monorepo managed with \textbf{pnpm workspaces} and \textbf{Turborepo} (Figure~\ref{fig:arch:packages}). This structure cleanly separates the presentation tier (\texttt{apps/web}), the application tier (\texttt{apps/api}), the shared workspace packages (\texttt{packages/*}), and the independent AI microservices (\texttt{ai-services/}).
+The Frevia repository is organized as a high-cohesion monorepo managed with \textbf{pnpm workspaces} and \textbf{Turborepo} (\revtext{Figure~\ref{fig:arch:packages}}). This structure cleanly separates the presentation tier (\texttt{apps/web}), the application tier (\texttt{apps/api}), the shared workspace packages (\texttt{packages/*}), and the independent AI microservices (\texttt{ai-services/}).
 
 \kfig{0.95\textwidth}{images/architecture/frevia-package-diagram}{Package diagram}{fig:arch:packages}
 
@@ -95,7 +100,7 @@ The monorepo enforces four key architectural rules illustrated in Figure~\ref{fi
     \item \textbf{Strict Downward Dependencies:} Applications (\texttt{apps/web} and \texttt{apps/api}) depend on shared packages (\texttt{packages/*}); a shared package never imports code or types from an application.
     \item \textbf{Module Isolation:} Domain route modules inside \texttt{apps/api/src/routes/} are strictly decoupled and never import controllers, services, or repositories from sibling modules. Cross-module data flows exclusively through database relationships at the Prisma ORM schema level.
     \item \textbf{Universal Configuration:} Common configurations for linting (\texttt{@repo/eslint-config}) and TypeScript compilation (\texttt{@repo/typescript-config}) are inherited by all workspaces to guarantee uniform code quality.
-    \item \textbf{Independent AI Service Boundaries:} Containerized Python-based AI microservices (\texttt{id-\allowbreak{}verification} and \texttt{cv-\allowbreak{}matching} backed by Ollama) reside in \texttt{ai-services/}, alongside an optional external \texttt{ai-\allowbreak{}moderation} endpoint, and communicate with the backend via standard HTTP REST calls, maintaining complete independence from the TypeScript pnpm workspaces.
+    \item \textbf{Independent AI Service Boundaries:} Containerized Python-based AI microservices (\texttt{id-\allowbreak{}verification}, \texttt{cv-\allowbreak{}matching} backed by Ollama\revtext{, and \texttt{ai-\allowbreak{}moderation}}) \revtext{operate as internal AI services} and communicate with the backend via standard HTTP REST calls, maintaining complete independence from the TypeScript pnpm workspaces.
 \end{enumerate}
 
 \subsubsection*{Package Descriptions}
@@ -166,7 +171,7 @@ Tables~\ref{tab:pkg:frontend}, \ref{tab:pkg:backend}, \ref{tab:pkg:shared}, and 
 26 & \texttt{src/shared/}\newline\texttt{interceptors} & Zod response serialization and transformation interceptor. \\ \hline
 27 & \texttt{src/shared/}\newline\texttt{services} & Cross-cutting infrastructure services including Cloudinary media storage, Nodemailer email dispatch, and AI moderation client. \\ \hline
 28 & \texttt{src/shared/}\newline\texttt{repositories} & Base repository definitions and database query execution helpers. \\ \hline
-29 & \texttt{prisma} & Prisma 7 ORM persistence configuration, \texttt{schema.prisma} (71 models, 43 enums), database migrations, and seed scripts. \\ \hline
+29 & \texttt{prisma} & Prisma 7 ORM persistence configuration, \texttt{schema.prisma} (\revtext{71 models}, 43 enums), database migrations, and seed scripts. \\ \hline
 \end{longtable}
 }
 
@@ -206,7 +211,7 @@ Tables~\ref{tab:pkg:frontend}, \ref{tab:pkg:backend}, \ref{tab:pkg:shared}, and 
 01 & \texttt{id-verification} & FastAPI microservice (port 8001) performing Vietnamese citizen identity card (CCCD) OCR via RapidOCR, facial detection and biometric embedding via UltraFace and ArcFace (ONNX Runtime), and anti-spoofing liveness verification via MediaPipe. \\ \hline
 02 & \texttt{cv-matching} & FastAPI microservice (port 8000) performing section-aware candidate CV parsing, dense semantic vector embedding with BGE-M3, ChromaDB vector indexing, and candidate-job matching supported by Ollama LLM. \\ \hline
 03 & \texttt{ollama} & Containerized local Large Language Model runtime (port 11434) running instruction-tuned models (e.g., Qwen) for structured CV extraction and semantic matching. \\ \hline
-04 & \texttt{ai-moderation} & Optional external FastAPI microservice (default external port 8002 via \texttt{AI\_MODERATION\_URL}) providing automated toxic content classification and moderation scoring with fail-open \texttt{APPROVED} fallback in \texttt{AIModerationService}. \\ \hline
+04 & \texttt{ai-moderation} & \revtext{Configurable internal/host-mounted} FastAPI microservice (port 8002 via \texttt{AI\_MODERATION\_URL}) providing automated toxic content classification and moderation scoring with fail-open \texttt{APPROVED} fallback in \texttt{AIModerationService}. \\ \hline
 \end{longtable}
 }
 
@@ -215,7 +220,7 @@ Tables~\ref{tab:pkg:frontend}, \ref{tab:pkg:backend}, \ref{tab:pkg:shared}, and 
 
 Frevia persists every domain object in a single PostgreSQL database whose schema is
 declared with Prisma 7 in \texttt{apps/api/prisma/schema.prisma}. The schema contains
-71 models together with 43 enumerations, every table has a surrogate integer primary
+\revtext{71 models} together with 43 enumerations, every table has a surrogate integer primary
 key generated by the database (nine membership tables use a composite key instead), and
 deletion is either restricted by a foreign-key rule (identity and money-related rows are
 never removed) or implemented as a soft delete through a \texttt{deletedAt} column
@@ -234,7 +239,7 @@ from the row that holds the foreign key to the row it references.
 
 \subsection{Table Relationships}
 
-The 71 tables are grouped into nine families; inside a family the relationships are
+The \revtext{71 tables} are grouped into nine families; inside a family the relationships are
 one-to-many, and membership tables carry the many-to-many links:
 
 \begin{itemize}[leftmargin=*]\sloppy
@@ -551,7 +556,7 @@ Administers multi-role user profiles, PDF curriculum vitae uploads linked with A
 \kfig{0.92\textwidth}{images/sprint2/nhuy/classDiagram/IdentityVerification}{Class diagram of Identity Verification}{fig:sdd:cls_ekyc}
 
 \wfstep{4.2.4. Sequence diagram -- Upload Identity Documents}
-\kfig{0.85\textwidth}{images/sprint2/nhuy/sequences/UC-18.01-upload-identity-documents}{Sequence diagram of UC-20.01 Upload Identity Documents}{fig:sdd:seq_ekyc_upload}
+\kfig{0.85\textwidth}{images/sprint2/nhuy/sequences/UC-20.01-upload-identity-documents}{Sequence diagram of UC-20.01 Upload Identity Documents}{fig:sdd:seq_ekyc_upload}
 
 \subsection{Job Posting \& Proposal Management}
 Controls client job creation, multi-criteria discovery, and freelancer proposal submission through hiring conversion.
@@ -563,11 +568,11 @@ Controls client job creation, multi-criteria discovery, and freelancer proposal 
 \kfig{0.85\textwidth}{images/sprint1/ptai/UC-11.02_-_Create_Job}{Sequence diagram of UC-11.02 Create Job}{fig:sdd:seq_create_job}
 
 \wfstep{4.3.3. Class diagram -- Proposal Management}
-\kfig{0.92\textwidth}{images/sprint3/ptai/class-diagrams/UC-32_Freelancer_Proposal_Management_Class_Diagram}{Class diagram of Proposal Management}{fig:sdd:cls_proposal}
+\kfig{0.92\textwidth}{images/sprint3/ptai/class-diagrams/UC-34_Freelancer_Proposal_Management_Class_Diagram}{Class diagram of Proposal Management}{fig:sdd:cls_proposal}
 
 \wfstep{4.3.4. Sequence diagram -- Submit \& Accept Proposal}
-\kfig{0.85\textwidth}{images/sprint3/ptai/UC-32.03_-_Submit_Proposal}{Sequence diagram of UC-34.03 Submit Proposal}{fig:sdd:seq_submit_prop}
-\kfig{0.85\textwidth}{images/sprint3/ptai/UC-32.06_-_Accept_Proposal}{Sequence diagram of UC-34.06 Accept Proposal}{fig:sdd:seq_accept_prop}
+\kfig{0.85\textwidth}{images/sprint3/ptai/UC-34.03_-_Submit_Proposal}{Sequence diagram of UC-34.03 Submit Proposal}{fig:sdd:seq_submit_prop}
+\kfig{0.85\textwidth}{images/sprint3/ptai/UC-34.06_-_Accept_Proposal}{Sequence diagram of UC-34.06 Accept Proposal}{fig:sdd:seq_accept_prop}
 
 \subsection{Contract \& Shared Workspace Management}
 Enforces binding agreement creation, bilateral signing state transitions, contract terms editing, and shared workspace file storage.
@@ -589,9 +594,9 @@ Coordinates staged deliverable planning, progress updates, freelancer submission
 \kfig{0.92\textwidth}{images/sprint2/ntin/classDiagram/ManagementMilestoneSub}{Class diagram of Milestone Submission Management}{fig:sdd:cls_milestone_sub}
 
 \wfstep{4.5.2. Sequence diagram -- Create, Submit \& Approve Milestone}
-\kfig{0.85\textwidth}{images/sprint2/ntin/sequences/UC-24.03-create-milestone}{Sequence diagram of UC-26.03 Create Milestone}{fig:sdd:seq_create_ms}
-\kfig{0.85\textwidth}{images/sprint2/ntin/sequences/UC-26.01-submit-milestone}{Sequence diagram of UC-28.01 Submit Milestone}{fig:sdd:seq_submit_ms}
-\kfig{0.85\textwidth}{images/sprint2/ntin/sequences/UC-26.05-approve-milestone}{Sequence diagram of UC-28.05 Approve Milestone}{fig:sdd:seq_approve_ms}
+\kfig{0.85\textwidth}{images/sprint2/ntin/sequences/UC-26.03-create-milestone}{Sequence diagram of UC-26.03 Create Milestone}{fig:sdd:seq_create_ms}
+\kfig{0.85\textwidth}{images/sprint2/ntin/sequences/UC-28.01-submit-milestone}{Sequence diagram of UC-28.01 Submit Milestone}{fig:sdd:seq_submit_ms}
+\kfig{0.85\textwidth}{images/sprint2/ntin/sequences/UC-28.05-approve-milestone}{Sequence diagram of UC-28.05 Approve Milestone}{fig:sdd:seq_approve_ms}
 
 \subsection{Dispute Arbitration Management}
 Implements milestone freeze controls, bilateral evidence uploads, formal escalation, and binding arbitrator split rulings.
@@ -600,8 +605,8 @@ Implements milestone freeze controls, bilateral evidence uploads, formal escalat
 \kfig{0.92\textwidth}{images/sprint3/ntin/classDiagram/DisputeManagement}{Class diagram of Dispute Management}{fig:sdd:cls_dispute}
 
 \wfstep{4.6.2. Sequence diagram -- Open Dispute \& Expert Arbitrator Ruling}
-\kfig{0.85\textwidth}{images/sprint3/ntin/sequences/UC-33.01-open-dispute}{Sequence diagram of UC-35.01 Open Dispute}{fig:sdd:seq_open_dispute}
-\kfig{0.85\textwidth}{images/sprint3/ntin/sequences/UC-33.10-expert-make-dispute-decision}{Sequence diagram of UC-35.10 Expert Make Dispute Decision}{fig:sdd:seq_expert_decision}
+\kfig{0.85\textwidth}{images/sprint3/ntin/sequences/UC-35.01-open-dispute}{Sequence diagram of UC-35.01 Open Dispute}{fig:sdd:seq_open_dispute}
+\kfig{0.85\textwidth}{images/sprint3/ntin/sequences/UC-35.10-expert-make-dispute-decision}{Sequence diagram of UC-35.10 Expert Make Dispute Decision}{fig:sdd:seq_expert_decision}
 
 \subsection{Payment \& Stripe Escrow Management}
 Handles Stripe Connect Express onboarding, hold deposit capture, hosted Checkout / saved-card escrow funding, webhook reconciliation, and payouts.
@@ -610,8 +615,8 @@ Handles Stripe Connect Express onboarding, hold deposit capture, hosted Checkout
 \kfig{0.92\textwidth}{images/sprint4/ntin/classDiagram/PaymentManagement}{Class diagram of Payment Management}{fig:sdd:cls_payment}
 
 \wfstep{4.7.2. Sequence diagram -- Fund \& Release Milestone Escrow}
-\kfig{0.85\textwidth}{images/sprint4/ntin/sequences/UC-43.07-fund-milestone-via-stripe-checkout}{Sequence diagram of UC-45.07 Fund Milestone via Stripe Checkout}{fig:sdd:seq_fund_ms}
-\kfig{0.85\textwidth}{images/sprint4/ntin/sequences/UC-43.09-release-milestone-escrow-payment}{Sequence diagram of UC-45.09 Release Milestone Escrow Payment}{fig:sdd:seq_release_ms}
+\kfig{0.85\textwidth}{images/sprint4/ntin/sequences/UC-45.07-fund-milestone-via-stripe-checkout}{Sequence diagram of UC-45.07 Fund Milestone via Stripe Checkout}{fig:sdd:seq_fund_ms}
+\kfig{0.85\textwidth}{images/sprint4/ntin/sequences/UC-45.09-release-milestone-escrow-payment}{Sequence diagram of UC-45.09 Release Milestone Escrow Payment}{fig:sdd:seq_release_ms}
 
 \subsection{Community Forum, Messaging \& AI Moderation}
 Supports moderated community discussions, WebSocket direct messaging, and containerized AI verification pipelines.
@@ -622,7 +627,7 @@ Supports moderated community discussions, WebSocket direct messaging, and contai
 \kfig{0.92\textwidth}{images/sprint4/kvy/classDiagram/AI_eKYC_IDVerification}{Class diagram of AI eKYC \& Content Verification}{fig:sdd:cls_ai_ekyc}
 
 \wfstep{4.8.2. Sequence diagram -- Forum Post, Messaging \& AI Pipelines}
-\kfig{0.85\textwidth}{images/sprint1/kvy/sequences/UC-14.05-create-post}{Sequence diagram of UC-15.03 Create Forum Post}{fig:sdd:seq_post}
-\kfig{0.85\textwidth}{images/sprint2/kvy/sequences/UC-27.04-send-message}{Sequence diagram of UC-29.04 Send Direct Message}{fig:sdd:seq_msg}
+\kfig{0.85\textwidth}{images/sprint1/kvy/sequences/UC-15.03-create-post}{Sequence diagram of UC-15.03 Create Forum Post}{fig:sdd:seq_post}
+\kfig{0.85\textwidth}{images/sprint2/kvy/sequences/UC-29.04-send-message}{Sequence diagram of UC-29.04 Send Direct Message}{fig:sdd:seq_msg}
 \kfig{0.85\textwidth}{images/sprint4/kvy/sequences/AI_Content_Moderation_Pipeline}{Sequence diagram of AI Content Moderation Pipeline}{fig:sdd:seq_ai_mod}
 \kfig{0.85\textwidth}{images/sprint4/kvy/sequences/AI_eKYC_Verification_Pipeline}{Sequence diagram of AI eKYC Verification Pipeline}{fig:sdd:seq_ai_ekyc}

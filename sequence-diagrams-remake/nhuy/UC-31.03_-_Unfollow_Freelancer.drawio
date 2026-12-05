@@ -1,0 +1,323 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.3.0 Chrome/140.0.7339.249 Electron/38.7.2 Safari/537.36" version="29.3.0">
+  <diagram id="UC-31_03-unfollow-freelancer" name="UC-31.03 Unfollow Freelancer">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1454" pageHeight="2400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="lf_actor" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;whiteSpace=wrap;labelBackgroundColor=none;" value="Client" vertex="1">
+          <mxGeometry x="85" y="200" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="dash_actor" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;labelBackgroundColor=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="100" y="282" as="sourcePoint" />
+            <mxPoint x="100" y="2350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="act_actor" parent="1" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry x="95" y="340" width="10" height="1876" as="geometry" />
+        </mxCell>
+        <mxCell id="lf_view" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;size=48;" value="&amp;lt;&amp;lt;boundary&amp;gt;&amp;gt;&lt;br&gt;FollowingPage" vertex="1">
+          <mxGeometry x="220" y="240" width="160" height="2110" as="geometry" />
+        </mxCell>
+        <mxCell id="act_view" parent="lf_view" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry x="75" y="100" width="10" height="1876" as="geometry" />
+        </mxCell>
+        <mxCell id="lf_controller" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;size=48;" value="&amp;lt;&amp;lt;controller&amp;gt;&amp;gt;&lt;br&gt;:FollowingFreelancerController" vertex="1">
+          <mxGeometry x="430" y="240" width="160" height="2110" as="geometry" />
+        </mxCell>
+        <mxCell id="act_ctrl" parent="lf_controller" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry x="75" y="144" width="10" height="1780" as="geometry" />
+        </mxCell>
+        <mxCell id="lf_service" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;size=48;" value="&amp;lt;&amp;lt;service&amp;gt;&amp;gt;&lt;br&gt;:AccountProfileService" vertex="1">
+          <mxGeometry x="640" y="240" width="160" height="2110" as="geometry" />
+        </mxCell>
+        <mxCell id="act_svc" parent="lf_service" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry x="75" y="528" width="10" height="1344" as="geometry" />
+        </mxCell>
+        <mxCell id="act_self_16" parent="lf_service" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};fontSize=13;fillColor=#ffffff;strokeColor=#000000;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry x="80" y="878" width="10" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="act_self_28" parent="lf_service" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};fontSize=13;fillColor=#ffffff;strokeColor=#000000;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry x="80" y="1506" width="10" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="lf_repo" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;size=48;" value="&amp;lt;&amp;lt;repository&amp;gt;&amp;gt;&lt;br&gt;:AccountProfileRepository" vertex="1">
+          <mxGeometry x="850" y="240" width="150" height="2110" as="geometry" />
+        </mxCell>
+        <mxCell id="act_repo_1" parent="lf_repo" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry x="70" y="592" width="10" height="238" as="geometry" />
+        </mxCell>
+        <mxCell id="act_repo_2" parent="lf_repo" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry x="70" y="1220" width="10" height="238" as="geometry" />
+        </mxCell>
+        <mxCell id="lf_prisma" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;size=48;" value="&amp;lt;&amp;lt;service&amp;gt;&amp;gt;&lt;br&gt;:PrismaService" vertex="1">
+          <mxGeometry x="1040" y="240" width="150" height="2110" as="geometry" />
+        </mxCell>
+        <mxCell id="act_prisma_1" parent="lf_prisma" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry x="70" y="644" width="10" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="act_prisma_2" parent="lf_prisma" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry x="70" y="1272" width="10" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="node_db" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.database;whiteSpace=wrap;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry x="1250" y="220" width="60" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="node_db_lbl" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;labelBackgroundColor=none;" value="Database" vertex="1">
+          <mxGeometry x="1250" y="292" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="dash_db" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;labelBackgroundColor=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1280" y="322" as="sourcePoint" />
+            <mxPoint x="1280" y="2350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="act_db_1" parent="1" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry x="1275" y="948" width="10" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="act_db_2" parent="1" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry x="1275" y="1576" width="10" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_alt_4" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=70;height=30;fontSize=12;fillColor=none;labelBackgroundColor=none;" value="alt" vertex="1">
+          <mxGeometry x="20" y="496" width="560" height="244" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_alt_4_g1" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;labelBackgroundColor=none;" value="[no Bearer token || verify failed&lt;br&gt;|| session is null]" vertex="1">
+          <mxGeometry x="105" y="498" width="200" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_alt_4_g2" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;labelBackgroundColor=none;" value="[user is banned || roleId is missing&lt;br&gt;|| permission denied]" vertex="1">
+          <mxGeometry x="105" y="620" width="200" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_alt_4_div1" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;labelBackgroundColor=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="618" as="sourcePoint" />
+            <mxPoint x="580" y="618" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fr_alt_30" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=70;height=30;fontSize=12;fillColor=none;labelBackgroundColor=none;" value="alt" vertex="1">
+          <mxGeometry x="28" y="1792" width="1304" height="472" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_alt_30_g1" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;labelBackgroundColor=none;" value="[unfollow failed]" vertex="1">
+          <mxGeometry x="116" y="1794" width="520" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_alt_30_g2" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;labelBackgroundColor=none;" value="[unfollow success]" vertex="1">
+          <mxGeometry x="116" y="2030" width="520" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_alt_30_div1" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;labelBackgroundColor=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="28" y="2028" as="sourcePoint" />
+            <mxPoint x="1332" y="2028" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fr_alt_18" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=70;height=30;fontSize=12;fillColor=none;labelBackgroundColor=none;" value="alt" vertex="1">
+          <mxGeometry x="20" y="1164" width="1320" height="1118" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_alt_18_g1" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;labelBackgroundColor=none;" value="[follow not found]" vertex="1">
+          <mxGeometry x="108" y="1166" width="520" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_alt_18_g2" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;labelBackgroundColor=none;" value="[follow exists]" vertex="1">
+          <mxGeometry x="108" y="1378" width="520" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_alt_18_div1" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;labelBackgroundColor=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="1376" as="sourcePoint" />
+            <mxPoint x="1340" y="1376" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fr_ref_3" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=50;height=22;fontSize=12;fillColor=#ffffff;labelBackgroundColor=none;" value="ref" vertex="1">
+          <mxGeometry x="405" y="430" width="210" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_ref_3_lbl" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;labelBackgroundColor=none;" value="3.1. Verify jwt" vertex="1">
+          <mxGeometry x="460" y="445" width="145" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="m_1" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="1. Click &quot;Unfollow&quot;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="105" y="340" as="sourcePoint" />
+            <mxPoint x="295" y="340" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_2" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="2. DELETE&lt;br&gt;/api/following/freelancers/:freelancerId">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="305" y="384" as="sourcePoint" />
+            <mxPoint x="505" y="384" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_5" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="2.1.1. Return 401 response">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="505" y="554" as="sourcePoint" />
+            <mxPoint x="305" y="554" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_6" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="2.1.2. Display error message">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="295" y="590" as="sourcePoint" />
+            <mxPoint x="105" y="590" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_7" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="2.2.1. Return 403 response">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="505" y="676" as="sourcePoint" />
+            <mxPoint x="305" y="676" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_8" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="2.2.2. Display error message">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="295" y="712" as="sourcePoint" />
+            <mxPoint x="105" y="712" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_9" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="3.&lt;br&gt;unfollowFreelancer(clientId,&lt;br&gt;freelancerId)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="515" y="768" as="sourcePoint" />
+            <mxPoint x="715" y="768" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_10" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="4. findFollow(clientId,&lt;br&gt;freelancerId)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="725" y="832" as="sourcePoint" />
+            <mxPoint x="920" y="832" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_11" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="5.&lt;br&gt;followFreelancer.findUnique({&lt;br&gt;key })">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="930" y="884" as="sourcePoint" />
+            <mxPoint x="1110" y="884" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_12" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="6. Execute SELECT query">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1120" y="948" as="sourcePoint" />
+            <mxPoint x="1275" y="948" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_13" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="7. Return follow or null">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1275" y="990" as="sourcePoint" />
+            <mxPoint x="1120" y="990" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_14" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="8. Return follow or null">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1110" y="1030" as="sourcePoint" />
+            <mxPoint x="930" y="1030" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_15" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="9. Return follow or null">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="920" y="1070" as="sourcePoint" />
+            <mxPoint x="725" y="1070" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_17" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="10. Check follow exists" target="act_self_16">
+          <mxGeometry relative="1" as="geometry" x="-0.15" y="35">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="765" y="1112" />
+              <mxPoint x="765" y="1132" />
+            </Array>
+            <mxPoint x="725" y="1112" as="sourcePoint" />
+            <mxPoint x="730" y="1132" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_19" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="10.1.1. throw 404&lt;br&gt;FollowNotFoundException">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="715" y="1248" as="sourcePoint" />
+            <mxPoint x="515" y="1248" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_20" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="10.1.2. Return 404 response">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="505" y="1300" as="sourcePoint" />
+            <mxPoint x="305" y="1300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_21" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="10.1.3. Display error message">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="295" y="1340" as="sourcePoint" />
+            <mxPoint x="105" y="1340" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_22" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="10.2.1. deleteFollow(clientId,&lt;br&gt;freelancerId)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="725" y="1460" as="sourcePoint" />
+            <mxPoint x="920" y="1460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_23" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="10.2.2.&lt;br&gt;followFreelancer.delete({ key&lt;br&gt;})">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="930" y="1512" as="sourcePoint" />
+            <mxPoint x="1110" y="1512" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_24" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="10.2.3. Execute DELETE query">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1120" y="1576" as="sourcePoint" />
+            <mxPoint x="1275" y="1576" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_25" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="10.2.4. Return deleted follow">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1275" y="1618" as="sourcePoint" />
+            <mxPoint x="1120" y="1618" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_26" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="10.2.5. Return deleted follow">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1110" y="1658" as="sourcePoint" />
+            <mxPoint x="930" y="1658" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_27" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="10.2.6. Return deleted follow">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="920" y="1698" as="sourcePoint" />
+            <mxPoint x="725" y="1698" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_29" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="10.2.7. Handle unfollow result" target="act_self_28">
+          <mxGeometry relative="1" as="geometry" x="-0.15" y="35">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="765" y="1740" />
+              <mxPoint x="765" y="1760" />
+            </Array>
+            <mxPoint x="725" y="1740" as="sourcePoint" />
+            <mxPoint x="730" y="1760" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_31" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="10.2.7.1.1. throw 500&lt;br&gt;FailedToUnfollowFreelancer">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="715" y="1876" as="sourcePoint" />
+            <mxPoint x="515" y="1876" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_32" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="10.2.7.1.2. Return 500&lt;br&gt;response">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="505" y="1928" as="sourcePoint" />
+            <mxPoint x="305" y="1928" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_33" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="10.2.7.1.3. Display error&lt;br&gt;message">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="295" y="1980" as="sourcePoint" />
+            <mxPoint x="105" y="1980" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_34" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="10.2.7.2.1. Return success&lt;br&gt;message">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="715" y="2112" as="sourcePoint" />
+            <mxPoint x="515" y="2112" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_35" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="10.2.7.2.2. Return 200&lt;br&gt;response">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="505" y="2164" as="sourcePoint" />
+            <mxPoint x="305" y="2164" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_36" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;fontSize=12;labelBackgroundColor=none;" value="10.2.7.2.3. Update UI &amp; show&lt;br&gt;toast">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="295" y="2216" as="sourcePoint" />
+            <mxPoint x="105" y="2216" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

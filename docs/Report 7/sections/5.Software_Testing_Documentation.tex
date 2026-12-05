@@ -20,8 +20,8 @@ The \textbf{Frevia} platform is implemented as a unified \textbf{Turborepo Monor
 \textbf{Architecture Tier} & \textbf{Core Technologies \& Frameworks} \\ \hline
 \textbf{Frontend Web (\texttt{apps/web})} & Next.js 16 (App Router), React 19, TypeScript 5.9, Tailwind CSS v4, Radix/Shadcn UI, TanStack Query, \texttt{next-intl} bilingual (\texttt{en}/\texttt{vi}), Tiptap rich text editor. \\ \hline
 \textbf{Backend API (\texttt{apps/api})} & NestJS 11, RESTful APIs (\texttt{/api}), Socket.IO WebSocket gateway, JWT + Refresh Token session management, Google OAuth 2.0, Zod DTO validation, Nodemailer SMTP. \\ \hline
-\textbf{Database \& Storage} & PostgreSQL 16 managed via Prisma 7 ORM (\texttt{71} models, \texttt{43} enumerations, \texttt{72} SQL migrations) and Cloudinary CDN for multimedia/deliverable objects. \\ \hline
-\textbf{AI Microservices (\texttt{ai-services/})} & FastAPI (Python): \texttt{id-verification} (RapidOCR, UltraFace, ArcFace ONNX, MediaPipe liveness), \texttt{cv-matching} (BGE-M3 embeddings, ChromaDB, Ollama \texttt{qwen3:4b}), plus optional external \texttt{ai-moderation}. \\ \hline
+\textbf{Database \& Storage} & PostgreSQL 16 managed via Prisma 7 ORM (\revtext{\texttt{71} models}, \texttt{43} enumerations, \texttt{72} SQL migrations) and Cloudinary CDN for multimedia/deliverable objects. \\ \hline
+\textbf{AI Microservices (\texttt{ai-services/})} & FastAPI (Python): \texttt{id-verification} (RapidOCR, UltraFace, ArcFace ONNX, MediaPipe liveness), \texttt{cv-matching} (BGE-M3 embeddings, ChromaDB, Ollama \texttt{qwen3:4b}), plus \revtext{configurable internal \texttt{ai-moderation}}. \\ \hline
 \textbf{Payments \& Escrow} & Stripe Connect Express onboarding, Stripe Checkout Session \& \texttt{PaymentIntent}, raw-body cryptographic webhook reconciliation, milestone fund transfers \& dispute split settlements. \\ \hline
 \textbf{Quality \& Deployment} & Docker \& Docker Compose (5-container orchestration), Turborepo, ESLint 9, Jest 30, Supertest, \texttt{@nestjs/testing}, Infisical secret management. \\ \hline
 \end{tabular}
@@ -31,7 +31,7 @@ Testing activities were structured across four coordinated verification levels t
 \begin{itemize}[leftmargin=1.0cm, itemsep=3pt]
     \item \textbf{Unit Testing:} Isolated validation of NestJS service business rules, repository queries (mocked \texttt{PrismaService}), RBAC guards, and Zod validators across normal (\texttt{N}), abnormal (\texttt{A}), and boundary (\texttt{B}) branches.
     \item \textbf{Integration Testing:} Multi-layer Controller--Service--Repository--PostgreSQL flows, transactional rollbacks (\texttt{prisma.\$transaction}), Stripe Test Mode webhooks, Socket.IO real-time messaging, and AI HTTP adapter contracts.
-    \item \textbf{System Testing:} Black-box end-to-end validation across all 44 functional modules exercising role permissions (\texttt{Guest}, \texttt{Client}, \texttt{Freelancer}, \texttt{Expert}, \texttt{Admin}), empty/error UI states, and bilingual formatting.
+    \item \textbf{System Testing:} Black-box end-to-end validation across \revtext{all 44 system test modules (granular UI/API workflow suites in \texttt{Report5\_Test Report.xlsx} covering the 21 Major Features and 33 backend API route modules)} exercising role permissions (\texttt{Guest}, \texttt{Client}, \texttt{Freelancer}, \texttt{Expert}, \texttt{Admin}), empty/error UI states, and bilingual formatting.
     \item \textbf{Acceptance \& Non-Functional Testing:} Sprint-end stakeholder walkthroughs verifying core business lifecycles alongside RBAC privilege-escalation checks (\texttt{401}/\texttt{403}), sub-500~ms list query checks, and \texttt{check-i18n} key parity.
 \end{itemize}
 
@@ -39,7 +39,7 @@ Testing activities were structured across four coordinated verification levels t
 
 \subsection{Test Case Statistics}
 
-All planned verification activities were tracked across the Frevia test suite artifacts (\texttt{Report5\_Unit Test.xls}, \texttt{Report5\_Test Report.xlsx}, and Jest execution logs). Across all four testing levels, \textbf{3,066 test cases} were defined and tracked, achieving \textbf{2,984 passed cases}, \textbf{0 failed cases}, and \textbf{82 pending cases} (all 82 pending cases correspond to external GPU-dependent AI/moderation assertions deferred from CI runs), representing an overall pass rate of \textbf{97.33\%}. Table~\ref{tab:test_overall_stats} presents the aggregated test statistics by level, and Table~\ref{tab:test_unit_members} details the unit test distribution per team member.
+All planned verification activities were tracked across the Frevia test suite artifacts (\texttt{Report5\_Unit Test.xls}, \texttt{Report5\_Test Report.xlsx}, and Jest execution logs). Across all four testing levels, \textbf{3,066 test cases} were defined and tracked, achieving \textbf{2,984 passed cases}, \textbf{0 failed cases}, and \textbf{82 pending cases} (all 82 pending cases correspond to \revtext{GPU-dependent internal AI/moderation assertions deferred from CI runs}), representing an overall pass rate of \textbf{97.33\%}. Table~\ref{tab:test_overall_stats} presents the aggregated test statistics by level, and Table~\ref{tab:test_unit_members} details the unit test distribution per team member.
 
 \begin{table}[H]
 \centering

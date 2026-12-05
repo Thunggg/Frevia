@@ -21,7 +21,7 @@ When operating the complete system on a local host or cloud virtual machine, the
 \textbf{CV Matching AI} & \texttt{frevia-cv-matching} & \texttt{8000} & \url{http://localhost:8000} -- FastAPI service for CV extraction, ChromaDB indexing, and matching. \\ \hline
 \textbf{ID Verification AI} & \texttt{frevia-\allowbreak{}id-\allowbreak{}verification} & \texttt{8001} & \url{http://localhost:8001} -- FastAPI eKYC service (RapidOCR, UltraFace/ArcFace ONNX, MediaPipe). \\ \hline
 \textbf{Ollama LLM} & \texttt{frevia-ollama} & \texttt{11434} & \url{http://localhost:11434} -- Local LLM runtime serving \texttt{qwen3:4b} for \texttt{cv-matching}. \\ \hline
-\textbf{AI Moderation (Optional Host)} & Optional external service & \texttt{8002} & \url{http://host.docker.internal:8002/api/v1} -- Optional external content moderation service (\texttt{AI\_MODERATION\_URL}); auto-approves fallback when unreachable. \\ \hline
+\textbf{\revtext{AI Moderation (Optional)}} & \revtext{Configurable internal/host service} & \texttt{8002} & \url{http://host.docker.internal:8002/api/v1} -- \revtext{Configurable content moderation service} (\texttt{AI\_MODERATION\_URL}); auto-approves fallback when unreachable. \\ \hline
 \textbf{PostgreSQL DB} & Local / External & \texttt{5432} & \texttt{localhost:5432} -- Primary relational database configured via \texttt{DIRECT\_URL} / \texttt{DATABASE\_URL}. \\ \hline
 \end{tabular}
 \end{table}

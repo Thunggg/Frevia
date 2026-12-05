@@ -123,13 +123,13 @@ UC-13.11 & Delete Contract File &  & Client,\newline Freelancer & Soft-delete fi
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-13.12 & Reject Contract Offer &  & Freelancer & Freelancer rejects contract proposal with mandatory reason \\
 \hline
-UC-14.01 & View Forum Categories List & \multirow{5.0}{2.75cm}{\centering\arraybackslash Forum Browsing} & Client,\newline Freelancer & Retrieve all forum categories (forum\_categories: name, description). \\*
+UC-14.01 & View Forum Categories List & \multirow{7.0}{2.75cm}{\centering\arraybackslash Forum Browsing} & Guest,\newline Client,\newline Freelancer & Retrieve all forum categories (forum\_categories: name, description). \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-14.02 & View Forum Category Details &  & Client,\newline Freelancer & Get a single category by ID. \\
+UC-14.02 & View Forum Category Details &  & Guest,\newline Client,\newline Freelancer & Get a single category by ID. \\
 \hline
-UC-15.01 & View Posts List & \multirow{10.0}{2.75cm}{\centering\arraybackslash Forum Post Management (Part 1)} & Client,\newline Freelancer & Get paginated list of forum posts (forum\_posts) with optional category filter. \\*
+UC-15.01 & View Posts List & \multirow{12.0}{2.75cm}{\centering\arraybackslash Forum Post Management (Part 1)} & Guest,\newline Client,\newline Freelancer & Get paginated list of forum posts (forum\_posts) with optional category filter. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-15.02 & View Post Details &  & Client,\newline Freelancer & Get full post details: title, content, author, category, created\_at. \\*
+UC-15.02 & View Post Details &  & Guest,\newline Client,\newline Freelancer & Get full post details: title, content, author, category, created\_at. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-15.03 & Create Post &  & Client,\newline Freelancer & Insert new post into forum\_posts (title, content, category\_id). \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
@@ -179,9 +179,9 @@ UC-19.05 & View Forum Category Details &  & Admin & Allows admins to view the de
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-19.06 & Restore Forum Category &  & Admin & Restore a deleted Category forum by setting deletedAt back to null. \\
 \hline
-UC-20.01 & Upload Identity Documents & \multirow{5.1}{2.75cm}{\centering\arraybackslash Identity Verification} & Freelancer & Upload identification documents (ID card, passport, etc.) for freelancer identity verification. \\*
+\cellcolor{revBg}UC-20.01 & \cellcolor{revBg}Upload Identity Documents & \multirow{5.1}{2.75cm}{\centering\arraybackslash Identity Verification} & \cellcolor{revBg}Client,\newline Freelancer & \cellcolor{revBg}Upload identification documents (ID card, passport, etc.) for user identity verification. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-20.02 & View Verification Status &  & Freelancer & Get the current status of the identity verification process (pending, approved, rejected). \\
+\cellcolor{revBg}UC-20.02 & \cellcolor{revBg}View Verification Status &  & \cellcolor{revBg}Client,\newline Freelancer & \cellcolor{revBg}Get the current status of the identity verification process (pending, approved, rejected). \\
 \hline
 UC-21.01 & View Client Profile & \multirow{7.3}{2.75cm}{\centering\arraybackslash Client Profile Management} & Client,\newline Freelancer,\newline Expert,\newline Admin & Retrieve detailed client profile information (company name, description, website, etc.) by client user ID. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
@@ -275,7 +275,7 @@ UC-30.06 & Update Freelancer Basic Info & \multirow{10.0}{2.75cm}{\centering\arr
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-30.07 & Update Freelancer Skills &  & Admin & Select a skill from the catalog (Select) + level 1–10; save by replacing the list. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-30.08 & Update Freelancer Portfolio &  & Admin & Add/edit/delete (soft-delete) portfolio items (title/description/technologies/projectUrl). \\*
+UC-30.08 & Update Freelancer Portfolio &  & Admin & Add/\allowbreak{}edit/\allowbreak{}delete (soft-delete) portfolio items (title/\allowbreak{}description/\allowbreak{}technologies/\allowbreak{}projectUrl). \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-30.09 & Update Expert Profile &  & Admin & Edit expert profile on the admin page. \\
 \hline
@@ -329,13 +329,13 @@ UC-35.06 & Withdraw Dispute &  & Client,\newline Freelancer & Dispute opener can
 \hline
 UC-35.07 & Escalate Dispute to Expert & \multirow{13.1}{2.75cm}{\centering\arraybackslash Dispute Management (Part 2)} & Client,\newline Freelancer & Escalate dispute directly to Frevia Expert when mutually declined or expired \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-35.08 & View Expert Disputes List &  & Expert & Expert views list of escalated disputes requiring arbitration \\*
+\cellcolor{revBg}UC-35.08 & \cellcolor{revBg}View Expert Disputes List &  & \cellcolor{revBg}Expert & \cellcolor{revBg}Expert views list of escalated disputes requiring arbitration \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-35.09 & View Expert Dispute Details &  & Expert & Expert views dispute evidence, contract history and conversation \\*
+\cellcolor{revBg}UC-35.09 & \cellcolor{revBg}View Expert Dispute Details &  & \cellcolor{revBg}Expert & \cellcolor{revBg}Expert views dispute evidence, contract history and conversation \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-35.10 & Expert Make Dispute Decision &  & Expert & Expert issues binding split decision and executes automatic escrow settlement \\*
+\cellcolor{revBg}UC-35.10 & \cellcolor{revBg}Expert Make Dispute Decision &  & \cellcolor{revBg}Expert & \cellcolor{revBg}Expert issues binding split decision and executes automatic escrow settlement \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-35.11 & Upload Dispute Evidence File &  & Client,\newline Freelancer & Upload evidence files for dispute resolution and store file metadata, including URL, file name, size, and type \\
+\cellcolor{revBg}UC-35.11 & \cellcolor{revBg}Upload Dispute Evidence File &  & \cellcolor{revBg}Client,\newline Freelancer & \cellcolor{revBg}Upload evidence files for dispute resolution and store file metadata, including URL, file name, size, and type \\
 \hline
 UC-36.01 & View Moderation Queue & \multirow{7.9}{2.75cm}{\centering\arraybackslash Moderation Management} & Admin & Get list of moderation items from moderation\_queue (content\_type, content\_id, reporter, reason, status). \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
@@ -351,11 +351,11 @@ UC-37.03 & Approve ID Verification &  & Admin & Approve a verification request: 
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-37.04 & Reject ID Verification &  & Admin & Reject a verification request: set status = REJECTED, record reason in review\_notes. \\
 \hline
-UC-38.01 & View Deleted Posts/Comments List & \multirow{17.7}{2.75cm}{\centering\arraybackslash Forum Trash Management} & Admin & Retrieve all soft-deleted posts/comments (deletedAt not null) plus rejected posts (moderationStatus = REJECTED); paginated via GET /api/forums/admin/trash/posts and GET /api/forums/admin/trash/comments. \\*
+UC-38.01 & View Deleted Posts/Comments List & \multirow{17.7}{2.75cm}{\centering\arraybackslash Forum Trash Management} & Admin & Retrieve all soft-deleted posts/comments (deletedAt not null) plus rejected posts (moderationStatus = REJECTED); paginated via \texttt{GET /api/\allowbreak{}forums/\allowbreak{}admin/\allowbreak{}trash/\allowbreak{}posts} and \texttt{GET /api/\allowbreak{}forums/\allowbreak{}admin/\allowbreak{}trash/\allowbreak{}comments}. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-38.02 & View Deleted Posts/Comments Details &  & Admin & View full detail of a deleted post/comment (title, content, author, moderation status, score, categories, deleted time) inside an item dialog. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-38.03 & Restore Deleted Posts/Comments &  & Admin & Restore an item back to the forum: rejected post -> moderationStatus = PENDING and clear reviewer fields; soft-deleted post/comment -> clear deletedAt -> back to public after approval; via PATCH /api/forums/admin/trash/posts/:id/restore and PATCH /api/forums/admin/trash/comments/:id/restore. \\
+UC-38.03 & Restore Deleted Posts/Comments &  & Admin & Restore an item back to the forum: rejected post $\rightarrow$ moderationStatus = PENDING and clear reviewer fields; soft-deleted post/comment $\rightarrow$ clear deletedAt $\rightarrow$ back to public after approval; via \texttt{PATCH /api/\allowbreak{}forums/\allowbreak{}admin/\allowbreak{}trash/\allowbreak{}posts/\allowbreak{}:id/\allowbreak{}restore} and \texttt{PATCH /api/\allowbreak{}forums/\allowbreak{}admin/\allowbreak{}trash/\allowbreak{}comments/\allowbreak{}:id/\allowbreak{}restore}. \\
 \hline
 UC-39.01 & View Banners List & \multirow{12.5}{2.75cm}{\centering\arraybackslash Banner Management} & Admin & Get all advertisement banners (advertisement\_banners). \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
@@ -425,7 +425,7 @@ UC-45.09 & Release Milestone Escrow Payment &  & Client & Transfer escrow funds 
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-45.10 & View Payment Transactions History &  & Client,\newline Freelancer & View paginated transaction history (escrow deposits, releases, fees) \\
 \hline
-UC-46.01 & Moderate Content by AI & AI Content Moderation & Client,\newline Freelancer & Automatically score forum post content via AI before publishing: score >= 0.8 -> blocked (HTTP 400, no record); 0.3-0.8 -> PENDING for manual admin review; < 0.3 -> APPROVED and visible immediately. Rejected posts land in the admin trash for restore. \\
+\rowcolor{revBg}UC-46.01 & Moderate Content by AI & AI Content Moderation & Client,\newline Freelancer & Automatically score forum post content via AI before publishing: \texttt{BLOCK} $\rightarrow$ \texttt{REJECTED} (visible in admin trash for restore); \texttt{REVIEW} $\rightarrow$ \texttt{PENDING} for manual admin review; \texttt{ALLOW} (or fail-open when \texttt{ai-moderation} is unavailable) $\rightarrow$ \texttt{APPROVED} and visible immediately. \\
 \hline
 UC-47.01 & Scan Face and Detect Duplicate Identity & AI Face Scan \& Identity Check & Client,\newline Freelancer & Scan the face from the uploaded image using AI, extract identity info (full name, DOB, ID number, document type, file\_url) and store it in the database; then compare against existing verification records to detect duplicates (same ID number / same face) and flag repeated registrations. \\
 \hline

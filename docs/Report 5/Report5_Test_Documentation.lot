@@ -1,3 +1,4 @@
+\babel@toc {english}{}\relax 
 \contentsline {table}{\numberline {1}{\ignorespaces Test levels table}}{11}{table.caption.1}%
 \contentsline {table}{\numberline {2}{\ignorespaces Supporting tools table}}{12}{table.caption.2}%
 \contentsline {table}{\numberline {3}{\ignorespaces Human resources table}}{13}{table.caption.3}%
@@ -6,7 +7,3 @@
 \contentsline {table}{\numberline {6}{\ignorespaces Summary of unit and system test cases in Report5\_Unit Test.xls and Report5\_Test Report.xlsx}}{16}{table.caption.6}%
 \contentsline {table}{\numberline {7}{\ignorespaces Test execution summary table}}{17}{table.caption.7}%
 \contentsline {table}{\numberline {8}{\ignorespaces Defect summary table}}{17}{table.caption.8}%
-\contentsline {table}{\numberline {9}{\ignorespaces Face matching evaluation metrics (ArcFace, $\tau _{\mathrm {cos}} = 0.30$)}}{18}{table.9}%
-\contentsline {table}{\numberline {10}{\ignorespaces Liveness and anti-spoofing evaluation per ISO/IEC 30107-3 (CASIA-FASD crops)}}{19}{table.10}%
-\contentsline {table}{\numberline {11}{\ignorespaces Component-level benchmarks: Language Detection, Rule Engines, and Monolingual Classifiers}}{20}{table.11}%
-\contentsline {table}{\numberline {12}{\ignorespaces Full multilingual hybrid and end-to-end (E2E) moderation performance}}{20}{table.12}%

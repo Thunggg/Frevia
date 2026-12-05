@@ -29,7 +29,7 @@ export function PostLikesDialog({ postId, count }: PostLikesDialogProps) {
   const [open, setOpen] = useState(false);
 
   // Chỉ fetch danh sách người like khi dialog mở
-  const { data: likes, isLoading } = useForumPostLikes(postId);
+  const { data: likes, isLoading } = useForumPostLikes(postId, open);
 
   const likers =
     likes?.map((like) => ({
