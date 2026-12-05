@@ -44,6 +44,7 @@ const PGVECTOR_POOL_SIZE = 100;
 const DEFAULT_EMBED_MODEL = 'BAAI/bge-m3';
 const REFRESH_COOLDOWN_MS = 30_000;
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
+const MIN_RECOMMENDATION_SCORE = 0.25;
 
 @Injectable()
 export class RecommendationService {
@@ -139,6 +140,10 @@ export class RecommendationService {
         rankedItems = result.items;
         embeddingModel = result.embeddingModel || DEFAULT_EMBED_MODEL;
       }
+
+      rankedItems = rankedItems.filter(
+        ({ item }) => safe(item.score) >= MIN_RECOMMENDATION_SCORE,
+      );
 
       if (rankedItems.length === 0) {
         return { data: [], updatedAt: new Date().toISOString(), fromCache: false, notice: null };
@@ -353,6 +358,10 @@ export class RecommendationService {
         rankedItems = result.items;
         embeddingModel = result.embeddingModel || DEFAULT_EMBED_MODEL;
       }
+
+      rankedItems = rankedItems.filter(
+        ({ item }) => safe(item.score) >= MIN_RECOMMENDATION_SCORE,
+      );
 
       if (rankedItems.length === 0) {
         return { data: [], updatedAt: new Date().toISOString(), fromCache: false, notice: null };
@@ -905,7 +914,9 @@ export class RecommendationService {
     ]);
 
     const candidateRows = rows.filter(
-      (r) => !dismissed.has(r.targetDocumentId),
+      (r) =>
+        !dismissed.has(r.targetDocumentId) &&
+        safe(r.finalScore) >= MIN_RECOMMENDATION_SCORE,
     );
     if (candidateRows.length === 0) {
       return null;
@@ -994,7 +1005,9 @@ export class RecommendationService {
     ]);
 
     const candidateRows = rows.filter(
-      (r) => !dismissed.has(r.targetDocumentId),
+      (r) =>
+        !dismissed.has(r.targetDocumentId) &&
+        safe(r.finalScore) >= MIN_RECOMMENDATION_SCORE,
     );
     if (candidateRows.length === 0) {
       return null;
