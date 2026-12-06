@@ -261,7 +261,7 @@ export class AccountProfileRepository {
     });
   }
 
-  createIdentityAiDocument(data: {
+  async createIdentityAiDocument(data: {
     userId: number;
     documentType: DocumentTypeType;
     fileUrl: string;
@@ -276,8 +276,28 @@ export class AccountProfileRepository {
     aiSummary: Prisma.InputJsonValue;
     aiSelfieSummary: Prisma.InputJsonValue;
     aiScannedAt: Date;
+    reviewedAt?: Date | null;
   }) {
-    return this.prisma.idVerificationDocument.create({ data });
+    if (data.status !== VerificationStatus.APPROVED) {
+      return this.prisma.idVerificationDocument.create({ data });
+    }
+    return this.prisma.$transaction(
+      async (transaction) => {
+        const doc = await transaction.idVerificationDocument.create({ data });
+        const profile = await transaction.profile.findUnique({
+          where: { userId: data.userId },
+          select: { freelancerProfile: { select: { id: true } } },
+        });
+        if (profile?.freelancerProfile) {
+          await transaction.freelancerProfile.update({
+            where: { id: profile.freelancerProfile.id },
+            data: { idVerified: true },
+          });
+        }
+        return doc;
+      },
+      { maxWait: 10_000, timeout: 15_000 },
+    );
   }
 
   /**

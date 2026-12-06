@@ -158,7 +158,7 @@ export function NotificationProvider({
       queryClient.setQueryData<NotificationItemType[]>(
         notificationKeys.all,
         (old) => {
-          if (!old) return old;
+          if (!old) return [notification];
           return [
             notification,
             ...old.filter((item) => item.id !== notification.id),
@@ -169,12 +169,12 @@ export function NotificationProvider({
 
       const text = notificationText(
         notification,
-        notification.title ?? "",
+        notification.title ?? "Notification",
       );
-      toast(text.title, {
-        description: text.message || undefined,
+      toast(text.title || notification.title || "Notification", {
+        description: text.message || notification.message || undefined,
         position: "top-right",
-        duration: 4000,
+        duration: 5000,
       });
     });
 
@@ -205,6 +205,11 @@ export function NotificationProvider({
         appendMessageToConversationCaches(queryClient, payload.message, [
           payload.conversationId,
         ]);
+        if (payload.message.senderId !== currentUserId) {
+          void queryClient.invalidateQueries({
+            queryKey: conversationKeys.list(),
+          });
+        }
       },
     );
 
@@ -225,41 +230,45 @@ export function NotificationProvider({
     socket.on(
       "conversation:updated",
       (item: ConversationListItemType) => {
+        const previousList =
+          queryClient.getQueryData<GetConversationsResponseType>(
+            conversationKeys.list(),
+          );
+        const previous = previousList?.find((c) => c.id === item.id);
+
         queryClient.setQueryData<GetConversationsResponseType>(
           conversationKeys.list(),
           (old) => {
-            if (!old) return old;
-            const previous = old.find((c) => c.id === item.id);
-            const exists = Boolean(previous);
+            if (!old) return [item];
+            const exists = old.some((c) => c.id === item.id);
             const next = exists
               ? old.map((c) => (c.id === item.id ? item : c))
               : [...old, item];
-
-            // Thông báo tin nhắn mới (recipient có unreadCount tăng)
-            if (
-              (item.unreadCount ?? 0) > (previous?.unreadCount ?? 0) &&
-              item.lastMessage?.senderId !== currentUserId
-            ) {
-              const senderName =
-                item.otherUser?.profile?.displayName ||
-                tChat("newMessageFallbackTitle");
-              toast(senderName, {
-                description:
-                  item.lastMessage?.message?.slice(0, 80) ||
-                  tChat("newMessageFallbackBody"),
-                position: "top-right",
-                duration: 4000,
-              });
-
-              // Có tin nhắn mới -> làm mới danh sách thông báo trên chuông/trang notifications
-              void queryClient.invalidateQueries({
-                queryKey: notificationKeys.all,
-              });
-            }
-
             return sortByLastMessage(next);
           },
         );
+
+        // Thông báo tin nhắn mới (recipient có unreadCount tăng) trên mọi trang
+        if (
+          (item.unreadCount ?? 0) > (previous?.unreadCount ?? 0) &&
+          item.lastMessage?.senderId !== currentUserId
+        ) {
+          const senderName =
+            item.otherUser?.profile?.displayName ||
+            tChat("newMessageFallbackTitle");
+          toast(senderName, {
+            description:
+              item.lastMessage?.message?.slice(0, 80) ||
+              tChat("newMessageFallbackBody"),
+            position: "top-right",
+            duration: 5000,
+          });
+
+          // Có tin nhắn mới -> làm mới danh sách thông báo trên chuông/trang notifications
+          void queryClient.invalidateQueries({
+            queryKey: notificationKeys.all,
+          });
+        }
 
         const keysToInvalidate = collectConversationMessageKeys(
           queryClient,

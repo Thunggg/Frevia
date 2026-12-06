@@ -1,4 +1,5 @@
-import { HttpException, Injectable } from '@nestjs/common';
+import { HttpException, Injectable, Optional } from '@nestjs/common';
+import { NotificationType } from '@prisma/client';
 import { PrismaClientKnownRequestError } from '@prisma/client/runtime/client';
 import { ForumAdminRepository } from './forums-admin.repo';
 import {
@@ -28,12 +29,14 @@ import {
   ForumReportForbiddenException,
 } from './forums-admin.error';
 import { CacheService } from '../../../shared/services/cache.service';
+import { AppNotificationService } from '../../../shared/services/app-notification.service';
 
 @Injectable()
 export class ForumAdminService {
   constructor(
     private readonly adminRepository: ForumAdminRepository,
     private readonly cacheService?: CacheService,
+    @Optional() private readonly appNotification?: AppNotificationService,
   ) {}
 
   private ensureStaffAccess(roleName: string) {
@@ -254,11 +257,31 @@ export class ForumAdminService {
   ): Promise<ForumPostType> {
     this.ensureStaffAccess(roleName);
     try {
-      return await this.adminRepository.reviewForumPost(
+      const reviewed = await this.adminRepository.reviewForumPost(
         postId,
         status,
         adminId,
       );
+      if (reviewed?.userId) {
+        const isApproved = status === 'APPROVED';
+        await this.appNotification?.send({
+          userId: reviewed.userId,
+          type: NotificationType.SYSTEM_ANNOUNCEMENT,
+          title: isApproved
+            ? 'Forum post approved'
+            : 'Forum post rejected',
+          message: isApproved
+            ? `Your forum post "${reviewed.title}" has been approved and is now public.`
+            : `Your forum post "${reviewed.title}" was rejected by a moderator.`,
+          data: {
+            kind: isApproved ? 'FORUM_POST_APPROVED' : 'FORUM_POST_REJECTED',
+            postId: reviewed.id,
+            postTitle: reviewed.title,
+            href: '/forum',
+          },
+        });
+      }
+      return reviewed;
     } catch (error) {
       if (error instanceof HttpException) {
         throw error;

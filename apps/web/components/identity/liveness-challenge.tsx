@@ -6,6 +6,13 @@ import { accountProfileApi } from "@/apiRequests/account-profile";
 import { useActionPermission } from "@/hooks/use-action-permission";
 import { Button } from "@repo/ui/components/shadcn/button";
 import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@repo/ui/components/shadcn/dialog";
+import {
   AlertTriangle,
   Camera,
   Check,
@@ -25,7 +32,10 @@ import {
 
 const STRAIGHT_MAX = 12;
 const TURN_MIN = 18;
+const PITCH_ROLL_MAX = 15;
 const POLL_MS = 550;
+const HOLD_SECONDS = 3;
+const SESSION_TIMEOUT_MS = 90_000;
 
 const CANVAS_WIDTH = 320;
 const CANVAS_HEIGHT = 400;
@@ -44,6 +54,21 @@ const PHASE_KEYS = [
 type StatusKey =
   | "opening"
   | "noFace"
+  | "partialFace"
+  | "occludedFace"
+  | "occludedGlasses"
+  | "occludedMask"
+  | "occludedHair"
+  | "occludedEars"
+  | "occludedBlurry"
+  | "occludedMultipleFaces"
+  | "occludedTooDark"
+  | "occludedOverexposed"
+  | "occludedTooFar"
+  | "occludedTooClose"
+  | "occludedEyesClosed"
+  | "occludedSmiling"
+  | "headNotLevel"
   | "straightHint"
   | "turnLeftHint"
   | "turnRightHint"
@@ -53,10 +78,27 @@ type StatusKey =
   | "done"
   | "error";
 
+const OCCLUSION_REASON_MAP: Record<string, StatusKey> = {
+  glasses: "occludedGlasses",
+  mask_or_lower_face: "occludedMask",
+  hair_or_eyebrows: "occludedHair",
+  ears_covered: "occludedEars",
+  blurry: "occludedBlurry",
+  multiple_faces: "occludedMultipleFaces",
+  too_dark: "occludedTooDark",
+  overexposed: "occludedOverexposed",
+  too_far: "occludedTooFar",
+  too_close: "occludedTooClose",
+  eyes_closed: "occludedEyesClosed",
+  smiling: "occludedSmiling",
+};
+
 export function LivenessChallenge({
   onComplete,
+  onBeforeStart,
 }: {
   onComplete: (frames: File[]) => void;
+  onBeforeStart?: () => boolean;
 }) {
   const t = useTranslations("accountProfile");
   const { can } = useActionPermission();
@@ -67,6 +109,10 @@ export function LivenessChallenge({
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const timerRef = useRef<number | null>(null);
+  const countdownTimerRef = useRef<number | null>(null);
+  const holdStartRef = useRef<number | null>(null);
+  const sessionTimeoutRef = useRef<number | null>(null);
+  const lightTimerRef = useRef<number | null>(null);
   const phaseRef = useRef(0);
   const lightStartedRef = useRef(false);
   const framesRef = useRef<File[]>([]);
@@ -77,8 +123,10 @@ export function LivenessChallenge({
   const previewUrlRef = useRef<string | null>(null);
   const tRef = useRef(t);
   tRef.current = t;
+  const tickRef = useRef<() => Promise<void>>(async () => {});
 
   const [running, setRunning] = useState(false);
+  const [countdown, setCountdown] = useState(0);
   const [phaseIdx, setPhaseIdx] = useState(0);
   const [liveYaw, setLiveYaw] = useState<number | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -95,7 +143,55 @@ export function LivenessChallenge({
     setPreviewUrl(null);
   }, []);
 
+  const resetHold = useCallback(() => {
+    holdStartRef.current = null;
+    if (countdownTimerRef.current) {
+      window.clearInterval(countdownTimerRef.current);
+      countdownTimerRef.current = null;
+    }
+    setCountdown(0);
+  }, []);
+
+  /**
+   * Track how long the user has held the required pose cleanly.
+   * Shows a smooth 3 -> 2 -> 1 countdown and returns true only once
+   * HOLD_SECONDS (3s) have elapsed without any occlusion or pose break.
+   */
+  const advanceHold = useCallback((): boolean => {
+    const now = Date.now();
+    if (holdStartRef.current === null) {
+      holdStartRef.current = now;
+      setCountdown(HOLD_SECONDS);
+      if (countdownTimerRef.current) {
+        window.clearInterval(countdownTimerRef.current);
+      }
+      countdownTimerRef.current = window.setInterval(() => {
+        if (!mountedRef.current || holdStartRef.current === null) return;
+        const remainingMs = HOLD_SECONDS * 1000 - (Date.now() - holdStartRef.current);
+        const secs = Math.max(1, Math.ceil(remainingMs / 1000));
+        setCountdown(secs);
+      }, 150);
+      return false;
+    }
+    const elapsed = now - holdStartRef.current;
+    if (elapsed >= HOLD_SECONDS * 1000) {
+      resetHold();
+      return true;
+    }
+    return false;
+  }, [resetHold]);
+
   const stop = useCallback(() => {
+    if (lightTimerRef.current) {
+      window.clearTimeout(lightTimerRef.current);
+      lightTimerRef.current = null;
+    }
+    lightStartedRef.current = false;
+    if (sessionTimeoutRef.current) {
+      window.clearTimeout(sessionTimeoutRef.current);
+      sessionTimeoutRef.current = null;
+    }
+    resetHold();
     if (timerRef.current) {
       window.clearInterval(timerRef.current);
       timerRef.current = null;
@@ -103,7 +199,7 @@ export function LivenessChallenge({
     streamRef.current?.getTracks().forEach((track) => track.stop());
     streamRef.current = null;
     setRunning(false);
-  }, []);
+  }, [resetHold]);
 
   useEffect(() => {
     mountedRef.current = true;
@@ -198,73 +294,165 @@ export function LivenessChallenge({
     try {
       const frame = await grabFrame();
       if (!frame) return;
-      const response = await accountProfileApi.livenessPose(frame);
+      const refFrame = phaseRef.current >= 1 ? framesRef.current[0] : undefined;
+      const response = await accountProfileApi.livenessPose(frame, refFrame);
       const pose = response.data;
       if (!pose.face_found || pose.yaw == null) {
+        resetHold();
         setLiveYaw(null);
-        setStatus({ key: "noFace" });
+        if (lightTimerRef.current) {
+          window.clearTimeout(lightTimerRef.current);
+          lightTimerRef.current = null;
+          lightStartedRef.current = false;
+        }
+        if (pose.occluded) {
+          if (phaseRef.current >= 1) {
+            framesRef.current = [];
+            phaseRef.current = 0;
+            setPhaseIdx(0);
+          }
+          const key =
+            (pose.occlusion_reason && OCCLUSION_REASON_MAP[pose.occlusion_reason]) ||
+            "occludedFace";
+          setStatus({ key });
+        } else {
+          setStatus({ key: pose.partial_face ? "partialFace" : "noFace" });
+        }
+        return;
+      }
+      if (pose.same_person === false) {
+        resetHold();
+        framesRef.current = [];
+        phaseRef.current = 0;
+        setPhaseIdx(0);
+        setLiveYaw(null);
+        setError(tRef.current("liveness.faceChangedError"));
+        stop();
         return;
       }
       setLiveYaw(pose.yaw);
       const phase = phaseRef.current;
 
       if (phase === 0) {
-        if (Math.abs(pose.yaw) <= STRAIGHT_MAX) {
-          await collect(2);
-          phaseRef.current = 1;
-          setPhaseIdx(1);
-          setStatus({ key: "turnLeftHint" });
+        const levelOk =
+          Math.abs(pose.pitch ?? 0) <= PITCH_ROLL_MAX &&
+          Math.abs(pose.roll ?? 0) <= PITCH_ROLL_MAX;
+        if (Math.abs(pose.yaw) <= STRAIGHT_MAX && levelOk) {
+          setStatus({ key: "straightHint" });
+          if (advanceHold()) {
+            framesRef.current.push(frame);
+            await collect(1);
+            phaseRef.current = 1;
+            setPhaseIdx(1);
+            setStatus({ key: "turnLeftHint" });
+          }
+        } else if (Math.abs(pose.yaw) <= STRAIGHT_MAX && !levelOk) {
+          resetHold();
+          setStatus({ key: "headNotLevel" });
         } else {
+          resetHold();
           setStatus({ key: "straightHint" });
         }
       } else if (phase === 1) {
         // Convention: yaw > 0 => user turned head to their own LEFT.
         if (pose.yaw >= TURN_MIN) {
-          await collect(2);
-          phaseRef.current = 2;
-          setPhaseIdx(2);
-          setStatus({ key: "turnRightHint" });
+          setStatus({ key: "turnLeftHint" });
+          if (advanceHold()) {
+            framesRef.current.push(frame);
+            await collect(1);
+            phaseRef.current = 2;
+            setPhaseIdx(2);
+            setStatus({ key: "turnRightHint" });
+          }
         } else if (pose.yaw <= -TURN_MIN) {
+          resetHold();
           setStatus({ key: "turnLeftWrong" });
         } else {
+          resetHold();
           setStatus({ key: "turnLeftHint" });
         }
       } else if (phase === 2) {
         // Phase 2 requires a RIGHT turn.
         if (pose.yaw <= -TURN_MIN) {
-          await collect(2);
-          phaseRef.current = 3;
-          setPhaseIdx(3);
-          setStatus({ key: "lightHint" });
-          if (!lightStartedRef.current) {
-            lightStartedRef.current = true;
-            window.setTimeout(() => {
-              void (async () => {
-                await collect(2);
-                doneRef.current = true;
-                setPhaseIdx(4);
-                const frontal = framesRef.current[0];
-                if (frontal) {
-                  revokePreview();
-                  const url = URL.createObjectURL(frontal);
-                  previewUrlRef.current = url;
-                  setPreviewUrl(url);
-                }
-                setStatus({ key: "done" });
-                stop();
-                onComplete(framesRef.current);
-              })();
-            }, 1500);
+          setStatus({ key: "turnRightHint" });
+          if (advanceHold()) {
+            framesRef.current.push(frame);
+            await collect(1);
+            phaseRef.current = 3;
+            setPhaseIdx(3);
+            setStatus({ key: "lightHint" });
+            if (!lightStartedRef.current) {
+              lightStartedRef.current = true;
+              lightTimerRef.current = window.setTimeout(() => {
+                lightTimerRef.current = null;
+                void (async () => {
+                  if (!mountedRef.current || doneRef.current || phaseRef.current !== 3) {
+                    return;
+                  }
+                  const finalFrame = await grabFrame();
+                  if (!finalFrame) return;
+                  const refFrame = framesRef.current[0];
+                  try {
+                    const verifyRes = await accountProfileApi.livenessPose(finalFrame, refFrame);
+                    const verifyPose = verifyRes.data;
+                    if (!verifyPose.face_found || verifyPose.occluded || verifyPose.partial_face) {
+                      lightStartedRef.current = false;
+                      framesRef.current = [];
+                      phaseRef.current = 0;
+                      setPhaseIdx(0);
+                      setLiveYaw(null);
+                      const key = verifyPose.partial_face
+                        ? "partialFace"
+                        : (verifyPose.occlusion_reason &&
+                            OCCLUSION_REASON_MAP[verifyPose.occlusion_reason]) ||
+                          "occludedFace";
+                      setStatus({ key });
+                      return;
+                    }
+                    if (verifyPose.same_person === false) {
+                      lightStartedRef.current = false;
+                      framesRef.current = [];
+                      phaseRef.current = 0;
+                      setPhaseIdx(0);
+                      setLiveYaw(null);
+                      setError(tRef.current("liveness.faceChangedError"));
+                      stop();
+                      return;
+                    }
+                  } catch {
+                    lightStartedRef.current = false;
+                    return;
+                  }
+                  framesRef.current.push(finalFrame);
+                  await collect(1);
+                  doneRef.current = true;
+                  setPhaseIdx(4);
+                  const frontal = framesRef.current[0];
+                  if (frontal) {
+                    revokePreview();
+                    const url = URL.createObjectURL(frontal);
+                    previewUrlRef.current = url;
+                    setPreviewUrl(url);
+                  }
+                  setStatus({ key: "done" });
+                  stop();
+                  onComplete(framesRef.current);
+                })();
+              }, 1500);
+            }
           }
         } else if (pose.yaw >= TURN_MIN) {
+          resetHold();
           setStatus({ key: "turnRightWrong" });
         } else {
+          resetHold();
           setStatus({ key: "turnRightHint" });
         }
       } else if (phase === 3) {
         setStatus({ key: "lightHint" });
       }
     } catch (err) {
+      resetHold();
       setStatus({
         key: "error",
         message: (err as Error)?.message || "unknown",
@@ -272,10 +460,27 @@ export function LivenessChallenge({
     } finally {
       busyRef.current = false;
     }
-  }, [collect, grabFrame, onComplete, revokePreview, stop, canLivenessPose]);
+  }, [advanceHold, resetHold, collect, grabFrame, onComplete, revokePreview, stop, canLivenessPose]);
+
+  tickRef.current = tick;
+
+  useEffect(() => {
+    if (!running || !streamRef.current) return;
+    const attach = () => {
+      if (videoRef.current && streamRef.current) {
+        if (videoRef.current.srcObject !== streamRef.current) {
+          videoRef.current.srcObject = streamRef.current;
+        }
+        videoRef.current.play().catch(() => {});
+      }
+    };
+    const id = window.requestAnimationFrame(attach);
+    return () => window.cancelAnimationFrame(id);
+  }, [running]);
 
   const start = useCallback(async () => {
     if (!canLivenessPose || startingRef.current) return;
+    if (onBeforeStart && !onBeforeStart()) return;
     startingRef.current = true;
     stop();
     revokePreview();
@@ -306,7 +511,16 @@ export function LivenessChallenge({
           videoRef.current.play().catch(() => {});
         }
       }, 50);
-      timerRef.current = window.setInterval(() => void tick(), POLL_MS);
+      timerRef.current = window.setInterval(() => void tickRef.current(), POLL_MS);
+      sessionTimeoutRef.current = window.setTimeout(() => {
+        if (!mountedRef.current || doneRef.current) return;
+        framesRef.current = [];
+        phaseRef.current = 0;
+        setPhaseIdx(0);
+        setLiveYaw(null);
+        setError(tRef.current("liveness.sessionTimeout"));
+        stop();
+      }, SESSION_TIMEOUT_MS);
     } catch (cameraError) {
       if (!mountedRef.current) return;
       const message =
@@ -317,13 +531,31 @@ export function LivenessChallenge({
     } finally {
       startingRef.current = false;
     }
-  }, [tick, stop, revokePreview, canLivenessPose]);
+  }, [stop, revokePreview, canLivenessPose, onBeforeStart]);
 
   const done = phaseIdx >= PHASE_KEYS.length;
   const progressRatio = Math.min(phaseIdx / PHASE_KEYS.length, 1);
   const progressPercent = Math.round(progressRatio * 100);
+  const isErrorBanner =
+    status.key === "partialFace" ||
+    status.key === "occludedFace" ||
+    status.key === "occludedGlasses" ||
+    status.key === "occludedMask" ||
+    status.key === "occludedHair" ||
+    status.key === "occludedEars" ||
+    status.key === "occludedBlurry" ||
+    status.key === "occludedMultipleFaces" ||
+    status.key === "occludedTooDark" ||
+    status.key === "occludedOverexposed" ||
+    status.key === "occludedTooFar" ||
+    status.key === "occludedTooClose" ||
+    status.key === "occludedEyesClosed" ||
+    status.key === "occludedSmiling";
   const isWarning =
     status.key === "noFace" ||
+    status.key === "partialFace" ||
+    status.key === "headNotLevel" ||
+    isErrorBanner ||
     status.key === "turnLeftWrong" ||
     status.key === "turnRightWrong" ||
     status.key === "error";
@@ -335,9 +567,11 @@ export function LivenessChallenge({
       : "#38bdf8";
 
   const statusMessage =
-    status.key === "error"
-      ? t("liveness.error", { message: status.message ?? "" })
-      : t(`liveness.${status.key}`);
+    countdown > 0
+      ? t("liveness.holdStillCountdown", { seconds: countdown })
+      : status.key === "error"
+        ? t("liveness.error", { message: status.message ?? "" })
+        : t(`liveness.${status.key}`);
 
   // Map raw yaw (-35..+35) to mirrored UI gauge (-1..+1, positive = right on screen)
   const yawPercent =
@@ -403,9 +637,19 @@ export function LivenessChallenge({
         </div>
       ) : null}
 
-      {/* Active Banking-style eKYC Scanner */}
-      {running ? (
-        <div className="flex flex-col items-center gap-4">
+      {/* Active Banking-style eKYC Scanner inside a locked modal dialog */}
+      <Dialog open={running}>
+        <DialogContent
+          className="max-w-md border-border/60 bg-background/95 p-5 backdrop-blur-md [&>button[aria-label='Close']]:hidden"
+          onPointerDownOutside={(e) => e.preventDefault()}
+          onInteractOutside={(e) => e.preventDefault()}
+          onEscapeKeyDown={(e) => e.preventDefault()}
+        >
+          <DialogHeader className="sr-only">
+            <DialogTitle>{t("livenessTitle")}</DialogTitle>
+            <DialogDescription>{t("livenessHint")}</DialogDescription>
+          </DialogHeader>
+          <div className="flex flex-col items-center gap-4">
           <div className="relative mx-auto aspect-[4/5] w-full max-w-[340px] overflow-hidden rounded-[32px] bg-slate-950 shadow-[0_24px_60px_-15px_rgba(2,6,23,0.75)] ring-1 ring-white/20">
             <video
               ref={videoRef}
@@ -536,6 +780,15 @@ export function LivenessChallenge({
               </button>
             </div>
 
+            {/* 3-second hold-still countdown overlay before frame capture starts */}
+            {countdown > 0 ? (
+              <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                <div className="flex size-16 items-center justify-center rounded-full bg-slate-900/75 text-3xl font-bold text-white ring-2 ring-sky-400/70 backdrop-blur-md">
+                  {countdown}
+                </div>
+              </div>
+            ) : null}
+
             {/* Side-floating animated chevrons for Left / Right turn */}
             <div className="pointer-events-none absolute inset-x-2 top-[46%] flex -translate-y-1/2 items-center justify-between">
               {phaseIdx === 1 ? (
@@ -578,9 +831,11 @@ export function LivenessChallenge({
 
               <div
                 className={`flex w-full items-center justify-center gap-2 rounded-2xl px-3.5 py-2.5 text-center text-xs font-medium text-white shadow-xl backdrop-blur-md transition-colors ${
-                  isWarning
-                    ? "bg-amber-600/90 ring-1 ring-amber-300/50"
-                    : "bg-slate-900/85 ring-1 ring-white/15"
+                  isErrorBanner
+                    ? "bg-rose-600/95 ring-1 ring-rose-300/60"
+                    : isWarning
+                      ? "bg-amber-600/90 ring-1 ring-amber-300/50"
+                      : "bg-slate-900/85 ring-1 ring-white/15"
                 }`}
               >
                 {isWarning ? (
@@ -654,8 +909,9 @@ export function LivenessChallenge({
               })}
             </div>
           </div>
-        </div>
-      ) : null}
+          </div>
+        </DialogContent>
+      </Dialog>
 
       {/* Completed Card */}
       {!running && done ? (
