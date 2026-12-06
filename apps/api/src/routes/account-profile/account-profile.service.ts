@@ -14,6 +14,7 @@ import { existsSync } from 'fs';
 import { mkdir, writeFile } from 'fs/promises';
 import { dirname, extname, isAbsolute, join, relative, resolve } from 'path';
 import { CacheService } from '../../shared/services/cache.service';
+import { EmailService } from '../../shared/services/email.service';
 import { CloudinaryService } from '../../shared/services/cloudinary.service';
 import { HashingService } from '../../shared/services/hashing.service';
 import {
@@ -61,6 +62,7 @@ export class AccountProfileService {
     private readonly hashing: HashingService,
     private readonly identityAi: IdentityAiService,
     @Optional() private readonly cacheService?: CacheService,
+    @Optional() private readonly emailService?: EmailService,
   ) {}
 
   private presentAvatarUrl(
@@ -596,6 +598,17 @@ export class AccountProfileService {
       aiScannedAt: new Date(),
       reviewedAt: status === VerificationStatus.APPROVED ? new Date() : null,
     });
+    if (status === VerificationStatus.APPROVED && this.emailService) {
+      const user = await this.repository.findGeneralProfile(userId);
+      if (user?.email) {
+        void this.emailService.sendIdentityVerificationResult({
+          email: user.email,
+          displayName: user.profile?.displayName ?? null,
+          approved: true,
+          reviewNotes,
+        });
+      }
+    }
     return this.presentIdentityDocument(document);
   }
 
