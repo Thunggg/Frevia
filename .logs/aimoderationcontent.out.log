@@ -1,7 +1,0 @@
-[2026-12-06 19:29:57] INFO    sensitiveai.rule_engine.lexicon | [lexicon] loaded 668 entries from verified_lexicon.csv (allowed statuses=['auto', 'verified'], skipped=0)
-[2026-12-06 19:29:57] INFO    sensitiveai.rule_engine | [rule_engine] ready: 668 entries, dict=v1, obfuscation=True
-[2026-12-06 19:29:57] INFO    sensitiveai.rule_engine.lexicon | [lexicon] loaded 818 entries from verified_lexicon_en_combined.csv (allowed statuses=['auto', 'verified'], skipped=0)
-[2026-12-06 19:29:57] INFO    sensitiveai.rule_engine | [rule_engine] ready: 818 entries, dict=v1-en-combined, obfuscation=True
-[2026-12-06 19:30:02] INFO    sensitiveai.inference | [inference] loaded custom head from D:\Year4\FA26\Capstone_Project\AIModerationContent\outputs\reports\sensitiveai-vi-custom\run_009\best_model on cuda
-[2026-12-06 19:30:05] INFO    sensitiveai.inference | [inference] loaded standard head from D:\Year4\FA26\Capstone_Project\AIModerationContent\outputs\reports\sensitiveai-en-stage2\run_001\best_model on cuda
-INFO:     127.0.0.1:61884 - "GET /health HTTP/1.1" 200 OK
