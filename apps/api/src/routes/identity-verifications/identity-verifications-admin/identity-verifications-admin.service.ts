@@ -2,6 +2,7 @@ import { Injectable, Optional } from '@nestjs/common';
 import { existsSync } from 'fs';
 import { NotificationType, VerificationStatus } from '@prisma/client';
 import { AppNotificationService } from '../../../shared/services/app-notification.service';
+import { EmailService } from '../../../shared/services/email.service';
 import { isAbsolute, relative, resolve } from 'path';
 import {
   IdentityVerificationAlreadyReviewedException,
@@ -19,6 +20,7 @@ export class IdentityVerificationsAdminService {
   constructor(
     private readonly repository: IdentityVerificationsAdminRepository,
     @Optional() private readonly appNotification?: AppNotificationService,
+    @Optional() private readonly emailService?: EmailService,
   ) {}
 
   private presentFileUrl<
@@ -136,6 +138,14 @@ export class IdentityVerificationsAdminService {
         href: '/freelancer/profile?tab=identity',
       },
     });
+    if (reviewed.user?.email) {
+      void this.emailService?.sendIdentityVerificationResult({
+        email: reviewed.user.email,
+        displayName: reviewed.user.profile?.displayName ?? null,
+        approved: isApproved,
+        reviewNotes,
+      });
+    }
     return this.presentFileUrl(reviewed);
   }
 
