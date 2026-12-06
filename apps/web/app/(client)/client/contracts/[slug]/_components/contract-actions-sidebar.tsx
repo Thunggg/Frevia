@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useQuery } from "@tanstack/react-query";
 import {
   AlertCircle,
   ArrowRight,
   FileCheck,
+  ListChecks,
   MessageSquare,
   CreditCard,
   CheckCircle2,
@@ -56,6 +58,7 @@ interface ContractActionsSidebarProps {
 export function ContractActionsSidebar({
   contract,
   isFreelancer,
+  basePath = "/client",
   isStartingChat = false,
   isSigning = false,
   onMessageCounterparty,
@@ -66,6 +69,7 @@ export function ContractActionsSidebar({
   onOpenConfirmReject,
 }: ContractActionsSidebarProps) {
   const t = useTranslations("contractDetail");
+  const tWorkspace = useTranslations("contractWorkspace");
   const tSidebar = useTranslations("contractWorkspace.sidebar");
   const tCommon = useTranslations("common");
   const tStatus = useTranslations("contractStatus");
@@ -84,6 +88,8 @@ export function ContractActionsSidebar({
     "/api/payments/contracts/:contractId/fund-hold/intent",
   );
   const canGetConnectStatus = can("GET", "/api/payments/connect/status");
+  const canViewMilestones = can("GET", "/api/contracts/:contractId/milestones");
+  const milestonesHref = `${basePath}/contracts/${encodeURIComponent(contract.slug || String(contract.id))}/milestones`;
 
   const shouldCheckStripeOnboarding =
     isFreelancer &&
@@ -370,6 +376,23 @@ export function ContractActionsSidebar({
           <div className="rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-3 py-2 text-[11px] text-[#686c72] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
             {tSidebar("waitingClientSign")}
           </div>
+        )}
+
+        {/* 5. Direct Milestones Workspace Shortcut */}
+        {canViewMilestones && (
+          <Button
+            asChild
+            variant="outline"
+            className="h-9 w-full cursor-pointer justify-between rounded-none border-[#090a0c]/15 bg-transparent px-3 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#090a0c] hover:border-[#0069d3] hover:bg-[#f4f5f7] hover:text-[#0069d3] dark:border-white/15 dark:text-[#f0f2f5] dark:hover:border-[#388efa] dark:hover:bg-[#1a1d21] dark:hover:text-[#388efa]"
+          >
+            <Link href={milestonesHref}>
+              <span className="inline-flex items-center gap-2">
+                <ListChecks className="size-3.5 text-[#0069d3] dark:text-[#388efa]" />
+                <span>{tWorkspace("breadcrumbMilestone")}</span>
+              </span>
+              <ArrowRight className="size-3.5" />
+            </Link>
+          </Button>
         )}
 
         {/* 6. Message Counterparty */}

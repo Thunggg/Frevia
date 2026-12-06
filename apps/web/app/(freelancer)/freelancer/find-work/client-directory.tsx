@@ -12,6 +12,7 @@ import {
   AvatarImage,
 } from "@repo/ui/components/shadcn/avatar";
 import { Button } from "@repo/ui/components/shadcn/button";
+import { EditorialPagination } from "@/components/editorial-pagination";
 import { ClientDirectoryGridSkeleton } from "../../_components/freelancer-browse-skeletons";
 
 export function ClientDirectory() {
@@ -167,32 +168,15 @@ export function ClientDirectory() {
               );
             })}
           </div>
-          {query.data.totalPages > 1 && (
-            <nav
-              aria-label={t("pagination")}
-              className="flex items-center justify-between gap-3 border-t border-[var(--lp-ring)] pt-4"
-            >
-              <Button
-                variant="outline"
-                className="h-8 cursor-pointer rounded-none border-[var(--lp-ring)] bg-transparent px-4 font-mono text-[11px] uppercase tracking-[0.06em] shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
-                disabled={page === 1 || query.isFetching}
-                onClick={() => setPage((value) => value - 1)}
-              >
-                {t("previous")}
-              </Button>
-              <span className="font-mono text-[11px] tabular-nums text-[var(--lp-fg-muted)]">
-                {t("page", { page, total: query.data.totalPages })}
-              </span>
-              <Button
-                variant="outline"
-                className="h-8 cursor-pointer rounded-none border-[var(--lp-ring)] bg-transparent px-4 font-mono text-[11px] uppercase tracking-[0.06em] shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
-                disabled={page >= query.data.totalPages || query.isFetching}
-                onClick={() => setPage((value) => value + 1)}
-              >
-                {t("next")}
-              </Button>
-            </nav>
-          )}
+          <EditorialPagination
+            currentPage={page}
+            totalPages={query.data.totalPages}
+            totalResults={query.data.total}
+            pageSize={12}
+            onPageChange={setPage}
+            isLoading={query.isFetching}
+            className="mt-4 border-t border-[var(--lp-ring)] pt-5"
+          />
         </>
       )}
       <ClientProfileSheet

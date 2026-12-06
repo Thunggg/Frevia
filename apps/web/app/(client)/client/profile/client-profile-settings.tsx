@@ -665,8 +665,8 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
             )}
           </div>
 
-          <div className="mt-6 flex overflow-x-auto pb-1 scrollbar-none">
-            <div className="flex w-full rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] p-1">
+          <div className="mt-6">
+            <div className="grid w-full grid-cols-2 gap-1 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] p-1 sm:flex sm:flex-wrap lg:flex-nowrap">
               {tabs.map((tab) => {
                 const isActive = activeTab === tab.id;
                 const Icon = tab.icon;
@@ -675,7 +675,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                     key={tab.id}
                     type="button"
                     onClick={() => handleTabChange(tab.id)}
-                    className={`flex flex-1 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-none px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.06em] transition-all duration-150 ${
+                    className={`flex flex-1 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-none px-3 py-2 font-mono text-[11px] uppercase tracking-[0.06em] transition-all duration-150 ${
                       isActive
                         ? "bg-[var(--lp-surface-alt)] font-semibold text-[var(--lp-accent)]"
                         : "font-medium text-[var(--lp-fg-muted)] hover:bg-[var(--lp-surface-alt)]/60 hover:text-[var(--lp-fg)]"

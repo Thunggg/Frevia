@@ -10,7 +10,6 @@ import {
   ArrowUpDown,
   Bookmark,
   BriefcaseBusiness,
-  ChevronLeft,
   ChevronRight,
   Clock,
   Eye,
@@ -22,6 +21,7 @@ import {
 } from "@/components/icons";
 
 import jobApiRequest from "@/apiRequests/job";
+import { EditorialPagination } from "@/components/editorial-pagination";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import {
@@ -712,76 +712,14 @@ export function BookmarksContent({
           )}
 
           {/* Pagination Controls */}
-          {pagination.totalPages > 1 ? (
-            <div className="mt-8 flex flex-col justify-between gap-4 border-t border-[var(--lp-ring)] pt-5 font-sans sm:flex-row sm:items-center">
-              <p className="font-mono text-[11px] uppercase tracking-[0.06em] tabular-nums text-[var(--lp-fg-muted)]">
-                {t("showingCount", {
-                  count: jobs.length,
-                  total: pagination.total,
-                })}
-              </p>
-
-              <div className="flex items-center gap-1.5 self-center sm:self-auto">
-                <Button
-                  variant="outline"
-                  size="icon"
-                  className="size-8 cursor-pointer rounded-none border-[var(--lp-ring)] bg-transparent shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
-                  disabled={pagination.page <= 1 || isPending}
-                  onClick={() => navigateWithFilters({ page: pagination.page - 1 })}
-                >
-                  <ChevronLeft className="size-4" />
-                </Button>
-
-                {Array.from({ length: pagination.totalPages }, (_, i) => i + 1)
-                  .filter((p) => {
-                    return (
-                      p === 1 ||
-                      p === pagination.totalPages ||
-                      Math.abs(p - pagination.page) <= 1
-                    );
-                  })
-                  .map((p, idx, arr) => {
-                    const prev = arr[idx - 1];
-                    const hasGap = prev && p - prev > 1;
-
-                    return (
-                      <span key={p} className="flex items-center">
-                        {hasGap ? (
-                          <span className="px-1 font-mono text-xs text-[var(--lp-fg-muted)]">
-                            ...
-                          </span>
-                        ) : null}
-                        <Button
-                          variant={p === pagination.page ? "default" : "outline"}
-                          size="sm"
-                          className={`size-8 cursor-pointer rounded-none p-0 font-mono text-xs tabular-nums shadow-none ${
-                            p === pagination.page
-                              ? "border border-[var(--lp-inv-bg)] bg-[var(--lp-inv-bg)] font-semibold text-[var(--lp-inv-fg)]"
-                              : "border-[var(--lp-ring)] bg-transparent hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
-                          }`}
-                          disabled={isPending}
-                          onClick={() => navigateWithFilters({ page: p })}
-                        >
-                          {p}
-                        </Button>
-                      </span>
-                    );
-                  })}
-
-                <Button
-                  variant="outline"
-                  size="icon"
-                  className="size-8 cursor-pointer rounded-none border-[var(--lp-ring)] bg-transparent shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
-                  disabled={
-                    pagination.page >= pagination.totalPages || isPending
-                  }
-                  onClick={() => navigateWithFilters({ page: pagination.page + 1 })}
-                >
-                  <ChevronRight className="size-4" />
-                </Button>
-              </div>
-            </div>
-          ) : null}
+          <EditorialPagination
+            currentPage={pagination.page}
+            totalPages={pagination.totalPages}
+            totalResults={pagination.total}
+            pageSize={pagination.limit}
+            onPageChange={(page) => navigateWithFilters({ page })}
+            isLoading={isPending}
+          />
         </div>
       </main>
 

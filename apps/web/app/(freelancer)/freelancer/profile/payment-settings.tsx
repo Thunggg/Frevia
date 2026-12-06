@@ -10,6 +10,7 @@ import {
 } from "@/components/profile/profile-skeletons";
 import { paymentApiRequest } from "@/apiRequests/payment";
 import { Button } from "@repo/ui/components/shadcn/button";
+import { EditorialPagination } from "@/components/editorial-pagination";
 import { Badge } from "@repo/ui/components/shadcn/badge";
 import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
 import {
@@ -561,39 +562,15 @@ export function PaymentSettings({ userRole }: PaymentSettingsProps) {
         </div>
 
         {/* Pagination */}
-        {transactionsData && transactionsData.totalPages > 1 && (
-          <div className="flex items-center justify-between pt-2 font-mono text-xs text-[#686c72] dark:text-[#9a9fa5]">
-            <span className="tabular-nums">
-              {t("settings.pageSummary", {
-                page: transactionsData.page,
-                totalPages: transactionsData.totalPages,
-                totalItems: transactionsData.totalItems,
-              })}
-            </span>
-            <div className="flex items-center gap-2">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setPage((p) => Math.max(1, p - 1))}
-                disabled={page <= 1}
-                className="h-8 rounded-none border-[#090a0c]/15 px-3 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
-              >
-                {t("billing.previous")}
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() =>
-                  setPage((p) => Math.min(transactionsData.totalPages, p + 1))
-                }
-                disabled={page >= transactionsData.totalPages}
-                className="h-8 rounded-none border-[#090a0c]/15 px-3 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
-              >
-                {t("billing.next")}
-              </Button>
-            </div>
-          </div>
-        )}
+        <EditorialPagination
+          currentPage={transactionsData?.page ?? page}
+          totalPages={transactionsData?.totalPages ?? 1}
+          totalResults={transactionsData?.totalItems ?? 0}
+          pageSize={10}
+          onPageChange={setPage}
+          isLoading={transactionsLoading}
+          className="mt-4 pt-4"
+        />
       </div>
       )}
     </div>

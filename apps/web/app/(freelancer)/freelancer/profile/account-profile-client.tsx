@@ -166,7 +166,7 @@ function FreelancerListSkeleton({ label }: { label: string }) {
 }
 
 const profileTabClassName =
-  "h-auto flex-1 cursor-pointer gap-2 rounded-none border border-transparent px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.06em] whitespace-nowrap text-[var(--lp-fg-muted)] transition-colors hover:text-[var(--lp-fg)] data-[state=active]:border-[var(--lp-ring)] data-[state=active]:bg-[var(--lp-surface-alt)] data-[state=active]:font-semibold data-[state=active]:text-[var(--lp-fg)] data-[state=active]:shadow-none";
+  "h-auto flex-1 cursor-pointer justify-center gap-2 rounded-none border border-transparent px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.06em] whitespace-nowrap text-[var(--lp-fg-muted)] transition-colors hover:text-[var(--lp-fg)] data-[state=active]:border-[var(--lp-ring)] data-[state=active]:bg-[var(--lp-surface-alt)] data-[state=active]:font-semibold data-[state=active]:text-[var(--lp-fg)] data-[state=active]:shadow-none";
 
 export function AccountProfileClient({
   userId,
@@ -573,7 +573,7 @@ export function AccountProfileClient({
             </div>
           ) : (
             <Tabs value={defaultTab} onValueChange={changeProfileTab}>
-              <TabsList className="mb-6 w-full justify-start overflow-x-auto overflow-y-hidden rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] p-1 shadow-none group-data-[orientation=horizontal]/tabs:h-auto">
+              <TabsList className="mb-6 grid w-full grid-cols-2 gap-1 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] p-1 shadow-none group-data-[orientation=horizontal]/tabs:h-auto sm:flex sm:flex-wrap lg:flex-nowrap">
                 <TabsTrigger className={profileTabClassName} value="general">
                   <UserRound /> {t("navPersonal")}
                 </TabsTrigger>

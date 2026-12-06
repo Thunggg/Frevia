@@ -66,7 +66,7 @@ export function BillingPaymentsPageSkeleton() {
       </section>
 
       <div className="mx-auto max-w-[1440px] space-y-5 px-4 py-8 sm:px-8 lg:px-10">
-        {/* Top Row: Card + Overview Usage Skeleton */}
+        {/* Top Row: Card + 2x2 KPI Grid Skeleton */}
         <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="flex h-full flex-col justify-between gap-4 rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 dark:border-white/10 dark:bg-[#121416]">
@@ -78,29 +78,39 @@ export function BillingPaymentsPageSkeleton() {
             </div>
           </div>
 
-          <div className="lg:col-span-7">
-            <div className="flex h-full flex-col justify-between gap-4 rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 dark:border-white/10 dark:bg-[#121416]">
-              <Skeleton className="h-5 w-40 rounded-none" />
-              <div className="grid flex-1 grid-cols-1 gap-3.5 sm:grid-cols-2">
-                {Array.from({ length: 2 }).map((_, idx) => (
-                  <div
-                    key={idx}
-                    className="flex flex-col justify-between gap-4 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] p-4 dark:border-white/10 dark:bg-[#1a1d21]"
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <Skeleton className="size-8 shrink-0 rounded-none" />
-                      <Skeleton className="h-4 w-28 rounded-none" />
-                    </div>
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between gap-2">
-                        <Skeleton className="h-3.5 w-24 rounded-none" />
-                        <Skeleton className="h-3.5 w-20 rounded-none" />
-                      </div>
-                      <Skeleton className="h-1.5 w-full rounded-none" />
-                    </div>
-                  </div>
-                ))}
+          <div className="grid grid-cols-2 gap-px border border-[#090a0c]/12 bg-[#090a0c]/12 lg:col-span-7 dark:border-white/10 dark:bg-white/10">
+            {Array.from({ length: 4 }).map((_, idx) => (
+              <div
+                key={idx}
+                className="flex flex-col justify-between gap-2 bg-[#ffffff] p-4 sm:p-5 dark:bg-[#121416]"
+              >
+                <Skeleton className="h-3.5 w-24 rounded-none" />
+                <Skeleton className="h-7 w-28 rounded-none" />
+                <Skeleton className="h-3 w-32 rounded-none" />
               </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Analytics Charts Row Skeleton (Bar Chart + Breakdown Donut) */}
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+          <div className="space-y-4 rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 lg:col-span-8 dark:border-white/10 dark:bg-[#121416]">
+            <div className="flex items-center justify-between gap-3">
+              <Skeleton className="h-4 w-44 rounded-none" />
+              <Skeleton className="h-7 w-24 rounded-none" />
+            </div>
+            <Skeleton className="h-52 w-full rounded-none" />
+          </div>
+
+          <div className="space-y-4 rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 lg:col-span-4 dark:border-white/10 dark:bg-[#121416]">
+            <Skeleton className="h-4 w-36 rounded-none" />
+            <div className="flex items-center justify-center py-2">
+              <Skeleton className="size-36 rounded-full" />
+            </div>
+            <div className="space-y-2.5">
+              <Skeleton className="h-4 w-full rounded-none" />
+              <Skeleton className="h-4 w-full rounded-none" />
+              <Skeleton className="h-4 w-4/5 rounded-none" />
             </div>
           </div>
         </div>

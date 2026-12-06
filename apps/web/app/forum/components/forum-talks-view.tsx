@@ -8,14 +8,7 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@repo/ui/components/shadcn/avatar";
-import {
-  Pagination,
-  PaginationContent,
-  PaginationItem,
-  PaginationLink,
-  PaginationNext,
-  PaginationPrevious,
-} from "@repo/ui/components/shadcn/pagination";
+import { EditorialPagination } from "@/components/editorial-pagination";
 import type {
   ForumCategoryListResponseType,
   ForumPostWithUserType,
@@ -245,43 +238,13 @@ export function ForumTalksView({
             )}
 
             {/* Pagination */}
-            {pagination && pagination.totalPages > 1 ? (
-              <div className="mt-8 border-t border-[var(--lp-ring)] pt-6">
-                <Pagination>
-                  <PaginationContent>
-                    <PaginationItem>
-                      <PaginationPrevious
-                        href={`/forum?page=${Math.max(1, pagination.page - 1)}`}
-                        className={
-                          pagination.page <= 1
-                            ? "pointer-events-none rounded-none opacity-40"
-                            : "rounded-none"
-                        }
-                      />
-                    </PaginationItem>
-                    <PaginationItem>
-                      <PaginationLink
-                        href="#"
-                        isActive
-                        className="rounded-none font-mono"
-                      >
-                        {pagination.page}
-                      </PaginationLink>
-                    </PaginationItem>
-                    <PaginationItem>
-                      <PaginationNext
-                        href={`/forum?page=${Math.min(pagination.totalPages, pagination.page + 1)}`}
-                        className={
-                          pagination.page >= pagination.totalPages
-                            ? "pointer-events-none rounded-none opacity-40"
-                            : "rounded-none"
-                        }
-                      />
-                    </PaginationItem>
-                  </PaginationContent>
-                </Pagination>
-              </div>
-            ) : null}
+            <EditorialPagination
+              currentPage={pagination?.page ?? 1}
+              totalPages={pagination?.totalPages ?? 1}
+              totalResults={pagination?.total ?? 0}
+              pageSize={pagination?.limit ?? 10}
+              pageHrefTemplate="/forum?page={page}"
+            />
           </div>
 
           {/* ── Right Column: Architectural Sidebar ── */}

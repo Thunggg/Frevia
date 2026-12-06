@@ -6,7 +6,6 @@ import { useMemo, useState } from "react";
 import "@/app/components/home-landing.css";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  ChevronLeft,
   ChevronRight,
   FileText,
   Loader2,
@@ -14,6 +13,7 @@ import {
   SlidersHorizontal,
   X,
 } from "@/components/icons";
+import { EditorialPagination } from "@/components/editorial-pagination";
 import { Input } from "@repo/ui/components/shadcn/input";
 import {
   Select,
@@ -390,9 +390,9 @@ export function ProposalList({
           </div>
 
           {/* Filter Tabs & Search / Sort Bar */}
-          <div className="mt-5 flex flex-col gap-3 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] p-1.5 md:flex-row md:items-center md:justify-between">
+          <div className="mt-5 flex flex-col gap-3 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] p-1.5 xl:flex-row xl:items-center xl:justify-between">
             <Tabs value={status} onValueChange={changeFilter}>
-              <TabsList className="h-auto gap-1 rounded-none bg-transparent p-0 font-sans">
+              <TabsList className="h-auto w-full flex-wrap justify-start gap-1 rounded-none bg-transparent p-0 font-sans">
                 <TabsTrigger
                   value="ALL"
                   className="cursor-pointer rounded-none px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-[var(--lp-fg-muted)] data-[state=active]:bg-[var(--lp-surface-alt)] data-[state=active]:font-semibold data-[state=active]:text-[var(--lp-fg)] data-[state=active]:shadow-none"
@@ -623,33 +623,15 @@ export function ProposalList({
           </div>
 
           {/* Pagination */}
-          {totalItems > 0 && totalPages > 1 ? (
-            <div className="mt-6 flex items-center justify-between border-t border-[var(--lp-ring)] pt-4 font-sans">
-              <p className="font-mono text-xs text-[var(--lp-fg-muted)]">
-                {tCommon("pageOf", { page, totalPages })}
-              </p>
-              <div className="flex gap-1.5">
-                <Button
-                  variant="outline"
-                  size="icon"
-                  className="size-8 rounded-none border-[var(--lp-ring)]"
-                  disabled={page === 1}
-                  onClick={() => setPage((current) => current - 1)}
-                >
-                  <ChevronLeft className="size-4" />
-                </Button>
-                <Button
-                  variant="outline"
-                  size="icon"
-                  className="size-8 rounded-none border-[var(--lp-ring)]"
-                  disabled={page >= totalPages}
-                  onClick={() => setPage((current) => current + 1)}
-                >
-                  <ChevronRight className="size-4" />
-                </Button>
-              </div>
-            </div>
-          ) : null}
+          <EditorialPagination
+            currentPage={page}
+            totalPages={totalPages}
+            totalResults={totalItems}
+            pageSize={PAGE_SIZE}
+            onPageChange={setPage}
+            isLoading={proposalsQuery.isFetching}
+            className="mt-6 border-t border-[var(--lp-ring)] pt-4"
+          />
         </div>
       </main>
 

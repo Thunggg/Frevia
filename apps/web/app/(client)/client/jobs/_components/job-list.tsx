@@ -66,6 +66,7 @@ type JobListProps = {
   };
   initialSearch?: string;
   initialStatus?: string;
+  isIdentityVerified?: boolean;
 };
 
 type TabFilterType =
@@ -83,6 +84,7 @@ export function JobList({
   overviewCounts,
   initialSearch = "",
   initialStatus,
+  isIdentityVerified = true,
 }: JobListProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -550,6 +552,29 @@ export function JobList({
           </div>
         </div>
 
+        {/* ── Early KYC Notice (before user clicks Post New Job) ── */}
+        {!isIdentityVerified && (
+          <div className="mt-5 flex flex-col justify-between gap-3 rounded-none border border-[#0069d3]/30 bg-[#0069d3]/8 px-4 py-3 text-xs sm:flex-row sm:items-center dark:border-[#388efa]/35 dark:bg-[#388efa]/10">
+            <div className="space-y-0.5">
+              <p className="font-semibold text-[var(--lp-fg)]">
+                {t("kycDialog.title")}
+              </p>
+              <p className="text-[var(--lp-fg-sub)]">
+                {t("kycDialog.description")}
+              </p>
+            </div>
+            <Button
+              asChild
+              size="sm"
+              className="h-8 shrink-0 cursor-pointer self-start rounded-none border border-[#090a0c] bg-[#090a0c] px-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white sm:self-auto dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+            >
+              <Link href="/client/profile?tab=identity">
+                {t("kycDialog.confirm")}
+              </Link>
+            </Button>
+          </div>
+        )}
+
         {/* ── 3 Overview Statistics Cards (Clean, no decorative icons) ── */}
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-5">
@@ -614,9 +639,9 @@ export function JobList({
         )}
 
         {/* ── Tabs & Search Filter Row ── */}
-        <div className="mt-6 flex flex-col items-stretch justify-between gap-3 border-b border-[var(--lp-ring)] pb-3 md:flex-row md:items-center">
+        <div className="mt-6 flex flex-col items-stretch justify-between gap-3 border-b border-[var(--lp-ring)] pb-3 lg:flex-row lg:items-center">
           {/* Tabs */}
-          <div className="no-scrollbar flex items-center gap-1 overflow-x-auto">
+          <div className="flex flex-wrap items-center gap-1.5">
             {[
               { id: "ALL" as const, label: t("tabAll") },
               { id: "OPEN" as const, label: t("tabOpen") },

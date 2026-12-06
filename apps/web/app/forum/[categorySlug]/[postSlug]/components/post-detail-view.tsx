@@ -320,7 +320,7 @@ export function PostDetailView({
           </div>
         </article>
 
-          <aside className="w-full shrink-0 lg:w-72 lg:pt-10">
+          <aside className="w-full shrink-0 border-t border-[var(--lp-ring)] pt-8 lg:w-72 lg:border-t-0 lg:pt-10">
             <div className="lg:sticky lg:top-20">
               <RelatedPostsSidebar
                 categoryId={resolvedCategoryId}

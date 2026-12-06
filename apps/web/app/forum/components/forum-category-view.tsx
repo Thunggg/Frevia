@@ -9,15 +9,7 @@ import {
   AvatarImage,
 } from "@repo/ui/components/shadcn/avatar";
 import { Button } from "@repo/ui/components/shadcn/button";
-import {
-  Pagination,
-  PaginationContent,
-  PaginationEllipsis,
-  PaginationItem,
-  PaginationLink,
-  PaginationNext,
-  PaginationPrevious,
-} from "@repo/ui/components/shadcn/pagination";
+import { EditorialPagination } from "@/components/editorial-pagination";
 import type {
   ForumCategoryListResponseType,
   ForumTopActiveUserListResponseType,
@@ -49,39 +41,9 @@ export function ForumCategoryView({
   const hasTopCategories = mostActiveCategories.length > 0;
   const hasTopUsers = topUsers.length > 0;
   const totalPages = Math.max(1, Math.ceil(total / limit));
-  const startItem = total === 0 ? 0 : (page - 1) * limit + 1;
-  const endItem = Math.min(page * limit, total);
-
-  const buildPageHref = (target: number) => {
-    const params = new URLSearchParams();
-    if (search) params.set("search", search);
-    if (target > 1) params.set("page", String(target));
-    const qs = params.toString();
-    return qs ? `/forum?${qs}` : "/forum";
-  };
-
-  const getPageNumbers = (): (number | "ellipsis")[] => {
-    const pages: (number | "ellipsis")[] = [];
-
-    if (totalPages <= 5) {
-      for (let i = 1; i <= totalPages; i++) {
-        pages.push(i);
-      }
-      return pages;
-    }
-
-    pages.push(1);
-    if (page > 3) pages.push("ellipsis");
-
-    const start = Math.max(2, page - 1);
-    const end = Math.min(totalPages - 1, page + 1);
-    for (let i = start; i <= end; i++) pages.push(i);
-
-    if (page < totalPages - 2) pages.push("ellipsis");
-    if (totalPages > 1) pages.push(totalPages);
-
-    return pages;
-  };
+  const pageHrefTemplate = search
+    ? `/forum?search=${encodeURIComponent(search)}&page={page}`
+    : "/forum?page={page}";
 
   return (
     <>
@@ -171,70 +133,14 @@ export function ForumCategoryView({
           )}
 
           {/* Result summary + pagination */}
-          {total > 0 ? (
-            <div className="mt-6 flex flex-col items-center justify-between gap-4 border-t border-border pt-4 sm:flex-row">
-              <p className="text-sm text-muted-foreground">
-                {t("showing")}{" "}
-                <span className="font-medium text-foreground/70">
-                  {startItem}–{endItem}
-                </span>{" "}
-                {t("of")}{" "}
-                <span className="font-medium text-foreground/70">{total}</span>{" "}
-                {t("categories", { count: total })}
-              </p>
-
-              {totalPages > 1 ? (
-                <Pagination className="mx-0 w-auto justify-end">
-                  <PaginationContent>
-                    <PaginationItem>
-                      <PaginationPrevious
-                        href={buildPageHref(Math.max(1, page - 1))}
-                        label={tCommon("previous")}
-                        ariaLabel={tCommon("previous")}
-                        aria-disabled={page <= 1}
-                        className={
-                          page <= 1
-                            ? "pointer-events-none opacity-50"
-                            : undefined
-                        }
-                      />
-                    </PaginationItem>
-
-                    {getPageNumbers().map((pageNum, index) =>
-                      pageNum === "ellipsis" ? (
-                        <PaginationItem key={`ellipsis-${index}`}>
-                          <PaginationEllipsis label={tCommon("morePages")} />
-                        </PaginationItem>
-                      ) : (
-                        <PaginationItem key={pageNum}>
-                          <PaginationLink
-                            href={buildPageHref(pageNum)}
-                            isActive={pageNum === page}
-                          >
-                            {pageNum}
-                          </PaginationLink>
-                        </PaginationItem>
-                      ),
-                    )}
-
-                    <PaginationItem>
-                      <PaginationNext
-                        href={buildPageHref(Math.min(totalPages, page + 1))}
-                        label={tCommon("next")}
-                        ariaLabel={tCommon("next")}
-                        aria-disabled={page >= totalPages}
-                        className={
-                          page >= totalPages
-                            ? "pointer-events-none opacity-50"
-                            : undefined
-                        }
-                      />
-                    </PaginationItem>
-                  </PaginationContent>
-                </Pagination>
-              ) : null}
-            </div>
-          ) : null}
+          <EditorialPagination
+            currentPage={page}
+            totalPages={totalPages}
+            totalResults={total}
+            pageSize={limit}
+            pageHrefTemplate={pageHrefTemplate}
+            className="mt-6 pt-5"
+          />
         </section>
 
         <aside className="space-y-6 lg:col-span-4">

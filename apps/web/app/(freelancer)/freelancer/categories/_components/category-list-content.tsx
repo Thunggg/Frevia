@@ -22,15 +22,9 @@ import {
   Video,
   type LucideIcon,
 } from "lucide-react";
-import {
-  ChevronLeft,
-  ChevronRight,
-  Search,
-  SearchX,
-  X,
-} from "@/components/icons";
+import { Search, SearchX, X } from "@/components/icons";
+import { EditorialPagination } from "@/components/editorial-pagination";
 
-import { Button } from "@repo/ui/components/shadcn/button";
 import type { JobCategoryBrowseItemType } from "@shared/types";
 import { CategoryGridSkeleton } from "../../../_components/freelancer-browse-skeletons";
 import "@/app/components/home-landing.css";
@@ -75,7 +69,6 @@ export function CategoryListContent({
 }: CategoryListContentProps) {
   const router = useRouter();
   const t = useTranslations("jobCategories");
-  const tCommon = useTranslations("common");
   const [isPending, startTransition] = useTransition();
   const [searchInput, setSearchInput] = useState(initialSearch);
 
@@ -297,35 +290,15 @@ export function CategoryListContent({
               </div>
             )}
 
-            {!isPending && pagination.totalPages > 1 ? (
-              <div className="mt-8 flex items-center justify-between border-t border-[var(--lp-ring)] pt-4 font-sans">
-                <p className="font-mono text-[11px] uppercase tracking-[0.06em] tabular-nums text-[var(--lp-fg-muted)]">
-                  {tCommon("pageOf", {
-                    page: pagination.page,
-                    totalPages: pagination.totalPages,
-                  })}
-                </p>
-                <div className="flex gap-1.5">
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    className="size-8 cursor-pointer rounded-none border-[var(--lp-ring)] bg-transparent shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
-                    disabled={pagination.page <= 1}
-                    onClick={() => goToPage(pagination.page - 1)}
-                  >
-                    <ChevronLeft className="size-4" />
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    className="size-8 cursor-pointer rounded-none border-[var(--lp-ring)] bg-transparent shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
-                    disabled={pagination.page >= pagination.totalPages}
-                    onClick={() => goToPage(pagination.page + 1)}
-                  >
-                    <ChevronRight className="size-4" />
-                  </Button>
-                </div>
-              </div>
+            {!isPending ? (
+              <EditorialPagination
+                currentPage={pagination.page}
+                totalPages={pagination.totalPages}
+                totalResults={pagination.total}
+                pageSize={pagination.limit}
+                onPageChange={goToPage}
+                isLoading={isPending}
+              />
             ) : null}
           </div>
         </section>

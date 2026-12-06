@@ -6,8 +6,6 @@ import { useMemo, useState } from "react";
 import {
   ArrowUpDown,
   BookmarkCheck,
-  ChevronLeft,
-  ChevronRight,
   Search,
   SlidersHorizontal,
   Trash2,
@@ -15,6 +13,7 @@ import {
 } from "@/components/icons";
 
 import savedSearchApiRequest from "@/apiRequests/saved-search";
+import { EditorialPagination } from "@/components/editorial-pagination";
 import { useActionPermission } from "@/hooks/use-action-permission";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
@@ -434,41 +433,13 @@ export function SavedSearchesContent({
               </div>
 
               {/* Pagination bar */}
-              {totalPages > 1 && (
-                <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-[var(--lp-ring)] pt-6 sm:flex-row">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.06em] tabular-nums text-[var(--lp-fg-muted)]">
-                    {t("pageOf", { current: validCurrentPage, total: totalPages })} (
-                    {filteredItems.length} {t("count", { count: filteredItems.length })})
-                  </p>
-                  <div className="flex items-center gap-2">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="h-8 cursor-pointer gap-1 rounded-none border-[var(--lp-ring)] bg-transparent font-mono text-[11px] uppercase tracking-[0.06em] shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
-                      disabled={validCurrentPage <= 1}
-                      onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
-                    >
-                      <ChevronLeft className="size-3.5" />
-                      {t("paginationPrev")}
-                    </Button>
-                    <span className="px-2 font-mono text-xs font-semibold tabular-nums text-[var(--lp-fg)]">
-                      {validCurrentPage} / {totalPages}
-                    </span>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="h-8 cursor-pointer gap-1 rounded-none border-[var(--lp-ring)] bg-transparent font-mono text-[11px] uppercase tracking-[0.06em] shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
-                      disabled={validCurrentPage >= totalPages}
-                      onClick={() =>
-                        setCurrentPage((prev) => Math.min(totalPages, prev + 1))
-                      }
-                    >
-                      {t("paginationNext")}
-                      <ChevronRight className="size-3.5" />
-                    </Button>
-                  </div>
-                </div>
-              )}
+              <EditorialPagination
+                currentPage={validCurrentPage}
+                totalPages={totalPages}
+                totalResults={filteredItems.length}
+                pageSize={pageSize}
+                onPageChange={setCurrentPage}
+              />
             </>
           )}
         </section>

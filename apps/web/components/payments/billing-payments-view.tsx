@@ -6,20 +6,18 @@ import { useLocale, useTranslations } from "next-intl";
 import {
   Eye,
   History,
-  Percent,
   RefreshCw,
   Search,
-  ShieldCheck,
-  Wallet,
 } from "lucide-react";
-import { Button } from "@repo/ui/components/shadcn/button";
 import { Skeleton } from "@repo/ui/components/shadcn/skeleton";
+import { EditorialPagination } from "@/components/editorial-pagination";
 import { useActionPermission } from "@/hooks/use-action-permission";
 import { paymentApiRequest } from "@/apiRequests/payment";
 import type {
   GetTransactionListQueryType,
   TransactionType,
 } from "@shared/types";
+import { PaymentAnalyticsCharts } from "./payment-analytics-charts";
 import { PaymentDetailSheet } from "./payment-detail-sheet";
 import { PaymentMethodCard } from "./payment-method-card";
 import { TransactionTableSkeletonRows } from "./payments-skeleton";
@@ -138,164 +136,30 @@ export function BillingPaymentsView({ mode }: BillingPaymentsViewProps) {
     .filter((t) => t.type === "REFUND" && t.status === "SUCCEEDED")
     .reduce((sum, t) => sum + Number(t.amount), 0);
 
-  const clientReleasePercent =
-    totalEscrowDeposited > 0
-      ? Math.min(100, Math.round((totalPayouts / totalEscrowDeposited) * 100))
-      : 0;
-  const clientFeeRatioPercent =
-    totalEscrowDeposited > 0
-      ? Math.min(
-        100,
-        Math.max(
-          totalPlatformFees > 0 ? 8 : 0,
-          Math.round((totalPlatformFees / totalEscrowDeposited) * 100),
-        ),
-      )
-      : 0;
-
-  const grossEarnings = totalPayouts + totalPlatformFees;
-  const freelancerNetPercent =
-    grossEarnings > 0
-      ? Math.min(100, Math.round((totalPayouts / grossEarnings) * 100))
-      : 0;
-  const freelancerFeePercent =
-    grossEarnings > 0
-      ? Math.min(
-        100,
-        Math.max(
-          totalPlatformFees > 0 ? 5 : 0,
-          Math.round((totalPlatformFees / grossEarnings) * 100),
-        ),
-      )
-      : 0;
-
   return (
     <div className="space-y-5 font-sans">
-      {/* Top Row: Virtual Payment Card / Connect Stripe + Usage Summary */}
-      <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          {isClient ? (
+      {/* Top & Analytics Section: Card + KPI Grid + Visual Cashflow & Breakdown Charts */}
+      <PaymentAnalyticsCharts
+        mode={mode}
+        cardSlot={
+          isClient ? (
             <PaymentMethodCard />
           ) : (
             <StripeConnectCard returnPath={returnPath} />
-          )}
-        </div>
-
-        {/* Overview / Usage Card */}
-        <div className="lg:col-span-7">
-          <div className="flex h-full flex-col justify-between gap-4 rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 dark:border-white/10 dark:bg-[#121416]">
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
-              {isClient
-                ? t("billing.clientUsageTitle")
-                : t("billing.freelancerUsageTitle")}
-            </h3>
-
-            <div className="grid flex-1 grid-cols-1 gap-3.5 sm:grid-cols-2">
-              <div className="flex flex-col justify-between gap-4 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] p-4 dark:border-white/10 dark:bg-[#1a1d21]">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex size-8 shrink-0 items-center justify-center rounded-none border border-[#090a0c]/12 bg-[#ffffff] text-[#686c72] dark:border-white/10 dark:bg-[#121416] dark:text-[#9a9fa5]">
-                    {isClient ? (
-                      <ShieldCheck className="size-4" />
-                    ) : (
-                      <Wallet className="size-4" />
-                    )}
-                  </div>
-                  <span className="text-[13px] font-medium text-[#090a0c] dark:text-[#f0f2f5]">
-                    {isClient
-                      ? t("billing.escrowReleased")
-                      : t("billing.netPayouts")}
-                  </span>
-                </div>
-
-                <div className="space-y-2">
-                  {isSummaryLoading ? (
-                    <>
-                      <div className="flex items-baseline justify-between gap-2">
-                        <Skeleton className="h-3.5 w-24 rounded-none" />
-                        <Skeleton className="h-3.5 w-24 rounded-none" />
-                      </div>
-                      <Skeleton className="h-1.5 w-full rounded-none" />
-                    </>
-                  ) : (
-                    <>
-                      <div className="flex items-baseline justify-between gap-2 text-xs">
-                        <span className="text-[#686c72] dark:text-[#9a9fa5]">
-                          {isClient
-                            ? t("billing.releasedOfFunded")
-                            : t("billing.percentReleased")}
-                        </span>
-                        <span className="font-mono font-semibold tabular-nums text-[#090a0c] dark:text-[#f0f2f5]">
-                          {isClient
-                            ? `${formatCurrency(totalPayouts)} / ${formatCurrency(totalEscrowDeposited)}`
-                            : `${formatCurrency(totalPayouts)} / ${formatCurrency(grossEarnings)}`}
-                        </span>
-                      </div>
-
-                      <div className="h-1.5 w-full overflow-hidden rounded-none bg-[#090a0c]/10 dark:bg-white/10">
-                        <div
-                          className="h-full rounded-none bg-[#0069d3] transition-all duration-300 dark:bg-[#388efa]"
-                          style={{
-                            width: `${isClient ? clientReleasePercent : freelancerNetPercent}%`,
-                          }}
-                        />
-                      </div>
-                    </>
-                  )}
-                </div>
-              </div>
-
-              <div className="flex flex-col justify-between gap-4 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] p-4 dark:border-white/10 dark:bg-[#1a1d21]">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex size-8 shrink-0 items-center justify-center rounded-none border border-[#090a0c]/12 bg-[#ffffff] text-[#686c72] dark:border-white/10 dark:bg-[#121416] dark:text-[#9a9fa5]">
-                    <Percent className="size-4" />
-                  </div>
-                  <span className="text-[13px] font-medium text-[#090a0c] dark:text-[#f0f2f5]">
-                    {isClient
-                      ? t("billing.clientFeesAndRefunds")
-                      : t("billing.freelancerPlatformFees")}
-                  </span>
-                </div>
-
-                <div className="space-y-2">
-                  {isSummaryLoading ? (
-                    <>
-                      <div className="flex items-baseline justify-between gap-2">
-                        <Skeleton className="h-3.5 w-28 rounded-none" />
-                        <Skeleton className="h-3.5 w-16 rounded-none" />
-                      </div>
-                      <Skeleton className="h-1.5 w-full rounded-none" />
-                    </>
-                  ) : (
-                    <>
-                      <div className="flex items-baseline justify-between gap-2 text-xs">
-                        <span className="text-[#686c72] dark:text-[#9a9fa5]">
-                          {isClient
-                            ? t("billing.refundedAmount", {
-                                amount: formatCurrency(totalRefunded),
-                              })
-                            : t("billing.deductedOnRelease")}
-                        </span>
-                        <span className="font-mono font-semibold tabular-nums text-[#090a0c] dark:text-[#f0f2f5]">
-                          {formatCurrency(totalPlatformFees)}
-                        </span>
-                      </div>
-
-                      <div className="h-1.5 w-full overflow-hidden rounded-none bg-[#090a0c]/10 dark:bg-white/10">
-                        <div
-                          className="h-full rounded-none bg-[#090a0c] transition-all duration-300 dark:bg-[#fafafa]"
-                          style={{
-                            width: `${isClient ? clientFeeRatioPercent : freelancerFeePercent}%`,
-                          }}
-                        />
-                      </div>
-                    </>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+          )
+        }
+        transactions={summaryRows}
+        isLoading={isSummaryLoading}
+        totalEscrowDeposited={totalEscrowDeposited}
+        totalPayouts={totalPayouts}
+        totalPlatformFees={totalPlatformFees}
+        totalRefunded={totalRefunded}
+        selectedType={selectedType}
+        onSelectTypeFilter={(nextType) => {
+          setSelectedType(nextType);
+          setPage(1);
+        }}
+      />
 
       {/* Bottom Section: Invoice & Payment History Table */}
       {canGetTransactions && (
@@ -376,7 +240,94 @@ export function BillingPaymentsView({ mode }: BillingPaymentsViewProps) {
             </div>
           </div>
 
-          <div className="overflow-x-auto">
+          {/* Mobile Card View (< md) */}
+          <div className="divide-y divide-[#090a0c]/10 md:hidden dark:divide-white/10">
+            {showTableSkeleton ? (
+              Array.from({ length: 4 }).map((_, idx) => (
+                <div key={idx} className="space-y-2.5 py-4">
+                  <div className="flex items-center justify-between">
+                    <Skeleton className="h-4 w-20 rounded-none" />
+                    <Skeleton className="h-5 w-16 rounded-none" />
+                  </div>
+                  <Skeleton className="h-4 w-40 rounded-none" />
+                  <div className="flex items-center justify-between pt-1">
+                    <Skeleton className="h-3.5 w-24 rounded-none" />
+                    <Skeleton className="h-4 w-20 rounded-none" />
+                  </div>
+                </div>
+              ))
+            ) : transactions.length === 0 ? (
+              <div className="py-12 text-center">
+                <div className="mx-auto flex max-w-xs flex-col items-center justify-center space-y-1.5">
+                  <div className="mb-1 flex size-9 items-center justify-center rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] text-[#686c72] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
+                    <History className="size-4" />
+                  </div>
+                  <p className="text-sm font-medium text-[#090a0c] dark:text-[#f0f2f5]">
+                    {t("billing.emptyTitle")}
+                  </p>
+                  <p className="text-xs leading-relaxed text-[#686c72] dark:text-[#9a9fa5]">
+                    {selectedType !== "ALL" ||
+                    selectedStatus !== "ALL" ||
+                    contractIdFilter
+                      ? t("billing.emptyFiltered")
+                      : isClient
+                        ? t("billing.emptyClient")
+                        : t("billing.emptyFreelancer")}
+                  </p>
+                </div>
+              </div>
+            ) : (
+              transactions.map((tx) => {
+                const txCode = `TX-${String(tx.id).padStart(4, "0")}`;
+                return (
+                  <button
+                    key={tx.id}
+                    type="button"
+                    onClick={() => setSelectedTransaction(tx)}
+                    className="flex w-full cursor-pointer flex-col gap-2 py-4 text-left transition-colors hover:bg-[#f4f5f7]/60 dark:hover:bg-[#1a1d21]/60"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-xs tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
+                        {txCode}
+                      </span>
+                      <TransactionStatusPill
+                        status={tx.status}
+                        type={tx.type}
+                      />
+                    </div>
+                    <p className="text-sm font-medium text-[#090a0c] dark:text-[#f0f2f5]">
+                      {getTransactionTypeLabel(tx.type)}
+                    </p>
+                    {tx.contractId && (
+                      <p className="truncate font-mono text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
+                        {t("detail.contractNumber", { id: tx.contractId })}
+                        {tx.contract?.job?.title
+                          ? ` · ${tx.contract.job.title}`
+                          : ""}
+                      </p>
+                    )}
+                    <div className="flex items-center justify-between pt-1">
+                      <span className="font-mono text-xs tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
+                        {formatShortDate(tx.createdAt, locale)}
+                      </span>
+                      <div className="flex items-center gap-3">
+                        <span className="font-mono text-sm font-semibold tabular-nums text-[#090a0c] dark:text-[#f0f2f5]">
+                          {formatCurrency(tx.amount, tx.currency)}
+                        </span>
+                        <span className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.04em] text-[#0069d3] dark:text-[#388efa]">
+                          <Eye className="size-3.5" />
+                          {t("billing.view")}
+                        </span>
+                      </div>
+                    </div>
+                  </button>
+                );
+              })
+            )}
+          </div>
+
+          {/* Desktop Table View (>= md) */}
+          <div className="hidden overflow-x-auto md:block">
             <table className="w-full text-left text-xs">
               <thead>
                 <tr className="border-b border-[#090a0c]/12 bg-[#f4f5f7] font-mono text-[11px] uppercase tracking-[0.06em] text-[#686c72] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
@@ -489,35 +440,15 @@ export function BillingPaymentsView({ mode }: BillingPaymentsViewProps) {
             </table>
           </div>
 
-          {totalPages > 1 && (
-            <div className="flex items-center justify-between border-t border-[#090a0c]/10 pt-3 font-mono text-xs dark:border-white/10">
-              <span className="tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
-                {t("billing.pageOf", { page, totalPages })}
-              </span>
-              <div className="flex items-center gap-2">
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  disabled={page <= 1 || showTableSkeleton}
-                  onClick={() => setPage((p) => Math.max(1, p - 1))}
-                  className="h-8 cursor-pointer rounded-none border-[#090a0c]/15 px-3 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
-                >
-                  {t("billing.previous")}
-                </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  disabled={page >= totalPages || showTableSkeleton}
-                  onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                  className="h-8 cursor-pointer rounded-none border-[#090a0c]/15 px-3 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
-                >
-                  {t("billing.next")}
-                </Button>
-              </div>
-            </div>
-          )}
+          <EditorialPagination
+            currentPage={page}
+            totalPages={totalPages}
+            totalResults={totalItems}
+            pageSize={10}
+            onPageChange={setPage}
+            isLoading={showTableSkeleton}
+            className="mt-4 pt-4"
+          />
         </div>
       )}
 

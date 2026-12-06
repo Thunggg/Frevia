@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { Button } from "@repo/ui/components/shadcn/button";
+import { EditorialPagination } from "@/components/editorial-pagination";
 import { disputeApiRequest } from "@/apiRequests/dispute";
 import { useActionPermission } from "@/hooks/use-action-permission";
 import { useMe } from "@/hooks/use-auth";
@@ -386,35 +387,15 @@ export function ResolutionCenterView({
       )}
 
       {/* ── Pagination ── */}
-      {totalPages > 1 && (
-        <div className="flex items-center justify-between border-t border-[#090a0c]/10 pt-4 font-mono text-xs dark:border-white/10">
-          <span className="tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
-            {t("pageOf", { page, totalPages })}
-          </span>
-          <div className="flex items-center gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              disabled={page <= 1 || showListSkeleton}
-              onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="h-8 cursor-pointer rounded-none border-[#090a0c]/15 px-3 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
-            >
-              {t("previous")}
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              disabled={page >= totalPages || showListSkeleton}
-              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              className="h-8 cursor-pointer rounded-none border-[#090a0c]/15 px-3 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
-            >
-              {t("next")}
-            </Button>
-          </div>
-        </div>
-      )}
+      <EditorialPagination
+        currentPage={page}
+        totalPages={totalPages}
+        totalResults={totalItems}
+        pageSize={15}
+        onPageChange={setPage}
+        isLoading={showListSkeleton}
+        className="mt-2 pt-5"
+      />
 
       {/* ── Dispute Detail Slide-over Sheet ── */}
       <ResolutionDetailSheet

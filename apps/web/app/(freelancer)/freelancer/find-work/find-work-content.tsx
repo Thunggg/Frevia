@@ -153,6 +153,7 @@ export function FindWorkContent({
   const tRec = useTranslations("recommendation");
   const tBookmark = useTranslations("bookmark");
   const tSaved = useTranslations("savedSearches");
+  const tSidebar = useTranslations("homeProfileSidebar");
   const [isPending, startTransition] = useTransition();
 
   const [searchInput, setSearchInput] = useState(initialKeyword);
@@ -796,7 +797,7 @@ export function FindWorkContent({
 
             {/* 4. Unified Tabs Row */}
             <div className="flex items-center justify-between border-b border-[var(--lp-ring)]">
-              <div className="no-scrollbar flex items-center gap-1 overflow-x-auto">
+              <div className="flex flex-wrap items-center gap-1">
                 {/* Best matches */}
                 {canViewRecommendedJobs && (
                   <button
@@ -883,6 +884,27 @@ export function FindWorkContent({
                   {t("findClients")}
                 </button>
               </div>
+            </div>
+
+            {/* Compact Mobile Profile / KYC Strip (so new freelancers see KYC & profile completion without scrolling past jobs) */}
+            <div className="flex items-center justify-between gap-3 border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-4 py-3 lg:hidden">
+              <Link
+                href="/freelancer/profile"
+                className="min-w-0 flex-1 text-xs font-medium text-[var(--lp-fg)] hover:text-[var(--lp-accent)]"
+              >
+                <span className="truncate font-semibold">
+                  {user?.profile?.displayName || tSidebar("defaultName")}
+                </span>
+                <span className="ml-2 font-mono text-[11px] tabular-nums text-[var(--lp-accent)]">
+                  · {tSidebar("completeProfile")} 40%
+                </span>
+              </Link>
+              <Link
+                href="/freelancer/profile?tab=identity"
+                className="inline-flex shrink-0 items-center gap-1 border border-[var(--lp-ring)] bg-[var(--lp-bg)] px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--lp-accent)] hover:border-[var(--lp-accent)]"
+              >
+                {tSidebar("getIdvBadge")}
+              </Link>
             </div>
 
             {/* 5. Two-Column Home Content */}

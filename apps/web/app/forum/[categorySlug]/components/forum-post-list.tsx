@@ -20,15 +20,7 @@ import {
 } from "@repo/ui/components/shadcn/avatar";
 import { Button } from "@repo/ui/components/shadcn/button";
 import { Input } from "@repo/ui/components/shadcn/input";
-import {
-  Pagination,
-  PaginationContent,
-  PaginationEllipsis,
-  PaginationItem,
-  PaginationLink,
-  PaginationNext,
-  PaginationPrevious,
-} from "@repo/ui/components/shadcn/pagination";
+import { EditorialPagination } from "@/components/editorial-pagination";
 import {
   Select,
   SelectContent,
@@ -128,29 +120,6 @@ export function ForumPostList({
     setSearchInput("");
     navigateToPage(1, "", undefined, false);
   }, [navigateToPage]);
-
-  const getPageNumbers = (): (number | "ellipsis")[] => {
-    const pages: (number | "ellipsis")[] = [];
-
-    if (totalPages <= 5) {
-      for (let i = 1; i <= totalPages; i++) {
-        pages.push(i);
-      }
-      return pages;
-    }
-
-    pages.push(1);
-    if (currentPage > 3) pages.push("ellipsis");
-
-    const start = Math.max(2, currentPage - 1);
-    const end = Math.min(totalPages - 1, currentPage + 1);
-    for (let i = start; i <= end; i++) pages.push(i);
-
-    if (currentPage < totalPages - 2) pages.push("ellipsis");
-    if (totalPages > 1) pages.push(totalPages);
-
-    return pages;
-  };
 
   return (
     <div className="space-y-6">
@@ -427,89 +396,16 @@ export function ForumPostList({
             )}
           </div>
 
-          {totalPages > 1 ? (
-            <div className="flex justify-center pt-8">
-              <Pagination>
-                <PaginationContent>
-                  <PaginationItem>
-                    <PaginationPrevious
-                      href="#"
-                      label={tCommon("previous")}
-                      ariaLabel={tCommon("previous")}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        if (currentPage > 1) {
-                          navigateToPage(
-                            currentPage - 1,
-                            currentSearch,
-                            undefined,
-                            isMyPosts,
-                          );
-                        }
-                      }}
-                      aria-disabled={currentPage <= 1}
-                      className={
-                        currentPage <= 1
-                          ? "pointer-events-none opacity-50"
-                          : undefined
-                      }
-                    />
-                  </PaginationItem>
-
-                  {getPageNumbers().map((pageNum, index) =>
-                    pageNum === "ellipsis" ? (
-                      <PaginationItem key={`ellipsis-${index}`}>
-                        <PaginationEllipsis label={tCommon("morePages")} />
-                      </PaginationItem>
-                    ) : (
-                      <PaginationItem key={pageNum}>
-                        <PaginationLink
-                          href="#"
-                          isActive={pageNum === currentPage}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            navigateToPage(
-                              pageNum,
-                              currentSearch,
-                              undefined,
-                              isMyPosts,
-                            );
-                          }}
-                        >
-                          {pageNum}
-                        </PaginationLink>
-                      </PaginationItem>
-                    ),
-                  )}
-
-                  <PaginationItem>
-                    <PaginationNext
-                      href="#"
-                      label={tCommon("next")}
-                      ariaLabel={tCommon("next")}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        if (currentPage < totalPages) {
-                          navigateToPage(
-                            currentPage + 1,
-                            currentSearch,
-                            undefined,
-                            isMyPosts,
-                          );
-                        }
-                      }}
-                      aria-disabled={currentPage >= totalPages}
-                      className={
-                        currentPage >= totalPages
-                          ? "pointer-events-none opacity-50"
-                          : undefined
-                      }
-                    />
-                  </PaginationItem>
-                </PaginationContent>
-              </Pagination>
-            </div>
-          ) : null}
+          <EditorialPagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            totalResults={pagination.total}
+            pageSize={limit}
+            isLoading={isPending}
+            onPageChange={(nextPage) =>
+              navigateToPage(nextPage, currentSearch, undefined, isMyPosts)
+            }
+          />
         </div>
       </div>
     </div>

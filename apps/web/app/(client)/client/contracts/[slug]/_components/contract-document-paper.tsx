@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 import {
+  ArrowUpRight,
   Calendar,
   FileText,
   Mail,
@@ -39,6 +40,7 @@ export function ContractDocumentPaper({
 }: ContractDocumentPaperProps) {
   const format = useFormatter();
   const t = useTranslations("contractWorkspace.paper");
+  const tWorkspace = useTranslations("contractWorkspace");
 
   const formatDate = (date: string | Date | null | undefined): string => {
     if (!date) return "—";
@@ -289,7 +291,16 @@ export function ContractDocumentPaper({
             <h2 className="text-sm font-bold uppercase tracking-wider text-zinc-950">
               {t("sec3Title")}
             </h2>
-            <div className="flex items-center gap-2 self-start sm:self-auto">
+            <div className="flex items-center gap-3 self-start sm:self-auto">
+              {hasRealMilestones && canViewMilestoneDetail && (
+                <Link
+                  href={`${basePath}/contracts/${encodeURIComponent(contract.slug || String(contract.id))}/milestones`}
+                  className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#0069D3] hover:underline"
+                >
+                  <span>{tWorkspace("breadcrumbMilestone")}</span>
+                  <ArrowUpRight className="size-3.5" />
+                </Link>
+              )}
               {canEditMilestones && canCreateMilestone && onAddMilestone && (
                 <button
                   type="button"

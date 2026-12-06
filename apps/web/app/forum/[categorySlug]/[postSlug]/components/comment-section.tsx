@@ -196,8 +196,8 @@ export function CommentSection({ postId, currentUserId }: CommentSectionProps) {
                   description={t("aiModerationScanningDesc")}
                 />
                 <AiModerationInlineError message={commentError} />
-                <div className="flex items-center justify-between gap-3">
-                  <p className="font-mono text-[11px] text-[var(--lp-fg-muted)]">
+                <div className="flex items-center justify-end gap-3 sm:justify-between">
+                  <p className="hidden font-mono text-[11px] text-[var(--lp-fg-muted)] sm:block">
                     {t("pressToSubmit")}{" "}
                     <kbd className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--lp-fg-sub)]">
                       Ctrl+Enter
