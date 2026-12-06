@@ -484,8 +484,16 @@ export class AccountProfileService {
       ai.ocr?.front?.document_number ?? ai.qr?.fields?.document_number ?? null;
     const identityNumber = this.normalizeIdentityNumber(rawIdentityNumber);
 
+    const faceScore =
+      typeof ai.face_match?.match_score === 'number'
+        ? ai.face_match.match_score
+        : null;
+    const autoApproved = aiVerified && faceScore !== null && faceScore >= 0.55;
+
     let status = aiVerified
-      ? VerificationStatus.PENDING
+      ? autoApproved
+        ? VerificationStatus.APPROVED
+        : VerificationStatus.PENDING
       : VerificationStatus.REJECTED;
     const rawReason =
       typeof ai.rejection_reason === 'string' && ai.rejection_reason.trim()
@@ -494,7 +502,9 @@ export class AccountProfileService {
           ? ai.retake_reason.trim()
           : '';
     let reviewNotes: string | null = aiVerified
-      ? null
+      ? autoApproved
+        ? 'Auto-approved by AI (face match >= 55%).'
+        : null
       : rawReason || 'AI verification failed.';
     if (!aiVerified) {
       const reason = rawReason.toLowerCase();
@@ -584,6 +594,7 @@ export class AccountProfileService {
         multiple_faces: ai.multiple_faces ?? null,
       } as Prisma.InputJsonValue,
       aiScannedAt: new Date(),
+      reviewedAt: status === VerificationStatus.APPROVED ? new Date() : null,
     });
     return this.presentIdentityDocument(document);
   }

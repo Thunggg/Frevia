@@ -72,6 +72,9 @@ export const accountProfileApi = {
       success: true;
       data: {
         face_found: boolean;
+        partial_face?: boolean;
+        occluded?: boolean;
+        occlusion_reason?: string | null;
         yaw: number | null;
         pitch: number | null;
         roll: number | null;

@@ -9,6 +9,11 @@ $freviaRoot = Split-Path -Parent $PSScriptRoot
 $workspaceRoot = Split-Path -Parent $freviaRoot
 Set-Location $freviaRoot
 
+$logDir = Join-Path $freviaRoot ".logs"
+if (-not (Test-Path $logDir)) {
+  New-Item -ItemType Directory -Path $logDir | Out-Null
+}
+
 function Ensure-AiService {
   param(
     [string]$Name,
@@ -24,11 +29,18 @@ function Ensure-AiService {
     return
   }
 
+  $slug = $Name.ToLower()
+  $outLog = Join-Path $logDir "$slug.out.log"
+  $errLog = Join-Path $logDir "$slug.err.log"
+
   Write-Host "[dev:all] Starting $Name (port $Port)..." -ForegroundColor Cyan
+  Write-Host "[dev:all]   logs: $outLog | $errLog" -ForegroundColor DarkGray
   Start-Process -FilePath "python" `
-    -ArgumentList $UvicornArgs `
+    -ArgumentList (@("-u") + $UvicornArgs) `
     -WorkingDirectory $WorkingDir `
-    -WindowStyle Minimized
+    -RedirectStandardOutput $outLog `
+    -RedirectStandardError $errLog `
+    -WindowStyle Hidden
 
   $ready = $false
   for ($i = 0; $i -lt 60; $i++) {

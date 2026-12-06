@@ -231,6 +231,8 @@ export function IdentityVerificationForm({
         setAiError(
           mapFriendlyError(document.reviewNotes || t("aiCheckFailed")),
         );
+      } else if (document.status === VerificationStatus.APPROVED) {
+        toastSuccess({ message: t("aiAutoApproved") });
       } else {
         toastSuccess({ message: t("aiSubmittedPending") });
       }

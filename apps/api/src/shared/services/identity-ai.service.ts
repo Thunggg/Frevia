@@ -42,6 +42,9 @@ export type IdentityAiVerifyResult = {
 
 export type IdentityAiPoseResult = {
   face_found: boolean;
+  partial_face?: boolean;
+  occluded?: boolean;
+  occlusion_reason?: string | null;
   yaw: number | null;
   pitch: number | null;
   roll: number | null;
@@ -130,6 +133,12 @@ export class IdentityAiService {
     );
     return {
       face_found: Boolean(result?.face_found),
+      partial_face: Boolean(result?.partial_face),
+      occluded: Boolean(result?.occluded),
+      occlusion_reason:
+        typeof result?.occlusion_reason === 'string'
+          ? result.occlusion_reason
+          : null,
       yaw: typeof result?.yaw === 'number' ? result.yaw : null,
       pitch: typeof result?.pitch === 'number' ? result.pitch : null,
       roll: typeof result?.roll === 'number' ? result.roll : null,
