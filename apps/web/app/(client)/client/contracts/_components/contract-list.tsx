@@ -2,8 +2,9 @@
 
 import { useFormatter, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Search } from "@/components/icons";
+import { EditorialPagination } from "@/components/editorial-pagination";
 import { useActionPermission } from "@/hooks/use-action-permission";
 import {
   contractApiRequest,
@@ -17,6 +18,9 @@ import { type ContractStatus } from "./contract-status-badge";
 import { ContractCard } from "./contract-card";
 import { ContractEmptyState } from "./contract-empty-state";
 import { ContractStatusTabs, type StatusTabItem } from "./contract-status-tabs";
+
+const PAGE_SIZE = 12;
+const SEARCH_FETCH_LIMIT = 50;
 
 export interface ContractListProps {
   initialData?: GetContractListResponseType | null;
@@ -35,6 +39,10 @@ export function ContractList({
 
   const [selectedTab, setSelectedTab] = useState<ContractStatus | "ALL">("ALL");
   const [searchQuery, setSearchQuery] = useState("");
+  const [page, setPage] = useState(1);
+
+  const trimmedSearch = searchQuery.trim();
+  const isSearchActive = trimmedSearch.length > 0;
 
   // Status Tabs Configuration
   const statusTabs: StatusTabItem[] = useMemo(
@@ -42,6 +50,7 @@ export function ContractList({
       { label: t("tabAll"), value: "ALL" },
       { label: tStatus("ACTIVE"), value: "ACTIVE" },
       { label: t("tabPendingSign"), value: "PENDING_SIGN" },
+      { label: tStatus("DISPUTED"), value: "DISPUTED" },
       { label: tStatus("COMPLETED"), value: "COMPLETED" },
       { label: tStatus("CANCELLED"), value: "CANCELLED" },
     ],
@@ -58,25 +67,41 @@ export function ContractList({
       })
       : t("notAvailable");
 
-  // Fetch Contracts Query
-  const { data: contractListRes } = useQuery<GetContractListResponseType>({
-    queryKey: ["contracts-list", basePath, selectedTab],
-    enabled: canViewContracts,
-    queryFn: () =>
-      contractApiRequest
-        .getContractList({
-          status: selectedTab === "ALL" ? undefined : selectedTab,
-          limit: 50,
-        })
-        .then(extractContractData),
-    initialData:
-      canViewContracts && selectedTab === "ALL" && initialData
-        ? initialData
-        : undefined,
-  });
+  const requestPage = isSearchActive ? 1 : page;
+  const requestLimit = isSearchActive ? SEARCH_FETCH_LIMIT : PAGE_SIZE;
 
-  // All Contracts
-  const allContracts = useMemo(
+  // Fetch Contracts Query
+  const { data: contractListRes, isFetching } =
+    useQuery<GetContractListResponseType>({
+      queryKey: [
+        "contracts-list",
+        basePath,
+        selectedTab,
+        requestPage,
+        requestLimit,
+      ],
+      enabled: canViewContracts,
+      placeholderData: keepPreviousData,
+      queryFn: () =>
+        contractApiRequest
+          .getContractList({
+            status: selectedTab === "ALL" ? undefined : selectedTab,
+            page: requestPage,
+            limit: requestLimit,
+          })
+          .then(extractContractData),
+      initialData:
+        canViewContracts &&
+        selectedTab === "ALL" &&
+        requestPage === 1 &&
+        requestLimit === PAGE_SIZE &&
+        initialData
+          ? initialData
+          : undefined,
+    });
+
+  // Loaded Contracts
+  const loadedContracts = useMemo(
     () =>
       canViewContracts
         ? (contractListRes?.data ?? initialData?.data ?? [])
@@ -86,29 +111,55 @@ export function ContractList({
 
   // Tab Badge Counts
   const counts = useMemo(() => {
-    return {
-      ALL: allContracts.length,
-      ACTIVE: allContracts.filter((c) => c.status === "ACTIVE").length,
-      PENDING_SIGN: allContracts.filter((c) => c.status === "PENDING_SIGN")
-        .length,
-      COMPLETED: allContracts.filter((c) => c.status === "COMPLETED").length,
-      CANCELLED: allContracts.filter((c) => c.status === "CANCELLED").length,
-    };
-  }, [allContracts]);
+    const result: Record<string, number> = {};
+    const allSnapshot =
+      selectedTab === "ALL" &&
+      contractListRes &&
+      contractListRes.totalItems <= loadedContracts.length
+        ? loadedContracts
+        : initialData && initialData.totalItems <= initialData.data.length
+          ? initialData.data
+          : null;
 
-  // Filtered & Searched Contracts
+    if (allSnapshot) {
+      result.ALL = allSnapshot.length;
+      result.ACTIVE = allSnapshot.filter((c) => c.status === "ACTIVE").length;
+      result.PENDING_SIGN = allSnapshot.filter(
+        (c) => c.status === "PENDING_SIGN",
+      ).length;
+      result.DISPUTED = allSnapshot.filter(
+        (c) => c.status === "DISPUTED",
+      ).length;
+      result.COMPLETED = allSnapshot.filter(
+        (c) => c.status === "COMPLETED",
+      ).length;
+      result.CANCELLED = allSnapshot.filter(
+        (c) => c.status === "CANCELLED",
+      ).length;
+    } else if (initialData) {
+      result.ALL = initialData.totalItems;
+    }
+
+    if (contractListRes) {
+      result[selectedTab] = contractListRes.totalItems;
+    }
+
+    return result;
+  }, [contractListRes, initialData, loadedContracts, selectedTab]);
+
+  // Filtered Contracts (when searching)
   const filteredContracts = useMemo(() => {
-    let list = allContracts;
+    let list = loadedContracts;
 
     if (selectedTab !== "ALL") {
       list = list.filter((c) => c.status === selectedTab);
     }
 
-    if (!searchQuery.trim()) {
+    if (!isSearchActive) {
       return list;
     }
 
-    const q = searchQuery.toLowerCase();
+    const q = trimmedSearch.toLowerCase();
 
     return list.filter(
       (c: ContractDetailType) =>
@@ -118,7 +169,39 @@ export function ContractList({
         String(c.id).includes(q) ||
         (c.slug && c.slug.toLowerCase().includes(q)),
     );
-  }, [allContracts, selectedTab, searchQuery]);
+  }, [loadedContracts, selectedTab, isSearchActive, trimmedSearch]);
+
+  const totalResults = isSearchActive
+    ? filteredContracts.length
+    : (contractListRes?.totalItems ?? initialData?.totalItems ?? 0);
+  const totalPages = isSearchActive
+    ? Math.max(1, Math.ceil(filteredContracts.length / PAGE_SIZE))
+    : (contractListRes?.totalPages ?? initialData?.totalPages ?? 1);
+  const currentPage = Math.min(
+    isSearchActive ? page : (contractListRes?.page ?? page),
+    totalPages,
+  );
+  const visibleContracts = useMemo(
+    () =>
+      isSearchActive
+        ? filteredContracts.slice(
+            (currentPage - 1) * PAGE_SIZE,
+            currentPage * PAGE_SIZE,
+          )
+        : filteredContracts,
+    [isSearchActive, filteredContracts, currentPage],
+  );
+
+  const handleSelectTab = (tab: ContractStatus | "ALL") => {
+    if (tab === selectedTab) return;
+    setSelectedTab(tab);
+    setPage(1);
+  };
+
+  const handleSearchChange = (value: string) => {
+    setSearchQuery(value);
+    setPage(1);
+  };
 
   if (!canViewContracts) {
     return (
@@ -137,7 +220,7 @@ export function ContractList({
         <ContractStatusTabs
           tabs={statusTabs}
           selectedTab={selectedTab}
-          onSelectTab={setSelectedTab}
+          onSelectTab={handleSelectTab}
           counts={counts}
         />
 
@@ -148,7 +231,7 @@ export function ContractList({
               type="text"
               placeholder={t("searchPlaceholder")}
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => handleSearchChange(e.target.value)}
               className="
                 h-9 w-full rounded-none
                 border border-[#090a0c]/15 bg-[#f4f5f7] py-1
@@ -166,7 +249,7 @@ export function ContractList({
       </div>
 
       {/* Contract Cards Grid or Empty State */}
-      {filteredContracts.length === 0 ? (
+      {visibleContracts.length === 0 ? (
         <ContractEmptyState
           selectedTab={selectedTab}
           basePath={basePath}
@@ -174,8 +257,12 @@ export function ContractList({
           tStatus={tStatus}
         />
       ) : (
-        <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {filteredContracts.map((contract, index) => (
+        <div
+          className={`grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 xl:grid-cols-4 ${
+            isFetching ? "opacity-70 transition-opacity" : ""
+          }`}
+        >
+          {visibleContracts.map((contract, index) => (
             <ContractCard
               key={contract.id}
               contract={contract}
@@ -188,6 +275,15 @@ export function ContractList({
           ))}
         </div>
       )}
+
+      <EditorialPagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        totalResults={totalResults}
+        pageSize={PAGE_SIZE}
+        onPageChange={(nextPage) => setPage(nextPage)}
+        isLoading={isFetching}
+      />
     </div>
   );
 }

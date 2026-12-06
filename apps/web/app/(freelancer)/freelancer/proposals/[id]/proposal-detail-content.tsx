@@ -11,6 +11,7 @@ import { ArrowLeft, Loader2 } from "@/components/icons";
 import { Controller, useForm } from "react-hook-form";
 
 import { proposalApiRequest } from "@/apiRequests/proposal";
+import { DashboardPageHeader } from "@/components/dashboard-page-header";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { ContractLifecyclePanel } from "@/components/contract-lifecycle-panel";
@@ -259,8 +260,8 @@ export function ProposalDetailContent({
     >
       {!embedded && <Header role="FREELANCER" variant="landing" />}
       <main className="flex-1">
-        <section className="border-b border-[var(--lp-ring)] bg-[var(--lp-surface)]">
-          <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-8 lg:px-10">
+        <DashboardPageHeader
+          breadcrumb={
             <Link
               href={effectiveBasePath}
               className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg-muted)] transition-colors hover:text-[var(--lp-accent)]"
@@ -268,34 +269,34 @@ export function ProposalDetailContent({
               <ArrowLeft className="size-3.5" />
               {t("backToList")}
             </Link>
-            <div className="mt-4 flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <Badge
-                  variant="secondary"
-                  className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg)]"
-                >
-                  {tStatus(proposal.status)}
-                </Badge>
-                <h1 className="display-head mt-2.5 text-2xl sm:text-3xl">
-                  {proposal.job.title}
-                </h1>
-                <p className="mt-1.5 font-mono text-xs text-[var(--lp-fg-muted)]">
-                  {t("clientLabel", {
-                    name:
-                      proposal.client.profile?.displayName ??
-                      proposal.client.email,
-                  })}
-                </p>
-              </div>
-              <Link
-                href={`${jobBaseUrl}/${proposal.job.slug}`}
-                className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--lp-accent)] hover:underline"
-              >
-                {t("viewJob")}
-              </Link>
-            </div>
-          </div>
-        </section>
+          }
+          eyebrow={
+            <Badge
+              variant="secondary"
+              className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg)]"
+            >
+              {tStatus(proposal.status)}
+            </Badge>
+          }
+          title={proposal.job.title}
+          meta={
+            <p className="font-mono text-xs text-[var(--lp-fg-muted)]">
+              {t("clientLabel", {
+                name:
+                  proposal.client.profile?.displayName ??
+                  proposal.client.email,
+              })}
+            </p>
+          }
+          actions={
+            <Link
+              href={`${jobBaseUrl}/${proposal.job.slug}`}
+              className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--lp-accent)] hover:underline"
+            >
+              {t("viewJob")}
+            </Link>
+          }
+        />
         <div className="mx-auto grid max-w-[1440px] gap-8 px-4 py-8 sm:px-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:px-10">
           {proposal.status === "HIRED" ? (
             <div className="lg:col-span-2">

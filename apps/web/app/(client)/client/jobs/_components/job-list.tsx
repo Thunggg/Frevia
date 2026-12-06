@@ -46,6 +46,7 @@ import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
 import { VerificationStatus, type JobType } from "@shared/types";
 
 import { JobPagination } from "@/app/(freelancer)/_components/job-pagination";
+import { DashboardPageHeader } from "@/components/dashboard-page-header";
 import { JobCardSkeletonList } from "./job-list-skeleton";
 import { PostJobForm } from "./post-job-form";
 
@@ -507,19 +508,12 @@ export function JobList({
 
   return (
     <div className="frevia-landing min-h-full bg-[var(--lp-bg)] font-sans text-[var(--lp-fg)]">
-      <div className="mx-auto max-w-[1440px] px-4 pt-8 pb-[calc(6rem+env(safe-area-inset-bottom))] sm:px-8 lg:px-10">
-        {/* ── Top Header Bar ── */}
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-start">
-          <div>
-            <h1 className="display-head text-2xl font-semibold tracking-tight text-[var(--lp-fg)] sm:text-3xl">
-              {t("managePostedJobs")}
-            </h1>
-            <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-[var(--lp-fg-sub)] sm:text-sm">
-              {t("managePostedJobsSubtitle")}
-            </p>
-          </div>
-
-          <div className="flex shrink-0 items-center gap-2.5">
+      {/* ── Top Header Bar ── */}
+      <DashboardPageHeader
+        title={t("managePostedJobs")}
+        description={t("managePostedJobsSubtitle")}
+        actions={
+          <>
             {/* Kho bản nháp button */}
             <Button
               type="button"
@@ -549,12 +543,15 @@ export function JobList({
                 <span>{t("postNewJob")}</span>
               </Button>
             )}
-          </div>
-        </div>
+          </>
+        }
+      />
+
+      <div className="mx-auto max-w-[1440px] px-4 pt-6 pb-[calc(6rem+env(safe-area-inset-bottom))] sm:px-8 lg:px-10">
 
         {/* ── Early KYC Notice (before user clicks Post New Job) ── */}
         {!isIdentityVerified && (
-          <div className="mt-5 flex flex-col justify-between gap-3 rounded-none border border-[#0069d3]/30 bg-[#0069d3]/8 px-4 py-3 text-xs sm:flex-row sm:items-center dark:border-[#388efa]/35 dark:bg-[#388efa]/10">
+          <div className="mb-6 flex flex-col justify-between gap-3 rounded-none border border-[#0069d3]/30 bg-[#0069d3]/8 px-4 py-3 text-xs sm:flex-row sm:items-center dark:border-[#388efa]/35 dark:bg-[#388efa]/10">
             <div className="space-y-0.5">
               <p className="font-semibold text-[var(--lp-fg)]">
                 {t("kycDialog.title")}

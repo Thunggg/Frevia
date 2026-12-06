@@ -59,13 +59,13 @@ export function TransactionTableSkeletonRows({ rows = 5 }: { rows?: number }) {
 export function BillingPaymentsPageSkeleton() {
   return (
     <div className="min-h-full bg-[#ffffff] font-sans dark:bg-[#090a0c]">
-      <section className="border-b border-[#090a0c]/12 bg-[#f4f5f7] dark:border-white/10 dark:bg-[#121416]">
-        <div className="mx-auto max-w-[1440px] px-4 pt-8 pb-6 sm:px-8 lg:px-10">
+      <section className="border-b border-[#090a0c]/12 bg-[#ffffff] dark:border-white/10 dark:bg-[#090a0c]">
+        <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-8 lg:px-10">
           <Skeleton className="h-8 w-48 rounded-none sm:h-9" />
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1440px] space-y-5 px-4 py-8 sm:px-8 lg:px-10">
+      <div className="mx-auto max-w-[1440px] space-y-5 px-4 py-6 sm:px-8 lg:px-10">
         {/* Top Row: Card + 2x2 KPI Grid Skeleton */}
         <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12">
           <div className="lg:col-span-5">

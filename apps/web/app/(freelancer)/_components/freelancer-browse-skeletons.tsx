@@ -501,7 +501,7 @@ export function ProposalDetailPageSkeleton() {
       aria-busy="true"
     >
       {/* Header summary band */}
-      <section className="border-b border-[#090a0c]/12 bg-[#f4f5f7] dark:border-white/10 dark:bg-[#121416]">
+      <section className="border-b border-[#090a0c]/12 bg-[#ffffff] dark:border-white/10 dark:bg-[#090a0c]">
         <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-8 lg:px-10">
           <Skeleton className="h-4 w-32 rounded-none" />
           <div className="mt-4 flex flex-wrap items-start justify-between gap-3">

@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { Button } from "@repo/ui/components/shadcn/button";
+import { DashboardPageHeader } from "@/components/dashboard-page-header";
 import { EditorialPagination } from "@/components/editorial-pagination";
 import { disputeApiRequest } from "@/apiRequests/dispute";
 import { useActionPermission } from "@/hooks/use-action-permission";
@@ -137,10 +138,11 @@ export function ResolutionCenterView({
   }
 
   return (
-    <div className="mx-auto space-y-5 pb-16 font-sans">
+    <div className="min-h-full bg-[var(--lp-bg)] font-sans text-[var(--lp-fg)]">
       {/* ── Page Header: Breadcrumb + Title + Total & Refresh ── */}
-      <div className="flex flex-col justify-between gap-4 border-b border-[#090a0c]/12 pb-5 dark:border-white/10 sm:flex-row sm:items-end">
-        <div className="space-y-1.5">
+      <DashboardPageHeader
+        title={t("breadcrumbDisputes")}
+        breadcrumb={
           <nav className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
             <Link
               href={basePath}
@@ -153,31 +155,30 @@ export function ResolutionCenterView({
               {t("breadcrumbDisputes")}
             </span>
           </nav>
+        }
+        actions={
+          <>
+            <span className="inline-flex h-8 items-center rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-3 font-mono text-xs font-medium tabular-nums text-[#686c72] dark:border-white/10 dark:bg-[#121416] dark:text-[#9a9fa5]">
+              {t("casesCount", { count: totalItems })}
+            </span>
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              onClick={() => void refetch()}
+              disabled={showListSkeleton}
+              aria-label={t("refreshAria")}
+              className="size-8 cursor-pointer rounded-none border-[#090a0c]/15 bg-transparent hover:border-[#0069d3] dark:border-white/12 dark:hover:border-[#388efa]"
+            >
+              <RefreshCw
+                className={`size-3.5 ${showListSkeleton ? "animate-spin" : ""}`}
+              />
+            </Button>
+          </>
+        }
+      />
 
-          <h1 className="text-2xl font-semibold tracking-tight text-[#090a0c] dark:text-[#f0f2f5] sm:text-3xl">
-            {t("breadcrumbDisputes")}
-          </h1>
-        </div>
-
-        <div className="flex shrink-0 items-center gap-2">
-          <span className="inline-flex h-8 items-center rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-3 font-mono text-xs font-medium tabular-nums text-[#686c72] dark:border-white/10 dark:bg-[#121416] dark:text-[#9a9fa5]">
-            {t("casesCount", { count: totalItems })}
-          </span>
-          <Button
-            type="button"
-            variant="outline"
-            size="icon"
-            onClick={() => void refetch()}
-            disabled={showListSkeleton}
-            aria-label={t("refreshAria")}
-            className="size-8 cursor-pointer rounded-none border-[#090a0c]/15 bg-transparent hover:border-[#0069d3] dark:border-white/12 dark:hover:border-[#388efa]"
-          >
-            <RefreshCw
-              className={`size-3.5 ${showListSkeleton ? "animate-spin" : ""}`}
-            />
-          </Button>
-        </div>
-      </div>
+      <div className="mx-auto max-w-[1440px] space-y-5 px-4 py-6 pb-16 sm:px-8 lg:px-10">
 
       {/* ── Control Bar: Filter Tabs & Search ── */}
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
@@ -407,6 +408,7 @@ export function ResolutionCenterView({
         initialDispute={selectedDispute}
         contractId={selectedDispute?.milestone?.contractId}
       />
+      </div>
     </div>
   );
 }

@@ -6,21 +6,25 @@ const TAB_WIDTHS = ["w-12", "w-20", "w-24", "w-20", "w-16", "w-16", "w-16"] as c
 export default function ClientJobsLoading() {
   return (
     <div className="min-h-full bg-[#ffffff] font-sans dark:bg-[#090a0c]">
-      <div className="mx-auto max-w-[1440px] px-4 pt-8 pb-[calc(6rem+env(safe-area-inset-bottom))] sm:px-8 lg:px-10">
-        {/* Top Header Bar */}
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-start">
-          <div className="space-y-2">
-            <Skeleton className="h-8 w-56 rounded-none sm:h-9" />
-            <Skeleton className="h-4 w-80 max-w-full rounded-none" />
-          </div>
-          <div className="flex shrink-0 items-center gap-2.5">
-            <Skeleton className="h-9 w-28 rounded-none" />
-            <Skeleton className="h-9 w-36 rounded-none" />
+      {/* Top Header Bar */}
+      <header className="border-b border-[#090a0c]/12 bg-[#ffffff] dark:border-white/10 dark:bg-[#090a0c]">
+        <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-8 lg:px-10">
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <div className="space-y-2">
+              <Skeleton className="h-8 w-56 rounded-none sm:h-9" />
+              <Skeleton className="h-4 w-80 max-w-full rounded-none" />
+            </div>
+            <div className="flex shrink-0 items-center gap-2.5">
+              <Skeleton className="h-9 w-28 rounded-none" />
+              <Skeleton className="h-9 w-36 rounded-none" />
+            </div>
           </div>
         </div>
+      </header>
 
+      <div className="mx-auto max-w-[1440px] px-4 pt-6 pb-[calc(6rem+env(safe-area-inset-bottom))] sm:px-8 lg:px-10">
         {/* 3 Overview Stats Cards */}
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           {Array.from({ length: 3 }).map((_, idx) => (
             <div key={idx} className="space-y-2.5 rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 dark:border-white/10 dark:bg-[#121416]">
               <Skeleton className="h-3.5 w-24 rounded-none" />

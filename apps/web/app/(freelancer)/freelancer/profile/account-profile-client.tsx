@@ -6,6 +6,7 @@ import { LockKeyhole } from "lucide-react";
 import "@/app/components/home-landing.css";
 
 import { accountProfileApi } from "@/apiRequests/account-profile";
+import { DashboardPageHeader } from "@/components/dashboard-page-header";
 import { useActionPermission } from "@/hooks/use-action-permission";
 import { Footer } from "@/components/footer";
 import { Header, type UserRole } from "@/components/header";
@@ -531,9 +532,10 @@ export function AccountProfileClient({
       {!embedded && <Header role={headerRole} variant="landing" />}
 
       <main className={embedded ? "min-h-0 flex-1 overflow-y-auto" : "flex-1"}>
-        <section className="border-b border-[var(--lp-ring)] bg-[var(--lp-surface)]">
-          <div className="mx-auto w-full max-w-[1440px] px-4 pt-8 pb-6 sm:px-8 lg:px-10">
-            {!embedded && (
+        <DashboardPageHeader
+          title={t("pageTitle")}
+          breadcrumb={
+            !embedded ? (
               <nav className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
                 <Link
                   href="/"
@@ -546,20 +548,9 @@ export function AccountProfileClient({
                   {t("breadcrumb")}
                 </span>
               </nav>
-            )}
-            <div
-              className={`${
-                !embedded ? "mt-4" : ""
-              } flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between`}
-            >
-              <div>
-                <h1 className="display-head text-2xl sm:text-3xl">
-                  {t("pageTitle")}
-                </h1>
-              </div>
-            </div>
-          </div>
-        </section>
+            ) : undefined
+          }
+        />
 
         <div className="mx-auto w-full max-w-[1440px] px-4 pt-6 pb-12 sm:px-8 lg:px-10">
           {loading ? (

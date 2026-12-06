@@ -36,8 +36,8 @@ export function NotificationSkeletonList({ count = 5 }: { count?: number }) {
 export function NotificationsPageSkeleton() {
   return (
     <div className="flex-1 bg-[#ffffff] font-sans dark:bg-[#090a0c]" aria-busy="true">
-      <section className="border-b border-[#090a0c]/12 bg-[#f4f5f7] dark:border-white/10 dark:bg-[#121416]">
-        <div className="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-8 lg:px-10 lg:py-8">
+      <section className="border-b border-[#090a0c]/12 bg-[#ffffff] dark:border-white/10 dark:bg-[#090a0c]">
+        <div className="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-8 lg:px-10">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-2">
               <div className="flex items-center gap-2.5">
@@ -304,16 +304,17 @@ export function ClientPostJobPageSkeleton() {
       className="flex flex-1 flex-col bg-[#ffffff] font-sans dark:bg-[#090a0c]"
       aria-busy="true"
     >
-      <section className="border-b border-[#090a0c]/12 bg-[#f4f5f7] dark:border-white/10 dark:bg-[#121416]">
-        <div className="mx-auto max-w-[1440px] px-4 py-4 sm:px-8 lg:px-10">
-          <div className="flex items-center gap-2">
+      <section className="border-b border-[#090a0c]/12 bg-[#ffffff] dark:border-white/10 dark:bg-[#090a0c]">
+        <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-8 lg:px-10">
+          <div className="mb-3 flex items-center gap-2">
             <Skeleton className="h-3.5 w-20 rounded-none" />
             <Skeleton className="h-3.5 w-24 rounded-none" />
           </div>
+          <Skeleton className="h-8 w-44 rounded-none sm:h-9" />
         </div>
       </section>
 
-      <div className="mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-8 lg:px-10 lg:py-10">
+      <div className="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-8 lg:px-10">
         <div className="space-y-6 rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-6 dark:border-white/10 dark:bg-[#121416] sm:p-10">
           <div className="space-y-2 border-b border-[#090a0c]/10 pb-5 dark:border-white/10">
             <Skeleton className="h-7 w-52 rounded-none" />

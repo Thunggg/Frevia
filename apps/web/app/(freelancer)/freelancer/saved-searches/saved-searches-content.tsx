@@ -13,6 +13,7 @@ import {
 } from "@/components/icons";
 
 import savedSearchApiRequest from "@/apiRequests/saved-search";
+import { DashboardPageHeader } from "@/components/dashboard-page-header";
 import { EditorialPagination } from "@/components/editorial-pagination";
 import { useActionPermission } from "@/hooks/use-action-permission";
 import { Footer } from "@/components/footer";
@@ -179,9 +180,9 @@ export function SavedSearchesContent({
 
       <main className="flex-1">
         {/* Banner Section */}
-        <section className="border-b border-[var(--lp-ring)] bg-[var(--lp-bg)]">
-          <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-8 lg:px-10">
-            {!embedded && (
+        <DashboardPageHeader
+          breadcrumb={
+            !embedded ? (
               <nav className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
                 <Link
                   href="/"
@@ -194,34 +195,23 @@ export function SavedSearchesContent({
                   {t("breadcrumb")}
                 </span>
               </nav>
-            )}
-            <div
-              className={`${
-                !embedded ? "mt-4" : ""
-              } flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between`}
-            >
-              <div>
-                <h1 className="display-head flex items-center gap-2.5 text-2xl sm:text-3xl">
-                  <BookmarkCheck className="size-6 text-[var(--lp-accent)]" />
-                  {t("title")}
-                </h1>
-                <p className="mt-1.5 text-xs font-normal text-[var(--lp-fg-muted)] sm:text-sm">
-                  {t("subtitle")}
+            ) : undefined
+          }
+          title={t("title")}
+          description={t("subtitle")}
+          actions={
+            canViewSavedSearches ? (
+              <div className="flex items-center gap-2.5">
+                <span className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-2.5 py-1 font-mono text-[11px] font-semibold tabular-nums text-[var(--lp-fg)]">
+                  {items.length}/30
+                </span>
+                <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
+                  {t("count", { count: items.length })}
                 </p>
               </div>
-              {canViewSavedSearches && (
-                <div className="flex items-center gap-2.5">
-                  <span className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-2.5 py-1 font-mono text-[11px] font-semibold tabular-nums text-[var(--lp-fg)]">
-                    {items.length}/30
-                  </span>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
-                    {t("count", { count: items.length })}
-                  </p>
-                </div>
-              )}
-            </div>
-          </div>
-        </section>
+            ) : undefined
+          }
+        />
 
         {/* Content Section */}
         <section className="mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-8 lg:px-10">

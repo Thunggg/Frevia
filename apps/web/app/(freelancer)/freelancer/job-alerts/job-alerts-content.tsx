@@ -13,6 +13,7 @@ import {
 } from "@/components/icons";
 
 import jobAlertApiRequest from "@/apiRequests/job-alert";
+import { DashboardPageHeader } from "@/components/dashboard-page-header";
 import { useActionPermission } from "@/hooks/use-action-permission";
 import { Badge } from "@repo/ui/components/shadcn/badge";
 import { Button } from "@repo/ui/components/shadcn/button";
@@ -248,38 +249,29 @@ export function JobAlertsContent({
   return (
     <div className="frevia-landing flex min-h-0 flex-1 flex-col bg-[var(--lp-bg)] font-sans text-[var(--lp-fg)]">
       {/* Header Banner */}
-      <section className="border-b border-[var(--lp-ring)] bg-[var(--lp-bg)]">
-        <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-8 lg:px-10">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h1 className="display-head flex items-center gap-2.5 text-2xl sm:text-3xl">
-                <Bell className="size-6 text-[var(--lp-accent)]" />
-                {t("title")}
-              </h1>
-              <p className="mt-1.5 max-w-xl text-xs font-normal text-[var(--lp-fg-muted)] sm:text-sm">
-                {t("subtitle")}
-              </p>
-            </div>
-            <div className="flex items-center gap-3">
-              {canViewJobAlerts && (
-                <span className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] tabular-nums text-[var(--lp-fg-muted)]">
-                  {t("limitIndicator", { count: alerts.length })}
-                </span>
-              )}
-              {canCreateJobAlert && (
-                <Button
-                  onClick={handleOpenCreate}
-                  disabled={isLimitReached}
-                  className="h-10 cursor-pointer gap-1.5 rounded-none border border-[var(--lp-inv-bg)] bg-[var(--lp-inv-bg)] px-4 text-xs font-medium text-[var(--lp-inv-fg)] shadow-none transition-colors hover:border-[var(--lp-accent)] hover:bg-[var(--lp-accent)] hover:text-white"
-                >
-                  <Plus className="size-4" />
-                  {t("createAlert")}
-                </Button>
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
+      <DashboardPageHeader
+        title={t("title")}
+        description={t("subtitle")}
+        actions={
+          <>
+            {canViewJobAlerts && (
+              <span className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] tabular-nums text-[var(--lp-fg-muted)]">
+                {t("limitIndicator", { count: alerts.length })}
+              </span>
+            )}
+            {canCreateJobAlert && (
+              <Button
+                onClick={handleOpenCreate}
+                disabled={isLimitReached}
+                className="h-10 cursor-pointer gap-1.5 rounded-none border border-[var(--lp-inv-bg)] bg-[var(--lp-inv-bg)] px-4 text-xs font-medium text-[var(--lp-inv-fg)] shadow-none transition-colors hover:border-[var(--lp-accent)] hover:bg-[var(--lp-accent)] hover:text-white"
+              >
+                <Plus className="size-4" />
+                {t("createAlert")}
+              </Button>
+            )}
+          </>
+        }
+      />
 
       {/* Main Content */}
       <section className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-8 sm:px-8 lg:px-10">

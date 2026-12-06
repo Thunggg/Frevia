@@ -23,6 +23,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Search, SearchX, X } from "@/components/icons";
+import { DashboardPageHeader } from "@/components/dashboard-page-header";
 import { EditorialPagination } from "@/components/editorial-pagination";
 
 import type { JobCategoryBrowseItemType } from "@shared/types";
@@ -110,23 +111,12 @@ export function CategoryListContent({
   return (
     <div className="frevia-landing flex flex-1 flex-col bg-[var(--lp-bg)] pb-20 font-sans text-[var(--lp-fg)]">
       {/* ── 01. Editorial Header & Search Band ── */}
-      <section className="border-b border-[var(--lp-ring)] bg-[var(--lp-bg)]">
-        <div className="mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-8 lg:px-10 lg:py-10">
-          <span className="v-chip v-chip--active">
-            <span className="v-chip__dot" />
-            {t("heroEyebrow")}
-          </span>
-
-          <h1 className="display-head mt-3 text-3xl sm:text-4xl">
-            {t("heroTitle")}
-          </h1>
-
-          <p className="mt-2.5 max-w-2xl text-xs leading-relaxed text-[var(--lp-fg-muted)] sm:text-sm">
-            {t("listSubtitle")}
-          </p>
-
-          {/* Search Bar */}
-          <form onSubmit={handleSearchSubmit} className="mt-6 max-w-2xl">
+      <DashboardPageHeader
+        title={t("heroTitle")}
+        description={t("listSubtitle")}
+      >
+        {/* Search Bar */}
+        <form onSubmit={handleSearchSubmit} className="max-w-2xl">
             <div className="flex flex-col gap-2 border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-2 sm:flex-row sm:items-center">
               <div className="relative flex flex-1 items-center">
                 <Search className="pointer-events-none absolute left-3 size-4 text-[var(--lp-fg-muted)]" />
@@ -161,8 +151,7 @@ export function CategoryListContent({
               </button>
             </div>
           </form>
-        </div>
-      </section>
+      </DashboardPageHeader>
 
       <div className="mx-auto w-full max-w-[1440px] flex-1 px-4 pt-8 sm:px-8 lg:px-10">
         {/* ── 02. Popular Categories ── */}

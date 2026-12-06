@@ -13,9 +13,7 @@ export async function generateMetadata() {
 export default async function FreelancerDisputesPage() {
   return (
     <div className="frevia-landing min-h-full bg-[var(--lp-bg)] font-sans text-[var(--lp-fg)]">
-      <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-8 lg:px-10">
-        <ResolutionCenterView basePath="/freelancer" />
-      </div>
+      <ResolutionCenterView basePath="/freelancer" />
     </div>
   );
 }

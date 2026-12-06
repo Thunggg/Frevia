@@ -41,6 +41,7 @@ import {
   AvatarImage,
 } from "@repo/ui/components/shadcn/avatar";
 import { Button } from "@repo/ui/components/shadcn/button";
+import { DashboardPageHeader } from "@/components/dashboard-page-header";
 import { ClientJobProposalCardsSkeleton } from "@/components/skeletons/shared-feature-skeletons";
 import { Tabs, TabsList, TabsTrigger } from "@repo/ui/components/shadcn/tabs";
 import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
@@ -339,33 +340,31 @@ export function ProposalList({
   return (
     <div className="frevia-landing flex min-h-full flex-col bg-[var(--lp-bg)] pb-[calc(5rem+env(safe-area-inset-bottom))] font-sans text-[var(--lp-fg)]">
       <main className="flex-1 font-sans">
-        <div className="mx-auto max-w-[1440px] px-4 pt-6 sm:px-8 lg:px-10">
-          {/* Breadcrumb & Header */}
-          <nav className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
-            <Link
-              href="/client/jobs"
-              className="font-medium hover:text-[var(--lp-fg)]"
-            >
-              {t("breadcrumbJobs")}
-            </Link>
-            <span className="text-[var(--lp-ring)]">/</span>
-            <Link
-              href={`/client/jobs/${jobId}`}
-              className="max-w-[240px] truncate font-medium hover:text-[var(--lp-fg)]"
-            >
-              {jobTitle}
-            </Link>
-            <span className="text-[var(--lp-ring)]">/</span>
-            <span className="font-semibold text-[var(--lp-fg)]">
-              {t("breadcrumbProposals")}
-            </span>
-          </nav>
-
-          <div className="mt-4 border-b border-[var(--lp-ring)] pb-5">
-            <h1 className="display-head text-2xl font-semibold tracking-tight text-[var(--lp-fg)] sm:text-3xl">
-              {jobTitle}
-            </h1>
-            <div className="mt-2 flex flex-wrap items-center gap-2 font-mono text-xs text-[var(--lp-fg-muted)]">
+        <DashboardPageHeader
+          title={jobTitle}
+          breadcrumb={
+            <nav className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
+              <Link
+                href="/client/jobs"
+                className="font-medium hover:text-[var(--lp-fg)]"
+              >
+                {t("breadcrumbJobs")}
+              </Link>
+              <span className="text-[var(--lp-ring)]">/</span>
+              <Link
+                href={`/client/jobs/${jobId}`}
+                className="max-w-[240px] truncate font-medium hover:text-[var(--lp-fg)]"
+              >
+                {jobTitle}
+              </Link>
+              <span className="text-[var(--lp-ring)]">/</span>
+              <span className="font-semibold text-[var(--lp-fg)]">
+                {t("breadcrumbProposals")}
+              </span>
+            </nav>
+          }
+          meta={
+            <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[var(--lp-fg-muted)]">
               {hiringType === "SINGLE" ? (
                 <span>{t("hiringTypeSingleBadge")}</span>
               ) : hiringType === "MULTIPLE" ? (
@@ -387,10 +386,12 @@ export function ProposalList({
                 </>
               ) : null}
             </div>
-          </div>
+          }
+        />
 
+        <div className="mx-auto max-w-[1440px] px-4 pt-6 sm:px-8 lg:px-10">
           {/* Filter Tabs & Search / Sort Bar */}
-          <div className="mt-5 flex flex-col gap-3 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] p-1.5 xl:flex-row xl:items-center xl:justify-between">
+          <div className="flex flex-col gap-3 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] p-1.5 xl:flex-row xl:items-center xl:justify-between">
             <Tabs value={status} onValueChange={changeFilter}>
               <TabsList className="h-auto w-full flex-wrap justify-start gap-1 rounded-none bg-transparent p-0 font-sans">
                 <TabsTrigger

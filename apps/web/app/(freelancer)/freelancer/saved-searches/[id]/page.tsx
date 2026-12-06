@@ -1,7 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, Search, SlidersHorizontal } from "@/components/icons";
+import { ArrowLeft, Search } from "@/components/icons";
+import { DashboardPageHeader } from "@/components/dashboard-page-header";
 
 import savedSearchServerRequest from "@/apiRequests/saved-search.server";
 import {
@@ -94,8 +95,9 @@ export default async function FreelancerSavedSearchDetailPage({
   return (
     <div className="flex min-h-0 flex-1 flex-col bg-[#ffffff] font-sans text-[#090a0c] dark:bg-[#090a0c] dark:text-[#f0f2f5]">
       <main className="flex-1">
-        <section className="border-b border-[#090a0c]/12 bg-[#ffffff] dark:border-white/10 dark:bg-[#090a0c]">
-          <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6 lg:px-8">
+        <DashboardPageHeader
+          containerClassName="max-w-3xl sm:px-6 lg:px-8"
+          breadcrumb={
             <Button
               asChild
               variant="ghost"
@@ -106,21 +108,14 @@ export default async function FreelancerSavedSearchDetailPage({
                 {t("breadcrumb")}
               </Link>
             </Button>
-            <div className="mt-4 flex items-start gap-4">
-              <div className="flex size-12 shrink-0 items-center justify-center rounded-none border border-[#0069d3]/25 bg-[#0069d3]/10 text-[#0069d3] dark:border-[#388efa]/30 dark:bg-[#388efa]/15 dark:text-[#388efa]">
-                <SlidersHorizontal className="size-5" />
-              </div>
-              <div>
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#0069d3] dark:text-[#388efa]">
-                  {t("detailBadge")}
-                </p>
-                <h1 className="mt-1 text-2xl font-medium tracking-[-0.02em] sm:text-3xl">
-                  {savedSearch.name}
-                </h1>
-              </div>
-            </div>
-          </div>
-        </section>
+          }
+          eyebrow={
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#0069d3] dark:text-[#388efa]">
+              {t("detailBadge")}
+            </p>
+          }
+          title={savedSearch.name}
+        />
 
         <section className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
           <div className="rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 sm:p-6 dark:border-white/10 dark:bg-[#121416]">

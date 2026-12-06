@@ -8,8 +8,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Be Vietnam Pro", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-aquire: var(--font-aquire);
   --font-chunk: var(--font-aquire);
   --font-logo: var(--font-aquire);
@@ -218,7 +218,7 @@ html.forum-theme [data-slot="skeleton"] {
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-family: var(--font-sans);
   }
 
   button:not(:disabled),
@@ -620,7 +620,7 @@ input::-webkit-contacts-auto-fill-button {
 /* Sonner editorial toast styling */
 [data-sonner-toaster] [data-sonner-toast] {
   border-radius: 0 !important;
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans);
 }
 
 [data-sonner-toaster] [data-sonner-toast][data-type="success"] {

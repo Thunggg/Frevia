@@ -21,6 +21,7 @@ import {
 } from "@/components/icons";
 
 import jobApiRequest from "@/apiRequests/job";
+import { DashboardPageHeader } from "@/components/dashboard-page-header";
 import { EditorialPagination } from "@/components/editorial-pagination";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
@@ -352,9 +353,9 @@ export function BookmarksContent({
 
       <main className="flex-1 font-sans">
         {/* Page Header */}
-        <section className="border-b border-[var(--lp-ring)] bg-[var(--lp-bg)]">
-          <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-8 lg:px-10">
-            {!embedded && (
+        <DashboardPageHeader
+          breadcrumb={
+            !embedded ? (
               <nav className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
                 <Link
                   href="/"
@@ -367,31 +368,18 @@ export function BookmarksContent({
                   {t("breadcrumb")}
                 </span>
               </nav>
-            )}
-
-            <div
-              className={`${
-                !embedded ? "mt-4" : ""
-              } flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between`}
-            >
-              <div>
-                <h1 className="display-head text-2xl sm:text-3xl">
-                  {t("title")}
-                </h1>
-                <p className="mt-1.5 text-xs font-normal text-[var(--lp-fg-muted)] sm:text-sm">
-                  {t("subtitle")}
-                </p>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <span className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] tabular-nums text-[var(--lp-fg-muted)]">
-                  {t("count", { count: totalCount })}
-                </span>
-              </div>
-            </div>
-
-            {/* Filter and Search Bar (UC-12.01) */}
-            <div className="mt-6 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            ) : undefined
+          }
+          title={t("title")}
+          description={t("subtitle")}
+          actions={
+            <span className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] tabular-nums text-[var(--lp-fg-muted)]">
+              {t("count", { count: totalCount })}
+            </span>
+          }
+        >
+          {/* Filter and Search Bar (UC-12.01) */}
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
               {/* Keyword Search */}
               <form
                 onSubmit={handleSearchSubmit}
@@ -475,8 +463,7 @@ export function BookmarksContent({
                 </div>
               </div>
             </div>
-          </div>
-        </section>
+        </DashboardPageHeader>
 
         {/* Content Area */}
         <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-8 lg:px-10">

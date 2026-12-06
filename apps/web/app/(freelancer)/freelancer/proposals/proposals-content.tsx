@@ -13,6 +13,7 @@ import {
   extractProposalData,
   proposalApiRequest,
 } from "@/apiRequests/proposal";
+import { DashboardPageHeader } from "@/components/dashboard-page-header";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { Button } from "@repo/ui/components/shadcn/button";
@@ -143,28 +144,22 @@ export function MyProposalsContent({
     >
       {!embedded && <Header role="FREELANCER" variant="landing" />}
       <main className="flex-1 pb-[calc(5rem+env(safe-area-inset-bottom))]">
-        <div className="mx-auto max-w-[1440px] px-4 pt-8 sm:px-8 lg:px-10">
-          {/* Page Header */}
-          <div className="border-b border-[var(--lp-ring)] pb-6">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <h1 className="display-head text-2xl sm:text-3xl">
-                  {t("title")}
-                </h1>
-                <p className="mt-1.5 text-xs text-[var(--lp-fg-sub)] sm:text-sm">
-                  {t("subtitle")}
-                </p>
-              </div>
-              {canViewMyProposals && (
-                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] tabular-nums text-[var(--lp-fg-muted)]">
-                  {t("count", { count: pagination.totalItems })}
-                </p>
-              )}
-            </div>
-          </div>
+        {/* Page Header */}
+        <DashboardPageHeader
+          title={t("title")}
+          description={t("subtitle")}
+          actions={
+            canViewMyProposals ? (
+              <span className="inline-flex h-8 items-center rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-3 font-mono text-[11px] font-medium uppercase tracking-[0.06em] tabular-nums text-[#686c72] dark:border-white/10 dark:bg-[#121416] dark:text-[#9a9fa5]">
+                {t("count", { count: pagination.totalItems })}
+              </span>
+            ) : null
+          }
+        />
 
+        <div className="mx-auto max-w-[1440px] px-4 pt-6 sm:px-8 lg:px-10">
           {/* Status Filter Tabs */}
-          <div className="mt-6 flex items-center justify-between gap-3 overflow-x-auto border-b border-[var(--lp-ring)] pb-3 no-scrollbar">
+          <div className="flex items-center justify-between gap-3 overflow-x-auto border-b border-[var(--lp-ring)] pb-3 no-scrollbar">
             <Tabs
               value={currentStatus}
               onValueChange={(value) =>

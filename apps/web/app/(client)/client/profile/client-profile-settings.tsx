@@ -13,6 +13,7 @@ import {
 } from "@repo/ui/components/shadcn/avatar";
 import { Badge } from "@repo/ui/components/shadcn/badge";
 import { Button } from "@repo/ui/components/shadcn/button";
+import { DashboardPageHeader } from "@/components/dashboard-page-header";
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -644,19 +645,12 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
 
   return (
     <div className="frevia-landing min-h-full bg-[var(--lp-bg)] font-sans text-[var(--lp-fg)]">
-      <div className="mx-auto w-full max-w-[1440px] px-4 pt-8 pb-12 sm:px-8 lg:px-10">
-        {/* ── Page Header ── */}
-        <div className="flex flex-col gap-4 border-b border-[var(--lp-ring)] pb-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h1 className="display-head text-2xl font-semibold tracking-tight text-[var(--lp-fg)] sm:text-3xl">
-              {t("pageTitle")}
-            </h1>
-          </div>
-        </div>
+      <DashboardPageHeader title={t("pageTitle")} />
 
+      <div className="mx-auto w-full max-w-[1440px] px-4 pt-6 pb-12 sm:px-8 lg:px-10">
         <div className="mx-auto w-full">
           {/* ── Editorial Tab Bar ── */}
-          <div className="mt-5">
+          <div>
             {activeTab === "company" && (
               <ProfileReviewStatus
                 revision={profileRevision}

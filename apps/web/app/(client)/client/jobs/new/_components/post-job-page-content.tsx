@@ -7,6 +7,7 @@ import { ArrowLeft, ShieldCheck } from "lucide-react";
 import "@/app/components/home-landing.css";
 
 import { PostJobForm } from "@/app/(client)/client/jobs/_components/post-job-form";
+import { DashboardPageHeader } from "@/components/dashboard-page-header";
 import { useActionPermission } from "@/hooks/use-action-permission";
 import { Button } from "@repo/ui/components/shadcn/button";
 
@@ -93,8 +94,9 @@ export function PostJobPageContent({
   return (
     <div className="frevia-landing flex min-h-dvh flex-col bg-[var(--lp-bg)] font-sans text-[var(--lp-fg)]">
       <main className="flex-1 pb-[calc(5rem+env(safe-area-inset-bottom))]">
-        <section className="border-b border-[var(--lp-ring)] bg-[var(--lp-surface)]">
-          <div className="mx-auto max-w-[1440px] px-4 py-4 sm:px-8 lg:px-10 lg:py-5">
+        <DashboardPageHeader
+          title={t("breadcrumb")}
+          breadcrumb={
             <nav className="flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
               <Link
                 href="/client/jobs"
@@ -107,10 +109,10 @@ export function PostJobPageContent({
                 {t("breadcrumb")}
               </span>
             </nav>
-          </div>
-        </section>
+          }
+        />
 
-        <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-8 lg:px-10 lg:py-10">
+        <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-8 lg:px-10">
           <div className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-6 sm:p-10">
             <PostJobForm
               mode="page"

@@ -25,6 +25,7 @@ import {
   Trash2,
   UserPlus,
 } from "@/components/icons";
+import { DashboardPageHeader } from "@/components/dashboard-page-header";
 import { Footer } from "@/components/footer";
 import { Header, type UserRole } from "@/components/header";
 import "@/app/components/home-landing.css";
@@ -262,51 +263,41 @@ export function NotificationsClient({
   const content = (
     <div className="flex-1 bg-[var(--lp-bg)] font-sans text-[var(--lp-fg)]">
       {/* Page Header Band */}
-      <section className="border-b border-[var(--lp-ring)] bg-[var(--lp-surface)]">
-        <div className="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-8 lg:px-10 lg:py-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <h1 className="display-head text-2xl sm:text-3xl">
-                  {t("title")}
-                </h1>
-                {unreadCount > 0 && (
-                  <span className="inline-flex items-center rounded-none border border-[var(--lp-accent)]/30 bg-[var(--lp-accent-soft)] px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] tabular-nums text-[var(--lp-accent)]">
-                    {t("newCount", { count: unreadCount })}
-                  </span>
-                )}
-              </div>
-              <p className="mt-1.5 max-w-[65ch] text-sm text-[var(--lp-fg-sub)]">
-                {t("description")}
-              </p>
-            </div>
-
-            {unreadCount > 0 && canMarkAllRead && (
-              <Button
-                type="button"
-                variant="outline"
-                disabled={markAllRead.isPending}
-                onClick={() =>
-                  markAllRead.mutate(undefined, {
-                    onSuccess: () =>
-                      toastSuccess({ message: t("markedAllRead") }),
-                    onError: () =>
-                      toastError({ message: t("updateFailed") }),
-                  })
-                }
-                className="h-9 shrink-0 cursor-pointer self-start rounded-none border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] px-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg)] transition-colors hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)] sm:self-auto"
-              >
-                {markAllRead.isPending ? (
-                  <Loader2 className="size-4 animate-spin text-[var(--lp-accent)]" />
-                ) : (
-                  <CheckCheck className="size-4 text-[var(--lp-accent)]" />
-                )}
-                <span>{t("markAllRead")}</span>
-              </Button>
-            )}
-          </div>
-        </div>
-      </section>
+      <DashboardPageHeader
+        title={t("title")}
+        badge={
+          unreadCount > 0 ? (
+            <span className="inline-flex items-center rounded-none border border-[var(--lp-accent)]/30 bg-[var(--lp-accent-soft)] px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] tabular-nums text-[var(--lp-accent)]">
+              {t("newCount", { count: unreadCount })}
+            </span>
+          ) : undefined
+        }
+        description={t("description")}
+        actions={
+          unreadCount > 0 && canMarkAllRead ? (
+            <Button
+              type="button"
+              variant="outline"
+              disabled={markAllRead.isPending}
+              onClick={() =>
+                markAllRead.mutate(undefined, {
+                  onSuccess: () =>
+                    toastSuccess({ message: t("markedAllRead") }),
+                  onError: () => toastError({ message: t("updateFailed") }),
+                })
+              }
+              className="h-9 shrink-0 cursor-pointer self-start rounded-none border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] px-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg)] transition-colors hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)] sm:self-auto"
+            >
+              {markAllRead.isPending ? (
+                <Loader2 className="size-4 animate-spin text-[var(--lp-accent)]" />
+              ) : (
+                <CheckCheck className="size-4 text-[var(--lp-accent)]" />
+              )}
+              <span>{t("markAllRead")}</span>
+            </Button>
+          ) : undefined
+        }
+      />
 
       {/* Main Inbox Body */}
       <div className="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-8 lg:px-10 lg:py-8">
