@@ -2368,9 +2368,9 @@
     "verificationStatusTitle": "Verification status",
     "noDocumentsYet": "No documents submitted yet.",
     "aiCheckTitle": "Verify your identity with AI",
-    "aiCheckHint": "Upload photos of the front and back of your ID card, then complete the liveness (selfie) check. Our AI reviews your submission instantly; approved submissions still require final admin approval.",
+    "aiCheckHint": "Upload a photo of the front of your ID card (back is optional), then complete the face liveness check. Submissions with 55%+ face match are automatically approved immediately.",
     "frontImageLabel": "ID card front (photo)",
-    "backImageLabel": "ID card back (photo)",
+    "backImageLabel": "ID card back (optional)",
     "fileImageHint": "JPG, PNG, or WEBP images, max 10MB each.",
     "selectFrontFirst": "Please select the front image of your ID card.",
     "livenessRequired": "Please complete the liveness check first.",
@@ -2378,6 +2378,7 @@
     "livenessHint": "Allow camera access and follow the on-screen prompts. Frames are analyzed live and never kept permanently.",
     "startVerification": "Submit for AI verification",
     "verifying": "Verifying with AI...",
+    "aiAutoApproved": "Identity verified! Your account has been automatically approved.",
     "aiSubmittedPending": "AI verification passed. Your submission is waiting for admin approval.",
     "aiSubmissionRejected": "AI verification rejected: {reason}",
     "aiCheckFailed": "AI verification is currently unavailable. Please try again later.",
@@ -2389,11 +2390,29 @@
       "opening": "Opening camera...",
       "cameraError": "Could not open camera: {message}",
       "noFace": "No face detected — move your face into the frame",
+      "partialFace": "Show your full face inside the oval frame — do not cut off part of your face",
+      "occludedFace": "Face is covered or unclear (mask, glasses, hair, blur) — uncover your face and rescan!",
+      "occludedGlasses": "Glasses detected (eyeglasses or sunglasses) — please remove your glasses and rescan!",
+      "occludedMask": "Nose or mouth is covered (mask or hand) — please uncover your face and rescan!",
+      "occludedHair": "Eyes or eyebrows are covered by hair — please pull hair back clearly and rescan!",
+      "occludedEars": "Ears are not clearly visible — please uncover both ears when looking straight!",
+      "occludedBlurry": "Face image is too blurry — please hold steady in good lighting and rescan!",
+      "occludedMultipleFaces": "Multiple faces detected — only one person is allowed in front of the camera!",
+      "occludedTooDark": "Lighting is too dark — please move to a brighter area and rescan!",
+      "occludedOverexposed": "Lighting is too bright/backlit — please avoid harsh glare and rescan!",
+      "occludedTooFar": "Face is too far away — please move closer to the camera!",
+      "occludedTooClose": "Face is too close — please move slightly back from the camera!",
+      "occludedEyesClosed": "Eyes appear closed — please open your eyes and look straight at the camera!",
+      "occludedSmiling": "Smile or open mouth detected — please keep a neutral expression with your mouth closed (do not smile)!",
+      "headNotLevel": "Keep your head level — do not tilt, look up, or look down",
+      "sessionTimeout": "Face scan session timed out (90s). Please start again.",
       "straightHint": "Look straight at the camera",
       "turnLeftHint": "Slowly turn your head to the left and hold ~1 second",
       "turnRightHint": "Turn your head to the right and hold ~1 second",
       "done": "Liveness check completed",
       "error": "Liveness check error: {message}",
+      "faceChangedError": "Face mismatch detected! You must keep the same person in front of the camera throughout the scan.",
+      "holdStillCountdown": "Hold still — starting capture in {seconds}s...",
       "phaseStraight": "Look straight",
       "phaseLeft": "Turn left",
       "phaseRight": "Turn right",
@@ -3065,6 +3084,23 @@
       "title": "Profile update rejected",
       "message": "Your profile changes were not approved.",
       "messageWithReason": "Your profile changes were not approved. Reason: {notes}"
+    },
+    "FORUM_POST_APPROVED": {
+      "title": "Forum post approved",
+      "message": "Your forum post \"{postTitle}\" has been approved and is now public."
+    },
+    "FORUM_POST_REJECTED": {
+      "title": "Forum post rejected",
+      "message": "Your forum post \"{postTitle}\" was rejected by a moderator."
+    },
+    "IDENTITY_APPROVED": {
+      "title": "Identity verification approved",
+      "message": "Your identity verification (ID card) has been approved."
+    },
+    "IDENTITY_REJECTED": {
+      "title": "Identity verification rejected",
+      "message": "Your identity verification (ID card) was rejected.",
+      "messageWithReason": "Your identity verification (ID card) was rejected. Reason: {reviewNotes}"
     }
   },
   "freelancerProfile": {

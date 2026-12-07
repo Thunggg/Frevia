@@ -1,6 +1,8 @@
 import { Injectable, Optional } from '@nestjs/common';
 import { existsSync } from 'fs';
 import { NotificationType, VerificationStatus } from '@prisma/client';
+import { AppNotificationService } from '../../../shared/services/app-notification.service';
+import { EmailService } from '../../../shared/services/email.service';
 import { isAbsolute, relative, resolve } from 'path';
 import {
   IdentityVerificationAlreadyReviewedException,
@@ -8,7 +10,6 @@ import {
   IdentityVerificationNotFoundException,
 } from './identity-verifications-admin.error';
 import { IdentityVerificationsAdminRepository } from './identity-verifications-admin.repo';
-import { AppNotificationService } from '../../../shared/services/app-notification.service';
 
 type ReviewableStatus =
   | typeof VerificationStatus.APPROVED
@@ -18,7 +19,8 @@ type ReviewableStatus =
 export class IdentityVerificationsAdminService {
   constructor(
     private readonly repository: IdentityVerificationsAdminRepository,
-    @Optional() private readonly notificationService?: AppNotificationService,
+    @Optional() private readonly appNotification?: AppNotificationService,
+    @Optional() private readonly emailService?: EmailService,
   ) {}
 
   private presentFileUrl<
@@ -117,25 +119,33 @@ export class IdentityVerificationsAdminService {
       reviewNotes,
     );
     if (!reviewed) throw IdentityVerificationNotFoundException();
-
-    const approved = status === VerificationStatus.APPROVED;
-    await this.notificationService?.send({
-      userId: reviewed.userId,
+    const isApproved = status === VerificationStatus.APPROVED;
+    await this.appNotification?.send({
+      userId: document.userId,
       type: NotificationType.SYSTEM_ANNOUNCEMENT,
-      title: approved
+      title: isApproved
         ? 'Identity verification approved'
         : 'Identity verification rejected',
-      message: approved
-        ? 'Your identity has been verified. You can now post jobs and submit proposals.'
-        : `Your identity verification was not approved.${reviewNotes ? ` Reason: ${reviewNotes}` : ''}`,
+      message: isApproved
+        ? 'Your identity verification (CCCD) has been approved.'
+        : reviewNotes
+          ? `Your identity verification (CCCD) was rejected. Reason: ${reviewNotes}`
+          : 'Your identity verification (CCCD) was rejected.',
       data: {
-        href: '/account-profile',
-        kind: approved ? 'IDENTITY_APPROVED' : 'IDENTITY_REJECTED',
+        kind: isApproved ? 'IDENTITY_APPROVED' : 'IDENTITY_REJECTED',
         documentId: reviewed.id,
-        reviewNotes: reviewNotes ?? '',
+        ...(reviewNotes ? { reviewNotes } : {}),
+        href: '/freelancer/profile?tab=identity',
       },
     });
-
+    if (reviewed.user?.email) {
+      void this.emailService?.sendIdentityVerificationResult({
+        email: reviewed.user.email,
+        displayName: reviewed.user.profile?.displayName ?? null,
+        approved: isApproved,
+        reviewNotes,
+      });
+    }
     return this.presentFileUrl(reviewed);
   }
 

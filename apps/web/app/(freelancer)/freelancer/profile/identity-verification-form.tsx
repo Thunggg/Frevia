@@ -7,7 +7,6 @@ import { useActionPermission } from "@/hooks/use-action-permission";
 import { LivenessChallenge } from "@/components/identity/liveness-challenge";
 import { ApiFail } from "@/lib/http";
 import { Button } from "@repo/ui/components/shadcn/button";
-import { Input } from "@repo/ui/components/shadcn/input";
 import { Label } from "@repo/ui/components/shadcn/label";
 import {
   Select,
@@ -25,9 +24,11 @@ import {
 import {
   AlertCircle,
   CheckCircle2,
+  CreditCard,
   Loader2,
   RotateCcw,
   Upload,
+  X,
 } from "lucide-react";
 
 const DOCUMENT_TYPE_KEYS = [
@@ -46,6 +47,90 @@ const VALIDATION_STEP_KEYS = [
 ] as const;
 
 const VALIDATION_PERCENTS = [20, 45, 72, 90] as const;
+
+function IdCardUploadBox({
+  id,
+  label,
+  file,
+  onChange,
+  required,
+}: {
+  id: string;
+  label: string;
+  file: File | null;
+  onChange: (file: File | null) => void;
+  required?: boolean;
+}) {
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!file) {
+      setPreviewUrl(null);
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    setPreviewUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [file]);
+
+  return (
+    <div className="space-y-2">
+      <Label htmlFor={id}>{label}</Label>
+      <label
+        htmlFor={id}
+        className="group relative flex aspect-[1.65/1] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-border/80 bg-muted/20 transition hover:border-[#0069D3]/60 hover:bg-sky-500/[0.03]"
+      >
+        <input
+          id={id}
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          className="sr-only"
+          onChange={(event) => onChange(event.target.files?.[0] ?? null)}
+          required={required}
+        />
+        {previewUrl ? (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={previewUrl}
+              alt={label}
+              className="h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 flex items-center justify-center bg-slate-950/40 opacity-0 transition group-hover:opacity-100">
+              <div className="flex size-10 items-center justify-center rounded-full bg-white/90 text-slate-900 shadow-md">
+                <Upload className="size-4" />
+              </div>
+            </div>
+            <button
+              type="button"
+              aria-label="Remove image"
+              onClick={(event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                onChange(null);
+              }}
+              className="absolute top-2 right-2 flex size-6 items-center justify-center rounded-full bg-slate-950/70 text-white transition hover:bg-rose-600"
+            >
+              <X className="size-3.5" />
+            </button>
+          </>
+        ) : (
+          <div className="flex flex-col items-center gap-2 px-4 text-center">
+            <div className="relative flex items-center justify-center">
+              <CreditCard className="size-11 stroke-[1.25] text-muted-foreground/45" />
+              <span className="absolute -right-1.5 -bottom-1 flex size-6 items-center justify-center rounded-full bg-[#0069D3] text-white shadow-sm">
+                <Upload className="size-3.5" />
+              </span>
+            </div>
+            <span className="max-w-[180px] truncate text-xs text-muted-foreground">
+              {label}
+            </span>
+          </div>
+        )}
+      </label>
+    </div>
+  );
+}
 
 /**
  * Form xác minh danh tính bằng AI (pipeline IDVerification):
@@ -119,15 +204,14 @@ export function IdentityVerificationForm({
     return rawMessage;
   };
 
-  const submit = async (event: FormEvent) => {
-    event.preventDefault();
-    if (!canSubmitVerification) return;
+  const runVerification = async (capturedFrames: File[]) => {
+    if (!canSubmitVerification || submitting) return;
     if (!front) {
       toastError({ message: t("selectFrontFirst") });
       return;
     }
-    const selfie = frames[0];
-    if (!frames.length || !selfie) {
+    const selfie = capturedFrames[0];
+    if (!capturedFrames.length || !selfie) {
       toastError({ message: t("livenessRequired") });
       return;
     }
@@ -139,7 +223,7 @@ export function IdentityVerificationForm({
         front,
         back,
         selfie,
-        liveness: frames,
+        liveness: capturedFrames,
       });
       const document = response.data;
       setAiError(null);
@@ -147,6 +231,8 @@ export function IdentityVerificationForm({
         setAiError(
           mapFriendlyError(document.reviewNotes || t("aiCheckFailed")),
         );
+      } else if (document.status === VerificationStatus.APPROVED) {
+        toastSuccess({ message: t("aiAutoApproved") });
       } else {
         toastSuccess({ message: t("aiSubmittedPending") });
       }
@@ -162,6 +248,11 @@ export function IdentityVerificationForm({
     } finally {
       setSubmitting(false);
     }
+  };
+
+  const submit = async (event: FormEvent) => {
+    event.preventDefault();
+    await runVerification(frames);
   };
 
   const validationPercent = VALIDATION_PERCENTS[validationStep] ?? 20;
@@ -188,25 +279,19 @@ export function IdentityVerificationForm({
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="space-y-2">
-          <Label htmlFor="identity-front">{t("frontImageLabel")}</Label>
-          <Input
-            id="identity-front"
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-            onChange={(event) => setFront(event.target.files?.[0] ?? null)}
-            required
-          />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="identity-back">{t("backImageLabel")}</Label>
-          <Input
-            id="identity-back"
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-            onChange={(event) => setBack(event.target.files?.[0] ?? null)}
-          />
-        </div>
+        <IdCardUploadBox
+          id="identity-front"
+          label={t("frontImageLabel")}
+          file={front}
+          onChange={setFront}
+          required
+        />
+        <IdCardUploadBox
+          id="identity-back"
+          label={t("backImageLabel")}
+          file={back}
+          onChange={setBack}
+        />
       </div>
       <p className="-mt-2 text-xs text-muted-foreground">
         {t("fileImageHint")}
@@ -215,7 +300,20 @@ export function IdentityVerificationForm({
       <div className="space-y-2">
         <Label>{t("livenessTitle")}</Label>
         <p className="text-xs text-muted-foreground">{t("livenessHint")}</p>
-        <LivenessChallenge key={scanKey} onComplete={setFrames} />
+        <LivenessChallenge
+          key={scanKey}
+          onBeforeStart={() => {
+            if (!front) {
+              toastError({ message: t("selectFrontFirst") });
+              return false;
+            }
+            return true;
+          }}
+          onComplete={(captured) => {
+            setFrames(captured);
+            void runVerification(captured);
+          }}
+        />
       </div>
 
       {submitting ? (
@@ -274,32 +372,35 @@ export function IdentityVerificationForm({
               <p className="text-xs leading-relaxed">{aiError}</p>
             </div>
           </div>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            className="gap-1.5 border-destructive/40 text-xs text-destructive hover:bg-destructive/10"
-            onClick={() => {
-              setAiError(null);
-              setFrames([]);
-              setScanKey((prev) => prev + 1);
-            }}
-          >
-            <RotateCcw className="size-3.5" />
-            {t("liveness.retake")}
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="gap-1.5 border-destructive/40 text-xs text-destructive hover:bg-destructive/10"
+              onClick={() => {
+                setAiError(null);
+                setFrames([]);
+                setScanKey((prev) => prev + 1);
+              }}
+            >
+              <RotateCcw className="size-3.5" />
+              {t("liveness.retake")}
+            </Button>
+            {canSubmitVerification && frames.length > 0 && front ? (
+              <Button
+                type="submit"
+                size="sm"
+                className="gap-1.5 bg-[#0069D3] text-xs text-white hover:bg-[#005bb8]"
+                disabled={submitting}
+              >
+                <Upload className="size-3.5" />
+                {t("startVerification")}
+              </Button>
+            ) : null}
+          </div>
         </div>
       ) : null}
-
-      {canSubmitVerification && (
-        <Button
-          className="bg-[#0069D3] text-white hover:bg-[#005bb8]"
-          disabled={submitting}
-        >
-          {submitting ? <Loader2 className="animate-spin" /> : <Upload />}
-          {submitting ? t("verifying") : t("startVerification")}
-        </Button>
-      )}
     </form>
   );
 }

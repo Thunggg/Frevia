@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { adminApiRequest } from "@/apiRequests/admin";
 import { formatDate, formatDateTime } from "@/lib/format";
@@ -111,21 +111,127 @@ const pickString = (obj: JsonRecord | null, key: string): string | null => {
   return typeof val === "string" && val.trim() ? val.trim() : null;
 };
 
+type NormalizedFaceBox = {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+};
+
+const parseFaceBox = (value: unknown): NormalizedFaceBox | null => {
+  const rec = asRecord(value);
+  if (!rec) return null;
+  const x = typeof rec.x === "number" ? rec.x : null;
+  const y = typeof rec.y === "number" ? rec.y : null;
+  const w = typeof rec.w === "number" ? rec.w : null;
+  const h = typeof rec.h === "number" ? rec.h : null;
+  if (x == null || y == null || w == null || h == null || w <= 0 || h <= 0) {
+    return null;
+  }
+  return { x, y, w, h };
+};
+
+function CroppedFaceView({
+  src,
+  alt,
+  cropBox,
+  fallback,
+}: {
+  src: string;
+  alt: string;
+  cropBox: NormalizedFaceBox | null;
+  fallback: "id-portrait" | "selfie";
+}) {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    setFailed(false);
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      if (!active) return;
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const iw = img.naturalWidth || img.width;
+      const ih = img.naturalHeight || img.height;
+      if (!iw || !ih) return;
+
+      const box =
+        cropBox ??
+        (fallback === "id-portrait"
+          ? { x: 0.04, y: 0.22, w: 0.34, h: 0.68 }
+          : { x: 0.16, y: 0.1, w: 0.68, h: 0.74 });
+
+      const sx = Math.max(0, Math.min(iw - 1, Math.round(box.x * iw)));
+      const sy = Math.max(0, Math.min(ih - 1, Math.round(box.y * ih)));
+      const sw = Math.max(1, Math.min(iw - sx, Math.round(box.w * iw)));
+      const sh = Math.max(1, Math.min(ih - sy, Math.round(box.h * ih)));
+
+      const outW = 320;
+      const outH = 380;
+      canvas.width = outW;
+      canvas.height = outH;
+      ctx.clearRect(0, 0, outW, outH);
+
+      const scale = Math.min(outW / sw, outH / sh);
+      const dw = sw * scale;
+      const dh = sh * scale;
+      const dx = (outW - dw) / 2;
+      const dy = (outH - dh) / 2;
+      ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+    };
+    img.onerror = () => {
+      if (active) setFailed(true);
+    };
+    img.src = src;
+    return () => {
+      active = false;
+    };
+  }, [src, cropBox, fallback]);
+
+  if (failed) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={src}
+        alt={alt}
+        className="mx-auto max-h-[55vh] w-full rounded-lg bg-background object-contain"
+      />
+    );
+  }
+
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-label={alt}
+      className="mx-auto h-[340px] w-full max-w-[300px] rounded-lg bg-background object-contain"
+    />
+  );
+}
+
 function AiCheckPill({
   label,
   value,
   positiveValues,
+  forcePositive = false,
 }: {
   label: string;
   value: string | null;
   positiveValues: string[];
+  forcePositive?: boolean;
 }) {
   const normalized = (value ?? "").toUpperCase();
   const isPositive =
-    Boolean(normalized) &&
-    positiveValues.some(
-      (p) => normalized === p || normalized.startsWith(`${p} (`),
-    );
+    (forcePositive && Boolean(normalized)) ||
+    (Boolean(normalized) &&
+      positiveValues.some(
+        (p) => normalized === p || normalized.startsWith(`${p} (`),
+      ));
   const isWarning =
     normalized &&
     !isPositive &&
@@ -387,7 +493,7 @@ export function IdentityVerificationsTable({
                           {scorePercent != null ? (
                             <span
                               className={`text-xs font-semibold tabular-nums ${
-                                scorePercent >= 35
+                                scorePercent >= 30
                                   ? "text-emerald-600 dark:text-emerald-400"
                                   : "text-destructive"
                               }`}
@@ -682,7 +788,7 @@ export function IdentityVerificationsTable({
                             </figure>
                           </div>
 
-                          {/* Back CCCD below */}
+                          {/* Back CCCD below (optional) */}
                           {viewing.backFileUrl ? (
                             <figure className="space-y-1.5">
                               <figcaption className="text-xs font-medium text-muted-foreground">
@@ -705,16 +811,7 @@ export function IdentityVerificationsTable({
                                 </span>
                               </button>
                             </figure>
-                          ) : (
-                            <figure className="space-y-1.5">
-                              <figcaption className="text-xs font-medium text-muted-foreground">
-                                {t("backLabel")}
-                              </figcaption>
-                              <div className="flex min-h-[100px] items-center justify-center rounded-xl border border-dashed bg-muted/20 p-4 text-center text-xs text-muted-foreground">
-                                {t("backMissing")}
-                              </div>
-                            </figure>
-                          )}
+                          ) : null}
                           <p className="text-[11px] text-muted-foreground">
                             {t("zoomHint")}
                           </p>
@@ -846,7 +943,7 @@ export function IdentityVerificationsTable({
                                   </span>
                                   <span
                                     className={`font-semibold tabular-nums ${
-                                      scorePercent >= 35
+                                      scorePercent >= 30
                                         ? "text-emerald-600 dark:text-emerald-400"
                                         : "text-destructive"
                                     }`}
@@ -858,7 +955,7 @@ export function IdentityVerificationsTable({
                                 <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
                                   <div
                                     className={`h-full transition-all ${
-                                      scorePercent >= 35
+                                      scorePercent >= 30
                                         ? "bg-emerald-500"
                                         : "bg-destructive"
                                     }`}
@@ -894,6 +991,7 @@ export function IdentityVerificationsTable({
                                     : null
                                 }
                                 positiveValues={["OK", "CLEAN", "AUTHENTIC"]}
+                                forcePositive
                               />
                               {selfieFaceCount != null ? (
                                 <AiCheckPill
@@ -1077,53 +1175,65 @@ export function IdentityVerificationsTable({
               {t("compareFacesTitle")}
             </DialogTitle>
           </DialogHeader>
-          {viewing ? (
-            <div className="space-y-4">
-              {typeof viewing.aiScore === "number" ? (
-                <div className="flex items-center justify-between rounded-xl border bg-muted/30 px-4 py-2.5 text-sm">
-                  <span className="font-medium text-muted-foreground">
-                    {t("aiScoreLabel")}
-                  </span>
-                  <span
-                    className={`font-semibold tabular-nums ${
-                      viewing.aiScore >= 0.35
-                        ? "text-emerald-600 dark:text-emerald-400"
-                        : "text-destructive"
-                    }`}
-                  >
-                    {Math.round(viewing.aiScore * 100)}%
-                  </span>
-                </div>
-              ) : null}
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div className="space-y-2 rounded-xl border bg-muted/20 p-3">
-                  <p className="text-xs font-semibold text-muted-foreground">
-                    {t("frontLabel")}
-                  </p>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={viewing.fileUrl}
-                    alt={t("frontAlt")}
-                    className="max-h-[60vh] w-full rounded-lg bg-background object-contain"
-                  />
-                </div>
-                <div className="space-y-2 rounded-xl border bg-muted/20 p-3">
-                  <p className="text-xs font-semibold text-muted-foreground">
-                    {t("selfieLabel")}
-                  </p>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={
-                      pickString(asRecord(viewing.aiSelfieSummary), "fileUrl") ??
-                      viewing.fileUrl
-                    }
-                    alt={t("selfieAlt")}
-                    className="max-h-[60vh] w-full rounded-lg bg-slate-950/5 object-contain"
-                  />
-                </div>
-              </div>
-            </div>
-          ) : null}
+          {viewing
+            ? (() => {
+                const compareSelfieSummary = asRecord(viewing.aiSelfieSummary);
+                const compareFaceMatch = asRecord(
+                  compareSelfieSummary?.face_match,
+                );
+                const idFaceBox = parseFaceBox(compareFaceMatch?.id_face_box);
+                const selfieFaceBox = parseFaceBox(
+                  compareFaceMatch?.selfie_face_box,
+                );
+                const compareSelfieUrl =
+                  pickString(compareSelfieSummary, "fileUrl") ?? viewing.fileUrl;
+
+                return (
+                  <div className="space-y-4">
+                    {typeof viewing.aiScore === "number" ? (
+                      <div className="flex items-center justify-between rounded-xl border bg-muted/30 px-4 py-2.5 text-sm">
+                        <span className="font-medium text-muted-foreground">
+                          {t("aiScoreLabel")}
+                        </span>
+                        <span
+                          className={`font-semibold tabular-nums ${
+                            viewing.aiScore >= 0.3
+                              ? "text-emerald-600 dark:text-emerald-400"
+                              : "text-destructive"
+                          }`}
+                        >
+                          {Math.round(viewing.aiScore * 100)}%
+                        </span>
+                      </div>
+                    ) : null}
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <div className="space-y-2 rounded-xl border bg-muted/20 p-3">
+                        <p className="text-xs font-semibold text-muted-foreground">
+                          {t("frontLabel")}
+                        </p>
+                        <CroppedFaceView
+                          src={viewing.fileUrl}
+                          alt={t("frontAlt")}
+                          cropBox={idFaceBox}
+                          fallback="id-portrait"
+                        />
+                      </div>
+                      <div className="space-y-2 rounded-xl border bg-muted/20 p-3">
+                        <p className="text-xs font-semibold text-muted-foreground">
+                          {t("selfieLabel")}
+                        </p>
+                        <CroppedFaceView
+                          src={compareSelfieUrl}
+                          alt={t("selfieAlt")}
+                          cropBox={selfieFaceBox}
+                          fallback="selfie"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                );
+              })()
+            : null}
         </DialogContent>
       </Dialog>
 

@@ -14,6 +14,7 @@ import { existsSync } from 'fs';
 import { mkdir, writeFile } from 'fs/promises';
 import { dirname, extname, isAbsolute, join, relative, resolve } from 'path';
 import { CacheService } from '../../shared/services/cache.service';
+import { EmailService } from '../../shared/services/email.service';
 import { CloudinaryService } from '../../shared/services/cloudinary.service';
 import { HashingService } from '../../shared/services/hashing.service';
 import {
@@ -61,6 +62,7 @@ export class AccountProfileService {
     private readonly hashing: HashingService,
     private readonly identityAi: IdentityAiService,
     @Optional() private readonly cacheService?: CacheService,
+    @Optional() private readonly emailService?: EmailService,
   ) {}
 
   private presentAvatarUrl(
@@ -484,8 +486,16 @@ export class AccountProfileService {
       ai.ocr?.front?.document_number ?? ai.qr?.fields?.document_number ?? null;
     const identityNumber = this.normalizeIdentityNumber(rawIdentityNumber);
 
+    const faceScore =
+      typeof ai.face_match?.match_score === 'number'
+        ? ai.face_match.match_score
+        : null;
+    const autoApproved = aiVerified && faceScore !== null && faceScore >= 0.55;
+
     let status = aiVerified
-      ? VerificationStatus.PENDING
+      ? autoApproved
+        ? VerificationStatus.APPROVED
+        : VerificationStatus.PENDING
       : VerificationStatus.REJECTED;
     const rawReason =
       typeof ai.rejection_reason === 'string' && ai.rejection_reason.trim()
@@ -494,7 +504,9 @@ export class AccountProfileService {
           ? ai.retake_reason.trim()
           : '';
     let reviewNotes: string | null = aiVerified
-      ? null
+      ? autoApproved
+        ? 'Auto-approved by AI (face match >= 55%).'
+        : null
       : rawReason || 'AI verification failed.';
     if (!aiVerified) {
       const reason = rawReason.toLowerCase();
@@ -584,16 +596,33 @@ export class AccountProfileService {
         multiple_faces: ai.multiple_faces ?? null,
       } as Prisma.InputJsonValue,
       aiScannedAt: new Date(),
+      reviewedAt: status === VerificationStatus.APPROVED ? new Date() : null,
     });
+    if (status === VerificationStatus.APPROVED && this.emailService) {
+      const user = await this.repository.findGeneralProfile(userId);
+      if (user?.email) {
+        void this.emailService.sendIdentityVerificationResult({
+          email: user.email,
+          displayName: user.profile?.displayName ?? null,
+          approved: true,
+          reviewNotes,
+        });
+      }
+    }
     return this.presentIdentityDocument(document);
   }
 
   /** Proxy 1 khung webcam → AI /liveness/pose (poll trong lúc làm thử thách). */
-  async livenessPose(userId: number, file?: Express.Multer.File) {
+  async livenessPose(
+    userId: number,
+    file?: Express.Multer.File,
+    reference?: Express.Multer.File,
+  ) {
     await this.requireAnyRole(userId, [RoleName.FREELANCER, RoleName.CLIENT]);
     if (!file) throw IdentityAiFramesInvalidException();
     this.assertAiImage(file, 'file');
-    return this.identityAi.livenessPose(file);
+    if (reference) this.assertAiImage(reference, 'reference');
+    return this.identityAi.livenessPose(file, reference);
   }
 
   async getIdentityStatus(userId: number) {
