@@ -106,11 +106,14 @@ export class ProfileController {
   }
 
   @Post(':id/cv/analyze')
-  @ZodSerializerDto(CvAnalyzeResponseDto)
   analyzeCv(
     @Param('id', ParseIntPipe) id: number,
     @UserActive('userId') currentUserId: number,
+    @Query('mode') mode?: string,
   ) {
+    if (mode === 'async') {
+      return this.profileService.enqueueAnalyzeCv(id, currentUserId);
+    }
     return this.profileService.analyzeCv(id, currentUserId);
   }
 

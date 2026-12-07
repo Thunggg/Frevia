@@ -16,13 +16,18 @@ import {
   Trash2,
   Upload,
 } from "@/components/icons";
-import { Save } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Save, X } from "lucide-react";
 
 import { FreelancerProfessionalSkeleton } from "@/components/profile/profile-skeletons";
 import { profileApiRequest } from "@/apiRequests/profile";
 import { profileRevisionApiRequest } from "@/apiRequests/profile-revision";
 import { useActionPermission } from "@/hooks/use-action-permission";
 import { ProfileReviewStatus } from "@/components/profile-review-status";
+import {
+  MatchingProgressBar,
+  readPersistedActiveJobId,
+  writePersistedActiveJobId,
+} from "@/components/matching-progress-bar";
 import { CvAnalysisDialog } from "./cv-analysis-dialog";
 import { ApiFail } from "@/lib/http";
 import {
@@ -173,6 +178,31 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
   const [cvToDelete, setCvToDelete] = useState(false);
   const [cvAnalysisDraft, setCvAnalysisDraft] = useState<CvAnalysisDraftType | null>(null);
   const [cvAnalysisDialogOpen, setCvAnalysisDialogOpen] = useState(false);
+  const [cvUploadingFile, setCvUploadingFile] = useState<{
+    name: string;
+    mode: "upload" | "replace";
+  } | null>(null);
+  const [cvError, setCvError] = useState<string | null>(null);
+  const [cvLastUpdatedAt, setCvLastUpdatedAt] = useState<string | null>(null);
+  const cvParseStorageKey = `frevia_cv_parse_job_${profileId}`;
+  const [cvParseJobId, setCvParseJobIdState] = useState<string | null>(null);
+  const [cvParsePercent, setCvParsePercent] = useState<number | null>(null);
+  const [cvParseCompletedToken, setCvParseCompletedToken] = useState(0);
+
+  useEffect(() => {
+    const restored = readPersistedActiveJobId(cvParseStorageKey);
+    if (restored) {
+      setCvParseJobIdState(restored);
+    }
+  }, [cvParseStorageKey]);
+
+  const setCvParseJobId = useCallback(
+    (next: string | null) => {
+      setCvParseJobIdState(next);
+      writePersistedActiveJobId(cvParseStorageKey, next);
+    },
+    [cvParseStorageKey],
+  );
 
   const getProficiencyLabel = (level: number) => {
     if (level >= 8) return t("proficiencyExpert");
@@ -225,6 +255,25 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
   useEffect(() => {
     void loadAll();
   }, [loadAll]);
+
+  // Restore any pending AI CV analysis draft saved in background while user was away
+  useEffect(() => {
+    if (!canViewCvAnalysis || !profile?.freelancerProfile?.cvFileName) return;
+    let active = true;
+    profileApiRequest
+      .getCvAnalysis(profileId)
+      .then((res) => {
+        if (active && res.data) {
+          setCvAnalysisDraft(res.data);
+        }
+      })
+      .catch(() => {
+        // 404 = no pending draft
+      });
+    return () => {
+      active = false;
+    };
+  }, [canViewCvAnalysis, profile?.freelancerProfile?.cvFileName, profileId]);
 
   // Skill autocomplete suggestions
   useEffect(() => {
@@ -447,38 +496,94 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
     }
   };
 
-  // CV Actions
-  const handleAnalyzeCv = async () => {
-    if (!canAnalyzeCv) return;
+  const mapCvAnalyzeError = useCallback(
+    (rawMessage?: string | null, status?: number): string => {
+      const normalized = (rawMessage || "").toLowerCase();
+      if (status === 422 || normalized.includes("cv_text_empty") || normalized.includes("trích xuất văn bản")) {
+        return t("aiAnalyzeTextEmpty");
+      }
+      if (
+        normalized.includes("cv_encrypted") ||
+        normalized.includes("password") ||
+        normalized.includes("mật khẩu") ||
+        normalized.includes("mã hoá")
+      ) {
+        return t("aiAnalyzeEncrypted");
+      }
+      if (
+        normalized.includes("cv_file_invalid") ||
+        normalized.includes("not a valid pdf") ||
+        normalized.includes("magic bytes")
+      ) {
+        return t("aiAnalyzeInvalidPdf");
+      }
+      if (normalized.includes("cv_file_too_large") || normalized.includes("10 mb")) {
+        return t("cvFileValidationError");
+      }
+      if (normalized.includes("ai_feature_disabled") || normalized.includes("disabled by an administrator")) {
+        return t("aiAnalyzeDisabled");
+      }
+      if (status === 400) {
+        return rawMessage || t("aiAnalyzeInvalidPdf");
+      }
+      return t("aiAnalyzeFailed");
+    },
+    [t],
+  );
+
+  // CV Actions (Background queue via ai.processing_jobs -> auto-persists PENDING CvAnalysis draft)
+  const fetchReadyCvDraft = useCallback(
+    async (openDialog: boolean) => {
+      for (let attempt = 0; attempt < 8; attempt++) {
+        try {
+          const res = await profileApiRequest.getCvAnalysis(profileId);
+          if (res.data) {
+            setCvAnalysisDraft(res.data);
+            setCvError(null);
+            setCvParseCompletedToken((n) => n + 1);
+            setCvParseJobId(null);
+            setCvParsePercent(null);
+            if (openDialog) {
+              setCvAnalysisDialogOpen(true);
+            }
+            return;
+          }
+        } catch {
+          // Wait briefly for NestJS background watcher to finish saving the draft row
+        }
+        await new Promise((resolve) => setTimeout(resolve, 650));
+      }
+      setCvParseJobId(null);
+      setCvParsePercent(null);
+    },
+    [profileId, setCvParseJobId],
+  );
+
+  const handleAnalyzeCv = async (options?: { force?: boolean }) => {
+    if (!canAnalyzeCv || (!options?.force && cvParseJobId)) return;
+    setCvError(null);
     setPendingAction("cv-analyze");
     try {
-      const res = await profileApiRequest.analyzeCv(profileId);
-      if (res.data?.analysis) {
-        setCvAnalysisDraft(res.data.analysis);
-        setCvAnalysisDialogOpen(true);
+      const res = await profileApiRequest.analyzeCvAsync(profileId);
+      if (res.data?.jobId) {
+        setCvParseJobId(res.data.jobId);
       } else {
-        toastError({
-          message: t("aiAnalyzeEmpty"),
-        });
+        const msg = t("aiAnalyzeFailed");
+        setCvError(msg);
+        toastError({ message: msg });
       }
     } catch (err) {
+      let friendlyMsg: string;
       if (err instanceof ApiFail) {
-        if (err.status === 422) {
-          toastError({ message: t("aiAnalyzeTextEmpty") });
-          return;
-        }
-        if (err.status === 400) {
-          toastError({ message: t("aiAnalyzeEncrypted") });
-          return;
-        }
-        if (err.status >= 500) {
-          toastError({ message: t("aiAnalyzeFailed") });
-          return;
-        }
+        const detailMsg = err.response.error.details?.[0]?.message ?? err.message;
+        friendlyMsg = mapCvAnalyzeError(detailMsg, err.status);
+      } else {
+        friendlyMsg = mapCvAnalyzeError(
+          err instanceof Error ? err.message : undefined,
+        );
       }
-      toastError({
-        message: getErrorMessage(err, t("aiAnalyzeFailed")),
-      });
+      setCvError(friendlyMsg);
+      toastError({ message: friendlyMsg });
     } finally {
       setPendingAction(null);
     }
@@ -486,39 +591,100 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
 
   const handleUploadCv = async (file: File) => {
     if (!canUploadCv) return;
-    if (file.type !== "application/pdf" || file.size > MAX_CV_SIZE) {
-      toastError({ message: t("cvFileValidationError") });
+    setCvError(null);
+
+    const isPdf =
+      file.type === "application/pdf" ||
+      file.name.toLowerCase().endsWith(".pdf");
+    if (file.size === 0) {
+      const msg = t("cvFileEmptyError");
+      setCvError(msg);
+      toastError({ message: msg });
+      if (cvInputRef.current) cvInputRef.current.value = "";
       return;
     }
+    if (!isPdf) {
+      const msg = t("cvFileTypeError");
+      setCvError(msg);
+      toastError({ message: msg });
+      if (cvInputRef.current) cvInputRef.current.value = "";
+      return;
+    }
+    if (file.size > MAX_CV_SIZE) {
+      const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
+      const msg = t("cvFileSizeError", { sizeMb });
+      setCvError(msg);
+      toastError({ message: msg });
+      if (cvInputRef.current) cvInputRef.current.value = "";
+      return;
+    }
+
+    const mode: "upload" | "replace" = profile?.freelancerProfile?.cvFileName
+      ? "replace"
+      : "upload";
     setPendingAction("cv-upload");
+    setCvUploadingFile({ name: file.name, mode });
+
+    let uploadedOk = false;
     try {
       const res = await profileApiRequest.uploadCv(profileId, file);
+      const nextName = res.data.cvFileName || file.name;
       setProfile((prev) =>
         prev
           ? {
               ...prev,
               freelancerProfile: prev.freelancerProfile
-                ? { ...prev.freelancerProfile, cvFileName: res.data.cvFileName }
+                ? {
+                    ...prev.freelancerProfile,
+                    cvFileName: nextName,
+                  }
                 : null,
             }
           : prev,
       );
-      if (cvInputRef.current) cvInputRef.current.value = "";
-      toastSuccess({ message: t("cvUploadSuccess") });
+      setCvLastUpdatedAt(new Date().toISOString());
+      // Clear any previous analysis draft or in-flight parse job for the old CV
+      setCvParseJobId(null);
+      setCvParsePercent(null);
+      setCvAnalysisDraft(null);
+      setCvAnalysisDialogOpen(false);
+      setCvError(null);
+      uploadedOk = true;
 
-      // Tự động kích hoạt phân tích CV bằng AI nếu có quyền
-      if (canAnalyzeCv) {
-        void handleAnalyzeCv();
+      if (mode === "replace") {
+        toastSuccess({
+          message: canAnalyzeCv
+            ? t("cvReplaceSuccessAnalyzing", { fileName: nextName })
+            : t("cvReplaceSuccess", { fileName: nextName }),
+        });
+      } else {
+        toastSuccess({
+          message: canAnalyzeCv
+            ? t("cvUploadSuccessAnalyzing")
+            : t("cvUploadSuccess"),
+        });
       }
     } catch (err) {
-      toastError({ message: getErrorMessage(err, t("cvUploadFailed")) });
+      const fallback =
+        mode === "replace" ? t("cvReplaceFailed") : t("cvUploadFailed");
+      const msg = getErrorMessage(err, fallback);
+      setCvError(msg);
+      toastError({ message: msg });
     } finally {
+      if (cvInputRef.current) cvInputRef.current.value = "";
+      setCvUploadingFile(null);
       setPendingAction(null);
+    }
+
+    // Auto-start background AI CV analysis for the newly uploaded/replaced CV
+    if (uploadedOk && canAnalyzeCv) {
+      void handleAnalyzeCv({ force: true });
     }
   };
 
   const handleDeleteCv = async () => {
     if (!canDeleteCv) return;
+    setCvError(null);
     setPendingAction("cv-delete");
     try {
       await profileApiRequest.deleteCv(profileId);
@@ -527,17 +693,25 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
           ? {
               ...prev,
               freelancerProfile: prev.freelancerProfile
-                ? { ...prev.freelancerProfile, cvFileName: null }
+                ? {
+                    ...prev.freelancerProfile,
+                    cvFileName: null,
+                  }
                 : null,
             }
           : prev,
       );
+      setCvLastUpdatedAt(null);
       setCvToDelete(false);
+      setCvParseJobId(null);
+      setCvParsePercent(null);
       setCvAnalysisDraft(null);
       setCvAnalysisDialogOpen(false);
       toastSuccess({ message: t("cvDeleteSuccess") });
     } catch (err) {
-      toastError({ message: getErrorMessage(err, t("cvDeleteFailed")) });
+      const msg = getErrorMessage(err, t("cvDeleteFailed"));
+      setCvError(msg);
+      toastError({ message: msg });
     } finally {
       setPendingAction(null);
     }
@@ -560,6 +734,11 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
 
   const completion = profile.profileCompletionPercent ?? 0;
   const freelancer = profile.freelancerProfile;
+  const cvUploadedAtValue =
+    cvLastUpdatedAt ??
+    ((freelancer as { cvUploadedAt?: string | Date | null } | null)
+      ?.cvUploadedAt ??
+      null);
 
   return (
     <div className="space-y-8">
@@ -863,15 +1042,114 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
         <div className="space-y-6">
           {/* CV Section */}
           <section className="rounded-2xl border border-border bg-card p-5 shadow-xs">
-            <div className="flex items-center gap-2 border-b border-border pb-3">
-              <FileText className="size-5 text-[#0069D3]" />
-              <div>
-                <h3 className="text-sm font-semibold text-foreground">{t("cvSectionTitle")}</h3>
-                <p className="text-[11px] text-muted-foreground">{t("uploadCvHint")}</p>
+            <div className="flex items-start justify-between gap-2 border-b border-border pb-3">
+              <div className="flex items-center gap-2 min-w-0">
+                <FileText className="size-5 shrink-0 text-[#0069D3]" />
+                <div className="min-w-0">
+                  <h3 className="text-sm font-semibold text-foreground">{t("cvSectionTitle")}</h3>
+                  <p className="text-[11px] text-muted-foreground">{t("uploadCvHint")}</p>
+                </div>
               </div>
+              {pendingAction === "cv-upload" ? (
+                <Badge
+                  variant="outline"
+                  className="shrink-0 gap-1 border-[#0069D3]/40 bg-[#0069D3]/10 text-[10px] font-semibold text-[#0069D3]"
+                >
+                  <Loader2 className="size-2.5 animate-spin" />
+                  {cvUploadingFile?.mode === "replace"
+                    ? t("cvStatusReplacing")
+                    : t("cvStatusUploading")}
+                </Badge>
+              ) : pendingAction === "cv-delete" ? (
+                <Badge
+                  variant="outline"
+                  className="shrink-0 gap-1 border-destructive/40 bg-destructive/10 text-[10px] font-semibold text-destructive"
+                >
+                  <Loader2 className="size-2.5 animate-spin" />
+                  {t("cvStatusDeleting")}
+                </Badge>
+              ) : pendingAction === "cv-analyze" || cvParseJobId ? (
+                <Badge
+                  variant="outline"
+                  className="shrink-0 gap-1 border-[#0069D3]/40 bg-[#0069D3]/10 text-[10px] font-semibold text-[#0069D3]"
+                >
+                  <Loader2 className="size-2.5 animate-spin" />
+                  {cvParsePercent !== null
+                    ? `${t("cvStatusAnalyzing")} ${cvParsePercent}%`
+                    : t("cvStatusAnalyzing")}
+                </Badge>
+              ) : cvAnalysisDraft && canViewCvAnalysis ? (
+                <Badge
+                  variant="outline"
+                  className={
+                    cvAnalysisDraft.isStale
+                      ? "shrink-0 gap-1 border-amber-500/40 bg-amber-500/10 text-[10px] font-semibold text-amber-700 dark:text-amber-300"
+                      : "shrink-0 gap-1 border-emerald-500/40 bg-emerald-500/10 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300"
+                  }
+                >
+                  <Sparkles className="size-2.5" />
+                  {cvAnalysisDraft.isStale
+                    ? t("cvStatusDraftOutdated")
+                    : t("cvStatusDraftReady")}
+                </Badge>
+              ) : freelancer?.cvFileName ? (
+                <Badge
+                  variant="outline"
+                  className="shrink-0 gap-1 border-emerald-500/40 bg-emerald-500/10 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300"
+                >
+                  <CheckCircle2 className="size-2.5" />
+                  {t("cvStatusActive")}
+                </Badge>
+              ) : null}
             </div>
 
-            <div className="mt-4">
+            <div className="mt-4 space-y-3">
+              {/* Inline Uploading / Replacing Banner */}
+              {cvUploadingFile && (
+                <div className="flex items-center gap-2.5 rounded-xl border border-[#0069D3]/30 bg-[#0069D3]/5 px-3.5 py-2.5 text-xs text-foreground">
+                  <Loader2 className="size-4 shrink-0 animate-spin text-[#0069D3]" />
+                  <span className="truncate font-medium">
+                    {cvUploadingFile.mode === "replace"
+                      ? t("cvReplacingNotice", { fileName: cvUploadingFile.name })
+                      : t("cvUploadingNotice", { fileName: cvUploadingFile.name })}
+                  </span>
+                </div>
+              )}
+
+              {/* Inline Persistent Error Banner */}
+              {cvError && (
+                <div
+                  role="alert"
+                  className="flex items-start gap-2.5 rounded-xl border border-destructive/30 bg-destructive/5 px-3.5 py-2.5 text-xs text-destructive"
+                >
+                  <AlertTriangle className="mt-0.5 size-4 shrink-0" />
+                  <div className="min-w-0 flex-1 space-y-1.5">
+                    <p className="leading-relaxed font-medium">{cvError}</p>
+                    {freelancer?.cvFileName &&
+                      canAnalyzeCv &&
+                      !cvParseJobId &&
+                      pendingAction !== "cv-upload" && (
+                        <button
+                          type="button"
+                          onClick={() => void handleAnalyzeCv()}
+                          className="inline-flex items-center gap-1 text-[11px] font-semibold underline underline-offset-2 hover:opacity-80 cursor-pointer"
+                        >
+                          <RefreshCw className="size-3" />
+                          {t("tryAgain")}
+                        </button>
+                      )}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setCvError(null)}
+                    aria-label={t("cvDismissNotice")}
+                    className="shrink-0 rounded p-0.5 text-destructive/70 hover:bg-destructive/10 hover:text-destructive cursor-pointer"
+                  >
+                    <X className="size-3.5" />
+                  </button>
+                </div>
+              )}
+
               {freelancer?.cvFileName ? (
                 <div className="rounded-xl border border-border/80 bg-background p-4">
                   <div className="flex items-start gap-3">
@@ -879,38 +1157,128 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
                       <FileText className="size-5" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-xs font-semibold text-foreground">
+                      <p
+                        className="truncate text-xs font-semibold text-foreground"
+                        title={freelancer.cvFileName}
+                      >
                         {freelancer.cvFileName}
                       </p>
                       <p className="text-[11px] text-muted-foreground">
                         {t("cvAvailableNotice")}
                       </p>
+                      {cvUploadedAtValue && (
+                        <p className="mt-0.5 text-[10px] text-muted-foreground/80">
+                          {t("cvUploadedAt", {
+                            date: new Date(cvUploadedAtValue).toLocaleString(),
+                          })}
+                        </p>
+                      )}
                     </div>
                   </div>
 
                   <div className="mt-3 flex flex-col gap-2 border-t border-border/60 pt-3">
+                    {cvAnalysisDraft && canViewCvAnalysis && !cvParseJobId && (
+                      <div
+                        className={`rounded-lg border p-2.5 space-y-2 ${
+                          cvAnalysisDraft.isStale
+                            ? "border-amber-500/30 bg-amber-500/5"
+                            : "border-[#0069D3]/30 bg-[#0069D3]/5"
+                        }`}
+                      >
+                        <p className="text-[11px] leading-relaxed text-muted-foreground">
+                          {cvAnalysisDraft.isStale
+                            ? t("cvDraftOutdatedHint")
+                            : t("cvDraftReadyHint")}
+                        </p>
+                        {!cvAnalysisDraft.isStale && (
+                          <Button
+                            type="button"
+                            size="sm"
+                            className="w-full bg-[#0069D3] text-xs font-semibold text-white shadow-xs hover:bg-[#005bb8]"
+                            onClick={() => setCvAnalysisDialogOpen(true)}
+                            disabled={pendingAction === "cv-upload" || pendingAction === "cv-delete"}
+                          >
+                            <Sparkles className="mr-1.5 size-3.5" />
+                            {t("reviewCvDraft")}
+                          </Button>
+                        )}
+                      </div>
+                    )}
+
                     {canAnalyzeCv && (
                       <Button
                         type="button"
                         size="sm"
-                        className="w-full bg-[#0069D3] text-xs font-semibold text-white shadow-xs hover:bg-[#005bb8]"
+                        variant={
+                          cvAnalysisDraft && !cvAnalysisDraft.isStale && !cvParseJobId
+                            ? "outline"
+                            : "default"
+                        }
+                        className={
+                          cvAnalysisDraft && !cvAnalysisDraft.isStale && !cvParseJobId
+                            ? "w-full border-[#0069D3]/40 text-xs font-semibold text-[#0069D3] hover:bg-[#0069D3]/5"
+                            : "w-full bg-[#0069D3] text-xs font-semibold text-white shadow-xs hover:bg-[#005bb8]"
+                        }
                         onClick={() => void handleAnalyzeCv()}
-                        disabled={pendingAction === "cv-analyze" || pendingAction === "cv-upload"}
+                        disabled={
+                          pendingAction === "cv-analyze" ||
+                          pendingAction === "cv-upload" ||
+                          pendingAction === "cv-delete" ||
+                          Boolean(cvParseJobId)
+                        }
                       >
-                        {pendingAction === "cv-analyze" ? (
+                        {pendingAction === "cv-analyze" || cvParseJobId ? (
                           <Loader2 className="mr-1.5 size-3.5 animate-spin" />
                         ) : (
                           <Sparkles className="mr-1.5 size-3.5" />
                         )}
-                        {pendingAction === "cv-analyze"
-                          ? t("analyzingCv")
-                          : t("analyzeCv")}
+                        {pendingAction === "cv-analyze" || cvParseJobId
+                          ? cvParsePercent !== null
+                            ? `${t("analyzingCv")} (${cvParsePercent}%)`
+                            : t("analyzingCv")
+                          : cvAnalysisDraft
+                            ? t("reAnalyzeCv")
+                            : t("analyzeCv")}
                       </Button>
+                    )}
+
+                    {cvParseJobId && (
+                      <MatchingProgressBar
+                        jobId={cvParseJobId}
+                        completedToken={cvParseCompletedToken}
+                        onProgressChange={(pct) => setCvParsePercent(pct)}
+                        onJobReady={() => {
+                          void fetchReadyCvDraft(true);
+                        }}
+                        onJobFailed={(lastError) => {
+                          const msg = mapCvAnalyzeError(lastError);
+                          setCvError(msg);
+                          setCvParseJobId(null);
+                          setCvParsePercent(null);
+                          toastError({ message: msg });
+                        }}
+                        onPollError={(msg) => {
+                          const errText = msg || t("aiAnalyzeFailed");
+                          setCvError(errText);
+                          setCvParseJobId(null);
+                          setCvParsePercent(null);
+                          toastError({ message: errText });
+                        }}
+                        onClose={() => {
+                          setCvParseJobId(null);
+                          setCvParsePercent(null);
+                        }}
+                      />
                     )}
 
                     <div className="flex items-center gap-2">
                       {canDownloadCv && (
-                        <Button variant="outline" size="sm" asChild className="flex-1 text-xs">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          asChild
+                          className="flex-1 text-xs"
+                        >
                           <a
                             href={`/api/backend/profiles/${profileId}/cv/file`}
                             target="_blank"
@@ -928,9 +1296,19 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
                           size="sm"
                           className="text-xs text-destructive hover:bg-destructive/10"
                           onClick={() => setCvToDelete(true)}
-                          disabled={pendingAction === "cv-delete" || pendingAction === "cv-analyze"}
+                          disabled={
+                            pendingAction === "cv-delete" ||
+                            pendingAction === "cv-upload" ||
+                            pendingAction === "cv-analyze" ||
+                            Boolean(cvParseJobId)
+                          }
+                          aria-label={t("deleteCv")}
                         >
-                          <Trash2 className="size-3.5" />
+                          {pendingAction === "cv-delete" ? (
+                            <Loader2 className="size-3.5 animate-spin" />
+                          ) : (
+                            <Trash2 className="size-3.5" />
+                          )}
                         </Button>
                       )}
                     </div>
@@ -953,7 +1331,7 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
                       ) : (
                         <Upload className="mr-1.5 size-3.5" />
                       )}
-                      {t("uploadCv")}
+                      {pendingAction === "cv-upload" ? t("cvStatusUploading") : t("uploadCv")}
                     </Button>
                   )}
                 </div>
@@ -963,7 +1341,7 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
               <input
                 ref={cvInputRef}
                 type="file"
-                accept="application/pdf"
+                accept="application/pdf,.pdf"
                 className="hidden"
                 onChange={(e) => {
                   const file = e.target.files?.[0];
@@ -972,13 +1350,26 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
               />
 
               {canUploadCv && freelancer?.cvFileName && (
-                <div className="mt-2 text-center">
+                <div className="text-center">
                   <button
                     type="button"
+                    disabled={
+                      pendingAction === "cv-upload" ||
+                      pendingAction === "cv-delete" ||
+                      pendingAction === "cv-analyze" ||
+                      Boolean(cvParseJobId)
+                    }
                     onClick={() => cvInputRef.current?.click()}
-                    className="text-[11px] text-[#0069D3] hover:underline cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#0069D3] hover:underline disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                   >
-                    {t("replaceCv")}
+                    {pendingAction === "cv-upload" ? (
+                      <Loader2 className="size-3 animate-spin" />
+                    ) : (
+                      <Upload className="size-3" />
+                    )}
+                    {pendingAction === "cv-upload"
+                      ? t("cvStatusReplacing")
+                      : t("replaceCv")}
                   </button>
                 </div>
               )}
@@ -1263,19 +1654,33 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
       </AlertDialog>
 
       {/* Dialog: Delete CV */}
-      <AlertDialog open={cvToDelete} onOpenChange={setCvToDelete}>
+      <AlertDialog
+        open={cvToDelete}
+        onOpenChange={(next) => {
+          if (pendingAction !== "cv-delete") setCvToDelete(next);
+        }}
+      >
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>{t("deleteCvConfirm")}</AlertDialogTitle>
             <AlertDialogDescription>{t("deleteCvDesc")}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
+            <AlertDialogCancel disabled={pendingAction === "cv-delete"}>
+              {t("cancel")}
+            </AlertDialogCancel>
             <AlertDialogAction
-              onClick={() => void handleDeleteCv()}
+              disabled={pendingAction === "cv-delete"}
+              onClick={(e) => {
+                e.preventDefault();
+                void handleDeleteCv();
+              }}
               className="bg-destructive text-white hover:bg-destructive/90"
             >
-              {t("deleteCv")}
+              {pendingAction === "cv-delete" && (
+                <Loader2 className="mr-1.5 size-4 animate-spin" />
+              )}
+              {pendingAction === "cv-delete" ? t("cvDeletingNotice") : t("deleteCv")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -1289,7 +1694,12 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
           open={cvAnalysisDialogOpen}
           onOpenChange={setCvAnalysisDialogOpen}
           onConfirmed={() => {
+            setCvAnalysisDraft(null);
+            setCvError(null);
             void loadAll();
+          }}
+          onDiscarded={() => {
+            setCvAnalysisDraft(null);
           }}
         />
       )}

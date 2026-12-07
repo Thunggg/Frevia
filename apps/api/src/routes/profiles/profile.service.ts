@@ -54,6 +54,10 @@ const CV_SOURCE_MAP: Record<AiCvSource, CvSourceType> = {
 @Injectable()
 export class ProfileService {
   private readonly logger = new Logger(ProfileService.name);
+  private readonly activeCvParseJobs = new Map<
+    number,
+    { jobId: string; cvUrl: string; startedAt: number }
+  >();
 
   constructor(
     private readonly profileRepository: ProfileRepository,
@@ -110,6 +114,8 @@ export class ProfileService {
       cvFileName: file.originalname,
       cvPublicId,
     });
+    // Invalidate any previous in-flight CV parse job when the CV is uploaded or replaced
+    this.activeCvParseJobs.delete(profileId);
     const { freelancerProfile } = profile;
     if (freelancerProfile?.cvPublicId) {
       await this.cloudinary
@@ -146,6 +152,7 @@ export class ProfileService {
     }
 
     await this.profileRepository.clearCv(profile.id);
+    this.activeCvParseJobs.delete(profileId);
     await this.embeddingOutbox.enqueueAndProcess({
       eventType: 'DELETE',
       documentType: 'CV',
@@ -198,6 +205,17 @@ export class ProfileService {
       if (errMsg.includes('CV_ENCRYPTED')) {
         throw CvEncryptedException();
       }
+      if (errMsg.includes('CV_FILE_INVALID')) {
+        throw CvFileInvalidException();
+      }
+      if (errMsg.includes('CV_FILE_TOO_LARGE')) {
+        throw CvFileTooLargeException();
+      }
+      if (errMsg.includes('AI_FEATURE_DISABLED')) {
+        throw CvAiUnavailableException(
+          'AI CV analysis is temporarily disabled by an administrator.',
+        );
+      }
       throw CvAiUnavailableException();
     }
 
@@ -236,6 +254,88 @@ export class ProfileService {
       });
     }
 
+    const row = await this.persistCvAnalysisDraft(cv, cvUrl, analysis);
+
+    return {
+      suggestions,
+      analysis: this.toCvAnalysisDraft(row, cvUrl),
+    };
+  }
+
+  /**
+   * UC-07.07 (Background): Enqueue CV parsing into PostgreSQL `ai.processing_jobs`
+   * so extraction runs to completion even if the freelancer closes the tab/browser,
+   * then automatically persists a PENDING `CvAnalysis` draft waiting for review.
+   */
+  async enqueueAnalyzeCv(profileId: number, userId: number) {
+    const profile = await this.getOwnedFreelancerProfile(profileId, userId);
+    const cv = profile.freelancerProfile;
+    const cvUrl = cv?.cvUrl;
+    if (!cvUrl || !cv) throw CvNotFoundException();
+
+    const existing = this.activeCvParseJobs.get(profileId);
+    if (
+      existing &&
+      existing.cvUrl === cvUrl &&
+      Date.now() - existing.startedAt < 300_000
+    ) {
+      return {
+        jobId: existing.jobId,
+        status: 'PROCESSING',
+        deduplicated: true,
+        resumed: true,
+      };
+    }
+
+    const { buffer, fileName } = await this.readCvBytes(
+      cvUrl,
+      cv.cvFileName ?? 'cv.pdf',
+    );
+
+    let created: { jobId: string; status: string; deduplicated: boolean };
+    try {
+      created = await this.aiCvAnalyzer.enqueueParseJob(buffer, fileName, {
+        profileId,
+        userId,
+      });
+    } catch (error) {
+      const errMsg = error instanceof Error ? error.message : String(error);
+      this.logger.error(
+        `Failed to enqueue CV parse job for profile ${profileId}: ${errMsg}`,
+      );
+      if (errMsg.includes('CV_TEXT_EMPTY')) throw CvTextEmptyException();
+      if (errMsg.includes('CV_ENCRYPTED')) throw CvEncryptedException();
+      if (errMsg.includes('CV_FILE_INVALID')) throw CvFileInvalidException();
+      if (errMsg.includes('CV_FILE_TOO_LARGE')) throw CvFileTooLargeException();
+      if (errMsg.includes('AI_FEATURE_DISABLED')) {
+        throw CvAiUnavailableException(
+          'AI CV analysis is temporarily disabled by an administrator.',
+        );
+      }
+      throw CvAiUnavailableException();
+    }
+
+    const entry = { jobId: created.jobId, cvUrl, startedAt: Date.now() };
+    this.activeCvParseJobs.set(profileId, entry);
+    void this.watchCvParseAndPersistDraft(profileId, cv, cvUrl, created.jobId);
+
+    return {
+      jobId: created.jobId,
+      status: created.status,
+      deduplicated: created.deduplicated,
+      resumed: created.deduplicated,
+    };
+  }
+
+  private async persistCvAnalysisDraft(
+    cv: {
+      id: number;
+      cvFileName: string | null;
+      cvUploadedAt: Date | null;
+    },
+    cvUrl: string,
+    analysis: AiCvAnalysis,
+  ) {
     const payload: CvAnalysisPayloadType = {
       skills: analysis.skills,
       experience: analysis.experience,
@@ -244,7 +344,7 @@ export class ProfileService {
       summary: analysis.summary,
     };
 
-    const row = await this.profileRepository.createCvAnalysis({
+    return this.profileRepository.createCvAnalysis({
       freelancerProfileId: cv.id,
       cvUrl,
       cvFileName: cv.cvFileName,
@@ -259,11 +359,66 @@ export class ProfileService {
       warnings: analysis.meta.warnings,
       payload,
     });
+  }
 
-    return {
-      suggestions,
-      analysis: this.toCvAnalysisDraft(row, cvUrl),
-    };
+  private async watchCvParseAndPersistDraft(
+    profileId: number,
+    cv: {
+      id: number;
+      cvFileName: string | null;
+      cvUploadedAt: Date | null;
+    },
+    cvUrl: string,
+    jobId: string,
+  ): Promise<void> {
+    const deadline = Date.now() + 300_000;
+    try {
+      while (Date.now() < deadline) {
+        let statusRes: Awaited<
+          ReturnType<AiCvAnalyzerService['getParseJobStatus']>
+        > | null = null;
+        try {
+          statusRes = await this.aiCvAnalyzer.getParseJobStatus(jobId);
+        } catch {
+          // transient poll failure; retry
+        }
+        if (statusRes?.status === 'READY') {
+          // Only persist if this job is still the active parse job for the profile
+          // (skip if the user replaced or deleted their CV while parsing was running).
+          const current = this.activeCvParseJobs.get(profileId);
+          if (current?.jobId === jobId && statusRes.analysis) {
+            try {
+              await this.persistCvAnalysisDraft(cv, cvUrl, statusRes.analysis);
+              this.logger.log(
+                `Saved background CV analysis draft for profile ${profileId} (job=${jobId})`,
+              );
+            } catch (err) {
+              this.logger.error(
+                `Failed saving background CV draft for profile ${profileId}: ${
+                  err instanceof Error ? err.message : err
+                }`,
+              );
+            }
+          }
+          return;
+        }
+        if (
+          statusRes?.status === 'FAILED' ||
+          statusRes?.status === 'CANCELLED'
+        ) {
+          return;
+        }
+        await new Promise<void>((resolve) => {
+          const t = setTimeout(resolve, 1_500);
+          t.unref?.();
+        });
+      }
+    } finally {
+      const cur = this.activeCvParseJobs.get(profileId);
+      if (cur?.jobId === jobId) {
+        this.activeCvParseJobs.delete(profileId);
+      }
+    }
   }
 
   async getCvAnalysis(profileId: number, userId: number) {

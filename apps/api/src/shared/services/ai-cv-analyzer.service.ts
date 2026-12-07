@@ -261,6 +261,120 @@ export class AiCvAnalyzerService {
   }
 
   /**
+   * UC-07.07 (Background): Enqueue CV file into PostgreSQL `ai.processing_jobs`
+   * with `job_type=parse_cv` so parsing finishes even if the user closes the browser.
+   */
+  async enqueueParseJob(
+    fileBuffer: Buffer,
+    fileName: string,
+    opts: { profileId: number; userId: number },
+  ): Promise<{ jobId: string; status: string; deduplicated: boolean }> {
+    const form = new FormData();
+    const blob = new Blob([new Uint8Array(fileBuffer)], {
+      type: 'application/pdf',
+    });
+    form.append('document_type', 'cv');
+    form.append('document_id', `cv_parse_${opts.profileId}`);
+    form.append(
+      'version',
+      String(Math.max(1, Math.floor(Date.now() / 1000) % 999999)),
+    );
+    form.append('owner_id', String(opts.userId));
+    form.append('visibility', 'private');
+    form.append('job_type', 'parse_cv');
+    form.append('file', blob, fileName || 'cv.pdf');
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 30_000);
+
+    let response: Response;
+    try {
+      response = await fetch(`${FREVIA_AI_MATCHING_URL}/internal/jobs`, {
+        method: 'POST',
+        headers: aiInternalAuthHeaders(),
+        body: form,
+        signal: controller.signal,
+      });
+    } catch (error) {
+      throw new Error(
+        `AI CV queue unreachable: ${error instanceof Error ? error.message : String(error)}`,
+      );
+    } finally {
+      clearTimeout(timer);
+    }
+
+    if (!response.ok) {
+      const errBody = await response.text().catch(() => '');
+      throw new Error(
+        `AI CV queue enqueue failed (${response.status}).${errBody ? ` ${errBody}` : ''}`,
+      );
+    }
+
+    const body = (await response.json()) as {
+      job_id: string;
+      status: string;
+      deduplicated?: boolean;
+    };
+    return {
+      jobId: body.job_id,
+      status: body.status,
+      deduplicated: Boolean(body.deduplicated),
+    };
+  }
+
+  async getParseJobStatus(jobId: string): Promise<{
+    jobId: string;
+    status: string;
+    step: string;
+    progress: number;
+    lastError: string | null;
+    analysis: AiCvAnalysis | null;
+  }> {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15_000);
+    let response: Response;
+    try {
+      response = await fetch(
+        `${FREVIA_AI_MATCHING_URL}/internal/jobs/${encodeURIComponent(jobId)}`,
+        {
+          method: 'GET',
+          headers: aiInternalAuthHeaders(),
+          signal: controller.signal,
+        },
+      );
+    } finally {
+      clearTimeout(timer);
+    }
+
+    if (!response.ok) {
+      throw new Error(`AI CV job status failed (${response.status}).`);
+    }
+
+    const body = (await response.json()) as {
+      job_id: string;
+      status: string;
+      step: string;
+      progress: number;
+      last_error?: string | null;
+      meta?: { parsed_cv?: unknown } | null;
+    };
+
+    const parsedRaw =
+      body.status === 'READY' && isRecord(body.meta)
+        ? body.meta.parsed_cv
+        : undefined;
+
+    return {
+      jobId: body.job_id,
+      status: body.status,
+      step: body.step,
+      progress: body.progress,
+      lastError: body.last_error ?? null,
+      analysis: parsedRaw !== undefined ? this.normalize(parsedRaw) : null,
+    };
+  }
+
+  /**
    * Backward-compatible helper: only the extracted skills.
    * Prefer {@link analyze} for the full payload.
    */

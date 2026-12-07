@@ -27,7 +27,11 @@ import recommendationApiRequest from "@/apiRequests/recommendation";
 import savedSearchApiRequest from "@/apiRequests/saved-search";
 import { Footer } from "@/components/footer";
 import { Header, type UserRole } from "@/components/header";
-import { MatchingProgressBar } from "@/components/matching-progress-bar";
+import {
+  MatchingProgressBar,
+  readPersistedActiveJobId,
+  writePersistedActiveJobId,
+} from "@/components/matching-progress-bar";
 import { Button } from "@repo/ui/components/shadcn/button";
 import {
   Dialog,
@@ -463,7 +467,20 @@ export function FindWorkContent({
     }
   }, [activeTab, canViewRecommendedJobs, hasFetchedRecs, role]);
 
-  const [refreshJobId, setRefreshJobId] = useState<string | null>(null);
+  const REFRESH_JOBS_STORAGE_KEY = "frevia_refresh_jobs_job_id";
+  const [refreshJobId, setRefreshJobIdState] = useState<string | null>(null);
+
+  useEffect(() => {
+    const restored = readPersistedActiveJobId(REFRESH_JOBS_STORAGE_KEY);
+    if (restored) {
+      setRefreshJobIdState(restored);
+    }
+  }, []);
+
+  const setRefreshJobId = useCallback((next: string | null) => {
+    setRefreshJobIdState(next);
+    writePersistedActiveJobId(REFRESH_JOBS_STORAGE_KEY, next);
+  }, []);
   const [isStartingRefresh, setIsStartingRefresh] = useState(false);
   const [isRefreshingRecs, setIsRefreshingRecs] = useState(false);
   const [refreshPercent, setRefreshPercent] = useState<number | null>(null);

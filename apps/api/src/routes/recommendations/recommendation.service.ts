@@ -44,13 +44,26 @@ const FALLBACK_CANDIDATES = 50;
 const PGVECTOR_POOL_SIZE = 100;
 const DEFAULT_EMBED_MODEL = 'BAAI/bge-m3';
 const REFRESH_COOLDOWN_MS = 30_000;
+const REFRESH_BG_POLL_MS = 1_500;
+const REFRESH_BG_TIMEOUT_MS = 120_000;
+const EXPLAIN_RATE_WINDOW_MS = 60_000;
+const EXPLAIN_MAX_REQUESTS_PER_WINDOW = 10;
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
 const MIN_RECOMMENDATION_SCORE = 0.25;
+
+type ActiveRefreshEntry = {
+  jobId: string;
+  documentId: string;
+  version: number;
+  startedAt: number;
+};
 
 @Injectable()
 export class RecommendationService {
   private readonly logger = new Logger(RecommendationService.name);
   private readonly refreshTimestamps = new Map<string, number>();
+  private readonly activeRefreshJobs = new Map<string, ActiveRefreshEntry>();
+  private readonly explainRequestTimestamps = new Map<number, number[]>();
 
   constructor(
     private readonly repository: RecommendationRepository,
@@ -502,6 +515,8 @@ export class RecommendationService {
       throw RecommendationForbiddenException();
     }
 
+    this.assertExplainRateLimit(userId);
+
     const jobId =
       recommendation.sourceType === 'JOB'
         ? recommendation.sourceDocumentId
@@ -596,7 +611,7 @@ export class RecommendationService {
     };
   }
 
-  /** UC-44.02: Manually trigger recalculation of Best Matches with rate-limit + async job id */
+  /** UC-44.02: Manually trigger recalculation of Best Matches with rate-limit, in-flight dedup & background cache refresh */
   async refreshBestMatches(userId: number, roleName: string) {
     if (roleName !== RoleName.FREELANCER) {
       throw RecommendationRoleNotAllowedException();
@@ -606,6 +621,24 @@ export class RecommendationService {
       throw FreelancerProfileNotFoundException();
     }
     const cooldownKey = `cv_${cv.profileId}`;
+
+    // In-flight deduplication: if a refresh task is already running for this freelancer,
+    // return the active jobId so the UI reconnects cleanly instead of spawning a duplicate.
+    const existing = this.activeRefreshJobs.get(cooldownKey);
+    if (
+      existing &&
+      Date.now() - existing.startedAt < REFRESH_BG_TIMEOUT_MS
+    ) {
+      return {
+        jobId: existing.jobId,
+        status: 'PROCESSING',
+        documentId: existing.documentId,
+        version: existing.version,
+        cooldownSeconds: Math.ceil(REFRESH_COOLDOWN_MS / 1000),
+        resumed: true,
+      };
+    }
+
     this.assertRefreshCooldownReady(cooldownKey);
 
     const version = Math.max(1, Math.floor(Date.now() / 1000) % 999999);
@@ -627,6 +660,22 @@ export class RecommendationService {
     }
     this.markRefreshCooldown(cooldownKey);
 
+    this.startBackgroundRefreshCompletion(
+      cooldownKey,
+      {
+        jobId: created.job_id,
+        documentId: created.document_id,
+        version: created.version,
+        startedAt: Date.now(),
+      },
+      async () => {
+        await this.getRecommendedJobs(userId, roleName, {
+          limit: 5,
+          fresh: true,
+        });
+      },
+    );
+
     return {
       jobId: created.job_id,
       status: created.status,
@@ -636,7 +685,7 @@ export class RecommendationService {
     };
   }
 
-  /** UC-44.04: Re-scan & re-rank recommended freelancers for an owned job with rate-limit */
+  /** UC-44.04: Re-scan & re-rank recommended freelancers with rate-limit, in-flight dedup & background cache refresh */
   async refreshRecommendedFreelancers(
     userId: number,
     roleName: string,
@@ -659,6 +708,23 @@ export class RecommendationService {
       });
     }
     const cooldownKey = `jd_${job.id}`;
+
+    // In-flight deduplication: reuse active refresh task for this job if still running.
+    const existing = this.activeRefreshJobs.get(cooldownKey);
+    if (
+      existing &&
+      Date.now() - existing.startedAt < REFRESH_BG_TIMEOUT_MS
+    ) {
+      return {
+        jobId: existing.jobId,
+        status: 'PROCESSING',
+        documentId: existing.documentId,
+        version: existing.version,
+        cooldownSeconds: Math.ceil(REFRESH_COOLDOWN_MS / 1000),
+        resumed: true,
+      };
+    }
+
     this.assertRefreshCooldownReady(cooldownKey);
 
     const version = Math.max(1, Math.floor(Date.now() / 1000) % 999999);
@@ -680,6 +746,23 @@ export class RecommendationService {
     }
     this.markRefreshCooldown(cooldownKey);
 
+    this.startBackgroundRefreshCompletion(
+      cooldownKey,
+      {
+        jobId: created.job_id,
+        documentId: created.document_id,
+        version: created.version,
+        startedAt: Date.now(),
+      },
+      async () => {
+        await this.getRecommendedFreelancers(userId, roleName, {
+          jobId: job.id,
+          limit: 10,
+          fresh: true,
+        });
+      },
+    );
+
     return {
       jobId: created.job_id,
       status: created.status,
@@ -687,6 +770,57 @@ export class RecommendationService {
       version: created.version,
       cooldownSeconds: Math.ceil(REFRESH_COOLDOWN_MS / 1000),
     };
+  }
+
+  /**
+   * Detached background watcher: once the AI indexing job finishes (`READY`),
+   * automatically refreshes `public."Recommendation"` cache in PostgreSQL even
+   * if the user closed the browser tab mid-refresh.
+   */
+  private startBackgroundRefreshCompletion(
+    key: string,
+    entry: ActiveRefreshEntry,
+    onReady: () => Promise<void>,
+  ): void {
+    this.activeRefreshJobs.set(key, entry);
+    void (async () => {
+      const deadline = Date.now() + REFRESH_BG_TIMEOUT_MS;
+      try {
+        while (Date.now() < deadline) {
+          let statusRes: { status?: string } | null = null;
+          try {
+            statusRes = await this.ai.getJobStatus(entry.jobId);
+          } catch {
+            // Transient poll error; wait and retry
+          }
+          const st = statusRes?.status;
+          if (st === 'READY') {
+            try {
+              await onReady();
+            } catch (err) {
+              this.logger.warn(
+                `Background cache refresh failed for ${key} (${entry.jobId}): ${
+                  err instanceof Error ? err.message : err
+                }`,
+              );
+            }
+            return;
+          }
+          if (st === 'FAILED' || st === 'CANCELLED') {
+            return;
+          }
+          await new Promise<void>((resolve) => {
+            const t = setTimeout(resolve, REFRESH_BG_POLL_MS);
+            t.unref?.();
+          });
+        }
+      } finally {
+        const cur = this.activeRefreshJobs.get(key);
+        if (cur?.jobId === entry.jobId) {
+          this.activeRefreshJobs.delete(key);
+        }
+      }
+    })();
   }
 
   /** UC-44.06: Poll / cancel / retry / stream real-time matching progress */
@@ -777,6 +911,12 @@ export class RecommendationService {
       );
       res.end();
     };
+
+    const rateCheck = this.consumeExplainRateLimit(userId);
+    if (!rateCheck.allowed) {
+      sendFallbackDone('EXPLAIN_RATE_LIMITED');
+      return;
+    }
 
     const controller = new AbortController();
     res.on('close', () => controller.abort());
@@ -891,6 +1031,43 @@ export class RecommendationService {
 
   private markRefreshCooldown(key: string): void {
     this.refreshTimestamps.set(key, Date.now());
+  }
+
+  private consumeExplainRateLimit(userId: number): {
+    allowed: boolean;
+    retryAfterSeconds: number;
+  } {
+    const now = Date.now();
+    const cutoff = now - EXPLAIN_RATE_WINDOW_MS;
+    const recent = (this.explainRequestTimestamps.get(userId) ?? []).filter(
+      (ts) => ts > cutoff,
+    );
+    if (recent.length >= EXPLAIN_MAX_REQUESTS_PER_WINDOW) {
+      const oldest = recent[0] ?? now;
+      const retryAfterSeconds = Math.max(
+        1,
+        Math.ceil((oldest + EXPLAIN_RATE_WINDOW_MS - now) / 1000),
+      );
+      this.explainRequestTimestamps.set(userId, recent);
+      return { allowed: false, retryAfterSeconds };
+    }
+    recent.push(now);
+    this.explainRequestTimestamps.set(userId, recent);
+    return { allowed: true, retryAfterSeconds: 0 };
+  }
+
+  private assertExplainRateLimit(userId: number): void {
+    const check = this.consumeExplainRateLimit(userId);
+    if (!check.allowed) {
+      throw new HttpException(
+        {
+          code: 'EXPLAIN_RATE_LIMITED',
+          message: `Too many AI explanation requests. Please wait ${check.retryAfterSeconds} seconds.`,
+          retryAfterSeconds: check.retryAfterSeconds,
+        },
+        HttpStatus.TOO_MANY_REQUESTS,
+      );
+    }
   }
 
   private toAiUnavailableException(error: unknown): ServiceUnavailableException {

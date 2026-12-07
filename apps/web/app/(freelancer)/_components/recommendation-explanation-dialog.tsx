@@ -66,6 +66,110 @@ const STAGE_I18N: Record<ExplainStage, { key: string; fallback: string }> = {
   },
 };
 
+type InflightExplainSnapshot = {
+  stage: ExplainStage;
+  progressPct: number;
+  matchedSkills: string[];
+  missingSkills: string[];
+  updatedAt: number;
+};
+
+const INFLIGHT_SNAPSHOT_TTL_MS = 3 * 60 * 1000;
+const EXPLAIN_STORAGE_KEY = "frevia_explain_cache_v1";
+const EXPLAIN_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
+const EXPLAIN_CACHE_MAX_ENTRIES = 25;
+
+type StoredExplainEntry = {
+  data: ExplanationWithMeta;
+  savedAt: number;
+  scoreKey: string;
+};
+
+const inflightExplainSnapshots = new Map<number, InflightExplainSnapshot>();
+const completedExplainCache = new Map<number, StoredExplainEntry>();
+
+function readCompletedExplainCache(
+  id: number,
+  scoreKey: string,
+): ExplanationWithMeta | null {
+  const now = Date.now();
+  const mem = completedExplainCache.get(id);
+  if (mem) {
+    if (now - mem.savedAt <= EXPLAIN_CACHE_TTL_MS && mem.scoreKey === scoreKey) {
+      return mem.data;
+    }
+    completedExplainCache.delete(id);
+  }
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(EXPLAIN_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Record<string, StoredExplainEntry>;
+    const entry = parsed?.[String(id)];
+    if (
+      !entry ||
+      !entry.data?.ready ||
+      now - Number(entry.savedAt || 0) > EXPLAIN_CACHE_TTL_MS ||
+      entry.scoreKey !== scoreKey
+    ) {
+      return null;
+    }
+    completedExplainCache.set(id, entry);
+    return entry.data;
+  } catch {
+    return null;
+  }
+}
+
+function writeCompletedExplainCache(
+  id: number,
+  scoreKey: string,
+  data: ExplanationWithMeta,
+): void {
+  if (!data?.ready) return;
+  const entry: StoredExplainEntry = {
+    data,
+    savedAt: Date.now(),
+    scoreKey,
+  };
+  completedExplainCache.set(id, entry);
+  if (typeof window === "undefined") return;
+  try {
+    const raw = window.localStorage.getItem(EXPLAIN_STORAGE_KEY);
+    const parsed: Record<string, StoredExplainEntry> = raw ? JSON.parse(raw) : {};
+    const now = Date.now();
+    parsed[String(id)] = entry;
+
+    // Prune expired and enforce max LRU entries
+    const validEntries = Object.entries(parsed)
+      .filter(
+        ([, v]) =>
+          v &&
+          v.data?.ready &&
+          now - Number(v.savedAt || 0) <= EXPLAIN_CACHE_TTL_MS,
+      )
+      .sort((a, b) => Number(b[1].savedAt || 0) - Number(a[1].savedAt || 0))
+      .slice(0, EXPLAIN_CACHE_MAX_ENTRIES);
+
+    window.localStorage.setItem(
+      EXPLAIN_STORAGE_KEY,
+      JSON.stringify(Object.fromEntries(validEntries)),
+    );
+  } catch {
+    // Ignore storage quota or private mode errors
+  }
+}
+
+function readInflightSnapshot(id: number): InflightExplainSnapshot | null {
+  const snap = inflightExplainSnapshots.get(id);
+  if (!snap) return null;
+  if (Date.now() - snap.updatedAt > INFLIGHT_SNAPSHOT_TTL_MS) {
+    inflightExplainSnapshots.delete(id);
+    return null;
+  }
+  return snap;
+}
+
 function normalizeStreamPayload(
   raw: Record<string, unknown>,
 ): ExplanationWithMeta {
@@ -140,6 +244,7 @@ export function RecommendationExplanationDialog({
   const canViewExplanation = can("GET", "/api/recommendations/:id/explanation");
 
   const [loading, setLoading] = useState(false);
+  const [showProgressBar, setShowProgressBar] = useState(false);
   const [progressPct, setProgressPct] = useState(5);
   const [stage, setStage] = useState<ExplainStage>("connecting");
   const [earlyMatchedSkills, setEarlyMatchedSkills] = useState<string[]>([]);
@@ -148,15 +253,29 @@ export function RecommendationExplanationDialog({
   const [explanation, setExplanation] =
     useState<ExplanationWithMeta | null>(null);
 
+  const scoreCacheKey =
+    typeof matchScore === "number" ? String(Math.round(matchScore * 1000)) : "";
+
   useEffect(() => {
     if (!open || !recommendationId || !canViewExplanation) {
-      setExplanation(null);
       setLoading(false);
-      setProgressPct(5);
-      setStage("connecting");
-      setEarlyMatchedSkills([]);
-      setEarlyMissingSkills([]);
+      setShowProgressBar(false);
       setStreamingSummary("");
+      return;
+    }
+
+    // If this explanation already finished (in memory or persisted across browser
+    // restarts in localStorage), render immediately with zero loading state.
+    const cachedReady = readCompletedExplainCache(recommendationId, scoreCacheKey);
+    if (cachedReady) {
+      setExplanation(cachedReady);
+      setProgressPct(100);
+      setStage("finalizing");
+      setEarlyMatchedSkills(cachedReady.matchedSkills ?? []);
+      setEarlyMissingSkills(cachedReady.missingSkills ?? []);
+      setStreamingSummary("");
+      setShowProgressBar(false);
+      setLoading(false);
       return;
     }
 
@@ -164,12 +283,33 @@ export function RecommendationExplanationDialog({
     let finished = false;
     let source: EventSource | null = null;
 
+    // Resume from last known live progress if user closed & reopened while still running.
+    const prevSnap = readInflightSnapshot(recommendationId);
+    let latestStage: ExplainStage = prevSnap?.stage ?? "connecting";
+    let latestPct = prevSnap?.progressPct ?? 5;
+    let latestMatched = prevSnap?.matchedSkills ?? [];
+    let latestMissing = prevSnap?.missingSkills ?? [];
+
+    const saveSnapshot = () => {
+      inflightExplainSnapshots.set(recommendationId, {
+        stage: latestStage,
+        progressPct: latestPct,
+        matchedSkills: latestMatched,
+        missingSkills: latestMissing,
+        updatedAt: Date.now(),
+      });
+    };
+
     setLoading(true);
+    // Keep the progress bar hidden until the server confirms live AI generation is
+    // running (or we have an active in-flight snapshot), so PostgreSQL cache hits
+    // never flash "Connecting to AI analyzer... 5%".
+    setShowProgressBar(Boolean(prevSnap && prevSnap.progressPct >= 15));
     setExplanation(null);
-    setProgressPct(5);
-    setStage("connecting");
-    setEarlyMatchedSkills([]);
-    setEarlyMissingSkills([]);
+    setProgressPct(latestPct);
+    setStage(latestStage);
+    setEarlyMatchedSkills(latestMatched);
+    setEarlyMissingSkills(latestMissing);
     setStreamingSummary("");
 
     const fallbackFetch = () => {
@@ -179,14 +319,21 @@ export function RecommendationExplanationDialog({
         .then((res) => {
           if (cancelled || finished) return;
           finished = true;
+          inflightExplainSnapshots.delete(recommendationId);
+          if (res.data?.ready) {
+            writeCompletedExplainCache(recommendationId, scoreCacheKey, res.data);
+          }
           setProgressPct(100);
           setExplanation(res.data);
+          setShowProgressBar(false);
           setLoading(false);
         })
         .catch(() => {
           if (cancelled || finished) return;
           finished = true;
+          inflightExplainSnapshots.delete(recommendationId);
           setExplanation(null);
+          setShowProgressBar(false);
           setLoading(false);
         });
     };
@@ -207,17 +354,32 @@ export function RecommendationExplanationDialog({
             matchedSkills?: string[];
             missingSkills?: string[];
           };
+          setShowProgressBar(true);
           if (typeof data.progress === "number") {
             const incoming = Math.min(99, Math.max(5, Math.round(data.progress)));
-            setProgressPct((prev) => Math.max(prev, incoming));
-          }
-          if (data.stage && data.stage in STAGE_I18N) {
-            setStage(data.stage as ExplainStage);
+            if (incoming >= latestPct) {
+              latestPct = incoming;
+              setProgressPct(latestPct);
+              if (data.stage && data.stage in STAGE_I18N) {
+                latestStage = data.stage as ExplainStage;
+                setStage(latestStage);
+              }
+            }
+          } else if (data.stage && data.stage in STAGE_I18N) {
+            latestStage = data.stage as ExplainStage;
+            setStage(latestStage);
           }
           const matched = data.matchedSkills ?? data.matched_skills;
           const missing = data.missingSkills ?? data.missing_skills;
-          if (Array.isArray(matched)) setEarlyMatchedSkills(matched);
-          if (Array.isArray(missing)) setEarlyMissingSkills(missing);
+          if (Array.isArray(matched) && matched.length > 0) {
+            latestMatched = matched;
+            setEarlyMatchedSkills(matched);
+          }
+          if (Array.isArray(missing) && missing.length > 0) {
+            latestMissing = missing;
+            setEarlyMissingSkills(missing);
+          }
+          saveSnapshot();
         } catch {
           // ignore malformed progress event
         }
@@ -231,6 +393,7 @@ export function RecommendationExplanationDialog({
             stage?: string;
           };
           if (data.stage === "checking_cache") {
+            setShowProgressBar(true);
             setStage("checking_cache");
             setProgressPct((prev) => Math.max(prev, 30));
           }
@@ -246,6 +409,7 @@ export function RecommendationExplanationDialog({
             text?: string;
           };
           if (typeof data.text === "string" && data.text) {
+            setShowProgressBar(true);
             setStage("finalizing");
             setProgressPct((prev) => Math.max(prev, 95));
             setStreamingSummary((prev) => prev + data.text);
@@ -259,17 +423,22 @@ export function RecommendationExplanationDialog({
         if (cancelled || finished) return;
         finished = true;
         source?.close();
+        inflightExplainSnapshots.delete(recommendationId);
         try {
           const raw = JSON.parse((ev as MessageEvent).data) as Record<
             string,
             unknown
           >;
           const normalized = normalizeStreamPayload(raw);
+          if (normalized.ready) {
+            writeCompletedExplainCache(recommendationId, scoreCacheKey, normalized);
+          }
           setProgressPct(100);
           setExplanation(normalized);
         } catch {
           setExplanation(null);
         } finally {
+          setShowProgressBar(false);
           setLoading(false);
         }
       });
@@ -288,7 +457,7 @@ export function RecommendationExplanationDialog({
       cancelled = true;
       source?.close();
     };
-  }, [open, recommendationId, canViewExplanation]);
+  }, [open, recommendationId, canViewExplanation, scoreCacheKey]);
 
   const scorePercent =
     typeof matchScore === "number" ? Math.round(matchScore * 100) : null;
@@ -373,7 +542,7 @@ export function RecommendationExplanationDialog({
 
         {/* Detailed Explanation / Claims */}
         <div className="mt-4 space-y-4">
-          {loading && (
+          {loading && showProgressBar && (
             <div className="rounded-2xl border border-border bg-card p-4 space-y-2.5">
               <div className="flex items-center justify-between gap-2 text-xs">
                 <div className="flex items-center gap-2 min-w-0">
@@ -392,6 +561,14 @@ export function RecommendationExplanationDialog({
                   style={{ width: `${Math.min(100, Math.max(5, progressPct))}%` }}
                 />
               </div>
+            </div>
+          )}
+
+          {loading && !showProgressBar && (
+            <div className="rounded-2xl border border-border bg-card p-4 space-y-2.5 animate-pulse">
+              <div className="h-3.5 w-1/3 rounded-md bg-muted" />
+              <div className="h-3 w-full rounded-md bg-muted/70" />
+              <div className="h-3 w-4/5 rounded-md bg-muted/70" />
             </div>
           )}
 

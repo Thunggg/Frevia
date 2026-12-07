@@ -22,6 +22,8 @@ type MatchingProgressBarProps = {
   onJobReady?: () => void;
   /** Called when connection to AI/backend drops mid-refresh so parent can show error & re-enable Refresh. */
   onPollError?: (message: string) => void;
+  /** Called when the backend job itself transitions to FAILED (with server last_error code/reason). */
+  onJobFailed?: (lastError: string | null) => void;
   /** Called with live percentage (0..100) so caller can mirror % on the Refresh button. */
   onProgressChange?: (percent: number | null) => void;
   onClose?: () => void;
@@ -35,6 +37,119 @@ const STEP_KEYS: Record<string, string> = {
   FINALIZING: "progressFinalizing",
 };
 
+const ACTIVE_JOB_TTL_MS = 15 * 60 * 1000;
+const JOB_PROGRESS_STORAGE_KEY = "frevia_matching_job_progress_v1";
+const JOB_PROGRESS_MAX_ENTRIES = 15;
+
+type StoredActiveJob = {
+  jobId: string;
+  savedAt: number;
+};
+
+type StoredJobProgress = {
+  data: MatchingJobProgress;
+  savedAt: number;
+};
+
+export function readPersistedActiveJobId(storageKey: string): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(storageKey);
+    if (raw) {
+      const parsed = JSON.parse(raw) as StoredActiveJob;
+      if (
+        parsed?.jobId &&
+        Date.now() - Number(parsed.savedAt || 0) <= ACTIVE_JOB_TTL_MS
+      ) {
+        return parsed.jobId;
+      }
+      window.localStorage.removeItem(storageKey);
+    }
+    // Migrate any legacy sessionStorage entry if present
+    const legacy = window.sessionStorage.getItem(storageKey);
+    if (legacy) {
+      window.sessionStorage.removeItem(storageKey);
+      writePersistedActiveJobId(storageKey, legacy);
+      return legacy;
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return null;
+}
+
+export function writePersistedActiveJobId(
+  storageKey: string,
+  jobId: string | null,
+): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.removeItem(storageKey);
+    if (jobId) {
+      const payload: StoredActiveJob = { jobId, savedAt: Date.now() };
+      window.localStorage.setItem(storageKey, JSON.stringify(payload));
+    } else {
+      window.localStorage.removeItem(storageKey);
+    }
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function readStoredJobProgress(jobId: string): MatchingJobProgress | null {
+  if (typeof window === "undefined" || !jobId) return null;
+  try {
+    const raw = window.localStorage.getItem(JOB_PROGRESS_STORAGE_KEY);
+    if (!raw) return null;
+    const map = JSON.parse(raw) as Record<string, StoredJobProgress>;
+    const entry = map?.[jobId];
+    if (!entry?.data) return null;
+    if (Date.now() - Number(entry.savedAt || 0) > ACTIVE_JOB_TTL_MS) {
+      delete map[jobId];
+      window.localStorage.setItem(JOB_PROGRESS_STORAGE_KEY, JSON.stringify(map));
+      return null;
+    }
+    return entry.data;
+  } catch {
+    return null;
+  }
+}
+
+function writeStoredJobProgress(jobId: string, data: MatchingJobProgress): void {
+  if (typeof window === "undefined" || !jobId) return;
+  try {
+    const raw = window.localStorage.getItem(JOB_PROGRESS_STORAGE_KEY);
+    const map: Record<string, StoredJobProgress> = raw ? JSON.parse(raw) : {};
+    const now = Date.now();
+    map[jobId] = { data, savedAt: now };
+    const entries = Object.entries(map)
+      .filter(([, v]) => v?.data && now - Number(v.savedAt || 0) <= ACTIVE_JOB_TTL_MS)
+      .sort((a, b) => Number(b[1].savedAt || 0) - Number(a[1].savedAt || 0))
+      .slice(0, JOB_PROGRESS_MAX_ENTRIES);
+    window.localStorage.setItem(
+      JOB_PROGRESS_STORAGE_KEY,
+      JSON.stringify(Object.fromEntries(entries)),
+    );
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function clearStoredJobProgress(jobId: string): void {
+  if (typeof window === "undefined" || !jobId) return;
+  try {
+    const raw = window.localStorage.getItem(JOB_PROGRESS_STORAGE_KEY);
+    if (!raw) return;
+    const map = JSON.parse(raw) as Record<string, StoredJobProgress>;
+    if (jobId in map) {
+      delete map[jobId];
+      window.localStorage.setItem(JOB_PROGRESS_STORAGE_KEY, JSON.stringify(map));
+    }
+  } catch {
+    // ignore storage errors
+  }
+}
+
 export function MatchingProgressBar({
   jobId,
   isSubmitting = false,
@@ -43,11 +158,14 @@ export function MatchingProgressBar({
   completedToken = 0,
   onJobReady,
   onPollError,
+  onJobFailed,
   onProgressChange,
   onClose,
 }: MatchingProgressBarProps) {
   const t = useTranslations("recommendation");
-  const [progress, setProgress] = useState<MatchingJobProgress | null>(null);
+  const [progress, setProgress] = useState<MatchingJobProgress | null>(() =>
+    jobId ? readStoredJobProgress(jobId) : null,
+  );
   const [pollError, setPollError] = useState<string | null>(null);
   const [simulatedPct, setSimulatedPct] = useState<number>(0);
   const [awaitingReload, setAwaitingReload] = useState(false);
@@ -59,6 +177,8 @@ export function MatchingProgressBar({
   onJobReadyRef.current = onJobReady;
   const onPollErrorRef = useRef(onPollError);
   onPollErrorRef.current = onPollError;
+  const onJobFailedRef = useRef(onJobFailed);
+  onJobFailedRef.current = onJobFailed;
   const onProgressChangeRef = useRef(onProgressChange);
   onProgressChangeRef.current = onProgressChange;
   const onCloseRef = useRef(onClose);
@@ -85,6 +205,19 @@ export function MatchingProgressBar({
       return;
     }
 
+    // Synchronously restore last known progress for this jobId (e.g. after F5 reload
+    // or browser reopen) so the bar resumes at its real percentage instead of flashing 5%.
+    const stored = readStoredJobProgress(jobId);
+    setProgress((prev) => {
+      if (prev && prev.job_id === jobId) {
+        if (stored && (stored.progress ?? 0) > (prev.progress ?? 0)) {
+          return stored;
+        }
+        return prev;
+      }
+      return stored;
+    });
+
     let cancelled = false;
     let pollTimer: ReturnType<typeof setInterval> | null = null;
     let source: EventSource | null = null;
@@ -95,17 +228,25 @@ export function MatchingProgressBar({
     const handleUpdate = (data: MatchingJobProgress) => {
       if (cancelled) return;
       consecutivePollErrors = 0;
+      const isTerminal =
+        data.status === "READY" ||
+        data.status === "FAILED" ||
+        data.status === "CANCELLED";
       setProgress((prev) => {
-        if (!prev) return data;
-        const isTerminal =
-          data.status === "READY" ||
-          data.status === "FAILED" ||
-          data.status === "CANCELLED";
-        if (isTerminal) return data;
+        if (!prev || prev.job_id !== jobId) {
+          if (isTerminal) clearStoredJobProgress(jobId);
+          else writeStoredJobProgress(jobId, data);
+          return data;
+        }
+        if (isTerminal) {
+          clearStoredJobProgress(jobId);
+          return data;
+        }
         // Never allow stale/out-of-order SSE or poll packets to regress the percentage
         if ((data.progress ?? 0) < (prev.progress ?? 0)) {
           return prev;
         }
+        writeStoredJobProgress(jobId, data);
         return data;
       });
       if (data.status === "READY") {
@@ -114,7 +255,7 @@ export function MatchingProgressBar({
         if (readyFiredRef.current !== jobId) {
           readyFiredRef.current = jobId;
           if (onJobReadyRef.current) {
-            // Keep progress cleanly at 95% while parent fetches GET /recommendations/...?fresh=true
+            // Keep progress cleanly at 95% while parent fetches fresh data
             setAwaitingReload(true);
             onJobReadyRef.current();
           }
@@ -122,6 +263,9 @@ export function MatchingProgressBar({
       } else if (data.status === "FAILED" || data.status === "CANCELLED") {
         source?.close();
         if (pollTimer) clearInterval(pollTimer);
+        if (data.status === "FAILED") {
+          onJobFailedRef.current?.(data.last_error ?? null);
+        }
       }
     };
 
@@ -235,6 +379,10 @@ export function MatchingProgressBar({
         progress?.status === "READY" &&
         (isRefreshing || Boolean(onJobReady))));
 
+  const isAwaitingFirstEvent = Boolean(
+    jobId && !progress && !effectiveError && !justCompleted && !awaitingReload,
+  );
+
   const status = effectiveError
     ? "FAILED"
     : justCompleted
@@ -255,7 +403,7 @@ export function MatchingProgressBar({
         : isReloadingAfterReady
           ? 95
           : jobId
-            ? (progress?.progress ?? 5)
+            ? (progress?.progress ?? null)
             : isRefreshing
               ? Math.max(15, simulatedPct)
               : 100;
@@ -263,7 +411,10 @@ export function MatchingProgressBar({
   useEffect(() => {
     if (!isVisible) {
       onProgressChangeRef.current?.(null);
-    } else if (status === "PENDING" || status === "PROCESSING") {
+    } else if (
+      (status === "PENDING" || status === "PROCESSING") &&
+      typeof pct === "number"
+    ) {
       onProgressChangeRef.current?.(pct);
     } else {
       onProgressChangeRef.current?.(null);
@@ -282,13 +433,15 @@ export function MatchingProgressBar({
           ? t("progressCancelled")
           : isReloadingAfterReady
             ? t("progressLoadingFresh")
-            : jobId || isSubmitting
-              ? `${stepKey ? t(stepKey) : t("progressProcessing")}...`
-              : pct < 45
-                ? t("progressChecking")
-                : pct < 80
-                  ? t("progressRanking")
-                  : t("progressLoadingFresh");
+            : isAwaitingFirstEvent
+              ? `${t("progressProcessing")}...`
+              : jobId || isSubmitting
+                ? `${stepKey ? t(stepKey) : t("progressProcessing")}...`
+                : (pct ?? 0) < 45
+                  ? t("progressChecking")
+                  : (pct ?? 0) < 80
+                    ? t("progressRanking")
+                    : t("progressLoadingFresh");
 
   const handleCancel = async () => {
     if (!jobId) return;
@@ -343,12 +496,12 @@ export function MatchingProgressBar({
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          {status !== "FAILED" && (
+          {status !== "FAILED" && typeof pct === "number" && (
             <span className="tabular-nums font-medium text-muted-foreground">
               {Math.min(100, Math.max(0, Math.round(pct)))}%
             </span>
           )}
-          {jobId && status === "PENDING" && (
+          {jobId && status === "PENDING" && !isAwaitingFirstEvent && (
             <Button
               type="button"
               size="sm"
@@ -389,12 +542,16 @@ export function MatchingProgressBar({
 
       {status !== "FAILED" && (
         <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
-          <div
-            className={`h-full transition-all duration-300 ease-out ${
-              status === "READY" ? "bg-emerald-600" : "bg-foreground/80"
-            }`}
-            style={{ width: `${Math.min(100, Math.max(5, pct))}%` }}
-          />
+          {typeof pct === "number" ? (
+            <div
+              className={`h-full transition-all duration-300 ease-out ${
+                status === "READY" ? "bg-emerald-600" : "bg-foreground/80"
+              }`}
+              style={{ width: `${Math.min(100, Math.max(5, pct))}%` }}
+            />
+          ) : (
+            <div className="h-full w-full animate-pulse bg-foreground/20" />
+          )}
         </div>
       )}
     </div>

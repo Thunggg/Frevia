@@ -26,7 +26,11 @@ import recommendationApiRequest from "@/apiRequests/recommendation";
 import { useActionPermission } from "@/hooks/use-action-permission";
 import { useCreateConversation } from "@/hooks/use-conversation";
 import { RecommendationExplanationDialog } from "@/app/(freelancer)/_components/recommendation-explanation-dialog";
-import { MatchingProgressBar } from "@/components/matching-progress-bar";
+import {
+  MatchingProgressBar,
+  readPersistedActiveJobId,
+  writePersistedActiveJobId,
+} from "@/components/matching-progress-bar";
 import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
 import { FreelancerProfileSheet } from "./freelancer-profile-sheet";
 
@@ -130,7 +134,20 @@ export function RecommendedFreelancersSection({
       recommendationId: null,
       candidateName: "",
     });
-  const [refreshJobId, setRefreshJobId] = useState<string | null>(null);
+  const refreshStorageKey = `frevia_refresh_freelancers_job_id_${jobId}`;
+  const [refreshJobId, setRefreshJobIdState] = useState<string | null>(null);
+
+  useEffect(() => {
+    const restored = readPersistedActiveJobId(refreshStorageKey);
+    if (restored) {
+      setRefreshJobIdState(restored);
+    }
+  }, [refreshStorageKey]);
+
+  const setRefreshJobId = (next: string | null) => {
+    setRefreshJobIdState(next);
+    writePersistedActiveJobId(refreshStorageKey, next);
+  };
   const [isStartingRefresh, setIsStartingRefresh] = useState(false);
   const [isRefreshingCandidates, setIsRefreshingCandidates] = useState(false);
   const [refreshPercent, setRefreshPercent] = useState<number | null>(null);
