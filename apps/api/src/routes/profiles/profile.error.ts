@@ -65,6 +65,15 @@ export const CvTextEmptyException = (detail?: string) =>
     },
   ]);
 
+export const CvNotValidException = () =>
+  new UnprocessableEntityException([
+    {
+      message:
+        'The uploaded file does not have a valid CV structure (missing skills, experience, and education).',
+      path: 'cv',
+    },
+  ]);
+
 export const CvEncryptedException = () =>
   new BadRequestException([
     { message: 'Tệp PDF đã bị khoá mật khẩu, không thể đọc.', path: 'cv' },

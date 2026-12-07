@@ -38,6 +38,8 @@ export const TRANSLATABLE_NOTIFICATION_KINDS = [
   "FORUM_POST_REJECTED",
   "IDENTITY_APPROVED",
   "IDENTITY_REJECTED",
+  "CV_ANALYSIS_READY",
+  "CV_ANALYSIS_FAILED",
 ] as const;
 
 type NotificationSource = Pick<
@@ -138,6 +140,7 @@ export function useNotificationText() {
         jobTitle: readText(payload, "jobTitle"),
         contractId: readText(payload, "contractId"),
         notes: readText(payload, "reviewNotes"),
+        fileName: readText(payload, "fileName"),
         preview: notification.message ?? "",
       };
 

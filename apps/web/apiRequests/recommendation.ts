@@ -27,6 +27,9 @@ export type MatchingJobProgress = {
   document_type: "cv" | "jd";
   document_id: string;
   version: number;
+  created_at?: number;
+  updated_at?: number;
+  finished_at?: number | null;
   duration_ms: number | null;
 };
 

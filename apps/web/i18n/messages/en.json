@@ -3101,6 +3101,14 @@
       "title": "Identity verification rejected",
       "message": "Your identity verification (ID card) was rejected.",
       "messageWithReason": "Your identity verification (ID card) was rejected. Reason: {reviewNotes}"
+    },
+    "CV_ANALYSIS_READY": {
+      "title": "AI CV analysis completed",
+      "message": "AI finished analyzing \"{fileName}\". Click to review the draft and apply updates to your profile."
+    },
+    "CV_ANALYSIS_FAILED": {
+      "title": "AI CV analysis failed",
+      "message": "Unable to analyze \"{fileName}\". Please check your file and try again."
     }
   },
   "freelancerProfile": {
@@ -3236,6 +3244,7 @@
     "cvSectionTitle": "Resume / CV File",
     "uploadCvHint": "Upload a PDF CV (up to 10 MB) for clients to view and automatically extract info with AI.",
     "cvAvailableNotice": "This CV file will be available to clients when you submit a proposal.",
+    "viewCv": "View CV",
     "downloadCv": "Download CV",
     "noCvUploaded": "No CV uploaded yet.",
     "uploadCv": "Upload CV (PDF)",
@@ -3274,6 +3283,7 @@
     "aiAnalyzeEmpty": "Could not extract information from this CV. Please check that the file is readable and try again.",
     "aiAnalyzeFailed": "Unable to analyze your CV right now. Please try again later.",
     "aiAnalyzeTextEmpty": "Could not read text from this CV. Please upload a PDF with selectable text rather than a scanned image.",
+    "aiAnalyzeNotValidCv": "The uploaded file does not have a valid CV structure (e.g. invoice, report, or unrelated document). Please upload an actual CV/resume.",
     "aiAnalyzeEncrypted": "This PDF is password-protected and cannot be read. Please upload an unlocked PDF.",
     "aiAnalyzeInvalidPdf": "This file is not a valid PDF. Please re-export your CV as a standard PDF and try again.",
     "aiAnalyzeDisabled": "AI CV analysis is temporarily disabled by an administrator.",

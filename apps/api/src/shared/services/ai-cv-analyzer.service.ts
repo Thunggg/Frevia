@@ -322,12 +322,58 @@ export class AiCvAnalyzerService {
     };
   }
 
+  async getActiveParseJob(profileId: number): Promise<{
+    jobId: string;
+    status: string;
+    step: string;
+    progress: number;
+  } | null> {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10_000);
+    try {
+      const qs = new URLSearchParams({
+        document_type: 'cv',
+        document_id: `cv_parse_${profileId}`,
+      });
+      const response = await fetch(
+        `${FREVIA_AI_MATCHING_URL}/internal/jobs/active?${qs.toString()}`,
+        {
+          method: 'GET',
+          headers: aiInternalAuthHeaders(),
+          signal: controller.signal,
+        },
+      );
+      if (!response.ok) return null;
+      const body = (await response.json()) as {
+        job_id?: string;
+        status?: string;
+        step?: string;
+        progress?: number;
+      };
+      if (!body.job_id || !body.status) return null;
+      if (body.status !== 'PENDING' && body.status !== 'PROCESSING') {
+        return null;
+      }
+      return {
+        jobId: body.job_id,
+        status: body.status,
+        step: body.step ?? 'RECEIVED',
+        progress: typeof body.progress === 'number' ? body.progress : 5,
+      };
+    } catch {
+      return null;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   async getParseJobStatus(jobId: string): Promise<{
     jobId: string;
     status: string;
     step: string;
     progress: number;
     lastError: string | null;
+    finishedAt: number | null;
     analysis: AiCvAnalysis | null;
   }> {
     const controller = new AbortController();
@@ -356,6 +402,7 @@ export class AiCvAnalyzerService {
       step: string;
       progress: number;
       last_error?: string | null;
+      finished_at?: number | null;
       meta?: { parsed_cv?: unknown } | null;
     };
 
@@ -370,6 +417,8 @@ export class AiCvAnalyzerService {
       step: body.step,
       progress: body.progress,
       lastError: body.last_error ?? null,
+      finishedAt:
+        typeof body.finished_at === 'number' ? body.finished_at : null,
       analysis: parsedRaw !== undefined ? this.normalize(parsedRaw) : null,
     };
   }

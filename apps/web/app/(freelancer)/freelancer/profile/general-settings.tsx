@@ -177,6 +177,7 @@ function PasswordInput({
 
 export function GeneralSettings({
   hideFreelancerFields = false,
+  hideBio = false,
   showAppearance = true,
   accent = "green",
   freelancerOverview,
@@ -184,6 +185,7 @@ export function GeneralSettings({
   onPersonalProfileSaved,
 }: {
   hideFreelancerFields?: boolean;
+  hideBio?: boolean;
   showAppearance?: boolean;
   accent?: "green" | "blue";
   personalOverview?: (
@@ -388,7 +390,7 @@ export function GeneralSettings({
     if (!canUpdateAccountProfile) return;
     const parsed = UpdateGeneralProfileSchema.safeParse({
       displayName,
-      bio: bio.trim() || null,
+      ...(hideBio ? {} : { bio: bio.trim() || null }),
     });
     if (!parsed.success) {
       setProfileErrors(validationErrors(parsed.error.issues, resolveIssue));
@@ -406,7 +408,7 @@ export function GeneralSettings({
             ? {
                 ...current,
                 displayName: parsed.data.displayName,
-                bio: parsed.data.bio ?? null,
+                ...(hideBio ? {} : { bio: parsed.data.bio ?? null }),
                 profileCompletionPercent: response.data.profileStrength,
               }
             : current,
@@ -661,39 +663,41 @@ export function GeneralSettings({
               </p>
             )}
           </div>
-          <div className="space-y-2">
-            <div className="flex items-center justify-between gap-4">
-              <Label htmlFor="profile-bio">{t("bioLabel")}</Label>
-              <span className="text-xs tabular-nums text-muted-foreground">
-                {t("bioCounter", { count: bio.length })}
-              </span>
+          {!hideBio && (
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-4">
+                <Label htmlFor="profile-bio">{t("bioLabel")}</Label>
+                <span className="text-xs tabular-nums text-muted-foreground">
+                  {t("bioCounter", { count: bio.length })}
+                </span>
+              </div>
+              <Textarea
+                id="profile-bio"
+                rows={6}
+                maxLength={5000}
+                value={bio}
+                disabled={busy}
+                aria-invalid={Boolean(profileErrors.bio)}
+                aria-describedby={
+                  profileErrors.bio ? "profile-bio-error" : undefined
+                }
+                placeholder={t("bioPlaceholder")}
+                onChange={(event) => {
+                  setBio(event.target.value);
+                  setProfileErrors((errors) => ({
+                    ...errors,
+                    bio: "",
+                    form: "",
+                  }));
+                }}
+              />
+              {profileErrors.bio && (
+                <p id="profile-bio-error" className="text-xs text-destructive">
+                  {profileErrors.bio}
+                </p>
+              )}
             </div>
-            <Textarea
-              id="profile-bio"
-              rows={6}
-              maxLength={5000}
-              value={bio}
-              disabled={busy}
-              aria-invalid={Boolean(profileErrors.bio)}
-              aria-describedby={
-                profileErrors.bio ? "profile-bio-error" : undefined
-              }
-              placeholder={t("bioPlaceholder")}
-              onChange={(event) => {
-                setBio(event.target.value);
-                setProfileErrors((errors) => ({
-                  ...errors,
-                  bio: "",
-                  form: "",
-                }));
-              }}
-            />
-            {profileErrors.bio && (
-              <p id="profile-bio-error" className="text-xs text-destructive">
-                {profileErrors.bio}
-              </p>
-            )}
-          </div>
+          )}
           {profileErrors.form && (
             <p className="text-sm text-destructive">{profileErrors.form}</p>
           )}

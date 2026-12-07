@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { AlertTriangle, CheckCircle2, Loader2, RefreshCw, X } from "lucide-react";
 import { Button } from "@repo/ui/components/shadcn/button";
+import { ApiFail } from "@/lib/http";
 import recommendationApiRequest, {
   type MatchingJobProgress,
 } from "@/apiRequests/recommendation";
@@ -26,6 +27,8 @@ type MatchingProgressBarProps = {
   onJobFailed?: (lastError: string | null) => void;
   /** Called with live percentage (0..100) so caller can mirror % on the Refresh button. */
   onProgressChange?: (percent: number | null) => void;
+  /** "card" (default) uses a standalone bordered container; "inline" sits flat inside an existing card without nested borders. */
+  variant?: "card" | "inline";
   onClose?: () => void;
 };
 
@@ -40,6 +43,7 @@ const STEP_KEYS: Record<string, string> = {
 const ACTIVE_JOB_TTL_MS = 15 * 60 * 1000;
 const JOB_PROGRESS_STORAGE_KEY = "frevia_matching_job_progress_v1";
 const JOB_PROGRESS_MAX_ENTRIES = 15;
+const ACTIVE_JOB_CHANGE_EVENT = "frevia:active-job-change";
 
 type StoredActiveJob = {
   jobId: string;
@@ -91,9 +95,91 @@ export function writePersistedActiveJobId(
     } else {
       window.localStorage.removeItem(storageKey);
     }
+    window.dispatchEvent(
+      new CustomEvent(ACTIVE_JOB_CHANGE_EVENT, {
+        detail: { storageKey, jobId },
+      }),
+    );
   } catch {
     // ignore storage errors
   }
+}
+
+let cvPanelMountedCount = 0;
+
+export function setCvPanelMounted(mounted: boolean): void {
+  cvPanelMountedCount = Math.max(0, cvPanelMountedCount + (mounted ? 1 : -1));
+}
+
+export function isCvPanelMounted(): boolean {
+  return cvPanelMountedCount > 0;
+}
+
+export function listPersistedCvParseJobs(): Array<{
+  profileId: number;
+  storageKey: string;
+  jobId: string;
+}> {
+  if (typeof window === "undefined") return [];
+  const prefix = "frevia_cv_parse_job_";
+  const out: Array<{ profileId: number; storageKey: string; jobId: string }> = [];
+  try {
+    for (let i = 0; i < window.localStorage.length; i += 1) {
+      const key = window.localStorage.key(i);
+      if (!key || !key.startsWith(prefix)) continue;
+      const profileId = Number(key.slice(prefix.length));
+      if (!Number.isInteger(profileId) || profileId <= 0) continue;
+      const jobId = readPersistedActiveJobId(key);
+      if (jobId) {
+        out.push({ profileId, storageKey: key, jobId });
+      }
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return out;
+}
+
+export function subscribeAllActiveJobChanges(
+  listener: () => void,
+): () => void {
+  if (typeof window === "undefined") return () => {};
+  const onCustom = () => listener();
+  const onStorage = (ev: StorageEvent) => {
+    if (!ev.key || ev.key.startsWith("frevia_cv_parse_job_")) {
+      listener();
+    }
+  };
+  window.addEventListener(ACTIVE_JOB_CHANGE_EVENT, onCustom);
+  window.addEventListener("storage", onStorage);
+  return () => {
+    window.removeEventListener(ACTIVE_JOB_CHANGE_EVENT, onCustom);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+export function subscribePersistedActiveJobId(
+  storageKey: string,
+  listener: (jobId: string | null) => void,
+): () => void {
+  if (typeof window === "undefined") return () => {};
+  const onCustom = (ev: Event) => {
+    const detail = (ev as CustomEvent<{ storageKey?: string; jobId?: string | null }>).detail;
+    if (detail?.storageKey === storageKey) {
+      listener(detail.jobId ?? null);
+    }
+  };
+  const onStorage = (ev: StorageEvent) => {
+    if (ev.key === storageKey) {
+      listener(readPersistedActiveJobId(storageKey));
+    }
+  };
+  window.addEventListener(ACTIVE_JOB_CHANGE_EVENT, onCustom);
+  window.addEventListener("storage", onStorage);
+  return () => {
+    window.removeEventListener(ACTIVE_JOB_CHANGE_EVENT, onCustom);
+    window.removeEventListener("storage", onStorage);
+  };
 }
 
 function readStoredJobProgress(jobId: string): MatchingJobProgress | null {
@@ -135,7 +221,7 @@ function writeStoredJobProgress(jobId: string, data: MatchingJobProgress): void 
   }
 }
 
-function clearStoredJobProgress(jobId: string): void {
+export function clearStoredJobProgress(jobId: string): void {
   if (typeof window === "undefined" || !jobId) return;
   try {
     const raw = window.localStorage.getItem(JOB_PROGRESS_STORAGE_KEY);
@@ -160,6 +246,7 @@ export function MatchingProgressBar({
   onPollError,
   onJobFailed,
   onProgressChange,
+  variant = "card",
   onClose,
 }: MatchingProgressBarProps) {
   const t = useTranslations("recommendation");
@@ -220,18 +307,92 @@ export function MatchingProgressBar({
 
     let cancelled = false;
     let pollTimer: ReturnType<typeof setInterval> | null = null;
+    let backupPollTimer: ReturnType<typeof setInterval> | null = null;
+    let stallTimer: ReturnType<typeof setInterval> | null = null;
+    let sseWatchdogTimer: ReturnType<typeof setTimeout> | null = null;
     let source: EventSource | null = null;
+    let receivedSsePacket = false;
     let consecutivePollErrors = 0;
+    let lastSignature = "";
+    let lastActivityAt = Date.now();
+    const STALL_TIMEOUT_MS = 240_000;
     setJustFinished(false);
     setPollError(null);
 
-    const handleUpdate = (data: MatchingJobProgress) => {
+    const stopAll = () => {
+      source?.close();
+      source = null;
+      if (pollTimer) {
+        clearInterval(pollTimer);
+        pollTimer = null;
+      }
+      if (backupPollTimer) {
+        clearInterval(backupPollTimer);
+        backupPollTimer = null;
+      }
+      if (stallTimer) {
+        clearInterval(stallTimer);
+        stallTimer = null;
+      }
+      if (sseWatchdogTimer) {
+        clearTimeout(sseWatchdogTimer);
+        sseWatchdogTimer = null;
+      }
+    };
+
+    const failAsStaleOrLost = (message?: string) => {
       if (cancelled) return;
+      stopAll();
+      clearStoredJobProgress(jobId);
+      const msg = message || t("progressConnectionLost");
+      setPollError(msg);
+      onPollErrorRef.current?.(msg);
+    };
+
+    const handleUpdate = (
+      data: MatchingJobProgress,
+      origin: "sse" | "poll" = "poll",
+    ) => {
+      if (cancelled) return;
+      if (origin === "sse") {
+        receivedSsePacket = true;
+        if (sseWatchdogTimer) {
+          clearTimeout(sseWatchdogTimer);
+          sseWatchdogTimer = null;
+        }
+      }
       consecutivePollErrors = 0;
       const isTerminal =
         data.status === "READY" ||
         data.status === "FAILED" ||
         data.status === "CANCELLED";
+
+      // Use real server updated_at timestamp (refreshed by worker heartbeat while active)
+      // so returning to a frozen/orphaned job detects staleness without false-failing active LLM runs.
+      const serverUpdatedMs =
+        typeof data.updated_at === "number" && data.updated_at > 0
+          ? data.updated_at * 1000
+          : null;
+      if (
+        !isTerminal &&
+        serverUpdatedMs !== null &&
+        Date.now() - serverUpdatedMs >= STALL_TIMEOUT_MS
+      ) {
+        failAsStaleOrLost();
+        return;
+      }
+
+      const sig = `${data.status}|${data.step}|${data.progress}|${data.attempt_count}`;
+      if (sig !== lastSignature) {
+        lastSignature = sig;
+        lastActivityAt =
+          serverUpdatedMs !== null
+            ? Math.min(Date.now(), serverUpdatedMs)
+            : Date.now();
+      } else if (serverUpdatedMs !== null && serverUpdatedMs > lastActivityAt) {
+        // Worker heartbeat refreshed updated_at on the same step (e.g. during PARSING at 55%)
+        lastActivityAt = Math.min(Date.now(), serverUpdatedMs);
+      }
       setProgress((prev) => {
         if (!prev || prev.job_id !== jobId) {
           if (isTerminal) clearStoredJobProgress(jobId);
@@ -242,16 +403,18 @@ export function MatchingProgressBar({
           clearStoredJobProgress(jobId);
           return data;
         }
-        // Never allow stale/out-of-order SSE or poll packets to regress the percentage
-        if ((data.progress ?? 0) < (prev.progress ?? 0)) {
+        // Only prevent regression within the same attempt (a requeued job resets progress on a higher attempt_count)
+        if (
+          (data.attempt_count ?? 0) === (prev.attempt_count ?? 0) &&
+          (data.progress ?? 0) < (prev.progress ?? 0)
+        ) {
           return prev;
         }
         writeStoredJobProgress(jobId, data);
         return data;
       });
       if (data.status === "READY") {
-        source?.close();
-        if (pollTimer) clearInterval(pollTimer);
+        stopAll();
         if (readyFiredRef.current !== jobId) {
           readyFiredRef.current = jobId;
           if (onJobReadyRef.current) {
@@ -261,33 +424,69 @@ export function MatchingProgressBar({
           }
         }
       } else if (data.status === "FAILED" || data.status === "CANCELLED") {
-        source?.close();
-        if (pollTimer) clearInterval(pollTimer);
+        stopAll();
+        clearStoredJobProgress(jobId);
         if (data.status === "FAILED") {
           onJobFailedRef.current?.(data.last_error ?? null);
+        } else {
+          onCloseRef.current?.();
+        }
+      }
+    };
+
+    const pollOnce = async (failOnRepeatedError: boolean) => {
+      if (cancelled) return;
+      try {
+        const res = await recommendationApiRequest.getJobProgress(jobId);
+        handleUpdate(res.data, "poll");
+      } catch (err) {
+        if (cancelled) return;
+        if (err instanceof ApiFail && err.status === 404) {
+          stopAll();
+          clearStoredJobProgress(jobId);
+          onCloseRef.current?.();
+          return;
+        }
+        if (failOnRepeatedError) {
+          consecutivePollErrors += 1;
+          if (consecutivePollErrors >= 3 && !cancelled) {
+            failAsStaleOrLost();
+          }
         }
       }
     };
 
     const startPolling = () => {
-      if (pollTimer) return;
-      const poll = async () => {
-        try {
-          const res = await recommendationApiRequest.getJobProgress(jobId);
-          handleUpdate(res.data);
-        } catch {
-          consecutivePollErrors += 1;
-          if (consecutivePollErrors >= 2 && !cancelled) {
-            if (pollTimer) clearInterval(pollTimer);
-            const msg = t("progressConnectionLost");
-            setPollError(msg);
-            onPollErrorRef.current?.(msg);
-          }
-        }
-      };
-      void poll();
-      pollTimer = setInterval(poll, 500);
+      if (pollTimer || cancelled) return;
+      void pollOnce(true);
+      pollTimer = setInterval(() => void pollOnce(true), 1_500);
     };
+
+    // Immediately verify real server status on mount so a restored localStorage jobId
+    // never sits on a fake/stale cached percentage if the job already finished, failed, or vanished.
+    void pollOnce(false);
+
+    // Lightweight safety-net HTTP poll even while SSE is open: guarantees READY/FAILED
+    // transitions & worker heartbeats are always observed even if a proxy silently buffers SSE.
+    backupPollTimer = setInterval(() => {
+      if (!cancelled && !pollTimer) {
+        void pollOnce(false);
+      }
+    }, 3_500);
+
+    // Safety net: if SSE doesn't deliver a live SSE packet within 6s, switch to fast HTTP polling
+    sseWatchdogTimer = setTimeout(() => {
+      if (!cancelled && !receivedSsePacket) {
+        startPolling();
+      }
+    }, 6_000);
+
+    // Guard against orphaned backend jobs sitting frozen at the same percentage forever
+    stallTimer = setInterval(() => {
+      if (!cancelled && Date.now() - lastActivityAt >= STALL_TIMEOUT_MS) {
+        failAsStaleOrLost();
+      }
+    }, 5_000);
 
     try {
       source = new EventSource(
@@ -295,20 +494,34 @@ export function MatchingProgressBar({
       );
       source.addEventListener("progress", (ev) => {
         try {
-          handleUpdate(JSON.parse((ev as MessageEvent).data));
+          handleUpdate(JSON.parse((ev as MessageEvent).data), "sse");
         } catch {
           // ignore parse error
         }
       });
       source.addEventListener("done", (ev) => {
         try {
-          handleUpdate(JSON.parse((ev as MessageEvent).data));
+          handleUpdate(JSON.parse((ev as MessageEvent).data), "sse");
         } catch {
           // ignore
         }
       });
+      source.addEventListener("timeout", () => {
+        source?.close();
+        source = null;
+        startPolling();
+      });
+      source.addEventListener("error", (ev) => {
+        const raw = (ev as MessageEvent)?.data;
+        if (typeof raw === "string" && raw.includes("JOB_NOT_FOUND")) {
+          stopAll();
+          clearStoredJobProgress(jobId);
+          onCloseRef.current?.();
+        }
+      });
       source.onerror = () => {
         source?.close();
+        source = null;
         startPolling();
       };
     } catch {
@@ -317,8 +530,7 @@ export function MatchingProgressBar({
 
     return () => {
       cancelled = true;
-      source?.close();
-      if (pollTimer) clearInterval(pollTimer);
+      stopAll();
     };
   }, [jobId, streamAttempt]);
 
@@ -475,11 +687,17 @@ export function MatchingProgressBar({
 
   return (
     <div
-      className={`mb-3 rounded-lg border px-3.5 py-2.5 space-y-2 ${
-        status === "FAILED"
-          ? "border-amber-500/30 bg-amber-500/5"
-          : "border-border bg-card"
-      }`}
+      className={
+        variant === "inline"
+          ? `rounded-lg px-3 py-2.5 space-y-2 ${
+              status === "FAILED" ? "bg-amber-500/10" : "bg-muted/40"
+            }`
+          : `mb-3 rounded-lg border px-3.5 py-2.5 space-y-2 ${
+              status === "FAILED"
+                ? "border-amber-500/30 bg-amber-500/5"
+                : "border-border bg-card"
+            }`
+      }
     >
       <div className="flex items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-2 min-w-0">

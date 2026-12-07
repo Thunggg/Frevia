@@ -96,6 +96,11 @@ const proxyHandler = async (request: Request, { params }: RouteContext) => {
   const forwardBody =
     rawBody && rawBody.byteLength > 0 ? rawBody : undefined;
 
+  // Chỉ gắn request.signal cho SSE GET .../stream để đóng kết nối upstream ngay khi
+  // user chuyển trang; KHÔNG gắn cho POST/PUT/DELETE để thao tác nền (như phân tích CV)
+  // vẫn chạy tiếp dù user vừa bấm rồi chuyển trang liền.
+  const isSseStream = request.method === "GET" && fullPath.endsWith("/stream");
+
   // Hàm forward để forward request đến backend
   const forward = (token: string | undefined) =>
     fetch(`${baseApi}/${backendPath}${search}`, {
@@ -105,6 +110,7 @@ const proxyHandler = async (request: Request, { params }: RouteContext) => {
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
       body: forwardBody,
+      ...(isSseStream ? { signal: request.signal } : {}),
     });
 
   let nestRes: Response;
@@ -167,13 +173,17 @@ const proxyHandler = async (request: Request, { params }: RouteContext) => {
     }
   }
 
-  // Chỉ forward Content-Type, KHÔNG forward nguyên res.headers
-  // (content-encoding/content-length của NestJS có thể làm browser
-  // decode lỗi vì fetch() đã tự giải nén sẵn).
+  // Chỉ forward các header an toàn (Content-Type, Content-Disposition, Cache-Control),
+  // KHÔNG forward nguyên res.headers (content-encoding/content-length của NestJS
+  // có thể làm browser decode lỗi vì fetch() đã tự giải nén sẵn).
+  const contentDisposition = nestRes.headers.get("content-disposition");
+  const cacheControl = nestRes.headers.get("cache-control");
   return new Response(localized, {
     status: nestRes.status,
     headers: {
       "Content-Type": responseContentType,
+      ...(contentDisposition ? { "Content-Disposition": contentDisposition } : {}),
+      ...(cacheControl ? { "Cache-Control": cacheControl } : {}),
     },
   });
 };

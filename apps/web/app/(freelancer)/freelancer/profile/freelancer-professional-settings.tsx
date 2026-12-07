@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import {
   Award,
@@ -16,7 +17,7 @@ import {
   Trash2,
   Upload,
 } from "@/components/icons";
-import { AlertTriangle, CheckCircle2, Save, X } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Eye, Save, X } from "lucide-react";
 
 import { FreelancerProfessionalSkeleton } from "@/components/profile/profile-skeletons";
 import { profileApiRequest } from "@/apiRequests/profile";
@@ -26,6 +27,8 @@ import { ProfileReviewStatus } from "@/components/profile-review-status";
 import {
   MatchingProgressBar,
   readPersistedActiveJobId,
+  setCvPanelMounted,
+  subscribePersistedActiveJobId,
   writePersistedActiveJobId,
 } from "@/components/matching-progress-bar";
 import { CvAnalysisDialog } from "./cv-analysis-dialog";
@@ -120,6 +123,8 @@ function getErrorMessage(error: unknown, fallback: string) {
 
 export function FreelancerProfessionalSettings({ profileId }: Props) {
   const t = useTranslations("freelancerProfile");
+  const router = useRouter();
+  const searchParams = useSearchParams();
 
   const { can } = useActionPermission();
   const canUpdateProfile = can("PUT", "/api/profiles/:id");
@@ -190,11 +195,44 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
   const [cvParseCompletedToken, setCvParseCompletedToken] = useState(0);
 
   useEffect(() => {
+    setCvPanelMounted(true);
+    return () => setCvPanelMounted(false);
+  }, []);
+
+  useEffect(() => {
     const restored = readPersistedActiveJobId(cvParseStorageKey);
     if (restored) {
       setCvParseJobIdState(restored);
     }
+    // Subscribe so if an in-flight analyzeCvAsync from a prior mount resolves
+    // right after navigating away and back, this mounted instance picks it up immediately.
+    return subscribePersistedActiveJobId(cvParseStorageKey, (nextJobId) => {
+      setCvParseJobIdState(nextJobId);
+    });
   }, [cvParseStorageKey]);
+
+  // Reconcile with backend active parse job (recovers jobs started right before
+  // navigating away, across tabs, or when localStorage was not yet updated).
+  useEffect(() => {
+    if (!canAnalyzeCv || !profile?.freelancerProfile?.cvFileName) return;
+    let active = true;
+    profileApiRequest
+      .getActiveCvAnalysisJob(profileId)
+      .then((res) => {
+        if (!active) return;
+        const activeJobId = res.data?.jobId ?? null;
+        if (activeJobId) {
+          writePersistedActiveJobId(cvParseStorageKey, activeJobId);
+          setCvParseJobIdState(activeJobId);
+        }
+      })
+      .catch(() => {
+        // Ignore transient lookup errors; localStorage restoration still handles active jobs
+      });
+    return () => {
+      active = false;
+    };
+  }, [canAnalyzeCv, cvParseStorageKey, profile?.freelancerProfile?.cvFileName, profileId]);
 
   const setCvParseJobId = useCallback(
     (next: string | null) => {
@@ -274,6 +312,24 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
       active = false;
     };
   }, [canViewCvAnalysis, profile?.freelancerProfile?.cvFileName, profileId]);
+
+  // Auto-open CV review modal when arriving from the completion notification
+  useEffect(() => {
+    if (
+      searchParams.get("reviewCv") !== "1" ||
+      !cvAnalysisDraft ||
+      cvAnalysisDraft.isStale
+    ) {
+      return;
+    }
+    setCvAnalysisDialogOpen(true);
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete("reviewCv");
+    router.replace(
+      "/freelancer/profile" + (params.size ? `?${params.toString()}` : ""),
+      { scroll: false },
+    );
+  }, [cvAnalysisDraft, router, searchParams]);
 
   // Skill autocomplete suggestions
   useEffect(() => {
@@ -499,6 +555,13 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
   const mapCvAnalyzeError = useCallback(
     (rawMessage?: string | null, status?: number): string => {
       const normalized = (rawMessage || "").toLowerCase();
+      if (
+        normalized.includes("cv_not_valid") ||
+        normalized.includes("valid cv structure") ||
+        normalized.includes("cấu trúc cv hợp lệ")
+      ) {
+        return t("aiAnalyzeNotValidCv");
+      }
       if (status === 422 || normalized.includes("cv_text_empty") || normalized.includes("trích xuất văn bản")) {
         return t("aiAnalyzeTextEmpty");
       }
@@ -533,10 +596,13 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
 
   // CV Actions (Background queue via ai.processing_jobs -> auto-persists PENDING CvAnalysis draft)
   const fetchReadyCvDraft = useCallback(
-    async (openDialog: boolean) => {
+    async (openDialog: boolean, completedJobId?: string | null) => {
       for (let attempt = 0; attempt < 8; attempt++) {
         try {
-          const res = await profileApiRequest.getCvAnalysis(profileId);
+          const res = await profileApiRequest.getCvAnalysis(
+            profileId,
+            completedJobId,
+          );
           if (res.data) {
             setCvAnalysisDraft(res.data);
             setCvError(null);
@@ -566,6 +632,7 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
     try {
       const res = await profileApiRequest.analyzeCvAsync(profileId);
       if (res.data?.jobId) {
+        writePersistedActiveJobId(cvParseStorageKey, res.data.jobId);
         setCvParseJobId(res.data.jobId);
       } else {
         const msg = t("aiAnalyzeFailed");
@@ -741,59 +808,63 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
       null);
 
   return (
-    <div className="space-y-8">
-      {/* Top Banner Card: Profile Status & Strength */}
-      <div className="relative overflow-hidden rounded-2xl border border-border/80 bg-linear-to-r from-[#D0E1F8]/30 via-background to-background p-6 dark:from-[#0069D3]/10">
+    <div className="space-y-6">
+      {/* Top Summary Strip: Profile Status & Strength (single flat surface, no nested card) */}
+      <div className="rounded-xl border border-border bg-card/30 p-5 sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="rounded-md bg-[#0069D3] px-2.5 py-0.5 text-xs font-semibold text-white">
+          <div className="min-w-0 space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-md bg-[#0069D3] px-2.5 py-0.5 text-[11px] font-semibold text-white">
                 Freelancer
               </span>
-              <Badge variant="outline" className="border-border">
+              <Badge variant="outline" className="border-border text-[11px]">
                 {t(`availability.${profile.availabilityStatus}`)}
               </Badge>
             </div>
-            <h2 className="mt-2 text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+            <h2 className="truncate text-lg font-bold tracking-tight text-foreground sm:text-xl">
               {freelancer?.title || t("noTitle")}
             </h2>
-            <p className="mt-1 text-xs text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               {t("professionalInfoHint")}
             </p>
           </div>
-        </div>
 
-        {/* Profile Strength Bar */}
-        <div className="mt-5 border-t border-border/60 pt-4">
-          <div className="flex items-center justify-between text-xs">
-            <span className="flex items-center gap-1.5 font-medium text-foreground">
-              <Sparkles className="size-3.5 text-[#0069D3]" />
-              {t("profileStrength")}: {completion}%
-            </span>
-            <span className="text-muted-foreground">{t("profileStrengthHint")}</span>
-          </div>
-          <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted">
-            <div
-              className="h-full rounded-full bg-[#0069D3] transition-all duration-500"
-              style={{ width: `${completion}%` }}
-            />
+          {/* Profile Strength Meter */}
+          <div className="w-full shrink-0 sm:w-64">
+            <div className="flex items-center justify-between text-xs">
+              <span className="flex items-center gap-1.5 font-medium text-foreground">
+                <Sparkles className="size-3.5 text-[#0069D3]" />
+                {t("profileStrength")}
+              </span>
+              <span className="font-semibold tabular-nums text-[#0069D3]">
+                {completion}%
+              </span>
+            </div>
+            <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted">
+              <div
+                className="h-full rounded-full bg-[#0069D3] transition-all duration-500"
+                style={{ width: `${completion}%` }}
+              />
+            </div>
+            <p className="mt-1.5 text-[11px] text-muted-foreground">
+              {t("profileStrengthHint")}
+            </p>
           </div>
         </div>
-
-        {profileRevision && (
-          <div className="mt-4">
-            <ProfileReviewStatus revision={profileRevision} profileStrength={completion} />
-          </div>
-        )}
       </div>
 
+      {/* Render ProfileReviewStatus as a top-level sibling — never nested inside the banner card */}
+      {profileRevision && (
+        <ProfileReviewStatus revision={profileRevision} profileStrength={completion} />
+      )}
+
       {/* Grid: Main Info + CV / Skills / Portfolio */}
-      <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
-        {/* Left Column: Professional Details Form */}
-        <div className="space-y-6">
-          <section className="rounded-2xl border border-border bg-card p-6 shadow-xs">
-            <div className="flex items-center gap-2 border-b border-border pb-4">
-              <BriefcaseBusiness className="size-5 text-[#0069D3]" />
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+        {/* Left Column: Professional Details Form & Portfolio */}
+        <div className="min-w-0 space-y-6">
+          <section className="rounded-xl border border-border bg-card/30 p-5 sm:p-6">
+            <div className="flex items-center gap-2.5 border-b border-border/70 pb-4">
+              <BriefcaseBusiness className="size-5 shrink-0 text-[#0069D3]" />
               <div>
                 <h3 className="text-base font-semibold text-foreground">
                   {t("professionalInfo")}
@@ -934,11 +1005,11 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
           </section>
 
           {/* Portfolio Management */}
-          <section className="rounded-2xl border border-border bg-card p-6 shadow-xs">
-            <div className="flex items-center justify-between border-b border-border pb-4">
-              <div className="flex items-center gap-2">
-                <Award className="size-5 text-[#0069D3]" />
-                <div>
+          <section className="rounded-xl border border-border bg-card/30 p-5 sm:p-6">
+            <div className="flex items-center justify-between gap-3 border-b border-border/70 pb-4">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <Award className="size-5 shrink-0 text-[#0069D3]" />
+                <div className="min-w-0">
                   <h3 className="text-base font-semibold text-foreground">
                     {t("portfolioTitle")} ({portfolios.length})
                   </h3>
@@ -950,7 +1021,7 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
                   size="sm"
                   variant="outline"
                   onClick={() => openPortfolioModal("new")}
-                  className="gap-1 border-[#0069D3]/30 text-[#0069D3] hover:bg-[#0069D3]/10"
+                  className="shrink-0 gap-1 border-[#0069D3]/30 text-[#0069D3] hover:bg-[#0069D3]/10"
                 >
                   <Plus className="size-3.5" />
                   {t("addPortfolio")}
@@ -969,7 +1040,7 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
                 {portfolios.map((item) => (
                   <div
                     key={item.id}
-                    className="flex flex-col justify-between rounded-xl border border-border/80 bg-background p-4"
+                    className="flex flex-col justify-between rounded-lg bg-muted/40 p-4 transition-colors hover:bg-muted/60"
                   >
                     <div>
                       <div className="flex items-start justify-between gap-2">
@@ -997,7 +1068,7 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
                           {item.technologies.slice(0, 4).map((tech) => (
                             <span
                               key={tech}
-                              className="rounded-md bg-muted px-2 py-0.5 text-[10px] text-muted-foreground font-medium"
+                              className="rounded-md bg-background/80 px-2 py-0.5 text-[10px] text-muted-foreground font-medium"
                             >
                               {tech}
                             </span>
@@ -1007,7 +1078,7 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
                     </div>
 
                     {(canUpdatePortfolio || canDeletePortfolio) && (
-                      <div className="mt-3 flex items-center justify-end gap-1.5 border-t border-border/60 pt-2">
+                      <div className="mt-3 flex items-center justify-end gap-1 pt-2">
                         {canUpdatePortfolio && (
                           <Button
                             variant="ghost"
@@ -1038,13 +1109,13 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
           </section>
         </div>
 
-        {/* Right Column: Skills & CV */}
-        <div className="space-y-6">
-          {/* CV Section */}
-          <section className="rounded-2xl border border-border bg-card p-5 shadow-xs">
-            <div className="flex items-start justify-between gap-2 border-b border-border pb-3">
+        {/* Right Column: CV & Skills */}
+        <div className="min-w-0 space-y-6">
+          {/* CV Section — single flat card, zero nested bordered boxes */}
+          <section className="rounded-xl border border-border bg-card/30 p-5">
+            <div className="flex items-start justify-between gap-2 border-b border-border/70 pb-3.5">
               <div className="flex items-center gap-2 min-w-0">
-                <FileText className="size-5 shrink-0 text-[#0069D3]" />
+                <FileText className="size-4 shrink-0 text-[#0069D3]" />
                 <div className="min-w-0">
                   <h3 className="text-sm font-semibold text-foreground">{t("cvSectionTitle")}</h3>
                   <p className="text-[11px] text-muted-foreground">{t("uploadCvHint")}</p>
@@ -1104,10 +1175,10 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
             </div>
 
             <div className="mt-4 space-y-3">
-              {/* Inline Uploading / Replacing Banner */}
+              {/* Inline Uploading / Replacing Notice (borderless soft tint) */}
               {cvUploadingFile && (
-                <div className="flex items-center gap-2.5 rounded-xl border border-[#0069D3]/30 bg-[#0069D3]/5 px-3.5 py-2.5 text-xs text-foreground">
-                  <Loader2 className="size-4 shrink-0 animate-spin text-[#0069D3]" />
+                <div className="flex items-center gap-2.5 rounded-lg bg-[#0069D3]/10 px-3 py-2 text-xs text-foreground">
+                  <Loader2 className="size-3.5 shrink-0 animate-spin text-[#0069D3]" />
                   <span className="truncate font-medium">
                     {cvUploadingFile.mode === "replace"
                       ? t("cvReplacingNotice", { fileName: cvUploadingFile.name })
@@ -1116,14 +1187,14 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
                 </div>
               )}
 
-              {/* Inline Persistent Error Banner */}
+              {/* Inline Persistent Error Notice (borderless soft tint) */}
               {cvError && (
                 <div
                   role="alert"
-                  className="flex items-start gap-2.5 rounded-xl border border-destructive/30 bg-destructive/5 px-3.5 py-2.5 text-xs text-destructive"
+                  className="flex items-start gap-2 rounded-lg bg-destructive/10 px-3 py-2.5 text-xs text-destructive"
                 >
-                  <AlertTriangle className="mt-0.5 size-4 shrink-0" />
-                  <div className="min-w-0 flex-1 space-y-1.5">
+                  <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
+                  <div className="min-w-0 flex-1 space-y-1">
                     <p className="leading-relaxed font-medium">{cvError}</p>
                     {freelancer?.cvFileName &&
                       canAnalyzeCv &&
@@ -1143,7 +1214,7 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
                     type="button"
                     onClick={() => setCvError(null)}
                     aria-label={t("cvDismissNotice")}
-                    className="shrink-0 rounded p-0.5 text-destructive/70 hover:bg-destructive/10 hover:text-destructive cursor-pointer"
+                    className="shrink-0 rounded p-0.5 text-destructive/70 hover:bg-destructive/15 hover:text-destructive cursor-pointer"
                   >
                     <X className="size-3.5" />
                   </button>
@@ -1151,23 +1222,36 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
               )}
 
               {freelancer?.cvFileName ? (
-                <div className="rounded-xl border border-border/80 bg-background p-4">
-                  <div className="flex items-start gap-3">
-                    <div className="rounded-lg bg-[#0069D3]/10 p-2 text-[#0069D3]">
-                      <FileText className="size-5" />
+                <div className="space-y-3">
+                  {/* Flat file summary row (no nested card border) */}
+                  <div className="flex items-start gap-3 rounded-lg bg-muted/40 p-3">
+                    <div className="rounded-md bg-[#0069D3]/10 p-2 text-[#0069D3] shrink-0">
+                      <FileText className="size-4" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p
-                        className="truncate text-xs font-semibold text-foreground"
-                        title={freelancer.cvFileName}
-                      >
-                        {freelancer.cvFileName}
-                      </p>
-                      <p className="text-[11px] text-muted-foreground">
+                      {canDownloadCv ? (
+                        <a
+                          href={`/api/backend/profiles/${profileId}/cv/file?disposition=inline`}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="block truncate text-xs font-semibold text-foreground hover:text-[#0069D3] hover:underline"
+                          title={freelancer.cvFileName}
+                        >
+                          {freelancer.cvFileName}
+                        </a>
+                      ) : (
+                        <p
+                          className="truncate text-xs font-semibold text-foreground"
+                          title={freelancer.cvFileName}
+                        >
+                          {freelancer.cvFileName}
+                        </p>
+                      )}
+                      <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">
                         {t("cvAvailableNotice")}
                       </p>
                       {cvUploadedAtValue && (
-                        <p className="mt-0.5 text-[10px] text-muted-foreground/80">
+                        <p className="mt-1 text-[10px] text-muted-foreground/80">
                           {t("cvUploadedAt", {
                             date: new Date(cvUploadedAtValue).toLocaleString(),
                           })}
@@ -1176,125 +1260,169 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
                     </div>
                   </div>
 
-                  <div className="mt-3 flex flex-col gap-2 border-t border-border/60 pt-3">
-                    {cvAnalysisDraft && canViewCvAnalysis && !cvParseJobId && (
-                      <div
-                        className={`rounded-lg border p-2.5 space-y-2 ${
-                          cvAnalysisDraft.isStale
-                            ? "border-amber-500/30 bg-amber-500/5"
-                            : "border-[#0069D3]/30 bg-[#0069D3]/5"
-                        }`}
-                      >
-                        <p className="text-[11px] leading-relaxed text-muted-foreground">
-                          {cvAnalysisDraft.isStale
-                            ? t("cvDraftOutdatedHint")
-                            : t("cvDraftReadyHint")}
-                        </p>
-                        {!cvAnalysisDraft.isStale && (
-                          <Button
-                            type="button"
-                            size="sm"
-                            className="w-full bg-[#0069D3] text-xs font-semibold text-white shadow-xs hover:bg-[#005bb8]"
-                            onClick={() => setCvAnalysisDialogOpen(true)}
-                            disabled={pendingAction === "cv-upload" || pendingAction === "cv-delete"}
-                          >
-                            <Sparkles className="mr-1.5 size-3.5" />
-                            {t("reviewCvDraft")}
-                          </Button>
-                        )}
-                      </div>
-                    )}
-
-                    {canAnalyzeCv && (
-                      <Button
-                        type="button"
-                        size="sm"
-                        variant={
-                          cvAnalysisDraft && !cvAnalysisDraft.isStale && !cvParseJobId
-                            ? "outline"
-                            : "default"
-                        }
-                        className={
-                          cvAnalysisDraft && !cvAnalysisDraft.isStale && !cvParseJobId
-                            ? "w-full border-[#0069D3]/40 text-xs font-semibold text-[#0069D3] hover:bg-[#0069D3]/5"
-                            : "w-full bg-[#0069D3] text-xs font-semibold text-white shadow-xs hover:bg-[#005bb8]"
-                        }
-                        onClick={() => void handleAnalyzeCv()}
-                        disabled={
-                          pendingAction === "cv-analyze" ||
-                          pendingAction === "cv-upload" ||
-                          pendingAction === "cv-delete" ||
-                          Boolean(cvParseJobId)
-                        }
-                      >
-                        {pendingAction === "cv-analyze" || cvParseJobId ? (
-                          <Loader2 className="mr-1.5 size-3.5 animate-spin" />
-                        ) : (
-                          <Sparkles className="mr-1.5 size-3.5" />
-                        )}
-                        {pendingAction === "cv-analyze" || cvParseJobId
-                          ? cvParsePercent !== null
-                            ? `${t("analyzingCv")} (${cvParsePercent}%)`
-                            : t("analyzingCv")
-                          : cvAnalysisDraft
-                            ? t("reAnalyzeCv")
-                            : t("analyzeCv")}
-                      </Button>
-                    )}
-
-                    {cvParseJobId && (
-                      <MatchingProgressBar
-                        jobId={cvParseJobId}
-                        completedToken={cvParseCompletedToken}
-                        onProgressChange={(pct) => setCvParsePercent(pct)}
-                        onJobReady={() => {
-                          void fetchReadyCvDraft(true);
-                        }}
-                        onJobFailed={(lastError) => {
-                          const msg = mapCvAnalyzeError(lastError);
-                          setCvError(msg);
-                          setCvParseJobId(null);
-                          setCvParsePercent(null);
-                          toastError({ message: msg });
-                        }}
-                        onPollError={(msg) => {
-                          const errText = msg || t("aiAnalyzeFailed");
-                          setCvError(errText);
-                          setCvParseJobId(null);
-                          setCvParsePercent(null);
-                          toastError({ message: errText });
-                        }}
-                        onClose={() => {
-                          setCvParseJobId(null);
-                          setCvParsePercent(null);
-                        }}
-                      />
-                    )}
-
-                    <div className="flex items-center gap-2">
-                      {canDownloadCv && (
+                  {/* AI Draft Ready / Outdated notice (flat tinted strip, no nested border) */}
+                  {cvAnalysisDraft && canViewCvAnalysis && !cvParseJobId && (
+                    <div
+                      className={`rounded-lg p-3 space-y-2 ${
+                        cvAnalysisDraft.isStale
+                          ? "bg-amber-500/10"
+                          : "bg-[#0069D3]/8"
+                      }`}
+                    >
+                      <p className="text-[11px] leading-relaxed text-muted-foreground">
+                        {cvAnalysisDraft.isStale
+                          ? t("cvDraftOutdatedHint")
+                          : t("cvDraftReadyHint")}
+                      </p>
+                      {!cvAnalysisDraft.isStale && (
                         <Button
+                          type="button"
+                          size="sm"
+                          className="w-full bg-[#0069D3] text-xs font-semibold text-white hover:bg-[#005bb8]"
+                          onClick={() => setCvAnalysisDialogOpen(true)}
+                          disabled={pendingAction === "cv-upload" || pendingAction === "cv-delete"}
+                        >
+                          <Sparkles className="mr-1.5 size-3.5" />
+                          {t("reviewCvDraft")}
+                        </Button>
+                      )}
+                    </div>
+                  )}
+
+                  {canAnalyzeCv && (
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant={
+                        cvAnalysisDraft && !cvAnalysisDraft.isStale && !cvParseJobId
+                          ? "outline"
+                          : "default"
+                      }
+                      className={
+                        cvAnalysisDraft && !cvAnalysisDraft.isStale && !cvParseJobId
+                          ? "w-full border-[#0069D3]/40 text-xs font-semibold text-[#0069D3] hover:bg-[#0069D3]/5"
+                          : "w-full bg-[#0069D3] text-xs font-semibold text-white hover:bg-[#005bb8]"
+                      }
+                      onClick={() => void handleAnalyzeCv()}
+                      disabled={
+                        pendingAction === "cv-analyze" ||
+                        pendingAction === "cv-upload" ||
+                        pendingAction === "cv-delete" ||
+                        Boolean(cvParseJobId)
+                      }
+                    >
+                      {pendingAction === "cv-analyze" || cvParseJobId ? (
+                        <Loader2 className="mr-1.5 size-3.5 animate-spin" />
+                      ) : (
+                        <Sparkles className="mr-1.5 size-3.5" />
+                      )}
+                      {pendingAction === "cv-analyze" || cvParseJobId
+                        ? cvParsePercent !== null
+                          ? `${t("analyzingCv")} (${cvParsePercent}%)`
+                          : t("analyzingCv")
+                        : cvAnalysisDraft
+                          ? t("reAnalyzeCv")
+                          : t("analyzeCv")}
+                    </Button>
+                  )}
+
+                  {cvParseJobId && (
+                    <MatchingProgressBar
+                      variant="inline"
+                      jobId={cvParseJobId}
+                      completedToken={cvParseCompletedToken}
+                      onProgressChange={(pct) => setCvParsePercent(pct)}
+                      onJobReady={() => {
+                        void fetchReadyCvDraft(true, cvParseJobId);
+                      }}
+                      onJobFailed={(lastError) => {
+                        const msg = mapCvAnalyzeError(lastError);
+                        setCvError(msg);
+                        setCvParseJobId(null);
+                        setCvParsePercent(null);
+                        toastError({ message: msg });
+                      }}
+                      onPollError={(msg) => {
+                        const errText = msg || t("aiAnalyzeFailed");
+                        setCvError(errText);
+                        setCvParseJobId(null);
+                        setCvParsePercent(null);
+                        toastError({ message: errText });
+                      }}
+                      onClose={() => {
+                        setCvParseJobId(null);
+                        setCvParsePercent(null);
+                      }}
+                    />
+                  )}
+
+                  {/* View & Download Row */}
+                  {canDownloadCv && (
+                    <div className="flex items-center gap-2 pt-0.5">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        asChild
+                        className="flex-1 text-xs"
+                      >
+                        <a
+                          href={`/api/backend/profiles/${profileId}/cv/file?disposition=inline`}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          <Eye className="mr-1.5 size-3.5" />
+                          {t("viewCv")}
+                        </a>
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        asChild
+                        className="flex-1 text-xs"
+                      >
+                        <a
+                          href={`/api/backend/profiles/${profileId}/cv/file`}
+                          download={freelancer.cvFileName}
+                        >
+                          <Download className="mr-1.5 size-3.5" />
+                          {t("downloadCv")}
+                        </a>
+                      </Button>
+                    </div>
+                  )}
+
+                  {/* Replace & Delete Row */}
+                  {(canUploadCv || canDeleteCv) && (
+                    <div className="flex items-center gap-2">
+                      {canUploadCv && (
+                        <Button
+                          type="button"
                           variant="outline"
                           size="sm"
-                          asChild
                           className="flex-1 text-xs"
+                          disabled={
+                            pendingAction === "cv-upload" ||
+                            pendingAction === "cv-delete" ||
+                            pendingAction === "cv-analyze" ||
+                            Boolean(cvParseJobId)
+                          }
+                          onClick={() => cvInputRef.current?.click()}
                         >
-                          <a
-                            href={`/api/backend/profiles/${profileId}/cv/file`}
-                            target="_blank"
-                            rel="noreferrer"
-                            download
-                          >
-                            <Download className="mr-1 size-3.5" />
-                            {t("downloadCv")}
-                          </a>
+                          {pendingAction === "cv-upload" ? (
+                            <Loader2 className="mr-1.5 size-3.5 animate-spin" />
+                          ) : (
+                            <Upload className="mr-1.5 size-3.5" />
+                          )}
+                          {pendingAction === "cv-upload"
+                            ? t("cvStatusReplacing")
+                            : t("replaceCv")}
                         </Button>
                       )}
                       {canDeleteCv && (
                         <Button
                           variant="outline"
                           size="sm"
-                          className="text-xs text-destructive hover:bg-destructive/10"
+                          className="shrink-0 px-2.5 text-xs text-destructive hover:bg-destructive/10"
                           onClick={() => setCvToDelete(true)}
                           disabled={
                             pendingAction === "cv-delete" ||
@@ -1312,10 +1440,10 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
                         </Button>
                       )}
                     </div>
-                  </div>
+                  )}
                 </div>
               ) : (
-                <div className="rounded-xl border border-dashed border-border p-5 text-center">
+                <div className="rounded-lg border border-dashed border-border/80 bg-muted/20 p-5 text-center">
                   <FileText className="mx-auto size-7 text-muted-foreground/40" />
                   <p className="mt-1.5 text-xs text-muted-foreground">{t("noCvUploaded")}</p>
                   {canUploadCv && (
@@ -1348,37 +1476,12 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
                   if (file) void handleUploadCv(file);
                 }}
               />
-
-              {canUploadCv && freelancer?.cvFileName && (
-                <div className="text-center">
-                  <button
-                    type="button"
-                    disabled={
-                      pendingAction === "cv-upload" ||
-                      pendingAction === "cv-delete" ||
-                      pendingAction === "cv-analyze" ||
-                      Boolean(cvParseJobId)
-                    }
-                    onClick={() => cvInputRef.current?.click()}
-                    className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#0069D3] hover:underline disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
-                  >
-                    {pendingAction === "cv-upload" ? (
-                      <Loader2 className="size-3 animate-spin" />
-                    ) : (
-                      <Upload className="size-3" />
-                    )}
-                    {pendingAction === "cv-upload"
-                      ? t("cvStatusReplacing")
-                      : t("replaceCv")}
-                  </button>
-                </div>
-              )}
             </div>
           </section>
 
           {/* Skills Section */}
-          <section className="rounded-2xl border border-border bg-card p-5 shadow-xs">
-            <div className="flex items-center justify-between border-b border-border pb-3">
+          <section className="rounded-xl border border-border bg-card/30 p-5">
+            <div className="flex items-center justify-between gap-2 border-b border-border/70 pb-3.5">
               <div>
                 <h3 className="text-sm font-semibold text-foreground">
                   {t("skillsTitle")} ({skills.length})

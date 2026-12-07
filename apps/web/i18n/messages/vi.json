@@ -3101,6 +3101,14 @@
       "title": "Xác minh CCCD bị từ chối",
       "message": "Hồ sơ xác minh danh tính (CCCD) của bạn đã bị từ chối.",
       "messageWithReason": "Hồ sơ xác minh danh tính (CCCD) của bạn đã bị từ chối. Lý do: {reviewNotes}"
+    },
+    "CV_ANALYSIS_READY": {
+      "title": "Phân tích CV bằng AI đã xong",
+      "message": "AI đã phân tích xong tệp \"{fileName}\". Nhấn để xem bản nháp và áp dụng vào hồ sơ."
+    },
+    "CV_ANALYSIS_FAILED": {
+      "title": "Phân tích CV thất bại",
+      "message": "Không thể phân tích tệp \"{fileName}\". Vui lòng kiểm tra lại tệp CV và thử lại."
     }
   },
   "freelancerProfile": {
@@ -3236,6 +3244,7 @@
     "cvSectionTitle": "Tệp CV / Hồ sơ năng lực",
     "uploadCvHint": "Tải lên tệp CV dạng PDF (tối đa 10 MB) để nhà tuyển dụng xem và dùng AI bóc tách thông tin tự động.",
     "cvAvailableNotice": "Tệp CV này sẽ hiển thị cho nhà tuyển dụng khi bạn gửi báo giá (proposal).",
+    "viewCv": "Xem CV",
     "downloadCv": "Tải CV về máy",
     "noCvUploaded": "Chưa có CV nào được tải lên.",
     "uploadCv": "Tải lên CV (PDF)",
@@ -3274,6 +3283,7 @@
     "aiAnalyzeEmpty": "Không thể trích xuất thông tin từ tệp CV này. Vui lòng kiểm tra lại tệp và thử lại.",
     "aiAnalyzeFailed": "Không thể phân tích CV lúc này. Vui lòng thử lại sau.",
     "aiAnalyzeTextEmpty": "Không thể đọc nội dung văn bản từ tệp CV này. Vui lòng tải lên tệp PDF có thể bôi đen chữ thay vì ảnh chụp.",
+    "aiAnalyzeNotValidCv": "Tệp tải lên không có cấu trúc CV hợp lệ (ví dụ: hóa đơn, báo cáo, bài tập...). Vui lòng tải lên tệp CV thực tế của bạn.",
     "aiAnalyzeEncrypted": "Tệp PDF này đang được đặt mật khẩu bảo vệ. Vui lòng gỡ mật khẩu rồi tải lên lại.",
     "aiAnalyzeInvalidPdf": "Tệp này không phải định dạng PDF hợp lệ. Vui lòng xuất lại CV dưới dạng PDF chuẩn rồi tải lên.",
     "aiAnalyzeDisabled": "Tính năng phân tích CV bằng AI hiện đang được quản trị viên tạm tắt.",

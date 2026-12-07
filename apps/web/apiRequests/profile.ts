@@ -67,8 +67,18 @@ export const profileApiRequest = {
       resumed?: boolean;
     }>(`/profiles/${id}/cv/analyze?mode=async`, {}),
 
-  getCvAnalysis: (id: number) =>
-    http.get<CvAnalysisDraftType>(`/profiles/${id}/cv/analysis`),
+  getActiveCvAnalysisJob: (id: number) =>
+    http.get<{
+      jobId: string | null;
+      status?: string;
+      step?: string;
+      progress?: number;
+    }>(`/profiles/${id}/cv/analyze/active`),
+
+  getCvAnalysis: (id: number, jobId?: string | null) =>
+    http.get<CvAnalysisDraftType>(
+      `/profiles/${id}/cv/analysis${jobId ? `?jobId=${encodeURIComponent(jobId)}` : ""}`,
+    ),
 
   confirmCvAnalysis: (
     id: number,

@@ -96,8 +96,81 @@ export class CloudinaryService {
     });
   }
 
+  /**
+   * Upload a sensitive file (e.g. freelancer CV) as a locked `authenticated`
+   * raw asset on Cloudinary. Direct unsigned URLs are rejected with HTTP 401;
+   * downloads require a short-lived Signed URL from `getSignedAuthenticatedUrl`.
+   */
+  async uploadAuthenticatedFile(
+    file: Express.Multer.File,
+    folder = 'frevia/cvs',
+  ): Promise<UploadApiResponse> {
+    return new Promise((resolve, reject) => {
+      const uploadStream = cloudinary.uploader.upload_stream(
+        {
+          folder,
+          resource_type: 'raw',
+          type: 'authenticated',
+          filename_override: file.originalname,
+          use_filename: true,
+        },
+        (error, result) => {
+          if (error) {
+            this.logger.error(
+              `Cloudinary authenticated upload error: ${error.message}`,
+              error.stack,
+            );
+            return reject(new Error(error.message, { cause: error }));
+          }
+          if (!result) {
+            return reject(
+              new Error('Cloudinary authenticated upload returned empty result'),
+            );
+          }
+          resolve(result);
+        },
+      );
+
+      uploadStream.end(file.buffer);
+    });
+  }
+
+  /**
+   * Generate a time-limited Signed URL (default 5 minutes) for an
+   * `authenticated` raw Cloudinary asset using CLOUDINARY_API_SECRET.
+   * After `expiresAt`, Cloudinary rejects the URL with HTTP 401.
+   */
+  getSignedAuthenticatedUrl(
+    publicId: string,
+    options: { ttlSeconds?: number; attachment?: boolean } = {},
+  ): { url: string; expiresAt: string; expiresInSeconds: number } {
+    const ttlSeconds = Math.max(30, Math.min(3600, options.ttlSeconds ?? 300));
+    const expiresAtUnix = Math.floor(Date.now() / 1000) + ttlSeconds;
+    const url = cloudinary.utils.private_download_url(publicId, '', {
+      resource_type: 'raw',
+      type: 'authenticated',
+      expires_at: expiresAtUnix,
+      ...(options.attachment ? { attachment: true } : {}),
+    });
+    return {
+      url,
+      expiresAt: new Date(expiresAtUnix * 1000).toISOString(),
+      expiresInSeconds: ttlSeconds,
+    };
+  }
+
   async deleteFile(publicId: string): Promise<any> {
     try {
+      // Try authenticated raw asset first (used for private CVs)
+      const authRaw = await cloudinary.uploader.destroy(publicId, {
+        resource_type: 'raw',
+        type: 'authenticated',
+        invalidate: true,
+      });
+      if (authRaw.result === 'ok') {
+        return authRaw;
+      }
+
       const result = await cloudinary.uploader.destroy(publicId, {
         invalidate: true,
       });
