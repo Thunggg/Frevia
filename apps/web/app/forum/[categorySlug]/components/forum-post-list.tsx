@@ -20,15 +20,7 @@ import {
 } from "@repo/ui/components/shadcn/avatar";
 import { Button } from "@repo/ui/components/shadcn/button";
 import { Input } from "@repo/ui/components/shadcn/input";
-import {
-  Pagination,
-  PaginationContent,
-  PaginationEllipsis,
-  PaginationItem,
-  PaginationLink,
-  PaginationNext,
-  PaginationPrevious,
-} from "@repo/ui/components/shadcn/pagination";
+import { EditorialPagination } from "@/components/editorial-pagination";
 import {
   Select,
   SelectContent,
@@ -129,29 +121,6 @@ export function ForumPostList({
     navigateToPage(1, "", undefined, false);
   }, [navigateToPage]);
 
-  const getPageNumbers = (): (number | "ellipsis")[] => {
-    const pages: (number | "ellipsis")[] = [];
-
-    if (totalPages <= 5) {
-      for (let i = 1; i <= totalPages; i++) {
-        pages.push(i);
-      }
-      return pages;
-    }
-
-    pages.push(1);
-    if (currentPage > 3) pages.push("ellipsis");
-
-    const start = Math.max(2, currentPage - 1);
-    const end = Math.min(totalPages - 1, currentPage + 1);
-    for (let i = start; i <= end; i++) pages.push(i);
-
-    if (currentPage < totalPages - 2) pages.push("ellipsis");
-    if (totalPages > 1) pages.push(totalPages);
-
-    return pages;
-  };
-
   return (
     <div className="space-y-6">
       {/* Toolbar */}
@@ -226,7 +195,7 @@ export function ForumPostList({
             <button
               type="button"
               onClick={clearSearch}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#0069D3]/20 bg-[#0069D3]/5 px-2.5 py-0.5 text-[12px] font-medium text-[#0069D3] transition-colors hover:border-[#0069D3]/40"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-none border border-[var(--lp-accent)]/30 bg-[var(--lp-accent-glow)] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[var(--lp-accent)] transition-colors hover:border-[var(--lp-accent)]"
             >
               &quot;{currentSearch}&quot;
               <X className="size-3" />
@@ -236,7 +205,7 @@ export function ForumPostList({
             <button
               type="button"
               onClick={() => navigateToPage(1, searchInput, undefined, false)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#0069D3]/20 bg-[#0069D3]/5 px-2.5 py-0.5 text-[12px] font-medium text-[#0069D3] transition-colors hover:border-[#0069D3]/40"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-none border border-[var(--lp-accent)]/30 bg-[var(--lp-accent-glow)] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[var(--lp-accent)] transition-colors hover:border-[var(--lp-accent)]"
             >
               {t("myPosts")}
               <X className="size-3" />
@@ -379,7 +348,7 @@ export function ForumPostList({
 
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2.5">
-                          <span className="size-1.5 shrink-0 rounded-full bg-[var(--lp-accent)]" />
+                          <span className="size-1.5 shrink-0 rounded-none bg-[var(--lp-accent)]" />
                           <Link
                             href={`/forum/${buildSlugId(categorySlug, categoryId)}/${buildSlugId(post.slug, post.id)}`}
                             className="line-clamp-1 text-sm font-medium tracking-[-0.015em] text-[var(--lp-fg)] transition-colors group-hover:text-[var(--lp-accent)] sm:text-base"
@@ -427,89 +396,16 @@ export function ForumPostList({
             )}
           </div>
 
-          {totalPages > 1 ? (
-            <div className="flex justify-center pt-8">
-              <Pagination>
-                <PaginationContent>
-                  <PaginationItem>
-                    <PaginationPrevious
-                      href="#"
-                      label={tCommon("previous")}
-                      ariaLabel={tCommon("previous")}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        if (currentPage > 1) {
-                          navigateToPage(
-                            currentPage - 1,
-                            currentSearch,
-                            undefined,
-                            isMyPosts,
-                          );
-                        }
-                      }}
-                      aria-disabled={currentPage <= 1}
-                      className={
-                        currentPage <= 1
-                          ? "pointer-events-none opacity-50"
-                          : undefined
-                      }
-                    />
-                  </PaginationItem>
-
-                  {getPageNumbers().map((pageNum, index) =>
-                    pageNum === "ellipsis" ? (
-                      <PaginationItem key={`ellipsis-${index}`}>
-                        <PaginationEllipsis label={tCommon("morePages")} />
-                      </PaginationItem>
-                    ) : (
-                      <PaginationItem key={pageNum}>
-                        <PaginationLink
-                          href="#"
-                          isActive={pageNum === currentPage}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            navigateToPage(
-                              pageNum,
-                              currentSearch,
-                              undefined,
-                              isMyPosts,
-                            );
-                          }}
-                        >
-                          {pageNum}
-                        </PaginationLink>
-                      </PaginationItem>
-                    ),
-                  )}
-
-                  <PaginationItem>
-                    <PaginationNext
-                      href="#"
-                      label={tCommon("next")}
-                      ariaLabel={tCommon("next")}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        if (currentPage < totalPages) {
-                          navigateToPage(
-                            currentPage + 1,
-                            currentSearch,
-                            undefined,
-                            isMyPosts,
-                          );
-                        }
-                      }}
-                      aria-disabled={currentPage >= totalPages}
-                      className={
-                        currentPage >= totalPages
-                          ? "pointer-events-none opacity-50"
-                          : undefined
-                      }
-                    />
-                  </PaginationItem>
-                </PaginationContent>
-              </Pagination>
-            </div>
-          ) : null}
+          <EditorialPagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            totalResults={pagination.total}
+            pageSize={limit}
+            isLoading={isPending}
+            onPageChange={(nextPage) =>
+              navigateToPage(nextPage, currentSearch, undefined, isMyPosts)
+            }
+          />
         </div>
       </div>
     </div>

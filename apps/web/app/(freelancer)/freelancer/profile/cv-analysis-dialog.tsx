@@ -296,24 +296,24 @@ export function CvAnalysisDialog({
   return (
     <>
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-3xl">
+        <DialogContent className="max-h-[90vh] overflow-y-auto rounded-none border-[#090a0c]/15 bg-[#ffffff] dark:border-white/12 dark:bg-[#121416] sm:max-w-3xl">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <Sparkles className="size-5 text-[#0069D3]" />
+            <DialogTitle className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.08em]">
+              <Sparkles className="size-4 text-[#0069d3] dark:text-[#388efa]" />
               {t("dialogTitle")}
             </DialogTitle>
-            <DialogDescription>{t("dialogDescription")}</DialogDescription>
+            <DialogDescription className="text-xs text-[#686c72] dark:text-[#9a9fa5]">{t("dialogDescription")}</DialogDescription>
           </DialogHeader>
 
           <div className="space-y-4">
             {draft.isStale && (
-              <div className="flex gap-2 rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-950 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100">
+              <div className="flex gap-2 rounded-none border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-900 dark:text-amber-200">
                 <AlertTriangle className="mt-0.5 size-4 shrink-0" />
                 <span>{t("staleNotice")}</span>
               </div>
             )}
             {hasWarnings && (
-              <div className="flex gap-2 rounded-lg border border-blue-300 bg-blue-50 p-3 text-xs text-blue-950 dark:border-blue-900 dark:bg-blue-950/30 dark:text-blue-100">
+              <div className="flex gap-2 rounded-none border border-[#0069d3]/30 bg-[#0069d3]/10 p-3 text-xs text-[#0069d3] dark:border-[#388efa]/30 dark:bg-[#388efa]/10 dark:text-[#388efa]">
                 <AlertTriangle className="mt-0.5 size-4 shrink-0" />
                 <div className="space-y-1">
                   {hasOcrNote && <p>{t("ocrNote")}</p>}
@@ -333,7 +333,7 @@ export function CvAnalysisDialog({
                 </div>
               </div>
             )}
-            <div className="text-xs text-muted-foreground">
+            <div className="font-mono text-[11px] tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
               {t("metaSummary", {
                 pages: draft.meta.pages,
                 chars: draft.meta.chars,
@@ -342,8 +342,8 @@ export function CvAnalysisDialog({
 
             {draft.payload.summary && (
               <section className="space-y-2">
-                <h3 className="text-sm font-semibold">{t("summaryTitle")}</h3>
-                <p className="rounded-lg border border-border bg-muted/30 p-3 text-sm leading-relaxed">
+                <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em]">{t("summaryTitle")}</h3>
+                <p className="rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] p-3 text-sm leading-relaxed dark:border-white/10 dark:bg-[#1a1d21]">
                   {draft.payload.summary}
                 </p>
               </section>
@@ -351,13 +351,13 @@ export function CvAnalysisDialog({
 
             <section className="space-y-2">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-semibold">{t("skillsTitle")}</h3>
-                <span className="text-xs text-muted-foreground">
+                <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em]">{t("skillsTitle")}</h3>
+                <span className="font-mono text-xs tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
                   {skills.length}
                 </span>
               </div>
               {skills.length === 0 ? (
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-[#686c72] dark:text-[#9a9fa5]">
                   {t("emptySection")}
                 </p>
               ) : (
@@ -365,7 +365,7 @@ export function CvAnalysisDialog({
                   {skills.map((s, idx) => (
                     <div
                       key={idx}
-                      className={`rounded-lg border p-3 ${s.selected ? "border-[#0069D3]/40 bg-[#0069D3]/5" : "border-border bg-card/30"}`}
+                      className={`rounded-none border p-3 ${s.selected ? "border-[#0069d3]/40 bg-[#0069d3]/5 dark:border-[#388efa]/40 dark:bg-[#388efa]/10" : "border-[#090a0c]/12 bg-[#f4f5f7] dark:border-white/10 dark:bg-[#1a1d21]"}`}
                     >
                       <div className="flex items-start gap-3">
                         <Checkbox
@@ -384,6 +384,7 @@ export function CvAnalysisDialog({
                         <div className="flex-1 space-y-2">
                           <div className="grid gap-2 sm:grid-cols-2">
                             <Input
+                              className="h-9 rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                               value={s.name}
                               onChange={(e) =>
                                 setSkills((prev) =>
@@ -405,7 +406,7 @@ export function CvAnalysisDialog({
                                   ),
                                 )
                               }
-                              className="flex h-9 rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                              className="flex h-9 rounded-none border border-[#090a0c]/15 bg-[#ffffff] px-3 py-1 font-mono text-sm shadow-none transition-colors focus-visible:border-[#0069d3] focus-visible:outline-none dark:border-white/12 dark:bg-[#121416]"
                             >
                               {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
                                 <option key={n} value={n}>
@@ -415,12 +416,12 @@ export function CvAnalysisDialog({
                             </select>
                           </div>
                           {s.confidence !== null && s.confidence < 0.5 && (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">
+                            <span className="inline-flex items-center gap-1 rounded-none border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.04em] text-amber-700 dark:text-amber-300">
                               {t("lowConfidence")}
                             </span>
                           )}
                           {s.evidence && (
-                            <p className="text-xs text-muted-foreground">
+                            <p className="text-xs text-[#686c72] dark:text-[#9a9fa5]">
                               <span className="font-medium">{t("evidence")}:</span>{" "}
                               {s.evidence}
                             </p>
@@ -435,15 +436,15 @@ export function CvAnalysisDialog({
 
             <section className="space-y-2">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-semibold">
+                <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em]">
                   {t("experienceTitleSection")}
                 </h3>
-                <span className="text-xs text-muted-foreground">
+                <span className="font-mono text-xs tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
                   {experience.length}
                 </span>
               </div>
               {experience.length === 0 ? (
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-[#686c72] dark:text-[#9a9fa5]">
                   {t("emptySection")}
                 </p>
               ) : (
@@ -451,7 +452,7 @@ export function CvAnalysisDialog({
                   {experience.map((e, idx) => (
                     <div
                       key={idx}
-                      className={`rounded-lg border p-3 ${e.selected ? "border-[#0069D3]/40 bg-[#0069D3]/5" : "border-border bg-card/30"}`}
+                      className={`rounded-none border p-3 ${e.selected ? "border-[#0069d3]/40 bg-[#0069d3]/5 dark:border-[#388efa]/40 dark:bg-[#388efa]/10" : "border-[#090a0c]/12 bg-[#f4f5f7] dark:border-white/10 dark:bg-[#1a1d21]"}`}
                     >
                       <div className="flex items-start gap-3">
                         <Checkbox
@@ -469,6 +470,7 @@ export function CvAnalysisDialog({
                         />
                         <div className="flex-1 space-y-2">
                           <Input
+                            className="h-9 rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                             value={e.title}
                             onChange={(ev) =>
                               setExperience((prev) =>
@@ -482,6 +484,7 @@ export function CvAnalysisDialog({
                             placeholder={t("title")}
                           />
                           <Input
+                            className="h-9 rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                             value={e.company}
                             onChange={(ev) =>
                               setExperience((prev) =>
@@ -496,6 +499,7 @@ export function CvAnalysisDialog({
                           />
                           <div className="grid gap-2 sm:grid-cols-3">
                             <Input
+                              className="h-9 rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                               value={e.startDate}
                               onChange={(ev) =>
                                 setExperience((prev) =>
@@ -509,6 +513,7 @@ export function CvAnalysisDialog({
                               placeholder={t("startDate")}
                             />
                             <Input
+                              className="h-9 rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                               value={e.endDate}
                               onChange={(ev) =>
                                 setExperience((prev) =>
@@ -545,6 +550,7 @@ export function CvAnalysisDialog({
                             </label>
                           </div>
                           <Textarea
+                            className="rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                             value={e.description}
                             onChange={(ev) =>
                               setExperience((prev) =>
@@ -559,7 +565,7 @@ export function CvAnalysisDialog({
                             rows={2}
                           />
                           {e.confidence !== null && e.confidence < 0.5 && (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">
+                            <span className="inline-flex items-center gap-1 rounded-none border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.04em] text-amber-700 dark:text-amber-300">
                               {t("lowConfidence")}
                             </span>
                           )}
@@ -573,15 +579,15 @@ export function CvAnalysisDialog({
 
             <section className="space-y-2">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-semibold">
+                <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em]">
                   {t("educationTitleSection")}
                 </h3>
-                <span className="text-xs text-muted-foreground">
+                <span className="font-mono text-xs tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
                   {education.length}
                 </span>
               </div>
               {education.length === 0 ? (
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-[#686c72] dark:text-[#9a9fa5]">
                   {t("emptySection")}
                 </p>
               ) : (
@@ -589,7 +595,7 @@ export function CvAnalysisDialog({
                   {education.map((ed, idx) => (
                     <div
                       key={idx}
-                      className={`rounded-lg border p-3 ${ed.selected ? "border-[#0069D3]/40 bg-[#0069D3]/5" : "border-border bg-card/30"}`}
+                      className={`rounded-none border p-3 ${ed.selected ? "border-[#0069d3]/40 bg-[#0069d3]/5 dark:border-[#388efa]/40 dark:bg-[#388efa]/10" : "border-[#090a0c]/12 bg-[#f4f5f7] dark:border-white/10 dark:bg-[#1a1d21]"}`}
                     >
                       <div className="flex items-start gap-3">
                         <Checkbox
@@ -607,6 +613,7 @@ export function CvAnalysisDialog({
                         />
                         <div className="flex-1 space-y-2">
                           <Input
+                            className="h-9 rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                             value={ed.degree}
                             onChange={(ev) =>
                               setEducation((prev) =>
@@ -620,6 +627,7 @@ export function CvAnalysisDialog({
                             placeholder={t("degree")}
                           />
                           <Input
+                            className="h-9 rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                             value={ed.school}
                             onChange={(ev) =>
                               setEducation((prev) =>
@@ -634,6 +642,7 @@ export function CvAnalysisDialog({
                           />
                           <div className="grid gap-2 sm:grid-cols-2">
                             <Input
+                              className="h-9 rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                               value={ed.startYear}
                               onChange={(ev) =>
                                 setEducation((prev) =>
@@ -647,6 +656,7 @@ export function CvAnalysisDialog({
                               placeholder={t("startYear")}
                             />
                             <Input
+                              className="h-9 rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                               value={ed.endYear}
                               onChange={(ev) =>
                                 setEducation((prev) =>
@@ -661,6 +671,7 @@ export function CvAnalysisDialog({
                             />
                           </div>
                           <Textarea
+                            className="rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                             value={ed.description}
                             onChange={(ev) =>
                               setEducation((prev) =>
@@ -675,7 +686,7 @@ export function CvAnalysisDialog({
                             rows={2}
                           />
                           {ed.confidence !== null && ed.confidence < 0.5 && (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">
+                            <span className="inline-flex items-center gap-1 rounded-none border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.04em] text-amber-700 dark:text-amber-300">
                               {t("lowConfidence")}
                             </span>
                           )}
@@ -689,15 +700,15 @@ export function CvAnalysisDialog({
 
             <section className="space-y-2">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-semibold">
+                <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em]">
                   {t("projectsTitleSection")}
                 </h3>
-                <span className="text-xs text-muted-foreground">
+                <span className="font-mono text-xs tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
                   {projects.length}
                 </span>
               </div>
               {projects.length === 0 ? (
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-[#686c72] dark:text-[#9a9fa5]">
                   {t("emptySection")}
                 </p>
               ) : (
@@ -705,7 +716,7 @@ export function CvAnalysisDialog({
                   {projects.map((p, idx) => (
                     <div
                       key={idx}
-                      className={`rounded-lg border p-3 ${p.selected ? "border-[#0069D3]/40 bg-[#0069D3]/5" : "border-border bg-card/30"}`}
+                      className={`rounded-none border p-3 ${p.selected ? "border-[#0069d3]/40 bg-[#0069d3]/5 dark:border-[#388efa]/40 dark:bg-[#388efa]/10" : "border-[#090a0c]/12 bg-[#f4f5f7] dark:border-white/10 dark:bg-[#1a1d21]"}`}
                     >
                       <div className="flex items-start gap-3">
                         <Checkbox
@@ -723,6 +734,7 @@ export function CvAnalysisDialog({
                         />
                         <div className="flex-1 space-y-2">
                           <Input
+                            className="h-9 rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                             value={p.name}
                             onChange={(ev) =>
                               setProjects((prev) =>
@@ -736,6 +748,7 @@ export function CvAnalysisDialog({
                             placeholder={t("projectName")}
                           />
                           <Input
+                            className="h-9 rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                             value={p.technologies}
                             onChange={(ev) =>
                               setProjects((prev) =>
@@ -748,10 +761,11 @@ export function CvAnalysisDialog({
                             }
                             placeholder={t("technologies")}
                           />
-                          <p className="text-xs text-muted-foreground">
+                          <p className="text-xs text-[#686c72] dark:text-[#9a9fa5]">
                             {t("technologiesHint")}
                           </p>
                           <Textarea
+                            className="rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                             value={p.description}
                             onChange={(ev) =>
                               setProjects((prev) =>
@@ -766,7 +780,7 @@ export function CvAnalysisDialog({
                             rows={2}
                           />
                           {p.confidence !== null && p.confidence < 0.5 && (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">
+                            <span className="inline-flex items-center gap-1 rounded-none border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.04em] text-amber-700 dark:text-amber-300">
                               {t("lowConfidence")}
                             </span>
                           )}
@@ -788,6 +802,7 @@ export function CvAnalysisDialog({
               <Button
                 type="button"
                 variant="destructive"
+                className="h-9 rounded-none font-mono text-[11px] uppercase tracking-[0.06em]"
                 onClick={() => setDiscardOpen(true)}
                 disabled={submitting}
               >
@@ -803,6 +818,7 @@ export function CvAnalysisDialog({
               <Button
                 type="button"
                 variant="outline"
+                className="h-9 rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
                 onClick={() => onOpenChange(false)}
                 disabled={submitting}
               >
@@ -812,6 +828,7 @@ export function CvAnalysisDialog({
               {canConfirm && (
                 <Button
                   type="button"
+                  className="h-9 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                   onClick={() => setConfirmOpen(true)}
                   disabled={submitting || selectedCount === 0}
                 >
@@ -829,7 +846,7 @@ export function CvAnalysisDialog({
       </Dialog>
 
       <AlertDialog open={confirmOpen} onOpenChange={setConfirmOpen}>
-        <AlertDialogContent>
+        <AlertDialogContent className="rounded-none border-[#090a0c]/15 bg-[#ffffff] dark:border-white/12 dark:bg-[#121416]">
           <AlertDialogHeader>
             <AlertDialogTitle>{t("confirmAction")}</AlertDialogTitle>
             <AlertDialogDescription>
@@ -837,10 +854,17 @@ export function CvAnalysisDialog({
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={submitting}>
+            <AlertDialogCancel
+              disabled={submitting}
+              className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
+            >
               {tCommon("cancel")}
             </AlertDialogCancel>
-            <AlertDialogAction onClick={handleConfirm} disabled={submitting}>
+            <AlertDialogAction
+              className="rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+              onClick={handleConfirm}
+              disabled={submitting}
+            >
               {pendingAction === "confirm" && submitting && (
                 <Loader2 className="animate-spin" />
               )}
@@ -851,7 +875,7 @@ export function CvAnalysisDialog({
       </AlertDialog>
 
       <AlertDialog open={discardOpen} onOpenChange={setDiscardOpen}>
-        <AlertDialogContent>
+        <AlertDialogContent className="rounded-none border-[#090a0c]/15 bg-[#ffffff] dark:border-white/12 dark:bg-[#121416]">
           <AlertDialogHeader>
             <AlertDialogTitle>{t("discardTitle")}</AlertDialogTitle>
             <AlertDialogDescription>
@@ -859,11 +883,14 @@ export function CvAnalysisDialog({
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={submitting}>
+            <AlertDialogCancel
+              disabled={submitting}
+              className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
+            >
               {tCommon("cancel")}
             </AlertDialogCancel>
             <AlertDialogAction
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              className="rounded-none bg-destructive font-mono text-[11px] uppercase tracking-[0.06em] text-destructive-foreground hover:bg-destructive/90"
               onClick={handleDiscard}
               disabled={submitting}
             >

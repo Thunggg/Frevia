@@ -284,17 +284,17 @@ export function OpenResolutionDialog({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side="right"
-        className="w-full sm:max-w-xl overflow-y-auto p-6 flex flex-col justify-between font-sans border-l border-border bg-white dark:bg-zinc-950 z-50"
+        className="z-50 flex w-full flex-col justify-between overflow-y-auto border-l border-[#090a0c]/15 bg-[#ffffff] p-6 font-sans text-[#090a0c] dark:border-white/12 dark:bg-[#121416] dark:text-[#f0f2f5] sm:max-w-xl"
       >
         <div className="space-y-5">
-          <SheetHeader className="p-0 pb-4 border-b border-border space-y-1">
+          <SheetHeader className="space-y-1 border-b border-[#090a0c]/12 p-0 pb-4 dark:border-white/10">
             <div className="flex items-center gap-2">
-              <Scale className="size-4 text-foreground" />
-              <SheetTitle className="text-base font-semibold">
+              <Scale className="size-4 text-[#0069d3] dark:text-[#388efa]" />
+              <SheetTitle className="text-base font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("title")}
               </SheetTitle>
             </div>
-            <SheetDescription className="text-xs text-muted-foreground">
+            <SheetDescription className="text-xs text-[#686c72] dark:text-[#9a9fa5]">
               {t("subtitle", {
                 title: milestone.title,
                 amount: formatResolutionCurrency(milestoneAmount),
@@ -304,12 +304,12 @@ export function OpenResolutionDialog({
 
           <div className="space-y-5 py-1">
             {/* SECTION 1: Số tiền mong muốn phân chia (Clean, minimal border & no heavy bg) */}
-            <div className="pb-4 border-b border-border/40 space-y-3">
+            <div className="space-y-3 border-b border-[#090a0c]/12 pb-4 dark:border-white/10">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-foreground">
+                <span className="text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                   {t("escrowSplitProposal")}
                 </span>
-                <span className="text-xs text-muted-foreground tabular-nums font-mono">
+                <span className="font-mono text-xs tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
                   {t("totalAmount", {
                     amount: formatResolutionCurrency(milestoneAmount),
                   })}
@@ -319,7 +319,7 @@ export function OpenResolutionDialog({
               {/* Split Amount Inputs */}
               <div className="grid grid-cols-2 gap-3 pt-0.5">
                 <div className="space-y-1.5">
-                  <Label htmlFor="clientSplitInput" className="text-xs font-medium text-foreground">
+                  <Label htmlFor="clientSplitInput" className="text-xs font-medium text-[#090a0c] dark:text-[#f0f2f5]">
                     {t("refundToClient")}
                   </Label>
                   <Input
@@ -331,11 +331,11 @@ export function OpenResolutionDialog({
                     onChange={(e) => handleClientAmountChange(e.target.value)}
                     onBlur={handleClientBlur}
                     placeholder="0.00"
-                    className="h-8 text-xs tabular-nums font-medium bg-transparent border-border/60"
+                    className="h-8 rounded-none border-[#090a0c]/15 bg-[#ffffff] text-xs font-medium tabular-nums dark:border-white/12 dark:bg-[#1a1d21]"
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="freelancerSplitInput" className="text-xs font-medium text-foreground">
+                  <Label htmlFor="freelancerSplitInput" className="text-xs font-medium text-[#090a0c] dark:text-[#f0f2f5]">
                     {t("payToFreelancer")}
                   </Label>
                   <Input
@@ -347,22 +347,22 @@ export function OpenResolutionDialog({
                     onChange={(e) => handleFreelancerAmountChange(e.target.value)}
                     onBlur={handleFreelancerBlur}
                     placeholder="0.00"
-                    className="h-8 text-xs tabular-nums font-medium bg-transparent border-border/60"
+                    className="h-8 rounded-none border-[#090a0c]/15 bg-[#ffffff] text-xs font-medium tabular-nums dark:border-white/12 dark:bg-[#1a1d21]"
                   />
                 </div>
               </div>
 
               {/* Quick Presets */}
-              <div className="flex items-center gap-1.5 pt-0.5 flex-wrap">
-                <span className="text-[11px] text-muted-foreground mr-1">
+              <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                <span className="mr-1 font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
                   {t("quickSplitPresets")}
                 </span>
                 <button
                   type="button"
                   onClick={() => handlePresetSplit(100)}
-                  className={`text-[11px] px-2.5 py-0.5 rounded-full border transition-colors cursor-pointer ${clientNum === milestoneAmount
-                    ? "border-foreground bg-muted/60 text-foreground font-medium"
-                    : "border-border/60 hover:bg-muted/30 text-muted-foreground"
+                  className={`cursor-pointer rounded-none border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.05em] transition-colors ${clientNum === milestoneAmount
+                    ? "border-[#090a0c] bg-[#090a0c] font-medium text-[#fafafa] dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c]"
+                    : "border-[#090a0c]/15 text-[#686c72] hover:bg-[#f4f5f7] dark:border-white/15 dark:text-[#9a9fa5] dark:hover:bg-[#1a1d21]"
                     }`}
                 >
                   {t("presetRefundClient")}
@@ -370,9 +370,9 @@ export function OpenResolutionDialog({
                 <button
                   type="button"
                   onClick={() => handlePresetSplit(50)}
-                  className={`text-[11px] px-2.5 py-0.5 rounded-full border transition-colors cursor-pointer ${clientNum === Number((milestoneAmount / 2).toFixed(2))
-                    ? "border-foreground bg-muted/60 text-foreground font-medium"
-                    : "border-border/60 hover:bg-muted/30 text-muted-foreground"
+                  className={`cursor-pointer rounded-none border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.05em] transition-colors ${clientNum === Number((milestoneAmount / 2).toFixed(2))
+                    ? "border-[#090a0c] bg-[#090a0c] font-medium text-[#fafafa] dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c]"
+                    : "border-[#090a0c]/15 text-[#686c72] hover:bg-[#f4f5f7] dark:border-white/15 dark:text-[#9a9fa5] dark:hover:bg-[#1a1d21]"
                     }`}
                 >
                   {t("presetFiftyFifty")}
@@ -380,9 +380,9 @@ export function OpenResolutionDialog({
                 <button
                   type="button"
                   onClick={() => handlePresetSplit(0)}
-                  className={`text-[11px] px-2.5 py-0.5 rounded-full border transition-colors cursor-pointer ${freelancerNum === milestoneAmount
-                    ? "border-foreground bg-muted/60 text-foreground font-medium"
-                    : "border-border/60 hover:bg-muted/30 text-muted-foreground"
+                  className={`cursor-pointer rounded-none border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.05em] transition-colors ${freelancerNum === milestoneAmount
+                    ? "border-[#090a0c] bg-[#090a0c] font-medium text-[#fafafa] dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c]"
+                    : "border-[#090a0c]/15 text-[#686c72] hover:bg-[#f4f5f7] dark:border-white/15 dark:text-[#9a9fa5] dark:hover:bg-[#1a1d21]"
                     }`}
                 >
                   {t("presetPayFreelancer")}
@@ -400,7 +400,7 @@ export function OpenResolutionDialog({
 
             {/* SECTION 2: Lý do tranh chấp */}
             <div className="space-y-2">
-              <Label htmlFor="disputeReasonInput" className="text-xs font-semibold text-foreground">
+              <Label htmlFor="disputeReasonInput" className="text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("summaryReason")} <span className="text-rose-500">*</span>
               </Label>
               <Input
@@ -409,13 +409,13 @@ export function OpenResolutionDialog({
                 placeholder={t("reasonPlaceholder")}
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
-                className="h-9 text-xs"
+                className="h-9 rounded-none border-[#090a0c]/15 bg-[#ffffff] text-xs dark:border-white/12 dark:bg-[#1a1d21]"
               />
             </div>
 
             {/* SECTION 3: Mô tả chi tiết */}
             <div className="space-y-1.5">
-              <Label htmlFor="resolutionDescription" className="text-xs font-semibold text-foreground">
+              <Label htmlFor="resolutionDescription" className="text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("explainLabel")} <span className="text-rose-500">*</span>
               </Label>
               <Textarea
@@ -424,9 +424,9 @@ export function OpenResolutionDialog({
                 placeholder={t("explainPlaceholder")}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="text-xs resize-none"
+                className="resize-none rounded-none border-[#090a0c]/15 bg-[#ffffff] text-xs dark:border-white/12 dark:bg-[#1a1d21]"
               />
-              <p className="text-[11px] text-muted-foreground">
+              <p className="font-mono text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
                 {t("charactersMin", { count: description.trim().length })}
               </p>
             </div>
@@ -434,8 +434,8 @@ export function OpenResolutionDialog({
             {/* SECTION 4: Tệp bằng chứng (Bảng riêng & Bất biến không thể sửa/xóa) */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <Label className="text-xs font-semibold flex items-center gap-1.5 text-foreground">
-                  <Paperclip className="size-3.5 text-muted-foreground" />
+                <Label className="flex items-center gap-1.5 text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
+                  <Paperclip className="size-3.5 text-[#686c72] dark:text-[#9a9fa5]" />
                   {t("attachEvidence", {
                     count: uploadedFiles.length + selectedFileIds.length,
                   })}
@@ -457,7 +457,7 @@ export function OpenResolutionDialog({
                       uploadedFiles.length + selectedFileIds.length >= 5
                     }
                     onClick={() => fileInputRef.current?.click()}
-                    className="h-7 px-2.5 text-[11px] gap-1 cursor-pointer"
+                    className="h-7 cursor-pointer gap-1 rounded-none border-[#090a0c]/15 px-2.5 text-[11px] dark:border-white/15"
                   >
                     {isUploadingFile ? (
                       <Loader2 className="size-3 animate-spin" />
@@ -475,11 +475,11 @@ export function OpenResolutionDialog({
                   {uploadedFiles.map((file) => (
                     <div
                       key={file.id}
-                      className="flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border border-border bg-zinc-50 dark:bg-zinc-900/50 text-xs"
+                      className="flex items-center justify-between gap-2 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-3 py-1.5 text-xs dark:border-white/10 dark:bg-[#1a1d21]"
                     >
                       <div className="flex items-center gap-2 min-w-0">
-                        <FileText className="size-3.5 text-blue-600 shrink-0" />
-                        <span className="truncate text-foreground font-medium">
+                        <FileText className="size-3.5 text-[#0069d3] dark:text-[#388efa] shrink-0" />
+                        <span className="truncate font-medium text-[#090a0c] dark:text-[#f0f2f5]">
                           {file.fileName || t("fileFallback", { id: file.id })}
                         </span>
                       </div>
@@ -491,24 +491,24 @@ export function OpenResolutionDialog({
               {/* Shared files checkbox if available */}
               {sharedFiles.length > 0 && (
                 <div className="pt-1">
-                  <span className="text-[11px] text-muted-foreground block mb-1">
+                  <span className="mb-1 block text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
                     {t("evidenceSelectShared")}
                   </span>
-                  <div className="max-h-24 overflow-y-auto rounded-lg border border-border divide-y divide-border/60">
+                  <div className="max-h-24 divide-y divide-[#090a0c]/10 overflow-y-auto rounded-none border border-[#090a0c]/12 dark:divide-white/10 dark:border-white/10">
                     {sharedFiles.map((file) => {
                       const checked = selectedFileIds.includes(file.id);
                       return (
                         <label
                           key={file.id}
-                          className="flex items-center gap-2 px-3 py-1.5 text-xs hover:bg-muted/40 cursor-pointer"
+                          className="flex cursor-pointer items-center gap-2 px-3 py-1.5 text-xs hover:bg-[#f4f5f7] dark:hover:bg-[#1a1d21]"
                         >
                           <input
                             type="checkbox"
                             checked={checked}
                             onChange={() => toggleEvidenceFile(file.id)}
-                            className="rounded border-zinc-300"
+                            className="rounded-none border-[#090a0c]/30 dark:border-white/25"
                           />
-                          <span className="truncate text-foreground">
+                          <span className="truncate text-[#090a0c] dark:text-[#f0f2f5]">
                             {file.fileName || t("fileFallback", { id: file.id })}
                           </span>
                         </label>
@@ -518,18 +518,18 @@ export function OpenResolutionDialog({
                 </div>
               )}
 
-              <p className="text-[10px] text-muted-foreground italic">
+              <p className="text-[10px] italic text-[#686c72] dark:text-[#9a9fa5]">
                 {t("evidenceLockedNotice")}
               </p>
             </div>
 
             {/* Notice: Quy trình 2 bước rõ ràng (Clean minimal text, no loud blue card) */}
-            <div className="border-l-2 border-border/80 pl-3 py-1 space-y-1 text-xs text-muted-foreground">
-              <div className="flex items-center gap-1.5 font-medium text-foreground text-[11px]">
-                <Scale className="size-3.5 shrink-0 text-muted-foreground" />
+            <div className="space-y-1 border-l-2 border-[#090a0c]/20 py-1 pl-3 text-xs text-[#686c72] dark:border-white/20 dark:text-[#9a9fa5]">
+              <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#090a0c] dark:text-[#f0f2f5]">
+                <Scale className="size-3.5 shrink-0 text-[#0069d3] dark:text-[#388efa]" />
                 <span>{t("twoTierNoticeTitle")}</span>
               </div>
-              <ul className="text-[11px] space-y-0.5 text-muted-foreground list-disc list-inside">
+              <ul className="list-inside list-disc space-y-0.5 text-[11px] text-[#4b5563] dark:text-[#c7ccd2]">
                 <li>{t("twoTierStep1")}</li>
                 <li>{t("twoTierStep2")}</li>
               </ul>
@@ -537,13 +537,13 @@ export function OpenResolutionDialog({
           </div>
         </div>
 
-        <SheetFooter className="p-0 pt-4 mt-4 border-t border-border flex-row items-center justify-between gap-2">
+        <SheetFooter className="mt-4 flex-row items-center justify-between gap-2 border-t border-[#090a0c]/12 p-0 pt-4 dark:border-white/10">
           <Button
             type="button"
             variant="ghost"
             size="sm"
             onClick={() => onOpenChange(false)}
-            className="h-8 rounded-lg text-xs cursor-pointer"
+            className="h-8 cursor-pointer rounded-none font-mono text-[11px] uppercase tracking-[0.06em]"
           >
             {t("cancel")}
           </Button>
@@ -553,7 +553,7 @@ export function OpenResolutionDialog({
             size="sm"
             disabled={!isFormValid || isSubmitting}
             onClick={() => void handleSubmit()}
-            className="h-9 px-4 rounded-lg bg-[#0069D3] hover:bg-[#0055b3] text-white text-xs font-medium cursor-pointer"
+            className="h-9 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
           >
             {isSubmitting ? (
               <Loader2 className="mr-1.5 size-3.5 animate-spin" />

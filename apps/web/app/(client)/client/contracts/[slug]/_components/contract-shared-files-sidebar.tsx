@@ -137,15 +137,15 @@ export function ContractSharedFilesSidebar({
   }
 
   return (
-    <div className="border border-border bg-card p-5 shadow-xs space-y-4 font-sans">
+    <div className="space-y-4 rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 font-sans dark:border-white/10 dark:bg-[#121416]">
       {/* ── Header ── */}
-      <div className="flex items-center justify-between border-b border-border/70 pb-3">
+      <div className="flex items-center justify-between border-b border-[#090a0c]/12 pb-3 dark:border-white/10">
         <div className="flex items-center gap-2">
-          <Paperclip className="size-4 text-[#0069D3]" />
-          <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
+          <Paperclip className="size-4 text-[#0069D3] dark:text-[#388efa]" />
+          <h3 className="font-mono text-xs font-bold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
             {t("title")}
           </h3>
-          <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">
+          <span className="rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-2 py-0.5 font-mono text-[10px] font-semibold tabular-nums text-[#686c72] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
             {sharedFiles.length}
           </span>
         </div>
@@ -163,7 +163,7 @@ export function ContractSharedFilesSidebar({
               variant="ghost"
               disabled={isUploading}
               onClick={() => fileInputRef.current?.click()}
-              className="h-7 px-2.5 text-xs font-medium text-[#0069D3] hover:bg-[#0069D3]/10 cursor-pointer"
+              className="h-7 cursor-pointer rounded-none px-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-[#0069D3] hover:bg-[#0069D3]/10 dark:text-[#388efa]"
             >
               {isUploading ? (
                 <Loader2 className="mr-1.5 size-3 animate-spin" />
@@ -178,7 +178,7 @@ export function ContractSharedFilesSidebar({
 
       {/* ── Files List ── */}
       {sharedFiles.length > 0 ? (
-        <div className="space-y-2 max-h-72 overflow-y-auto pr-1">
+        <div className="max-h-72 space-y-2 overflow-y-auto pr-1">
           {sharedFiles.map((file) => {
             const fileName = file.fileName || t("attachmentFallback");
             const fileUrl = file.fileUrl || "#";
@@ -190,7 +190,7 @@ export function ContractSharedFilesSidebar({
             return (
               <div
                 key={file.id}
-                className="group flex items-center justify-between gap-3 border border-border/70 bg-background/80 p-2.5 hover:border-border transition-colors text-xs"
+                className="group flex items-center justify-between gap-3 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7]/50 p-2.5 text-xs transition-colors hover:border-[#090a0c]/25 dark:border-white/10 dark:bg-[#1a1d21]/50 dark:hover:border-white/25"
               >
                 <div className="flex items-center gap-2.5 min-w-0 flex-1">
                   {getFileIcon(fileName)}
@@ -200,13 +200,13 @@ export function ContractSharedFilesSidebar({
                         href={fileUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-medium text-foreground hover:text-[#0069D3] hover:underline truncate block"
+                        className="block truncate font-medium text-[#090a0c] hover:text-[#0069D3] hover:underline dark:text-[#f0f2f5] dark:hover:text-[#388efa]"
                         title={fileName}
                       >
                         {fileName}
                       </a>
                       {isContractPdf && (
-                        <span className="shrink-0 inline-flex items-center px-1.5 py-0.2 rounded text-[9px] font-medium bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-900/40">
+                        <span className="shrink-0 inline-flex items-center rounded-none border border-[#0069d3]/30 bg-[#0069d3]/10 px-1.5 py-0.5 font-mono text-[9px] font-medium uppercase tracking-[0.04em] text-[#0069d3] dark:border-[#388efa]/30 dark:bg-[#388efa]/10 dark:text-[#388efa]">
                           Signed Contract
                         </span>
                       )}
@@ -224,7 +224,7 @@ export function ContractSharedFilesSidebar({
                     rel="noopener noreferrer"
                     download
                     title={t("downloadTooltip")}
-                    className="flex size-7 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+                    className="flex size-7 items-center justify-center rounded-none text-[#686c72] transition-colors hover:bg-[#f4f5f7] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:bg-[#1a1d21] dark:hover:text-[#f0f2f5]"
                   >
                     <Download className="size-3.5" />
                   </a>
@@ -235,7 +235,7 @@ export function ContractSharedFilesSidebar({
                       onClick={() => setFileToDelete({ id: file.id, fileName })}
                       disabled={deletingId === file.id}
                       title={t("deleteTooltip")}
-                      className="flex size-7 items-center justify-center rounded-lg text-muted-foreground hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40 transition-colors cursor-pointer"
+                      className="flex size-7 cursor-pointer items-center justify-center rounded-none text-[#686c72] transition-colors hover:bg-rose-50 hover:text-rose-600 dark:text-[#9a9fa5] dark:hover:bg-rose-950/40"
                     >
                       {deletingId === file.id ? (
                         <Loader2 className="size-3.5 animate-spin" />
@@ -250,12 +250,12 @@ export function ContractSharedFilesSidebar({
           })}
         </div>
       ) : (
-        <div className="rounded-xl border border-dashed border-border/70 p-6 text-center">
-          <Paperclip className="mx-auto size-6 text-muted-foreground/60 mb-2" />
-          <p className="text-xs font-medium text-muted-foreground">
+        <div className="rounded-none border border-dashed border-[#090a0c]/15 p-6 text-center dark:border-white/15">
+          <Paperclip className="mx-auto mb-2 size-6 text-[#686c72]/60 dark:text-[#9a9fa5]/60" />
+          <p className="text-xs font-medium text-[#4b5563] dark:text-[#c7ccd2]">
             {t("emptyTitle")}
           </p>
-          <p className="text-[11px] text-muted-foreground/80 mt-1">
+          <p className="mt-1 text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
             {t("emptyHint")}
           </p>
         </div>
@@ -266,13 +266,13 @@ export function ContractSharedFilesSidebar({
         open={fileToDelete !== null}
         onOpenChange={(open) => !open && !deletingId && setFileToDelete(null)}
       >
-        <AlertDialogContent className="max-w-sm rounded-[24px] border border-border bg-background p-5 shadow-2xl font-sans">
+        <AlertDialogContent className="max-w-sm rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-5 font-sans shadow-none dark:border-white/12 dark:bg-[#121416]">
           <div className="flex flex-col gap-3">
             <div className="px-1">
-              <AlertDialogTitle className="text-base font-bold text-foreground">
+              <AlertDialogTitle className="text-base font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("deleteTitle")}
               </AlertDialogTitle>
-              <AlertDialogDescription className="mt-1 text-xs text-muted-foreground leading-relaxed">
+              <AlertDialogDescription className="mt-1 text-xs leading-relaxed text-[#686c72] dark:text-[#9a9fa5]">
                 {t("deleteHint", {
                   name: fileToDelete?.fileName || t("attachmentFallback"),
                 })}
@@ -288,7 +288,7 @@ export function ContractSharedFilesSidebar({
                     void handleDeleteFile(fileToDelete.id, fileToDelete.fileName);
                   }
                 }}
-                className="w-full rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold cursor-pointer"
+                className="w-full cursor-pointer rounded-none bg-rose-600 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-white hover:bg-rose-700"
               >
                 {deletingId !== null ? (
                   <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -299,7 +299,7 @@ export function ContractSharedFilesSidebar({
               </Button>
               <AlertDialogCancel
                 disabled={deletingId !== null}
-                className="w-full rounded-full text-xs cursor-pointer"
+                className="w-full cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
               >
                 {tCommon("cancel")}
               </AlertDialogCancel>

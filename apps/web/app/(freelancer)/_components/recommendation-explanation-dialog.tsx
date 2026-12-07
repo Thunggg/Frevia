@@ -15,10 +15,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@repo/ui/components/shadcn/dialog";
-import type {
-  RecommendationComponentsType,
-  RecommendationExplanationType,
-} from "@shared/types";
+import type { RecommendationComponentsType } from "@shared/types";
 import recommendationApiRequest, {
   type ExplanationWithMeta,
 } from "@/apiRequests/recommendation";
@@ -98,63 +95,63 @@ export function RecommendationExplanationDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto rounded-[28px] p-6 font-sans">
-        <DialogHeader className="space-y-1">
-          <DialogTitle className="text-lg sm:text-xl font-bold text-foreground">
+      <DialogContent className="max-h-[85vh] max-w-2xl overflow-y-auto rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-6 font-sans shadow-2xl dark:border-white/12 dark:bg-[#121416]">
+        <DialogHeader className="space-y-1 border-b border-[#090a0c]/10 pb-4 dark:border-white/10">
+          <DialogTitle className="text-lg font-medium tracking-[-0.02em] text-[#090a0c] sm:text-xl dark:text-[#f0f2f5]">
             {t("matchDetailsTitle")}
           </DialogTitle>
-          <DialogDescription className="text-xs sm:text-sm text-muted-foreground line-clamp-1">
+          <DialogDescription className="line-clamp-1 text-xs text-[#686c72] sm:text-sm dark:text-[#9a9fa5]">
             {jobTitle}
           </DialogDescription>
         </DialogHeader>
 
         {/* Overall Score & Component Breakdown */}
         {components && (
-          <div className="mt-4 rounded-2xl border border-border bg-accent/20 p-4 space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="text-xs sm:text-sm font-semibold text-foreground">
+          <div className="mt-4 space-y-3 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] p-4 dark:border-white/10 dark:bg-[#1a1d21]">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-medium text-[#090a0c] sm:text-sm dark:text-[#f0f2f5]">
                 {detailsDesc}
               </span>
               {scorePercent !== null && (
-                <span className="inline-flex items-center rounded-full bg-[#D0E1F8]/40 dark:bg-[#0069D3]/20 border border-[#0069D3]/30 px-3 py-1 text-xs font-bold text-[#0069D3] dark:text-blue-300">
+                <span className="inline-flex items-center rounded-none border border-[#0069d3]/30 bg-[#0069d3]/10 px-2.5 py-1 font-mono text-xs font-semibold tabular-nums text-[#0069d3] dark:border-[#388efa]/35 dark:bg-[#388efa]/15 dark:text-[#388efa]">
                   {t("matchScore", { score: scorePercent })}
                 </span>
               )}
             </div>
 
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 pt-1">
-              <div className="rounded-xl bg-card p-2.5 border border-border/50 text-center">
-                <p className="text-[11px] font-medium text-muted-foreground">
+            <div className="grid grid-cols-2 gap-2 pt-1 sm:grid-cols-4">
+              <div className="rounded-none border border-[#090a0c]/10 bg-[#ffffff] p-2.5 text-center dark:border-white/10 dark:bg-[#121416]">
+                <p className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
                   {t("skillsMatch")}
                 </p>
-                <p className="text-base font-bold text-foreground mt-0.5">
+                <p className="mt-1 font-mono text-base font-semibold tabular-nums text-[#090a0c] dark:text-[#f0f2f5]">
                   {Math.round(components.skills * 100)}%
                 </p>
               </div>
 
-              <div className="rounded-xl bg-card p-2.5 border border-border/50 text-center">
-                <p className="text-[11px] font-medium text-muted-foreground">
+              <div className="rounded-none border border-[#090a0c]/10 bg-[#ffffff] p-2.5 text-center dark:border-white/10 dark:bg-[#121416]">
+                <p className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
                   {t("experienceMatch")}
                 </p>
-                <p className="text-base font-bold text-foreground mt-0.5">
+                <p className="mt-1 font-mono text-base font-semibold tabular-nums text-[#090a0c] dark:text-[#f0f2f5]">
                   {Math.round(components.experience * 100)}%
                 </p>
               </div>
 
-              <div className="rounded-xl bg-card p-2.5 border border-border/50 text-center">
-                <p className="text-[11px] font-medium text-muted-foreground">
+              <div className="rounded-none border border-[#090a0c]/10 bg-[#ffffff] p-2.5 text-center dark:border-white/10 dark:bg-[#121416]">
+                <p className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
                   {t("budgetMatch")}
                 </p>
-                <p className="text-base font-bold text-foreground mt-0.5">
+                <p className="mt-1 font-mono text-base font-semibold tabular-nums text-[#090a0c] dark:text-[#f0f2f5]">
                   {Math.round(components.budget * 100)}%
                 </p>
               </div>
 
-              <div className="rounded-xl bg-card p-2.5 border border-border/50 text-center">
-                <p className="text-[11px] font-medium text-muted-foreground">
+              <div className="rounded-none border border-[#090a0c]/10 bg-[#ffffff] p-2.5 text-center dark:border-white/10 dark:bg-[#121416]">
+                <p className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
                   {t("semanticMatch")}
                 </p>
-                <p className="text-base font-bold text-foreground mt-0.5">
+                <p className="mt-1 font-mono text-base font-semibold tabular-nums text-[#090a0c] dark:text-[#f0f2f5]">
                   {Math.round(components.semantic * 100)}%
                 </p>
               </div>
@@ -165,15 +162,15 @@ export function RecommendationExplanationDialog({
         {/* Detailed Explanation / Claims */}
         <div className="mt-4 space-y-4">
           {loading ? (
-            <div className="flex flex-col items-center justify-center py-10 gap-3 text-muted-foreground">
-              <Loader2 className="size-6 animate-spin text-[#0069D3]" />
+            <div className="flex flex-col items-center justify-center gap-3 py-10 text-[#686c72] dark:text-[#9a9fa5]">
+              <Loader2 className="size-6 animate-spin text-[#0069d3] dark:text-[#388efa]" />
               <p className="text-xs">{loadingMessage}</p>
             </div>
           ) : explanation ? (
             <>
               {!explanation.ready && (
-                <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-800 dark:text-amber-200 flex items-start gap-2">
-                  <AlertTriangle className="size-4 shrink-0 mt-0.5" />
+                <div className="flex items-start gap-2 rounded-none border border-amber-600/30 bg-amber-600/10 p-3 text-xs text-amber-800 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-200">
+                  <AlertTriangle className="mt-0.5 size-4 shrink-0" />
                   <span>
                     {explanation.fallbackReason === "AI_FEATURE_DISABLED"
                       ? t("explanationMaintenance")
@@ -184,10 +181,10 @@ export function RecommendationExplanationDialog({
 
               {((explanation.matchedSkills && explanation.matchedSkills.length > 0) ||
                 (explanation.missingSkills && explanation.missingSkills.length > 0)) && (
-                <div className="rounded-2xl border border-border bg-card p-4 space-y-2.5">
+                <div className="space-y-3 rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-4 dark:border-white/10 dark:bg-[#1a1d21]">
                   {explanation.matchedSkills && explanation.matchedSkills.length > 0 && (
-                    <div className="space-y-1">
-                      <p className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+                    <div className="space-y-1.5">
+                      <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#059669] dark:text-[#34d399]">
                         {t("matchedSkillsTitle", {
                           count: explanation.matchedSkills.length,
                         })}
@@ -196,7 +193,7 @@ export function RecommendationExplanationDialog({
                         {explanation.matchedSkills.map((skill) => (
                           <span
                             key={`hit-${skill}`}
-                            className="inline-flex items-center rounded-md bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300"
+                            className="inline-flex items-center rounded-none border border-[#059669]/25 bg-[#059669]/10 px-2 py-0.5 font-mono text-[11px] font-medium text-[#059669] dark:border-[#34d399]/30 dark:bg-[#34d399]/10 dark:text-[#34d399]"
                           >
                             ✓ {skill}
                           </span>
@@ -205,8 +202,8 @@ export function RecommendationExplanationDialog({
                     </div>
                   )}
                   {explanation.missingSkills && explanation.missingSkills.length > 0 && (
-                    <div className="space-y-1">
-                      <p className="text-[11px] font-semibold text-amber-700 dark:text-amber-300">
+                    <div className="space-y-1.5">
+                      <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] text-amber-700 dark:text-amber-300">
                         {t("missingSkillsTitle", {
                           count: explanation.missingSkills.length,
                         })}
@@ -215,7 +212,7 @@ export function RecommendationExplanationDialog({
                         {explanation.missingSkills.map((skill) => (
                           <span
                             key={`miss-${skill}`}
-                            className="inline-flex items-center rounded-md bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-300"
+                            className="inline-flex items-center rounded-none border border-amber-600/25 bg-amber-600/10 px-2 py-0.5 font-mono text-[11px] font-medium text-amber-700 dark:border-amber-400/25 dark:bg-amber-400/10 dark:text-amber-300"
                           >
                             • {skill}
                           </span>
@@ -227,20 +224,22 @@ export function RecommendationExplanationDialog({
               )}
 
               {explanation.actionableTip && (
-                <div className="rounded-2xl border border-[#0069D3]/25 bg-[#D0E1F8]/20 dark:bg-[#0069D3]/10 p-3.5 text-xs leading-relaxed">
-                  <p className="font-semibold text-[#0069D3] dark:text-blue-300 mb-0.5">
+                <div className="rounded-none border border-[#0069d3]/25 bg-[#0069d3]/8 p-3.5 text-xs leading-relaxed dark:border-[#388efa]/30 dark:bg-[#388efa]/10">
+                  <p className="mb-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#0069d3] dark:text-[#388efa]">
                     {isCandidateMode ? t("tipForClient") : t("tipForFreelancer")}
                   </p>
-                  <p className="text-foreground">{explanation.actionableTip}</p>
+                  <p className="text-[#090a0c] dark:text-[#f0f2f5]">
+                    {explanation.actionableTip}
+                  </p>
                 </div>
               )}
 
               {explanation.summary && (
-                <div className="rounded-2xl border border-border bg-card p-4">
-                  <p className="text-xs font-semibold text-foreground mb-1">
+                <div className="rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-4 dark:border-white/10 dark:bg-[#1a1d21]">
+                  <p className="mb-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
                     {t("summaryTitle")}
                   </p>
-                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  <p className="text-xs leading-relaxed text-[#4b5563] sm:text-sm dark:text-[#e4e4e7]">
                     {explanation.summary}
                   </p>
                 </div>
@@ -248,35 +247,35 @@ export function RecommendationExplanationDialog({
 
               {explanation.claims && explanation.claims.length > 0 && (
                 <div className="space-y-2.5">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#686c72] dark:text-[#9a9fa5]">
                     {t("matchedRequirements")}
                   </p>
                   <div className="space-y-2">
                     {explanation.claims.map((claim, idx) => (
                       <div
                         key={idx}
-                        className={`rounded-xl border p-3 text-xs leading-relaxed transition-all ${
+                        className={`rounded-none border p-3 text-xs leading-relaxed transition-colors ${
                           claim.verdict === "hit"
-                            ? "border-[#0069D3]/25 bg-[#D0E1F8]/20 dark:bg-[#0069D3]/10"
+                            ? "border-[#0069d3]/25 bg-[#0069d3]/6 dark:border-[#388efa]/30 dark:bg-[#388efa]/10"
                             : claim.verdict === "missing"
-                              ? "border-amber-500/20 bg-amber-500/5 dark:bg-amber-950/20"
-                              : "border-border bg-card"
+                              ? "border-amber-600/25 bg-amber-600/6 dark:border-amber-400/25 dark:bg-amber-400/8"
+                              : "border-[#090a0c]/12 bg-[#ffffff] dark:border-white/10 dark:bg-[#1a1d21]"
                         }`}
                       >
                         <div className="flex items-start gap-2">
                           {claim.verdict === "hit" ? (
-                            <CheckCircle2 className="size-4 shrink-0 text-[#0069D3] dark:text-blue-300 mt-0.5" />
+                            <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#0069d3] dark:text-[#388efa]" />
                           ) : claim.verdict === "missing" ? (
-                            <AlertTriangle className="size-4 shrink-0 text-amber-600 dark:text-amber-400 mt-0.5" />
+                            <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-600 dark:text-amber-400" />
                           ) : (
-                            <InfoIcon className="size-4 shrink-0 text-muted-foreground mt-0.5" />
+                            <InfoIcon className="mt-0.5 size-4 shrink-0 text-[#686c72] dark:text-[#9a9fa5]" />
                           )}
                           <div className="space-y-1">
-                            <p className="font-medium text-foreground">
+                            <p className="font-medium text-[#090a0c] dark:text-[#f0f2f5]">
                               {claim.statement}
                             </p>
                             {claim.evidence && (
-                              <p className="text-[11px] text-muted-foreground italic bg-background/50 rounded-md p-1.5 border border-border/40">
+                              <p className="rounded-none border border-[#090a0c]/10 bg-[#ffffff]/80 p-1.5 text-[11px] italic text-[#686c72] dark:border-white/10 dark:bg-[#090a0c]/50 dark:text-[#9a9fa5]">
                                 <span className="font-semibold not-italic">
                                   {evidenceLabel}{" "}
                                 </span>
@@ -292,7 +291,7 @@ export function RecommendationExplanationDialog({
               )}
             </>
           ) : (
-            <div className="rounded-xl border border-dashed border-border p-6 text-center text-xs text-muted-foreground">
+            <div className="rounded-none border border-dashed border-[#090a0c]/15 p-6 text-center text-xs text-[#686c72] dark:border-white/15 dark:text-[#9a9fa5]">
               {detailsDesc}
             </div>
           )}

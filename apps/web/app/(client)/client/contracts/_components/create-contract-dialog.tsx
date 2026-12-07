@@ -287,13 +287,13 @@ export function CreateContractDialog({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side="right"
-        className="w-full sm:max-w-xl md:max-w-2xl overflow-hidden p-0 flex flex-col gap-0 border-l border-border bg-background shadow-2xl z-50 font-sans"
+        className="z-50 flex w-full flex-col gap-0 overflow-hidden border-l border-[#090a0c]/15 bg-[#ffffff] p-0 font-sans text-[#090a0c] dark:border-white/12 dark:bg-[#121416] dark:text-[#f0f2f5] sm:max-w-xl md:max-w-2xl"
       >
-        <SheetHeader className="px-6 pr-12 py-5 border-b border-border/60 bg-background shrink-0 text-left">
-          <SheetTitle className="text-lg font-bold text-foreground tracking-tight">
+        <SheetHeader className="shrink-0 border-b border-[#090a0c]/12 bg-[#ffffff] px-6 py-5 pr-12 text-left dark:border-white/10 dark:bg-[#121416]">
+          <SheetTitle className="text-lg font-semibold tracking-tight text-[#090a0c] dark:text-[#f0f2f5]">
             {t("dialogTitle")}
           </SheetTitle>
-          <SheetDescription className="text-xs text-muted-foreground mt-0.5">
+          <SheetDescription className="mt-0.5 text-xs text-[#686c72] dark:text-[#9a9fa5]">
             {t("dialogDescription", { jobTitle })}
           </SheetDescription>
         </SheetHeader>
@@ -301,38 +301,38 @@ export function CreateContractDialog({
         {proposal ? (
           <form
             onSubmit={handleSubmit}
-            className="flex-1 flex flex-col min-h-0"
+            className="flex min-h-0 flex-1 flex-col"
           >
-            <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6">
+            <div className="flex-1 space-y-6 overflow-y-auto px-6 py-5">
               {/* Freelancer & Proposal Summary Row */}
-              <div className="flex items-center justify-between pb-5 border-b border-border/60">
+              <div className="flex items-center justify-between border-b border-[#090a0c]/12 pb-5 dark:border-white/10">
                 <div className="flex items-center gap-3">
-                  <Avatar className="size-11 border border-border/60">
+                  <Avatar className="size-11 rounded-none border border-[#090a0c]/12 dark:border-white/10">
                     <AvatarImage
                       src={proposal.freelancer.avatarUrl || undefined}
                     />
-                    <AvatarFallback className="bg-muted text-xs font-bold text-foreground">
+                    <AvatarFallback className="rounded-none bg-[#f4f5f7] font-mono text-xs font-bold text-[#090a0c] dark:bg-[#1a1d21] dark:text-[#f0f2f5]">
                       {proposal.freelancer.displayName.charAt(0).toUpperCase()}
                     </AvatarFallback>
                   </Avatar>
                   <div>
-                    <h4 className="text-sm font-bold text-foreground">
+                    <h4 className="text-sm font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                       {proposal.freelancer.displayName}
                     </h4>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-xs text-[#686c72] dark:text-[#9a9fa5]">
                       {proposal.freelancer.title || t("freelancerFallbackTitle")}
                     </p>
                   </div>
                 </div>
 
                 <div className="text-right">
-                  <span className="text-[11px] text-muted-foreground block">
+                  <span className="block font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
                     {t("proposalBid")}
                   </span>
-                  <span className="text-base font-bold text-foreground font-mono">
+                  <span className="font-mono text-base font-bold text-[#090a0c] dark:text-[#f0f2f5]">
                     ${format.number(proposal.bidAmount)}
                   </span>
-                  <span className="text-[11px] text-muted-foreground block">
+                  <span className="block font-mono text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
                     {t("estDays", { days: proposal.deliveryDays })}
                   </span>
                 </div>
@@ -341,12 +341,12 @@ export function CreateContractDialog({
               {/* Budget & Expiration Grid */}
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-semibold text-foreground mb-1.5">
+                  <label className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
                     {t("totalBudgetLabel")}{" "}
                     <span className="text-red-500">*</span>
                   </label>
                   <div className="relative">
-                    <DollarSign className="absolute left-3 top-2.5 size-4 text-muted-foreground" />
+                    <DollarSign className="absolute top-2.5 left-3 size-4 text-[#686c72] dark:text-[#9a9fa5]" />
                     <Input
                       type="text"
                       inputMode="decimal"
@@ -361,47 +361,47 @@ export function CreateContractDialog({
                         }
                         handleTotalAmountChange(val);
                       }}
-                      className="pl-9 h-10 text-sm rounded-xl font-medium border-border/70 focus-visible:ring-[#0069D3]"
+                      className="h-10 rounded-none border-[#090a0c]/15 bg-[#ffffff] pl-9 font-mono text-sm font-medium focus-visible:border-[#0069D3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21]"
                       placeholder={t("amountPlaceholder")}
                     />
                   </div>
-                  <p className="mt-1.5 text-[11px] text-muted-foreground">
+                  <p className="mt-1.5 text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
                     {t("totalBudgetHint")}
                   </p>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-foreground mb-1.5">
+                  <label className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
                     {t("endDateLabel")} <span className="text-red-500">*</span>
                   </label>
                   <div className="relative">
-                    <Calendar className="absolute left-3 top-2.5 size-4 text-muted-foreground" />
+                    <Calendar className="absolute top-2.5 left-3 size-4 text-[#686c72] dark:text-[#9a9fa5]" />
                     <Input
                       type="date"
                       required
                       min={todayStr}
                       value={expiresAt}
                       onChange={(e) => setExpiresAt(e.target.value)}
-                      className="pl-9 h-10 text-sm rounded-xl border-border/70 focus-visible:ring-[#0069D3]"
+                      className="h-10 rounded-none border-[#090a0c]/15 bg-[#ffffff] pl-9 font-mono text-sm focus-visible:border-[#0069D3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21]"
                     />
                   </div>
-                  <p className="mt-1.5 text-[11px] text-muted-foreground">
+                  <p className="mt-1.5 text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
                     {t("endDateHint")}
                   </p>
                 </div>
               </div>
 
               {/* Milestones Section */}
-              <div className="space-y-4 pt-4 border-t border-border/60">
+              <div className="space-y-4 border-t border-[#090a0c]/12 pt-4 dark:border-white/10">
                 <div className="flex items-center justify-between gap-2">
                   <div>
-                    <h4 className="text-sm font-bold text-foreground flex items-center gap-1.5">
+                    <h4 className="flex items-center gap-1.5 text-sm font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                       {t("milestonesHeading")}
-                      <span className="text-xs font-medium text-muted-foreground">
+                      <span className="font-mono text-xs font-medium text-[#686c72] dark:text-[#9a9fa5]">
                         ({milestones.length})
                       </span>
                     </h4>
-                    <p className="text-xs text-muted-foreground mt-0.5">
+                    <p className="mt-0.5 text-xs text-[#686c72] dark:text-[#9a9fa5]">
                       {t("milestonesSubtitle")}
                     </p>
                   </div>
@@ -411,7 +411,7 @@ export function CreateContractDialog({
                     variant="outline"
                     size="sm"
                     onClick={handleAddMilestone}
-                    className="rounded-full h-8 text-xs font-semibold border-[#0069D3]/40 text-[#0069D3] hover:bg-[#0069D3]/5 gap-1 cursor-pointer shrink-0 transition-colors"
+                    className="h-8 shrink-0 cursor-pointer gap-1 rounded-none border-[#0069D3]/40 font-mono text-[11px] font-semibold uppercase tracking-[0.05em] text-[#0069D3] transition-colors hover:bg-[#0069D3]/5 dark:border-[#388efa]/40 dark:text-[#388efa]"
                   >
                     <Plus className="size-3.5" />
                     {t("addMilestone")}
@@ -428,11 +428,11 @@ export function CreateContractDialog({
                     return (
                       <div
                         key={m.id}
-                        className="rounded-xl border border-border/60 bg-background p-3.5 space-y-3 transition-colors"
+                        className="space-y-3 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7]/60 p-3.5 transition-colors dark:border-white/10 dark:bg-[#1a1d21]/60"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-2 flex-1">
-                            <span className="text-xs font-bold text-muted-foreground w-4 shrink-0 text-center">
+                          <div className="flex flex-1 items-center gap-2">
+                            <span className="w-4 shrink-0 text-center font-mono text-xs font-bold text-[#686c72] dark:text-[#9a9fa5]">
                               {idx + 1}.
                             </span>
                             <Input
@@ -449,13 +449,13 @@ export function CreateContractDialog({
                               placeholder={t("milestoneTitlePlaceholder", {
                                 index: idx + 1,
                               })}
-                              className="h-8 text-xs font-medium rounded-lg flex-1 border-border/70 focus-visible:ring-[#0069D3]"
+                              className="h-8 flex-1 rounded-none border-[#090a0c]/15 bg-[#ffffff] text-xs font-medium focus-visible:border-[#0069D3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#121416]"
                             />
                           </div>
 
-                          <div className="flex items-center gap-2 w-36">
+                          <div className="flex w-36 items-center gap-2">
                             <div className="relative flex-1">
-                              <DollarSign className="absolute left-2.5 top-2 size-3 text-muted-foreground" />
+                              <DollarSign className="absolute top-2 left-2.5 size-3 text-[#686c72] dark:text-[#9a9fa5]" />
                               <Input
                                 type="text"
                                 inputMode="decimal"
@@ -475,7 +475,7 @@ export function CreateContractDialog({
                                   );
                                 }}
                                 placeholder={t("amountFieldPlaceholder")}
-                                className="pl-7 h-8 text-xs font-semibold rounded-lg text-right border-border/70 focus-visible:ring-[#0069D3]"
+                                className="h-8 rounded-none border-[#090a0c]/15 bg-[#ffffff] pl-7 text-right font-mono text-xs font-semibold focus-visible:border-[#0069D3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#121416]"
                               />
                             </div>
 
@@ -485,7 +485,7 @@ export function CreateContractDialog({
                                 variant="ghost"
                                 size="icon"
                                 onClick={() => handleRemoveMilestone(m.id)}
-                                className="size-8 text-muted-foreground hover:text-rose-500 rounded-lg cursor-pointer transition-colors"
+                                className="size-8 cursor-pointer rounded-none text-[#686c72] transition-colors hover:text-rose-500 dark:text-[#9a9fa5]"
                               >
                                 <Trash2 className="size-3.5" />
                               </Button>
@@ -493,7 +493,7 @@ export function CreateContractDialog({
                           </div>
                         </div>
 
-                        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 pl-6">
+                        <div className="grid grid-cols-1 gap-2 pl-6 sm:grid-cols-3">
                           <div className="sm:col-span-2">
                             <Input
                               type="text"
@@ -506,7 +506,7 @@ export function CreateContractDialog({
                                 )
                               }
                               placeholder={t("deliverablesPlaceholder")}
-                              className="h-8 text-xs rounded-lg border-border/70 focus-visible:ring-[#0069D3]"
+                              className="h-8 rounded-none border-[#090a0c]/15 bg-[#ffffff] text-xs focus-visible:border-[#0069D3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#121416]"
                             />
                           </div>
                           <div>
@@ -526,9 +526,9 @@ export function CreateContractDialog({
                                   e.target.value,
                                 )
                               }
-                              className={`h-8 text-xs rounded-lg focus-visible:ring-[#0069D3] ${isDateExceeding
+                              className={`h-8 rounded-none bg-[#ffffff] font-mono text-xs focus-visible:border-[#0069D3] focus-visible:ring-0 dark:bg-[#121416] ${isDateExceeding
                                 ? "border-rose-500 text-rose-600 dark:text-rose-400"
-                                : "border-border/70"
+                                : "border-[#090a0c]/15 dark:border-white/12"
                                 }`}
                             />
                           </div>
@@ -569,7 +569,7 @@ export function CreateContractDialog({
                           })}
                     </span>
                   </div>
-                  <div className="font-semibold text-foreground tabular-nums">
+                  <div className="font-mono font-semibold tabular-nums text-[#090a0c] dark:text-[#f0f2f5]">
                     ${milestonesTotal.toLocaleString()} / $
                     {targetAmount.toLocaleString()}
                   </div>
@@ -577,28 +577,28 @@ export function CreateContractDialog({
               </div>
 
               {/* Terms / Scope of Work */}
-              <div className="pt-4 border-t border-border/60">
-                <label className="block text-xs font-semibold text-foreground mb-1.5">
+              <div className="border-t border-[#090a0c]/12 pt-4 dark:border-white/10">
+                <label className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
                   {t("termsSectionLabel")}
                 </label>
                 <Textarea
                   rows={4}
                   value={terms}
                   onChange={(e) => setTerms(e.target.value)}
-                  className="text-xs rounded-xl resize-none leading-relaxed border-border/70 focus-visible:ring-[#0069D3]"
+                  className="resize-none rounded-none border-[#090a0c]/15 bg-[#ffffff] text-xs leading-relaxed focus-visible:border-[#0069D3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21]"
                   placeholder={t("termsSectionPlaceholder")}
                 />
               </div>
             </div>
 
             {/* Sticky Footer Actions */}
-            <SheetFooter className="px-6 py-4 border-t border-border/60 bg-background shrink-0 flex flex-row items-center justify-end gap-2.5 sm:space-x-0">
+            <SheetFooter className="flex shrink-0 flex-row items-center justify-end gap-2.5 border-t border-[#090a0c]/12 bg-[#f4f5f7] px-6 py-4 dark:border-white/10 dark:bg-[#1a1d21] sm:space-x-0">
               <Button
                 type="button"
                 variant="outline"
                 disabled={isSubmitting}
                 onClick={() => onOpenChange(false)}
-                className="rounded-full text-xs font-medium h-9 px-5 border-border/80 cursor-pointer"
+                className="h-9 cursor-pointer rounded-none border-[#090a0c]/15 px-5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] dark:border-white/15"
               >
                 {t("cancel")}
               </Button>
@@ -606,7 +606,7 @@ export function CreateContractDialog({
               <Button
                 type="submit"
                 disabled={isSubmitting || !isBudgetValid}
-                className="rounded-full bg-[#0069D3] hover:bg-[#005bb8] text-white text-xs font-semibold h-9 px-6 shadow-xs cursor-pointer transition-colors"
+                className="h-9 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-6 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#fafafa] transition-colors hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
               >
                 {isSubmitting ? (
                   <Loader2 className="mr-1.5 size-3.5 animate-spin" />

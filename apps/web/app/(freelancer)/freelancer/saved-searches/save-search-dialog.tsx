@@ -451,10 +451,10 @@ export function SaveSearchModal({
         <button
           type="button"
           onClick={handleOpen}
-          className="inline-flex h-9 items-center gap-2 rounded-full border border-blue-200 dark:border-blue-900 bg-blue-50/80 dark:bg-blue-950/60 px-4 py-1.5 text-xs font-semibold text-[#0069D3] dark:text-blue-400 hover:bg-blue-100/70 dark:hover:bg-blue-900/60 transition-colors shadow-2xs cursor-pointer shrink-0 whitespace-nowrap min-w-fit"
+          className="inline-flex h-9 min-w-fit shrink-0 cursor-pointer items-center gap-2 rounded-none border border-[#0069d3]/35 bg-[#0069d3]/10 px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] whitespace-nowrap text-[#0069d3] transition-colors hover:bg-[#0069d3]/15 dark:border-[#388efa]/35 dark:bg-[#388efa]/15 dark:text-[#388efa]"
           title={t("currentSaved")}
         >
-          <BookmarkCheck className="size-3.5 text-[#0069D3] dark:text-blue-400 shrink-0" />
+          <BookmarkCheck className="size-3.5 shrink-0" />
           <span className="whitespace-nowrap">{t("currentSaved")}</span>
         </button>
       ) : (
@@ -462,22 +462,22 @@ export function SaveSearchModal({
           type="button"
           onClick={handleOpen}
           disabled={isLimitReached}
-          className="inline-flex h-9 items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-xs font-semibold text-foreground hover:border-[#0069D3]/40 hover:text-[#0069D3] dark:hover:text-blue-400 hover:bg-muted/70 transition-colors shadow-2xs cursor-pointer shrink-0 whitespace-nowrap min-w-fit disabled:opacity-50 disabled:cursor-not-allowed"
+          className="inline-flex h-9 min-w-fit shrink-0 cursor-pointer items-center gap-2 rounded-none border border-[#090a0c]/15 bg-[#ffffff] px-4 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] whitespace-nowrap text-[#090a0c] transition-colors hover:border-[#0069d3] hover:text-[#0069d3] disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/15 dark:bg-[#121416] dark:text-[#f0f2f5] dark:hover:border-[#388efa] dark:hover:text-[#388efa]"
           title={isLimitReached ? t("limitReached") : t("saveSearch")}
         >
-          <BookmarkPlus className="size-3.5 text-[#0069D3] dark:text-blue-400 shrink-0" />
+          <BookmarkPlus className="size-3.5 shrink-0 text-[#0069d3] dark:text-[#388efa]" />
           <span className="whitespace-nowrap">{tFindWork("searchPage.saveSearch")}</span>
         </button>
       )}
 
       {/* Dialog for Save Search */}
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="w-[calc(100vw-2rem)] sm:max-w-lg rounded-2xl border border-border bg-card p-6 shadow-2xl font-sans overflow-hidden">
+        <DialogContent className="w-[calc(100vw-2rem)] overflow-hidden rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-6 font-sans shadow-2xl sm:max-w-lg dark:border-white/12 dark:bg-[#121416]">
           <DialogHeader>
-            <DialogTitle className="text-base font-bold text-foreground">
+            <DialogTitle className="text-base font-medium tracking-[-0.02em] text-[#090a0c] dark:text-[#f0f2f5]">
               {t("saveSearch")}
             </DialogTitle>
-            <DialogDescription className="text-xs text-muted-foreground">
+            <DialogDescription className="text-xs text-[#686c72] dark:text-[#9a9fa5]">
               {isCurrentSearchSaved
                 ? t("alreadySavedHint", {
                     name: matchingSavedSearch?.name ?? "",
@@ -486,11 +486,11 @@ export function SaveSearchModal({
             </DialogDescription>
           </DialogHeader>
 
-          <form onSubmit={handleSave} className="space-y-4 my-2">
+          <form onSubmit={handleSave} className="my-2 space-y-4">
             <div className="space-y-1.5">
               <Label
                 htmlFor="saved-search-name-input"
-                className="text-xs font-semibold text-foreground"
+                className="text-xs font-medium text-[#090a0c] dark:text-[#f0f2f5]"
               >
                 {t("nameLabel")}
               </Label>
@@ -500,12 +500,12 @@ export function SaveSearchModal({
                 onChange={(e) => setName(e.target.value)}
                 placeholder={t("namePlaceholder")}
                 maxLength={100}
-                className="h-10 rounded-xl bg-background text-xs px-3.5 w-full"
+                className="h-10 w-full rounded-none border-[#090a0c]/15 bg-[#f4f5f7] px-3.5 text-xs shadow-none focus-visible:border-[#0069d3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21]"
                 autoFocus
                 required
               />
               {isNameDuplicate && (
-                <div className="flex items-center gap-1.5 text-[11px] text-amber-600 dark:text-amber-400 font-medium pt-0.5">
+                <div className="flex items-center gap-1.5 pt-0.5 text-[11px] font-medium text-amber-600 dark:text-amber-400">
                   <AlertTriangle className="size-3.5 shrink-0" />
                   <span>{t("duplicateNameWarning")}</span>
                 </div>
@@ -513,8 +513,8 @@ export function SaveSearchModal({
             </div>
 
             {/* Active Criteria breakdown */}
-            <div className="rounded-xl border border-border bg-muted/40 p-3.5 space-y-2 text-xs">
-              <span className="text-[11px] font-semibold text-muted-foreground block">
+            <div className="space-y-2 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] p-3.5 text-xs dark:border-white/10 dark:bg-[#1a1d21]">
+              <span className="block font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
                 {t("filtersTitle")}
               </span>
               {filterList.length > 0 ? (
@@ -524,17 +524,17 @@ export function SaveSearchModal({
                       key={f.label}
                       className="flex items-start justify-between gap-3 text-xs"
                     >
-                      <span className="text-muted-foreground shrink-0 font-medium">
+                      <span className="shrink-0 font-medium text-[#686c72] dark:text-[#9a9fa5]">
                         {f.label}:
                       </span>
-                      <span className="font-semibold text-foreground text-right break-words max-w-[70%]">
+                      <span className="max-w-[70%] text-right font-semibold break-words text-[#090a0c] dark:text-[#f0f2f5]">
                         {f.value}
                       </span>
                     </div>
                   ))}
                 </div>
               ) : (
-                <span className="text-muted-foreground italic">
+                <span className="italic text-[#686c72] dark:text-[#9a9fa5]">
                   {t("allOpenProjects")}
                 </span>
               )}
@@ -545,7 +545,7 @@ export function SaveSearchModal({
                 type="button"
                 variant="outline"
                 size="sm"
-                className="rounded-full text-xs px-4 h-9"
+                className="h-9 cursor-pointer rounded-none border-[#090a0c]/15 px-4 text-xs shadow-none dark:border-white/15"
                 disabled={isSubmitting}
                 onClick={() => setOpen(false)}
               >
@@ -554,17 +554,17 @@ export function SaveSearchModal({
               <Button
                 type="submit"
                 size="sm"
-                className="rounded-full bg-[#0069D3] hover:bg-[#005bb8] text-white text-xs font-semibold px-5 h-9 whitespace-nowrap min-w-[120px]"
+                className="h-9 min-w-[120px] cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-5 text-xs font-medium whitespace-nowrap text-[#fafafa] shadow-none hover:border-[#0069d3] hover:bg-[#0069d3] dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                 disabled={isSaveDisabled}
               >
                 {isSubmitting ? (
                   <>
-                    <Loader2 className="size-3.5 mr-1.5 animate-spin" />
+                    <Loader2 className="mr-1.5 size-3.5 animate-spin" />
                     <span>{t("saving")}</span>
                   </>
                 ) : (
                   <>
-                    <BookmarkPlus className="size-3.5 mr-1.5 shrink-0" />
+                    <BookmarkPlus className="mr-1.5 size-3.5 shrink-0" />
                     <span className="whitespace-nowrap">{t("saveSearch")}</span>
                   </>
                 )}
@@ -650,9 +650,9 @@ export function SavedSearchesDialog({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex h-9 items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground hover:border-[#0069D3]/40 hover:bg-muted/70 transition-colors shadow-2xs cursor-pointer shrink-0 whitespace-nowrap min-w-fit"
+        className="inline-flex h-9 min-w-fit shrink-0 cursor-pointer items-center gap-2 rounded-none border border-[#090a0c]/15 bg-[#ffffff] px-4 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] whitespace-nowrap text-[#4b5563] transition-colors hover:border-[#0069d3] hover:text-[#0069d3] dark:border-white/15 dark:bg-[#121416] dark:text-[#9a9fa5] dark:hover:border-[#388efa] dark:hover:text-[#388efa]"
       >
-        <Bookmark className="size-3.5 text-[#0069D3] dark:text-blue-400 shrink-0" />
+        <Bookmark className="size-3.5 shrink-0 text-[#0069d3] dark:text-[#388efa]" />
         <span className="whitespace-nowrap">
           {tFindWork("searchPage.savedSearches", {
             count: savedSearches.length,
@@ -662,30 +662,30 @@ export function SavedSearchesDialog({
 
       {/* Main Saved Searches Dialog */}
       <Dialog open={isOpen} onOpenChange={setOpen}>
-        <DialogContent className="max-h-[min(40rem,calc(100dvh-2rem))] overflow-y-auto sm:max-w-xl rounded-2xl border border-border bg-card p-6 shadow-2xl font-sans">
+        <DialogContent className="max-h-[min(40rem,calc(100dvh-2rem))] overflow-y-auto rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-6 font-sans shadow-2xl sm:max-w-xl dark:border-white/12 dark:bg-[#121416]">
           <DialogHeader>
             <div className="flex items-center justify-between pr-6">
-              <DialogTitle className="text-base font-bold text-foreground">
+              <DialogTitle className="text-base font-medium tracking-[-0.02em] text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("dialogTitle")}
               </DialogTitle>
-              <span className="inline-flex items-center rounded-full bg-muted px-2.5 py-0.5 text-[11px] font-semibold text-muted-foreground">
+              <span className="inline-flex items-center rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-2.5 py-0.5 font-mono text-[10.5px] font-semibold tabular-nums text-[#686c72] dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
                 {t("limitIndicator", { count: savedSearches.length })}
               </span>
             </div>
-            <DialogDescription className="text-xs text-muted-foreground">
+            <DialogDescription className="text-xs text-[#686c72] dark:text-[#9a9fa5]">
               {t("dialogDescription")}
             </DialogDescription>
           </DialogHeader>
 
           {/* Saved Searches List */}
-          <div className="divide-y divide-border rounded-xl border border-border overflow-hidden my-2">
+          <div className="my-2 divide-y divide-[#090a0c]/10 overflow-hidden rounded-none border border-[#090a0c]/12 dark:divide-white/10 dark:border-white/10">
             {savedSearches.length === 0 ? (
-              <div className="px-4 py-10 text-center space-y-2">
-                <Bookmark className="size-8 text-muted-foreground/60 mx-auto" />
-                <p className="text-xs font-semibold text-foreground">
+              <div className="space-y-2 px-4 py-10 text-center">
+                <Bookmark className="mx-auto size-8 text-[#686c72]/60 dark:text-[#9a9fa5]/60" />
+                <p className="text-xs font-medium text-[#090a0c] dark:text-[#f0f2f5]">
                   {t("emptyTitle")}
                 </p>
-                <p className="text-xs text-muted-foreground max-w-sm mx-auto">
+                <p className="mx-auto max-w-sm text-xs text-[#686c72] dark:text-[#9a9fa5]">
                   {t("emptyList")}
                 </p>
               </div>
@@ -698,8 +698,8 @@ export function SavedSearchesDialog({
                 return (
                   <div
                     key={savedSearch.id}
-                    className={`flex items-center gap-3 px-4 py-3 hover:bg-muted/40 transition-colors ${
-                      isCurrent ? "bg-blue-50/50 dark:bg-blue-950/20" : ""
+                    className={`flex items-center gap-3 px-4 py-3 transition-colors hover:bg-[#f4f5f7] dark:hover:bg-[#1a1d21] ${
+                      isCurrent ? "bg-[#0069d3]/6 dark:bg-[#388efa]/10" : ""
                     }`}
                   >
                     <div
@@ -710,21 +710,21 @@ export function SavedSearchesDialog({
                       }}
                     >
                       <div className="flex items-center gap-2">
-                        <span className="block truncate text-xs sm:text-sm font-semibold text-foreground hover:text-[#0069D3] transition-colors">
+                        <span className="block truncate text-xs font-semibold text-[#090a0c] transition-colors hover:text-[#0069d3] sm:text-sm dark:text-[#f0f2f5] dark:hover:text-[#388efa]">
                           {savedSearch.name}
                         </span>
                         {isCurrent && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-300 px-2 py-0.2 text-[10px] font-semibold shrink-0">
+                          <span className="inline-flex shrink-0 items-center gap-1 rounded-none border border-[#0069d3]/30 bg-[#0069d3]/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-[#0069d3] dark:border-[#388efa]/35 dark:bg-[#388efa]/15 dark:text-[#388efa]">
                             <Check className="size-2.5" />
                             {t("currentActive")}
                           </span>
                         )}
                       </div>
-                      <span className="mt-0.5 block truncate text-[11px] text-muted-foreground">
+                      <span className="mt-0.5 block truncate text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
                         {searchSummary(savedSearch.searchParams)}
                       </span>
                       {savedSearch.createdAt && (
-                        <span className="text-[10px] text-muted-foreground/80 block mt-0.5">
+                        <span className="mt-0.5 block font-mono text-[10px] text-[#686c72]/80 dark:text-[#9a9fa5]/80">
                           {t("savedAt", {
                             date: formatDate(savedSearch.createdAt),
                           })}
@@ -732,13 +732,12 @@ export function SavedSearchesDialog({
                       )}
                     </div>
 
-                    {/* Actions: ONLY "Xem chi tiết" and "Xóa" */}
-                    <div className="flex items-center gap-1 shrink-0">
+                    <div className="flex shrink-0 items-center gap-1">
                       <Button
                         type="button"
                         variant="ghost"
                         size="sm"
-                        className="h-8 rounded-lg text-xs font-semibold text-[#0069D3] hover:bg-blue-50 dark:hover:bg-blue-950/60 px-2.5 cursor-pointer"
+                        className="h-8 cursor-pointer rounded-none px-2.5 font-mono text-[11px] uppercase tracking-[0.04em] text-[#0069d3] hover:bg-[#0069d3]/10 dark:text-[#388efa] dark:hover:bg-[#388efa]/15"
                         onClick={() => setViewingItem(savedSearch)}
                       >
                         {t("viewDetails")}
@@ -749,7 +748,7 @@ export function SavedSearchesDialog({
                           type="button"
                           variant="ghost"
                           size="icon"
-                          className="size-8 rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10"
+                          className="size-8 cursor-pointer rounded-none text-[#686c72] hover:bg-[#e7000b]/10 hover:text-[#e7000b] dark:text-[#9a9fa5] dark:hover:bg-[#ff6467]/15 dark:hover:text-[#ff6467]"
                           title={t("delete")}
                           aria-label={t("deleteAria", {
                             name: savedSearch.name,
@@ -767,11 +766,11 @@ export function SavedSearchesDialog({
           </div>
 
           {/* Dialog Footer Link */}
-          <div className="pt-2 text-center border-t border-border/60">
+          <div className="border-t border-[#090a0c]/10 pt-2 text-center dark:border-white/10">
             <Button
               asChild
               variant="ghost"
-              className="w-full rounded-full text-xs text-[#0069D3] dark:text-blue-400 hover:text-[#005bb8]"
+              className="w-full rounded-none font-mono text-xs uppercase tracking-[0.06em] text-[#0069d3] hover:bg-[#f4f5f7] dark:text-[#388efa] dark:hover:bg-[#1a1d21]"
               onClick={() => setOpen(false)}
             >
               <Link
@@ -804,12 +803,12 @@ export function SavedSearchesDialog({
           open
           onOpenChange={(nextOpen) => !nextOpen && setDeletingItem(null)}
         >
-          <DialogContent className="sm:max-w-sm rounded-2xl border border-border bg-card p-6 shadow-2xl font-sans">
+          <DialogContent className="rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-6 font-sans shadow-2xl sm:max-w-sm dark:border-white/12 dark:bg-[#121416]">
             <DialogHeader>
-              <DialogTitle className="text-base font-bold text-foreground">
+              <DialogTitle className="text-base font-medium tracking-[-0.02em] text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("deleteTitle")}
               </DialogTitle>
-              <DialogDescription className="text-xs text-muted-foreground">
+              <DialogDescription className="text-xs text-[#686c72] dark:text-[#9a9fa5]">
                 {t("deleteHint", { name: deletingItem.name })}
               </DialogDescription>
             </DialogHeader>
@@ -817,7 +816,7 @@ export function SavedSearchesDialog({
               <Button
                 variant="outline"
                 size="sm"
-                className="rounded-full text-xs"
+                className="h-9 cursor-pointer rounded-none border-[#090a0c]/15 text-xs shadow-none dark:border-white/15"
                 disabled={isSubmitting}
                 onClick={() => setDeletingItem(null)}
               >
@@ -826,13 +825,13 @@ export function SavedSearchesDialog({
               <Button
                 variant="destructive"
                 size="sm"
-                className="rounded-full text-xs font-semibold"
+                className="h-9 cursor-pointer rounded-none bg-[#e7000b] text-xs font-medium text-white shadow-none hover:bg-[#c80009]"
                 disabled={isSubmitting}
                 onClick={handleDelete}
               >
                 {isSubmitting ? (
                   <>
-                    <Loader2 className="size-3.5 mr-1.5 animate-spin" />
+                    <Loader2 className="mr-1.5 size-3.5 animate-spin" />
                     {t("deleting")}
                   </>
                 ) : (

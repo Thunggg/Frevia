@@ -182,19 +182,19 @@ export function EditContractSheet({
       <SheetContent
         side="right"
         closeLabel={tCommon("close")}
-        className="w-full sm:max-w-lg md:max-w-xl overflow-y-auto p-6 flex flex-col justify-between font-sans border-l border-border bg-background shadow-2xl z-50"
+        className="z-50 flex w-full flex-col justify-between overflow-y-auto border-l border-[#090a0c]/15 bg-[#ffffff] p-6 font-sans text-[#090a0c] dark:border-white/12 dark:bg-[#121416] dark:text-[#f0f2f5] sm:max-w-lg md:max-w-xl"
       >
         <div>
-          <SheetHeader className="p-0 pb-4 border-b border-border/60">
-            <div className="flex items-center gap-2 text-[#0069D3]">
-              <div className="flex size-9 items-center justify-center rounded-xl bg-[#0069D3]/10">
+          <SheetHeader className="border-b border-[#090a0c]/12 p-0 pb-4 dark:border-white/10">
+            <div className="flex items-center gap-2 text-[#0069D3] dark:text-[#388efa]">
+              <div className="flex size-9 items-center justify-center rounded-none bg-[#0069D3]/10 dark:bg-[#388efa]/10">
                 <FileText className="size-5" />
               </div>
-              <SheetTitle className="text-lg font-bold text-foreground">
+              <SheetTitle className="text-lg font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("title")}
               </SheetTitle>
             </div>
-            <SheetDescription className="mt-1 text-xs text-muted-foreground">
+            <SheetDescription className="mt-1 text-xs text-[#686c72] dark:text-[#9a9fa5]">
               {t("description")}
             </SheetDescription>
           </SheetHeader>
@@ -203,12 +203,12 @@ export function EditContractSheet({
             {/* Total Budget */}
             <div>
               <div className="flex items-center justify-between">
-                <label className="text-xs font-semibold text-foreground">
+                <label className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
                   {t("totalBudget")}{" "}
                   <span className="text-red-500">*</span>
                 </label>
                 {minAllowedAmount > 0 && (
-                  <span className="text-[11px] text-muted-foreground">
+                  <span className="font-mono text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
                     {t("minRequired", {
                       amount: format.number(minAllowedAmount),
                     })}
@@ -216,7 +216,7 @@ export function EditContractSheet({
                 )}
               </div>
               <div className="relative mt-1.5">
-                <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                <DollarSign className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[#686c72] dark:text-[#9a9fa5]" />
                 <input
                   type="text"
                   inputMode="decimal"
@@ -236,12 +236,12 @@ export function EditContractSheet({
                     setTotalAmount(val);
                   }}
                   placeholder={t("amountPlaceholder")}
-                  className="w-full rounded-xl border border-border bg-background py-2 pl-9 pr-3 text-sm text-foreground focus:border-[#0069D3] focus:outline-none focus:ring-1 focus:ring-[#0069D3] disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="w-full rounded-none border border-[#090a0c]/15 bg-[#ffffff] py-2 pr-3 pl-9 font-mono text-sm text-[#090a0c] focus:border-[#0069D3] focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:focus:border-[#388efa]"
                 />
               </div>
               {(Boolean(contract.holdPaymentIntentId) ||
                 contract.status !== "AWAITING_PAYMENT") && (
-                <p className="mt-1 text-[11px] text-amber-600">
+                <p className="mt-1 text-[11px] text-amber-600 dark:text-amber-400">
                   {tExtra("budgetLockedHint")}
                 </p>
               )}
@@ -249,7 +249,7 @@ export function EditContractSheet({
 
             {/* Expiration Date */}
             <div>
-              <label className="text-xs font-semibold text-foreground">
+              <label className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
                 {tExtra("endDateLabel")} <span className="text-red-500">*</span>
               </label>
               <input
@@ -258,10 +258,10 @@ export function EditContractSheet({
                 min={minExpiresDateStr}
                 value={expiresAt}
                 onChange={(e) => setExpiresAt(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-border bg-background px-3 py-2 text-sm text-foreground focus:border-[#0069D3] focus:outline-none focus:ring-1 focus:ring-[#0069D3]"
+                className="mt-1.5 w-full rounded-none border border-[#090a0c]/15 bg-[#ffffff] px-3 py-2 font-mono text-sm text-[#090a0c] focus:border-[#0069D3] focus:outline-none dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:focus:border-[#388efa]"
               />
               {maxMilestoneDateStr && (
-                <p className="mt-1 text-[11px] text-muted-foreground">
+                <p className="mt-1 text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
                   {tExtra("endDateMinHint", { date: maxMilestoneDateStr })}
                 </p>
               )}
@@ -269,7 +269,7 @@ export function EditContractSheet({
 
             {/* Terms of Engagement */}
             <div>
-              <label className="text-xs font-semibold text-foreground">
+              <label className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("termsLabel")}
               </label>
               <textarea
@@ -277,19 +277,19 @@ export function EditContractSheet({
                 value={terms}
                 onChange={(e) => setTerms(e.target.value)}
                 placeholder={t("termsPlaceholder")}
-                className="mt-1.5 w-full rounded-xl border border-border bg-background p-3 text-xs text-foreground placeholder:text-muted-foreground/60 focus:border-[#0069D3] focus:outline-none focus:ring-1 focus:ring-[#0069D3] resize-none leading-relaxed"
+                className="mt-1.5 w-full resize-none rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-3 text-xs leading-relaxed text-[#090a0c] placeholder:text-[#686c72]/60 focus:border-[#0069D3] focus:outline-none dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:placeholder:text-[#9a9fa5]/60 dark:focus:border-[#388efa]"
               />
             </div>
           </form>
         </div>
 
-        <SheetFooter className="mt-8 pt-4 border-t border-border flex items-center justify-end gap-2">
+        <SheetFooter className="mt-8 flex items-center justify-end gap-2 border-t border-[#090a0c]/12 pt-4 dark:border-white/10">
           <Button
             type="button"
             variant="outline"
             disabled={isSubmitting}
             onClick={() => onOpenChange(false)}
-            className="rounded-full text-xs"
+            className="cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
           >
             {tCommon("cancel")}
           </Button>
@@ -297,7 +297,7 @@ export function EditContractSheet({
             type="submit"
             form="edit-contract-form"
             disabled={isSubmitting}
-            className="rounded-full bg-[#0069D3] hover:bg-[#0058b3] text-white text-xs font-semibold"
+            className="cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
           >
             {isSubmitting ? (
               <Loader2 className="mr-1.5 size-3.5 animate-spin" />

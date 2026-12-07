@@ -200,26 +200,28 @@ export function PostDetailView({
                       <Button
                         variant="ghost"
                         size="xs"
-                        className="gap-1 text-muted-foreground hover:text-red-500"
+                        className="cursor-pointer gap-1 rounded-none font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--lp-fg-muted)] hover:text-red-500"
                       >
                         <Trash2 className="size-3.5" />
                         {t("delete")}
                       </Button>
                     </AlertDialogTrigger>
-                    <AlertDialogContent>
+                    <AlertDialogContent className="rounded-none border border-[#090a0c]/15 bg-[#ffffff] text-[#090a0c] dark:border-white/12 dark:bg-[#121416] dark:text-[#f0f2f5]">
                       <AlertDialogHeader>
                         <AlertDialogTitle>
                           {t("deletePostTitle")}
                         </AlertDialogTitle>
-                        <AlertDialogDescription>
+                        <AlertDialogDescription className="text-[#4b5563] dark:text-[#c7ccd2]">
                           {t("deletePostDescription")}
                         </AlertDialogDescription>
                       </AlertDialogHeader>
                       <AlertDialogFooter>
-                        <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
+                        <AlertDialogCancel className="rounded-none border-[#090a0c]/15 font-mono text-xs uppercase tracking-[0.06em] dark:border-white/12">
+                          {t("cancel")}
+                        </AlertDialogCancel>
                         <AlertDialogAction
                           onClick={handleDeletePost}
-                          className="bg-destructive text-white hover:bg-destructive/90"
+                          className="rounded-none bg-red-600 font-mono text-xs uppercase tracking-[0.06em] text-white hover:bg-red-700"
                         >
                           {t("delete")}
                         </AlertDialogAction>
@@ -244,18 +246,18 @@ export function PostDetailView({
               </AvatarFallback>
             </Avatar>
             <div>
-              <p className="text-sm font-medium text-foreground/80">
+              <p className="text-sm font-medium text-[var(--lp-fg)]">
                 {post.user?.profile?.displayName ??
                   t("userFallback", { id: post.userId })}
               </p>
-              <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-muted-foreground/50">
+              <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--lp-fg-muted)]">
                 <span className="inline-flex items-center gap-1">
-                  <Calendar className="size-3 text-[#0069D3]/60" />
+                  <Calendar className="size-3 text-[var(--lp-accent)]" />
                   {formatPostDate(post.createdAt)}
                 </span>
                 {wasEdited ? (
                   <>
-                    <span className="text-foreground/20">·</span>
+                    <span className="text-[var(--lp-fg-dim)]">/</span>
                     <span>
                       {t("editedAt", {
                         date: formatPostDate(post.updatedAt),
@@ -268,11 +270,11 @@ export function PostDetailView({
           </div>
 
           <div
-            className="post-content mt-8 max-w-prose text-[15px] leading-8 text-foreground/90 [&_a]:text-[#0069D3] [&_a]:underline-offset-2 hover:[&_a]:underline [&_h1]:mb-3 [&_h1]:text-xl [&_h1]:font-semibold [&_h1]:text-foreground [&_h2]:mb-3 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-foreground [&_h3]:mb-2 [&_h3]:font-semibold [&_h3]:text-foreground [&_li]:my-1 [&_ol]:my-4 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:mb-4 [&_p:last-child]:mb-0 [&_ul]:my-4 [&_ul]:list-disc [&_ul]:pl-5"
+            className="post-content mt-8 max-w-prose text-[15px] leading-8 text-[var(--lp-fg-sub)] [&_a]:text-[var(--lp-accent)] [&_a]:underline-offset-2 hover:[&_a]:underline [&_h1]:mb-3 [&_h1]:text-xl [&_h1]:font-semibold [&_h1]:text-[var(--lp-fg)] [&_h2]:mb-3 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-[var(--lp-fg)] [&_h3]:mb-2 [&_h3]:font-semibold [&_h3]:text-[var(--lp-fg)] [&_li]:my-1 [&_ol]:my-4 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:mb-4 [&_p:last-child]:mb-0 [&_ul]:my-4 [&_ul]:list-disc [&_ul]:pl-5"
             dangerouslySetInnerHTML={{ __html: displayContent }}
           />
 
-          <div className="mt-8 flex flex-wrap items-center gap-1 border-y border-border/40 py-3">
+          <div className="mt-8 flex flex-wrap items-center gap-2 border-y border-[var(--lp-ring)] py-3">
             {canLikePost ? (
               <Button
                 variant="ghost"
@@ -280,8 +282,8 @@ export function PostDetailView({
                 onClick={handleToggleLike}
                 className={
                   liked
-                    ? "gap-1.5 px-3 text-red-500 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/20"
-                    : "gap-1.5 px-3 text-muted-foreground/60 hover:bg-[#0069D3]/5 hover:text-[#0069D3] dark:hover:bg-blue-500/10"
+                    ? "cursor-pointer gap-1.5 rounded-none px-3 text-red-500 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/20"
+                    : "cursor-pointer gap-1.5 rounded-none px-3 text-[var(--lp-fg-muted)] hover:bg-[var(--lp-accent-glow)] hover:text-[var(--lp-accent)]"
                 }
               >
                 <motion.span
@@ -293,15 +295,15 @@ export function PostDetailView({
                 >
                   <ForumLikeHeart liked={liked} className="size-5" />
                 </motion.span>
-                <span className="text-sm font-medium tabular-nums">
+                <span className="font-mono text-xs font-medium tabular-nums">
                   {likeCount}
                 </span>
               </Button>
             ) : null}
 
-            <div className="flex items-center gap-1.5 px-3 py-1.5 text-sm text-muted-foreground">
-              <MessageSquare className="size-5" />
-              <span className="font-medium tabular-nums">{commentTotal}</span>
+            <div className="flex items-center gap-1.5 px-3 py-1.5 text-sm text-[var(--lp-fg-muted)]">
+              <MessageSquare className="size-4" />
+              <span className="font-mono text-xs font-medium tabular-nums">{commentTotal}</span>
             </div>
 
             {!isAuthor && currentUserId && canReportPost ? (
@@ -318,7 +320,7 @@ export function PostDetailView({
           </div>
         </article>
 
-          <aside className="w-full shrink-0 lg:w-72 lg:pt-10">
+          <aside className="w-full shrink-0 border-t border-[var(--lp-ring)] pt-8 lg:w-72 lg:border-t-0 lg:pt-10">
             <div className="lg:sticky lg:top-20">
               <RelatedPostsSidebar
                 categoryId={resolvedCategoryId}

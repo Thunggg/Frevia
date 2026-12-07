@@ -6,20 +6,18 @@ import { useLocale, useTranslations } from "next-intl";
 import {
   Eye,
   History,
-  Percent,
   RefreshCw,
   Search,
-  ShieldCheck,
-  Wallet,
 } from "lucide-react";
-import { Button } from "@repo/ui/components/shadcn/button";
 import { Skeleton } from "@repo/ui/components/shadcn/skeleton";
+import { EditorialPagination } from "@/components/editorial-pagination";
 import { useActionPermission } from "@/hooks/use-action-permission";
 import { paymentApiRequest } from "@/apiRequests/payment";
 import type {
   GetTransactionListQueryType,
   TransactionType,
 } from "@shared/types";
+import { PaymentAnalyticsCharts } from "./payment-analytics-charts";
 import { PaymentDetailSheet } from "./payment-detail-sheet";
 import { PaymentMethodCard } from "./payment-method-card";
 import { TransactionTableSkeletonRows } from "./payments-skeleton";
@@ -138,176 +136,42 @@ export function BillingPaymentsView({ mode }: BillingPaymentsViewProps) {
     .filter((t) => t.type === "REFUND" && t.status === "SUCCEEDED")
     .reduce((sum, t) => sum + Number(t.amount), 0);
 
-  const clientReleasePercent =
-    totalEscrowDeposited > 0
-      ? Math.min(100, Math.round((totalPayouts / totalEscrowDeposited) * 100))
-      : 0;
-  const clientFeeRatioPercent =
-    totalEscrowDeposited > 0
-      ? Math.min(
-        100,
-        Math.max(
-          totalPlatformFees > 0 ? 8 : 0,
-          Math.round((totalPlatformFees / totalEscrowDeposited) * 100),
-        ),
-      )
-      : 0;
-
-  const grossEarnings = totalPayouts + totalPlatformFees;
-  const freelancerNetPercent =
-    grossEarnings > 0
-      ? Math.min(100, Math.round((totalPayouts / grossEarnings) * 100))
-      : 0;
-  const freelancerFeePercent =
-    grossEarnings > 0
-      ? Math.min(
-        100,
-        Math.max(
-          totalPlatformFees > 0 ? 5 : 0,
-          Math.round((totalPlatformFees / grossEarnings) * 100),
-        ),
-      )
-      : 0;
-
   return (
-    <div className="space-y-5">
-      {/* Top Row: Virtual Payment Card / Connect Stripe + Usage Summary */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        <div className="lg:col-span-5">
-          {isClient ? (
+    <div className="space-y-5 font-sans">
+      {/* Top & Analytics Section: Card + KPI Grid + Visual Cashflow & Breakdown Charts */}
+      <PaymentAnalyticsCharts
+        mode={mode}
+        cardSlot={
+          isClient ? (
             <PaymentMethodCard />
           ) : (
             <StripeConnectCard returnPath={returnPath} />
-          )}
-        </div>
-
-        {/* Overview / Usage Card */}
-        <div className="lg:col-span-7">
-          <div className="h-full flex flex-col justify-between gap-4 rounded-sm border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-            <h3 className="text-[15px] font-medium tracking-tight text-foreground">
-              {isClient
-                ? t("billing.clientUsageTitle")
-                : t("billing.freelancerUsageTitle")}
-            </h3>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 flex-1">
-              <div className="flex flex-col justify-between rounded-xl border border-zinc-200/70 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/30 p-4 gap-4">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-zinc-200/70 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-muted-foreground">
-                    {isClient ? (
-                      <ShieldCheck className="size-4" />
-                    ) : (
-                      <Wallet className="size-4" />
-                    )}
-                  </div>
-                  <span className="text-[13px] text-foreground">
-                    {isClient
-                      ? t("billing.escrowReleased")
-                      : t("billing.netPayouts")}
-                  </span>
-                </div>
-
-                <div className="space-y-2">
-                  {isSummaryLoading ? (
-                    <>
-                      <div className="flex items-baseline justify-between gap-2">
-                        <Skeleton className="h-3.5 w-24" />
-                        <Skeleton className="h-3.5 w-24" />
-                      </div>
-                      <Skeleton className="h-1.5 w-full rounded-full" />
-                    </>
-                  ) : (
-                    <>
-                      <div className="flex items-baseline justify-between text-xs gap-2">
-                        <span className="text-muted-foreground">
-                          {isClient
-                            ? t("billing.releasedOfFunded")
-                            : t("billing.percentReleased")}
-                        </span>
-                        <span className="tabular-nums text-foreground font-medium">
-                          {isClient
-                            ? `${formatCurrency(totalPayouts)} / ${formatCurrency(totalEscrowDeposited)}`
-                            : `${formatCurrency(totalPayouts)} / ${formatCurrency(grossEarnings)}`}
-                        </span>
-                      </div>
-
-                      <div className="h-1.5 w-full rounded-full bg-zinc-200/80 dark:bg-zinc-800 overflow-hidden">
-                        <div
-                          className="h-full rounded-full bg-zinc-900 dark:bg-zinc-200 transition-all duration-300"
-                          style={{
-                            width: `${isClient ? clientReleasePercent : freelancerNetPercent}%`,
-                          }}
-                        />
-                      </div>
-                    </>
-                  )}
-                </div>
-              </div>
-
-              <div className="flex flex-col justify-between rounded-xl border border-zinc-200/70 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/30 p-4 gap-4">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-zinc-200/70 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-muted-foreground">
-                    <Percent className="size-4" />
-                  </div>
-                  <span className="text-[13px] text-foreground">
-                    {isClient
-                      ? t("billing.clientFeesAndRefunds")
-                      : t("billing.freelancerPlatformFees")}
-                  </span>
-                </div>
-
-                <div className="space-y-2">
-                  {isSummaryLoading ? (
-                    <>
-                      <div className="flex items-baseline justify-between gap-2">
-                        <Skeleton className="h-3.5 w-28" />
-                        <Skeleton className="h-3.5 w-16" />
-                      </div>
-                      <Skeleton className="h-1.5 w-full rounded-full" />
-                    </>
-                  ) : (
-                    <>
-                      <div className="flex items-baseline justify-between text-xs gap-2">
-                        <span className="text-muted-foreground">
-                          {isClient
-                            ? t("billing.refundedAmount", {
-                                amount: formatCurrency(totalRefunded),
-                              })
-                            : t("billing.deductedOnRelease")}
-                        </span>
-                        <span className="tabular-nums text-foreground font-medium">
-                          {formatCurrency(totalPlatformFees)}
-                        </span>
-                      </div>
-
-                      <div className="h-1.5 w-full rounded-full bg-zinc-200/80 dark:border-zinc-800 dark:bg-zinc-800 overflow-hidden">
-                        <div
-                          className="h-full rounded-full bg-zinc-900 dark:bg-zinc-200 transition-all duration-300"
-                          style={{
-                            width: `${isClient ? clientFeeRatioPercent : freelancerFeePercent}%`,
-                          }}
-                        />
-                      </div>
-                    </>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+          )
+        }
+        transactions={summaryRows}
+        isLoading={isSummaryLoading}
+        totalEscrowDeposited={totalEscrowDeposited}
+        totalPayouts={totalPayouts}
+        totalPlatformFees={totalPlatformFees}
+        totalRefunded={totalRefunded}
+        selectedType={selectedType}
+        onSelectTypeFilter={(nextType) => {
+          setSelectedType(nextType);
+          setPage(1);
+        }}
+      />
 
       {/* Bottom Section: Invoice & Payment History Table */}
       {canGetTransactions && (
-        <div className="rounded-sm border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-5 sm:p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="space-y-4 rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 dark:border-white/10 dark:bg-[#121416] sm:p-6">
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div className="flex items-center gap-2">
-              <h2 className="text-[15px] font-medium tracking-tight text-foreground">
+              <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
                 {isClient
                   ? t("billing.clientHistoryTitle")
                   : t("billing.freelancerHistoryTitle")}
               </h2>
-              <span className="rounded-full bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 text-[11px] text-muted-foreground tabular-nums">
+              <span className="rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-2 py-0.5 font-mono text-[11px] tabular-nums text-[#686c72] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
                 {totalItems}
               </span>
             </div>
@@ -320,7 +184,7 @@ export function BillingPaymentsView({ mode }: BillingPaymentsViewProps) {
                   setSelectedType(e.target.value);
                   setPage(1);
                 }}
-                className="h-8 rounded-lg border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-2.5 text-xs text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-400 cursor-pointer"
+                className="h-8 cursor-pointer rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-2.5 font-mono text-xs text-[#090a0c] focus-visible:border-[#0069d3] focus-visible:outline-none dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#f0f2f5]"
               >
                 <option value="ALL">{t("billing.allTypes")}</option>
                 <option value="ESCROW_DEPOSIT">
@@ -340,7 +204,7 @@ export function BillingPaymentsView({ mode }: BillingPaymentsViewProps) {
                   setSelectedStatus(e.target.value);
                   setPage(1);
                 }}
-                className="h-8 rounded-lg border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-2.5 text-xs text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-400 cursor-pointer"
+                className="h-8 cursor-pointer rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-2.5 font-mono text-xs text-[#090a0c] focus-visible:border-[#0069d3] focus-visible:outline-none dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#f0f2f5]"
               >
                 <option value="ALL">{t("billing.allStatus")}</option>
                 <option value="SUCCEEDED">{t("statuses.PAID")}</option>
@@ -349,7 +213,7 @@ export function BillingPaymentsView({ mode }: BillingPaymentsViewProps) {
               </select>
 
               <div className="relative">
-                <Search className="absolute left-2.5 top-2 size-3.5 text-muted-foreground" />
+                <Search className="absolute top-2 left-2.5 size-3.5 text-[#686c72] dark:text-[#9a9fa5]" />
                 <input
                   type="text"
                   placeholder={t("billing.contractFilterPlaceholder")}
@@ -358,7 +222,7 @@ export function BillingPaymentsView({ mode }: BillingPaymentsViewProps) {
                     setContractIdFilter(e.target.value);
                     setPage(1);
                   }}
-                  className="h-8 w-24 rounded-lg border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 pl-7 pr-2.5 text-xs text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-400"
+                  className="h-8 w-24 rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] pr-2.5 pl-7 font-mono text-xs text-[#090a0c] placeholder:text-[#686c72] focus-visible:border-[#0069d3] focus-visible:outline-none dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:placeholder:text-[#9a9fa5]"
                 />
               </div>
 
@@ -367,7 +231,7 @@ export function BillingPaymentsView({ mode }: BillingPaymentsViewProps) {
                 onClick={() => void refetch()}
                 disabled={showTableSkeleton}
                 aria-label={t("billing.refreshHistoryAria")}
-                className="inline-flex size-8 items-center justify-center rounded-lg border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-muted-foreground hover:text-foreground hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                className="inline-flex size-8 cursor-pointer items-center justify-center rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] text-[#686c72] transition-colors hover:border-[#0069d3] hover:text-[#090a0c] dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#9a9fa5] dark:hover:border-[#388efa] dark:hover:text-[#f0f2f5]"
               >
                 <RefreshCw
                   className={`size-3.5 ${showTableSkeleton ? "animate-spin" : ""}`}
@@ -376,44 +240,131 @@ export function BillingPaymentsView({ mode }: BillingPaymentsViewProps) {
             </div>
           </div>
 
-          <div className="overflow-x-auto">
+          {/* Mobile Card View (< md) */}
+          <div className="divide-y divide-[#090a0c]/10 md:hidden dark:divide-white/10">
+            {showTableSkeleton ? (
+              Array.from({ length: 4 }).map((_, idx) => (
+                <div key={idx} className="space-y-2.5 py-4">
+                  <div className="flex items-center justify-between">
+                    <Skeleton className="h-4 w-20 rounded-none" />
+                    <Skeleton className="h-5 w-16 rounded-none" />
+                  </div>
+                  <Skeleton className="h-4 w-40 rounded-none" />
+                  <div className="flex items-center justify-between pt-1">
+                    <Skeleton className="h-3.5 w-24 rounded-none" />
+                    <Skeleton className="h-4 w-20 rounded-none" />
+                  </div>
+                </div>
+              ))
+            ) : transactions.length === 0 ? (
+              <div className="py-12 text-center">
+                <div className="mx-auto flex max-w-xs flex-col items-center justify-center space-y-1.5">
+                  <div className="mb-1 flex size-9 items-center justify-center rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] text-[#686c72] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
+                    <History className="size-4" />
+                  </div>
+                  <p className="text-sm font-medium text-[#090a0c] dark:text-[#f0f2f5]">
+                    {t("billing.emptyTitle")}
+                  </p>
+                  <p className="text-xs leading-relaxed text-[#686c72] dark:text-[#9a9fa5]">
+                    {selectedType !== "ALL" ||
+                    selectedStatus !== "ALL" ||
+                    contractIdFilter
+                      ? t("billing.emptyFiltered")
+                      : isClient
+                        ? t("billing.emptyClient")
+                        : t("billing.emptyFreelancer")}
+                  </p>
+                </div>
+              </div>
+            ) : (
+              transactions.map((tx) => {
+                const txCode = `TX-${String(tx.id).padStart(4, "0")}`;
+                return (
+                  <button
+                    key={tx.id}
+                    type="button"
+                    onClick={() => setSelectedTransaction(tx)}
+                    className="flex w-full cursor-pointer flex-col gap-2 py-4 text-left transition-colors hover:bg-[#f4f5f7]/60 dark:hover:bg-[#1a1d21]/60"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-xs tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
+                        {txCode}
+                      </span>
+                      <TransactionStatusPill
+                        status={tx.status}
+                        type={tx.type}
+                      />
+                    </div>
+                    <p className="text-sm font-medium text-[#090a0c] dark:text-[#f0f2f5]">
+                      {getTransactionTypeLabel(tx.type)}
+                    </p>
+                    {tx.contractId && (
+                      <p className="truncate font-mono text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
+                        {t("detail.contractNumber", { id: tx.contractId })}
+                        {tx.contract?.job?.title
+                          ? ` · ${tx.contract.job.title}`
+                          : ""}
+                      </p>
+                    )}
+                    <div className="flex items-center justify-between pt-1">
+                      <span className="font-mono text-xs tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
+                        {formatShortDate(tx.createdAt, locale)}
+                      </span>
+                      <div className="flex items-center gap-3">
+                        <span className="font-mono text-sm font-semibold tabular-nums text-[#090a0c] dark:text-[#f0f2f5]">
+                          {formatCurrency(tx.amount, tx.currency)}
+                        </span>
+                        <span className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.04em] text-[#0069d3] dark:text-[#388efa]">
+                          <Eye className="size-3.5" />
+                          {t("billing.view")}
+                        </span>
+                      </div>
+                    </div>
+                  </button>
+                );
+              })
+            )}
+          </div>
+
+          {/* Desktop Table View (>= md) */}
+          <div className="hidden overflow-x-auto md:block">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-zinc-200/80 dark:border-zinc-800 text-muted-foreground">
-                  <th className="px-3 py-2.5 font-normal">
+                <tr className="border-b border-[#090a0c]/12 bg-[#f4f5f7] font-mono text-[11px] uppercase tracking-[0.06em] text-[#686c72] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
+                  <th className="px-3 py-2.5 font-medium">
                     {t("billing.colTransaction")}
                   </th>
-                  <th className="px-3 py-2.5 font-normal">
+                  <th className="px-3 py-2.5 font-medium">
                     {t("billing.colDescription")}
                   </th>
-                  <th className="px-3 py-2.5 font-normal">
+                  <th className="px-3 py-2.5 font-medium">
                     {t("billing.colDate")}
                   </th>
-                  <th className="px-3 py-2.5 font-normal">
+                  <th className="px-3 py-2.5 font-medium">
                     {t("billing.colAmount")}
                   </th>
-                  <th className="px-3 py-2.5 font-normal">
+                  <th className="px-3 py-2.5 font-medium">
                     {t("billing.colStatus")}
                   </th>
-                  <th className="px-3 py-2.5 text-right font-normal">
+                  <th className="px-3 py-2.5 text-right font-medium">
                     {t("billing.colDetail")}
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/80">
+              <tbody className="divide-y divide-[#090a0c]/10 dark:divide-white/10">
                 {showTableSkeleton ? (
                   <TransactionTableSkeletonRows rows={5} />
                 ) : transactions.length === 0 ? (
                   <tr>
                     <td colSpan={6} className="py-14 text-center">
-                      <div className="flex flex-col items-center justify-center max-w-xs mx-auto space-y-1.5">
-                        <div className="flex size-9 items-center justify-center rounded-xl bg-zinc-100 dark:bg-zinc-800 text-muted-foreground mb-1">
+                      <div className="mx-auto flex max-w-xs flex-col items-center justify-center space-y-1.5">
+                        <div className="mb-1 flex size-9 items-center justify-center rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] text-[#686c72] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
                           <History className="size-4" />
                         </div>
-                        <p className="text-sm text-foreground">
+                        <p className="text-sm font-medium text-[#090a0c] dark:text-[#f0f2f5]">
                           {t("billing.emptyTitle")}
                         </p>
-                        <p className="text-xs text-muted-foreground leading-relaxed">
+                        <p className="text-xs leading-relaxed text-[#686c72] dark:text-[#9a9fa5]">
                           {selectedType !== "ALL" ||
                             selectedStatus !== "ALL" ||
                             contractIdFilter
@@ -433,17 +384,17 @@ export function BillingPaymentsView({ mode }: BillingPaymentsViewProps) {
                       <tr
                         key={tx.id}
                         onClick={() => setSelectedTransaction(tx)}
-                        className="hover:bg-zinc-50/70 dark:hover:bg-zinc-900/40 transition-colors cursor-pointer"
+                        className="cursor-pointer transition-colors hover:bg-[#f4f5f7]/60 dark:hover:bg-[#1a1d21]/60"
                       >
-                        <td className="px-3 py-3.5 whitespace-nowrap font-mono text-muted-foreground tabular-nums">
+                        <td className="px-3 py-3.5 font-mono whitespace-nowrap tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
                           {txCode}
                         </td>
                         <td className="px-3 py-3.5">
-                          <p className="text-foreground">
+                          <p className="font-medium text-[#090a0c] dark:text-[#f0f2f5]">
                             {getTransactionTypeLabel(tx.type)}
                           </p>
                           {tx.contractId && (
-                            <p className="text-[11px] text-muted-foreground truncate max-w-[260px] mt-0.5">
+                            <p className="mt-0.5 max-w-[260px] truncate font-mono text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
                               {t("detail.contractNumber", {
                                 id: tx.contractId,
                               })}
@@ -453,10 +404,10 @@ export function BillingPaymentsView({ mode }: BillingPaymentsViewProps) {
                             </p>
                           )}
                         </td>
-                        <td className="px-3 py-3.5 whitespace-nowrap text-muted-foreground">
+                        <td className="px-3 py-3.5 font-mono whitespace-nowrap tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
                           {formatShortDate(tx.createdAt, locale)}
                         </td>
-                        <td className="px-3 py-3.5 whitespace-nowrap font-medium tabular-nums text-foreground">
+                        <td className="px-3 py-3.5 font-mono font-semibold whitespace-nowrap tabular-nums text-[#090a0c] dark:text-[#f0f2f5]">
                           {formatCurrency(tx.amount, tx.currency)}
                         </td>
                         <td className="px-3 py-3.5 whitespace-nowrap">
@@ -465,7 +416,7 @@ export function BillingPaymentsView({ mode }: BillingPaymentsViewProps) {
                             type={tx.type}
                           />
                         </td>
-                        <td className="px-3 py-3.5 whitespace-nowrap text-right">
+                        <td className="px-3 py-3.5 text-right whitespace-nowrap">
                           <button
                             type="button"
                             onClick={(e) => {
@@ -475,7 +426,7 @@ export function BillingPaymentsView({ mode }: BillingPaymentsViewProps) {
                             aria-label={t("billing.viewDetailAria", {
                               code: txCode,
                             })}
-                            className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-muted-foreground hover:text-foreground hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                            className="inline-flex cursor-pointer items-center gap-1 rounded-none border border-transparent px-2 py-1 font-mono text-[11px] uppercase tracking-[0.04em] text-[#686c72] transition-colors hover:border-[#090a0c]/15 hover:bg-[#f4f5f7] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:border-white/12 dark:hover:bg-[#1a1d21] dark:hover:text-[#f0f2f5]"
                           >
                             <Eye className="size-3.5" />
                             <span>{t("billing.view")}</span>
@@ -489,35 +440,15 @@ export function BillingPaymentsView({ mode }: BillingPaymentsViewProps) {
             </table>
           </div>
 
-          {totalPages > 1 && (
-            <div className="flex items-center justify-between pt-3 border-t border-zinc-100 dark:border-zinc-800/80 text-xs">
-              <span className="text-muted-foreground">
-                {t("billing.pageOf", { page, totalPages })}
-              </span>
-              <div className="flex items-center gap-2">
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  disabled={page <= 1 || showTableSkeleton}
-                  onClick={() => setPage((p) => Math.max(1, p - 1))}
-                  className="h-7 rounded-lg px-2.5 text-xs cursor-pointer"
-                >
-                  {t("billing.previous")}
-                </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  disabled={page >= totalPages || showTableSkeleton}
-                  onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                  className="h-7 rounded-lg px-2.5 text-xs cursor-pointer"
-                >
-                  {t("billing.next")}
-                </Button>
-              </div>
-            </div>
-          )}
+          <EditorialPagination
+            currentPage={page}
+            totalPages={totalPages}
+            totalResults={totalItems}
+            pageSize={10}
+            onPageChange={setPage}
+            isLoading={showTableSkeleton}
+            className="mt-4 pt-4"
+          />
         </div>
       )}
 

@@ -150,10 +150,10 @@ export function CreatePostDialog({
           {t("newPost")}
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="max-h-[90vh] overflow-y-auto rounded-none border border-[#090a0c]/15 bg-[#ffffff] text-[#090a0c] dark:border-white/12 dark:bg-[#121416] dark:text-[#f0f2f5] sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle>{t("createTitle", { category: categoryName })}</DialogTitle>
-          <DialogDescription>
+          <DialogDescription className="text-[#4b5563] dark:text-[#c7ccd2]">
             {t("createDescription")}
           </DialogDescription>
         </DialogHeader>
@@ -163,7 +163,9 @@ export function CreatePostDialog({
         >
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="post-title">{t("fieldTitle")}</Label>
+              <Label htmlFor="post-title" className="font-mono text-xs uppercase tracking-[0.06em]">
+                {t("fieldTitle")}
+              </Label>
               <Input
                 id="post-title"
                 placeholder={t("titlePlaceholder")}
@@ -173,10 +175,13 @@ export function CreatePostDialog({
                   if (moderationError) setModerationError(null);
                 }}
                 disabled={isSubmitting}
+                className="rounded-none border-[#090a0c]/15 bg-[#ffffff] dark:border-white/12 dark:bg-[#1a1d21]"
               />
             </div>
             <div className="space-y-2">
-              <Label>{t("fieldContent")}</Label>
+              <Label className="font-mono text-xs uppercase tracking-[0.06em]">
+                {t("fieldContent")}
+              </Label>
               <RichTextEditor
                 value={content}
                 onChange={(val) => {
@@ -201,11 +206,12 @@ export function CreatePostDialog({
             variant="outline"
             onClick={() => setOpen(false)}
             disabled={isSubmitting}
+            className="cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-xs uppercase tracking-[0.06em] dark:border-white/12"
           >
             {t("cancel")}
           </Button>
           <Button
-            className="bg-[#0069D3] text-white hover:bg-blue-600 dark:bg-[#0069D3] dark:text-white dark:hover:bg-blue-500"
+            className="cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-xs uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
             onClick={handleSubmit}
             disabled={!title.trim() || !content.trim() || isSubmitting}
           >

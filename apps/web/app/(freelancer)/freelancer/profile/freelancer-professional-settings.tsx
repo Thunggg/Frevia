@@ -549,9 +549,14 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
 
   if (loadError || !profile) {
     return (
-      <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-8 text-center">
+      <div className="rounded-none border border-destructive/30 bg-destructive/5 p-8 text-center">
         <p className="text-sm font-medium text-destructive">{loadError}</p>
-        <Button variant="outline" size="sm" onClick={() => void loadAll()} className="mt-4">
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => void loadAll()}
+          className="mt-4 h-9 rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
+        >
           <RefreshCw className="mr-2 size-4" /> {t("tryAgain")}
         </Button>
       </div>
@@ -564,38 +569,41 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
   return (
     <div className="space-y-8">
       {/* Top Banner Card: Profile Status & Strength */}
-      <div className="relative overflow-hidden rounded-2xl border border-border/80 bg-linear-to-r from-[#D0E1F8]/30 via-background to-background p-6 dark:from-[#0069D3]/10">
+      <div className="relative overflow-hidden rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] p-6 dark:border-white/10 dark:bg-[#121416]">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-2">
-              <span className="rounded-md bg-[#0069D3] px-2.5 py-0.5 text-xs font-semibold text-white">
+              <span className="rounded-none bg-[#0069d3] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-white dark:bg-[#388efa] dark:text-[#090a0c]">
                 Freelancer
               </span>
-              <Badge variant="outline" className="border-border">
+              <Badge
+                variant="outline"
+                className="rounded-none border-[#090a0c]/15 bg-[#ffffff] font-mono text-[10px] uppercase tracking-[0.06em] dark:border-white/12 dark:bg-[#1a1d21]"
+              >
                 {t(`availability.${profile.availabilityStatus}`)}
               </Badge>
             </div>
-            <h2 className="mt-2 text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+            <h2 className="mt-2.5 text-xl font-semibold tracking-tight text-[#090a0c] dark:text-[#f0f2f5] sm:text-2xl">
               {freelancer?.title || t("noTitle")}
             </h2>
-            <p className="mt-1 text-xs text-muted-foreground">
+            <p className="mt-1 text-xs text-[#686c72] dark:text-[#9a9fa5]">
               {t("professionalInfoHint")}
             </p>
           </div>
         </div>
 
         {/* Profile Strength Bar */}
-        <div className="mt-5 border-t border-border/60 pt-4">
-          <div className="flex items-center justify-between text-xs">
-            <span className="flex items-center gap-1.5 font-medium text-foreground">
-              <Sparkles className="size-3.5 text-[#0069D3]" />
-              {t("profileStrength")}: {completion}%
+        <div className="mt-5 border-t border-[#090a0c]/10 pt-4 dark:border-white/10">
+          <div className="flex items-center justify-between font-mono text-[11px]">
+            <span className="flex items-center gap-1.5 font-medium uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
+              <Sparkles className="size-3.5 text-[#0069d3] dark:text-[#388efa]" />
+              {t("profileStrength")}: <span className="tabular-nums">{completion}%</span>
             </span>
-            <span className="text-muted-foreground">{t("profileStrengthHint")}</span>
+            <span className="text-[#686c72] dark:text-[#9a9fa5]">{t("profileStrengthHint")}</span>
           </div>
-          <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted">
+          <div className="mt-2 h-1.5 overflow-hidden rounded-none bg-[#ffffff] dark:bg-[#1a1d21]">
             <div
-              className="h-full rounded-full bg-[#0069D3] transition-all duration-500"
+              className="h-full rounded-none bg-[#0069d3] transition-all duration-500 dark:bg-[#388efa]"
               style={{ width: `${completion}%` }}
             />
           </div>
@@ -612,14 +620,14 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
       <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
         {/* Left Column: Professional Details Form */}
         <div className="space-y-6">
-          <section className="rounded-2xl border border-border bg-card p-6 shadow-xs">
-            <div className="flex items-center gap-2 border-b border-border pb-4">
-              <BriefcaseBusiness className="size-5 text-[#0069D3]" />
+          <section className="rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-6 dark:border-white/10 dark:bg-[#121416]">
+            <div className="flex items-center gap-2.5 border-b border-[#090a0c]/12 pb-4 dark:border-white/10">
+              <BriefcaseBusiness className="size-4 text-[#0069d3] dark:text-[#388efa]" />
               <div>
-                <h3 className="text-base font-semibold text-foreground">
+                <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
                   {t("professionalInfo")}
                 </h3>
-                <p className="text-xs text-muted-foreground">
+                <p className="mt-0.5 text-xs text-[#686c72] dark:text-[#9a9fa5]">
                   {t("professionalInfoSubtitle")}
                 </p>
               </div>
@@ -628,9 +636,12 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
             <form onSubmit={handleSaveInfo} className="mt-5 space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
-                  <Label htmlFor="pro-title">{t("fieldProfessionalTitle")}</Label>
+                  <Label htmlFor="pro-title" className="font-mono text-[11px] uppercase tracking-[0.06em]">
+                    {t("fieldProfessionalTitle")}
+                  </Label>
                   <Input
                     id="pro-title"
+                    className="h-10 rounded-none border-[#090a0c]/15 bg-[#f4f5f7] shadow-none focus-visible:border-[#0069d3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21] dark:focus-visible:border-[#388efa]"
                     placeholder="e.g. Senior Fullstack Developer, UI/UX Designer"
                     value={form.title}
                     onChange={(e) => setForm((prev) => ({ ...prev, title: e.target.value }))}
@@ -640,7 +651,9 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="pro-availability">{t("fieldAvailability")}</Label>
+                  <Label htmlFor="pro-availability" className="font-mono text-[11px] uppercase tracking-[0.06em]">
+                    {t("fieldAvailability")}
+                  </Label>
                   <Select
                     value={form.availabilityStatus}
                     disabled={!canUpdateProfile}
@@ -648,12 +661,12 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
                       val && setForm((prev) => ({ ...prev, availabilityStatus: val as AvailabilityStatusType }))
                     }
                   >
-                    <SelectTrigger id="pro-availability">
+                    <SelectTrigger id="pro-availability" className="h-10 rounded-none border-[#090a0c]/15 bg-[#f4f5f7] dark:border-white/12 dark:bg-[#1a1d21]">
                       <SelectValue />
                     </SelectTrigger>
-                    <SelectContent>
+                    <SelectContent className="rounded-none border-[#090a0c]/15 bg-[#ffffff] dark:border-white/12 dark:bg-[#121416]">
                       {Object.values(AvailabilityStatus).map((status) => (
-                        <SelectItem key={status} value={status}>
+                        <SelectItem key={status} value={status} className="rounded-none">
                           {t(`availability.${status}`)}
                         </SelectItem>
                       ))}
@@ -663,10 +676,13 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="pro-bio">{t("fieldBio")}</Label>
+                <Label htmlFor="pro-bio" className="font-mono text-[11px] uppercase tracking-[0.06em]">
+                  {t("fieldBio")}
+                </Label>
                 <Textarea
                   id="pro-bio"
                   rows={4}
+                  className="rounded-none border-[#090a0c]/15 bg-[#f4f5f7] shadow-none focus-visible:border-[#0069d3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21] dark:focus-visible:border-[#388efa]"
                   placeholder={t("bioPlaceholder")}
                   value={form.bio}
                   onChange={(e) => setForm((prev) => ({ ...prev, bio: e.target.value }))}
@@ -677,12 +693,17 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
               {/* Experience */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <Label htmlFor="pro-experience">{t("fieldExperience")}</Label>
-                  <span className="text-[11px] text-muted-foreground">{t("hintOnePerLine")}</span>
+                  <Label htmlFor="pro-experience" className="font-mono text-[11px] uppercase tracking-[0.06em]">
+                    {t("fieldExperience")}
+                  </Label>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.04em] text-[#686c72] dark:text-[#9a9fa5]">
+                    {t("hintOnePerLine")}
+                  </span>
                 </div>
                 <Textarea
                   id="pro-experience"
                   rows={3}
+                  className="rounded-none border-[#090a0c]/15 bg-[#f4f5f7] shadow-none focus-visible:border-[#0069d3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21] dark:focus-visible:border-[#388efa]"
                   placeholder={t("experiencePlaceholder")}
                   value={form.experience}
                   onChange={(e) => setForm((prev) => ({ ...prev, experience: e.target.value }))}
@@ -694,11 +715,14 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
               <div className="grid gap-4 sm:grid-cols-3">
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <Label htmlFor="pro-education">{t("education")}</Label>
+                    <Label htmlFor="pro-education" className="font-mono text-[11px] uppercase tracking-[0.06em]">
+                      {t("education")}
+                    </Label>
                   </div>
                   <Textarea
                     id="pro-education"
                     rows={3}
+                    className="rounded-none border-[#090a0c]/15 bg-[#f4f5f7] shadow-none focus-visible:border-[#0069d3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21] dark:focus-visible:border-[#388efa]"
                     placeholder={t("educationPlaceholder")}
                     value={form.education}
                     onChange={(e) => setForm((prev) => ({ ...prev, education: e.target.value }))}
@@ -708,11 +732,14 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
 
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <Label htmlFor="pro-certs">{t("certifications")}</Label>
+                    <Label htmlFor="pro-certs" className="font-mono text-[11px] uppercase tracking-[0.06em]">
+                      {t("certifications")}
+                    </Label>
                   </div>
                   <Textarea
                     id="pro-certs"
                     rows={3}
+                    className="rounded-none border-[#090a0c]/15 bg-[#f4f5f7] shadow-none focus-visible:border-[#0069d3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21] dark:focus-visible:border-[#388efa]"
                     placeholder="AWS Solutions Architect&#10;IELTS 7.5"
                     value={form.certifications}
                     onChange={(e) => setForm((prev) => ({ ...prev, certifications: e.target.value }))}
@@ -722,11 +749,14 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
 
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <Label htmlFor="pro-lang">{t("languages")}</Label>
+                    <Label htmlFor="pro-lang" className="font-mono text-[11px] uppercase tracking-[0.06em]">
+                      {t("languages")}
+                    </Label>
                   </div>
                   <Textarea
                     id="pro-lang"
                     rows={3}
+                    className="rounded-none border-[#090a0c]/15 bg-[#f4f5f7] shadow-none focus-visible:border-[#0069d3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21] dark:focus-visible:border-[#388efa]"
                     placeholder="Tiếng Việt (Bản xứ)&#10;Tiếng Anh (Thành thạo)"
                     value={form.languages}
                     onChange={(e) => setForm((prev) => ({ ...prev, languages: e.target.value }))}
@@ -736,11 +766,11 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
               </div>
 
               {canUpdateProfile && (
-                <div className="pt-2 flex justify-end">
+                <div className="flex justify-end pt-2">
                   <Button
                     type="submit"
                     disabled={pendingAction === "save-info"}
-                    className="bg-[#0069D3] text-white hover:bg-[#0058b3]"
+                    className="h-10 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                   >
                     {pendingAction === "save-info" ? (
                       <Loader2 className="mr-1.5 size-4 animate-spin" />
@@ -755,15 +785,15 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
           </section>
 
           {/* Portfolio Management */}
-          <section className="rounded-2xl border border-border bg-card p-6 shadow-xs">
-            <div className="flex items-center justify-between border-b border-border pb-4">
-              <div className="flex items-center gap-2">
-                <Award className="size-5 text-[#0069D3]" />
+          <section className="rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-6 dark:border-white/10 dark:bg-[#121416]">
+            <div className="flex items-center justify-between border-b border-[#090a0c]/12 pb-4 dark:border-white/10">
+              <div className="flex items-center gap-2.5">
+                <Award className="size-4 text-[#0069d3] dark:text-[#388efa]" />
                 <div>
-                  <h3 className="text-base font-semibold text-foreground">
+                  <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
                     {t("portfolioTitle")} ({portfolios.length})
                   </h3>
-                  <p className="text-xs text-muted-foreground">{t("portfolioDescription")}</p>
+                  <p className="mt-0.5 text-xs text-[#686c72] dark:text-[#9a9fa5]">{t("portfolioDescription")}</p>
                 </div>
               </div>
               {canAddPortfolio && (
@@ -771,7 +801,7 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
                   size="sm"
                   variant="outline"
                   onClick={() => openPortfolioModal("new")}
-                  className="gap-1 border-[#0069D3]/30 text-[#0069D3] hover:bg-[#0069D3]/10"
+                  className="h-8 cursor-pointer gap-1.5 rounded-none border-[#0069d3]/40 bg-transparent font-mono text-[11px] uppercase tracking-[0.06em] text-[#0069d3] hover:bg-[#0069d3]/10 dark:border-[#388efa]/40 dark:text-[#388efa]"
                 >
                   <Plus className="size-3.5" />
                   {t("addPortfolio")}
@@ -781,20 +811,20 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
 
             {portfolios.length === 0 ? (
               <div className="py-10 text-center">
-                <BriefcaseBusiness className="mx-auto size-8 text-muted-foreground/40" />
-                <p className="mt-2 text-sm font-medium text-foreground">{t("noPortfolioTitle")}</p>
-                <p className="mt-1 text-xs text-muted-foreground">{t("noPortfolioOwner")}</p>
+                <BriefcaseBusiness className="mx-auto size-8 text-[#686c72]/40 dark:text-[#9a9fa5]/40" />
+                <p className="mt-2 text-sm font-medium text-[#090a0c] dark:text-[#f0f2f5]">{t("noPortfolioTitle")}</p>
+                <p className="mt-1 text-xs text-[#686c72] dark:text-[#9a9fa5]">{t("noPortfolioOwner")}</p>
               </div>
             ) : (
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 {portfolios.map((item) => (
                   <div
                     key={item.id}
-                    className="flex flex-col justify-between rounded-xl border border-border/80 bg-background p-4"
+                    className="flex flex-col justify-between rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] p-4 dark:border-white/10 dark:bg-[#1a1d21]"
                   >
                     <div>
                       <div className="flex items-start justify-between gap-2">
-                        <h4 className="font-semibold text-sm text-foreground line-clamp-1">
+                        <h4 className="line-clamp-1 text-sm font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                           {item.title}
                         </h4>
                         {item.projectUrl && (
@@ -802,14 +832,14 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
                             href={item.projectUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="text-xs text-[#0069D3] hover:underline shrink-0"
+                            className="shrink-0 text-xs text-[#0069d3] hover:underline dark:text-[#388efa]"
                           >
                             <ExternalLink className="size-3.5" />
                           </a>
                         )}
                       </div>
                       {item.description && (
-                        <p className="mt-1.5 text-xs text-muted-foreground line-clamp-2">
+                        <p className="mt-1.5 line-clamp-2 text-xs text-[#4b5563] dark:text-[#c7ccd2]">
                           {item.description}
                         </p>
                       )}
@@ -818,7 +848,7 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
                           {item.technologies.slice(0, 4).map((tech) => (
                             <span
                               key={tech}
-                              className="rounded-md bg-muted px-2 py-0.5 text-[10px] text-muted-foreground font-medium"
+                              className="rounded-none border border-[#090a0c]/12 bg-[#ffffff] px-2 py-0.5 font-mono text-[10px] font-medium text-[#4b5563] dark:border-white/10 dark:bg-[#121416] dark:text-[#9a9fa5]"
                             >
                               {tech}
                             </span>
@@ -828,12 +858,12 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
                     </div>
 
                     {(canUpdatePortfolio || canDeletePortfolio) && (
-                      <div className="mt-3 flex items-center justify-end gap-1.5 border-t border-border/60 pt-2">
+                      <div className="mt-3 flex items-center justify-end gap-1.5 border-t border-[#090a0c]/10 pt-2 dark:border-white/10">
                         {canUpdatePortfolio && (
                           <Button
                             variant="ghost"
                             size="sm"
-                            className="h-7 px-2 text-xs"
+                            className="h-7 rounded-none px-2 font-mono text-[10px] uppercase tracking-[0.06em]"
                             onClick={() => openPortfolioModal(item)}
                           >
                             <Pencil className="mr-1 size-3" />
@@ -844,7 +874,7 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
                           <Button
                             variant="ghost"
                             size="sm"
-                            className="h-7 px-2 text-xs text-destructive hover:text-destructive"
+                            className="h-7 rounded-none px-2 text-xs text-destructive hover:text-destructive"
                             onClick={() => setPortfolioToDelete(item)}
                           >
                             <Trash2 className="size-3" />
@@ -862,38 +892,38 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
         {/* Right Column: Skills & CV */}
         <div className="space-y-6">
           {/* CV Section */}
-          <section className="rounded-2xl border border-border bg-card p-5 shadow-xs">
-            <div className="flex items-center gap-2 border-b border-border pb-3">
-              <FileText className="size-5 text-[#0069D3]" />
+          <section className="rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 dark:border-white/10 dark:bg-[#121416]">
+            <div className="flex items-center gap-2 border-b border-[#090a0c]/12 pb-3 dark:border-white/10">
+              <FileText className="size-4 text-[#0069d3] dark:text-[#388efa]" />
               <div>
-                <h3 className="text-sm font-semibold text-foreground">{t("cvSectionTitle")}</h3>
-                <p className="text-[11px] text-muted-foreground">{t("uploadCvHint")}</p>
+                <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">{t("cvSectionTitle")}</h3>
+                <p className="text-[11px] text-[#686c72] dark:text-[#9a9fa5]">{t("uploadCvHint")}</p>
               </div>
             </div>
 
             <div className="mt-4">
               {freelancer?.cvFileName ? (
-                <div className="rounded-xl border border-border/80 bg-background p-4">
+                <div className="rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] p-4 dark:border-white/10 dark:bg-[#1a1d21]">
                   <div className="flex items-start gap-3">
-                    <div className="rounded-lg bg-[#0069D3]/10 p-2 text-[#0069D3]">
+                    <div className="rounded-none border border-[#0069d3]/25 bg-[#0069d3]/10 p-2 text-[#0069d3] dark:border-[#388efa]/25 dark:bg-[#388efa]/15 dark:text-[#388efa]">
                       <FileText className="size-5" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-xs font-semibold text-foreground">
+                      <p className="truncate text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                         {freelancer.cvFileName}
                       </p>
-                      <p className="text-[11px] text-muted-foreground">
+                      <p className="text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
                         {t("cvAvailableNotice")}
                       </p>
                     </div>
                   </div>
 
-                  <div className="mt-3 flex flex-col gap-2 border-t border-border/60 pt-3">
+                  <div className="mt-3 flex flex-col gap-2 border-t border-[#090a0c]/10 pt-3 dark:border-white/10">
                     {canAnalyzeCv && (
                       <Button
                         type="button"
                         size="sm"
-                        className="w-full bg-[#0069D3] text-xs font-semibold text-white shadow-xs hover:bg-[#005bb8]"
+                        className="h-9 w-full cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                         onClick={() => void handleAnalyzeCv()}
                         disabled={pendingAction === "cv-analyze" || pendingAction === "cv-upload"}
                       >
@@ -910,7 +940,12 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
 
                     <div className="flex items-center gap-2">
                       {canDownloadCv && (
-                        <Button variant="outline" size="sm" asChild className="flex-1 text-xs">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          asChild
+                          className="h-8 flex-1 rounded-none border-[#090a0c]/15 bg-transparent font-mono text-[10px] uppercase tracking-[0.06em] dark:border-white/12"
+                        >
                           <a
                             href={`/api/backend/profiles/${profileId}/cv/file`}
                             target="_blank"
@@ -926,7 +961,7 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
                         <Button
                           variant="outline"
                           size="sm"
-                          className="text-xs text-destructive hover:bg-destructive/10"
+                          className="h-8 rounded-none border-destructive/40 text-xs text-destructive hover:bg-destructive/10"
                           onClick={() => setCvToDelete(true)}
                           disabled={pendingAction === "cv-delete" || pendingAction === "cv-analyze"}
                         >
@@ -937,14 +972,14 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
                   </div>
                 </div>
               ) : (
-                <div className="rounded-xl border border-dashed border-border p-5 text-center">
-                  <FileText className="mx-auto size-7 text-muted-foreground/40" />
-                  <p className="mt-1.5 text-xs text-muted-foreground">{t("noCvUploaded")}</p>
+                <div className="rounded-none border border-dashed border-[#090a0c]/15 bg-[#f4f5f7] p-5 text-center dark:border-white/12 dark:bg-[#1a1d21]">
+                  <FileText className="mx-auto size-7 text-[#686c72]/40 dark:text-[#9a9fa5]/40" />
+                  <p className="mt-1.5 text-xs text-[#686c72] dark:text-[#9a9fa5]">{t("noCvUploaded")}</p>
                   {canUploadCv && (
                     <Button
                       variant="outline"
                       size="sm"
-                      className="mt-3 text-xs"
+                      className="mt-3 h-8 cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
                       onClick={() => cvInputRef.current?.click()}
                       disabled={pendingAction === "cv-upload"}
                     >
@@ -976,7 +1011,7 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
                   <button
                     type="button"
                     onClick={() => cvInputRef.current?.click()}
-                    className="text-[11px] text-[#0069D3] hover:underline cursor-pointer"
+                    className="cursor-pointer font-mono text-[11px] uppercase tracking-[0.06em] text-[#0069d3] hover:underline dark:text-[#388efa]"
                   >
                     {t("replaceCv")}
                   </button>
@@ -986,20 +1021,20 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
           </section>
 
           {/* Skills Section */}
-          <section className="rounded-2xl border border-border bg-card p-5 shadow-xs">
-            <div className="flex items-center justify-between border-b border-border pb-3">
+          <section className="rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 dark:border-white/10 dark:bg-[#121416]">
+            <div className="flex items-center justify-between border-b border-[#090a0c]/12 pb-3 dark:border-white/10">
               <div>
-                <h3 className="text-sm font-semibold text-foreground">
+                <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
                   {t("skillsTitle")} ({skills.length})
                 </h3>
-                <p className="text-[11px] text-muted-foreground">{t("skillsDescription")}</p>
+                <p className="text-[11px] text-[#686c72] dark:text-[#9a9fa5]">{t("skillsDescription")}</p>
               </div>
               {canAddSkill && (
                 <Button
                   size="sm"
                   variant="outline"
                   onClick={() => setSkillDialogOpen(true)}
-                  className="h-8 gap-1 text-xs border-[#0069D3]/30 text-[#0069D3] hover:bg-[#0069D3]/10"
+                  className="h-8 cursor-pointer gap-1 rounded-none border-[#0069d3]/40 bg-transparent font-mono text-[10px] uppercase tracking-[0.06em] text-[#0069d3] hover:bg-[#0069d3]/10 dark:border-[#388efa]/40 dark:text-[#388efa]"
                 >
                   <Plus className="size-3.5" />
                   {t("addSkill")}
@@ -1008,26 +1043,26 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
             </div>
 
             {skills.length === 0 ? (
-              <p className="py-6 text-center text-xs text-muted-foreground">
+              <p className="py-6 text-center text-xs text-[#686c72] dark:text-[#9a9fa5]">
                 {t("noSkillsOwner")}
               </p>
             ) : (
-              <ul className="mt-3 divide-y divide-border/60">
+              <ul className="mt-3 divide-y divide-[#090a0c]/10 dark:divide-white/10">
                 {skills.map((s) => (
                   <li key={s.id} className="py-2.5">
                     <div className="flex items-center justify-between gap-2">
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between">
-                          <span className="truncate text-xs font-semibold text-foreground">
+                          <span className="truncate text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                             {s.skill.name}
                           </span>
-                          <span className="text-[11px] text-muted-foreground">
+                          <span className="font-mono text-[11px] tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
                             {s.proficiencyLevel}/10 · {getProficiencyLabel(s.proficiencyLevel)}
                           </span>
                         </div>
-                        <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-muted">
+                        <div className="mt-1.5 h-1.5 overflow-hidden rounded-none bg-[#f4f5f7] dark:bg-[#1a1d21]">
                           <div
-                            className="h-full rounded-full bg-[#0069D3]"
+                            className="h-full rounded-none bg-[#0069d3] dark:bg-[#388efa]"
                             style={{ width: `${s.proficiencyLevel * 10}%` }}
                           />
                         </div>
@@ -1036,7 +1071,7 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
                         <Button
                           variant="ghost"
                           size="icon-sm"
-                          className="text-muted-foreground hover:text-destructive shrink-0"
+                          className="shrink-0 rounded-none text-[#686c72] hover:text-destructive dark:text-[#9a9fa5]"
                           onClick={() => setSkillToDelete(s)}
                         >
                           <Trash2 className="size-3.5" />
@@ -1062,18 +1097,19 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
           }
         }}
       >
-        <DialogContent className="sm:max-w-md">
+        <DialogContent className="rounded-none border-[#090a0c]/15 bg-[#ffffff] dark:border-white/12 dark:bg-[#121416] sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>{t("addSkillTitle")}</DialogTitle>
-            <DialogDescription>{t("addSkillDescription")}</DialogDescription>
+            <DialogTitle className="font-mono text-xs font-semibold uppercase tracking-[0.08em]">{t("addSkillTitle")}</DialogTitle>
+            <DialogDescription className="text-xs text-[#686c72] dark:text-[#9a9fa5]">{t("addSkillDescription")}</DialogDescription>
           </DialogHeader>
 
           <form onSubmit={handleAddSkill} className="space-y-4">
             <div className="relative space-y-1.5" ref={skillPickerRef}>
-              <Label htmlFor="skill-input">{t("fieldSkillName")}</Label>
+              <Label htmlFor="skill-input" className="font-mono text-[11px] uppercase tracking-[0.06em]">{t("fieldSkillName")}</Label>
               <Input
                 id="skill-input"
                 autoComplete="off"
+                className="h-10 rounded-none border-[#090a0c]/15 bg-[#f4f5f7] shadow-none focus-visible:border-[#0069d3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21] dark:focus-visible:border-[#388efa]"
                 placeholder={t("skillSearchPlaceholder")}
                 value={skillName}
                 onChange={(e) => {
@@ -1083,12 +1119,12 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
                 onFocus={() => setIsSkillMenuOpen(true)}
               />
               {isSkillMenuOpen && availableSkillOptions.length > 0 && (
-                <div className="absolute left-0 right-0 top-full z-50 mt-1 max-h-48 overflow-y-auto rounded-xl border border-border bg-popover p-1 shadow-lg">
+                <div className="absolute left-0 right-0 top-full z-50 mt-1 max-h-48 overflow-y-auto rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-1 shadow-lg dark:border-white/12 dark:bg-[#121416]">
                   {availableSkillOptions.map((opt) => (
                     <button
                       key={opt.id}
                       type="button"
-                      className="w-full rounded-lg px-3 py-1.5 text-left text-xs text-foreground hover:bg-[#D0E1F8]/30 dark:hover:bg-zinc-800"
+                      className="w-full cursor-pointer rounded-none px-3 py-1.5 text-left text-xs text-[#090a0c] hover:bg-[#f4f5f7] dark:text-[#f0f2f5] dark:hover:bg-[#1a1d21]"
                       onClick={() => {
                         setSkillName(opt.name);
                         setIsSkillMenuOpen(false);
@@ -1102,14 +1138,14 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="skill-prof">{t("fieldProficiency")}</Label>
+              <Label htmlFor="skill-prof" className="font-mono text-[11px] uppercase tracking-[0.06em]">{t("fieldProficiency")}</Label>
               <Select value={skillLevel} onValueChange={(val) => val && setSkillLevel(val)}>
-                <SelectTrigger id="skill-prof">
+                <SelectTrigger id="skill-prof" className="h-10 rounded-none border-[#090a0c]/15 bg-[#f4f5f7] dark:border-white/12 dark:bg-[#1a1d21]">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="rounded-none border-[#090a0c]/15 bg-[#ffffff] dark:border-white/12 dark:bg-[#121416]">
                   {Array.from({ length: 10 }, (_, i) => i + 1).map((lvl) => (
-                    <SelectItem key={lvl} value={String(lvl)}>
+                    <SelectItem key={lvl} value={String(lvl)} className="rounded-none">
                       {lvl}/10 · {getProficiencyLabel(lvl)}
                     </SelectItem>
                   ))}
@@ -1118,13 +1154,18 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
             </div>
 
             <DialogFooter>
-              <Button type="button" variant="outline" onClick={() => setSkillDialogOpen(false)}>
+              <Button
+                type="button"
+                variant="outline"
+                className="h-9 rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
+                onClick={() => setSkillDialogOpen(false)}
+              >
                 {t("cancel")}
               </Button>
               <Button
                 type="submit"
                 disabled={pendingAction === "skill-add"}
-                className="bg-[#0069D3] text-white hover:bg-[#0058b3]"
+                className="h-9 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
               >
                 {pendingAction === "skill-add" ? (
                   <Loader2 className="mr-1.5 size-4 animate-spin" />
@@ -1143,7 +1184,7 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
         open={skillToDelete !== null}
         onOpenChange={(open) => !open && setSkillToDelete(null)}
       >
-        <AlertDialogContent>
+        <AlertDialogContent className="rounded-none border-[#090a0c]/15 bg-[#ffffff] dark:border-white/12 dark:bg-[#121416]">
           <AlertDialogHeader>
             <AlertDialogTitle>{t("deleteSkillTitle")}</AlertDialogTitle>
             <AlertDialogDescription>
@@ -1151,10 +1192,10 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
+            <AlertDialogCancel className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12">{t("cancel")}</AlertDialogCancel>
             <AlertDialogAction
               onClick={() => void handleDeleteSkill()}
-              className="bg-destructive text-white hover:bg-destructive/90"
+              className="rounded-none bg-destructive font-mono text-[11px] uppercase tracking-[0.06em] text-white hover:bg-destructive/90"
             >
               {t("confirmDelete")}
             </AlertDialogAction>
@@ -1167,19 +1208,20 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
         open={portfolioEditor !== null}
         onOpenChange={(open) => !open && setPortfolioEditor(null)}
       >
-        <DialogContent className="sm:max-w-lg">
+        <DialogContent className="rounded-none border-[#090a0c]/15 bg-[#ffffff] dark:border-white/12 dark:bg-[#121416] sm:max-w-lg">
           <DialogHeader>
-            <DialogTitle>
+            <DialogTitle className="font-mono text-xs font-semibold uppercase tracking-[0.08em]">
               {portfolioEditor === "new" ? t("addPortfolioTitle") : t("editPortfolioTitle")}
             </DialogTitle>
-            <DialogDescription>{t("portfolioFormDescription")}</DialogDescription>
+            <DialogDescription className="text-xs text-[#686c72] dark:text-[#9a9fa5]">{t("portfolioFormDescription")}</DialogDescription>
           </DialogHeader>
 
           <form onSubmit={handleSavePortfolio} className="space-y-4">
             <div className="space-y-1.5">
-              <Label htmlFor="pf-title">{t("fieldProjectTitle")}</Label>
+              <Label htmlFor="pf-title" className="font-mono text-[11px] uppercase tracking-[0.06em]">{t("fieldProjectTitle")}</Label>
               <Input
                 id="pf-title"
+                className="h-10 rounded-none border-[#090a0c]/15 bg-[#f4f5f7] shadow-none focus-visible:border-[#0069d3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21] dark:focus-visible:border-[#388efa]"
                 value={portfolioForm.title}
                 onChange={(e) => setPortfolioForm((prev) => ({ ...prev, title: e.target.value }))}
                 required
@@ -1187,10 +1229,11 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="pf-desc">{t("fieldDescription")}</Label>
+              <Label htmlFor="pf-desc" className="font-mono text-[11px] uppercase tracking-[0.06em]">{t("fieldDescription")}</Label>
               <Textarea
                 id="pf-desc"
                 rows={3}
+                className="rounded-none border-[#090a0c]/15 bg-[#f4f5f7] shadow-none focus-visible:border-[#0069d3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21] dark:focus-visible:border-[#388efa]"
                 value={portfolioForm.description}
                 onChange={(e) => setPortfolioForm((prev) => ({ ...prev, description: e.target.value }))}
               />
@@ -1198,11 +1241,12 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
 
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <Label htmlFor="pf-tech">{t("fieldTechnologies")}</Label>
-                <span className="text-[11px] text-muted-foreground">{t("hintTechnologies")}</span>
+                <Label htmlFor="pf-tech" className="font-mono text-[11px] uppercase tracking-[0.06em]">{t("fieldTechnologies")}</Label>
+                <span className="font-mono text-[10px] text-[#686c72] dark:text-[#9a9fa5]">{t("hintTechnologies")}</span>
               </div>
               <Input
                 id="pf-tech"
+                className="h-10 rounded-none border-[#090a0c]/15 bg-[#f4f5f7] shadow-none focus-visible:border-[#0069d3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21] dark:focus-visible:border-[#388efa]"
                 placeholder={t("technologiesPlaceholder")}
                 value={portfolioForm.technologies}
                 onChange={(e) => setPortfolioForm((prev) => ({ ...prev, technologies: e.target.value }))}
@@ -1210,9 +1254,10 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="pf-url">{t("fieldProjectUrl")}</Label>
+              <Label htmlFor="pf-url" className="font-mono text-[11px] uppercase tracking-[0.06em]">{t("fieldProjectUrl")}</Label>
               <Input
                 id="pf-url"
+                className="h-10 rounded-none border-[#090a0c]/15 bg-[#f4f5f7] shadow-none focus-visible:border-[#0069d3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21] dark:focus-visible:border-[#388efa]"
                 placeholder={t("projectUrlPlaceholder")}
                 value={portfolioForm.projectUrl}
                 onChange={(e) => setPortfolioForm((prev) => ({ ...prev, projectUrl: e.target.value }))}
@@ -1220,13 +1265,18 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
             </div>
 
             <DialogFooter>
-              <Button type="button" variant="outline" onClick={() => setPortfolioEditor(null)}>
+              <Button
+                type="button"
+                variant="outline"
+                className="h-9 rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
+                onClick={() => setPortfolioEditor(null)}
+              >
                 {t("cancel")}
               </Button>
               <Button
                 type="submit"
                 disabled={pendingAction === "portfolio-save"}
-                className="bg-[#0069D3] text-white hover:bg-[#0058b3]"
+                className="h-9 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
               >
                 {pendingAction === "portfolio-save" && (
                   <Loader2 className="mr-1.5 size-4 animate-spin" />
@@ -1243,7 +1293,7 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
         open={portfolioToDelete !== null}
         onOpenChange={(open) => !open && setPortfolioToDelete(null)}
       >
-        <AlertDialogContent>
+        <AlertDialogContent className="rounded-none border-[#090a0c]/15 bg-[#ffffff] dark:border-white/12 dark:bg-[#121416]">
           <AlertDialogHeader>
             <AlertDialogTitle>{t("deletePortfolioTitle")}</AlertDialogTitle>
             <AlertDialogDescription>
@@ -1251,10 +1301,10 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
+            <AlertDialogCancel className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12">{t("cancel")}</AlertDialogCancel>
             <AlertDialogAction
               onClick={() => void handleDeletePortfolio()}
-              className="bg-destructive text-white hover:bg-destructive/90"
+              className="rounded-none bg-destructive font-mono text-[11px] uppercase tracking-[0.06em] text-white hover:bg-destructive/90"
             >
               {t("confirmDelete")}
             </AlertDialogAction>
@@ -1264,16 +1314,16 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
 
       {/* Dialog: Delete CV */}
       <AlertDialog open={cvToDelete} onOpenChange={setCvToDelete}>
-        <AlertDialogContent>
+        <AlertDialogContent className="rounded-none border-[#090a0c]/15 bg-[#ffffff] dark:border-white/12 dark:bg-[#121416]">
           <AlertDialogHeader>
             <AlertDialogTitle>{t("deleteCvConfirm")}</AlertDialogTitle>
             <AlertDialogDescription>{t("deleteCvDesc")}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
+            <AlertDialogCancel className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12">{t("cancel")}</AlertDialogCancel>
             <AlertDialogAction
               onClick={() => void handleDeleteCv()}
-              className="bg-destructive text-white hover:bg-destructive/90"
+              className="rounded-none bg-destructive font-mono text-[11px] uppercase tracking-[0.06em] text-white hover:bg-destructive/90"
             >
               {t("deleteCv")}
             </AlertDialogAction>

@@ -55,25 +55,25 @@ export function ContractDetailHeader({
     switch (contract.status) {
       case "ACTIVE":
         return (
-          <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-xs font-semibold bg-[#D0E1F8] text-[#0069D3] border border-[#0069D3]/20">
+          <span className="inline-flex items-center gap-1.5 rounded-none border border-[#0069d3]/30 bg-[#0069d3]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#0069d3] dark:border-[#388efa]/35 dark:bg-[#388efa]/15 dark:text-[#388efa]">
             {tStatus("ACTIVE")}
           </span>
         );
       case "PENDING_SIGN":
         return (
-          <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-xs font-semibold bg-[#F1F0F5] text-foreground border border-border">
+          <span className="inline-flex items-center gap-1.5 rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:border-white/15 dark:bg-[#1a1d21] dark:text-[#f0f2f5]">
             {tStatus("PENDING_SIGN")}
           </span>
         );
       case "AWAITING_PAYMENT":
         return (
-          <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+          <span className="inline-flex items-center gap-1.5 rounded-none border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-indigo-700 dark:border-indigo-400/30 dark:bg-indigo-400/10 dark:text-indigo-300">
             {tStatus("AWAITING_PAYMENT")}
           </span>
         );
       case "COMPLETED":
         return (
-          <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-xs font-semibold bg-[#F1F0F5] text-[#0069D3] border border-border">
+          <span className="inline-flex items-center gap-1.5 rounded-none border border-[#0069d3]/25 bg-[#f4f5f7] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#0069d3] dark:border-[#388efa]/30 dark:bg-[#1a1d21] dark:text-[#388efa]">
             {tStatus("COMPLETED")}
           </span>
         );
@@ -82,7 +82,7 @@ export function ContractDetailHeader({
       case "EXPIRED":
       case "DISPUTED":
         return (
-          <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-xs font-semibold bg-zinc-100 text-zinc-600 border border-zinc-200">
+          <span className="inline-flex items-center gap-1.5 rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#686c72] dark:border-white/15 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
             {(CONTRACT_STATUSES as readonly string[]).includes(contract.status)
               ? tStatus(contract.status)
               : contract.status}
@@ -90,7 +90,7 @@ export function ContractDetailHeader({
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-xs font-semibold bg-muted text-muted-foreground border border-border">
+          <span className="inline-flex items-center gap-1.5 rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#686c72] dark:border-white/15 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
             {contract.status}
           </span>
         );
@@ -98,10 +98,10 @@ export function ContractDetailHeader({
   };
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-6 shadow-xs font-sans">
+    <div className="rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-6 font-sans dark:border-white/10 dark:bg-[#121416]">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-2">
-          <h1 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+          <h1 className="text-2xl font-semibold tracking-tight text-[#090a0c] dark:text-[#f0f2f5] sm:text-3xl">
             {contract.job?.title || t("agreementFallback")}
           </h1>
         </div>
@@ -115,7 +115,7 @@ export function ContractDetailHeader({
             size="sm"
             onClick={onMessageCounterparty}
             disabled={isStartingChat}
-            className="h-9 rounded-xl border-border bg-card text-xs font-semibold gap-1.5 cursor-pointer"
+            className="h-9 rounded-none border-[#090a0c]/15 bg-transparent font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#090a0c] hover:bg-[#f4f5f7] dark:border-white/15 dark:text-[#f0f2f5] dark:hover:bg-[#1a1d21] gap-1.5 cursor-pointer"
           >
             {isStartingChat ? (
               <Loader2 className="size-3.5 animate-spin" />
@@ -132,28 +132,31 @@ export function ContractDetailHeader({
               <Button
                 variant="outline"
                 size="icon"
-                className="size-9 rounded-xl border-border bg-card text-muted-foreground hover:text-foreground cursor-pointer"
+                className="size-9 rounded-none border-[#090a0c]/15 bg-transparent text-[#686c72] hover:bg-[#f4f5f7] hover:text-[#090a0c] dark:border-white/15 dark:text-[#9a9fa5] dark:hover:bg-[#1a1d21] dark:hover:text-[#f0f2f5] cursor-pointer"
               >
                 <MoreHorizontal className="size-4" />
               </Button>
             </DropdownMenuTrigger>
 
-            <DropdownMenuContent align="end" className="w-48 rounded-xl p-1">
+            <DropdownMenuContent
+              align="end"
+              className="w-48 rounded-none border-[#090a0c]/15 bg-[#ffffff] p-1 dark:border-white/12 dark:bg-[#121416]"
+            >
               {!isFreelancer &&
                 contract.status === "PENDING_SIGN" &&
                 !contract.signedByClient && (
                   <DropdownMenuItem
                     onClick={onOpenEditContract}
-                    className="cursor-pointer text-xs font-medium"
+                    className="cursor-pointer rounded-none text-xs font-medium"
                   >
-                    <FileText className="mr-2 size-3.5 text-[#0069D3]" />
+                    <FileText className="mr-2 size-3.5 text-[#0069D3] dark:text-[#388efa]" />
                     {t("editContractTerms")}
                   </DropdownMenuItem>
                 )}
 
               <DropdownMenuItem
                 onClick={onOpenFullAgreement}
-                className="cursor-pointer text-xs font-medium"
+                className="cursor-pointer rounded-none text-xs font-medium"
               >
                 <FileText className="mr-2 size-3.5" />
                 {t("viewFullAgreement")}
@@ -164,7 +167,7 @@ export function ContractDetailHeader({
                 !hasUnsettledMilestones && (
                   <DropdownMenuItem
                     onClick={onOpenConfirmComplete}
-                    className="cursor-pointer text-xs font-medium text-emerald-600"
+                    className="cursor-pointer rounded-none text-xs font-medium text-emerald-600 dark:text-emerald-400"
                   >
                     <CheckCircle2 className="mr-2 size-3.5" />
                     {t("completeContract")}
@@ -178,7 +181,7 @@ export function ContractDetailHeader({
                 (!isFreelancer || contract.status === "ACTIVE") && (
                   <DropdownMenuItem
                     onClick={onOpenConfirmCancel}
-                    className="cursor-pointer text-xs font-medium text-red-600"
+                    className="cursor-pointer rounded-none text-xs font-medium text-red-600 dark:text-red-400"
                   >
                     <XCircle className="mr-2 size-3.5" />
                     {t("cancelContract")}

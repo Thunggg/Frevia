@@ -534,7 +534,7 @@ export function PostJobForm({
   const fields = (
     <FieldGroup className="space-y-4 font-sans">
       {!isJobEditable && (
-        <div className="flex items-center gap-2.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/50 p-4 text-xs text-rose-800 dark:text-rose-300 font-sans">
+        <div className="flex items-center gap-2.5 rounded-none border border-rose-500/30 bg-rose-50 p-4 font-sans text-xs text-rose-800 dark:border-rose-800/50 dark:bg-rose-950/40 dark:text-rose-300">
           <AlertTriangle className="size-4 shrink-0 text-rose-600 dark:text-rose-400" />
           <p className="font-medium">
             {t("cannotEditStatus", { status: job?.status ?? "" })}
@@ -547,10 +547,10 @@ export function PostJobForm({
         render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid}>
             <div className="flex items-center justify-between">
-              <FieldLabel className="text-xs font-semibold text-foreground font-sans">
+              <FieldLabel className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("titleLabel")}
               </FieldLabel>
-              <span className="text-[10px] text-muted-foreground bg-muted px-2 py-0.5 rounded-full font-medium font-sans">
+              <span className="rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-[#686c72] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
                 {t("englishOnlyBadge")}
               </span>
             </div>
@@ -558,7 +558,7 @@ export function PostJobForm({
               {...field}
               aria-invalid={fieldState.invalid}
               placeholder={t("titlePlaceholder")}
-              className="h-10 rounded-full border-0 bg-[#F1F0F5] px-4 text-xs font-normal font-sans dark:bg-zinc-800/90 outline-none"
+              className="h-10 rounded-none border border-[#090a0c]/15 bg-[#ffffff] px-4 font-sans text-xs font-normal outline-none focus-visible:border-[#0069d3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21] dark:focus-visible:border-[#388efa]"
               onBlur={(e) => {
                 field.onBlur();
                 const trimmed = e.target.value.trim().toLowerCase();
@@ -575,7 +575,7 @@ export function PostJobForm({
               }}
             />
             {hasDuplicateTitle && (
-              <div className="flex items-start gap-2 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/50 p-3 text-xs text-amber-800 dark:text-amber-300 font-sans">
+              <div className="flex items-start gap-2 rounded-none border border-amber-500/30 bg-amber-50 p-3 font-sans text-xs text-amber-800 dark:border-amber-800/50 dark:bg-amber-950/40 dark:text-amber-300">
                 <AlertTriangle className="size-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
                 <div className="space-y-0.5">
                   <p className="font-semibold text-amber-900 dark:text-amber-200">
@@ -597,10 +597,10 @@ export function PostJobForm({
         render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid}>
             <div className="flex items-center justify-between">
-              <FieldLabel className="text-xs font-semibold text-foreground font-sans">
+              <FieldLabel className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("descriptionLabel")}
               </FieldLabel>
-              <span className="text-[10px] text-muted-foreground bg-muted px-2 py-0.5 rounded-full font-medium font-sans">
+              <span className="rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-[#686c72] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
                 {t("englishOnlyBadge")}
               </span>
             </div>
@@ -608,7 +608,7 @@ export function PostJobForm({
               {...field}
               value={field.value ?? ""}
               aria-invalid={fieldState.invalid}
-              className="min-h-32 rounded-2xl border-0 bg-[#F1F0F5] p-4 text-xs font-normal font-sans dark:bg-zinc-800/90 outline-none"
+              className="min-h-32 rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-4 font-sans text-xs font-normal outline-none focus-visible:border-[#0069d3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21] dark:focus-visible:border-[#388efa]"
               placeholder={t("descriptionPlaceholder")}
               onBlur={(e) => {
                 field.onBlur();
@@ -625,7 +625,7 @@ export function PostJobForm({
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel className="text-xs font-semibold text-foreground font-sans">{t("minBudgetLabel")}</FieldLabel>
+              <FieldLabel className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">{t("minBudgetLabel")}</FieldLabel>
               <Input
                 type="text"
                 inputMode="decimal"
@@ -645,7 +645,7 @@ export function PostJobForm({
                 }}
                 aria-invalid={fieldState.invalid}
                 placeholder={t("minBudgetPlaceholder")}
-                className="h-10 rounded-full border-0 bg-[#F1F0F5] px-4 text-xs font-normal font-sans dark:bg-zinc-800/90 outline-none"
+                className="h-10 rounded-none border border-[#090a0c]/15 bg-[#ffffff] px-4 font-mono text-xs font-normal outline-none focus-visible:border-[#0069d3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21] dark:focus-visible:border-[#388efa]"
               />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
@@ -656,7 +656,7 @@ export function PostJobForm({
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel className="text-xs font-semibold text-foreground font-sans">{t("maxBudgetLabel")}</FieldLabel>
+              <FieldLabel className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">{t("maxBudgetLabel")}</FieldLabel>
               <Input
                 type="text"
                 inputMode="decimal"
@@ -676,7 +676,7 @@ export function PostJobForm({
                 }}
                 aria-invalid={fieldState.invalid}
                 placeholder={t("maxBudgetPlaceholder")}
-                className="h-10 rounded-full border-0 bg-[#F1F0F5] px-4 text-xs font-normal font-sans dark:bg-zinc-800/90 outline-none"
+                className="h-10 rounded-none border border-[#090a0c]/15 bg-[#ffffff] px-4 font-mono text-xs font-normal outline-none focus-visible:border-[#0069d3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21] dark:focus-visible:border-[#388efa]"
               />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
@@ -742,10 +742,10 @@ export function PostJobForm({
                             }
                           }
                         }}
-                        className={`rounded-full px-3 py-1 text-xs font-medium font-sans transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+                        className={`cursor-pointer rounded-none border px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.05em] transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
                           isSelected
-                            ? "bg-[#0069D3] text-white hover:bg-[#0058b3]"
-                            : "bg-[#F1F0F5] text-foreground hover:bg-[#EAE9F0] dark:bg-zinc-800 dark:hover:bg-zinc-700"
+                            ? "border-[#090a0c] bg-[#090a0c] text-[#fafafa] dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c]"
+                            : "border-[#090a0c]/15 bg-[#f4f5f7] text-[#090a0c] hover:bg-[#e8eaee] dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:hover:bg-[#23272c]"
                         }`}
                       >
                         {option === "SINGLE"
@@ -812,7 +812,7 @@ export function PostJobForm({
                         );
                         field.onChange(next);
                       }}
-                      className="size-10 shrink-0 rounded-full border-0 bg-[#F1F0F5] hover:bg-[#EAE9F0] dark:bg-zinc-800/90 dark:hover:bg-zinc-700 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                      className="size-10 shrink-0 cursor-pointer rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] hover:bg-[#e8eaee] disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/12 dark:bg-[#1a1d21] dark:hover:bg-[#23272c]"
                     >
                       <Minus className="size-4" />
                     </Button>
@@ -851,7 +851,7 @@ export function PostJobForm({
                       }}
                       aria-invalid={fieldState.invalid}
                       placeholder={t("positionsPlaceholder")}
-                      className="h-10 rounded-full border-0 bg-[#F1F0F5] px-4 text-center text-xs font-semibold font-sans dark:bg-zinc-800/90 outline-none"
+                      className="h-10 rounded-none border border-[#090a0c]/15 bg-[#ffffff] px-4 text-center font-mono text-xs font-semibold outline-none focus-visible:border-[#0069d3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21]"
                     />
                     <Button
                       type="button"
@@ -867,19 +867,19 @@ export function PostJobForm({
                         const next = Math.min(maxPositions, base + 1);
                         field.onChange(next);
                       }}
-                      className="size-10 shrink-0 rounded-full border-0 bg-[#F1F0F5] hover:bg-[#EAE9F0] dark:bg-zinc-800/90 dark:hover:bg-zinc-700 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                      className="size-10 shrink-0 cursor-pointer rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] hover:bg-[#e8eaee] disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/12 dark:bg-[#1a1d21] dark:hover:bg-[#23272c]"
                     >
                       <Plus className="size-4" />
                     </Button>
                   </div>
-                  <p className="text-xs text-muted-foreground font-sans">
+                  <p className="font-sans text-xs text-[#686c72] dark:text-[#9a9fa5]">
                     {t("positionsMultipleHint", {
                       min: minPositions,
                       max: maxPositions,
                     })}
                   </p>
                   {numericValue !== null && numericValue > 1 ? (
-                    <div className="flex items-start gap-2 rounded-2xl border border-[#D0E1F8] bg-[#EBF3FE] p-3 text-xs text-[#0055AC] dark:border-[#0069D3]/30 dark:bg-[#0069D3]/15 dark:text-blue-200 font-sans">
+                    <div className="flex items-start gap-2 rounded-none border border-[#0069d3]/30 bg-[#0069d3]/5 p-3 font-sans text-xs text-[#0055AC] dark:border-[#388efa]/30 dark:bg-[#388efa]/10 dark:text-[#388efa]">
                       <CheckCircle2 className="size-4 shrink-0 mt-0.5 text-[#0069D3] dark:text-blue-300" />
                       <p className="leading-relaxed">
                         {t("positionsConfirmInfo", { count: numericValue })}
@@ -913,9 +913,9 @@ export function PostJobForm({
                   )
                 }
                 aria-invalid={fieldState.invalid}
-                className="h-10 rounded-full border-0 bg-[#F1F0F5] px-4 text-xs font-normal font-sans dark:bg-zinc-800/90 outline-none"
+                className="h-10 rounded-none border border-[#090a0c]/15 bg-[#ffffff] px-4 font-mono text-xs font-normal outline-none focus-visible:border-[#0069d3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21]"
               />
-              <p className="text-xs text-muted-foreground font-sans">
+              <p className="font-sans text-xs text-[#686c72] dark:text-[#9a9fa5]">
                 {t("deadlineHint")}
               </p>
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
@@ -927,7 +927,7 @@ export function PostJobForm({
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel className="text-xs font-semibold text-foreground font-sans">
+              <FieldLabel className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("expiryLabel")}
               </FieldLabel>
               <Input
@@ -941,9 +941,9 @@ export function PostJobForm({
                   )
                 }
                 aria-invalid={fieldState.invalid}
-                className="h-10 rounded-full border-0 bg-[#F1F0F5] px-4 text-xs font-normal font-sans dark:bg-zinc-800/90 outline-none"
+                className="h-10 rounded-none border border-[#090a0c]/15 bg-[#ffffff] px-4 font-mono text-xs font-normal outline-none focus-visible:border-[#0069d3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21]"
               />
-              <p className="text-xs text-muted-foreground font-sans">
+              <p className="font-sans text-xs text-[#686c72] dark:text-[#9a9fa5]">
                 {t("expiryHint")}
               </p>
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
@@ -956,7 +956,7 @@ export function PostJobForm({
         control={form.control}
         render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid}>
-            <FieldLabel className="text-xs font-semibold text-foreground font-sans">{t("skillsLabel")}</FieldLabel>
+            <FieldLabel className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">{t("skillsLabel")}</FieldLabel>
             <div ref={skillPickerRef} className="relative">
               <Input
                 value={skillInput}
@@ -967,17 +967,17 @@ export function PostJobForm({
                 }}
                 placeholder={t("skillsPlaceholder")}
                 aria-invalid={fieldState.invalid}
-                className="h-10 rounded-full border-0 bg-[#F1F0F5] px-4 text-xs font-normal font-sans dark:bg-zinc-800/90 outline-none"
+                className="h-10 rounded-none border border-[#090a0c]/15 bg-[#ffffff] px-4 font-sans text-xs font-normal outline-none focus-visible:border-[#0069d3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21]"
               />
               {isSkillMenuOpen && skillOptions.length > 0 && (
-                <div className="absolute z-10 mt-1 max-h-56 w-full overflow-y-auto rounded-2xl border border-black/5 dark:border-white/10 bg-white dark:bg-zinc-900 p-2 shadow-xl">
+                <div className="absolute z-10 mt-1 max-h-56 w-full overflow-y-auto rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-1.5 dark:border-white/12 dark:bg-[#121416]">
                   {skillOptions
                     .filter((skill) => !field.value.includes(skill.id))
                     .map((skill) => (
                       <button
                         key={skill.id}
                         type="button"
-                        className="block w-full rounded-full px-3.5 py-2 text-left text-xs font-medium font-sans hover:bg-[#F1F0F5] dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                        className="block w-full cursor-pointer rounded-none px-3.5 py-2 text-left font-sans text-xs font-medium transition-colors hover:bg-[#f4f5f7] dark:hover:bg-[#1a1d21]"
                         onClick={() => {
                           field.onChange([...field.value, skill.id]);
                           setSelectedSkills((current) => [...current, skill]);
@@ -991,19 +991,19 @@ export function PostJobForm({
                 </div>
               )}
             </div>
-            <p className="text-xs text-muted-foreground font-sans">
+            <p className="font-sans text-xs text-[#686c72] dark:text-[#9a9fa5]">
               {t("skillsHint")}
             </p>
             <div className="flex flex-wrap gap-2">
               {selectedSkills.map((skill) => (
                 <Badge
                   key={skill.id}
-                  className="rounded-full border-0 bg-[#F1F0F5] dark:bg-zinc-800 px-3 py-1 text-xs font-medium font-sans text-foreground hover:bg-[#EAE9F0] dark:hover:bg-zinc-700"
+                  className="rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-3 py-1 font-mono text-[11px] font-medium text-[#090a0c] hover:bg-[#e8eaee] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:hover:bg-[#23272c]"
                 >
                   {skill.name}
                   <button
                     type="button"
-                    className="cursor-pointer ml-1"
+                    className="ml-1 cursor-pointer"
                     onClick={() => {
                       field.onChange(
                         field.value.filter((id) => id !== skill.id),
@@ -1013,7 +1013,7 @@ export function PostJobForm({
                       );
                     }}
                   >
-                    <X className="size-3 text-muted-foreground hover:text-foreground" />
+                    <X className="size-3 text-[#686c72] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]" />
                   </button>
                 </Badge>
               ))}
@@ -1033,7 +1033,7 @@ export function PostJobForm({
 
           return (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel className="text-xs font-semibold text-foreground font-sans">{t("categoriesLabel")}</FieldLabel>
+              <FieldLabel className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">{t("categoriesLabel")}</FieldLabel>
               <div ref={categoryPickerRef} className="relative">
                 <Input
                   value={categoryInput}
@@ -1051,14 +1051,14 @@ export function PostJobForm({
                       : t("categoriesPlaceholder")
                   }
                   aria-invalid={fieldState.invalid}
-                  className="h-10 rounded-full border-0 bg-[#F1F0F5] px-4 text-xs font-normal font-sans dark:bg-zinc-800/90 outline-none disabled:opacity-60"
+                  className="h-10 rounded-none border border-[#090a0c]/15 bg-[#ffffff] px-4 font-sans text-xs font-normal outline-none focus-visible:border-[#0069d3] focus-visible:ring-0 disabled:opacity-60 dark:border-white/12 dark:bg-[#1a1d21]"
                 />
                 {!hasSelectedCategory &&
                 isCategoryMenuOpen &&
                 (categoriesLoading || availableCategories.length > 0) ? (
-                  <div className="absolute z-10 mt-1 max-h-56 w-full overflow-y-auto rounded-2xl border border-black/5 dark:border-white/10 bg-white dark:bg-zinc-900 p-2 shadow-xl">
+                  <div className="absolute z-10 mt-1 max-h-56 w-full overflow-y-auto rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-1.5 dark:border-white/12 dark:bg-[#121416]">
                     {categoriesLoading ? (
-                      <p className="px-3.5 py-2 text-xs font-normal font-sans text-muted-foreground">
+                      <p className="px-3.5 py-2 font-sans text-xs font-normal text-[#686c72] dark:text-[#9a9fa5]">
                         {t("categoriesLoading")}
                       </p>
                     ) : (
@@ -1066,7 +1066,7 @@ export function PostJobForm({
                         <button
                           key={jobCategory.id}
                           type="button"
-                          className="block w-full rounded-full px-3.5 py-2 text-left text-xs font-medium font-sans hover:bg-[#F1F0F5] dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                          className="block w-full cursor-pointer rounded-none px-3.5 py-2 text-left font-sans text-xs font-medium transition-colors hover:bg-[#f4f5f7] dark:hover:bg-[#1a1d21]"
                           onClick={() => {
                             field.onChange([jobCategory.id]);
                             setSelectedCategories([jobCategory]);
@@ -1081,14 +1081,14 @@ export function PostJobForm({
                   </div>
                 ) : null}
               </div>
-              <p className="text-xs text-muted-foreground font-sans">
+              <p className="font-sans text-xs text-[#686c72] dark:text-[#9a9fa5]">
                 {t("categoriesHint")}
               </p>
               {!hasSelectedCategory &&
               isCategoryMenuOpen &&
               !categoriesLoading &&
               categoryOptions.length === 0 ? (
-                <p className="text-xs text-muted-foreground font-sans">
+                <p className="font-sans text-xs text-[#686c72] dark:text-[#9a9fa5]">
                   {categoryInput.trim()
                     ? t("categoriesNoMatch")
                     : t("categoriesEmpty")}
@@ -1098,7 +1098,7 @@ export function PostJobForm({
                 {selectedCategories.map((jobCategory) => (
                   <Badge
                     key={jobCategory.id}
-                    className="rounded-full border border-[#D0E1F8] dark:border-[#0069D3]/30 bg-[#EBF3FE] dark:bg-[#0069D3]/15 px-3 py-1 text-xs font-medium font-sans text-[#0069D3] dark:text-blue-200 hover:bg-[#D0E1F8]/60 dark:hover:bg-[#0069D3]/25"
+                    className="rounded-none border border-[#0069d3]/30 bg-[#0069d3]/10 px-3 py-1 font-mono text-[11px] font-medium text-[#0069D3] hover:bg-[#0069d3]/15 dark:border-[#388efa]/30 dark:bg-[#388efa]/15 dark:text-[#388efa]"
                   >
                     {jobCategory.name}
                     <button
@@ -1127,14 +1127,14 @@ export function PostJobForm({
       <Button
         type="button"
         variant="ghost"
-        className="h-10 rounded-full px-5 text-xs font-medium font-sans bg-[#F1F0F5] dark:bg-zinc-800 hover:bg-[#EAE9F0] dark:hover:bg-zinc-700 text-foreground cursor-pointer transition-colors"
+        className="h-10 cursor-pointer rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#090a0c] transition-colors hover:bg-[#e8eaee] dark:border-white/15 dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:hover:bg-[#23272c]"
         onClick={close}
       >
         {t("cancel")}
       </Button>
       <Button
         type="submit"
-        className="h-10 rounded-full px-6 text-xs font-semibold font-sans bg-[#0069D3] text-white hover:bg-blue-600 dark:bg-[#0069D3] dark:hover:bg-blue-500 shadow-xs cursor-pointer transition-colors"
+        className="h-10 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-6 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#fafafa] transition-colors hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
         disabled={
           form.formState.isSubmitting ||
           !isJobEditable ||
@@ -1155,39 +1155,39 @@ export function PostJobForm({
         }
       }}
     >
-      <AlertDialogContent className="max-w-md rounded-[26px] border border-black/5 dark:border-white/10 bg-white dark:bg-zinc-900 p-6 shadow-2xl font-sans">
+      <AlertDialogContent className="max-w-md rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-6 font-sans shadow-none dark:border-white/12 dark:bg-[#121416]">
         <div className="flex flex-col gap-4">
           <div className="flex items-start gap-3">
-            <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900/50 text-[#0069D3] dark:text-blue-300 mt-0.5">
+            <div className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-none border border-[#0069d3]/30 bg-[#0069d3]/10 text-[#0069D3] dark:border-[#388efa]/30 dark:bg-[#388efa]/15 dark:text-[#388efa]">
               <AlertTriangle className="size-4.5" />
             </div>
             <div className="space-y-1">
-              <AlertDialogTitle className="text-base font-bold text-foreground font-sans">
+              <AlertDialogTitle className="font-sans text-base font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("confirmUpdateTitle")}
               </AlertDialogTitle>
-              <p className="text-xs text-muted-foreground font-sans leading-relaxed">
+              <p className="font-sans text-xs leading-relaxed text-[#686c72] dark:text-[#9a9fa5]">
                 {t("confirmUpdateDesc", { count: proposalsCount })}
               </p>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-blue-200/60 dark:border-blue-900/40 bg-blue-50/60 dark:bg-blue-950/20 p-4 space-y-2.5">
+          <div className="space-y-2.5 rounded-none border border-[#0069d3]/25 bg-[#0069d3]/5 p-4 dark:border-[#388efa]/25 dark:bg-[#388efa]/10">
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center rounded-full bg-[#0069D3] text-white text-[11px] font-semibold px-2.5 py-0.5">
+              <span className="inline-flex items-center rounded-none bg-[#0069D3] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.05em] text-white dark:bg-[#388efa] dark:text-[#090a0c]">
                 {t("existingProposalsCount", { count: proposalsCount })}
               </span>
             </div>
-            <ul className="space-y-1.5 text-xs text-foreground/80 leading-relaxed font-sans">
+            <ul className="space-y-1.5 font-sans text-xs leading-relaxed text-[#4b5563] dark:text-[#c7ccd2]">
               <li className="flex items-start gap-2">
-                <span className="text-[#0069D3] font-bold">•</span>
+                <span className="font-bold text-[#0069D3] dark:text-[#388efa]">•</span>
                 <span>{t("confirmUpdatePoint1")}</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-[#0069D3] font-bold">•</span>
+                <span className="font-bold text-[#0069D3] dark:text-[#388efa]">•</span>
                 <span>{t("confirmUpdatePoint2")}</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-[#0069D3] font-bold">•</span>
+                <span className="font-bold text-[#0069D3] dark:text-[#388efa]">•</span>
                 <span>{t("confirmUpdatePoint3")}</span>
               </li>
             </ul>
@@ -1202,25 +1202,25 @@ export function PostJobForm({
                   void executeSave(pendingUpdateData);
                 }
               }}
-              className="group flex w-full items-center justify-between rounded-full px-4 py-2.5 bg-[#0069D3] hover:bg-blue-600 disabled:opacity-50 text-white cursor-pointer transition-all duration-200 outline-none shadow-xs font-sans"
+              className="group flex w-full cursor-pointer items-center justify-between rounded-none border border-[#090a0c] bg-[#090a0c] px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#fafafa] transition-colors outline-none hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white disabled:opacity-50 dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
             >
-              <span className="text-xs font-semibold">
+              <span>
                 {form.formState.isSubmitting
                   ? t("saving")
                   : t("confirmUpdateAction")}
               </span>
-              <ChevronRight className="size-3.5 text-white/70 group-hover:text-white group-hover:translate-x-0.5 transition-all" />
+              <ChevronRight className="size-3.5 opacity-75 transition-transform group-hover:translate-x-0.5" />
             </button>
 
             <AlertDialogCancel
               disabled={form.formState.isSubmitting}
-              className="group flex w-full items-center justify-between rounded-full px-4 py-2.5 bg-[#F1F0F5] hover:bg-[#EAE9F0] dark:bg-zinc-800/80 dark:hover:bg-zinc-800 text-foreground cursor-pointer transition-all duration-200 outline-none border-0 m-0 h-auto font-sans"
+              className="group m-0 flex h-auto w-full cursor-pointer items-center justify-between rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-4 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#090a0c] transition-colors outline-none hover:bg-[#e8eaee] dark:border-white/15 dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:hover:bg-[#23272c]"
             >
               <div className="flex items-center gap-2">
-                <X className="size-3.5 text-muted-foreground" />
-                <span className="text-xs font-medium">{t("cancel")}</span>
+                <X className="size-3.5 text-[#686c72] dark:text-[#9a9fa5]" />
+                <span>{t("cancel")}</span>
               </div>
-              <ChevronRight className="size-3.5 text-muted-foreground/50 group-hover:text-foreground group-hover:translate-x-0.5 transition-all" />
+              <ChevronRight className="size-3.5 text-[#686c72] transition-transform group-hover:translate-x-0.5 dark:text-[#9a9fa5]" />
             </AlertDialogCancel>
           </div>
         </div>
@@ -1246,18 +1246,18 @@ export function PostJobForm({
       >
         {fields}
         {isDialog ? (
-          <SheetFooter className="mt-8 flex flex-row items-center justify-end gap-3 border-t border-border/60 pt-5 font-sans">
+          <SheetFooter className="mt-8 flex flex-row items-center justify-end gap-3 border-t border-[#090a0c]/12 pt-5 font-sans dark:border-white/10">
             <Button
               type="button"
               variant="ghost"
-              className="h-10 rounded-full px-5 text-xs font-medium font-sans bg-[#F1F0F5] dark:bg-zinc-800 hover:bg-[#EAE9F0] dark:hover:bg-zinc-700 text-foreground cursor-pointer transition-colors"
+              className="h-10 cursor-pointer rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#090a0c] transition-colors hover:bg-[#e8eaee] dark:border-white/15 dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:hover:bg-[#23272c]"
               onClick={close}
             >
               {t("cancel")}
             </Button>
             <Button
               type="submit"
-              className="h-10 rounded-full px-6 text-xs font-semibold font-sans bg-[#0069D3] text-white hover:bg-blue-600 dark:bg-[#0069D3] dark:hover:bg-blue-500 shadow-xs cursor-pointer transition-colors"
+              className="h-10 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-6 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#fafafa] transition-colors hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
               disabled={
                 form.formState.isSubmitting ||
                 !isJobEditable ||
@@ -1284,14 +1284,14 @@ export function PostJobForm({
       <SheetContent
         side="right"
         closeLabel={tCommon("close")}
-        className="w-full sm:max-w-2xl md:max-w-3xl lg:max-w-4xl overflow-y-auto p-6 sm:p-8 bg-background border-l border-border shadow-2xl rounded-l-[28px] flex flex-col justify-between font-sans"
+        className="flex w-full flex-col justify-between overflow-y-auto rounded-none border-l border-[#090a0c]/15 bg-[#ffffff] p-6 font-sans text-[#090a0c] dark:border-white/12 dark:bg-[#121416] dark:text-[#f0f2f5] sm:max-w-2xl sm:p-8 md:max-w-3xl lg:max-w-4xl"
       >
         <div className="flex flex-col font-sans">
-          <SheetHeader className="p-0 pb-6 border-b border-border/60 font-sans">
-            <SheetTitle className="text-xl font-bold tracking-tight text-foreground font-sans">
+          <SheetHeader className="border-b border-[#090a0c]/12 p-0 pb-6 font-sans dark:border-white/10">
+            <SheetTitle className="font-sans text-xl font-semibold tracking-tight text-[#090a0c] dark:text-[#f0f2f5]">
               {job ? t("editTitle") : t("newTitle")}
             </SheetTitle>
-            <SheetDescription className="text-xs text-muted-foreground mt-1 font-sans">
+            <SheetDescription className="mt-1 font-sans text-xs text-[#686c72] dark:text-[#9a9fa5]">
               {job ? t("editDescription") : t("newDescription")}
             </SheetDescription>
           </SheetHeader>

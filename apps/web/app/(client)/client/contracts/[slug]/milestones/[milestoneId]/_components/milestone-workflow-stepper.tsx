@@ -144,25 +144,25 @@ export function MilestoneWorkflowStepper({
                 {/* Step Icon Badge */}
                 <div className="relative z-10 mb-2 flex items-center justify-center">
                   {step.status === "completed" && (
-                    <div className="flex size-7 items-center justify-center rounded-full bg-emerald-600 text-white shadow-2xs">
+                    <div className="flex size-7 items-center justify-center rounded-none bg-emerald-600 text-white">
                       <Check className="size-3.5 stroke-[3]" />
                     </div>
                   )}
 
                   {step.status === "current" && (
-                    <div className="relative flex size-7 items-center justify-center rounded-full bg-[#0069D3] text-white shadow-2xs ring-4 ring-blue-500/20">
+                    <div className="relative flex size-7 items-center justify-center rounded-none bg-[#0069D3] text-white ring-2 ring-[#0069d3]/25 dark:bg-[#388efa] dark:text-[#090a0c]">
                       <Loader2 className="size-3.5 animate-spin" />
                     </div>
                   )}
 
                   {step.status === "warning" && (
-                    <div className="flex size-7 items-center justify-center rounded-full bg-amber-600 text-white shadow-2xs ring-4 ring-amber-500/20">
+                    <div className="flex size-7 items-center justify-center rounded-none bg-amber-600 text-white ring-2 ring-amber-500/25">
                       <RotateCcw className="size-3.5 stroke-[2.5]" />
                     </div>
                   )}
 
                   {step.status === "upcoming" && (
-                    <div className="flex size-7 items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-zinc-400">
+                    <div className="flex size-7 items-center justify-center rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] text-[#686c72] dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
                       <Icon className="size-3" />
                     </div>
                   )}
@@ -171,14 +171,14 @@ export function MilestoneWorkflowStepper({
                 {/* Step Label & Sublabel */}
                 <div className="space-y-0.5">
                   <p
-                    className={`text-xs leading-tight ${
+                    className={`font-mono text-[11px] uppercase tracking-[0.04em] leading-tight ${
                       step.status === "completed"
-                        ? "text-foreground font-bold"
+                        ? "font-bold text-[#090a0c] dark:text-[#f0f2f5]"
                         : step.status === "current"
-                          ? "text-[#0069D3] dark:text-blue-400 font-extrabold"
+                          ? "font-extrabold text-[#0069D3] dark:text-[#388efa]"
                           : step.status === "warning"
-                            ? "text-amber-600 dark:text-amber-400 font-bold"
-                            : "text-muted-foreground font-medium"
+                            ? "font-bold text-amber-600 dark:text-amber-400"
+                            : "font-medium text-[#686c72] dark:text-[#9a9fa5]"
                     }`}
                   >
                     {step.label}

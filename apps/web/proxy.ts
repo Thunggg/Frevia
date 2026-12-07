@@ -13,7 +13,6 @@ import { NextResponse } from "next/server";
 //   - "/find-work"  : duyệt danh sách công việc   (GET /api/jobs public)
 //   - "/job"        : chi tiết công việc           (GET /api/jobs/:slug public)
 //   - "/forum"      : đọc diễn đàn (danh mục, bài viết, chi tiết) — các GET /api/forums public
-//   - "/clients"    : hồ sơ công khai của client    (GET /api/clients/:userId public)
 const AUTH_ROUTES = ["/login", "/register", "/forgot-password"];
 const PUBLIC_ROUTES = [
   "/",
@@ -21,7 +20,6 @@ const PUBLIC_ROUTES = [
   "/job",
   "/jobs",
   "/forum",
-  "/clients",
   "/user-agreement",
   "/privacy-policy",
 ];

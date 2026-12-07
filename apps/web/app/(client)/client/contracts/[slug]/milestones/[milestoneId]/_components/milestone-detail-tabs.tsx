@@ -55,7 +55,7 @@ export function MilestoneDetailTabs({
   const tabs = allTabs.filter((t) => t.visible);
 
   return (
-    <div className="flex h-8 items-center gap-1 overflow-x-auto rounded-full bg-[#F1F0F5] p-1 text-xs dark:bg-muted w-fit scrollbar-none">
+    <div className="flex h-9 w-fit items-center gap-1 overflow-x-auto rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] p-1 text-xs dark:border-white/10 dark:bg-[#121416] scrollbar-none">
       {tabs.map((tab) => {
         const Icon = tab.icon;
         const isActive = activeTab === tab.key;
@@ -66,13 +66,13 @@ export function MilestoneDetailTabs({
             type="button"
             onClick={() => onTabChange(tab.key)}
             className={`
-              inline-flex h-6 cursor-pointer items-center gap-1.5
-              whitespace-nowrap rounded-full px-3
-              font-medium transition-all text-xs
+              inline-flex h-7 cursor-pointer items-center gap-1.5
+              whitespace-nowrap rounded-none px-3
+              font-mono text-[11px] uppercase tracking-[0.05em] transition-all
               ${
                 isActive
-                  ? "bg-background font-semibold text-foreground shadow-xs"
-                  : "text-muted-foreground hover:text-foreground"
+                  ? "bg-[#ffffff] font-semibold text-[#090a0c] dark:bg-[#1a1d21] dark:text-[#f0f2f5]"
+                  : "text-[#686c72] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]"
               }
             `}
           >
@@ -81,11 +81,11 @@ export function MilestoneDetailTabs({
             {typeof tab.count === "number" && tab.count > 0 && (
               <span
                 className={`
-                  rounded-full px-1.5 py-0 text-[10px] font-semibold leading-tight
+                  rounded-none px-1.5 py-0 font-mono text-[10px] font-semibold leading-tight tabular-nums
                   ${
                     isActive
-                      ? "bg-[#0069D3]/10 text-[#0069D3]"
-                      : "bg-muted-foreground/15 text-muted-foreground"
+                      ? "bg-[#0069D3]/10 text-[#0069D3] dark:bg-[#388efa]/15 dark:text-[#388efa]"
+                      : "bg-[#090a0c]/10 text-[#686c72] dark:bg-white/10 dark:text-[#9a9fa5]"
                   }
                 `}
               >

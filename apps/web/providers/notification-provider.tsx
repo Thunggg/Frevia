@@ -339,35 +339,39 @@ export function NotificationProvider({
 
       <AlertDialog open={modalState.isOpen}>
         <AlertDialogContent
-          className="max-w-md border-border/80 p-6 shadow-2xl sm:max-w-md"
+          className="max-w-md rounded-none border-[#090a0c]/15 bg-[#ffffff] p-7 shadow-[0_24px_60px_-16px_rgba(9,10,12,0.2)] dark:border-white/12 dark:bg-[#121416] dark:shadow-[0_24px_60px_-16px_rgba(0,0,0,0.7)] sm:max-w-md"
           onEscapeKeyDown={(e) => e.preventDefault()}
         >
           <AlertDialogHeader className="flex flex-col items-center gap-3 text-center sm:items-center sm:text-center">
             <div
-              className={`flex size-14 items-center justify-center rounded-full ${
+              className={`flex size-12 items-center justify-center rounded-none border ${
                 modalState.type === "BANNED"
-                  ? "bg-destructive/15 text-destructive"
-                  : "bg-amber-500/15 text-amber-600 dark:text-amber-400"
+                  ? "border-[#e7000b]/25 bg-[#e7000b]/10 text-[#e7000b] dark:border-[#ff6467]/30 dark:bg-[#ff6467]/12 dark:text-[#ff6467]"
+                  : "border-amber-600/25 bg-amber-600/10 text-amber-700 dark:border-amber-400/30 dark:bg-amber-400/12 dark:text-amber-300"
               }`}
             >
               {modalState.type === "BANNED" ? (
-                <Lock className="size-7 stroke-[2.2]" />
+                <Lock className="size-5" />
               ) : (
-                <ShieldAlert className="size-7 stroke-[2.2]" />
+                <ShieldAlert className="size-5" />
               )}
             </div>
-            <AlertDialogTitle className="cursor-pointer text-xl font-bold tracking-tight text-foreground">
+            <AlertDialogTitle className="text-xl font-medium tracking-[-0.02em] text-[#090a0c] dark:text-[#f0f2f5]">
               {modalTitle}
             </AlertDialogTitle>
-            <AlertDialogDescription className="cursor-pointer text-sm leading-relaxed text-muted-foreground">
+            <AlertDialogDescription className="text-sm leading-relaxed text-[#686c72] dark:text-[#9a9fa5]">
               {modalDescription}
             </AlertDialogDescription>
           </AlertDialogHeader>
 
-          <AlertDialogFooter className="mt-4 sm:justify-center">
+          <AlertDialogFooter className="mt-5 sm:justify-center">
             <Button
               variant={modalState.type === "BANNED" ? "destructive" : "default"}
-              className="w-full sm:w-auto min-w-36 font-medium gap-2"
+              className={`h-10 w-full rounded-none font-medium gap-2 sm:w-auto min-w-40 ${
+                modalState.type === "BANNED"
+                  ? "bg-[#e7000b] text-white hover:bg-[#c80009] dark:bg-[#ff6467] dark:text-[#090a0c]"
+                  : "border border-[#090a0c] bg-[#090a0c] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+              }`}
               onClick={handleConfirmLogout}
               disabled={isLoggingOut}
             >

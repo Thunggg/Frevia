@@ -53,6 +53,8 @@ export function MatchingProgressBar({
   onProgressChangeRef.current = onProgressChange;
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
+  const tRef = useRef(t);
+  tRef.current = t;
   const readyFiredRef = useRef<string | null>(null);
   const lastCompletedTokenRef = useRef<number>(completedToken);
 
@@ -99,7 +101,7 @@ export function MatchingProgressBar({
           consecutivePollErrors += 1;
           if (consecutivePollErrors >= 2 && !cancelled) {
             if (pollTimer) clearInterval(pollTimer);
-            setPollError(t("progressConnectionLost"));
+            setPollError(tRef.current("progressConnectionLost"));
           }
         }
       };
@@ -264,27 +266,29 @@ export function MatchingProgressBar({
 
   return (
     <div
-      className={`mb-3 rounded-lg border px-3.5 py-2.5 space-y-2 ${
+      className={`mb-3 rounded-none border px-3.5 py-2.5 space-y-2 ${
         status === "FAILED"
-          ? "border-amber-500/30 bg-amber-500/5"
-          : "border-border bg-card"
+          ? "border-amber-600/35 bg-amber-600/8 dark:border-amber-400/30 dark:bg-amber-400/10"
+          : "border-[#090a0c]/12 bg-[#f4f5f7] dark:border-white/12 dark:bg-[#121416]"
       }`}
     >
       <div className="flex items-center justify-between gap-2 text-xs">
-        <div className="flex items-center gap-2 min-w-0">
+        <div className="flex min-w-0 items-center gap-2">
           {status === "READY" ? (
-            <CheckCircle2 className="size-3.5 text-emerald-600 shrink-0" />
+            <CheckCircle2 className="size-3.5 shrink-0 text-[#059669] dark:text-[#34d399]" />
           ) : status === "FAILED" ? (
-            <AlertTriangle className="size-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+            <AlertTriangle className="size-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
           ) : (
-            <Loader2 className="size-3.5 animate-spin text-foreground shrink-0" />
+            <Loader2 className="size-3.5 shrink-0 animate-spin text-[#0069d3] dark:text-[#388efa]" />
           )}
-          <span className="font-medium text-foreground truncate">{stepText}</span>
+          <span className="truncate font-medium text-[#090a0c] dark:text-[#f0f2f5]">
+            {stepText}
+          </span>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex shrink-0 items-center gap-2">
           {status !== "FAILED" && (
-            <span className="tabular-nums font-medium text-muted-foreground">
+            <span className="font-mono text-[11px] font-medium tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
               {Math.min(100, Math.max(0, Math.round(pct)))}%
             </span>
           )}
@@ -295,7 +299,7 @@ export function MatchingProgressBar({
               variant="ghost"
               disabled={busy}
               onClick={handleCancel}
-              className="h-6 px-2 text-xs"
+              className="h-6 rounded-none px-2 font-mono text-[10.5px] uppercase tracking-[0.06em]"
             >
               {t("cancel")}
             </Button>
@@ -307,7 +311,7 @@ export function MatchingProgressBar({
               variant="outline"
               disabled={busy}
               onClick={handleRetry}
-              className="h-6 px-2 text-xs gap-1"
+              className="h-6 gap-1 rounded-none border-[#090a0c]/15 px-2 font-mono text-[10.5px] uppercase tracking-[0.06em] dark:border-white/15"
             >
               <RefreshCw className="size-3" />
               {t("retry")}
@@ -318,7 +322,7 @@ export function MatchingProgressBar({
               <button
                 type="button"
                 onClick={onClose}
-                className="text-muted-foreground hover:text-foreground cursor-pointer"
+                className="cursor-pointer text-[#686c72] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]"
                 aria-label={t("close")}
               >
                 <X className="size-3.5" />
@@ -328,10 +332,12 @@ export function MatchingProgressBar({
       </div>
 
       {status !== "FAILED" && (
-        <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
+        <div className="h-1.5 w-full overflow-hidden rounded-none border border-[#090a0c]/10 bg-[#ffffff] dark:border-white/10 dark:bg-[#090a0c]">
           <div
             className={`h-full transition-all duration-300 ease-out ${
-              status === "READY" ? "bg-emerald-600" : "bg-foreground/80"
+              status === "READY"
+                ? "bg-[#059669] dark:bg-[#34d399]"
+                : "bg-[#0069d3] dark:bg-[#388efa]"
             }`}
             style={{ width: `${Math.min(100, Math.max(5, pct))}%` }}
           />
