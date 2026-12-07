@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   HttpException,
   HttpStatus,
   Injectable,
@@ -90,6 +91,7 @@ export class RecommendationService {
       // Stage 1 + 2 via pgvector (HNSW + live hard filters + dismissals) when indexed
       let rankedItems: Array<{ doc: JobDocument; item: AiRecommendItem }> = [];
       let embeddingModel = DEFAULT_EMBED_MODEL;
+      let usedPgvector = false;
 
       if (typeof this.repository.findJobsByIds === 'function') {
         const pgResults = await this.ai.recommend({
@@ -100,6 +102,7 @@ export class RecommendationService {
           ownerId: String(userId),
           requesterUserId: userId,
         });
+        usedPgvector = true;
         const jobIds = pgResults
           .map((r) => parseEntityId(r.id, 'jd'))
           .filter((id): id is number => id !== null);
@@ -114,8 +117,8 @@ export class RecommendationService {
         }
       }
 
-      // Cold-start / unindexed fallback: query open jobs from PG and run stateless hybrid rank
-      if (rankedItems.length === 0) {
+      // Stateless fallback only when pgvector retrieval was not used (avoids 60s+ CPU re-encoding on genuine 0-match queries)
+      if (!usedPgvector && rankedItems.length === 0) {
         const jobs = await this.repository.listOpenJobs({
           excludeClientId: userId,
           excludeAppliedByUserId: userId,
@@ -285,6 +288,10 @@ export class RecommendationService {
       throw RecommendationForbiddenException();
     }
 
+    if (job.status !== 'OPEN') {
+      return { data: [], updatedAt: null, fromCache: false, notice: null };
+    }
+
     // Cache-First (24h TTL): return saved recommendations immediately unless ?fresh=true
     if (!query.fresh) {
       const cached = await this.loadCachedFreelancers(userId, job.id, query.limit, {
@@ -304,6 +311,7 @@ export class RecommendationService {
       let rankedItems: Array<{ doc: FreelancerDocument; item: AiRecommendItem }> =
         [];
       let embeddingModel = DEFAULT_EMBED_MODEL;
+      let usedPgvector = false;
 
       if (typeof this.repository.findFreelancersByProfileIds === 'function') {
         const pgResults = await this.ai.recommend({
@@ -317,6 +325,7 @@ export class RecommendationService {
           requireKyc: true,
           excludeBusy: true,
         });
+        usedPgvector = true;
         const profileIds = pgResults
           .map((r) => parseEntityId(r.id, 'cv'))
           .filter((id): id is number => id !== null);
@@ -332,7 +341,8 @@ export class RecommendationService {
         }
       }
 
-      if (rankedItems.length === 0) {
+      // Stateless fallback only when pgvector retrieval was not used (avoids 60s+ CPU re-encoding on genuine 0-match jobs)
+      if (!usedPgvector && rankedItems.length === 0) {
         const freelancers = await this.repository.listFreelancers({
           excludeUserId: userId,
           requireKyc: true,
@@ -598,9 +608,10 @@ export class RecommendationService {
     const cooldownKey = `cv_${cv.profileId}`;
     this.assertRefreshCooldownReady(cooldownKey);
 
-    const version = Math.max(1, Math.floor(Date.now() / 1000) % 90000);
+    const version = Math.max(1, Math.floor(Date.now() / 1000) % 999999);
     let created;
     try {
+      await this.ai.checkHealth();
       created = await this.ai.enqueuePayloadJob({
         documentType: 'cv',
         documentId: `cv_${cv.profileId}`,
@@ -641,12 +652,19 @@ export class RecommendationService {
     if (job.clientId !== userId) {
       throw RecommendationForbiddenException();
     }
+    if (job.status !== 'OPEN') {
+      throw new BadRequestException({
+        code: 'JOB_NOT_OPEN',
+        message: 'Only open jobs can refresh AI recommended candidates.',
+      });
+    }
     const cooldownKey = `jd_${job.id}`;
     this.assertRefreshCooldownReady(cooldownKey);
 
-    const version = Math.max(1, Math.floor(Date.now() / 1000) % 90000);
+    const version = Math.max(1, Math.floor(Date.now() / 1000) % 999999);
     let created;
     try {
+      await this.ai.checkHealth();
       created = await this.ai.enqueuePayloadJob({
         documentType: 'jd',
         documentId: `jd_${job.id}`,
@@ -733,12 +751,44 @@ export class RecommendationService {
       throw RecommendationNotFoundException();
     }
 
+    const { matchedSkills: localMatched, missingSkills: localMissing } =
+      computeLocalSkillOverlap(job, cv);
+
+    res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-cache, no-transform');
+    res.setHeader('Connection', 'keep-alive');
+    res.flushHeaders?.();
+
+    const sendFallbackDone = (reason: string) => {
+      if (res.writableEnded) return;
+      res.write(
+        `event: done\ndata: ${JSON.stringify({
+          ready: false,
+          summary: null,
+          actionable_tip: null,
+          matched_skills: localMatched,
+          missing_skills: localMissing,
+          claims: [],
+          fallback_reason: reason,
+          model: '',
+          duration_ms: 0,
+          cache_hit: false,
+        })}\n\n`,
+      );
+      res.end();
+    };
+
+    const controller = new AbortController();
+    res.on('close', () => controller.abort());
+
     const url = `${this.ai.getServiceBaseUrl()}/internal/explain/stream`;
-    await this.proxySse(
-      url,
-      {
+    try {
+      const upstream = await fetch(url, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          ...this.ai.getAuthHeaders(),
+        },
         body: JSON.stringify({
           job: buildJobPayload(job),
           cv: buildCvPayload(cv),
@@ -760,9 +810,33 @@ export class RecommendationService {
           viewer_role:
             recommendation.sourceType === 'CV' ? 'freelancer' : 'client',
         }),
-      },
-      res,
-    );
+        signal: controller.signal,
+      });
+
+      if (!upstream.ok || !upstream.body) {
+        const errText = await upstream.text().catch(() => '');
+        const disabled = errText.includes('AI_FEATURE_DISABLED');
+        sendFallbackDone(
+          disabled
+            ? 'AI_FEATURE_DISABLED'
+            : 'AI service explanation unavailable',
+        );
+        return;
+      }
+
+      const reader = upstream.body.getReader();
+      const decoder = new TextDecoder();
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        res.write(decoder.decode(value, { stream: true }));
+      }
+      if (!res.writableEnded) {
+        res.end();
+      }
+    } catch {
+      sendFallbackDone('AI service explanation unavailable');
+    }
   }
 
   /** UC-44.07: Hide irrelevant recommendation directly in Supabase PG (works even if AI server is offline) */
@@ -821,12 +895,25 @@ export class RecommendationService {
 
   private toAiUnavailableException(error: unknown): ServiceUnavailableException {
     const raw = error instanceof Error ? error.message : String(error);
-    const disabled = raw.includes('AI_FEATURE_DISABLED');
+    const errorCode =
+      typeof (error as { code?: unknown })?.code === 'string'
+        ? (error as { code: string }).code
+        : undefined;
+    const disabled =
+      errorCode === 'AI_FEATURE_DISABLED' || raw.includes('AI_FEATURE_DISABLED');
+    const paused =
+      errorCode === 'AI_WORKER_PAUSED' || raw.includes('AI_WORKER_PAUSED');
     return new ServiceUnavailableException({
-      code: disabled ? 'AI_FEATURE_DISABLED' : 'AI_SERVICE_UNAVAILABLE',
+      code: disabled
+        ? 'AI_FEATURE_DISABLED'
+        : paused
+          ? 'AI_WORKER_PAUSED'
+          : 'AI_SERVICE_UNAVAILABLE',
       message: disabled
         ? 'AI recommendations are temporarily under maintenance.'
-        : 'AI recommendations are temporarily unavailable. Please try again later.',
+        : paused
+          ? 'AI processing queue is currently paused by administrator.'
+          : 'AI recommendations are temporarily unavailable. Please try again later.',
     });
   }
 

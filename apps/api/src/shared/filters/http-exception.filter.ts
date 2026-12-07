@@ -76,7 +76,9 @@ export class HttpExceptionFilter implements ExceptionFilter {
         } else if (typeof resObj.error === 'string') {
           errorMsg = resObj.error;
         }
-        if (
+        if (typeof resObj.code === 'string' && resObj.code.trim()) {
+          errorCode = resObj.code;
+        } else if (
           typeof resObj.statusCode === 'number' ||
           typeof resObj.statusCode === 'string'
         ) {

@@ -6,42 +6,15 @@ import {
   Param,
   Patch,
   Post,
-  Query,
 } from '@nestjs/common';
 
 import { UserActive } from '../../shared/decorators/user-active.decorators';
 import { AdminAiService } from './admin-ai.service';
 
-// Admin AI Matching Management (UC-51.01, UC-51.02)
+// Admin AI Feature Controls & Cache Management (UC-51.02)
 @Controller('admin/ai')
 export class AdminAiController {
   constructor(private readonly service: AdminAiService) {}
-
-  @Post('reindex')
-  triggerBulkReindex(
-    @UserActive('roleName') roleName: string,
-    @Body() body?: { version?: number },
-  ) {
-    return this.service.triggerBulkReindex(roleName, body?.version);
-  }
-
-  @Get('queue')
-  getQueueOverview(
-    @UserActive('roleName') roleName: string,
-    @Query('status') status?: string,
-    @Query('limit') limitRaw?: string,
-  ) {
-    const limit = limitRaw ? Math.min(200, Math.max(1, Number(limitRaw) || 50)) : 50;
-    return this.service.getQueueOverview(roleName, status, limit);
-  }
-
-  @Post('queue/:action')
-  controlQueue(
-    @UserActive('roleName') roleName: string,
-    @Param('action') action: string,
-  ) {
-    return this.service.controlQueue(roleName, action);
-  }
 
   @Get('feature-flags')
   listFeatureFlags(@UserActive('roleName') roleName: string) {

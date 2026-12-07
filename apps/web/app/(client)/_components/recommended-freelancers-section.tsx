@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useQuery } from "@tanstack/react-query";
@@ -131,6 +131,7 @@ export function RecommendedFreelancersSection({
       candidateName: "",
     });
   const [refreshJobId, setRefreshJobId] = useState<string | null>(null);
+  const [isStartingRefresh, setIsStartingRefresh] = useState(false);
   const [isRefreshingCandidates, setIsRefreshingCandidates] = useState(false);
   const [refreshPercent, setRefreshPercent] = useState<number | null>(null);
   const [refreshError, setRefreshError] = useState<string | null>(null);
@@ -141,13 +142,14 @@ export function RecommendedFreelancersSection({
   const [freshCandidates, setFreshCandidates] = useState<
     RecommendedFreelancerType[] | null
   >(null);
+  const [showInitialProgress, setShowInitialProgress] = useState(false);
+  const initialProgressShownRef = useRef(false);
 
-  const isClosedFinal =
-    jobStatus === "CANCELLED" || jobStatus === "COMPLETED";
+  const isOpenJob = jobStatus === "OPEN";
 
   const recommendedQuery = useQuery({
     queryKey: ["recommended-freelancers", jobId, limit],
-    enabled: canViewRecommendedFreelancers && !isClosedFinal,
+    enabled: canViewRecommendedFreelancers && isOpenJob,
     queryFn: async () => {
       const res = await recommendationApiRequest.getRecommendedFreelancers(
         jobId,
@@ -158,11 +160,44 @@ export function RecommendedFreelancersSection({
         setUpdatedAt(res.data.updatedAt);
       }
       setFreshCandidates(null);
+      if (initialProgressShownRef.current) {
+        initialProgressShownRef.current = false;
+        if (res.data?.notice) {
+          const msg =
+            res.data.notice === "AI_FEATURE_DISABLED"
+              ? t("refreshMaintenance")
+              : t("refreshUnavailable");
+          setRefreshError(msg);
+        } else if (!res.data?.fromCache) {
+          setRefreshError(null);
+          setRefreshCompletedToken((n) => n + 1);
+        } else {
+          setRefreshError(null);
+        }
+      }
       return res.data?.data ?? [];
     },
   });
 
-  if (!canViewRecommendedFreelancers || isClosedFinal) {
+  const isInitialLoading =
+    recommendedQuery.isLoading ||
+    (recommendedQuery.isFetching && recommendedQuery.data === undefined);
+
+  useEffect(() => {
+    if (!isInitialLoading) {
+      setShowInitialProgress(false);
+      initialProgressShownRef.current = false;
+      return;
+    }
+    setRefreshError(null);
+    const timer = setTimeout(() => {
+      initialProgressShownRef.current = true;
+      setShowInitialProgress(true);
+    }, 1200);
+    return () => clearTimeout(timer);
+  }, [isInitialLoading]);
+
+  if (!canViewRecommendedFreelancers || !isOpenJob) {
     return null;
   }
 
@@ -192,15 +227,21 @@ export function RecommendedFreelancersSection({
             ? t("refreshMaintenance")
             : t("refreshUnavailable");
         setRefreshError(msg);
+        setRefreshJobId(null);
+        setIsRefreshingCandidates(false);
         toastError({ message: msg });
       } else {
         setRefreshError(null);
+        setRefreshJobId(null);
+        setIsRefreshingCandidates(false);
         setRefreshCompletedToken((n) => n + 1);
         toastSuccess({ message: t("refreshCandidatesSuccess") });
       }
     } catch {
       const msg = t("refreshCandidatesFailed");
       setRefreshError(msg);
+      setRefreshJobId(null);
+      setIsRefreshingCandidates(false);
       toastError({ message: msg });
     } finally {
       setIsRefreshingCandidates(false);
@@ -208,29 +249,32 @@ export function RecommendedFreelancersSection({
   };
 
   const handleRefreshCandidates = async () => {
-    if (isRefreshingCandidates || refreshJobId) return;
+    if (isStartingRefresh || isRefreshingCandidates || refreshJobId) return;
     setRefreshError(null);
-    setIsRefreshingCandidates(true);
+    setIsStartingRefresh(true);
     try {
       const res = await recommendationApiRequest.refreshFreelancers(jobId);
       setRefreshJobId(res.data.jobId);
-      setIsRefreshingCandidates(false);
+      setIsStartingRefresh(false);
     } catch (err: unknown) {
+      setIsStartingRefresh(false);
       const status = (err as { status?: number })?.status;
       if (status === 429) {
-        setIsRefreshingCandidates(false);
         toastError({ message: t("refreshCooldown") });
         return;
       }
       if (status !== 403 && status !== 404) {
-        const code = (err as { code?: string; response?: { code?: string } })?.code ??
-          (err as { response?: { code?: string } })?.response?.code;
+        const errObj = err as {
+          code?: string;
+          response?: { code?: string; error?: { code?: string } };
+        };
+        const code =
+          errObj?.response?.error?.code ?? errObj?.response?.code ?? errObj?.code;
         const msg =
-          code === "AI_FEATURE_DISABLED"
+          code === "AI_FEATURE_DISABLED" || code === "AI_WORKER_PAUSED"
             ? t("refreshMaintenance")
             : t("refreshUnavailable");
         setRefreshError(msg);
-        setIsRefreshingCandidates(false);
         toastError({ message: msg });
         return;
       }
@@ -310,13 +354,13 @@ export function RecommendedFreelancersSection({
             type="button"
             variant="outline"
             size="sm"
-            disabled={recommendedQuery.isFetching || isRefreshingCandidates || Boolean(refreshJobId)}
+            disabled={recommendedQuery.isFetching || isStartingRefresh || isRefreshingCandidates || Boolean(refreshJobId)}
             onClick={() => void handleRefreshCandidates()}
             className="h-8 rounded-lg px-3 text-xs font-medium cursor-pointer gap-1.5"
           >
             <RefreshCw
               className={`size-3.5 ${
-                recommendedQuery.isFetching || isRefreshingCandidates || refreshJobId
+                recommendedQuery.isFetching || isStartingRefresh || isRefreshingCandidates || refreshJobId
                   ? "animate-spin text-primary"
                   : ""
               }`}
@@ -332,13 +376,19 @@ export function RecommendedFreelancersSection({
 
       <MatchingProgressBar
         jobId={refreshJobId}
-        isRefreshing={isRefreshingCandidates || (recommendedQuery.isFetching && candidates.length > 0)}
+        isSubmitting={isStartingRefresh}
+        isRefreshing={isRefreshingCandidates || showInitialProgress}
         refreshError={refreshError}
         completedToken={refreshCompletedToken}
         onJobReady={() => {
           void refetchCandidatesKeepOld().finally(() => {
             setRefreshJobId(null);
           });
+        }}
+        onPollError={(msg) => {
+          setRefreshError(msg);
+          setRefreshJobId(null);
+          toastError({ message: msg });
         }}
         onProgressChange={setRefreshPercent}
         onClose={() => {
@@ -348,11 +398,13 @@ export function RecommendedFreelancersSection({
       />
 
       {/* Content */}
-      {recommendedQuery.isLoading ? (
+      {isInitialLoading ? (
         <div className="space-y-3">
-          <p className="text-xs text-muted-foreground">
-            {t("loadingRecommendedFreelancers")}
-          </p>
+          {!showInitialProgress && (
+            <p className="text-xs text-muted-foreground">
+              {t("loadingRecommendedFreelancers")}
+            </p>
+          )}
           <RecommendedFreelancersSkeleton />
         </div>
       ) : recommendedQuery.isError ? (

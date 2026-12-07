@@ -1,0 +1,93 @@
+% =================================================================
+% FILE: sections/ptai/2/sprint4.tex -- Sprint 4
+% AI Matching (UC-44.01--UC-44.07) & AI Matching Management (UC-51.01--UC-51.02)
+% =================================================================
+
+% ================= AI Matching =================
+
+\subsection{AI Matching}
+\label{sec:ptai-ai-matching}
+
+AI Matching provides two-stage semantic job and freelancer recommendations powered by PostgreSQL \texttt{pgvector} (1024-dimensional \texttt{BAAI/bge-m3} embeddings with HNSW cosine indexing), hybrid multi-factor scoring (\texttt{hybrid-2.0.0-pgvector}), grounded LLM explanations via local Ollama (\texttt{qwen3:4b}), real-time SSE job progress tracking, and per-user dismissal persistence. Both freelancer-facing Best Matches and client-facing Recommended Freelancers enforce a 24-hour cache-first policy, a 60-second manual refresh cooldown, a 25\% minimum relevance threshold (\texttt{MIN\_RECOMMENDATION\_SCORE = 0.25}), and strict identity/status eligibility filters.
+
+\subsubsection{UC-44.01 -- View Best Matches}
+
+\paragraph*{a. Class diagram}
+\kfig{0.94\textwidth}{images/sprint4/ptai/class-diagrams/UC-44_AI_Matching_Class_Diagram}{Class diagram of UC-44.01 View Best Matches}{fig:ptai-cls-uc-44-01}
+
+\paragraph*{b. Sequence diagram}
+\kfig{0.84\textwidth}{images/sprint4/ptai/UC-44.01_-_View_Best_Matches}{Sequence diagram of UC-44.01 View Best Matches}{fig:ptai-seq-uc-44-01}
+
+\paragraph*{c. Design Rationale: Two-Stage \texttt{pgvector} Hybrid Retrieval and 25\% Threshold}
+As illustrated in Figure~\ref{fig:ptai-seq-uc-44-01}, \texttt{RecommendationService} executes a cache-first lookup (24-hour TTL in \texttt{Recommendation}) before invoking \texttt{cv-matching} (\texttt{POST /internal/recommend}). Stage~1 queries \texttt{ai.document\_embeddings} via an HNSW cosine index (\texttt{m=16, ef\_construction=64}) to retrieve candidate \texttt{OPEN} jobs; Stage~2 computes \texttt{hybrid-2.0.0-pgvector} combining semantic similarity, skill overlap, experience fit, budget alignment, and preference signals. Candidates scoring below \texttt{0.25} (25\%) are filtered out across both the AI service and NestJS persistence layers, and at most the top 5 highest-scoring non-dismissed jobs are returned.
+
+\subsubsection{UC-44.02 -- Refresh Best Matches}
+
+\paragraph*{a. Class diagram}
+\kfig{0.94\textwidth}{images/sprint4/ptai/class-diagrams/UC-44_AI_Matching_Class_Diagram}{Class diagram of UC-44.02 Refresh Best Matches}{fig:ptai-cls-uc-44-02}
+
+\paragraph*{b. Sequence diagram}
+\kfig{0.84\textwidth}{images/sprint4/ptai/UC-44.02_-_Refresh_Best_Matches}{Sequence diagram of UC-44.02 Refresh Best Matches}{fig:ptai-seq-uc-44-02}
+
+\subsubsection{UC-44.03 -- View Recommended Freelancers}
+
+\paragraph*{a. Class diagram}
+\kfig{0.94\textwidth}{images/sprint4/ptai/class-diagrams/UC-44_AI_Matching_Class_Diagram}{Class diagram of UC-44.03 View Recommended Freelancers}{fig:ptai-cls-uc-44-03}
+
+\paragraph*{b. Sequence diagram}
+\kfig{0.84\textwidth}{images/sprint4/ptai/UC-44.03_-_View_Recommended_Freelancers}{Sequence diagram of UC-44.03 View Recommended Freelancers}{fig:ptai-seq-uc-44-03}
+
+\subsubsection{UC-44.04 -- Refresh Recommended Freelancers}
+
+\paragraph*{a. Class diagram}
+\kfig{0.94\textwidth}{images/sprint4/ptai/class-diagrams/UC-44_AI_Matching_Class_Diagram}{Class diagram of UC-44.04 Refresh Recommended Freelancers}{fig:ptai-cls-uc-44-04}
+
+\paragraph*{b. Sequence diagram}
+\kfig{0.84\textwidth}{images/sprint4/ptai/UC-44.04_-_Refresh_Recommended_Freelancers}{Sequence diagram of UC-44.04 Refresh Recommended Freelancers}{fig:ptai-seq-uc-44-04}
+
+\subsubsection{UC-44.05 -- View AI Match Explanation}
+
+\paragraph*{a. Class diagram}
+\kfig{0.94\textwidth}{images/sprint4/ptai/class-diagrams/UC-44_AI_Matching_Class_Diagram}{Class diagram of UC-44.05 View AI Match Explanation}{fig:ptai-cls-uc-44-05}
+
+\paragraph*{b. Sequence diagram}
+\kfig{0.84\textwidth}{images/sprint4/ptai/UC-44.05_-_View_AI_Match_Explanation}{Sequence diagram of UC-44.05 View AI Match Explanation}{fig:ptai-seq-uc-44-05}
+
+\subsubsection{UC-44.06 -- Track Real-time Matching Progress}
+
+\paragraph*{a. Class diagram}
+\kfig{0.94\textwidth}{images/sprint4/ptai/class-diagrams/UC-44_AI_Matching_Class_Diagram}{Class diagram of UC-44.06 Track Real-time Matching Progress}{fig:ptai-cls-uc-44-06}
+
+\paragraph*{b. Sequence diagram}
+\kfig{0.84\textwidth}{images/sprint4/ptai/UC-44.06_-_Track_Real-time_Matching_Progress}{Sequence diagram of UC-44.06 Track Real-time Matching Progress}{fig:ptai-seq-uc-44-06}
+
+\subsubsection{UC-44.07 -- Dismiss Match Recommendation}
+
+\paragraph*{a. Class diagram}
+\kfig{0.94\textwidth}{images/sprint4/ptai/class-diagrams/UC-44_AI_Matching_Class_Diagram}{Class diagram of UC-44.07 Dismiss Match Recommendation}{fig:ptai-cls-uc-44-07}
+
+\paragraph*{b. Sequence diagram}
+\kfig{0.84\textwidth}{images/sprint4/ptai/UC-44.07_-_Dismiss_Match_Recommendation}{Sequence diagram of UC-44.07 Dismiss Match Recommendation}{fig:ptai-seq-uc-44-07}
+
+% ================= AI Matching Management =================
+
+\subsection{AI Matching Management}
+\label{sec:ptai-ai-matching-management}
+
+AI Matching Management equips Administrators and background infrastructure with deterministic operational control over the \texttt{pgvector} indexing pipeline: runtime feature kill switches and cache invalidation (\texttt{UC-51.01}), and transactional outbox auto-indexing whenever jobs or freelancer profiles change (\texttt{UC-51.02}).
+
+\subsubsection{UC-51.01 -- Toggle AI Feature Kill Switch}
+
+\paragraph*{a. Class diagram}
+\kfig{0.94\textwidth}{images/sprint4/ptai/class-diagrams/UC-51_AI_Matching_Management_Class_Diagram}{Class diagram of UC-51.01 Toggle AI Feature Kill Switch}{fig:ptai-cls-uc-51-01}
+
+\paragraph*{b. Sequence diagram}
+\kfig{0.84\textwidth}{images/sprint4/ptai/UC-51.01_-_Toggle_AI_Feature_Kill_Switch}{Sequence diagram of UC-51.01 Toggle AI Feature Kill Switch}{fig:ptai-seq-uc-51-01}
+
+\subsubsection{UC-51.02 -- Auto-Index Entity Embedding}
+
+\paragraph*{a. Class diagram}
+\kfig{0.94\textwidth}{images/sprint4/ptai/class-diagrams/UC-51_AI_Matching_Management_Class_Diagram}{Class diagram of UC-51.02 Auto-Index Entity Embedding}{fig:ptai-cls-uc-51-02}
+
+\paragraph*{b. Sequence diagram}
+\kfig{0.84\textwidth}{images/sprint4/ptai/UC-51.02_-_Auto-Index_Entity_Embedding}{Sequence diagram of UC-51.02 Auto-Index Entity Embedding}{fig:ptai-seq-uc-51-02}

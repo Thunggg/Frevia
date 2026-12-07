@@ -107,15 +107,30 @@ const proxyHandler = async (request: Request, { params }: RouteContext) => {
       body: forwardBody,
     });
 
-  let nestRes = await forward(accessToken);
+  let nestRes: Response;
+  try {
+    nestRes = await forward(accessToken);
 
-  // Access hết hạn / invalid → refresh 1 lần rồi retry request gốc
-  if (nestRes.status === 401 && !fullPath.includes("auth/refresh-token")) {
-    const tokens = await refreshAuthTokens(cookieStore);
-    if (tokens) {
-      accessToken = tokens.accessToken;
-      nestRes = await forward(accessToken);
+    // Access hết hạn / invalid → refresh 1 lần rồi retry request gốc
+    if (nestRes.status === 401 && !fullPath.includes("auth/refresh-token")) {
+      const tokens = await refreshAuthTokens(cookieStore);
+      if (tokens) {
+        accessToken = tokens.accessToken;
+        nestRes = await forward(accessToken);
+      }
     }
+  } catch {
+    const payload = {
+      success: false,
+      error: {
+        code: "BACKEND_UNAVAILABLE",
+        message: "Backend API service is unavailable.",
+      },
+      timestamp: new Date().toISOString(),
+    };
+    return Response.json(translateBackendPayload(payload, locale), {
+      status: 503,
+    });
   }
 
   const responseContentType =

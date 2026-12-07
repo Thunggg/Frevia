@@ -40,6 +40,8 @@ export class EmbeddingOutboxService
   private readonly logger = new Logger(EmbeddingOutboxService.name);
   private timer?: ReturnType<typeof setInterval>;
   private running = false;
+  private drainRequested = false;
+  private destroyed = false;
 
   constructor(
     private readonly prisma: PrismaService,
@@ -59,6 +61,7 @@ export class EmbeddingOutboxService
   }
 
   onModuleDestroy(): void {
+    this.destroyed = true;
     if (this.timer) {
       clearInterval(this.timer);
       this.timer = undefined;
@@ -77,15 +80,13 @@ export class EmbeddingOutboxService
     });
   }
 
-  /** Ghi sự kiện rồi xử lý ngay (best-effort); lỗi AI không làm hỏng request nghiệp vụ. */
+  /** Ghi sự kiện rồi kích hoạt worker đơn luồng (best-effort); chống chạy chồng khi nhiều user đăng job cùng lúc. */
   async enqueueAndProcess(input: EmbeddingOutboxInput): Promise<void> {
     await this.enqueue(input);
-    void this.processPending().catch((error: unknown) => {
-      this.logger.warn('Outbox processing failed', error);
-    });
+    void this.tick();
   }
 
-  /** Xử lý các sự kiện PENDING/FAILED chưa vượt số lần thử tối đa. */
+  /** Xử lý các sự kiện PENDING/FAILED chưa vượt số lần thử tối đa (gom batch khi có >= 2 sự kiện). */
   async processPending(
     limit: number = DEFAULT_BATCH,
   ): Promise<EmbeddingOutboxProcessResult> {
@@ -98,6 +99,15 @@ export class EmbeddingOutboxService
       take: limit,
     });
 
+    if (events.length === 0) {
+      return { processed: 0, failed: 0 };
+    }
+
+    // Batch fast-path: gom nhiều job/CV vào 1 lần gọi `/internal/index` để tránh nghẽn pool DB & CPU AI
+    if (events.length > 1 && typeof this.index.syncBatch === 'function') {
+      return this.processBatch(events);
+    }
+
     let processed = 0;
     let failed = 0;
     for (const event of events) {
@@ -109,13 +119,61 @@ export class EmbeddingOutboxService
     return { processed, failed };
   }
 
+  private async processBatch(
+    events: Array<{
+      id: number;
+      eventType: OutboxEventType;
+      documentType: AiDocumentType;
+      documentId: number;
+    }>,
+  ): Promise<EmbeddingOutboxProcessResult> {
+    const ids = events.map((e) => e.id);
+    await this.prisma.embeddingOutboxEvent.updateMany({
+      where: { id: { in: ids } },
+      data: { status: 'PROCESSING' },
+    });
+
+    try {
+      await this.index.syncBatch(events);
+      await this.prisma.embeddingOutboxEvent.updateMany({
+        where: { id: { in: ids } },
+        data: {
+          status: 'PROCESSED',
+          processedAt: new Date(),
+          lastError: null,
+        },
+      });
+      return { processed: events.length, failed: 0 };
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      await this.prisma.embeddingOutboxEvent.updateMany({
+        where: { id: { in: ids } },
+        data: {
+          status: 'FAILED',
+          attemptCount: { increment: 1 },
+          lastError: message.slice(0, 500),
+        },
+      });
+      return { processed: 0, failed: events.length };
+    }
+  }
+
   private async tick(): Promise<void> {
     if (this.running) {
+      // Đánh dấu để vòng hiện tại tiếp tục quét thêm đợt mới sau khi xong batch đang chạy
+      this.drainRequested = true;
       return;
     }
     this.running = true;
     try {
-      await this.processPending();
+      do {
+        this.drainRequested = false;
+        const result = await this.processPending();
+        // Còn đầy batch và xử lý thành công -> tiếp tục xả hết queue ngay không cần chờ 30s
+        if (result.processed >= DEFAULT_BATCH) {
+          this.drainRequested = true;
+        }
+      } while (this.drainRequested && !this.destroyed);
     } catch (error) {
       this.logger.warn('Outbox tick failed', error);
     } finally {

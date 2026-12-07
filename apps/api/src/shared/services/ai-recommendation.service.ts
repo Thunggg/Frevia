@@ -311,6 +311,10 @@ export class AiRecommendationService {
     return aiInternalAuthHeaders();
   }
 
+  async checkHealth(): Promise<void> {
+    await this.request('GET', '/healthz', undefined, 3000);
+  }
+
   async enqueuePayloadJob(input: {
     documentType: AiDocumentType;
     documentId: string;
@@ -321,29 +325,47 @@ export class AiRecommendationService {
     payload: Record<string, unknown>;
     jobType?: 'index_doc' | 'refresh_match' | 'bulk_reindex';
   }): Promise<AiJobCreateResult> {
-    const data = await this.post('/internal/jobs/payload', {
-      document_type: input.documentType,
-      document_id: input.documentId,
-      version: input.version ?? 1,
-      owner_id: input.ownerId ?? null,
-      visibility: input.visibility ?? 'public',
-      title: input.title ?? null,
-      payload: input.payload,
-      job_type: input.jobType ?? 'index_doc',
-    });
+    const data = await this.post(
+      '/internal/jobs/payload',
+      {
+        document_type: input.documentType,
+        document_id: input.documentId,
+        version: input.version ?? 1,
+        owner_id: input.ownerId ?? null,
+        visibility: input.visibility ?? 'public',
+        title: input.title ?? null,
+        payload: input.payload,
+        job_type: input.jobType ?? 'index_doc',
+      },
+      10000,
+    );
     return data as AiJobCreateResult;
   }
 
   async getJobStatus(jobId: string): Promise<AiJobStatus> {
-    return (await this.request('GET', `/internal/jobs/${encodeURIComponent(jobId)}`)) as AiJobStatus;
+    return (await this.request(
+      'GET',
+      `/internal/jobs/${encodeURIComponent(jobId)}`,
+      undefined,
+      5000,
+    )) as AiJobStatus;
   }
 
   async cancelJob(jobId: string): Promise<AiJobStatus> {
-    return (await this.request('DELETE', `/internal/jobs/${encodeURIComponent(jobId)}`)) as AiJobStatus;
+    return (await this.request(
+      'DELETE',
+      `/internal/jobs/${encodeURIComponent(jobId)}`,
+      undefined,
+      5000,
+    )) as AiJobStatus;
   }
 
   async retryJob(jobId: string): Promise<AiJobStatus> {
-    return (await this.post(`/internal/jobs/${encodeURIComponent(jobId)}/retry`, {})) as AiJobStatus;
+    return (await this.post(
+      `/internal/jobs/${encodeURIComponent(jobId)}/retry`,
+      {},
+      5000,
+    )) as AiJobStatus;
   }
 
   async dismissRecommendation(input: {
@@ -387,55 +409,6 @@ export class AiRecommendationService {
     return (await this.post('/internal/admin/cache/clear', { scope })) as {
       cleared: { explanations: number; recommendations: number };
     };
-  }
-
-  async getUsageSummary(days = 1): Promise<Record<string, unknown>> {
-    return (await this.request(
-      'GET',
-      `/internal/admin/usage-summary?days=${encodeURIComponent(String(days))}`,
-    )) as Record<string, unknown>;
-  }
-
-  async getErrorLogs(
-    limit = 50,
-    featureKey?: string,
-  ): Promise<{ logs: Array<Record<string, unknown>> }> {
-    const qs = new URLSearchParams({ limit: String(limit) });
-    if (featureKey) qs.set('feature_key', featureKey);
-    return (await this.request('GET', `/internal/admin/error-logs?${qs.toString()}`)) as {
-      logs: Array<Record<string, unknown>>;
-    };
-  }
-
-  async getQueueOverview(
-    status?: string,
-    limit = 50,
-  ): Promise<Record<string, unknown>> {
-    const qs = new URLSearchParams({ limit: String(limit) });
-    if (status) qs.set('status', status);
-    return (await this.request('GET', `/internal/admin/queue?${qs.toString()}`)) as Record<
-      string,
-      unknown
-    >;
-  }
-
-  async controlQueue(
-    action: 'pause' | 'resume' | 'retry-failed' | 'cancel-pending',
-  ): Promise<Record<string, unknown>> {
-    return (await this.post(`/internal/admin/queue/${action}`, {})) as Record<
-      string,
-      unknown
-    >;
-  }
-
-  async bulkReindex(
-    documents: AiIndexDocument[],
-    version = 1,
-  ): Promise<{ enqueued: number; deduplicated: number; total: number; job_ids: string[] }> {
-    return (await this.post('/internal/admin/reindex', {
-      documents,
-      version,
-    })) as { enqueued: number; deduplicated: number; total: number; job_ids: string[] };
   }
 
   async debugScore(input: {
@@ -513,14 +486,16 @@ export class AiRecommendationService {
   private async post(
     path: string,
     body: Record<string, unknown>,
+    timeoutMs?: number,
   ): Promise<unknown> {
-    return this.request('POST', path, body);
+    return this.request('POST', path, body, timeoutMs);
   }
 
   private async request(
     method: 'GET' | 'POST' | 'PATCH' | 'DELETE',
     path: string,
     body?: Record<string, unknown>,
+    timeoutMs: number = REQUEST_TIMEOUT_MS,
   ): Promise<unknown> {
     let response: Response;
 
@@ -532,7 +507,7 @@ export class AiRecommendationService {
           ...aiInternalAuthHeaders(),
         },
         ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
-        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+        signal: AbortSignal.timeout(timeoutMs),
       });
     } catch (error) {
       this.logger.error(`AI service unreachable at ${path}`, error);

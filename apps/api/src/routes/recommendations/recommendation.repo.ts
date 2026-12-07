@@ -379,6 +379,7 @@ export class RecommendationRepository {
     excludeAppliedByUserId?: number;
     skillNames?: string[];
     limit: number;
+    offset?: number;
   }): Promise<JobDocument[]> {
     const whereBase: Prisma.JobWhereInput = {
       status: 'OPEN',
@@ -450,7 +451,11 @@ export class RecommendationRepository {
 
     const jobs = await this.prisma.job.findMany({
       where: whereBase,
-      orderBy: { createdAt: Prisma.SortOrder.desc },
+      orderBy: [
+        { createdAt: Prisma.SortOrder.desc },
+        { id: Prisma.SortOrder.desc },
+      ],
+      ...(options.offset ? { skip: options.offset } : {}),
       take: options.limit,
       select: jobSelect,
     });
@@ -465,6 +470,7 @@ export class RecommendationRepository {
     excludeBusy?: boolean;
     skillNames?: string[];
     limit: number;
+    offset?: number;
   }): Promise<FreelancerDocument[]> {
     const whereBase: Prisma.FreelancerProfileWhereInput = {
       skills: { some: {} },
@@ -530,7 +536,11 @@ export class RecommendationRepository {
 
     const profiles = await this.prisma.freelancerProfile.findMany({
       where: whereBase,
-      orderBy: { updatedAt: Prisma.SortOrder.desc },
+      orderBy: [
+        { updatedAt: Prisma.SortOrder.desc },
+        { id: Prisma.SortOrder.desc },
+      ],
+      ...(options.offset ? { skip: options.offset } : {}),
       take: options.limit,
       select: freelancerSelect,
     });

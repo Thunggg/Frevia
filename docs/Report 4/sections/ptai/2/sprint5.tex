@@ -1,0 +1,20 @@
+% =================================================================
+% FILE: sections/ptai/2/sprint5.tex -- Sprint 5
+% AI CV Parsing and Profile Application (UC-07.07)
+% Note: UC-50.01--UC-50.02 are documented in sections/ptai/2/sprint2.tex.
+% =================================================================
+
+% ================= AI CV Parsing and Profile Application =================
+
+\subsection{AI CV Parsing and Profile Application}
+\label{sec:ptai-cv-parsing}
+
+AI CV Parsing and Profile Application allows freelancers who have uploaded a CV (\texttt{UC-07.03}) to extract structured profile fields---title, biography, skills, work experience, education, and portfolio projects---using the \texttt{cv-matching} microservice (PyMuPDF text extraction with RapidOCR fallback and local Ollama \texttt{qwen3:4b} structured JSON inference). Extracted results are stored as a \texttt{PENDING} \texttt{CvAnalysis} draft for human review before being committed atomically into \texttt{FreelancerProfile} and enqueued for \texttt{pgvector} re-indexing (\texttt{UC-51.02}).
+
+\subsubsection{UC-07.07 -- Parse and Apply CV to Profile}
+
+\paragraph*{a. Class diagram}
+\kfig{0.94\textwidth}{images/sprint5/ptai/class-diagrams/UC-07.07_CV_Parsing_Class_Diagram}{Class diagram of UC-07.07 Parse and Apply CV to Profile}{fig:ptai-cls-uc-07-07}
+
+\paragraph*{b. Sequence diagram}
+\kfig{0.84\textwidth}{images/sprint5/ptai/UC-07.07_-_Parse_and_Apply_CV_to_Profile}{Sequence diagram of UC-07.07 Parse and Apply CV to Profile}{fig:ptai-seq-uc-07-07}

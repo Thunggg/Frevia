@@ -117,17 +117,17 @@ Verifies Stripe \texttt{stripe-signature} headers against raw request bodies (\t
 \\ \hline
 
 13 &
-\textbf{Transactional Embedding Outbox Worker \& Reindex APIs} &
-\texttt{EmbeddingOutboxService.\allowbreak{}tick()}, \texttt{RecommendationIndexService} \newline
-Trigger: Worker every \texttt{30s} (\texttt{WORKER\_INTERVAL\_MS}, max 5 retries); \texttt{[POST] /api/\allowbreak{}recommendations/\allowbreak{}reindex}, \texttt{outbox/\allowbreak{}process} &
-Polls \texttt{EmbeddingOutboxEvent} rows created during job posting or CV updates and asynchronously indexes section-aware document vectors into ChromaDB, with explicit API endpoints to rebuild the vector index or flush pending outbox events on demand.
+\textbf{Auto-Index Entity Embedding \& Outbox Worker (UC-51.02)} &
+\texttt{EmbeddingOutboxService.\allowbreak{}tick()}, \texttt{RecommendationIndexService}, \texttt{ProcessingWorker} \newline
+Trigger: Outbox poll every \texttt{30s} + PostgreSQL \texttt{ai.processing\_jobs} queue (\texttt{FOR UPDATE SKIP LOCKED}) &
+Monitors job and freelancer profile/CV lifecycle events, masks sensitive PII, skips unchanged payloads via canonical SHA-256 \texttt{content\_hash}, guards against stale version overwrites, and upserts 1024-dimensional \texttt{BAAI/bge-m3} document and 4-section vectors into Supabase PostgreSQL (\texttt{ai.document\_embeddings}, pgvector HNSW), deleting vectors when jobs close or are soft-deleted.
 \\ \hline
 
 14 &
 \textbf{AI Job \& Freelancer Recommendation Engine} &
-\texttt{AiRecommendationService} \newline
-Trigger: Internal recommendation computation &
-Computes contextual matching scores between job descriptions and freelancer profiles using section-aware BGE-M3 semantic embeddings combined with structured rule scoring (skills, experience, budget, preferences) and generates claim-level matching explanations.
+\texttt{AiRecommendationService}, \texttt{PgVectorStore} \newline
+Trigger: Recommendation query / refresh (\texttt{hybrid-2.0.0-pgvector}) &
+Executes 2-stage retrieval: (1) SQL hard filters (open/unexpired jobs, KYC-verified available freelancers, applied/dismissed exclusions) + pgvector cosine Top-100 pool; (2) section-aware \texttt{BAAI/bge-m3} + structured hybrid reranking (\texttt{skills}, \texttt{experience\_projects}, \texttt{role\_domain}, \texttt{credentials}) with minimum 25\% match score threshold, 24-hour cache-first serving, and on-demand Qwen (\texttt{qwen3:4b}) evidence-grounded explanations.
 \\ \hline
 
 15 &
@@ -145,10 +145,10 @@ Extracts citizen identity fields via RapidOCR, computes facial embeddings and ma
 \\ \hline
 
 17 &
-\textbf{AI CV Skill Extraction Pipeline} &
-\texttt{AiCvAnalyzerService} \newline
-Trigger: Freelancer CV analysis request &
-Parses uploaded PDF curriculum vitae documents on the backend and extracts normalized candidate skill suggestions for draft review before any profile skills are persisted.
+\textbf{AI CV Parsing \& Profile Extraction Pipeline (UC-07.07)} &
+\texttt{AiCvAnalyzerService}, \texttt{ProfileService.\allowbreak{}analyzeCv()} \newline
+Trigger: Freelancer CV upload / analyze action (\texttt{[POST] /api/\allowbreak{}profiles/\allowbreak{}:id/\allowbreak{}cv/\allowbreak{}analyze}) &
+Extracts text (with OCR fallback for scanned PDFs) from uploaded CVs, invokes the AI service to parse normalized skills, work experience, education, portfolio projects, and summary into a reviewable \texttt{CvAnalysis} draft, and applies only user-confirmed items to the freelancer profile (never altering KYC identity fields) before queueing embedding updates.
 \\ \hline
 
 18 &

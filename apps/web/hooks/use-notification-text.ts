@@ -17,6 +17,7 @@ export const TRANSLATABLE_NOTIFICATION_TYPES = [
   "POST_COMMENT",
   "POST_LIKE",
   "NEW_FOLLOWER",
+  "PROPOSAL_NEW",
   "PROPOSAL_ACCEPTED",
   "REVIEW_RECEIVED",
   "REVIEW_RESPONSE_RECEIVED",
@@ -31,6 +32,10 @@ export const TRANSLATABLE_NOTIFICATION_KINDS = [
   "PROFILE_SUPERSEDED",
   "PROFILE_APPROVED",
   "PROFILE_REJECTED",
+  "PROPOSAL_REJECTED",
+  "PROPOSAL_WITHDRAWN",
+  "IDENTITY_APPROVED",
+  "IDENTITY_REJECTED",
 ] as const;
 
 type NotificationSource = Pick<
@@ -46,6 +51,7 @@ const NAME_PARAM_KEYS = [
   "senderName",
   "commenterName",
   "likerName",
+  "freelancerName",
 ] as const;
 
 /**
@@ -55,6 +61,7 @@ const NAME_PARAM_KEYS = [
 const CONDITIONAL_MESSAGE_KEYS: Record<string, { param: string; key: string }> =
   {
     PROFILE_REJECTED: { param: "reviewNotes", key: "messageWithReason" },
+    IDENTITY_REJECTED: { param: "reviewNotes", key: "messageWithReason" },
   };
 
 function toPayload(data: unknown): Record<string, unknown> {

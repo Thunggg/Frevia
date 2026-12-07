@@ -163,4 +163,66 @@ describe('EmbeddingOutboxService', () => {
       delete process.env.FREVIA_OUTBOX_WORKER;
     }
   });
+
+  it('batches multiple pending events into a single syncBatch call', async () => {
+    const syncBatch = jest.fn().mockResolvedValue(undefined);
+    const batchService = new EmbeddingOutboxService(
+      prisma as unknown as PrismaService,
+      { ...index, syncBatch } as unknown as RecommendationIndexService,
+    );
+    const events = [
+      { ...pendingEvent, id: 1, documentId: 10 },
+      { ...pendingEvent, id: 2, documentId: 11 },
+      { ...pendingEvent, id: 3, documentId: 12 },
+    ];
+    prisma.embeddingOutboxEvent.findMany.mockResolvedValueOnce(events);
+
+    await expect(batchService.processPending()).resolves.toEqual({
+      processed: 3,
+      failed: 0,
+    });
+
+    expect(syncBatch).toHaveBeenCalledTimes(1);
+    expect(syncBatch).toHaveBeenCalledWith(events);
+    expect(prisma.embeddingOutboxEvent.updateMany).toHaveBeenNthCalledWith(1, {
+      where: { id: { in: [1, 2, 3] } },
+      data: { status: 'PROCESSING' },
+    });
+    expect(prisma.embeddingOutboxEvent.updateMany).toHaveBeenNthCalledWith(
+      2,
+      expect.objectContaining({
+        where: { id: { in: [1, 2, 3] } },
+        data: expect.objectContaining({ status: 'PROCESSED' }),
+      }),
+    );
+    batchService.onModuleDestroy();
+  });
+
+  it('serializes concurrent enqueueAndProcess calls via single-flight lock', async () => {
+    let releaseFirst!: () => void;
+    const firstQueryGate = new Promise<typeof pendingEvent[]>((resolve) => {
+      releaseFirst = () => resolve([]);
+    });
+    prisma.embeddingOutboxEvent.findMany
+      .mockReturnValueOnce(firstQueryGate)
+      .mockResolvedValue([]);
+
+    await Promise.all([
+      service.enqueueAndProcess({ eventType: 'UPSERT', documentType: 'JOB', documentId: 1 }),
+      service.enqueueAndProcess({ eventType: 'UPSERT', documentType: 'JOB', documentId: 2 }),
+      service.enqueueAndProcess({ eventType: 'UPSERT', documentType: 'JOB', documentId: 3 }),
+      service.enqueueAndProcess({ eventType: 'UPSERT', documentType: 'JOB', documentId: 4 }),
+      service.enqueueAndProcess({ eventType: 'UPSERT', documentType: 'JOB', documentId: 5 }),
+    ]);
+
+    // While first drain is still in-flight, concurrent enqueues must NOT spawn duplicate findMany storms
+    expect(prisma.embeddingOutboxEvent.findMany).toHaveBeenCalledTimes(1);
+
+    releaseFirst();
+    await new Promise((r) => setImmediate(r));
+    await new Promise((r) => setImmediate(r));
+
+    // Only 1 follow-up drain executes after the first finishes (total 2 instead of 5 concurrent storms)
+    expect(prisma.embeddingOutboxEvent.findMany).toHaveBeenCalledTimes(2);
+  });
 });

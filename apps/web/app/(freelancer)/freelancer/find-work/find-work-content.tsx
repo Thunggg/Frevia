@@ -464,6 +464,7 @@ export function FindWorkContent({
   }, [activeTab, canViewRecommendedJobs, hasFetchedRecs, role]);
 
   const [refreshJobId, setRefreshJobId] = useState<string | null>(null);
+  const [isStartingRefresh, setIsStartingRefresh] = useState(false);
   const [isRefreshingRecs, setIsRefreshingRecs] = useState(false);
   const [refreshPercent, setRefreshPercent] = useState<number | null>(null);
   const [refreshError, setRefreshError] = useState<string | null>(null);
@@ -492,15 +493,21 @@ export function FindWorkContent({
             ? tRec("refreshMaintenance")
             : tRec("refreshUnavailable");
         setRefreshError(msg);
+        setRefreshJobId(null);
+        setIsRefreshingRecs(false);
         toastError({ message: msg });
       } else {
         setRefreshError(null);
+        setRefreshJobId(null);
+        setIsRefreshingRecs(false);
         setRefreshCompletedToken((n) => n + 1);
         toastSuccess({ message: tRec("refreshJobsSuccess") });
       }
     } catch {
       const msg = tRec("refreshJobsFailed");
       setRefreshError(msg);
+      setRefreshJobId(null);
+      setIsRefreshingRecs(false);
       toastError({ message: msg });
     } finally {
       setIsRefreshingRecs(false);
@@ -508,29 +515,32 @@ export function FindWorkContent({
   }, [tRec]);
 
   const refreshRecommendations = async () => {
-    if (isRefreshingRecs || refreshJobId) return;
+    if (isStartingRefresh || isRefreshingRecs || refreshJobId) return;
     setRefreshError(null);
-    setIsRefreshingRecs(true);
+    setIsStartingRefresh(true);
     try {
       const res = await recommendationApiRequest.refreshJobs();
       setRefreshJobId(res.data.jobId);
-      setIsRefreshingRecs(false);
+      setIsStartingRefresh(false);
     } catch (err: unknown) {
+      setIsStartingRefresh(false);
       const status = (err as { status?: number })?.status;
       if (status === 429) {
-        setIsRefreshingRecs(false);
         toastError({ message: tRec("refreshCooldown") });
         return;
       }
       if (status !== 403 && status !== 404) {
-        const code = (err as { code?: string; response?: { code?: string } })?.code ??
-          (err as { response?: { code?: string } })?.response?.code;
+        const errObj = err as {
+          code?: string;
+          response?: { code?: string; error?: { code?: string } };
+        };
+        const code =
+          errObj?.response?.error?.code ?? errObj?.response?.code ?? errObj?.code;
         const msg =
-          code === "AI_FEATURE_DISABLED"
+          code === "AI_FEATURE_DISABLED" || code === "AI_WORKER_PAUSED"
             ? tRec("refreshMaintenance")
             : tRec("refreshUnavailable");
         setRefreshError(msg);
-        setIsRefreshingRecs(false);
         toastError({ message: msg });
         return;
       }
@@ -892,12 +902,12 @@ export function FindWorkContent({
                           )}
                           <button
                             type="button"
-                            disabled={isLoadingRecs || isRefreshingRecs || Boolean(refreshJobId)}
+                            disabled={isLoadingRecs || isStartingRefresh || isRefreshingRecs || Boolean(refreshJobId)}
                             onClick={refreshRecommendations}
                             className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground hover:text-foreground cursor-pointer disabled:opacity-60"
                           >
                             <RefreshCw
-                              className={`size-3 ${isRefreshingRecs || refreshJobId ? "animate-spin text-primary" : ""}`}
+                              className={`size-3 ${isStartingRefresh || isRefreshingRecs || refreshJobId ? "animate-spin text-primary" : ""}`}
                             />
                             <span>
                               {refreshPercent !== null
@@ -910,6 +920,7 @@ export function FindWorkContent({
 
                       <MatchingProgressBar
                         jobId={refreshJobId}
+                        isSubmitting={isStartingRefresh}
                         isRefreshing={isRefreshingRecs}
                         refreshError={refreshError}
                         completedToken={refreshCompletedToken}
@@ -917,6 +928,11 @@ export function FindWorkContent({
                           void reloadRecommendedJobs(true).finally(() => {
                             setRefreshJobId(null);
                           });
+                        }}
+                        onPollError={(msg) => {
+                          setRefreshError(msg);
+                          setRefreshJobId(null);
+                          toastError({ message: msg });
                         }}
                         onProgressChange={setRefreshPercent}
                         onClose={() => {

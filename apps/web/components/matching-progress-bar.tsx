@@ -10,7 +10,9 @@ import recommendationApiRequest, {
 
 type MatchingProgressBarProps = {
   jobId: string | null;
-  /** True while actively fetching the fresh list (also drives smooth % when no jobId). */
+  /** True while running preflight health/kill-switch check (POST /refresh); hides bar until server accepts job. */
+  isSubmitting?: boolean;
+  /** True while actively fetching the fresh list (also drives fallback progress when no jobId exists). */
   isRefreshing?: boolean;
   /** Non-null when refresh failed or fell back to old cache. */
   refreshError?: string | null;
@@ -18,6 +20,8 @@ type MatchingProgressBarProps = {
   completedToken?: number;
   /** Called once the backend job reaches READY so parent can fetch fresh data while keeping old data visible. */
   onJobReady?: () => void;
+  /** Called when connection to AI/backend drops mid-refresh so parent can show error & re-enable Refresh. */
+  onPollError?: (message: string) => void;
   /** Called with live percentage (0..100) so caller can mirror % on the Refresh button. */
   onProgressChange?: (percent: number | null) => void;
   onClose?: () => void;
@@ -33,10 +37,12 @@ const STEP_KEYS: Record<string, string> = {
 
 export function MatchingProgressBar({
   jobId,
+  isSubmitting = false,
   isRefreshing = false,
   refreshError = null,
   completedToken = 0,
   onJobReady,
+  onPollError,
   onProgressChange,
   onClose,
 }: MatchingProgressBarProps) {
@@ -44,17 +50,31 @@ export function MatchingProgressBar({
   const [progress, setProgress] = useState<MatchingJobProgress | null>(null);
   const [pollError, setPollError] = useState<string | null>(null);
   const [simulatedPct, setSimulatedPct] = useState<number>(0);
+  const [awaitingReload, setAwaitingReload] = useState(false);
   const [justFinished, setJustFinished] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [streamAttempt, setStreamAttempt] = useState(0);
 
   const onJobReadyRef = useRef(onJobReady);
   onJobReadyRef.current = onJobReady;
+  const onPollErrorRef = useRef(onPollError);
+  onPollErrorRef.current = onPollError;
   const onProgressChangeRef = useRef(onProgressChange);
   onProgressChangeRef.current = onProgressChange;
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
   const readyFiredRef = useRef<string | null>(null);
   const lastCompletedTokenRef = useRef<number>(completedToken);
+
+  // Reset completion/error flags when starting a new refresh submission
+  useEffect(() => {
+    if (isSubmitting) {
+      setJustFinished(false);
+      setAwaitingReload(false);
+      setPollError(null);
+      setProgress(null);
+    }
+  }, [isSubmitting]);
 
   // Mode 1: Real-time SSE + fast polling when we have a backend jobId (UC-44.06)
   useEffect(() => {
@@ -75,13 +95,29 @@ export function MatchingProgressBar({
     const handleUpdate = (data: MatchingJobProgress) => {
       if (cancelled) return;
       consecutivePollErrors = 0;
-      setProgress(data);
+      setProgress((prev) => {
+        if (!prev) return data;
+        const isTerminal =
+          data.status === "READY" ||
+          data.status === "FAILED" ||
+          data.status === "CANCELLED";
+        if (isTerminal) return data;
+        // Never allow stale/out-of-order SSE or poll packets to regress the percentage
+        if ((data.progress ?? 0) < (prev.progress ?? 0)) {
+          return prev;
+        }
+        return data;
+      });
       if (data.status === "READY") {
         source?.close();
         if (pollTimer) clearInterval(pollTimer);
         if (readyFiredRef.current !== jobId) {
           readyFiredRef.current = jobId;
-          onJobReadyRef.current?.();
+          if (onJobReadyRef.current) {
+            // Keep progress cleanly at 95% while parent fetches GET /recommendations/...?fresh=true
+            setAwaitingReload(true);
+            onJobReadyRef.current();
+          }
         }
       } else if (data.status === "FAILED" || data.status === "CANCELLED") {
         source?.close();
@@ -99,7 +135,9 @@ export function MatchingProgressBar({
           consecutivePollErrors += 1;
           if (consecutivePollErrors >= 2 && !cancelled) {
             if (pollTimer) clearInterval(pollTimer);
-            setPollError(t("progressConnectionLost"));
+            const msg = t("progressConnectionLost");
+            setPollError(msg);
+            onPollErrorRef.current?.(msg);
           }
         }
       };
@@ -138,11 +176,11 @@ export function MatchingProgressBar({
       source?.close();
       if (pollTimer) clearInterval(pollTimer);
     };
-  }, [jobId]);
+  }, [jobId, streamAttempt]);
 
-  // Mode 2: Smooth progress indicator ONLY while actively refreshing (never auto-succeeds on stop!)
+  // Mode 2: Fallback progress ONLY when refreshing directly without a backend jobId (e.g. 403/404 fallback)
   useEffect(() => {
-    if (!isRefreshing) {
+    if (!isRefreshing || isSubmitting || jobId || awaitingReload) {
       setSimulatedPct(0);
       return;
     }
@@ -151,18 +189,19 @@ export function MatchingProgressBar({
     setSimulatedPct(15);
     const timer = setInterval(() => {
       setSimulatedPct((prev) => {
-        if (prev >= 92) return prev;
-        const bump = prev < 50 ? 12 : prev < 80 ? 7 : 3;
-        return Math.min(92, prev + bump);
+        if (prev >= 90) return prev;
+        const bump = prev < 50 ? 12 : prev < 75 ? 7 : 3;
+        return Math.min(90, prev + bump);
       });
     }, 350);
     return () => clearInterval(timer);
-  }, [isRefreshing]);
+  }, [isRefreshing, isSubmitting, jobId, awaitingReload]);
 
   // Show green 100% ONLY when parent explicitly increments completedToken (genuine success)
   useEffect(() => {
     if (completedToken > lastCompletedTokenRef.current) {
       lastCompletedTokenRef.current = completedToken;
+      setAwaitingReload(false);
       setJustFinished(true);
       const timer = setTimeout(() => {
         setJustFinished(false);
@@ -172,38 +211,54 @@ export function MatchingProgressBar({
     }
   }, [completedToken]);
 
-  // Immediately clear green banner if an error arrives
+  // Immediately clear green/reloading state if an error arrives
   useEffect(() => {
     if (refreshError || pollError) {
+      setAwaitingReload(false);
       setJustFinished(false);
     }
   }, [refreshError, pollError]);
 
-  const effectiveError = pollError || (!isRefreshing ? refreshError : null);
+  const effectiveError = pollError || (!isRefreshing && !isSubmitting ? refreshError : null);
+  const justCompleted =
+    !effectiveError && (justFinished || completedToken > lastCompletedTokenRef.current);
+  // Do NOT show the progress bar during preflight (isSubmitting) — wait until server passes
+  // health & admin kill-switch checks and returns a real jobId (or fails into effectiveError).
   const isVisible = Boolean(
-    jobId || isRefreshing || justFinished || effectiveError,
+    jobId || awaitingReload || isRefreshing || justCompleted || effectiveError,
   );
+
+  const isReloadingAfterReady =
+    !justCompleted &&
+    (awaitingReload ||
+      (Boolean(jobId) &&
+        progress?.status === "READY" &&
+        (isRefreshing || Boolean(onJobReady))));
 
   const status = effectiveError
     ? "FAILED"
-    : jobId
-      ? progress?.status === "READY" && isRefreshing
+    : justCompleted
+      ? "READY"
+      : isReloadingAfterReady
         ? "PROCESSING"
-        : (progress?.status ?? "PENDING")
-      : isRefreshing
-        ? "PROCESSING"
-        : "READY";
+        : jobId
+          ? (progress?.status ?? "PENDING")
+          : isRefreshing
+            ? "PROCESSING"
+            : "READY";
 
   const pct =
     status === "FAILED"
       ? 0
-      : jobId
-        ? progress?.status === "READY" && isRefreshing
+      : justCompleted
+        ? 100
+        : isReloadingAfterReady
           ? 95
-          : (progress?.progress ?? 10)
-        : isRefreshing
-          ? Math.max(15, simulatedPct)
-          : 100;
+          : jobId
+            ? (progress?.progress ?? 5)
+            : isRefreshing
+              ? Math.max(15, simulatedPct)
+              : 100;
 
   useEffect(() => {
     if (!isVisible) {
@@ -225,9 +280,9 @@ export function MatchingProgressBar({
         ? effectiveError || t("progressFailed")
         : status === "CANCELLED"
           ? t("progressCancelled")
-          : jobId && progress?.status === "READY" && isRefreshing
+          : isReloadingAfterReady
             ? t("progressLoadingFresh")
-            : jobId
+            : jobId || isSubmitting
               ? `${stepKey ? t(stepKey) : t("progressProcessing")}...`
               : pct < 45
                 ? t("progressChecking")
@@ -253,8 +308,11 @@ export function MatchingProgressBar({
     setBusy(true);
     try {
       const res = await recommendationApiRequest.retryJobProgress(jobId);
+      readyFiredRef.current = null;
+      setAwaitingReload(false);
       setPollError(null);
       setProgress(res.data);
+      setStreamAttempt((n) => n + 1);
     } catch {
       setPollError(t("progressRetryFailed"));
     } finally {
@@ -276,6 +334,8 @@ export function MatchingProgressBar({
             <CheckCircle2 className="size-3.5 text-emerald-600 shrink-0" />
           ) : status === "FAILED" ? (
             <AlertTriangle className="size-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+          ) : status === "CANCELLED" ? (
+            <X className="size-3.5 text-muted-foreground shrink-0" />
           ) : (
             <Loader2 className="size-3.5 animate-spin text-foreground shrink-0" />
           )}

@@ -194,3 +194,95 @@ Category Detail & Object with \texttt{id}, \texttt{name}, \texttt{slug}, \texttt
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
     \item Category details and matching open job listings are displayed cleanly.
 \end{itemize}
+
+% =================================================================
+% Sprint 5 - AI CV Parsing & Profile Application (ptai)
+% =================================================================
+\Needspace{12\baselineskip}
+\subsection{AI CV Parsing and Profile Application}
+
+% -----------------------------------------------------------------
+% UC-07.07: Parse & Apply CV to Profile
+% -----------------------------------------------------------------
+\Needspace{12\baselineskip}
+\subsubsection{Parse and Apply CV to Profile}
+
+\fnhead{Function Trigger}
+Triggered automatically after a freelancer uploads or replaces a CV document (when permitted) or manually when the freelancer clicks ``Analyze CV with AI'' / ``Re-analyze with AI'' in Freelancer Professional Settings.\newline
+\textbf{Navigation path:} Freelancer Workspace $\rightarrow$ Profile Settings $\rightarrow$ Professional Settings $\rightarrow$ CV Section $\rightarrow$ ``Analyze CV with AI''.
+
+\fnhead{Function Description}
+
+\sublabel{Actors / Roles}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item \textbf{Primary Actor:} Freelancer (profile owner).
+    \item \textbf{Supporting Systems:} Frevia Web Application, Frevia Backend API, AI CV Extraction Service (document text extractor with OCR fallback and local language model), Background Indexing Queue, and Relational Database.
+\end{itemize}
+
+\sublabel{Purpose}
+\noindent Extracts structured professional data—including skills with suggested proficiency levels, work experience, education, portfolio projects, and candidate summary—from a freelancer's uploaded CV into a reviewable draft, allowing selective editing and explicit confirmation before updating the live profile and queuing vector re-indexing.
+
+\sublabel{Interface}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item ``Analyze CV with AI'' / ``Re-analyze with AI'' trigger inside the CV management section of Freelancer Professional Settings.
+    \item Interactive review modal displaying document metadata (page and character counts), OCR or truncation notices, editable checkboxes for extracted skills (with proficiency rating 1--10 and low-confidence badges), work experience, education, and projects, alongside ``Discard results'' and ``Apply to Profile'' buttons.
+\end{itemize}
+
+\sublabel{Data Processing Overview}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item \textbf{Extraction and Draft Staging:} The backend verifies profile ownership, uploaded CV availability, and active CV parsing feature status, then forwards the CV document to the AI extraction service. The service validates readability (rejecting password-protected or empty files and applying optical character recognition when needed), extracts structured sections, and saves a pending review draft without altering the live profile.
+    \item \textbf{Review and Transactional Application:} When the freelancer confirms selected items, the backend normalizes skill names against the platform skill catalog, updates only the chosen professional profile sections inside an atomic transaction (strictly excluding verified identity fields such as legal name, date of birth, or citizen ID number), recalculates profile completion percentage, and enqueues an automatic vector index update.
+    \item \textbf{Draft Dismissal:} If the freelancer chooses to discard the draft, the pending analysis is marked as discarded while leaving the live profile completely untouched.
+\end{itemize}
+
+\fnhead{Function Details}
+
+\sublabel{Input Data}
+\begin{specdatatable}{Data Name}{Description}
+Profile Identifier & Positive integer identifying the freelancer's profile.\\ \hline
+Analysis Draft Identifier & Positive integer identifying the staged CV analysis draft when confirming or discarding results.\\ \hline
+Confirmed Selection & User-reviewed lists of selected skills (name and proficiency level from 1 to 10), work experience entries, education entries, and portfolio projects.\\ \hline
+\end{specdatatable}
+
+\sublabel{Validation Rules}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item The caller must own the target profile and hold permission to analyze, confirm, or discard CV drafts.
+    \item At least one extracted item must be selected before applying changes; skill proficiency levels must be integers between 1 and 10.
+    \item Password-protected files or unreadable image-only documents without extractable text are rejected with clear localized guidance.
+\end{itemize}
+
+\sublabel{Business Rules}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]\brrulelist
+    \item BR-CVA-01: Human-in-the-Loop Draft Staging: AI CV parsing never overwrites live freelancer profile sections automatically; all extracted items are staged as a reviewable draft for explicit user inspection, editing, and selective confirmation.
+    \item BR-CVA-02: KYC Identity Isolation: Applying a CV analysis draft updates only professional profile sections (skills, experience, education, and projects) and strictly prohibits modifying verified identity (KYC) fields.
+    \item BR-CVA-03: Confidence Pre-Selection and Post-Confirm Vector Sync: Extracted items with low extraction confidence are clearly flagged and unchecked by default; confirming a draft automatically queues background vector re-indexing so job recommendations stay up to date.
+\end{itemize}
+
+\sublabel{Normal Flow}
+\begin{enumerate}[leftmargin=1.8em,topsep=3pt,itemsep=2pt,parsep=0pt]
+    \item The freelancer uploads a CV or clicks ``Analyze CV with AI'' in Professional Settings.
+    \item The backend reads the stored CV file, invokes the AI extraction service, and stores the extracted results as a pending review draft.
+    \item The interface opens the review dialog with high-confidence items pre-selected and displays any OCR or truncation notices.
+    \item The freelancer reviews, edits, selects, or deselects skills, experience, education, and projects, then clicks ``Apply to Profile''.
+    \item The backend atomically persists the selected sections, recalculates profile completion percentage, queues a background embedding update, and returns the updated profile status.
+\end{enumerate}
+
+\sublabel{Abnormal Flow / Exception Handling}
+\begin{flowtable}{Abnormal Case}{Handling \& System Response}
+No CV uploaded on the profile & The system informs the user that a CV must be uploaded before analysis.\\ \hline
+Password-protected PDF file & The system rejects the file and displays localized guidance asking the user to upload an unlocked PDF.\\ \hline
+Empty or unreadable text layer & The system rejects the file and advises uploading a document with selectable text.\\ \hline
+AI service offline or CV Parsing Kill Switch disabled & The system logs internal diagnostics without exposing technical details and displays a friendly retry or maintenance message.\\ \hline
+Freelancer discards the analysis draft & The draft is marked as discarded and the live profile remains completely unchanged.\\ \hline
+\end{flowtable}
+
+\sublabel{Output Data}
+\begin{specdatatable}{Data Name}{Description}
+Staged Analysis Draft & Structured extraction payload (skills, experience, education, projects, summary) accompanied by document metadata and extraction warnings.\\ \hline
+Confirmation Result & Updated profile completion percentage confirming that selected sections were applied successfully.\\ \hline
+\end{specdatatable}
+
+\sublabel{Post-Conditions}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item Confirmed CV data is saved to the freelancer's professional profile (with verified KYC fields untouched), profile completion is recalculated, and background vector re-indexing is queued.
+\end{itemize}

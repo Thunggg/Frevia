@@ -1,6 +1,6 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Optional } from '@nestjs/common';
 import { existsSync } from 'fs';
-import { VerificationStatus } from '@prisma/client';
+import { NotificationType, VerificationStatus } from '@prisma/client';
 import { isAbsolute, relative, resolve } from 'path';
 import {
   IdentityVerificationAlreadyReviewedException,
@@ -8,6 +8,7 @@ import {
   IdentityVerificationNotFoundException,
 } from './identity-verifications-admin.error';
 import { IdentityVerificationsAdminRepository } from './identity-verifications-admin.repo';
+import { AppNotificationService } from '../../../shared/services/app-notification.service';
 
 type ReviewableStatus =
   | typeof VerificationStatus.APPROVED
@@ -17,6 +18,7 @@ type ReviewableStatus =
 export class IdentityVerificationsAdminService {
   constructor(
     private readonly repository: IdentityVerificationsAdminRepository,
+    @Optional() private readonly notificationService?: AppNotificationService,
   ) {}
 
   private presentFileUrl<
@@ -115,6 +117,25 @@ export class IdentityVerificationsAdminService {
       reviewNotes,
     );
     if (!reviewed) throw IdentityVerificationNotFoundException();
+
+    const approved = status === VerificationStatus.APPROVED;
+    await this.notificationService?.send({
+      userId: reviewed.userId,
+      type: NotificationType.SYSTEM_ANNOUNCEMENT,
+      title: approved
+        ? 'Identity verification approved'
+        : 'Identity verification rejected',
+      message: approved
+        ? 'Your identity has been verified. You can now post jobs and submit proposals.'
+        : `Your identity verification was not approved.${reviewNotes ? ` Reason: ${reviewNotes}` : ''}`,
+      data: {
+        href: '/account-profile',
+        kind: approved ? 'IDENTITY_APPROVED' : 'IDENTITY_REJECTED',
+        documentId: reviewed.id,
+        reviewNotes: reviewNotes ?? '',
+      },
+    });
+
     return this.presentFileUrl(reviewed);
   }
 
