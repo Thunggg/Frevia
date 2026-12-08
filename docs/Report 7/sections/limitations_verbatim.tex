@@ -28,7 +28,7 @@ Each limitation below details the concrete operational boundary, its resolution 
 \begin{itemize}[leftmargin=0.5cm, label=--]
 \item \textbf{Problem Statement:} The platform supports only fixed-price milestone contracts. Hourly contracts, automated time-tracking desktop applications, activity screenshot logging, and automated hourly billing are excluded from the current scope.
 \item \textbf{Current Status:} Solved by Scope Design (Controlled Scope).
-\item \textbf{Resolution / Mitigation Method:} Fixed-price milestone contracts provide the strongest legal and financial protection for a new marketplace, as funds are guaranteed in escrow before work begins. To accommodate hourly billing in subsequent versions, the data model includes a contract type discriminator, allowing an independent hourly timesheet module to be introduced that plugs into the existing milestone release pipeline.
+\item \textbf{Resolution / Mitigation Method:} Fixed-price milestone contracts provide the strongest legal and financial protection for a new marketplace, as funds are guaranteed in escrow before work begins (\texttt{Job.budgetType = FIXED\_PRICE}). To accommodate hourly billing in subsequent versions, the schema can be extended with a contract billing-type discriminator and an independent hourly timesheet module that plugs into the existing milestone release pipeline.
 \end{itemize}
 
 \Needspace{6\baselineskip}
@@ -84,7 +84,7 @@ Each limitation below details the concrete operational boundary, its resolution 
 \begin{itemize}[leftmargin=0.5cm, label=--]
 \item \textbf{Problem Statement:} Account OTP codes, password resets, and notifications are delivered via SMTP email. SMS delivery, WhatsApp messaging, and hardware authenticator (TOTP) apps are excluded.
 \item \textbf{Current Status:} Partially Mitigated.
-\item \textbf{Resolution / Mitigation Method:} Email delivery uses a reliable SMTP provider with retry queues and clear delivery logging. The notification and verification service is architected behind an interface (\texttt{NotificationProvider}), enabling SMS gateways (e.g. Twilio) or push notification adapters (Firebase Cloud Messaging) to be plugged in seamlessly in future releases.
+\item \textbf{Resolution / Mitigation Method:} Email delivery uses a reliable SMTP provider (\texttt{EmailService} via Nodemailer) with clear delivery logging, while in-app alerts are dispatched separately through \texttt{AppNotificationService} and \texttt{NotificationRealtimeService}. SMS gateways (e.g., Twilio) or external push adapters (Firebase Cloud Messaging) can be plugged in alongside these services in future releases.
 \end{itemize}
 
 \Needspace{6\baselineskip}
@@ -96,11 +96,11 @@ Each limitation below details the concrete operational boundary, its resolution 
 \end{itemize}
 
 \Needspace{6\baselineskip}
-\item[LI-12] \textbf{Notification Delivery Model (Polling vs. Real-Time WebSocket Push)}
+\item[LI-12] \textbf{Real-Time Notification Scope (In-App Socket.IO vs. External Push)}
 \begin{itemize}[leftmargin=0.5cm, label=--]
-\item \textbf{Problem Statement:} While messaging uses real-time WebSockets, system notifications are persisted in the database and fetched via REST endpoints upon page load or client polling rather than pushed over WebSockets.
-\item \textbf{Current Status:} Resolved for Core Use Cases (Future Enhancement for Real-Time).
-\item \textbf{Resolution / Mitigation Method:} Polling on route change and window focus provides high reliability, zero WebSocket connection overhead for background events, and complete offline persistence. A real-time notification push event can be hooked directly into the existing Socket.IO gateway by broadcasting on user-specific socket rooms in the next phase.
+\item \textbf{Problem Statement:} Although in-app notifications are persisted in the database and pushed to active browser sessions via Socket.IO (\texttt{notification:new} events), external browser Web Push (Service Worker) and native mobile push notifications (FCM/APNs) when users are offline are excluded from the current scope.
+\item \textbf{Current Status:} Resolved for Active Web Sessions (Future Enhancement for Offline Push).
+\item \textbf{Resolution / Mitigation Method:} Database persistence paired with REST history synchronization ensures offline durability and automatic catch-up on login, while \texttt{NotificationRealtimeService} and \texttt{ConversationsGateway} deliver immediate toast alerts to online sessions. Background Web Push and mobile push adapters can be added beside \texttt{AppNotificationService} in future releases.
 \end{itemize}
 
 \Needspace{6\baselineskip}
