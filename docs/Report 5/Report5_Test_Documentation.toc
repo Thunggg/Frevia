@@ -1,37 +1,39 @@
 \babel@toc {english}{}\relax 
 \contentsline {section}{Definition and Acronyms}{3}{Doc-Start}%
-\contentsline {section}{I. Record of Changes}{4}{Doc-Start}%
-\contentsline {section}{II. Testing Documentation}{5}{Doc-Start}%
-\contentsline {section}{\numberline {1.}Scope of Testing}{5}{section.1}%
-\contentsline {subsection}{\numberline {1.1}Testing Scope}{5}{subsection.1.1}%
-\contentsline {subsubsection}{\numberline {1.1.1}In-Scope Testing}{5}{subsubsection.1.1.1}%
-\contentsline {subsubsection}{\numberline {1.1.2}Out-of-Scope Testing}{6}{subsubsection.1.1.2}%
-\contentsline {subsection}{\numberline {1.2}Testing Levels}{6}{subsection.1.2}%
-\contentsline {subsubsection}{\numberline {1.2.1}Unit Testing}{6}{subsubsection.1.2.1}%
-\contentsline {subsubsection}{\numberline {1.2.2}Integration Testing}{7}{subsubsection.1.2.2}%
-\contentsline {subsubsection}{\numberline {1.2.3}System Testing}{8}{subsubsection.1.2.3}%
-\contentsline {subsection}{\numberline {1.3}Testing Constraints and Assumptions}{8}{subsection.1.3}%
-\contentsline {section}{\numberline {2.}Test Strategy}{9}{section.2}%
-\contentsline {subsection}{\numberline {2.1}Testing Types}{9}{subsection.2.1}%
-\contentsline {subsubsection}{\numberline {2.1.1}Unit Testing}{9}{subsubsection.2.1.1}%
-\contentsline {subsubsection}{\numberline {2.1.2}Integration Testing}{10}{subsubsection.2.1.2}%
-\contentsline {subsubsection}{\numberline {2.1.3}System Testing}{10}{subsubsection.2.1.3}%
-\contentsline {subsubsection}{\numberline {2.1.4}User Acceptance Testing (UAT)}{10}{subsubsection.2.1.4}%
-\contentsline {subsubsection}{\numberline {2.1.5}Non-Functional Testing}{11}{subsubsection.2.1.5}%
-\contentsline {subsection}{\numberline {2.2}Test Levels}{11}{subsection.2.2}%
-\contentsline {subsection}{\numberline {2.3}Supporting Tools}{12}{subsection.2.3}%
-\contentsline {section}{\numberline {3.}Test Plan}{13}{section.3}%
-\contentsline {subsection}{\numberline {3.1}Human Resources}{13}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}Test Environment}{14}{subsection.3.2}%
-\contentsline {subsection}{\numberline {3.3}Test Milestones}{15}{subsection.3.3}%
-\contentsline {section}{\numberline {4.}Test Cases}{15}{section.4}%
-\contentsline {section}{\numberline {5.}Test Reports}{17}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Test Execution Summary}{17}{subsection.5.1}%
-\contentsline {subsection}{\numberline {5.2}Defect Summary}{17}{subsection.5.2}%
-\contentsline {subsection}{\numberline {5.3}Test Analysis}{18}{subsection.5.3}%
-\contentsline {subsection}{\numberline {5.4}AI Model Accuracy Evaluation}{18}{subsection.5.4}%
-\contentsline {subsubsection}{\numberline {5.4.1}Face Matching Accuracy (FAR / FRR)}{18}{subsubsection.5.4.1}%
-\contentsline {subsubsection}{\numberline {5.4.2}Liveness \& Anti-Spoofing Accuracy (ISO/IEC 30107-3)}{19}{subsubsection.5.4.2}%
-\contentsline {subsubsection}{\numberline {5.4.3}Document Tampering \& CCCD OCR Verification}{19}{subsubsection.5.4.3}%
-\contentsline {subsubsection}{\numberline {5.4.4}AI Content Moderation Evaluation (Full Multilingual System)}{20}{subsubsection.5.4.4}%
-\contentsline {subsection}{\numberline {5.5}Test Conclusion}{21}{subsection.5.5}%
+\contentsline {section}{I. Record of Changes}{5}{Doc-Start}%
+\contentsline {section}{II. Testing Documentation}{7}{Doc-Start}%
+\contentsline {section}{\numberline {1.}Scope of Testing}{7}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Testing Scope}{7}{subsection.1.1}%
+\contentsline {subsubsection}{\numberline {1.1.1}In-Scope Testing}{7}{subsubsection.1.1.1}%
+\contentsline {subsubsection}{\numberline {1.1.2}Out-of-Scope Testing}{8}{subsubsection.1.1.2}%
+\contentsline {subsection}{\numberline {1.2}Testing Levels}{8}{subsection.1.2}%
+\contentsline {subsubsection}{\numberline {1.2.1}Unit Testing}{8}{subsubsection.1.2.1}%
+\contentsline {subsubsection}{\numberline {1.2.2}Integration Testing}{9}{subsubsection.1.2.2}%
+\contentsline {subsubsection}{\numberline {1.2.3}System Testing}{10}{subsubsection.1.2.3}%
+\contentsline {subsection}{\numberline {1.3}Testing Constraints and Assumptions}{10}{subsection.1.3}%
+\contentsline {section}{\numberline {2.}Test Strategy}{11}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Testing Types}{11}{subsection.2.1}%
+\contentsline {subsubsection}{\numberline {2.1.1}Unit Testing}{11}{subsubsection.2.1.1}%
+\contentsline {subsubsection}{\numberline {2.1.2}Integration Testing}{12}{subsubsection.2.1.2}%
+\contentsline {subsubsection}{\numberline {2.1.3}System Testing}{12}{subsubsection.2.1.3}%
+\contentsline {subsubsection}{\numberline {2.1.4}User Acceptance Testing (UAT)}{12}{subsubsection.2.1.4}%
+\contentsline {subsubsection}{\numberline {2.1.5}Non-Functional Testing}{13}{subsubsection.2.1.5}%
+\contentsline {subsection}{\numberline {2.2}Test Levels}{13}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Supporting Tools}{14}{subsection.2.3}%
+\contentsline {section}{\numberline {3.}Test Plan}{15}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Human Resources}{15}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Test Environment}{16}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Test Milestones}{17}{subsection.3.3}%
+\contentsline {section}{\numberline {4.}Test Cases}{17}{section.4}%
+\contentsline {section}{\numberline {5.}Test Reports}{19}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Test Execution Summary}{19}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Defect Summary}{19}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Test Analysis}{20}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}AI Model Accuracy Evaluation}{20}{subsection.5.4}%
+\contentsline {subsubsection}{\numberline {5.4.1}Face Matching Accuracy (FAR / FRR) \& Threshold Selection Rationale}{20}{subsubsection.5.4.1}%
+\contentsline {subsubsection}{\numberline {5.4.2}Liveness \& Anti-Spoofing Accuracy (ISO/IEC 30107-3)}{22}{subsubsection.5.4.2}%
+\contentsline {subsubsection}{\numberline {5.4.3}Document Tampering \& Per-Field CCCD OCR Verification}{23}{subsubsection.5.4.3}%
+\contentsline {subsubsection}{\numberline {5.4.4}CV--Job Matching Ranking Evaluation, \texttt {finalScore} Formula \& Weight Basis}{24}{subsubsection.5.4.4}%
+\contentsline {subsubsection}{\numberline {5.4.5}AI Content Moderation Evaluation (Full Multilingual System)}{25}{subsubsection.5.4.5}%
+\contentsline {subsubsection}{\numberline {5.4.6}Background AI Processing Resilience \& Caching Architecture Verification}{27}{subsubsection.5.4.6}%
+\contentsline {subsection}{\numberline {5.5}Test Conclusion}{27}{subsection.5.5}%
