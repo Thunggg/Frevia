@@ -10,6 +10,7 @@ import {
 } from "@/components/profile/profile-skeletons";
 import { paymentApiRequest } from "@/apiRequests/payment";
 import { Button } from "@repo/ui/components/shadcn/button";
+import { EditorialPagination } from "@/components/editorial-pagination";
 import { Badge } from "@repo/ui/components/shadcn/badge";
 import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
 import {
@@ -209,18 +210,18 @@ export function PaymentSettings({ userRole }: PaymentSettingsProps) {
     <div className="space-y-8 font-sans">
       {/* 1. Stripe Connect Card (For Freelancer & Expert) */}
       {isFreelancerOrExpert && canGetConnectStatus && (
-        <div className="rounded-2xl border border-border bg-white dark:bg-zinc-950 p-6 shadow-sm">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-5">
+        <div className="rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-6 dark:border-white/10 dark:bg-[#121416]">
+          <div className="flex flex-col justify-between gap-4 border-b border-[#090a0c]/12 pb-5 dark:border-white/10 sm:flex-row sm:items-center">
             <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <div className="flex size-8 items-center justify-center rounded-lg bg-blue-50 dark:bg-blue-950/50 text-[#0069D3]">
+              <div className="flex items-center gap-2.5">
+                <div className="flex size-8 items-center justify-center rounded-none border border-[#0069d3]/25 bg-[#0069d3]/10 text-[#0069d3] dark:border-[#388efa]/25 dark:bg-[#388efa]/15 dark:text-[#388efa]">
                   <Wallet className="size-4" />
                 </div>
-                <h3 className="text-base font-bold text-foreground">
+                <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
                   {t("connect.title")}
                 </h3>
               </div>
-              <p className="text-xs text-muted-foreground leading-relaxed max-w-2xl pt-1">
+              <p className="max-w-2xl pt-1 text-xs leading-relaxed text-[#686c72] dark:text-[#9a9fa5]">
                 {t("settings.connectSubtitle")}
               </p>
             </div>
@@ -231,7 +232,7 @@ export function PaymentSettings({ userRole }: PaymentSettingsProps) {
               size="sm"
               onClick={() => refetchConnect()}
               disabled={connectLoading}
-              className="rounded-full text-xs h-8 px-3 shrink-0 self-start sm:self-center"
+              className="h-9 shrink-0 cursor-pointer self-start rounded-none border-[#090a0c]/15 bg-transparent px-3.5 font-mono text-[11px] uppercase tracking-[0.06em] hover:border-[#0069d3] hover:text-[#0069d3] dark:border-white/12 dark:hover:border-[#388efa] dark:hover:text-[#388efa] sm:self-center"
             >
               <RefreshCw
                 className={`mr-1.5 size-3.5 ${connectLoading ? "animate-spin" : ""}`}
@@ -242,26 +243,26 @@ export function PaymentSettings({ userRole }: PaymentSettingsProps) {
 
           <div className="pt-5">
             {connectLoading ? (
-              <div className="flex items-center gap-2 text-xs text-muted-foreground py-4">
-                <Loader2 className="size-4 animate-spin text-[#0069D3]" />
+              <div className="flex items-center gap-2 py-4 font-mono text-xs text-[#686c72] dark:text-[#9a9fa5]">
+                <Loader2 className="size-4 animate-spin text-[#0069d3] dark:text-[#388efa]" />
                 <span>{t("settings.checkingVerification")}</span>
               </div>
             ) : connectStatus?.isConnected && connectStatus.payoutsEnabled ? (
-              <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="flex flex-col items-start justify-between gap-4 rounded-none border border-emerald-500/30 bg-emerald-500/5 p-4 sm:flex-row sm:items-center">
                 <div className="flex items-center gap-3">
-                  <div className="flex size-9 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-950/50 text-emerald-600">
+                  <div className="flex size-9 items-center justify-center rounded-none border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
                     <CheckCircle2 className="size-5" />
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-foreground">
+                      <span className="text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                         {t("settings.connectedActive")}
                       </span>
-                      <Badge className="bg-emerald-600/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-[10px] px-2 py-0.5">
+                      <Badge className="rounded-none border border-emerald-500/30 bg-emerald-600/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-emerald-700 dark:text-emerald-400">
                         {t("connect.verified")}
                       </Badge>
                     </div>
-                    <span className="text-[11px] text-muted-foreground font-mono mt-0.5 block">
+                    <span className="mt-0.5 block font-mono text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
                       {t("settings.accountId", {
                         id: connectStatus.stripeAccountId ?? "",
                       })}
@@ -275,7 +276,7 @@ export function PaymentSettings({ userRole }: PaymentSettingsProps) {
                     size="sm"
                     onClick={handleStartOnboarding}
                     disabled={onboardingLoading}
-                    className="rounded-full bg-foreground hover:bg-foreground/90 text-background text-xs font-semibold h-8 px-4 shrink-0"
+                    className="h-9 shrink-0 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                   >
                     {onboardingLoading ? (
                       <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -287,17 +288,17 @@ export function PaymentSettings({ userRole }: PaymentSettingsProps) {
                 )}
               </div>
             ) : (
-              <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="flex flex-col items-start justify-between gap-4 rounded-none border border-amber-500/30 bg-amber-500/5 p-5 sm:flex-row sm:items-center">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-foreground">
+                    <span className="text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                       {t("settings.noPayoutAccount")}
                     </span>
-                    <Badge className="bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/30 text-[10px]">
+                    <Badge className="rounded-none border border-amber-500/30 bg-amber-500/10 font-mono text-[10px] uppercase tracking-[0.06em] text-amber-700 dark:text-amber-400">
                       {t("settings.actionRequired")}
                     </Badge>
                   </div>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
+                  <p className="text-xs leading-relaxed text-[#686c72] dark:text-[#9a9fa5]">
                     {t("settings.noPayoutDesc")}
                   </p>
                 </div>
@@ -308,7 +309,7 @@ export function PaymentSettings({ userRole }: PaymentSettingsProps) {
                     size="sm"
                     onClick={handleStartOnboarding}
                     disabled={onboardingLoading}
-                    className="rounded-full bg-[#0069D3] hover:bg-[#005bb8] text-white text-xs font-semibold h-9 px-5 shrink-0 shadow-sm"
+                    className="h-9 shrink-0 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                   >
                     {onboardingLoading ? (
                       <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -326,17 +327,17 @@ export function PaymentSettings({ userRole }: PaymentSettingsProps) {
 
       {/* 2. Client Saved Payment Methods Card */}
       {!isFreelancerOrExpert && canGetPaymentMethods && (
-        <div className="rounded-2xl border border-border bg-white dark:bg-zinc-950 p-6 shadow-sm space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-4">
+        <div className="space-y-5 rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-6 dark:border-white/10 dark:bg-[#121416]">
+          <div className="flex flex-col justify-between gap-4 border-b border-[#090a0c]/12 pb-4 dark:border-white/10 sm:flex-row sm:items-center">
             <div className="flex items-center gap-3">
-              <div className="flex size-8 items-center justify-center rounded-lg bg-blue-50 dark:bg-blue-950/50 text-[#0069D3]">
+              <div className="flex size-8 items-center justify-center rounded-none border border-[#0069d3]/25 bg-[#0069d3]/10 text-[#0069d3] dark:border-[#388efa]/25 dark:bg-[#388efa]/15 dark:text-[#388efa]">
                 <CreditCard className="size-4" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-foreground">
+                <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
                   {t("settings.savedMethodsTitle")}
                 </h3>
-                <p className="text-xs text-muted-foreground mt-0.5">
+                <p className="mt-0.5 text-xs text-[#686c72] dark:text-[#9a9fa5]">
                   {t("settings.savedMethodsSubtitle")}
                 </p>
               </div>
@@ -347,26 +348,26 @@ export function PaymentSettings({ userRole }: PaymentSettingsProps) {
             <SavedCardsSkeleton label={t("settings.loadingSavedCards")} />
           ) : paymentMethodsData?.paymentMethods &&
             paymentMethodsData.paymentMethods.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
               {paymentMethodsData.paymentMethods.map((pm) => (
                 <div
                   key={pm.id}
-                  className="rounded-xl border border-border/80 bg-zinc-50 dark:bg-zinc-900/50 p-4 space-y-2 relative"
+                  className="relative space-y-2 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] p-4 dark:border-white/10 dark:bg-[#1a1d21]"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase tracking-wider text-foreground">
+                    <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#090a0c] dark:text-[#f0f2f5]">
                       {pm.brand}
                     </span>
                     {pm.isDefault && (
-                      <Badge className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20 text-[10px] px-2 py-0.5">
+                      <Badge className="rounded-none border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-emerald-700 dark:text-emerald-400">
                         {t("settings.defaultBadge")}
                       </Badge>
                     )}
                   </div>
-                  <div className="text-sm font-mono tracking-widest text-foreground font-semibold">
+                  <div className="font-mono text-sm font-semibold tracking-widest tabular-nums text-[#090a0c] dark:text-[#f0f2f5]">
                     •••• •••• •••• {pm.last4}
                   </div>
-                  <div className="flex items-center justify-between text-[11px] text-muted-foreground pt-1 border-t border-border/50">
+                  <div className="flex items-center justify-between border-t border-[#090a0c]/10 pt-1.5 font-mono text-[11px] tabular-nums text-[#686c72] dark:border-white/10 dark:text-[#9a9fa5]">
                     <span>{t("settings.expires")}</span>
                     <span>
                       {String(pm.expMonth).padStart(2, "0")}/{pm.expYear}
@@ -376,9 +377,9 @@ export function PaymentSettings({ userRole }: PaymentSettingsProps) {
               ))}
             </div>
           ) : (
-            <div className="rounded-xl border border-dashed border-border/80 bg-zinc-50/50 dark:bg-zinc-900/20 p-5 text-center space-y-2">
-              <CreditCard className="size-6 text-muted-foreground mx-auto stroke-1" />
-              <p className="text-xs text-muted-foreground max-w-sm mx-auto">
+            <div className="space-y-2 rounded-none border border-dashed border-[#090a0c]/15 bg-[#f4f5f7] p-5 text-center dark:border-white/12 dark:bg-[#1a1d21]">
+              <CreditCard className="mx-auto size-6 stroke-1 text-[#686c72] dark:text-[#9a9fa5]" />
+              <p className="mx-auto max-w-sm text-xs text-[#686c72] dark:text-[#9a9fa5]">
                 {t("settings.noCardsSavedDesc")}
               </p>
             </div>
@@ -388,35 +389,35 @@ export function PaymentSettings({ userRole }: PaymentSettingsProps) {
 
       {/* 3. Client Escrow Info Card */}
       {!isFreelancerOrExpert && (
-        <div className="rounded-2xl border border-border bg-white dark:bg-zinc-950 p-6 shadow-sm">
-          <div className="flex items-center gap-3 border-b border-border/60 pb-4">
-            <div className="flex size-8 items-center justify-center rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600">
+        <div className="rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-6 dark:border-white/10 dark:bg-[#121416]">
+          <div className="flex items-center gap-3 border-b border-[#090a0c]/12 pb-4 dark:border-white/10">
+            <div className="flex size-8 items-center justify-center rounded-none border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
               <ShieldCheck className="size-4" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-foreground">
+              <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("settings.escrowInfoTitle")}
               </h3>
-              <p className="text-xs text-muted-foreground mt-0.5">
+              <p className="mt-0.5 text-xs text-[#686c72] dark:text-[#9a9fa5]">
                 {t("settings.escrowInfoSubtitle")}
               </p>
             </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 text-xs text-muted-foreground">
-            <div className="rounded-xl border border-border/60 bg-zinc-50 dark:bg-zinc-900/40 p-4 space-y-1">
-              <span className="font-semibold text-foreground block">
+          <div className="grid grid-cols-1 gap-4 pt-4 text-xs text-[#686c72] dark:text-[#9a9fa5] md:grid-cols-3">
+            <div className="space-y-1 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] p-4 dark:border-white/10 dark:bg-[#1a1d21]">
+              <span className="block font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("settings.escrowStep1Title")}
               </span>
               <p>{t("settings.escrowStep1Desc")}</p>
             </div>
-            <div className="rounded-xl border border-border/60 bg-zinc-50 dark:bg-zinc-900/40 p-4 space-y-1">
-              <span className="font-semibold text-foreground block">
+            <div className="space-y-1 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] p-4 dark:border-white/10 dark:bg-[#1a1d21]">
+              <span className="block font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("settings.escrowStep2Title")}
               </span>
               <p>{t("settings.escrowStep2Desc")}</p>
             </div>
-            <div className="rounded-xl border border-border/60 bg-zinc-50 dark:bg-zinc-900/40 p-4 space-y-1">
-              <span className="font-semibold text-foreground block">
+            <div className="space-y-1 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] p-4 dark:border-white/10 dark:bg-[#1a1d21]">
+              <span className="block font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("settings.escrowStep3Title")}
               </span>
               <p>{t("settings.escrowStep3Desc")}</p>
@@ -427,17 +428,17 @@ export function PaymentSettings({ userRole }: PaymentSettingsProps) {
 
       {/* 4. Transaction History Table */}
       {canGetTransactions && (
-        <div className="rounded-2xl border border-border bg-white dark:bg-zinc-950 p-6 shadow-sm space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <div className="flex size-8 items-center justify-center rounded-lg bg-zinc-100 dark:bg-zinc-900 text-foreground">
+        <div className="space-y-5 rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-6 dark:border-white/10 dark:bg-[#121416]">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <div className="flex items-center gap-2.5">
+            <div className="flex size-8 items-center justify-center rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] text-[#090a0c] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#f0f2f5]">
               <History className="size-4" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-foreground">
+              <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("settings.historyTitle")}
               </h3>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs text-[#686c72] dark:text-[#9a9fa5]">
                 {t("settings.historySubtitle")}
               </p>
             </div>
@@ -450,7 +451,7 @@ export function PaymentSettings({ userRole }: PaymentSettingsProps) {
                 setSelectedType(e.target.value);
                 setPage(1);
               }}
-              className="h-8 rounded-full border border-border bg-transparent px-3 text-xs font-medium text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#0069D3]"
+              className="h-9 rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-3 font-mono text-xs font-medium text-[#090a0c] focus-visible:border-[#0069d3] focus-visible:outline-none dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#f0f2f5]"
             >
               <option value="ALL">{t("settings.allTransactionTypes")}</option>
               <option value="ESCROW_DEPOSIT">
@@ -469,7 +470,7 @@ export function PaymentSettings({ userRole }: PaymentSettingsProps) {
               size="sm"
               onClick={() => refetchTransactions()}
               disabled={transactionsLoading}
-              className="rounded-full text-xs h-8 px-3"
+              className="h-9 cursor-pointer rounded-none border-[#090a0c]/15 bg-transparent px-3 text-xs hover:border-[#0069d3] hover:text-[#0069d3] dark:border-white/12 dark:hover:border-[#388efa] dark:hover:text-[#388efa]"
             >
               <RefreshCw
                 className={`size-3.5 ${transactionsLoading ? "animate-spin" : ""}`}
@@ -479,13 +480,13 @@ export function PaymentSettings({ userRole }: PaymentSettingsProps) {
         </div>
 
         {/* Transactions Table */}
-        <div className="overflow-x-auto rounded-xl border border-border/80">
+        <div className="overflow-x-auto rounded-none border border-[#090a0c]/12 dark:border-white/10">
           <table className="w-full text-left text-xs">
-            <thead className="bg-zinc-50 dark:bg-zinc-900/60 text-muted-foreground border-b border-border/80">
+            <thead className="border-b border-[#090a0c]/12 bg-[#f4f5f7] font-mono text-[11px] uppercase tracking-[0.06em] text-[#686c72] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
               <tr>
                 <th className="px-4 py-3 font-semibold">{t("detail.date")}</th>
                 <th className="px-4 py-3 font-semibold">{t("detail.type")}</th>
-                <th className="px-4 py-3 font-semibold text-right">
+                <th className="px-4 py-3 text-right font-semibold">
                   {t("billing.colAmount")}
                 </th>
                 <th className="px-4 py-3 font-semibold">
@@ -496,7 +497,7 @@ export function PaymentSettings({ userRole }: PaymentSettingsProps) {
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border/60">
+            <tbody className="divide-y divide-[#090a0c]/10 dark:divide-white/10">
               {transactionsLoading ? (
                 <TransactionsRowsSkeleton />
               ) : transactionsData?.data && transactionsData.data.length > 0 ? (
@@ -509,34 +510,34 @@ export function PaymentSettings({ userRole }: PaymentSettingsProps) {
                   return (
                     <tr
                       key={tx.id}
-                      className="hover:bg-zinc-50/50 dark:hover:bg-zinc-900/30 transition-colors"
+                      className="transition-colors hover:bg-[#f4f5f7]/60 dark:hover:bg-[#1a1d21]/60"
                     >
-                      <td className="px-4 py-3 text-muted-foreground whitespace-nowrap">
+                      <td className="whitespace-nowrap px-4 py-3 font-mono text-[11px] tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
                         {formatDate(tx.createdAt, locale)}
                       </td>
-                      <td className="px-4 py-3 whitespace-nowrap">
+                      <td className="whitespace-nowrap px-4 py-3">
                         <span
-                          className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-medium border ${typeBadge.className}`}
+                          className={`inline-block rounded-none border px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.04em] ${typeBadge.className}`}
                         >
                           {typeBadge.label}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-right font-bold whitespace-nowrap">
+                      <td className="whitespace-nowrap px-4 py-3 text-right font-mono font-bold tabular-nums">
                         <span
                           className={
                             isDebit
                               ? "text-emerald-600 dark:text-emerald-400"
-                              : "text-foreground"
+                              : "text-[#090a0c] dark:text-[#f0f2f5]"
                           }
                         >
                           {isDebit ? "+" : ""}
                           {money(tx.amount, tx.currency)}
                         </span>
                       </td>
-                      <td className="px-4 py-3 whitespace-nowrap">
+                      <td className="whitespace-nowrap px-4 py-3">
                         {getStatusBadge(tx.status)}
                       </td>
-                      <td className="px-4 py-3 font-mono text-[11px] text-muted-foreground whitespace-nowrap">
+                      <td className="whitespace-nowrap px-4 py-3 font-mono text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
                         {tx.stripePaymentIntentId ||
                           tx.stripeTransferId ||
                           tx.stripeRefundId ||
@@ -549,9 +550,9 @@ export function PaymentSettings({ userRole }: PaymentSettingsProps) {
                 <tr>
                   <td
                     colSpan={5}
-                    className="py-10 text-center text-muted-foreground"
+                    className="py-10 text-center text-[#686c72] dark:text-[#9a9fa5]"
                   >
-                    <CreditCard className="size-6 mx-auto mb-2 text-muted-foreground/40" />
+                    <CreditCard className="mx-auto mb-2 size-6 text-[#686c72]/40 dark:text-[#9a9fa5]/40" />
                     <span>{t("settings.noTransactionsRecorded")}</span>
                   </td>
                 </tr>
@@ -561,39 +562,15 @@ export function PaymentSettings({ userRole }: PaymentSettingsProps) {
         </div>
 
         {/* Pagination */}
-        {transactionsData && transactionsData.totalPages > 1 && (
-          <div className="flex items-center justify-between text-xs text-muted-foreground pt-2">
-            <span>
-              {t("settings.pageSummary", {
-                page: transactionsData.page,
-                totalPages: transactionsData.totalPages,
-                totalItems: transactionsData.totalItems,
-              })}
-            </span>
-            <div className="flex items-center gap-2">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setPage((p) => Math.max(1, p - 1))}
-                disabled={page <= 1}
-                className="rounded-full text-xs h-8 px-3"
-              >
-                {t("billing.previous")}
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() =>
-                  setPage((p) => Math.min(transactionsData.totalPages, p + 1))
-                }
-                disabled={page >= transactionsData.totalPages}
-                className="rounded-full text-xs h-8 px-3"
-              >
-                {t("billing.next")}
-              </Button>
-            </div>
-          </div>
-        )}
+        <EditorialPagination
+          currentPage={transactionsData?.page ?? page}
+          totalPages={transactionsData?.totalPages ?? 1}
+          totalResults={transactionsData?.totalItems ?? 0}
+          pageSize={10}
+          onPageChange={setPage}
+          isLoading={transactionsLoading}
+          className="mt-4 pt-4"
+        />
       </div>
       )}
     </div>

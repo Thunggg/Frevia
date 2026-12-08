@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import contractServerRequest from "@/apiRequests/contract.server";
 import authServerRequest from "@/apiRequests/auth.server";
+import "@/app/components/home-landing.css";
 import { MilestonesPageContent } from "./_components";
 import { getBrowserSocketUrl } from "@/configs/validate-env";
 
@@ -48,8 +49,8 @@ export default async function ClientContractMilestonesPage({
   const sharedFiles = await contractServerRequest.getSharedFiles(contract.id);
 
   return (
-    <div className="min-h-full bg-background font-sans">
-      <div className="px-6 py-8 lg:px-8 max-w-7xl mx-auto">
+    <div className="frevia-landing min-h-full bg-[var(--lp-bg)] font-sans text-[var(--lp-fg)]">
+      <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-8 lg:px-10">
         <MilestonesPageContent
           initialContract={contract}
           initialSharedFiles={sharedFiles}

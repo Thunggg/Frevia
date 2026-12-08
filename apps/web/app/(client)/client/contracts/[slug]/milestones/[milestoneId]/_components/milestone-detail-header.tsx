@@ -31,12 +31,12 @@ export function MilestoneDetailHeader({
   const milestoneCode = `MLS-${String(milestone.id).padStart(4, "0")}`;
 
   return (
-    <div className="space-y-3 pb-3 border-b border-border/50">
+    <div className="space-y-3 border-b border-[#090a0c]/12 pb-3 dark:border-white/10">
       {/* ── Breadcrumb ── */}
-      <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+      <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
         <Link
           href={`${basePath}/contracts`}
-          className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
+          className="inline-flex items-center gap-1 transition-colors hover:text-[#090a0c] dark:hover:text-[#f0f2f5]"
         >
           <ChevronLeft className="size-4" />
           <span>{t("contracts")}</span>
@@ -44,7 +44,7 @@ export function MilestoneDetailHeader({
         <span>/</span>
         <Link
           href={`${basePath}/contracts/${contractSlug}`}
-          className="hover:text-foreground transition-colors"
+          className="transition-colors hover:text-[#090a0c] dark:hover:text-[#f0f2f5]"
         >
           {contract.slug || contractCode}
         </Link>
@@ -53,14 +53,14 @@ export function MilestoneDetailHeader({
             <span>/</span>
             <Link
               href={`${basePath}/contracts/${contractSlug}/milestones`}
-              className="hover:text-foreground transition-colors"
+              className="transition-colors hover:text-[#090a0c] dark:hover:text-[#f0f2f5]"
             >
               {t("milestones")}
             </Link>
           </>
         )}
         <span>/</span>
-        <span className="text-foreground font-medium">{milestoneCode}</span>
+        <span className="font-semibold text-[#090a0c] dark:text-[#f0f2f5]">{milestoneCode}</span>
       </div>
     </div>
   );

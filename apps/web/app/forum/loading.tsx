@@ -37,7 +37,7 @@ export default function ForumLoading() {
                     <Skeleton className="size-10 shrink-0 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-fg)]/10" />
                     <div className="min-w-0 flex-1 space-y-2.5">
                       <div className="flex items-center gap-2.5">
-                        <Skeleton className="size-1.5 shrink-0 rounded-full bg-[var(--lp-accent)]/40" />
+                        <Skeleton className="size-1.5 shrink-0 rounded-none bg-[var(--lp-accent)]/40" />
                         <Skeleton className="h-5 w-3/4 rounded-none bg-[var(--lp-fg)]/10" />
                       </div>
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
@@ -50,8 +50,8 @@ export default function ForumLoading() {
                   </div>
 
                   <div className="flex shrink-0 -space-x-2 pl-2">
-                    <Skeleton className="size-6 rounded-full bg-[var(--lp-fg)]/10 ring-2 ring-[var(--lp-bg)] sm:size-7" />
-                    <Skeleton className="size-6 rounded-full bg-[var(--lp-fg)]/10 ring-2 ring-[var(--lp-bg)] sm:size-7" />
+                    <Skeleton className="size-6 rounded-none bg-[var(--lp-fg)]/10 ring-2 ring-[var(--lp-bg)] sm:size-7" />
+                    <Skeleton className="size-6 rounded-none bg-[var(--lp-fg)]/10 ring-2 ring-[var(--lp-bg)] sm:size-7" />
                   </div>
                 </div>
               ))}

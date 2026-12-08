@@ -6,7 +6,7 @@
 
 \section{Overview}
 
-\textbf{\revtext{Frevia: Intelligent Freelance Marketplace Platform}} (Project Code: \texttt{SEP490\_04}) is a full-stack bilingual (English and Vietnamese) freelance marketplace and professional community platform developed by five FPT University students over 15 weeks (September to December 2026). Rather than relying solely on open unverified bidding, Frevia combines structured contract governance, milestone-scoped \textbf{Stripe Connect} escrow payments, transparent bilateral dispute arbitration, real-time messaging, and \textbf{transparent, evidence-grounded AI services} for electronic identity verification (eKYC) and CV-to-job matching.
+\textbf{\revtext{Frevia: Intelligent Freelance Marketplace Platform}} (Project Code: \texttt{SEP490\_04}) is a full-stack bilingual (English and Vietnamese) freelance marketplace and professional community platform developed by five FPT University students over 15 weeks (September to December 2026). Rather than relying solely on open unverified bidding, Frevia combines structured contract governance, milestone-scoped \textbf{Stripe Connect} escrow payments, transparent bilateral dispute arbitration, real-time messaging, and \textbf{\revtext{transparent, evidence-grounded AI services}} for electronic identity verification (eKYC) and CV-to-job matching.
 
 \colorbox{revBg}{\revtext{Table~\ref{tab:intro_summary}}} summarizes the high-level project profile and core engineering boundaries.
 
@@ -25,7 +25,7 @@
 \textbf{Architecture} & Turborepo Monorepo: Next.js 16 (React 19) Web App, NestJS 11 API + Socket.IO, PostgreSQL 16 (Prisma 7 ORM), FastAPI Python AI Microservices \\ \hline
 \textbf{User Roles} & Guest, Client, Freelancer, Expert, and Platform Administrator \\ \hline
 \rowcolor{revBg}\textbf{Monetization Model} & 3\% client platform fee (of total contract value) collected on initial contract escrow hold; 5\% freelancer platform fee deducted upon milestone payout (95\% net via Stripe Connect) \\ \hline
-\rowcolor{revBg}\textbf{Scope Summary} & Product level: 10 Functional Feature Groups / 21 Major Features (\texttt{FE-01}--\texttt{FE-21}); Code level: 33 Backend API Route Modules + 3 AI services; Data level: 71 Prisma models; QA level: 44 System-Test Modules \\ \hline
+\rowcolor{revBg}\textbf{Scope Summary} & Product level: 10 Functional Feature Groups / 21 Major Features (\texttt{FE-01}--\texttt{FE-21}); Code level: 33 Backend API Route Modules + 3 AI services; Data level: 71 Prisma models; QA level: 45 System-Test Modules \\ \hline
 \end{tabular}
 \end{table}
 
@@ -57,7 +57,7 @@ Contemporary freelance marketplaces have solved initial job discovery, yet criti
 \end{tabular}
 \end{table}
 
-Frevia addresses these problems through four concrete mechanisms: (i) \textbf{multi-step eKYC verification} \revtext{combining CCCD OCR/QR validation, facial liveness (also evaluated on FantasyID~[14]), and administrator review}; (ii) \textbf{milestone-scoped escrow} using Stripe Checkout, hold deposits (\revtext{3\% client fee on total contract value}), and Connect Express transfers (\revtext{5\% freelancer payout fee}); (iii) \textbf{rule-bound 2-tier dispute arbitration} (48-hour counterparty proposal followed by Frevia Expert ruling) with locked evidence tracking and automated split settlement; and (iv) \textbf{transparent scoring and evidence-grounded AI assistance} that parses uploaded CVs, explains CV--job matches with verbatim source-verified claims, and pre-scores forum content while leaving every final hiring and moderation decision under explicit human control.
+Frevia addresses these problems through four concrete mechanisms: (i) \textbf{multi-step eKYC verification} \revtext{combining CCCD OCR/QR validation, facial liveness (also evaluated on FantasyID~[14]), and administrator review}; (ii) \textbf{milestone-scoped escrow} using Stripe Checkout, hold deposits (\revtext{3\% client fee on total contract value}), and Connect Express transfers (\revtext{5\% freelancer payout fee}); (iii) \textbf{rule-bound 2-tier dispute arbitration} (48-hour counterparty proposal followed by Frevia Expert ruling) with locked evidence tracking and automated split settlement; and (iv) \textbf{\revtext{transparent scoring and evidence-grounded AI assistance}} that parses uploaded CVs, explains CV--job matches with verbatim source-verified claims, and pre-scores forum content while leaving every final hiring and moderation decision under explicit human control.
 
 \section{Report 1 -- Feature List}
 
@@ -65,7 +65,7 @@ Frevia addresses these problems through four concrete mechanisms: (i) \textbf{mu
 \begin{itemize}[leftmargin=1.0cm, itemsep=2pt]
     \item \revtext{\textbf{Product Feature Taxonomy (10 Feature Groups / 21 Major Features):} High-level domain capabilities (\texttt{FE-01} to \texttt{FE-21}), summarized in Table~\ref{tab:intro_features}.}
     \item \revtext{\textbf{Backend Architecture Modules (33 API Route Modules):} Physical NestJS domain packages in \texttt{apps/api/src/routes/} (grouped into 9 subsystems alongside AI microservices in Part~IV).}
-    \item \revtext{\textbf{QA \& User-Guide Modules (44 System-Test Modules):} Fine-grained UI workflow suites tracked in Report~5 (\texttt{Report5\_Test Report.xlsx}) and documented per screen in Report~6 (Parts~V--VI).}
+    \item \revtext{\textbf{QA \& User-Guide Modules (45 System-Test Modules):} Fine-grained UI workflow suites tracked in Report~5 (\texttt{Report5\_Test Report.xlsx}) and documented per screen in Report~6 (Parts~V--VI).}
 \end{itemize}
 
 \begingroup

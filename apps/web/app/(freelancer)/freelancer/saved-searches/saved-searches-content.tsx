@@ -6,8 +6,6 @@ import { useMemo, useState } from "react";
 import {
   ArrowUpDown,
   BookmarkCheck,
-  ChevronLeft,
-  ChevronRight,
   Search,
   SlidersHorizontal,
   Trash2,
@@ -15,6 +13,8 @@ import {
 } from "@/components/icons";
 
 import savedSearchApiRequest from "@/apiRequests/saved-search";
+import { DashboardPageHeader } from "@/components/dashboard-page-header";
+import { EditorialPagination } from "@/components/editorial-pagination";
 import { useActionPermission } from "@/hooks/use-action-permission";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
@@ -38,6 +38,7 @@ import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
 import type { SavedSearchType } from "@shared/types";
 
 import { SavedSearchDetailDialog } from "./saved-search-detail-dialog";
+import "@/app/components/home-landing.css";
 
 type SavedSearchesContentProps = {
   savedSearches: SavedSearchType[];
@@ -171,71 +172,54 @@ export function SavedSearchesContent({
 
   return (
     <div
-      className={`flex flex-col bg-background font-sans ${
+      className={`frevia-landing flex flex-col bg-[var(--lp-bg)] font-sans text-[var(--lp-fg)] ${
         embedded ? "min-h-0 flex-1" : "min-h-dvh"
       }`}
     >
-      {!embedded && <Header role="FREELANCER" />}
+      {!embedded && <Header role="FREELANCER" variant="landing" />}
 
       <main className="flex-1">
         {/* Banner Section */}
-        <section
-          className={
-            embedded
-              ? "border-b border-border bg-background"
-              : "border-b border-[#0069D3]/15 bg-[#D0E1F8]/30 dark:border-white/10 dark:bg-[#111c2e]"
-          }
-        >
-          <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-            {!embedded && (
-              <nav className="text-sm text-foreground/60">
+        <DashboardPageHeader
+          breadcrumb={
+            !embedded ? (
+              <nav className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
                 <Link
                   href="/"
-                  className="transition-colors hover:text-[#0069D3]"
+                  className="transition-colors hover:text-[var(--lp-accent)]"
                 >
                   {tCommon("home")}
                 </Link>
-                <span className="mx-2 text-foreground/35">/</span>
-                <span className="font-medium text-foreground">
+                <span className="opacity-40">/</span>
+                <span className="font-medium text-[var(--lp-fg)]">
                   {t("breadcrumb")}
                 </span>
               </nav>
-            )}
-            <div
-              className={`${
-                !embedded ? "mt-4" : ""
-              } flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between`}
-            >
-              <div>
-                <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-foreground font-sans sm:text-3xl">
-                  <BookmarkCheck className="size-6 text-[#0069D3]" />
-                  {t("title")}
-                </h1>
-                <p className="mt-1 text-xs font-normal text-muted-foreground">
-                  {t("subtitle")}
+            ) : undefined
+          }
+          title={t("title")}
+          description={t("subtitle")}
+          actions={
+            canViewSavedSearches ? (
+              <div className="flex items-center gap-2.5">
+                <span className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-2.5 py-1 font-mono text-[11px] font-semibold tabular-nums text-[var(--lp-fg)]">
+                  {items.length}/30
+                </span>
+                <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
+                  {t("count", { count: items.length })}
                 </p>
               </div>
-              {canViewSavedSearches && (
-                <div className="flex items-center gap-2">
-                  <span className="rounded-full bg-black/5 dark:bg-white/10 px-2.5 py-1 text-xs font-semibold text-foreground">
-                    {items.length}/30
-                  </span>
-                  <p className="text-xs text-muted-foreground">
-                    {t("count", { count: items.length })}
-                  </p>
-                </div>
-              )}
-            </div>
-          </div>
-        </section>
+            ) : undefined
+          }
+        />
 
         {/* Content Section */}
-        <section className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+        <section className="mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-8 lg:px-10">
           {items.length > 0 && (
             <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               {/* Search by Name */}
-              <div className="relative flex-1 max-w-md">
-                <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+              <div className="relative max-w-md flex-1">
+                <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-[var(--lp-fg-muted)]" />
                 <Input
                   type="text"
                   placeholder={t("searchPlaceholder")}
@@ -244,7 +228,7 @@ export function SavedSearchesContent({
                     setSearchQuery(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="pl-9 pr-9 h-10 rounded-full border-border bg-card"
+                  className="h-10 rounded-none border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] pr-9 pl-10 text-sm shadow-none focus-visible:border-[var(--lp-accent)] focus-visible:ring-0"
                 />
                 {searchQuery && (
                   <button
@@ -253,7 +237,7 @@ export function SavedSearchesContent({
                       setSearchQuery("");
                       setCurrentPage(1);
                     }}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                    className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-[var(--lp-fg-muted)] hover:text-[var(--lp-fg)]"
                     aria-label="Clear search"
                   >
                     <X className="size-4" />
@@ -264,31 +248,31 @@ export function SavedSearchesContent({
               {/* Controls: Sort & Page Size */}
               <div className="flex flex-wrap items-center gap-3">
                 {/* Sort toggle */}
-                <div className="flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground">
-                  <ArrowUpDown className="size-3.5 text-[#0069D3]" />
-                  <span className="font-medium text-foreground">{t("sortBy")}:</span>
+                <div className="flex items-center gap-1.5 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] px-3 py-1.5 font-mono text-[11px] text-[var(--lp-fg-muted)]">
+                  <ArrowUpDown className="size-3.5 text-[var(--lp-accent)]" />
+                  <span className="uppercase">{t("sortBy")}:</span>
                   <button
                     type="button"
                     onClick={() => {
                       setSortOrder(sortOrder === "desc" ? "asc" : "desc");
                       setCurrentPage(1);
                     }}
-                    className="cursor-pointer font-semibold text-[#0069D3] hover:underline"
+                    className="cursor-pointer font-semibold uppercase text-[var(--lp-accent)] hover:underline"
                   >
                     {sortOrder === "desc" ? t("sortNewest") : t("sortOldest")}
                   </button>
                 </div>
 
                 {/* Page Size selector */}
-                <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                  <span>{t("perPage")}:</span>
+                <div className="flex items-center gap-1.5 font-mono text-[11px] text-[var(--lp-fg-muted)]">
+                  <span className="uppercase">{t("perPage")}:</span>
                   <select
                     value={pageSize}
                     onChange={(e) => {
                       setPageSize(Number(e.target.value));
                       setCurrentPage(1);
                     }}
-                    className="rounded-lg border border-border bg-card px-2 py-1 text-xs font-medium text-foreground focus:outline-none focus:ring-1 focus:ring-[#0069D3]"
+                    className="h-8 cursor-pointer rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] px-2 font-mono text-xs font-medium text-[var(--lp-fg)] focus:border-[var(--lp-accent)] focus:outline-none"
                   >
                     {PAGE_SIZE_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
@@ -302,51 +286,51 @@ export function SavedSearchesContent({
           )}
 
           {!canViewSavedSearches ? (
-            <div className="rounded-xl border border-dashed border-border px-6 py-16 text-center">
-              <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-muted text-muted-foreground">
-                <BookmarkCheck className="size-7" />
+            <div className="rounded-none border border-dashed border-[var(--lp-ring)] bg-[var(--lp-surface)] px-6 py-16 text-center">
+              <div className="mx-auto mb-4 flex size-12 items-center justify-center border border-[var(--lp-ring)] bg-[var(--lp-bg)] text-[var(--lp-fg-muted)]">
+                <BookmarkCheck className="size-6" />
               </div>
-              <h2 className="text-lg font-medium text-foreground">
+              <h2 className="text-lg font-medium text-[var(--lp-fg)]">
                 {t("emptyTitle")}
               </h2>
-              <p className="mx-auto mt-2 max-w-sm text-sm text-muted-foreground">
+              <p className="mx-auto mt-2 max-w-sm text-sm text-[var(--lp-fg-muted)]">
                 {t("emptyHint")}
               </p>
             </div>
           ) : items.length === 0 ? (
             /* Empty State: No saved searches */
-            <div className="rounded-xl border border-dashed border-border px-6 py-16 text-center">
-              <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-[#D0E1F8] text-[#0069D3] dark:bg-blue-950/60 dark:text-blue-300">
-                <BookmarkCheck className="size-7" />
+            <div className="rounded-none border border-dashed border-[var(--lp-ring)] bg-[var(--lp-surface)] px-6 py-16 text-center">
+              <div className="mx-auto mb-4 flex size-12 items-center justify-center border border-[var(--lp-accent)]/25 bg-[var(--lp-accent-glow)] text-[var(--lp-accent)]">
+                <BookmarkCheck className="size-6" />
               </div>
-              <h2 className="text-lg font-medium text-foreground">
+              <h2 className="text-lg font-medium text-[var(--lp-fg)]">
                 {t("emptyTitle")}
               </h2>
-              <p className="mx-auto mt-2 max-w-sm text-sm text-muted-foreground">
+              <p className="mx-auto mt-2 max-w-sm text-sm text-[var(--lp-fg-muted)]">
                 {t("emptyHint")}
               </p>
               <Button
                 asChild
-                className="mt-6 rounded-full bg-[#0069D3] text-white hover:bg-[#005bb8]"
+                className="mt-6 h-10 rounded-none border border-[var(--lp-inv-bg)] bg-[var(--lp-inv-bg)] px-5 text-xs font-medium text-[var(--lp-inv-fg)] shadow-none hover:border-[var(--lp-accent)] hover:bg-[var(--lp-accent)] hover:text-white"
               >
                 <Link href={findWorkBaseUrl}>{t("findWork")}</Link>
               </Button>
             </div>
           ) : filteredItems.length === 0 ? (
             /* Empty State: Search yielded no results */
-            <div className="rounded-xl border border-dashed border-border px-6 py-12 text-center">
-              <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-muted text-muted-foreground">
-                <Search className="size-6" />
+            <div className="rounded-none border border-dashed border-[var(--lp-ring)] bg-[var(--lp-surface)] px-6 py-12 text-center">
+              <div className="mx-auto mb-3 flex size-11 items-center justify-center border border-[var(--lp-ring)] bg-[var(--lp-bg)] text-[var(--lp-fg-muted)]">
+                <Search className="size-5" />
               </div>
-              <h3 className="text-base font-medium text-foreground">
+              <h3 className="text-base font-medium text-[var(--lp-fg)]">
                 {t("noResults")}
               </h3>
-              <p className="mt-1 text-xs text-muted-foreground">
+              <p className="mt-1 text-xs text-[var(--lp-fg-muted)]">
                 &ldquo;{searchQuery}&rdquo;
               </p>
               <Button
                 variant="outline"
-                className="mt-4 rounded-full"
+                className="mt-4 h-9 cursor-pointer rounded-none border-[var(--lp-ring)] font-mono text-xs uppercase tracking-[0.06em] shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
                 onClick={() => {
                   setSearchQuery("");
                   setCurrentPage(1);
@@ -364,14 +348,14 @@ export function SavedSearchesContent({
                   return (
                     <article
                       key={savedSearch.id}
-                      className="group flex min-h-56 flex-col rounded-xl border border-border bg-card p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0069D3]/40 hover:shadow-md"
+                      className="group flex min-h-56 flex-col rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-5 transition-colors duration-150 hover:border-[var(--lp-accent)] hover:bg-[var(--lp-bg)]"
                     >
                       <div className="flex items-start justify-between gap-4">
-                        <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#D0E1F8] text-[#0069D3] dark:bg-blue-950/60 dark:text-blue-300">
-                          <SlidersHorizontal className="size-5" />
+                        <div className="flex size-10 shrink-0 items-center justify-center rounded-none border border-[var(--lp-accent)]/25 bg-[var(--lp-accent-glow)] text-[var(--lp-accent)]">
+                          <SlidersHorizontal className="size-4.5" />
                         </div>
                         <div className="flex items-center gap-1">
-                          <span className="text-xs text-muted-foreground mr-1">
+                          <span className="mr-1 font-mono text-[10.5px] text-[var(--lp-fg-muted)]">
                             {t("savedAt", {
                               date: formatDate(savedSearch.createdAt),
                             })}
@@ -381,7 +365,7 @@ export function SavedSearchesContent({
                               type="button"
                               variant="ghost"
                               size="icon"
-                              className="size-8 text-destructive/70 hover:bg-destructive/10 hover:text-destructive"
+                              className="size-8 cursor-pointer rounded-none text-[var(--lp-error)]/75 hover:bg-[var(--lp-error)]/10 hover:text-[var(--lp-error)]"
                               aria-label={t("deleteAria", { name: savedSearch.name })}
                               onClick={() => setDeletingItem(savedSearch)}
                             >
@@ -391,7 +375,7 @@ export function SavedSearchesContent({
                         </div>
                       </div>
 
-                      <h2 className="mt-4 text-base font-semibold tracking-tight text-foreground line-clamp-2">
+                      <h2 className="mt-4 line-clamp-2 text-base font-medium tracking-[-0.01em] text-[var(--lp-fg)]">
                         {savedSearch.name}
                       </h2>
 
@@ -400,17 +384,17 @@ export function SavedSearchesContent({
                           <Badge
                             key={filter}
                             variant="secondary"
-                            className="max-w-full truncate text-[11px] font-normal"
+                            className="max-w-full truncate rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] font-mono text-[10.5px] font-normal text-[var(--lp-fg-sub)]"
                           >
                             {filter}
                           </Badge>
                         ))}
                       </div>
 
-                      <div className="mt-auto pt-5 flex flex-col gap-2">
+                      <div className="mt-auto flex flex-col gap-2 pt-5">
                         <Button
                           asChild
-                          className="w-full rounded-lg bg-[#0069D3] text-white hover:bg-[#005bb8] text-xs font-semibold h-9"
+                          className="h-9 w-full rounded-none border border-[var(--lp-inv-bg)] bg-[var(--lp-inv-bg)] text-xs font-medium text-[var(--lp-inv-fg)] shadow-none hover:border-[var(--lp-accent)] hover:bg-[var(--lp-accent)] hover:text-white"
                         >
                           <Link
                             href={toFindWorkHref(
@@ -425,8 +409,8 @@ export function SavedSearchesContent({
                         {canViewSavedSearchDetail && (
                           <Button
                             type="button"
-                            variant="ghost"
-                            className="w-full rounded-lg text-foreground/70 hover:text-foreground text-xs h-8 cursor-pointer"
+                            variant="outline"
+                            className="h-8 w-full cursor-pointer rounded-none border-[var(--lp-ring)] bg-transparent text-xs text-[var(--lp-fg-sub)] shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
                             onClick={() => setViewingItem(savedSearch)}
                           >
                             {t("viewDetails")}
@@ -439,41 +423,13 @@ export function SavedSearchesContent({
               </div>
 
               {/* Pagination bar */}
-              {totalPages > 1 && (
-                <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-border pt-6 sm:flex-row">
-                  <p className="text-xs text-muted-foreground">
-                    {t("pageOf", { current: validCurrentPage, total: totalPages })} (
-                    {filteredItems.length} {t("count", { count: filteredItems.length })})
-                  </p>
-                  <div className="flex items-center gap-2">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="rounded-full gap-1 text-xs"
-                      disabled={validCurrentPage <= 1}
-                      onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
-                    >
-                      <ChevronLeft className="size-3.5" />
-                      {t("paginationPrev")}
-                    </Button>
-                    <span className="px-2 text-xs font-semibold text-foreground">
-                      {validCurrentPage} / {totalPages}
-                    </span>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="rounded-full gap-1 text-xs"
-                      disabled={validCurrentPage >= totalPages}
-                      onClick={() =>
-                        setCurrentPage((prev) => Math.min(totalPages, prev + 1))
-                      }
-                    >
-                      {t("paginationNext")}
-                      <ChevronRight className="size-3.5" />
-                    </Button>
-                  </div>
-                </div>
-              )}
+              <EditorialPagination
+                currentPage={validCurrentPage}
+                totalPages={totalPages}
+                totalResults={filteredItems.length}
+                pageSize={pageSize}
+                onPageChange={setCurrentPage}
+              />
             </>
           )}
         </section>
@@ -489,19 +445,19 @@ export function SavedSearchesContent({
       {/* Delete Confirmation Dialog */}
       {deletingItem && (
         <Dialog open onOpenChange={(open) => !open && setDeletingItem(null)}>
-          <DialogContent className="sm:max-w-sm rounded-[24px] border border-border bg-card p-6 shadow-xl font-sans">
+          <DialogContent className="rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-6 font-sans shadow-xl sm:max-w-sm dark:border-white/12 dark:bg-[#121416]">
             <DialogHeader>
-              <DialogTitle className="text-lg font-bold text-foreground">
+              <DialogTitle className="text-lg font-medium tracking-[-0.02em] text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("deleteTitle")}
               </DialogTitle>
-              <DialogDescription className="text-xs text-muted-foreground">
+              <DialogDescription className="text-xs text-[#686c72] dark:text-[#9a9fa5]">
                 {t("deleteHint", { name: deletingItem.name })}
               </DialogDescription>
             </DialogHeader>
             <DialogFooter className="mt-4 flex gap-2">
               <Button
-                variant="ghost"
-                className="rounded-full text-xs"
+                variant="outline"
+                className="h-9 cursor-pointer rounded-none border-[#090a0c]/15 text-xs shadow-none dark:border-white/15"
                 disabled={isSubmitting}
                 onClick={() => setDeletingItem(null)}
               >
@@ -509,7 +465,7 @@ export function SavedSearchesContent({
               </Button>
               <Button
                 variant="destructive"
-                className="rounded-full text-xs font-semibold"
+                className="h-9 cursor-pointer rounded-none bg-[#e7000b] text-xs font-medium text-white shadow-none hover:bg-[#c80009]"
                 disabled={isSubmitting}
                 onClick={handleDeleteConfirm}
               >
@@ -520,7 +476,7 @@ export function SavedSearchesContent({
         </Dialog>
       )}
 
-      {!embedded && <Footer />}
+      {!embedded && <Footer variant="landing" />}
     </div>
   );
 }

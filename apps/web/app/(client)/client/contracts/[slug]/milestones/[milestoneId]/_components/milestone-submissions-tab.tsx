@@ -80,7 +80,7 @@ export function MilestoneSubmissionsTab({
       return (
         <Button
           onClick={onFund}
-          className="rounded-full bg-[#0069D3] hover:bg-[#0055b3] text-white text-xs font-normal h-7 px-3.5 cursor-pointer self-start sm:self-auto"
+          className="h-7 cursor-pointer self-start rounded-none border border-[#090a0c] bg-[#090a0c] px-3.5 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa] sm:self-auto"
         >
           <CreditCard className="mr-1.5 size-3" />
           {tCard("fundEscrow")}
@@ -92,7 +92,7 @@ export function MilestoneSubmissionsTab({
       return (
         <Button
           onClick={() => onReviewSubmission()}
-          className="rounded-full bg-[#0069D3] hover:bg-[#0055b3] text-white text-xs font-normal h-7 px-3.5 cursor-pointer self-start sm:self-auto"
+          className="h-7 cursor-pointer self-start rounded-none border border-[#090a0c] bg-[#090a0c] px-3.5 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa] sm:self-auto"
         >
           <FileCheck className="mr-1.5 size-3" />
           {tCard("reviewDelivery")}
@@ -110,7 +110,7 @@ export function MilestoneSubmissionsTab({
       return (
         <Button
           onClick={onRelease}
-          className="rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-normal h-7 px-3.5 cursor-pointer self-start sm:self-auto"
+          className="h-7 cursor-pointer self-start rounded-none bg-emerald-600 px-3.5 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-white hover:bg-emerald-700 sm:self-auto"
         >
           <Check className="mr-1.5 size-3" />
           {tCard("releasePayment")}
@@ -131,7 +131,7 @@ export function MilestoneSubmissionsTab({
           disabled={Boolean(startWorkBlockedReason)}
           title={startWorkBlockedReason ?? undefined}
           onClick={onStartWork}
-          className="rounded-full bg-[#0069D3] hover:bg-[#0055b3] text-white text-xs font-normal h-7 px-3.5 cursor-pointer self-start sm:self-auto disabled:opacity-50"
+          className="h-7 cursor-pointer self-start rounded-none border border-[#090a0c] bg-[#090a0c] px-3.5 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white disabled:opacity-50 dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa] sm:self-auto"
         >
           {startWorkBlockedReason ? (
             <Lock className="mr-1.5 size-3" />
@@ -157,8 +157,8 @@ export function MilestoneSubmissionsTab({
           onClick={onSubmitWork}
           className={
             isResubmit
-              ? "rounded-full bg-amber-600 hover:bg-amber-700 text-white text-xs font-normal h-7 px-3.5 cursor-pointer self-start sm:self-auto"
-              : "rounded-full bg-[#0069D3] hover:bg-[#0055b3] text-white text-xs font-normal h-7 px-3.5 cursor-pointer self-start sm:self-auto"
+              ? "h-7 cursor-pointer self-start rounded-none bg-amber-600 px-3.5 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-white hover:bg-amber-700 sm:self-auto"
+              : "h-7 cursor-pointer self-start rounded-none border border-[#090a0c] bg-[#090a0c] px-3.5 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa] sm:self-auto"
           }
         >
           {isResubmit ? (
@@ -299,7 +299,7 @@ export function MilestoneSubmissionsTab({
                               href={link}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 rounded-md border border-border/50 px-2 py-0.5 text-xs text-[#0069D3] hover:underline"
+                              className="inline-flex items-center gap-1.5 rounded-none border border-[#090a0c]/15 px-2 py-0.5 text-xs text-[#0069D3] hover:underline dark:border-white/15 dark:text-[#388efa]"
                             >
                               <ExternalLink className="size-3" />
                               <span className="truncate max-w-[280px]">{link}</span>
@@ -319,7 +319,7 @@ export function MilestoneSubmissionsTab({
                           {sub.files.map((item) => (
                             <div
                               key={item.fileId}
-                              className="inline-flex items-center gap-2 rounded-md border border-border/50 px-2.5 py-1 text-xs text-foreground"
+                              className="inline-flex items-center gap-2 rounded-none border border-[#090a0c]/12 px-2.5 py-1 text-xs text-[#090a0c] dark:border-white/10 dark:text-[#f0f2f5]"
                             >
                               <FileText className="size-3.5 text-[#0069D3]" />
                               <span className="truncate max-w-[220px]">
@@ -379,7 +379,7 @@ export function MilestoneSubmissionsTab({
                     <Button
                       size="sm"
                       onClick={() => onReviewSubmission(sub)}
-                      className="rounded-full bg-[#0069D3] hover:bg-[#0055b3] text-white text-xs font-normal h-7 px-3.5 cursor-pointer"
+                      className="h-7 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-3.5 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                     >
                       <Check className="mr-1.5 size-3" />
                       {tOverview("reviewApproveDelivery")}

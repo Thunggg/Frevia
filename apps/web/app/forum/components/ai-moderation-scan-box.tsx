@@ -18,7 +18,7 @@ export function AiModerationScanBox({
 }) {
   return (
     <div
-      className={`relative rounded-xl transition-all duration-300 ${
+      className={`relative rounded-none transition-all duration-300 ${
         scanning
           ? "p-3 ring-2 ring-sky-500/60 bg-sky-500/[0.03]"
           : ""
@@ -35,7 +35,7 @@ export function AiModerationScanBox({
       {children}
 
       {scanning ? (
-        <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden rounded-xl bg-sky-950/[0.04]">
+        <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden rounded-none bg-sky-950/[0.04]">
           {/* Vertical sweeping laser beam */}
           <div
             className="absolute inset-x-0 top-0 h-full"
@@ -45,7 +45,7 @@ export function AiModerationScanBox({
           </div>
 
           {/* Floating AI scanning pill */}
-          <div className="absolute top-2.5 right-2.5 flex items-center gap-1.5 rounded-full bg-slate-900/85 px-2.5 py-1 text-[11px] font-medium text-white shadow-md ring-1 ring-sky-400/40 backdrop-blur-sm">
+          <div className="absolute top-2.5 right-2.5 flex items-center gap-1.5 rounded-none bg-slate-900/85 px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-white ring-1 ring-sky-400/40 backdrop-blur-sm">
             <Sparkles className="size-3 animate-pulse text-sky-400" />
             <span>{scanningLabel}</span>
             <Loader2 className="size-3 animate-spin text-sky-300" />
@@ -71,7 +71,7 @@ export function AiModerationInlineError({
   return (
     <div
       role="alert"
-      className="flex items-start gap-2.5 rounded-xl border border-red-500/40 bg-red-500/10 p-3.5 text-sm text-red-600 dark:text-red-400"
+      className="flex items-start gap-2.5 rounded-none border border-red-500/40 bg-red-500/10 p-3.5 text-sm text-red-600 dark:text-red-400"
     >
       <AlertCircle className="mt-0.5 size-4 shrink-0" />
       <div className="min-w-0 space-y-0.5">
@@ -100,8 +100,8 @@ export function AiModerationScanningBanner({
 }) {
   if (!scanning) return null;
   return (
-    <div className="flex items-center gap-2.5 rounded-xl border border-sky-500/30 bg-sky-500/10 p-3 text-xs text-sky-800 dark:text-sky-200">
-      <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-sky-500/20 text-sky-600 dark:text-sky-300">
+    <div className="flex items-center gap-2.5 rounded-none border border-sky-500/30 bg-sky-500/10 p-3 text-xs text-sky-800 dark:text-sky-200">
+      <div className="flex size-7 shrink-0 items-center justify-center rounded-none bg-sky-500/20 text-sky-600 dark:text-sky-300">
         <ShieldCheck className="size-4 animate-pulse" />
       </div>
       <div className="min-w-0 flex-1">

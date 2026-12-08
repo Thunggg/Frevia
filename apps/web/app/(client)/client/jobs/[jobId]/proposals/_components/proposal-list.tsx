@@ -3,9 +3,9 @@
 import { useFormatter, useTranslations } from "next-intl";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import "@/app/components/home-landing.css";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  ChevronLeft,
   ChevronRight,
   FileText,
   Loader2,
@@ -13,6 +13,7 @@ import {
   SlidersHorizontal,
   X,
 } from "@/components/icons";
+import { EditorialPagination } from "@/components/editorial-pagination";
 import { Input } from "@repo/ui/components/shadcn/input";
 import {
   Select,
@@ -40,6 +41,7 @@ import {
   AvatarImage,
 } from "@repo/ui/components/shadcn/avatar";
 import { Button } from "@repo/ui/components/shadcn/button";
+import { DashboardPageHeader } from "@/components/dashboard-page-header";
 import { ClientJobProposalCardsSkeleton } from "@/components/skeletons/shared-feature-skeletons";
 import { Tabs, TabsList, TabsTrigger } from "@repo/ui/components/shadcn/tabs";
 import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
@@ -115,9 +117,9 @@ function ProposalStatusBadge({ status }: { status: ProposalStatus }) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 text-xs font-semibold font-sans ${colorClass}`}
+      className={`inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] ${colorClass}`}
     >
-      <span className="size-1.5 rounded-full bg-current" />
+      <span className="size-1.5 rounded-none bg-current" />
       {tStatus(status)}
     </span>
   );
@@ -131,14 +133,14 @@ function ProposalEmptyState({ filtered }: { filtered: boolean }) {
   const t = useTranslations("clientProposals");
 
   return (
-    <div className="flex flex-col items-center justify-center rounded-xl border border-border bg-card px-6 py-16 text-center font-sans">
-      <div className="flex size-10 items-center justify-center rounded-full bg-muted text-muted-foreground">
+    <div className="flex flex-col items-center justify-center rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] px-6 py-16 text-center font-sans">
+      <div className="flex size-10 items-center justify-center rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] text-[var(--lp-fg-muted)]">
         <FileText className="size-5" />
       </div>
-      <h2 className="mt-3 text-sm font-semibold text-foreground">
+      <h2 className="mt-3 text-sm font-semibold text-[var(--lp-fg)]">
         {filtered ? t("emptyFilteredTitle") : t("emptyTitle")}
       </h2>
-      <p className="mt-1 max-w-sm text-xs text-muted-foreground">
+      <p className="mt-1 max-w-sm text-xs text-[var(--lp-fg-muted)]">
         {filtered ? t("emptyFilteredHint") : t("emptyHint")}
       </p>
     </div>
@@ -336,35 +338,33 @@ export function ProposalList({
   };
 
   return (
-    <div className="flex min-h-full flex-col bg-background font-sans pb-[calc(5rem+env(safe-area-inset-bottom))]">
+    <div className="frevia-landing flex min-h-full flex-col bg-[var(--lp-bg)] pb-[calc(5rem+env(safe-area-inset-bottom))] font-sans text-[var(--lp-fg)]">
       <main className="flex-1 font-sans">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6">
-          {/* Breadcrumb & Header */}
-          <nav className="flex items-center gap-2 font-sans text-xs text-muted-foreground">
-            <Link
-              href="/client/jobs"
-              className="hover:text-foreground font-medium"
-            >
-              {t("breadcrumbJobs")}
-            </Link>
-            <span className="text-muted-foreground/40">/</span>
-            <Link
-              href={`/client/jobs/${jobId}`}
-              className="max-w-[240px] truncate hover:text-foreground font-medium"
-            >
-              {jobTitle}
-            </Link>
-            <span className="text-muted-foreground/40">/</span>
-            <span className="text-foreground font-medium">
-              {t("breadcrumbProposals")}
-            </span>
-          </nav>
-
-          <div className="mt-4 pb-5 border-b border-border">
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground font-sans">
-              {jobTitle}
-            </h1>
-            <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+        <DashboardPageHeader
+          title={jobTitle}
+          breadcrumb={
+            <nav className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
+              <Link
+                href="/client/jobs"
+                className="font-medium hover:text-[var(--lp-fg)]"
+              >
+                {t("breadcrumbJobs")}
+              </Link>
+              <span className="text-[var(--lp-ring)]">/</span>
+              <Link
+                href={`/client/jobs/${jobId}`}
+                className="max-w-[240px] truncate font-medium hover:text-[var(--lp-fg)]"
+              >
+                {jobTitle}
+              </Link>
+              <span className="text-[var(--lp-ring)]">/</span>
+              <span className="font-semibold text-[var(--lp-fg)]">
+                {t("breadcrumbProposals")}
+              </span>
+            </nav>
+          }
+          meta={
+            <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[var(--lp-fg-muted)]">
               {hiringType === "SINGLE" ? (
                 <span>{t("hiringTypeSingleBadge")}</span>
               ) : hiringType === "MULTIPLE" ? (
@@ -374,27 +374,29 @@ export function ProposalList({
               ) : null}
               {isFilled ? (
                 <>
-                  <span className="text-muted-foreground/40">•</span>
-                  <span className="font-medium text-[#0069D3] dark:text-blue-400">
+                  <span className="opacity-40">•</span>
+                  <span className="font-medium text-[var(--lp-accent)]">
                     {t("jobFilledBadge", { filled, required })}
                   </span>
                 </>
               ) : jobStatus && jobStatus !== "OPEN" ? (
                 <>
-                  <span className="text-muted-foreground/40">•</span>
+                  <span className="opacity-40">•</span>
                   <span>{t("jobClosedBadge")}</span>
                 </>
               ) : null}
             </div>
-          </div>
+          }
+        />
 
+        <div className="mx-auto max-w-[1440px] px-4 pt-6 sm:px-8 lg:px-10">
           {/* Filter Tabs & Search / Sort Bar */}
-          <div className="mt-5 flex flex-col gap-3 md:flex-row md:items-center md:justify-between rounded-xl border border-border bg-card p-1.5">
+          <div className="flex flex-col gap-3 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] p-1.5 xl:flex-row xl:items-center xl:justify-between">
             <Tabs value={status} onValueChange={changeFilter}>
-              <TabsList className="h-auto gap-1 bg-transparent p-0 font-sans">
+              <TabsList className="h-auto w-full flex-wrap justify-start gap-1 rounded-none bg-transparent p-0 font-sans">
                 <TabsTrigger
                   value="ALL"
-                  className="rounded-lg px-3 py-1.5 text-xs font-medium text-muted-foreground data-[state=active]:bg-muted data-[state=active]:text-foreground data-[state=active]:font-semibold data-[state=active]:shadow-none cursor-pointer"
+                  className="cursor-pointer rounded-none px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-[var(--lp-fg-muted)] data-[state=active]:bg-[var(--lp-surface-alt)] data-[state=active]:font-semibold data-[state=active]:text-[var(--lp-fg)] data-[state=active]:shadow-none"
                 >
                   {t("allTab", { count: totalItems })}
                 </TabsTrigger>
@@ -410,7 +412,7 @@ export function ProposalList({
                   <TabsTrigger
                     key={item}
                     value={item}
-                    className="rounded-lg px-3 py-1.5 text-xs font-medium text-muted-foreground data-[state=active]:bg-muted data-[state=active]:text-foreground data-[state=active]:font-semibold data-[state=active]:shadow-none cursor-pointer"
+                    className="cursor-pointer rounded-none px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-[var(--lp-fg-muted)] data-[state=active]:bg-[var(--lp-surface-alt)] data-[state=active]:font-semibold data-[state=active]:text-[var(--lp-fg)] data-[state=active]:shadow-none"
                   >
                     {tStatus(item)}
                   </TabsTrigger>
@@ -420,22 +422,22 @@ export function ProposalList({
 
             <div className="flex items-center gap-2 self-start md:self-auto">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground pointer-events-none" />
+                <Search className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-[var(--lp-fg-muted)]" />
                 <Input
                   type="text"
                   placeholder={t("searchPlaceholder")}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="h-8 w-44 sm:w-52 rounded-lg bg-background pl-8 pr-3 text-xs border-border shadow-none focus-visible:ring-1 focus-visible:ring-[#0069D3]"
+                  className="h-8 w-44 rounded-none border-[var(--lp-ring)] bg-[var(--lp-bg)] pr-3 pl-8 text-xs shadow-none focus-visible:border-[var(--lp-accent)] focus-visible:ring-0 sm:w-52"
                 />
               </div>
 
               <Select value={sortBy} onValueChange={setSortBy}>
-                <SelectTrigger className="h-8 rounded-lg border-border bg-background text-xs font-medium gap-1.5 px-3 shadow-none cursor-pointer">
-                  <SlidersHorizontal className="size-3 text-muted-foreground shrink-0" />
+                <SelectTrigger className="h-8 cursor-pointer gap-1.5 rounded-none border-[var(--lp-ring)] bg-[var(--lp-bg)] px-3 font-mono text-[11px] font-medium shadow-none">
+                  <SlidersHorizontal className="size-3 shrink-0 text-[var(--lp-fg-muted)]" />
                   <SelectValue placeholder={t("sortPlaceholder")} />
                 </SelectTrigger>
-                <SelectContent className="rounded-xl text-xs font-sans">
+                <SelectContent className="rounded-none border-[#090a0c]/15 bg-[#ffffff] font-sans text-xs dark:border-white/12 dark:bg-[#121416]">
                   <SelectItem value="newest">{t("sortNewest")}</SelectItem>
                   <SelectItem value="oldest">{t("sortOldest")}</SelectItem>
                   <SelectItem value="bid_asc">{t("sortBidAsc")}</SelectItem>
@@ -451,24 +453,24 @@ export function ProposalList({
           {/* Proposals List */}
           <div className="mt-5 space-y-3">
             {!canViewSubmitted ? (
-              <div className="flex flex-col items-center justify-center rounded-xl border border-border bg-card px-6 py-14 text-center font-sans">
-                <FileText className="size-8 text-muted-foreground mb-3" />
-                <p className="text-sm font-semibold text-foreground">
+              <div className="flex flex-col items-center justify-center rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] px-6 py-14 text-center font-sans">
+                <FileText className="mb-3 size-8 text-[var(--lp-fg-muted)]" />
+                <p className="text-sm font-semibold text-[var(--lp-fg)]">
                   {t("accessDenied")}
                 </p>
               </div>
             ) : proposalsQuery.isLoading ? (
               <ProposalListSkeleton />
             ) : proposalsQuery.isError ? (
-              <div className="flex flex-col items-center justify-center rounded-xl border border-border bg-card px-6 py-16 text-center">
-                <h2 className="text-sm font-semibold text-foreground">
+              <div className="flex flex-col items-center justify-center rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] px-6 py-16 text-center">
+                <h2 className="text-sm font-semibold text-[var(--lp-fg)]">
                   {t("loadFailedTitle")}
                 </h2>
-                <p className="mt-1 text-xs text-muted-foreground">
+                <p className="mt-1 text-xs text-[var(--lp-fg-muted)]">
                   {t("loadFailedHint")}
                 </p>
                 <Button
-                  className="mt-4 rounded-lg text-xs"
+                  className="mt-4 cursor-pointer rounded-none border-[var(--lp-ring)] font-mono text-[11px] uppercase tracking-[0.06em]"
                   variant="outline"
                   size="sm"
                   onClick={() => void proposalsQuery.refetch()}
@@ -486,10 +488,10 @@ export function ProposalList({
                 return (
                   <div
                     key={proposal.id}
-                    className="flex flex-col justify-between rounded-xl border border-border bg-card p-5 font-sans"
+                    className="flex flex-col justify-between rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-5 font-sans transition-colors hover:border-[var(--lp-accent)]"
                   >
                     {/* Top Freelancer Row + Right Bid */}
-                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                    <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                       <div
                         onClick={() =>
                           handleOpenFreelancerProfile(
@@ -502,17 +504,17 @@ export function ProposalList({
                             },
                           )
                         }
-                        className="flex items-start gap-3 cursor-pointer min-w-0"
+                        className="flex min-w-0 cursor-pointer items-start gap-3"
                       >
                         <Avatar
                           size="default"
-                          className="size-10 rounded-full shrink-0"
+                          className="size-10 shrink-0 rounded-none border border-[var(--lp-ring)]"
                         >
                           <AvatarImage
                             src={proposal.freelancer.avatarUrl ?? undefined}
                             alt={proposal.freelancer.displayName}
                           />
-                          <AvatarFallback className="font-semibold text-foreground text-xs bg-muted">
+                          <AvatarFallback className="rounded-none bg-[var(--lp-surface)] font-mono text-xs font-semibold text-[var(--lp-fg)]">
                             {proposal.freelancer.displayName
                               .slice(0, 1)
                               .toUpperCase()}
@@ -520,7 +522,7 @@ export function ProposalList({
                         </Avatar>
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <h2 className="text-sm sm:text-base font-semibold text-foreground hover:text-[#0069D3]">
+                            <h2 className="text-sm font-semibold text-[var(--lp-fg)] hover:text-[var(--lp-accent)] sm:text-base">
                               {proposal.freelancer.displayName}
                             </h2>
                             {proposal.freelancer.verified ? (
@@ -528,7 +530,7 @@ export function ProposalList({
                             ) : null}
                             <ProposalStatusBadge status={proposal.status} />
                           </div>
-                          <p className="mt-0.5 text-xs text-muted-foreground">
+                          <p className="mt-0.5 text-xs text-[var(--lp-fg-muted)]">
                             {proposal.freelancer.title ??
                               t("freelancerFallback")}
                           </p>
@@ -536,12 +538,12 @@ export function ProposalList({
                       </div>
 
                       {/* Right Bid Amount & Delivery Days */}
-                      <div className="flex sm:flex-col items-baseline sm:items-end justify-between sm:justify-start gap-1 shrink-0">
-                        <span className="text-lg font-bold tabular-nums text-foreground">
+                      <div className="flex shrink-0 items-baseline justify-between gap-1 sm:flex-col sm:items-end sm:justify-start">
+                        <span className="font-mono text-lg font-bold tabular-nums text-[var(--lp-fg)]">
                           {money(proposal.bidAmount)}
                         </span>
                         {proposal.deliveryDays > 0 && (
-                          <span className="text-xs text-muted-foreground">
+                          <span className="font-mono text-xs text-[var(--lp-fg-muted)]">
                             {tDetail("deliveryDaysPill", {
                               days: proposal.deliveryDays,
                             })}
@@ -551,13 +553,13 @@ export function ProposalList({
                     </div>
 
                     {/* Cover Letter preview */}
-                    <p className="mt-3 line-clamp-2 text-xs sm:text-sm leading-relaxed text-muted-foreground">
+                    <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-[var(--lp-fg-sub)] sm:text-sm">
                       {proposal.coverLetter}
                     </p>
 
                     {/* Bottom Row: Submitted date & Action Buttons */}
-                    <div className="mt-4 pt-3 border-t border-border flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                      <span className="text-xs text-muted-foreground">
+                    <div className="mt-4 flex flex-col gap-3 border-t border-[var(--lp-ring)] pt-3 sm:flex-row sm:items-center sm:justify-between">
+                      <span className="font-mono text-xs text-[var(--lp-fg-muted)]">
                         {t("submittedAt", {
                           date: submittedDate(proposal.submittedAt),
                         })}
@@ -572,8 +574,8 @@ export function ProposalList({
                             size="sm"
                             className={
                               isActionable
-                                ? "rounded-lg px-3.5 h-8 text-xs font-medium cursor-pointer"
-                                : "rounded-lg bg-[#0069D3] hover:bg-[#005bb8] text-white px-4 h-8 text-xs font-medium cursor-pointer"
+                                ? "h-8 cursor-pointer rounded-none border-[var(--lp-ring)] px-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.05em]"
+                                : "h-8 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-4 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                             }
                             onClick={() => handleOpenProposalDetail(proposal)}
                           >
@@ -587,7 +589,7 @@ export function ProposalList({
                               <Button
                                 type="button"
                                 size="sm"
-                                className="rounded-lg bg-[#0069D3] hover:bg-[#005bb8] text-white px-3.5 h-8 text-xs font-medium cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                                className="h-8 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                                 onClick={() => setContractingProposal(proposal)}
                                 disabled={cannotHireMore}
                                 title={
@@ -605,7 +607,7 @@ export function ProposalList({
                                 type="button"
                                 variant="outline"
                                 size="sm"
-                                className="rounded-lg text-destructive hover:text-destructive px-3 h-8 text-xs font-medium cursor-pointer"
+                                className="h-8 cursor-pointer rounded-none border-destructive/30 px-3 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-destructive hover:text-destructive"
                                 onClick={() => setRejecting(proposal)}
                               >
                                 {t("reject")}
@@ -622,33 +624,15 @@ export function ProposalList({
           </div>
 
           {/* Pagination */}
-          {totalItems > 0 && totalPages > 1 ? (
-            <div className="mt-6 flex items-center justify-between border-t border-border pt-4 font-sans">
-              <p className="font-sans text-xs text-muted-foreground">
-                {tCommon("pageOf", { page, totalPages })}
-              </p>
-              <div className="flex gap-1.5">
-                <Button
-                  variant="outline"
-                  size="icon"
-                  className="size-8 rounded-lg"
-                  disabled={page === 1}
-                  onClick={() => setPage((current) => current - 1)}
-                >
-                  <ChevronLeft className="size-4" />
-                </Button>
-                <Button
-                  variant="outline"
-                  size="icon"
-                  className="size-8 rounded-lg"
-                  disabled={page >= totalPages}
-                  onClick={() => setPage((current) => current + 1)}
-                >
-                  <ChevronRight className="size-4" />
-                </Button>
-              </div>
-            </div>
-          ) : null}
+          <EditorialPagination
+            currentPage={page}
+            totalPages={totalPages}
+            totalResults={totalItems}
+            pageSize={PAGE_SIZE}
+            onPageChange={setPage}
+            isLoading={proposalsQuery.isFetching}
+            className="mt-6 border-t border-[var(--lp-ring)] pt-4"
+          />
         </div>
       </main>
 
@@ -657,13 +641,13 @@ export function ProposalList({
         open={Boolean(rejecting)}
         onOpenChange={(open) => !open && setRejecting(null)}
       >
-        <AlertDialogContent className="max-w-sm rounded-[26px] border border-black/5 dark:border-white/10 bg-white dark:bg-zinc-900 p-5 shadow-2xl font-sans">
+        <AlertDialogContent className="max-w-sm rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-5 font-sans shadow-none dark:border-white/12 dark:bg-[#121416]">
           <div className="flex flex-col gap-3">
             <div className="px-1">
-              <AlertDialogTitle className="text-base font-bold text-foreground font-sans">
+              <AlertDialogTitle className="font-sans text-base font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("rejectTitle")}
               </AlertDialogTitle>
-              <AlertDialogDescription className="mt-1 text-xs text-muted-foreground leading-normal font-sans">
+              <AlertDialogDescription className="mt-1 font-sans text-xs leading-normal text-[#686c72] dark:text-[#9a9fa5]">
                 {t("rejectHint", {
                   name: rejecting?.freelancer.displayName ?? "",
                 })}
@@ -678,36 +662,36 @@ export function ProposalList({
                   event.preventDefault();
                   void rejectProposal();
                 }}
-                className="group flex w-full items-center justify-between rounded-full px-3.5 py-2.5 bg-red-50 hover:bg-red-100 dark:bg-red-950/40 dark:hover:bg-red-900/50 text-red-600 dark:text-red-400 cursor-pointer transition-all duration-200 outline-none disabled:opacity-50"
+                className="group flex w-full cursor-pointer items-center justify-between rounded-none border border-red-500/30 bg-red-50 px-3.5 py-2.5 text-red-600 transition-colors outline-none hover:bg-red-100 disabled:opacity-50 dark:bg-red-950/40 dark:text-red-400 dark:hover:bg-red-900/50"
               >
                 <div className="flex items-center gap-2.5">
-                  <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-red-100 dark:bg-red-900/60 text-red-600 dark:text-red-400 shadow-xs transition-transform group-hover:scale-105">
+                  <div className="flex size-7 shrink-0 items-center justify-center rounded-none bg-red-100 text-red-600 dark:bg-red-900/60 dark:text-red-400">
                     {isRejecting ? (
                       <Loader2 className="size-3.5 animate-spin" />
                     ) : (
                       <X className="size-3.5" />
                     )}
                   </div>
-                  <span className="text-xs font-semibold">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.05em]">
                     {t("rejectTitle")}
                   </span>
                 </div>
-                <ChevronRight className="size-3.5 text-red-400 group-hover:text-red-600 group-hover:translate-x-0.5 transition-all" />
+                <ChevronRight className="size-3.5 text-red-400 transition-all group-hover:translate-x-0.5 group-hover:text-red-600" />
               </button>
 
               <AlertDialogCancel
                 disabled={isRejecting}
-                className="group flex w-full items-center justify-between rounded-full px-3.5 py-2.5 bg-[#F1F0F5] hover:bg-[#EAE9F0] dark:bg-zinc-800/80 dark:hover:bg-zinc-800 text-foreground cursor-pointer transition-all duration-200 outline-none border-0 m-0 h-auto disabled:opacity-50"
+                className="group m-0 flex h-auto w-full cursor-pointer items-center justify-between rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-3.5 py-2.5 text-[#090a0c] transition-colors outline-none hover:bg-[#e8eaee] disabled:opacity-50 dark:border-white/15 dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:hover:bg-[#23272c]"
               >
                 <div className="flex items-center gap-2.5">
-                  <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-white dark:bg-zinc-700 text-muted-foreground shadow-xs transition-transform group-hover:scale-105">
+                  <div className="flex size-7 shrink-0 items-center justify-center rounded-none bg-[#ffffff] text-[#686c72] dark:bg-[#121416] dark:text-[#9a9fa5]">
                     <X className="size-3.5" />
                   </div>
-                  <span className="text-xs font-medium">
+                  <span className="font-mono text-[11px] font-medium uppercase tracking-[0.05em]">
                     {tCommon("cancel")}
                   </span>
                 </div>
-                <ChevronRight className="size-3.5 text-muted-foreground/50 group-hover:text-foreground group-hover:translate-x-0.5 transition-all" />
+                <ChevronRight className="size-3.5 text-[#686c72] transition-all group-hover:translate-x-0.5 group-hover:text-[#090a0c] dark:text-[#9a9fa5] dark:group-hover:text-[#f0f2f5]" />
               </AlertDialogCancel>
             </div>
           </div>

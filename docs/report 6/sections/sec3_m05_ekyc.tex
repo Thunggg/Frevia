@@ -11,39 +11,28 @@
   \item \textbf{Purpose:} Submit document images and live face evidence for identity verification.
 \end{itemize}
 \begin{yellowhl}
-\paragraph{Screen-Transition Workflow:} Identity $\rightarrow$ document type and images $\rightarrow$ banking-style oval liveness scan (4 steps) $\rightarrow$ Submit for AI verification $\rightarrow$ status.
+\paragraph{Screen-Transition Workflow:} Identity $\rightarrow$ document type \& front CCCD (back optional) $\rightarrow$ locked oval liveness modal (4 steps, 3-second hold countdown) $\rightarrow$ automatic AI verification $\rightarrow$ Auto-Approved ($\ge 55\%$) or Pending Admin Review ($30\%$--$54\%$).
 \end{yellowhl}
 \begin{figure}[H]\centering
-\colorbox{yellow!30}{\scalebox{0.91}{%
-\begingroup\setlength{\unitlength}{1pt}\linethickness{0.9pt}
-\begin{picture}(450.00,312.50)
-\put(0,0){\includegraphics[width=450.00pt]{images/freelancer/m5_01_upload_identity_documents.png}}
-\put(88.75,200.63){\color{fptred}\framebox(202.50,22.50){}}
-\put(88.75,223.13){\colorbox{white}{\textcolor{fptred}{\scriptsize\bfseries 1}}}
-\put(88.75,174.38){\color{fptred}\framebox(202.50,22.50){}}
-\put(88.75,196.88){\colorbox{white}{\textcolor{fptred}{\scriptsize\bfseries 2}}}
-\put(88.75,4.38){\color{fptred}\framebox(202.50,139.38){}}
-\put(88.75,143.75){\colorbox{white}{\textcolor{fptred}{\scriptsize\bfseries 3}}}
-\end{picture}
-\endgroup}}%
-  \caption{Identity verification form: document upload and biometric liveness ready card.}
+\includegraphics[width=0.92\textwidth]{images/freelancer/m5_01_upload_identity_documents.png}
+  \caption{Updated identity verification form: front CCCD preview, optional back upload, 55\% auto-approval notice, and biometric liveness ready card.}
   \label{fig:r6_m5_01_upload_identity_documents}
 \end{figure}
 \begin{yellowhl}
 \paragraph{Step-by-Step User Instructions:}
 \begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
-  \item \rbadge{1} Open the \textbf{Identity} tab under \textit{Profile \& trust settings} and select the appropriate \textbf{Document type} (e.g., \textit{National ID card}).
-  \item \rbadge{2} Upload clear photos for \textbf{ID card front (photo)} and, when required, \textbf{ID card back (photo)} (JPG, PNG, or WebP, max 10\,MB each).
-  \item \rbadge{3} Review the biometric readiness hints (\textit{Bright, even lighting}, \textit{No mask or sunglasses}, \textit{Only 1 face in frame}) and click \textbf{Start liveness check}. Allow browser camera access and follow the 4-step oval scanner prompts (\textit{Look straight}, \textit{Turn left}, \textit{Turn right}, \textit{Light check}) while keeping your face centered inside the oval; use \textbf{Retake} if you need to re-capture.
-  \item \rbadge{4} Click \textbf{Submit for AI verification} once and keep the page open while AI validation progress completes.
-  \item \rbadge{5} Read the resulting status and explanation. An AI-verified submission still requires final Administrator approval.
+  \item \rbadge{1} Open the \textbf{Identity} tab under \textit{Profile \& trust settings} and select the \textbf{Document type} (default: \textit{National ID card} -- Vietnamese CCCD).
+  \item \rbadge{2} Upload a clear photo for \textbf{ID card front (photo)} (required, with instant inline preview). \textbf{ID card back (optional)} may be uploaded or skipped without affecting verification (JPG, PNG, or WebP, max 10\,MB each).
+  \item \rbadge{3} Review the biometric readiness hints (\textit{Bright, even lighting}, \textit{No mask or sunglasses}, \textit{Only 1 face in frame}) and click \textbf{Start liveness check}. A locked modal scanner opens and validates every frame in real time against masks, glasses, half-faces, smiling, closed eyes, excessive head tilt, poor lighting, blur, and multiple faces. Hold each required pose (\textit{Look straight}, \textit{Turn left}, \textit{Turn right}) steadily through the \textbf{3-second countdown} ($3 \rightarrow 2 \rightarrow 1$) before capture, then complete \textit{Light check}.
+  \item Once scanning finishes, the form \textbf{automatically submits} to the AI pipeline and displays a 4-step live progress card (Upload $\rightarrow$ OCR/QR $\rightarrow$ Liveness $\rightarrow$ Face Match).
+  \item Review the verification outcome: submissions with a \textbf{face match score $\ge 55\%$} (and no duplicate ID) are \textbf{automatically approved (\texttt{APPROVED}) immediately} without requiring Administrator review and trigger a confirmation email; submissions scoring \textbf{$30\%$--$54\%$} are marked \texttt{PENDING} for manual Administrator inspection.
 \end{enumerate}
 \end{yellowhl}
 \paragraph{Expected Output \& Exception Handling:}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-  \item \textbf{Expected result:} An AI-accepted submission is Pending for Administrator approval. An AI-rejected submission shows Rejected with the available reason.
-  \item \textbf{Troubleshooting:} A front image and completed liveness capture are required. For camera errors, enable browser camera permission and retry the challenge.
-  \item \textbf{Troubleshooting:} If the AI service or network fails, retry after it is restored. A transport error is not a successful submission. Already approved identity records cannot simply be resubmitted.
+  \item \textbf{Expected result:} AI-verified submissions with face match $\ge 55\%$ become \texttt{APPROVED} immediately (activating \texttt{idVerified} and sending a Gmail confirmation); scores between $30\%$ and $54\%$ enter \texttt{PENDING} for Administrator review; scores below $30\%$, AI failures, or duplicate CCCD numbers are \texttt{REJECTED} with an actionable reason.
+  \item \textbf{Troubleshooting:} A front CCCD photo and completed 4-step liveness scan are required (back photo is optional). Remove masks, glasses, or hair covering facial features, keep a neutral (non-smiling) expression, and ensure camera permission is granted.
+  \item \textbf{Troubleshooting:} If the AI service or network fails, retry after it is restored. Already approved identity records cannot be resubmitted.
 \end{itemize}
 
 \newpage
@@ -58,17 +47,8 @@
 \paragraph{Screen-Transition Workflow:} Identity $\rightarrow$ Verification status $\rightarrow$ Show/Hide details $\rightarrow$ Pending, Approved, Rejected or Not submitted.
 \end{yellowhl}
 \begin{figure}[H]\centering
-\colorbox{yellow!30}{\scalebox{0.91}{%
-\begingroup\setlength{\unitlength}{1pt}\linethickness{0.9pt}
-\begin{picture}(450.00,312.50)
-\put(0,0){\includegraphics[width=450.00pt]{images/freelancer/m5_02_view_verification_status.png}}
-\put(312.50,204.69){\color{fptred}\framebox(123.75,45.31){}}
-\put(312.50,250.00){\colorbox{white}{\textcolor{fptred}{\scriptsize\bfseries 1}}}
-\put(312.50,7.81){\color{fptred}\framebox(123.75,190.63){}}
-\put(312.50,198.44){\colorbox{white}{\textcolor{fptred}{\scriptsize\bfseries 2}}}
-\end{picture}
-\endgroup}}%
-  \caption{Verification status panel beside the submission form with revealed document details.}
+\includegraphics[width=0.92\textwidth]{images/freelancer/m5_02_view_verification_status.png}
+  \caption{Verification status panel beside the submission form showing Approved status and privacy toggle.}
   \label{fig:r6_m5_02_view_verification_status}
 \end{figure}
 \begin{yellowhl}

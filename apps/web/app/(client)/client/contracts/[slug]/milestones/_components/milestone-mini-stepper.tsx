@@ -49,10 +49,10 @@ export function MilestoneMiniStepper({ milestone }: MilestoneMiniStepperProps) {
           <div key={step.id} className="flex items-center">
             {/* Step node */}
             <div
-              className={`flex size-6 shrink-0 items-center justify-center rounded-full transition-all ${
+              className={`flex size-6 shrink-0 items-center justify-center rounded-none transition-all ${
                 step.completed
-                  ? "bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950 shadow-2xs"
-                  : "bg-zinc-100 text-zinc-400 dark:bg-zinc-800 dark:text-zinc-500"
+                  ? "bg-[#090a0c] text-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c]"
+                  : "bg-[#f4f5f7] text-[#686c72] dark:bg-[#1a1d21] dark:text-[#9a9fa5]"
               }`}
               title={step.label}
             >
@@ -62,10 +62,10 @@ export function MilestoneMiniStepper({ milestone }: MilestoneMiniStepperProps) {
             {/* Connecting line */}
             {!isLast && (
               <div
-                className={`h-[2px] w-4 sm:w-6 transition-colors ${
+                className={`h-[2px] w-4 transition-colors sm:w-6 ${
                   nextStepCompleted
-                    ? "bg-zinc-950 dark:bg-zinc-100"
-                    : "bg-zinc-200 dark:bg-zinc-800"
+                    ? "bg-[#090a0c] dark:bg-[#fafafa]"
+                    : "bg-[#090a0c]/15 dark:bg-white/15"
                 }`}
               />
             )}

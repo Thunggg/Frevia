@@ -6,14 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import {
-  Pagination,
-  PaginationContent,
-  PaginationItem,
-  PaginationLink,
-  PaginationNext,
-  PaginationPrevious,
-} from "@repo/ui/components/shadcn/pagination";
+import { EditorialPagination } from "@/components/editorial-pagination";
 import type {
   JobCategoryBrowseItemType,
   ViewListJobResponseType,
@@ -307,70 +300,13 @@ export function FindWorkGuestView({
               )}
 
               {/* Pagination */}
-              {totalPages > 1 ? (
-                <div className="mt-8 border-t border-[var(--lp-ring)] pt-6">
-                  <Pagination>
-                    <PaginationContent>
-                      <PaginationItem>
-                        <PaginationPrevious
-                          href="#"
-                          onClick={(e) => {
-                            e.preventDefault();
-                            if (currentPage > 1)
-                              handlePageChange(currentPage - 1);
-                          }}
-                          className={
-                            currentPage <= 1
-                              ? "pointer-events-none rounded-none opacity-40"
-                              : "cursor-pointer rounded-none"
-                          }
-                        />
-                      </PaginationItem>
-                      {Array.from({ length: totalPages }).map((_, idx) => {
-                        const pageNum = idx + 1;
-                        if (
-                          pageNum === 1 ||
-                          pageNum === totalPages ||
-                          (pageNum >= currentPage - 1 &&
-                            pageNum <= currentPage + 1)
-                        ) {
-                          return (
-                            <PaginationItem key={pageNum}>
-                              <PaginationLink
-                                href="#"
-                                isActive={pageNum === currentPage}
-                                onClick={(e) => {
-                                  e.preventDefault();
-                                  handlePageChange(pageNum);
-                                }}
-                                className="cursor-pointer rounded-none font-mono"
-                              >
-                                {pageNum}
-                              </PaginationLink>
-                            </PaginationItem>
-                          );
-                        }
-                        return null;
-                      })}
-                      <PaginationItem>
-                        <PaginationNext
-                          href="#"
-                          onClick={(e) => {
-                            e.preventDefault();
-                            if (currentPage < totalPages)
-                              handlePageChange(currentPage + 1);
-                          }}
-                          className={
-                            currentPage >= totalPages
-                              ? "pointer-events-none rounded-none opacity-40"
-                              : "cursor-pointer rounded-none"
-                          }
-                        />
-                      </PaginationItem>
-                    </PaginationContent>
-                  </Pagination>
-                </div>
-              ) : null}
+              <EditorialPagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                totalResults={total}
+                pageSize={pagination?.limit ?? 10}
+                onPageChange={handlePageChange}
+              />
             </div>
 
             {/* Right: Architectural Sidebar */}

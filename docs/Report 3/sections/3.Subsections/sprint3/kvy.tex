@@ -222,7 +222,9 @@
                     \item \textbf{ID}: The identifier of the request, shown as a small badge.
                     \item \textbf{Name}: The avatar, the display name and the email of the user who submitted the document.
                     \item \textbf{Document Type}: The kind of document, shown as National ID card, Passport, Driver license, Residence permit or Other document.
-                    \item \textbf{Status}: The current status, shown as a badge with the labels Pending, Approved or Rejected.
+                    \item \textbf{ID Number}: The citizen identity number extracted automatically via OCR/QR, or ``---'' when unavailable.
+                    \item \textbf{AI Check}: The AI verdict badge (\texttt{VERIFIED} in green) paired with the facial match percentage (colored green for scores $\ge 30\%$ and red below $30\%$).
+                    \item \textbf{Status}: The current status, shown as a badge with the labels Pending, Approved or Rejected (records with AI score $\ge 55\%$ appear directly as Approved via auto-approval).
                     \item \textbf{Submitted}: The date on which the document was submitted.
                 \end{itemize}
             \item \textbf{Read the Status Colour}: A pending request is shown in amber, an approved request in green and a rejected request in red.
@@ -260,9 +262,10 @@
 
 \functionfield{Function Trigger} The logged-in administrator clicks the view button (the eye icon) at the end of a row in the ID verification request list.
 
-\functionfield{Function Description} This function allows an administrator to examine an identity verification request in full. The dialog shows the user, the submission date, the type of document, the front and back images of the document, the review notes if a decision has already been made, and the buttons that let the administrator approve or reject a pending request.
+\functionfield{Function Description} This function allows an administrator to examine an identity verification request in a two-column inspection dialog. The left column displays the front CCCD image, the frontal liveness face capture (with face-count badge), the optional back image (omitted cleanly when not uploaded), and a \textbf{Compare Faces} action that opens a cropped Side-by-Side Face Comparison modal isolating the CCCD portrait corner beside the user's selfie face. The right column displays \textbf{Extracted Identity Info} (ID Number, Legacy ID, Full Name, Date of Birth and age, Gender, Issue Date, Doc Sharpness, Address/Native Place) and the \textbf{AI Verification Scorecard} (Face Match bar colored green for $\ge 30\%$, Passive Liveness, Active Liveness, QR Consistency, advisory Tamper Check in green, Faces in Selfie, and \textit{View Raw AI Logs}), followed by review notes and decision controls for pending requests.
 
-\screenfield[0.95]{image/screenshot/sprint3/kvy/ViewIDVerificationRequestDetail.png}{ID verification request detail dialog}
+\screenfield[0.95]{image/screenshot/sprint3/kvy/ViewIDVerificationRequestDetail.png}{Two-column ID verification request detail modal with extracted OCR/QR info and AI Verification Scorecard}
+\screenfield[0.95]{image/screenshot/sprint3/kvy/AdminCompareFaces.png}{Side-by-Side Face Comparison modal cropping the CCCD portrait corner beside the live frontal selfie}
 
 \functionfield{Function Details}
 \begin{itemize}[leftmargin=1.6em,topsep=4pt,itemsep=3pt,parsep=0pt,label=$\bullet$]
@@ -277,10 +280,8 @@
             \item \textbf{Open the Detail}: The user clicks the view button on a row, and a dialog titled ``ID Verification Request \#id'' opens.
             \item \textbf{Read the Header}: The header shows the avatar, the display name and the email of the user, together with the badge of the document type and the badge of the status.
             \item \textbf{Read the Submission Date}: The line ``Submitted \dots'' shows the moment at which the document was sent, including the time.
-            \item \textbf{Read the Document}: The section \textbf{Document} shows the front side of the document and, when it was uploaded, the back side as well.
-                \begin{itemize}[leftmargin=2.2em,topsep=2pt,itemsep=3pt,parsep=0pt,label=$\blacksquare$]
-                    \item When the back side was not submitted, a dashed placeholder shows the message ``No back side uploaded with this submission.''.
-                \end{itemize}
+            \item \textbf{Read the Document \& Compare Faces}: The left column displays the front side, the frontal face capture with a face-count badge, and the back side when uploaded (because the back side is optional, no missing-image error is shown when omitted). Clicking \textbf{Compare Faces} opens a canvas-cropped modal displaying only the portrait region of the CCCD side by side with the user's selfie face and the green Face Match percentage ($\ge 30\%$).
+            \item \textbf{Inspect Extracted Identity Info \& AI Scorecard}: The right column shows OCR/QR fields (ID number, legacy ID, full name, date of birth with computed age, gender, issue date, sharpness, native place) and the AI Verification Scorecard (Face Match progress bar, Passive/Active Liveness, QR Consistency, advisory Tamper Check in green, selfie face count, and \textbf{View Raw AI Logs}).
             \item \textbf{Zoom an Image}: The user clicks an image to open it in full size in a larger dialog, and closes the larger dialog to come back to the request.
             \item \textbf{Read the Review Notes}: When a decision has already been made, the section \textbf{Review Notes} shows the note that was left by the administrator who handled the request.
             \item \textbf{Decide on a Pending Request}: When the request is pending, the dialog also shows a review notes box and the \textbf{Approve} and \textbf{Reject} buttons (see \textbf{Approve or Reject ID Verification}).
@@ -339,11 +340,11 @@
                 \end{itemize}
             \item \textbf{Approve the Request}: The user presses \textbf{Approve}, and the button shows ``Approving\dots'' while the decision is being saved.
                 \begin{itemize}[leftmargin=2.2em,topsep=2pt,itemsep=3pt,parsep=0pt,label=$\blacksquare$]
-                    \item The request is marked as approved, the user is marked as verified and the screen shows the message ``Identity verification approved''.
+                    \item The request is marked as approved, \texttt{freelancerProfile.idVerified} is set to \texttt{true}, the screen shows ``Identity verification approved'', and the backend sends both a real-time in-app notification and a Gmail approval email to the user.
                 \end{itemize}
-            \item \textbf{Reject the Request}: The user presses \textbf{Reject}, and the button shows ``Rejecting\dots'' while the decision is being saved.
+            \item \textbf{Reject the Request}: The user selects optional quick rejection reason chips or types notes, then presses \textbf{Reject}.
                 \begin{itemize}[leftmargin=2.2em,topsep=2pt,itemsep=3pt,parsep=0pt,label=$\blacksquare$]
-                    \item The request is marked as rejected, the user stays unverified and the screen shows the message ``Identity verification rejected''.
+                    \item The request is marked as rejected, the user stays unverified, the screen shows ``Identity verification rejected'', and the backend notifies the user in-app and via Gmail with the review reason.
                 \end{itemize}
             \item \textbf{See the Result}: When the decision is saved, the status badge of the request changes and the decision buttons disappear, so the request is now read-only.
         \end{itemize}

@@ -152,10 +152,10 @@ export function CreateTalkDialog({
         </Button>
       </DialogTrigger>
 
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
+      <DialogContent className="max-h-[90vh] overflow-y-auto rounded-none border border-[#090a0c]/15 bg-[#ffffff] text-[#090a0c] dark:border-white/12 dark:bg-[#121416] dark:text-[#f0f2f5] sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle>{t("createNewTalkTitle")}</DialogTitle>
-          <DialogDescription>
+          <DialogDescription className="text-[#4b5563] dark:text-[#c7ccd2]">
             {t("createNewTalkDesc")}
           </DialogDescription>
         </DialogHeader>
@@ -163,12 +163,14 @@ export function CreateTalkDialog({
         <div className="space-y-4 py-2">
           {/* Category selection */}
           <div className="space-y-2">
-            <Label htmlFor="category-select">{t("discussionCategory")}</Label>
+            <Label htmlFor="category-select" className="font-mono text-xs uppercase tracking-[0.06em]">
+              {t("discussionCategory")}
+            </Label>
             <select
               id="category-select"
               value={selectedCategoryId}
               onChange={(e) => setSelectedCategoryId(Number(e.target.value))}
-              className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-[#0069D3]"
+              className="w-full rounded-none border border-[#090a0c]/15 bg-[#ffffff] px-3 py-2 text-sm text-[#090a0c] focus:border-[#0069d3] focus:outline-none dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:focus:border-[#388efa]"
             >
               {categories.map((cat) => (
                 <option key={cat.id} value={cat.id}>
@@ -185,7 +187,9 @@ export function CreateTalkDialog({
             <div className="space-y-4">
               {/* Title */}
               <div className="space-y-2">
-                <Label htmlFor="post-title">{t("postTitle")}</Label>
+                <Label htmlFor="post-title" className="font-mono text-xs uppercase tracking-[0.06em]">
+                  {t("postTitle")}
+                </Label>
                 <Input
                   id="post-title"
                   placeholder={t("postTitlePlaceholder")}
@@ -196,12 +200,15 @@ export function CreateTalkDialog({
                   }}
                   maxLength={200}
                   disabled={isSubmitting}
+                  className="rounded-none border-[#090a0c]/15 bg-[#ffffff] dark:border-white/12 dark:bg-[#1a1d21]"
                 />
               </div>
 
               {/* Content */}
               <div className="space-y-2">
-                <Label>{t("postContent")}</Label>
+                <Label className="font-mono text-xs uppercase tracking-[0.06em]">
+                  {t("postContent")}
+                </Label>
                 <RichTextEditor
                   value={content}
                   onChange={(val) => {
@@ -224,16 +231,17 @@ export function CreateTalkDialog({
         />
         <AiModerationInlineError message={moderationError} />
 
-        <DialogFooter className="gap-2 sm:gap-0">
+        <DialogFooter className="gap-2 sm:gap-2">
           <Button
             variant="outline"
             onClick={() => setOpen(false)}
             disabled={isSubmitting}
+            className="cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-xs uppercase tracking-[0.06em] dark:border-white/12"
           >
             {t("cancel")}
           </Button>
           <Button
-            className="bg-[#0069D3] hover:bg-blue-600 text-white"
+            className="cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-xs uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
             onClick={handleSubmit}
             disabled={!title.trim() || !content.trim() || isSubmitting}
           >

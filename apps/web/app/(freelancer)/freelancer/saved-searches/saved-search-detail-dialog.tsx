@@ -115,20 +115,20 @@ export function SavedSearchDetailDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[calc(100vw-2rem)] sm:max-w-lg rounded-2xl border border-border bg-card p-6 shadow-2xl font-sans">
+      <DialogContent className="w-[calc(100vw-2rem)] rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-6 font-sans shadow-2xl sm:max-w-lg dark:border-white/12 dark:bg-[#121416]">
         <DialogHeader>
           <div className="flex items-start gap-3.5 pr-6">
-            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#D0E1F8] text-[#0069D3] dark:bg-blue-950/60 dark:text-blue-300">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-none border border-[#0069d3]/25 bg-[#0069d3]/10 text-[#0069d3] dark:border-[#388efa]/30 dark:bg-[#388efa]/15 dark:text-[#388efa]">
               <SlidersHorizontal className="size-5" />
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold text-[#0069D3]">
+              <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#0069d3] dark:text-[#388efa]">
                 {t("detailBadge")}
               </p>
-              <DialogTitle className="mt-0.5 text-lg font-bold tracking-tight text-foreground break-words">
+              <DialogTitle className="mt-0.5 break-words text-lg font-medium tracking-[-0.02em] text-[#090a0c] dark:text-[#f0f2f5]">
                 {savedSearch.name}
               </DialogTitle>
-              <DialogDescription className="mt-0.5 text-xs text-muted-foreground">
+              <DialogDescription className="mt-0.5 text-xs text-[#686c72] dark:text-[#9a9fa5]">
                 {t("savedAt", { date: savedAtLabel })}
               </DialogDescription>
             </div>
@@ -136,34 +136,37 @@ export function SavedSearchDetailDialog({
         </DialogHeader>
 
         <div className="my-2 space-y-2.5">
-          <h3 className="text-xs font-semibold text-muted-foreground">
+          <h3 className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#686c72] dark:text-[#9a9fa5]">
             {t("filtersTitle")}
           </h3>
           {filters.length > 0 ? (
-            <dl className="grid gap-2.5 sm:grid-cols-2 max-h-64 overflow-y-auto pr-1">
+            <dl className="grid max-h-64 gap-2.5 overflow-y-auto pr-1 sm:grid-cols-2">
               {filters.map(([key, value]) => (
                 <div
                   key={key}
-                  className="rounded-xl border border-border/60 bg-muted/40 px-3.5 py-2.5"
+                  className="rounded-none border border-[#090a0c]/10 bg-[#f4f5f7] px-3.5 py-2.5 dark:border-white/10 dark:bg-[#1a1d21]"
                 >
-                  <dt className="text-[11px] font-medium text-muted-foreground">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
                     {filterName(key)}
                   </dt>
-                  <dd className="mt-0.5 break-words text-xs font-semibold text-foreground">
+                  <dd className="mt-0.5 break-words text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                     {filterValue(key, value)}
                   </dd>
                 </div>
               ))}
             </dl>
           ) : (
-            <div className="rounded-xl border border-border/60 bg-muted/40 px-4 py-4 text-xs text-muted-foreground">
+            <div className="rounded-none border border-[#090a0c]/10 bg-[#f4f5f7] px-4 py-4 text-xs text-[#686c72] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
               {t("allProjectsDefault")}
             </div>
           )}
         </div>
 
-        <DialogFooter className="mt-3 flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between border-t border-border/60 pt-4">
-          <Badge variant="secondary" className="w-fit font-normal text-[11px]">
+        <DialogFooter className="mt-3 flex flex-col-reverse gap-2 border-t border-[#090a0c]/10 pt-4 sm:flex-row sm:items-center sm:justify-between dark:border-white/10">
+          <Badge
+            variant="secondary"
+            className="w-fit rounded-none border border-[#090a0c]/10 bg-[#f4f5f7] font-mono text-[10.5px] font-normal text-[#686c72] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#9a9fa5]"
+          >
             {t("detailIdBadge", { id: savedSearch.id })}
           </Badge>
 
@@ -172,7 +175,7 @@ export function SavedSearchDetailDialog({
               type="button"
               variant="outline"
               size="sm"
-              className="rounded-full text-xs h-9 px-4"
+              className="h-9 cursor-pointer rounded-none border-[#090a0c]/15 bg-transparent px-4 text-xs shadow-none hover:border-[#090a0c] hover:bg-[#f4f5f7] dark:border-white/15 dark:hover:border-white/40 dark:hover:bg-[#1a1d21]"
               onClick={() => onOpenChange(false)}
             >
               {t("cancel")}
@@ -182,7 +185,7 @@ export function SavedSearchDetailDialog({
               <Button
                 type="button"
                 size="sm"
-                className="rounded-full bg-[#0069D3] text-white hover:bg-[#005bb8] text-xs font-semibold h-9 px-4"
+                className="h-9 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-4 text-xs font-medium text-[#fafafa] shadow-none hover:border-[#0069d3] hover:bg-[#0069d3] dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                 onClick={() => {
                   onApply(savedSearch);
                   onOpenChange(false);
@@ -195,7 +198,7 @@ export function SavedSearchDetailDialog({
               <Button
                 asChild
                 size="sm"
-                className="rounded-full bg-[#0069D3] text-white hover:bg-[#005bb8] text-xs font-semibold h-9 px-4"
+                className="h-9 rounded-none border border-[#090a0c] bg-[#090a0c] px-4 text-xs font-medium text-[#fafafa] shadow-none hover:border-[#0069d3] hover:bg-[#0069d3] dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
               >
                 <Link href={toFindWorkHref(savedSearch.searchParams)}>
                   <Search className="mr-1.5 size-3.5" />

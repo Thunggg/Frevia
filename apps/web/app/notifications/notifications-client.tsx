@@ -25,8 +25,10 @@ import {
   Trash2,
   UserPlus,
 } from "@/components/icons";
+import { DashboardPageHeader } from "@/components/dashboard-page-header";
 import { Footer } from "@/components/footer";
 import { Header, type UserRole } from "@/components/header";
+import "@/app/components/home-landing.css";
 import { useNotificationText } from "@/hooks/use-notification-text";
 import {
   useDeleteNotification,
@@ -226,15 +228,15 @@ export function NotificationsClient({
 
   if (!canViewNotifications) {
     const deniedContent = (
-      <div className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
-        <div className="rounded-2xl border border-border bg-card px-6 py-14 text-center shadow-xs">
-          <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
+      <div className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-8 sm:px-8 lg:px-10 lg:py-10">
+        <div className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-6 py-14 text-center">
+          <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] text-[var(--lp-fg-muted)]">
             <ShieldOff className="size-6" />
           </div>
-          <h2 className="text-base font-semibold text-foreground">
+          <h2 className="text-base font-semibold text-[var(--lp-fg)]">
             {t("loadFailedTitle")}
           </h2>
-          <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">
+          <p className="mx-auto mt-1 max-w-md text-sm text-[var(--lp-fg-sub)]">
             {t("loadFailedDescription")}
           </p>
         </div>
@@ -243,75 +245,65 @@ export function NotificationsClient({
 
     if (embedded) {
       return (
-        <div className="min-h-full bg-background font-sans">
+        <div className="frevia-landing min-h-full bg-[var(--lp-bg)] font-sans text-[var(--lp-fg)]">
           {deniedContent}
         </div>
       );
     }
 
     return (
-      <div className="flex min-h-dvh flex-col bg-background font-sans">
-        <Header role={headerRole} />
+      <div className="frevia-landing flex min-h-dvh flex-col bg-[var(--lp-bg)] font-sans text-[var(--lp-fg)]">
+        <Header role={headerRole} variant="landing" />
         <main className="flex flex-1 flex-col">{deniedContent}</main>
-        <Footer />
+        <Footer variant="landing" />
       </div>
     );
   }
 
   const content = (
-    <div className="flex-1 bg-background font-sans">
+    <div className="flex-1 bg-[var(--lp-bg)] font-sans text-[var(--lp-fg)]">
       {/* Page Header Band */}
-      <section className="border-b border-border bg-background">
-        <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-                  {t("title")}
-                </h1>
-                {unreadCount > 0 && (
-                  <span className="inline-flex items-center rounded-full bg-[#0069D3]/10 px-2.5 py-0.5 text-xs font-semibold text-[#0069D3] dark:bg-[#0069D3]/20 dark:text-blue-300">
-                    {t("newCount", { count: unreadCount })}
-                  </span>
-                )}
-              </div>
-              <p className="mt-1.5 max-w-[65ch] text-sm text-muted-foreground">
-                {t("description")}
-              </p>
-            </div>
-
-            {unreadCount > 0 && canMarkAllRead && (
-              <Button
-                type="button"
-                variant="outline"
-                disabled={markAllRead.isPending}
-                onClick={() =>
-                  markAllRead.mutate(undefined, {
-                    onSuccess: () =>
-                      toastSuccess({ message: t("markedAllRead") }),
-                    onError: () =>
-                      toastError({ message: t("updateFailed") }),
-                  })
-                }
-                className="h-9 shrink-0 self-start whitespace-nowrap rounded-full border-border bg-card px-4 text-xs font-semibold text-foreground shadow-xs transition-all hover:border-[#0069D3]/40 hover:bg-[#0069D3]/5 hover:text-[#0069D3] active:scale-[0.98] dark:hover:text-blue-300 sm:self-auto sm:text-sm cursor-pointer"
-              >
-                {markAllRead.isPending ? (
-                  <Loader2 className="size-4 animate-spin text-[#0069D3]" />
-                ) : (
-                  <CheckCheck className="size-4 text-[#0069D3] dark:text-blue-400" />
-                )}
-                <span>{t("markAllRead")}</span>
-              </Button>
-            )}
-          </div>
-        </div>
-      </section>
+      <DashboardPageHeader
+        title={t("title")}
+        badge={
+          unreadCount > 0 ? (
+            <span className="inline-flex items-center rounded-none border border-[var(--lp-accent)]/30 bg-[var(--lp-accent-soft)] px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] tabular-nums text-[var(--lp-accent)]">
+              {t("newCount", { count: unreadCount })}
+            </span>
+          ) : undefined
+        }
+        description={t("description")}
+        actions={
+          unreadCount > 0 && canMarkAllRead ? (
+            <Button
+              type="button"
+              variant="outline"
+              disabled={markAllRead.isPending}
+              onClick={() =>
+                markAllRead.mutate(undefined, {
+                  onSuccess: () =>
+                    toastSuccess({ message: t("markedAllRead") }),
+                  onError: () => toastError({ message: t("updateFailed") }),
+                })
+              }
+              className="h-9 shrink-0 cursor-pointer self-start rounded-none border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] px-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg)] transition-colors hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)] sm:self-auto"
+            >
+              {markAllRead.isPending ? (
+                <Loader2 className="size-4 animate-spin text-[var(--lp-accent)]" />
+              ) : (
+                <CheckCheck className="size-4 text-[var(--lp-accent)]" />
+              )}
+              <span>{t("markAllRead")}</span>
+            </Button>
+          ) : undefined
+        }
+      />
 
       {/* Main Inbox Body */}
-      <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+      <div className="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-8 lg:px-10 lg:py-8">
         {/* Capsule Filter Bar & Selection Toolbar */}
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex max-w-full flex-wrap items-center gap-1 rounded-full border border-border/60 bg-[#F1F0F5] p-1 dark:bg-zinc-900">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--lp-ring)] pb-3">
+          <div className="inline-flex max-w-full flex-wrap items-center gap-1.5">
             {(
               [
                 { id: "ALL", label: t("tabAll"), count: notifications.length },
@@ -325,18 +317,18 @@ export function NotificationsClient({
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-xs transition-all cursor-pointer active:scale-[0.98] sm:text-sm ${
+                  className={`inline-flex h-8 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-none border px-3.5 font-mono text-[11px] uppercase tracking-[0.06em] transition-colors ${
                     isActive
-                      ? "bg-background font-semibold text-foreground shadow-xs"
-                      : "font-medium text-muted-foreground hover:text-foreground"
+                      ? "border-[var(--lp-ring)] bg-[var(--lp-surface)] font-semibold text-[var(--lp-fg)]"
+                      : "border-transparent font-medium text-[var(--lp-fg-muted)] hover:text-[var(--lp-fg)]"
                   }`}
                 >
                   <span>{tab.label}</span>
                   <span
-                    className={`rounded-full px-1.5 py-0 text-[11px] font-semibold leading-tight ${
+                    className={`px-1.5 py-0 text-[11px] font-semibold tabular-nums leading-tight ${
                       isActive
-                        ? "bg-[#0069D3]/10 text-[#0069D3] dark:bg-[#0069D3]/25 dark:text-blue-300"
-                        : "bg-muted-foreground/15 text-muted-foreground"
+                        ? "text-[var(--lp-accent)]"
+                        : "text-[var(--lp-fg-muted)]"
                     }`}
                   >
                     {tab.count}
@@ -350,8 +342,8 @@ export function NotificationsClient({
           !isLoading &&
           filteredNotifications.length > 0 ? (
             isSelecting ? (
-              <div className="flex flex-wrap items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 shadow-xs">
-                <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-foreground select-none sm:text-sm">
+              <div className="flex flex-wrap items-center gap-2 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-3 py-1.5">
+                <label className="flex cursor-pointer items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.04em] text-[var(--lp-fg)] select-none">
                   <Checkbox
                     checked={
                       allVisibleSelected
@@ -367,7 +359,7 @@ export function NotificationsClient({
                   </span>
                 </label>
 
-                <span className="text-xs text-muted-foreground">
+                <span className="font-mono text-[11px] tabular-nums text-[var(--lp-fg-muted)]">
                   {t("selectedCount", { count: selectedVisibleIds.length })}
                 </span>
 
@@ -380,7 +372,7 @@ export function NotificationsClient({
                     deleteNotifications.isPending
                   }
                   onClick={() => setConfirmDeleteOpen(true)}
-                  className="h-7 rounded-full px-3 text-xs font-semibold cursor-pointer"
+                  className="h-7 cursor-pointer rounded-none px-3 font-mono text-[11px] font-medium uppercase tracking-[0.06em]"
                 >
                   <Trash2 className="size-3.5" />
                   <span>
@@ -396,7 +388,7 @@ export function NotificationsClient({
                   size="sm"
                   disabled={deleteNotifications.isPending}
                   onClick={exitSelectionMode}
-                  className="h-7 rounded-full px-2.5 text-xs font-medium text-muted-foreground hover:text-foreground cursor-pointer"
+                  className="h-7 cursor-pointer rounded-none px-2.5 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)] hover:text-[var(--lp-fg)]"
                 >
                   {tCommon("cancel")}
                 </Button>
@@ -409,9 +401,9 @@ export function NotificationsClient({
                   setIsSelecting(true);
                   setSelectedIds([]);
                 }}
-                className="h-9 shrink-0 rounded-full border-border bg-card px-4 text-xs font-semibold text-foreground shadow-xs transition-all hover:border-[#0069D3]/40 hover:bg-[#0069D3]/5 hover:text-[#0069D3] active:scale-[0.98] dark:hover:text-blue-300 sm:text-sm cursor-pointer"
+                className="h-9 shrink-0 cursor-pointer rounded-none border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] px-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg)] transition-colors hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
               >
-                <CheckCircle className="size-4 text-[#0069D3] dark:text-blue-400" />
+                <CheckCircle className="size-4 text-[var(--lp-accent)]" />
                 <span>{t("selectMode")}</span>
               </Button>
             )
@@ -422,37 +414,37 @@ export function NotificationsClient({
         {isLoading ? (
           <NotificationSkeletonList />
         ) : isError ? (
-          <div className="rounded-2xl border border-destructive/25 bg-destructive/5 px-6 py-12 text-center">
+          <div className="rounded-none border border-destructive/30 bg-destructive/5 px-6 py-12 text-center">
             <AlertTriangle className="mx-auto size-8 text-destructive" />
-            <p className="mt-3 text-base font-semibold text-foreground">
+            <p className="mt-3 text-base font-semibold text-[var(--lp-fg)]">
               {t("loadFailedTitle")}
             </p>
-            <p className="mt-1 text-sm text-muted-foreground">
+            <p className="mt-1 text-sm text-[var(--lp-fg-sub)]">
               {t("loadFailedDescription")}
             </p>
             <Button
               type="button"
               variant="outline"
               onClick={() => void refetch()}
-              className="mt-5 h-9 rounded-full border-border bg-card px-4 text-xs font-semibold hover:border-[#0069D3]/40 hover:text-[#0069D3] active:scale-[0.98] cursor-pointer"
+              className="mt-5 h-9 cursor-pointer rounded-none border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] px-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em] hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
             >
               <RefreshCw className="size-3.5" />
               <span>{t("loading").replace("...", "")}</span>
             </Button>
           </div>
         ) : filteredNotifications.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-border bg-card/60 px-6 py-16 text-center">
-            <div className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-[#0069D3]/10 text-[#0069D3] dark:bg-[#0069D3]/20 dark:text-blue-300">
-              <Bell className="size-6" />
+          <div className="rounded-none border border-dashed border-[var(--lp-ring)] bg-[var(--lp-surface)] px-6 py-16 text-center">
+            <div className="mx-auto flex size-12 items-center justify-center rounded-none border border-[var(--lp-accent)]/30 bg-[var(--lp-accent-soft)] text-[var(--lp-accent)]">
+              <Bell className="size-5" />
             </div>
-            <h2 className="mt-4 text-base font-semibold text-foreground">
+            <h2 className="mt-4 text-base font-semibold tracking-tight text-[var(--lp-fg)]">
               {activeTab === "UNREAD"
                 ? t("caughtUp")
                 : activeTab === "READ"
                   ? t("noRead")
                   : t("empty")}
             </h2>
-            <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
+            <p className="mx-auto mt-1 max-w-sm text-sm text-[var(--lp-fg-sub)]">
               {activeTab === "UNREAD"
                 ? t("caughtUpDescription")
                 : t("emptyDescription")}
@@ -460,7 +452,7 @@ export function NotificationsClient({
           </div>
         ) : (
           <MotionConfig reducedMotion="user">
-            <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-xs divide-y divide-border/70">
+            <div className="divide-y divide-[var(--lp-ring)] overflow-hidden rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)]">
               <AnimatePresence initial={false}>
                 {filteredNotifications.map((notification, index) => {
                   const rawHref = notificationHref(notification.data);
@@ -503,10 +495,10 @@ export function NotificationsClient({
                         canClickRow ? "cursor-pointer" : ""
                       } ${
                         isSelected
-                          ? "border-l-[#0069D3] bg-[#0069D3]/[0.07] hover:bg-[#0069D3]/[0.1] dark:bg-[#0069D3]/[0.16]"
+                          ? "border-l-[var(--lp-accent)] bg-[var(--lp-accent-soft)]"
                           : isUnread
-                            ? "border-l-[#0069D3] bg-[#0069D3]/[0.03] hover:bg-[#0069D3]/[0.06] dark:bg-[#0069D3]/[0.08] dark:hover:bg-[#0069D3]/[0.12]"
-                            : "border-l-transparent bg-card hover:bg-muted/40"
+                            ? "border-l-[var(--lp-accent)] bg-[var(--lp-accent-soft)]/50 hover:bg-[var(--lp-accent-soft)]"
+                            : "border-l-transparent bg-[var(--lp-surface-alt)] hover:bg-[var(--lp-surface)]"
                       }`}
                     >
                       {isSelecting ? (
@@ -526,13 +518,13 @@ export function NotificationsClient({
 
                       {/* Context Icon */}
                       <div
-                        className={`flex size-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-150 group-hover:scale-[1.03] ${
+                        className={`flex size-10 shrink-0 items-center justify-center rounded-none border transition-colors ${
                           isUnread
-                            ? "bg-[#0069D3]/10 text-[#0069D3] dark:bg-[#0069D3]/20 dark:text-blue-300"
-                            : "bg-[#F1F0F5] text-muted-foreground dark:bg-zinc-800"
+                            ? "border-[var(--lp-accent)]/30 bg-[var(--lp-accent-soft)] text-[var(--lp-accent)]"
+                            : "border-[var(--lp-ring)] bg-[var(--lp-surface)] text-[var(--lp-fg-muted)]"
                         }`}
                       >
-                        <Icon className="size-5" />
+                        <Icon className="size-4" />
                       </div>
 
                       {/* Body Info */}
@@ -541,27 +533,27 @@ export function NotificationsClient({
                           <h3
                             className={`text-sm leading-snug ${
                               isUnread
-                                ? "font-semibold text-foreground"
-                                : "font-medium text-foreground/90"
+                                ? "font-semibold text-[var(--lp-fg)]"
+                                : "font-medium text-[var(--lp-fg)]/90"
                             }`}
                           >
                             {text.title}
                           </h3>
                           {isUnread && (
-                            <span className="inline-flex items-center rounded-full bg-[#0069D3]/10 px-2 py-0.5 text-[11px] font-semibold leading-none text-[#0069D3] dark:bg-[#0069D3]/25 dark:text-blue-300">
+                            <span className="inline-flex items-center rounded-none border border-[var(--lp-accent)]/30 bg-[var(--lp-accent-soft)] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] leading-none text-[var(--lp-accent)]">
                               {t("new")}
                             </span>
                           )}
                         </div>
 
                         {text.message && (
-                          <p className="mt-1 max-w-[72ch] text-sm leading-relaxed text-muted-foreground">
+                          <p className="mt-1 max-w-[72ch] text-sm leading-relaxed text-[var(--lp-fg-sub)]">
                             {text.message}
                           </p>
                         )}
 
-                        <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
-                          <span className="inline-flex items-center gap-1.5 text-muted-foreground/85">
+                        <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-xs text-[var(--lp-fg-muted)]">
+                          <span className="inline-flex items-center gap-1.5">
                             <Clock className="size-3.5 shrink-0" />
                             <time
                               dateTime={new Date(
@@ -591,7 +583,7 @@ export function NotificationsClient({
                                   markRead.mutate(notification.id);
                                 }
                               }}
-                              className="inline-flex items-center gap-1 font-semibold text-[#0069D3] transition-colors hover:text-[#0055b3] dark:text-blue-400 dark:hover:text-blue-300"
+                              className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--lp-accent)] transition-colors hover:underline"
                             >
                               <span>{t("viewDetails")}</span>
                               <ChevronRight className="size-3.5" />
@@ -621,7 +613,7 @@ export function NotificationsClient({
                                   }),
                               });
                             }}
-                            className="size-8 rounded-xl text-muted-foreground transition-all hover:bg-destructive/10 hover:text-destructive active:scale-[0.98] cursor-pointer"
+                            className="size-8 cursor-pointer rounded-none text-[var(--lp-fg-muted)] transition-colors hover:bg-destructive/10 hover:text-destructive"
                           >
                             {isRowDeleting ? (
                               <Loader2 className="size-4 animate-spin" />
@@ -648,7 +640,7 @@ export function NotificationsClient({
           }
         }}
       >
-        <AlertDialogContent>
+        <AlertDialogContent className="rounded-none border-[#090a0c]/15 bg-[#ffffff] dark:border-white/12 dark:bg-[#121416]">
           <AlertDialogHeader>
             <AlertDialogTitle>{t("deleteSelectedTitle")}</AlertDialogTitle>
             <AlertDialogDescription>
@@ -658,11 +650,14 @@ export function NotificationsClient({
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={deleteNotifications.isPending}>
+            <AlertDialogCancel
+              disabled={deleteNotifications.isPending}
+              className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
+            >
               {tCommon("cancel")}
             </AlertDialogCancel>
             <AlertDialogAction
-              className="bg-destructive text-white hover:bg-destructive/90"
+              className="rounded-none bg-destructive font-mono text-[11px] uppercase tracking-[0.06em] text-white hover:bg-destructive/90"
               disabled={deleteNotifications.isPending}
               onClick={(event) => {
                 event.preventDefault();
@@ -686,15 +681,17 @@ export function NotificationsClient({
 
   if (embedded) {
     return (
-      <div className="min-h-full bg-background font-sans">{content}</div>
+      <div className="frevia-landing min-h-full bg-[var(--lp-bg)] font-sans text-[var(--lp-fg)]">
+        {content}
+      </div>
     );
   }
 
   return (
-    <div className="flex min-h-dvh flex-col bg-background font-sans">
-      <Header role={headerRole} />
+    <div className="frevia-landing flex min-h-dvh flex-col bg-[var(--lp-bg)] font-sans text-[var(--lp-fg)]">
+      <Header role={headerRole} variant="landing" />
       <main className="flex flex-1 flex-col">{content}</main>
-      <Footer />
+      <Footer variant="landing" />
     </div>
   );
 }

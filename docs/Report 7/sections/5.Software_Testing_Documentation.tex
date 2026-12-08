@@ -109,30 +109,30 @@ Key verification outcomes confirm system readiness for release:
     \item \textbf{Docker Container Health:} All five containerized services (\texttt{frontend}, \texttt{backend}, \texttt{cv-matching}, \texttt{id-verification}, and \texttt{ollama}) built cleanly and reported \texttt{Up (healthy)} under \texttt{docker compose up -d}.
 \end{itemize}
 
-\subsection{AI CV--Job Matching \& CV Parser Evaluation}
+\subsection{\revtext{AI Model Evaluation, Threshold Rationale \& System Resilience}}
 
-To complement functional system testing (detailed alongside eKYC and Content Moderation metrics in Report~5, Section~4.4), the \texttt{cv-matching} ranking engine was evaluated offline in both recommendation directions using standard Information Retrieval metrics (\textbf{NDCG@5}, \textbf{NDCG@10}, \textbf{Precision@5}, \textbf{Precision@10}, \textbf{MRR}, and \textbf{MAP}):
-\begin{itemize}[leftmargin=1.0cm, itemsep=3pt]
-    \item \textbf{Candidate Recommendation (JD $\to$ CV, 61 positive queries across 477 CVs):} Calibrated Hybrid achieves \textbf{NDCG@5 = 0.7014}, \textbf{NDCG@10 = 0.7212}, \textbf{P@5 = 0.5574}, \textbf{P@10 = 0.5180}, and \textbf{MRR = 0.8087} at \textbf{2.51\,ms/query} (over $430\times$ faster than Cross-Encoder reranking at 1,081.89\,ms), while section-aware \texttt{BGE-M3} improves NDCG@5 by +0.0287 and MRR by +0.0664 over flat \texttt{BGE-M3} (Table~\ref{tab:r7_ai_match_eval}).
-    \item \textbf{Job Recommendation (CV $\to$ JD, 272 valid CV queries across 41 JDs):} Calibrated Hybrid achieves \textbf{NDCG@5 = 0.5880}, \textbf{NDCG@10 = 0.6401}, \textbf{P@5 = 0.7000}, and \textbf{MAP = 0.6853}, outperforming flat Single-Vector Dense by +0.0860 NDCG@10 ($t = 8.753$, $p = 2.28 \times 10^{-16}$).
-    \item \textbf{Structured CV / JD Section Parser (50 annotated documents):} Achieves \textbf{93.55\% Precision} (116 TP, 8 FP), \textbf{84.06\% Recall} (22 FN), \textbf{88.55\% F1}, and a \textbf{6.45\% False Positive Rate}.
-\end{itemize}
+\revtext{To validate all three internal AI microservices (\texttt{id-verification}, \texttt{cv-matching}, and \texttt{ai-moderation}) with quantitative evidence, Table~\ref{tab:r7_ai_eval} consolidates the held-out benchmark evaluations detailed in Report~5 (Section~4.4).}
 
 \begin{table}[H]
 \centering
-\caption{AI CV--Job Matching Offline Ranking Evaluation Summary}\label{tab:r7_ai_match_eval}
-\renewcommand{\arraystretch}{1.25}
+\caption[Quantitative AI Model Evaluation Summary]{\revtext{Quantitative AI Model Evaluation Summary Across All Internal AI Services}}\label{tab:r7_ai_eval}
+\renewcommand{\arraystretch}{1.28}
 \setlength{\tabcolsep}{4pt}
-\small
-\begin{tabular}{|L{4.8cm}|C{2.4cm}|C{1.5cm}|C{1.6cm}|C{1.4cm}|C{1.5cm}|}
+\footnotesize
+\begin{tabular}{|L{2.8cm}|L{3.5cm}|L{3.2cm}|L{5.1cm}|}
 \hline
 \rowcolor{fptHeader}
-\textbf{Direction \& Model} & \textbf{Dataset} & \textbf{NDCG@5} & \textbf{NDCG@10} & \textbf{P@5} & \textbf{MRR} \\ \hline
-JD $\to$ CV: BGE-M3 Flat & 61 Q / 477 CVs & 0.6620 & 0.6910 & 0.5574 & 0.7630 \\ \hline
-JD $\to$ CV: BGE-M3 Section-Aware & 61 Q / 477 CVs & 0.6907 & 0.7084 & \textbf{0.5705} & \textbf{0.8294} \\ \hline
-JD $\to$ CV: Calibrated Hybrid & 61 Q / 477 CVs & \textbf{0.7014} & \textbf{0.7212} & 0.5574 & 0.8087 \\ \hline
-CV $\to$ JD: Single-Vector Flat & 272 Q / 41 JDs & 0.5303 & 0.5540 & 0.6596 & \textbf{0.8324} \\ \hline
-CV $\to$ JD: Section-Aware Dense & 272 Q / 41 JDs & 0.5453 & 0.5725 & 0.6743 & 0.8211 \\ \hline
-CV $\to$ JD: Calibrated Hybrid & 272 Q / 41 JDs & \textbf{0.5880} & \textbf{0.6401} & \textbf{0.7000} & 0.8202 \\ \hline
+\textbf{AI Module} & \textbf{Evaluation Dataset} & \textbf{Protocol / Scope} & \textbf{Measured Held-Out Metrics} \\ \hline
+\rowcolor{revBg}\textbf{eKYC Face Match} (ArcFace 512-d) & LFW View~1 (deep-funneled) & DevTrain 2,200 pairs; DevTest 1,000 pairs (500G/500I) & \textbf{FAR@0.30 = 0.00\%}, FRR = 3.40\%, TAR = 96.60\%, Acc = 98.30\%, EER = 2.00\%, AUC = 0.9918 (genuine med.\ 0.606 vs.\ max impostor 0.2362). \\ \hline
+\rowcolor{revBg}\textbf{eKYC Anti-Spoof} (\texttt{MiniFASNetV2}) & CASIA-FASD crops (print, cut-photo, screen replay) & ISO/IEC 30107-3; 30 subjects, 360 videos (90 real / 270 attack) & Video (TTA off): \textbf{APCER = 0.00\%}, \textbf{BPCER = 7.78\%}, ACER = 3.89\%, EER = 2.22\%, AUC = 0.9981 (8.48\,ms); blur gate \texttt{AI\_FAS\_BLUR\_GATE=25}. \\ \hline
+\rowcolor{revBg}\textbf{eKYC Tamper \& CCCD OCR/QR} & FantasyID (1,385 test) + VN CCCD fixtures & 7 CCCD fields + QR cross-check; advisory tamper mode & FantasyID Val F1 = 0.8113 (@0.57), Test AP = 0.7429, face-attack recall = 79.33\% (\texttt{AI\_TAMPER\_ADVISORY=true}); 44/44 \texttt{pytest} passed; 2.89\,s median eKYC latency. \\ \hline
+\rowcolor{revBg}\textbf{CV--Job Matching \& Parser} (\texttt{BAAI/bge-m3}) & \texttt{resume-job-description-fit}, \texttt{resume-job-fit-merged-v1}, 50-doc parser set & JD $\to$ CV (61 pos.\ Q / 477 CVs), CV $\to$ JD (272 Q / 41 JDs), Parser (50 docs) & JD $\to$ CV Hybrid: \textbf{NDCG@10 = 0.7212}, \textbf{P@5 = 0.5574}, MRR = 0.8087 (2.51\,ms); CV $\to$ JD Hybrid: \textbf{NDCG@10 = 0.6401}, \textbf{P@5 = 0.7000}; Parser: \textbf{F1 = 88.55\%} (P 93.55\%, R 84.06\%). \\ \hline
+\rowcolor{revBg}\textbf{AI Moderation} (\texttt{mDeBERTa-v3} + Rules) & ViNLI, Wortschatz, UIT-ViHSD (6,680), Davidson EN (2,478) & Full multilingual E2E (9,158) + Bilingual Mixed (1,000) & VI Hybrid Acc = 87.74\% (M-F1 66.02\%); EN Acc = 90.84\% (M-F1 76.76\%); Full E2E Acc = \textbf{87.10\%}, \textbf{M-F1 = 77.81\%} (9.21\,ms median). \\ \hline
 \end{tabular}
 \end{table}
+
+\begin{itemize}[leftmargin=1.0cm, itemsep=3pt]
+    \item \textbf{\revtext{ArcFace Threshold Rationale ($\tau_{\mathrm{cos}} = 0.30$ Floor vs.\ $\ge 0.55$ Auto-Approval):}} \revtext{On LFW View~1, the maximum impostor cosine similarity is $0.2362$ and the genuine median is $0.606$. Setting $\tau_{\mathrm{cos}} = 0.30$ therefore achieves $0.00\%$ FAR (0/500 impostors) while accommodating multi-year aging and lamination glare on printed Vietnamese CCCDs. Importantly, \textbf{0.30 is never used for automatic approval}: submissions scoring $\ge 0.55$ ($> 2.3\times$ max impostor, after passing liveness, anti-occlusion, age $\ge 18$, QR/OCR, and duplicate-ID checks) are \texttt{APPROVED} automatically with Gmail confirmation; scores in $0.30$--$0.54$ are routed to \texttt{PENDING} for manual Administrator verification using cropped Side-by-Side Face Comparison; scores $< 0.30$ are automatically rejected.}
+    \item \textbf{\revtext{CV--Job Matching \texttt{finalScore} Formula \& Evidence-Grounded Layer:}} \revtext{Frevia exposes a deterministic \textbf{transparent multi-factor score breakdown} computed as $\text{finalScore} = 0.40\,S_{\mathrm{semantic}} + 0.35\,S_{\mathrm{skills}} + 0.15\,S_{\mathrm{experience}} + 0.05\,S_{\mathrm{budget}} + 0.05\,S_{\mathrm{preferences}}$ (automatic renormalization when optional fields are omitted, $0.25$ relevance floor), paired with a source-verified LLM explanation layer (\texttt{UC-44.05}) whose claims must quote verbatim job/CV evidence. Semantic context and explicit skill coverage account for $75\%$ of the score, verified via bidirectional benchmarks (CV $\to$ JD $+0.0860$ \texttt{NDCG@10} over flat dense, $p = 2.28 \times 10^{-16}$) and sensitivity sweeps on 50 training queries / 1,627 pairs.}
+    \item \textbf{\revtext{Caching Strategy (No Redis in Single-Node v1) \& Background AI Processing Resilience:}} \revtext{The v1 single-host release intentionally omits Redis (scoped to multi-replica horizontal scaling under LI-13) and pairs TanStack Query mutation-invalidated client caching with a 24-hour PostgreSQL \texttt{Recommendation} cache, PostgreSQL \texttt{pgvector} HNSW vector persistence, and content-hash deduplication (\texttt{skip\_reembed=True}). Entity updates sync via \texttt{EmbeddingOutboxEvent} (batch 25, max 5 attempts), while async CV parsing (\texttt{UC-07.07}) and refresh jobs (\texttt{UC-44.02}/\texttt{44.04}) execute in PostgreSQL \texttt{ai.processing\_jobs} across five stages (\texttt{RECEIVED} $\rightarrow$ \texttt{FINALIZING}) on a sequential worker (\texttt{concurrency=1}, $1.0$\,s poll) with permanent fast-fail, 3-attempt exponential backoff, $300$\,s stale-job reclaim on restart, and SSE/polling progress tracking.}
+\end{itemize}

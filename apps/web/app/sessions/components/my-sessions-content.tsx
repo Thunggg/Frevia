@@ -36,15 +36,7 @@ import { Button } from "@repo/ui/components/shadcn/button";
 import { Checkbox } from "@repo/ui/components/shadcn/checkbox";
 import { Input } from "@repo/ui/components/shadcn/input";
 import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
-import {
-  Pagination,
-  PaginationContent,
-  PaginationEllipsis,
-  PaginationItem,
-  PaginationLink,
-  PaginationNext,
-  PaginationPrevious,
-} from "@repo/ui/components/shadcn/pagination";
+import { EditorialPagination } from "@/components/editorial-pagination";
 import {
   Table,
   TableBody,
@@ -65,38 +57,6 @@ const PAGE_SIZE = 10;
 
 type SortBy = "id" | "createdAt" | "expiresAt";
 type SortOrder = "asc" | "desc";
-
-function getPageNumbers(
-  currentPage: number,
-  totalPages: number,
-): (number | "...")[] {
-  if (totalPages <= 5) {
-    return Array.from({ length: totalPages }, (_, i) => i + 1);
-  }
-
-  const pages: (number | "...")[] = [1];
-
-  if (currentPage > 3) {
-    pages.push("...");
-  }
-
-  const start = Math.max(2, currentPage - 1);
-  const end = Math.min(totalPages - 1, currentPage + 1);
-
-  for (let i = start; i <= end; i++) {
-    pages.push(i);
-  }
-
-  if (currentPage < totalPages - 2) {
-    pages.push("...");
-  }
-
-  if (totalPages > 1) {
-    pages.push(totalPages);
-  }
-
-  return pages;
-}
 
 function isExpired(expiresAt: Date | string) {
   return new Date(expiresAt).getTime() < Date.now();
@@ -696,82 +656,16 @@ export function MySessionsContent({
             </AlertDialogContent>
           </AlertDialog>
 
-          {pagination.totalPages > 1 ? (
-            <div className="mt-8 flex flex-col items-center justify-between gap-4 sm:flex-row">
-              <p className="text-sm text-muted-foreground">
-                {tCommon("pageOfTotal", {
-                  page: pagination.page,
-                  totalPages: pagination.totalPages,
-                  total: pagination.total,
-                })}
-              </p>
-              <Pagination>
-                <PaginationContent>
-                  <PaginationItem>
-                    <PaginationPrevious
-                      href="#"
-                      label={tCommon("previous")}
-                      ariaLabel={tCommon("previous")}
-                      onClick={(event) => {
-                        event.preventDefault();
-                        if (page > 1) {
-                          updateParams({ page: String(page - 1) });
-                        }
-                      }}
-                      aria-disabled={page <= 1}
-                      className={
-                        page <= 1
-                          ? "pointer-events-none opacity-50"
-                          : undefined
-                      }
-                    />
-                  </PaginationItem>
-                  {getPageNumbers(page, pagination.totalPages).map(
-                    (item, index) =>
-                      item === "..." ? (
-                        <PaginationItem key={`ellipsis-${index}`}>
-                          <PaginationEllipsis
-                            label={tCommon("morePages")}
-                          />
-                        </PaginationItem>
-                      ) : (
-                        <PaginationItem key={item}>
-                          <PaginationLink
-                            href="#"
-                            isActive={item === page}
-                            onClick={(event) => {
-                              event.preventDefault();
-                              updateParams({ page: String(item) });
-                            }}
-                          >
-                            {item}
-                          </PaginationLink>
-                        </PaginationItem>
-                      ),
-                  )}
-                  <PaginationItem>
-                    <PaginationNext
-                      href="#"
-                      label={tCommon("next")}
-                      ariaLabel={tCommon("next")}
-                      onClick={(event) => {
-                        event.preventDefault();
-                        if (page < pagination.totalPages) {
-                          updateParams({ page: String(page + 1) });
-                        }
-                      }}
-                      aria-disabled={page >= pagination.totalPages}
-                      className={
-                        page >= pagination.totalPages
-                          ? "pointer-events-none opacity-50"
-                          : undefined
-                      }
-                    />
-                  </PaginationItem>
-                </PaginationContent>
-              </Pagination>
-            </div>
-          ) : null}
+          <EditorialPagination
+            currentPage={pagination.page}
+            totalPages={pagination.totalPages}
+            totalResults={pagination.total}
+            pageSize={pagination.limit}
+            isLoading={isLoading}
+            onPageChange={(nextPage) =>
+              updateParams({ page: String(nextPage) })
+            }
+          />
         </div>
       )}
     </>

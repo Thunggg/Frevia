@@ -141,13 +141,13 @@ export function CommentSection({ postId, currentUserId }: CommentSectionProps) {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center gap-2.5">
-        <MessageSquare className="size-4 text-[#0069D3]/70" />
-        <h2 className="text-base font-semibold tracking-tight text-foreground/80">
+      <div className="flex items-center gap-2.5 border-b border-[var(--lp-ring)] pb-3">
+        <MessageSquare className="size-4 text-[var(--lp-accent)]" />
+        <h2 className="text-base font-medium tracking-[-0.015em] text-[var(--lp-fg)]">
           {t("commentsTitle")}
         </h2>
         {pagination ? (
-          <span className="rounded-full bg-[#0069D3]/8 px-2 py-0.5 text-[11px] font-medium text-[#0069D3]/70">
+          <span className="rounded-none border border-[var(--lp-accent)]/25 bg-[var(--lp-accent-glow)] px-2 py-0.5 font-mono text-[11px] font-medium tabular-nums text-[var(--lp-accent)]">
             {pagination.total}
           </span>
         ) : null}
@@ -155,14 +155,15 @@ export function CommentSection({ postId, currentUserId }: CommentSectionProps) {
 
       {currentUserId ? (
         canCreateComment ? (
-          <div className="rounded-xl border border-border/40 bg-background p-4 sm:p-5">
+          <div className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-4 sm:p-5">
             <div className="flex gap-3">
-              <Avatar size="sm" className="mt-0.5">
+              <Avatar size="sm" className="mt-0.5 rounded-none border border-[var(--lp-ring)]">
                 <AvatarImage
                   src={me?.profile?.avatarUrl ?? undefined}
                   alt={me?.profile?.displayName ?? t("member")}
+                  className="rounded-none object-cover"
                 />
-                <AvatarFallback className="text-[10px]">
+                <AvatarFallback className="rounded-none bg-[var(--lp-surface)] font-mono text-[10px]">
                   {me?.profile?.displayName?.charAt(0)?.toUpperCase() ?? "?"}
                 </AvatarFallback>
               </Avatar>
@@ -180,7 +181,7 @@ export function CommentSection({ postId, currentUserId }: CommentSectionProps) {
                     }}
                     rows={3}
                     disabled={isCreatingComment}
-                    className="w-full resize-none rounded-lg border border-border/60 bg-white/60 px-3 py-2.5 text-[13px] text-foreground placeholder:text-muted-foreground/50 focus:border-[#0069D3]/50 focus:outline-none focus:ring-1 focus:ring-[#0069D3]/20 dark:bg-white/[0.03]"
+                    className="w-full resize-none rounded-none border border-[var(--lp-ring)] bg-[var(--lp-bg)] px-3 py-2.5 text-[13px] text-[var(--lp-fg)] placeholder:text-[var(--lp-fg-muted)] focus:border-[var(--lp-accent)] focus:outline-none"
                     onKeyDown={(e) => {
                       if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
                         e.preventDefault();
@@ -195,10 +196,10 @@ export function CommentSection({ postId, currentUserId }: CommentSectionProps) {
                   description={t("aiModerationScanningDesc")}
                 />
                 <AiModerationInlineError message={commentError} />
-                <div className="flex items-center justify-between gap-3">
-                  <p className="text-[11px] text-muted-foreground/40">
+                <div className="flex items-center justify-end gap-3 sm:justify-between">
+                  <p className="hidden font-mono text-[11px] text-[var(--lp-fg-muted)] sm:block">
                     {t("pressToSubmit")}{" "}
-                    <kbd className="rounded border border-border/60 bg-[#0069D3]/5/50 px-1 py-0.5 text-[10px] font-medium">
+                    <kbd className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--lp-fg-sub)]">
                       Ctrl+Enter
                     </kbd>{" "}
                     {t("keyToSubmit")}
@@ -207,7 +208,7 @@ export function CommentSection({ postId, currentUserId }: CommentSectionProps) {
                     size="sm"
                     onClick={handleSubmitComment}
                     disabled={!newComment.trim() || isCreatingComment}
-                    className="h-8 gap-1.5 bg-[#0069D3] text-[13px] text-white hover:bg-blue-600 dark:hover:bg-blue-500"
+                    className="h-9 cursor-pointer gap-1.5 rounded-none border border-[var(--lp-inv-bg)] bg-[var(--lp-inv-bg)] px-4 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-inv-fg)] hover:border-[var(--lp-accent)] hover:bg-[var(--lp-accent)] hover:text-white"
                   >
                     {isCreatingComment ? (
                       <>
@@ -227,11 +228,11 @@ export function CommentSection({ postId, currentUserId }: CommentSectionProps) {
           </div>
         ) : null
       ) : (
-        <div className="rounded-xl border border-dashed border-border/60 px-4 py-6 text-center sm:px-6">
-          <p className="text-[13px] text-muted-foreground/60">
+        <div className="rounded-none border border-dashed border-[var(--lp-ring)] bg-[var(--lp-surface)] px-4 py-6 text-center sm:px-6">
+          <p className="text-[13px] text-[var(--lp-fg-muted)]">
             <Link
               href="/login"
-              className="font-medium text-[#0069D3] transition-colors hover:text-[#0069D3]/90"
+              className="font-medium text-[var(--lp-accent)] transition-colors hover:underline"
             >
               {t("logIn")}
             </Link>{" "}
@@ -243,12 +244,12 @@ export function CommentSection({ postId, currentUserId }: CommentSectionProps) {
       {canViewComments && isLoading ? (
         <div className="space-y-2">
           {Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="flex gap-3 rounded-xl border border-border/30 px-4 py-4">
-              <div className="size-8 shrink-0 animate-pulse rounded-full bg-[#0069D3]/5" />
+            <div key={i} className="flex gap-3 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] px-4 py-4">
+              <div className="size-8 shrink-0 animate-pulse rounded-none bg-[var(--lp-fg)]/10" />
               <div className="flex-1 space-y-2">
-                <div className="h-3.5 w-1/4 animate-pulse rounded bg-[#0069D3]/5" />
-                <div className="h-3 w-full animate-pulse rounded bg-[#0069D3]/5" />
-                <div className="h-3 w-3/4 animate-pulse rounded bg-[#0069D3]/5" />
+                <div className="h-3.5 w-1/4 animate-pulse rounded-none bg-[var(--lp-fg)]/10" />
+                <div className="h-3 w-full animate-pulse rounded-none bg-[var(--lp-fg)]/10" />
+                <div className="h-3 w-3/4 animate-pulse rounded-none bg-[var(--lp-fg)]/10" />
               </div>
             </div>
           ))}
@@ -256,14 +257,14 @@ export function CommentSection({ postId, currentUserId }: CommentSectionProps) {
       ) : null}
 
       {canViewComments && !isLoading && comments.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-border/60 px-6 py-14 text-center">
-          <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-full bg-[#0069D3]/8 text-[#0069D3]">
-            <MessageSquare className="size-6" strokeWidth={1.5} />
+        <div className="rounded-none border border-dashed border-[var(--lp-ring)] bg-[var(--lp-surface)] px-6 py-14 text-center">
+          <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-none border border-[var(--lp-ring)] bg-[var(--lp-bg)] text-[var(--lp-accent)]">
+            <MessageSquare className="size-5" strokeWidth={1.5} />
           </div>
-          <p className="text-[15px] font-medium text-foreground/80">
+          <p className="text-[15px] font-medium text-[var(--lp-fg)]">
             {t("noCommentsYet")}
           </p>
-          <p className="mx-auto mt-2 max-w-sm text-[13px] text-muted-foreground/50">
+          <p className="mx-auto mt-2 max-w-sm text-[13px] text-[var(--lp-fg-muted)]">
             {t("noCommentsDescription")}
           </p>
         </div>
@@ -272,7 +273,7 @@ export function CommentSection({ postId, currentUserId }: CommentSectionProps) {
       {canViewComments && !isLoading && comments.length > 0 ? (
         <div className="space-y-2">
           {comments.map((comment) => (
-            <div key={comment.id} className="rounded-xl border border-border/30 bg-background">
+            <div key={comment.id} className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)]">
               <CommentItem
                 comment={comment}
                 postId={postId}
@@ -408,30 +409,31 @@ function CommentItem({
   return (
     <div className="px-4 py-4 sm:px-5">
       <div className="flex gap-3">
-        <Avatar size="sm">
+        <Avatar size="sm" className="rounded-none border border-[var(--lp-ring)]">
           <AvatarImage
             src={comment.user?.profile?.avatarUrl ?? undefined}
             alt={comment.user?.profile?.displayName ?? t("userAlt")}
+            className="rounded-none object-cover"
           />
-          <AvatarFallback className="text-[10px]">
+          <AvatarFallback className="rounded-none bg-[var(--lp-surface)] font-mono text-[10px]">
             {comment.user?.profile?.displayName?.charAt(0)?.toUpperCase() ??
               "?"}
           </AvatarFallback>
         </Avatar>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="text-[13px] font-medium text-foreground/80">
+            <span className="text-[13px] font-medium text-[var(--lp-fg)]">
               {comment.user?.profile?.displayName ??
                 t("userFallback", { id: comment.user.id })}
             </span>
-            <span className="text-foreground/20">·</span>
-            <span className="text-[11px] text-muted-foreground/50">
+            <span className="text-[var(--lp-fg-dim)]">/</span>
+            <span className="font-mono text-[11px] text-[var(--lp-fg-muted)]">
               {formatDate(comment.createdAt)}
             </span>
             {wasEdited ? (
               <>
-                <span className="text-foreground/20">·</span>
-                <span className="text-[11px] italic text-muted-foreground/40">
+                <span className="text-[var(--lp-fg-dim)]">/</span>
+                <span className="font-mono text-[11px] italic text-[var(--lp-fg-muted)]">
                   {t("edited")}
                 </span>
               </>
@@ -451,7 +453,7 @@ function CommentItem({
                     if (editError) setEditError(null);
                   }}
                   rows={3}
-                  className="w-full resize-none rounded-lg border border-border/60 bg-white/60 px-3 py-2 text-[13px] text-foreground placeholder:text-muted-foreground/50 focus:border-[#0069D3]/50 focus:outline-none focus:ring-1 focus:ring-[#0069D3]/20 dark:bg-white/[0.03]"
+                  className="w-full resize-none rounded-none border border-[var(--lp-ring)] bg-[var(--lp-bg)] px-3 py-2 text-[13px] text-[var(--lp-fg)] placeholder:text-[var(--lp-fg-muted)] focus:border-[var(--lp-accent)] focus:outline-none"
                   disabled={updateComment.isPending}
                   autoFocus
                 />
@@ -467,7 +469,7 @@ function CommentItem({
                   size="xs"
                   onClick={handleSaveEdit}
                   disabled={!editContent.trim() || updateComment.isPending}
-                  className="gap-1.5 bg-[#0069D3] text-white hover:bg-blue-600 dark:hover:bg-blue-500"
+                  className="cursor-pointer gap-1.5 rounded-none border border-[var(--lp-inv-bg)] bg-[var(--lp-inv-bg)] px-3 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-inv-fg)] hover:border-[var(--lp-accent)] hover:bg-[var(--lp-accent)] hover:text-white"
                 >
                   {updateComment.isPending ? (
                     <>
@@ -481,6 +483,7 @@ function CommentItem({
                 <Button
                   size="xs"
                   variant="ghost"
+                  className="cursor-pointer rounded-none font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--lp-fg-muted)] hover:text-[var(--lp-fg)]"
                   onClick={() => {
                     setIsEditing(false);
                     setEditContent(comment.content);
@@ -493,7 +496,7 @@ function CommentItem({
               </div>
             </div>
           ) : (
-            <p className="mt-1.5 whitespace-pre-wrap text-[13px] leading-relaxed text-foreground/75">
+            <p className="mt-1.5 whitespace-pre-wrap text-[13px] leading-relaxed text-[var(--lp-fg-sub)]">
               {comment.content}
             </p>
           )}
@@ -506,8 +509,8 @@ function CommentItem({
                   size="xs"
                   className={
                     liked
-                      ? "gap-1 text-red-500 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/20"
-                      : "gap-1 text-muted-foreground/50 hover:bg-[#0069D3]/5 hover:text-[#0069D3] dark:hover:bg-blue-500/10"
+                      ? "cursor-pointer gap-1 rounded-none text-red-500 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/20"
+                      : "cursor-pointer gap-1 rounded-none text-[var(--lp-fg-muted)] hover:bg-[var(--lp-accent-glow)] hover:text-[var(--lp-accent)]"
                   }
                   onClick={handleToggleLike}
                 >
@@ -521,7 +524,7 @@ function CommentItem({
                     <ForumLikeHeart liked={liked} className="size-3.5" />
                   </motion.span>
                   {likeCount > 0 ? (
-                    <span className="text-xs tabular-nums">{likeCount}</span>
+                    <span className="font-mono text-xs tabular-nums">{likeCount}</span>
                   ) : null}
                   <span className="text-xs">{liked ? t("liked") : t("like")}</span>
                 </Button>
@@ -533,7 +536,7 @@ function CommentItem({
                     <Button
                       variant="ghost"
                       size="xs"
-                      className="gap-1 text-muted-foreground hover:text-foreground"
+                      className="cursor-pointer gap-1 rounded-none text-[var(--lp-fg-muted)] hover:text-[var(--lp-fg)]"
                       onClick={() => setIsEditing(true)}
                     >
                       <Pencil className="size-3.5" />
@@ -546,26 +549,28 @@ function CommentItem({
                         <Button
                           variant="ghost"
                           size="xs"
-                          className="gap-1 text-muted-foreground hover:text-red-500"
+                          className="cursor-pointer gap-1 rounded-none text-[var(--lp-fg-muted)] hover:text-red-500"
                         >
                           <Trash2 className="size-3.5" />
                           {t("delete")}
                         </Button>
                       </AlertDialogTrigger>
-                      <AlertDialogContent>
+                      <AlertDialogContent className="rounded-none border border-[#090a0c]/15 bg-[#ffffff] text-[#090a0c] dark:border-white/12 dark:bg-[#121416] dark:text-[#f0f2f5]">
                         <AlertDialogHeader>
                           <AlertDialogTitle>
                             {t("deleteCommentTitle")}
                           </AlertDialogTitle>
-                          <AlertDialogDescription>
+                          <AlertDialogDescription className="text-[#4b5563] dark:text-[#c7ccd2]">
                             {t("deleteCommentDescription")}
                           </AlertDialogDescription>
                         </AlertDialogHeader>
                         <AlertDialogFooter>
-                          <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
+                          <AlertDialogCancel className="rounded-none border-[#090a0c]/15 font-mono text-xs uppercase tracking-[0.06em] dark:border-white/12">
+                            {t("cancel")}
+                          </AlertDialogCancel>
                           <AlertDialogAction
                             onClick={handleDelete}
-                            className="bg-destructive text-white hover:bg-destructive/90"
+                            className="rounded-none bg-red-600 font-mono text-xs uppercase tracking-[0.06em] text-white hover:bg-red-700"
                           >
                             {t("delete")}
                           </AlertDialogAction>
