@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.10.8)  9 DEC 2026 03:39
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.10.8)  9 DEC 2026 05:14
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1206,19 +1206,19 @@ Package pdftex.def Info: ../Report 3/image/UC_diagram/Client_4.pdf  used on inp
 ut line 57.
 (pdftex.def)             Requested size: 452.96255pt x 322.15678pt.
  [23 <../Report 3/image/UC_diagram/Client_3.pdf>]
-<../Report 3/image/UC_diagram/Client_5.pdf, id=841, 767.9892pt x 826.04607pt>
+<../Report 3/image/UC_diagram/Client_5.pdf, id=841, 813.0375pt x 873.2625pt>
 File: ../Report 3/image/UC_diagram/Client_5.pdf Graphic file (type pdf)
 <use ../Report 3/image/UC_diagram/Client_5.pdf>
 Package pdftex.def Info: ../Report 3/image/UC_diagram/Client_5.pdf  used on inp
 ut line 68.
-(pdftex.def)             Requested size: 452.96907pt x 487.2117pt.
+(pdftex.def)             Requested size: 452.96558pt x 486.51859pt.
  [24 <../Report 3/image/UC_diagram/Client_4.pdf>]
-<../Report 3/image/UC_diagram/Client_6.pdf, id=861, 840.01831pt x 984.5583pt>
+<../Report 3/image/UC_diagram/Client_6.pdf, id=861, 888.1983pt x 1137.28882pt>
 File: ../Report 3/image/UC_diagram/Client_6.pdf Graphic file (type pdf)
 <use ../Report 3/image/UC_diagram/Client_6.pdf>
 Package pdftex.def Info: ../Report 3/image/UC_diagram/Client_6.pdf  used on inp
 ut line 79.
-(pdftex.def)             Requested size: 452.97507pt x 530.91743pt.
+(pdftex.def)             Requested size: 452.9616pt x 579.99228pt.
 
 [25 <../Report 3/image/UC_diagram/Client_5.pdf>]
 <../Report 3/image/UC_diagram/Freelancer_1.pdf, id=880, 681.50606pt x 327.14218
@@ -1229,13 +1229,13 @@ Package pdftex.def Info: ../Report 3/image/UC_diagram/Freelancer_1.pdf  used on
  input line 93.
 (pdftex.def)             Requested size: 452.96706pt x 217.437pt.
  [26 <../Report 3/image/UC_diagram/Client_6.pdf>]
-<../Report 3/image/UC_diagram/Freelancer_2.pdf, id=899, 755.9442pt x 637.42137p
-t>
+<../Report 3/image/UC_diagram/Freelancer_2.pdf, id=899, 801.95605pt x 677.65169
+pt>
 File: ../Report 3/image/UC_diagram/Freelancer_2.pdf Graphic file (type pdf)
 <use ../Report 3/image/UC_diagram/Freelancer_2.pdf>
 Package pdftex.def Info: ../Report 3/image/UC_diagram/Freelancer_2.pdf  used on
  input line 104.
-(pdftex.def)             Requested size: 452.97021pt x 381.95001pt.
+(pdftex.def)             Requested size: 452.9714pt x 382.76018pt.
 <../Report 3/image/UC_diagram/Freelancer_3.pdf, id=900, 741.73106pt x 738.84026
 pt>
 File: ../Report 3/image/UC_diagram/Freelancer_3.pdf Graphic file (type pdf)
@@ -1261,13 +1261,13 @@ Package pdftex.def Info: ../Report 3/image/UC_diagram/Freelancer_5.pdf  used on
  input line 137.
 (pdftex.def)             Requested size: 452.96458pt x 526.5217pt.
  [29 <../Report 3/image/UC_diagram/Freelancer_4.pdf>]
-<../Report 3/image/UC_diagram/Freelancer_6.pdf, id=971, 726.79526pt x 811.11026
+<../Report 3/image/UC_diagram/Freelancer_6.pdf, id=971, 771.84357pt x 956.61388
 pt>
 File: ../Report 3/image/UC_diagram/Freelancer_6.pdf Graphic file (type pdf)
 <use ../Report 3/image/UC_diagram/Freelancer_6.pdf>
 Package pdftex.def Info: ../Report 3/image/UC_diagram/Freelancer_6.pdf  used on
  input line 148.
-(pdftex.def)             Requested size: 452.97057pt x 505.51936pt.
+(pdftex.def)             Requested size: 452.98119pt x 561.41957pt.
  [30 <../Report 3/image/UC_diagram/Freelancer_5.pdf>]
 <../Report 3/image/UC_diagram/Freelancer_7.pdf, id=991, 734.745pt x 840.01831pt
 >
@@ -1291,19 +1291,19 @@ Package pdftex.def Info: ../Report 3/image/UC_diagram/Admin_2.pdf  used on inpu
 t line 184.
 (pdftex.def)             Requested size: 452.97398pt x 465.11882pt.
  [33 <../Report 3/image/UC_diagram/Admin_1.pdf>]
-<../Report 3/image/UC_diagram/Admin_3.pdf, id=1048, 775.93887pt x 803.8833pt>
+<../Report 3/image/UC_diagram/Admin_3.pdf, id=1048, 821.9508pt x 851.09969pt>
 File: ../Report 3/image/UC_diagram/Admin_3.pdf Graphic file (type pdf)
 <use ../Report 3/image/UC_diagram/Admin_3.pdf>
 Package pdftex.def Info: ../Report 3/image/UC_diagram/Admin_3.pdf  used on inpu
 t line 195.
-(pdftex.def)             Requested size: 452.98114pt x 469.29466pt.
+(pdftex.def)             Requested size: 452.96483pt x 469.02834pt.
  [34 <../Report 3/image/UC_diagram/Admin_2.pdf>]
-<../Report 3/image/UC_diagram/Admin_4.pdf, id=1067, 710.655pt x 695.7192pt>
+<../Report 3/image/UC_diagram/Admin_4.pdf, id=1067, 754.73969pt x 843.15pt>
 File: ../Report 3/image/UC_diagram/Admin_4.pdf Graphic file (type pdf)
 <use ../Report 3/image/UC_diagram/Admin_4.pdf>
 Package pdftex.def Info: ../Report 3/image/UC_diagram/Admin_4.pdf  used on inpu
 t line 206.
-(pdftex.def)             Requested size: 452.98506pt x 443.46469pt.
+(pdftex.def)             Requested size: 452.97398pt x 506.03542pt.
  [35 <../Report 3/image/UC_diagram/Admin_3.pdf>]
 <../Report 3/image/UC_diagram/Expert.pdf, id=1086, 846.0408pt x 688.49219pt>
 File: ../Report 3/image/UC_diagram/Expert.pdf Graphic file (type pdf)
@@ -1349,11 +1349,8 @@ Overfull \hbox (2.68752pt too wide) in alignment at lines 427--478
  []
 
 [38] [39] [40] [41] [42] [43] [44] [45] [46] [47] [48] [49] [50] [51] [52]
-[53] [54] [55] [56] [57] [58]
-Overfull \vbox (579.45483pt too high) has occurred while \output is active []
-
-
-[59] [60] [61] [62])) [63] (sections/4.Software_Design_Description.tex
+[53] [54] [55] [56] [57] [58] [59] [60] [61] [62])) [63]
+(sections/4.Software_Design_Description.tex
 <../Report 4/images/architecture/frevia-overall-architecture.pdf, id=1234, 1294
 .8375pt x 504.92638pt>
 File: ../Report 4/images/architecture/frevia-overall-architecture.pdf Graphic f
@@ -1365,8 +1362,7 @@ cture.pdf  used on input line 13.
  [64 <../Report 4/images/architecture/frevia-overall-architecture.pdf>] [65]
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <12> not available
 (Font)              Font shape `T1/cmtt/m/n' tried instead on input line 58.
- [66]
-[67]
+ [66] [67]
 <../Report 4/images/architecture/frevia-package-diagram.pdf, id=1287, 1100.1902
 6pt x 745.82639pt>
 File: ../Report 4/images/architecture/frevia-package-diagram.pdf Graphic file (
@@ -1375,8 +1371,8 @@ type pdf)
 Package pdftex.def Info: ../Report 4/images/architecture/frevia-package-diagram
 .pdf  used on input line 95.
 (pdftex.def)             Requested size: 430.31476pt x 291.71327pt.
- [68 <../Report 4/images/architecture/frevia-package-diagram.pdf>] [69]
-[70] [71] [72]
+ [68 <../Report 4/images/architecture/frevia-package-diagram.pdf>] [69] [70] [7
+1] [72]
 <../Report 4/images/database/erd.pdf, id=1339, 3315.26569pt x 2512.34605pt>
 File: ../Report 4/images/database/erd.pdf Graphic file (type pdf)
 <use ../Report 4/images/database/erd.pdf>
@@ -1877,6 +1873,12 @@ LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <10.95> not available
 Underfull \hbox (badness 6284) in paragraph at lines 33--34
 \T1/ptm/m/n/12 trans-ac-tional roll-backs (\T1/cmtt/m/n/12 prisma.$transaction\
 T1/ptm/m/n/12 ), Stripe Test Mode web-hooks,
+ []
+
+
+Underfull \hbox (badness 2635) in paragraph at lines 34--35
+\T1/ptm/m/n/12 (gran-u-lar UI/API work-flow suites in \T1/cmtt/m/n/12 Report5_T
+est Report.xlsx \T1/ptm/m/n/12 cov-er-ing the
  []
 
 [128]
@@ -2415,10 +2417,6 @@ Underfull \hbox (badness 3780) in paragraph at lines 26--27
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-09-09>
  ***********
-
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
 Package rerunfilecheck Info: File `"Report7_Final Project Report".out' has not 
 changed.
 (rerunfilecheck)             Checksum: BE7076FF834A6147336E1002378BA8E2;12854.
@@ -2426,7 +2424,7 @@ changed.
 Here is how much of TeX's memory you used:
  19670 strings out of 467392
  363499 string characters out of 5415751
- 1114528 words of memory out of 5000000
+ 1111118 words of memory out of 5000000
  48223 multiletter control sequences out of 15000+600000
  742565 words of font info for 205 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
@@ -2444,7 +2442,7 @@ ype1/urw/times/utmb8a.pfb><C:/Program Files/MiKTeX/fonts/type1/urw/times/utmbi8
 a.pfb><C:/Program Files/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/ASUS/
 AppData/Roaming/MiKTeX/fonts/type1/vntex/urwvn/utmr8v.pfb><C:/Program Files/MiK
 TeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on "Report7_Final Project Report.pdf" (172 pages, 14718193 bytes
+Output written on "Report7_Final Project Report.pdf" (172 pages, 14742768 bytes
 ).
 PDF statistics:
  2866 PDF objects out of 2984 (max. 8388607)

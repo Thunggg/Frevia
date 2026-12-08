@@ -405,19 +405,19 @@ UC-43.03 & Change Password &  & Client,\newline Freelancer,\newline Expert & All
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-43.04 & Upload Avatar &  & Client,\newline Freelancer,\newline Expert & Allows users to upload and update avatar images. \\
 \hline
-UC-44.01 & View Best Matches & \multirow{28.5}{2.75cm}{\centering\arraybackslash AI Matching} & Freelancer & Display up to five open jobs best matching the freelancer's profile, skills, portfolio, and CV using a cache-first strategy (24-hour validity window) backed by two-stage semantic retrieval and hybrid reranking (25\% minimum compatibility floor), while excluding closed, expired, deleted, self-posted, applied, or dismissed jobs. \\*
+UC-44.01 & View Best Matches & \multirow{7.5}{2.75cm}{\centering\arraybackslash AI Matching (Part 1)} & Freelancer & Display up to five best-matching open jobs via 24-hour cache-first retrieval and two-stage hybrid reranking (25\% minimum floor), excluding ineligible, applied, or dismissed jobs. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-44.02 & Refresh Best Matches &  & Freelancer & Manually trigger fresh profile synchronization and job recommendation recalculation with a 30-second cooldown, single active task deduplication, detached background completion, seamless in-flight resume, and real-time progress tracking while preserving currently visible matches. \\*
+UC-44.02 & Refresh Best Matches &  & Freelancer & Manually trigger fresh job recommendation recalculation with a 30-second cooldown, single active-task deduplication, background completion, and real-time progress tracking. \\
+\hline
+UC-44.03 & View Recommended Freelancers & \multirow{18.5}{2.75cm}{\centering\arraybackslash AI Matching (Part 2)} & Client & Display up to ten KYC-verified, available freelancer candidates for an open job via cache-first two-stage hybrid reranking (25\% floor), excluding busy, applied, or dismissed candidates. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-44.03 & View Recommended Freelancers &  & Client & Display up to ten identity-verified (KYC), available freelancer candidates for a client's job posting using cache-first delivery, two-stage semantic retrieval, and hybrid reranking (25\% minimum compatibility floor), excluding busy, applied, invited, or dismissed candidates. \\*
+UC-44.04 & Refresh Recommended Freelancers &  & Client & Re-rank recommended freelancers for an open job after edits, enforcing a 30-second per-job cooldown, active-task deduplication, background completion, and progress tracking. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-44.04 & Refresh Recommended Freelancers &  & Client & Re-scan and re-rank recommended freelancers for an open job posting after editing job requirements or budget, enforcing an independent 30-second per-job cooldown, single active task deduplication, detached background completion, seamless resume, real-time progress tracking, and non-destructive error handling. \\*
+UC-44.05 & View AI Match Explanation &  & Client,\newline Freelancer & Generate an on-demand, evidence-grounded explanation with matched/missing skills, actionable advice, and verbatim job/CV quotes using rate-limited, version-cached background tasks. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-44.05 & View AI Match Explanation &  & Client,\newline Freelancer & Generate an on-demand, evidence-grounded AI explanation showing matched and missing skills, role-specific actionable advice, and direct quotes from the job and profile using decoupled background tasks (with seamless resume), per-user rate limiting, versioned caching, personal data masking, and prompt-injection protection. \\*
+UC-44.06 & Track Real-time Matching Progress &  & Client,\newline Freelancer & Monitor live stage-by-stage progress for async AI matching refreshes and CV parsing via SSE (with polling fallback), active-job resume, notifications, cancel, and retry. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-44.06 & Track Real-time Matching Progress &  & Client,\newline Freelancer & Monitor real-time stage-by-stage completion progress for asynchronous AI matching refreshes and CV parsing tasks via live event streaming with periodic heartbeats (and automatic polling fallback), supporting active-job recovery across navigation, cross-page completion notifications, and safe cancellation or retry by the task owner. \\*
-\hhline{|--|~|--|}\noalign{\penalty10000}
-UC-44.07 & Dismiss Match Recommendation &  & Client,\newline Freelancer & Permanently hide an irrelevant job or candidate suggestion from the acting user's AI recommendation feed (with an optional feedback reason), taking effect immediately across cached and live lists without affecting manual search. \\
+UC-44.07 & Dismiss Match Recommendation &  & Client,\newline Freelancer & Permanently hide an irrelevant job or candidate suggestion from the user's AI recommendation feed (with optional reason), taking effect immediately across cached and live lists. \\
 \hline
 UC-45.01 & Connect Stripe Account & \multirow{12.5}{2.75cm}{\centering\arraybackslash Payment Management (Part 1)} & Freelancer & Generate Stripe Express onboarding link for freelancer payout setup \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}

@@ -66,110 +66,117 @@
 \contentsline {figure}{\numberline {66}{\ignorespaces Reject proposal confirmation modal notifying the Freelancer that their bid was not selected}}{93}{figure.caption.510}%
 \contentsline {figure}{\numberline {67}{\ignorespaces Client job proposals pipeline with status filters, freelancer search, sort, and decision buttons}}{94}{figure.caption.516}%
 \contentsline {figure}{\numberline {68}{\ignorespaces Client Proposal Detail drawer showing candidate shortcuts, bid summary, cover letter, and actions}}{95}{figure.caption.523}%
-\contentsline {figure}{\numberline {69}{\ignorespaces Freelancer Best Matches feed displaying AI composite match percentages, Details links, and Refresh}}{96}{figure.caption.530}%
-\contentsline {figure}{\numberline {70}{\ignorespaces Central Administrator Dashboard and operational KPI metrics at \texttt {/admin}}}{98}{figure.caption.539}%
-\contentsline {figure}{\numberline {71}{\ignorespaces Administrator profile identity, standing, and granted privileges at \texttt {/admin/users/1}}}{100}{figure.caption.547}%
-\contentsline {figure}{\numberline {72}{\ignorespaces System and Custom Roles management console at \texttt {/admin/roles} (UC-06.01, UC-06.03--06.05)}}{101}{figure.caption.555}%
-\contentsline {figure}{\numberline {73}{\ignorespaces Role Detail screen displaying role metadata at \texttt {/admin/roles/1} (UC-06.02)}}{102}{figure.caption.561}%
-\contentsline {figure}{\numberline {74}{\ignorespaces Dynamic RBAC role-permission matrix configuration at \texttt {/admin/assign-role} (UC-06.06)}}{103}{figure.caption.564}%
-\contentsline {figure}{\numberline {75}{\ignorespaces System API Permission catalog with method and module filters at \texttt {/admin/permissions} (UC-17.01)}}{104}{figure.caption.574}%
-\contentsline {figure}{\numberline {76}{\ignorespaces Permission Detail view displaying ID, Function Name, Method, Path, and Module (UC-17.02)}}{105}{figure.caption.581}%
-\contentsline {figure}{\numberline {77}{\ignorespaces User directory table and account provisioning interface at \texttt {/admin/users} (UC-30.01, UC-30.03)}}{106}{figure.caption.584}%
-\contentsline {figure}{\numberline {78}{\ignorespaces Edit User modal dialog featuring the Banned account toggle at \texttt {/admin/users}}}{107}{figure.caption.593}%
-\contentsline {figure}{\numberline {79}{\ignorespaces Admin inspection view of Client Profile tab at \texttt {/admin/users/2} (UC-30.02, UC-30.05)}}{108}{figure.caption.602}%
-\contentsline {figure}{\numberline {80}{\ignorespaces Freelancer Profile tab with Edit Profile, Skills, and Portfolio management at \texttt {/admin/users/2} (UC-30.06--30.08)}}{109}{figure.caption.608}%
-\contentsline {figure}{\numberline {81}{\ignorespaces Expert Profile tab and Edit Profile action for Expert accounts (UC-30.09)}}{109}{figure.caption.613}%
-\contentsline {figure}{\numberline {82}{\ignorespaces Skills catalog management console with search and soft delete at \texttt {/admin/skills}}}{110}{figure.caption.617}%
-\contentsline {figure}{\numberline {83}{\ignorespaces Job Categories management console at \texttt {/admin/job-categories}}}{112}{figure.caption.626}%
-\contentsline {figure}{\numberline {84}{\ignorespaces Forum Discussion Categories management console at \texttt {/admin/categories}}}{113}{figure.caption.635}%
-\contentsline {figure}{\numberline {85}{\ignorespaces Advertisement Banners management console at \texttt {/admin/banners} (UC-39.01, UC-39.02, UC-39.04, UC-39.05)}}{114}{figure.caption.644}%
-\contentsline {figure}{\numberline {86}{\ignorespaces Create New Banner dialog configuring title, position, image upload, target link, and schedule (UC-39.03)}}{115}{figure.caption.651}%
-\contentsline {figure}{\numberline {87}{\ignorespaces Review form: rating, breakdown, comment and submit action.}}{116}{figure.caption.656}%
-\contentsline {figure}{\numberline {88}{\ignorespaces Review response editor and Save response action.}}{117}{figure.caption.665}%
-\contentsline {figure}{\numberline {89}{\ignorespaces Banner list, filters and Create Banner action (left); create Banner dialog and form fields.}}{118}{figure.caption.673}%
-\contentsline {figure}{\numberline {90}{\ignorespaces Identity verification queue with search and status tabs.}}{119}{figure.caption.682}%
-\contentsline {figure}{\numberline {91}{\ignorespaces Profile review queue and Review actions (left); published and Submitted field comparison.}}{120}{figure.caption.690}%
-\contentsline {figure}{\numberline {92}{\ignorespaces Forum home (Talks) displaying discussion tabs, category panel, and post feed}}{121}{figure.caption.699}%
-\contentsline {figure}{\numberline {93}{\ignorespaces Forum category detail page with search and post creation}}{122}{figure.caption.707}%
-\contentsline {figure}{\numberline {94}{\ignorespaces Paginated list of approved forum posts}}{123}{figure.caption.714}%
-\contentsline {figure}{\numberline {95}{\ignorespaces Forum post detail view with engagement bar and related posts}}{124}{figure.caption.721}%
-\contentsline {figure}{\numberline {96}{\ignorespaces Create Post dialog with rich-text editor}}{125}{figure.caption.729}%
-\contentsline {figure}{\numberline {97}{\ignorespaces Update Post modal for editing title or body}}{126}{figure.caption.736}%
-\contentsline {figure}{\numberline {98}{\ignorespaces Soft-delete confirmation dialog for forum post}}{127}{figure.caption.743}%
-\contentsline {figure}{\numberline {99}{\ignorespaces Liking a forum post}}{128}{figure.caption.749}%
-\contentsline {figure}{\numberline {100}{\ignorespaces Removing a like from a forum post}}{129}{figure.caption.755}%
-\contentsline {figure}{\numberline {101}{\ignorespaces Modal showing users who liked the post}}{130}{figure.caption.761}%
-\contentsline {figure}{\numberline {102}{\ignorespaces Viewing post comments thread}}{131}{figure.caption.767}%
-\contentsline {figure}{\numberline {103}{\ignorespaces Adding a new comment to a forum post}}{132}{figure.caption.773}%
-\contentsline {figure}{\numberline {104}{\ignorespaces Editing an existing comment}}{133}{figure.caption.779}%
-\contentsline {figure}{\numberline {105}{\ignorespaces Soft-deleting a comment}}{134}{figure.caption.785}%
-\contentsline {figure}{\numberline {106}{\ignorespaces Liking a comment}}{135}{figure.caption.791}%
-\contentsline {figure}{\numberline {107}{\ignorespaces Unliking a comment}}{136}{figure.caption.796}%
-\contentsline {figure}{\numberline {108}{\ignorespaces Reporting inappropriate forum content}}{137}{figure.caption.801}%
-\contentsline {figure}{\numberline {109}{\ignorespaces Conversation list with last message preview and unread count}}{138}{figure.caption.808}%
-\contentsline {figure}{\numberline {110}{\ignorespaces Starting or resuming a direct conversation}}{139}{figure.caption.815}%
-\contentsline {figure}{\numberline {111}{\ignorespaces Full chronological message thread view}}{140}{figure.caption.822}%
-\contentsline {figure}{\numberline {112}{\ignorespaces Sending a real-time text message via Socket.IO}}{141}{figure.caption.829}%
-\contentsline {figure}{\numberline {113}{\ignorespaces Marking incoming messages as read}}{142}{figure.caption.836}%
-\contentsline {figure}{\numberline {114}{\ignorespaces Recalling a sent message}}{143}{figure.caption.842}%
-\contentsline {figure}{\numberline {115}{\ignorespaces Pinning or unpinning a conversation to top}}{144}{figure.caption.848}%
-\contentsline {figure}{\numberline {116}{\ignorespaces Real-time Messaging and File Attachment Sharing (/messages)}}{145}{figure.caption.854}%
-\contentsline {figure}{\numberline {117}{\ignorespaces Admin Content Moderation Queue}}{146}{figure.caption.863}%
-\contentsline {figure}{\numberline {118}{\ignorespaces Inspecting flagged moderation item details}}{147}{figure.caption.870}%
-\contentsline {figure}{\numberline {119}{\ignorespaces Approving or rejecting a moderation item}}{148}{figure.caption.877}%
-\contentsline {figure}{\numberline {120}{\ignorespaces Updated Admin ID Verification Request queue with ID Number, green AI Check scores ($\ge 30\%$), and approval status}}{149}{figure.caption.883}%
-\contentsline {figure}{\numberline {121}{\ignorespaces Admin Two-Column Inspection Modal: Document Photos, Extracted OCR/QR Info, and all-green AI Verification Scorecard}}{150}{figure.caption.890}%
-\contentsline {figure}{\numberline {122}{\ignorespaces Side-by-Side Face Comparison modal cropping only the CCCD portrait corner beside the live frontal selfie}}{151}{figure.caption.891}%
-\contentsline {figure}{\numberline {123}{\ignorespaces Approving an eKYC identity verification request with AI Scorecard and Review Notes}}{152}{figure.caption.899}%
-\contentsline {figure}{\numberline {124}{\ignorespaces Rejecting an eKYC verification request with quick rejection reasons and notes}}{153}{figure.caption.906}%
-\contentsline {figure}{\numberline {125}{\ignorespaces Admin Forum Trash list of soft-deleted and rejected items}}{154}{figure.caption.913}%
-\contentsline {figure}{\numberline {126}{\ignorespaces Inspecting deleted or rejected forum item details}}{155}{figure.caption.920}%
-\contentsline {figure}{\numberline {127}{\ignorespaces Restoring a deleted or rejected forum item}}{156}{figure.caption.926}%
-\contentsline {figure}{\numberline {128}{\ignorespaces AI Content Moderation scoring during forum post creation (Vietnamese--English hybrid pipeline)}}{157}{figure.caption.933}%
-\contentsline {figure}{\numberline {129}{\ignorespaces Locked Banking-Style Oval Liveness Face Scanner Modal with 3-Second Hold Countdown and 4-Step Progress Timeline}}{158}{figure.caption.941}%
-\contentsline {figure}{\numberline {130}{\ignorespaces Create Contract \& Hire Freelancer drawer with milestone builder}}{160}{figure.caption.950}%
-\contentsline {figure}{\numberline {131}{\ignorespaces Edit Contract Agreement drawer for modifying end date and terms}}{162}{figure.caption.958}%
-\contentsline {figure}{\numberline {132}{\ignorespaces My Contracts directory with status tabs, search, and document cards}}{163}{figure.caption.966}%
-\contentsline {figure}{\numberline {133}{\ignorespaces Contract detail workspace displaying legal agreement, signatures, actions, and shared files}}{164}{figure.caption.974}%
-\contentsline {figure}{\numberline {134}{\ignorespaces Sign Contract Agreement confirmation modal}}{165}{figure.caption.982}%
-\contentsline {figure}{\numberline {135}{\ignorespaces Downloading the generated signed Contract PDF agreement}}{166}{figure.caption.988}%
-\contentsline {figure}{\numberline {136}{\ignorespaces Cancel Contract confirmation dialog}}{167}{figure.caption.994}%
-\contentsline {figure}{\numberline {137}{\ignorespaces Complete Contract confirmation dialog for finalizing an active engagement}}{168}{figure.caption.1000}%
-\contentsline {figure}{\numberline {138}{\ignorespaces Shared Files panel listing contract documents and download triggers}}{169}{figure.caption.1006}%
-\contentsline {figure}{\numberline {139}{\ignorespaces Uploading a shared file attachment via the contract workspace}}{170}{figure.caption.1012}%
-\contentsline {figure}{\numberline {140}{\ignorespaces Delete Shared File confirmation dialog}}{171}{figure.caption.1019}%
-\contentsline {figure}{\numberline {141}{\ignorespaces Decline Contract Offer dialog explaining automatic Stripe hold release}}{172}{figure.caption.1025}%
-\contentsline {figure}{\numberline {142}{\ignorespaces Contract Milestones list with status filter tabs, search, and escrow actions}}{173}{figure.caption.1033}%
-\contentsline {figure}{\numberline {143}{\ignorespaces Milestone detail workspace displaying tabs, latest delivery, and 95\% net financials}}{175}{figure.caption.1041}%
-\contentsline {figure}{\numberline {144}{\ignorespaces Add New Milestone slide-over drawer with unallocated budget check}}{176}{figure.caption.1048}%
-\contentsline {figure}{\numberline {145}{\ignorespaces Edit Milestone drawer for updating scope, amount, and deadline}}{177}{figure.caption.1055}%
-\contentsline {figure}{\numberline {146}{\ignorespaces Delete Milestone confirmation modal showing budget reallocation}}{178}{figure.caption.1062}%
-\contentsline {figure}{\numberline {147}{\ignorespaces Freelancer advancing a funded milestone to In Progress via Start Work}}{179}{figure.caption.1068}%
-\contentsline {figure}{\numberline {148}{\ignorespaces Milestone Shared Files tab with upload action and download links}}{180}{figure.caption.1074}%
-\contentsline {figure}{\numberline {149}{\ignorespaces Uploading a milestone-specific brief or asset file from disk}}{181}{figure.caption.1081}%
-\contentsline {figure}{\numberline {150}{\ignorespaces Delete Milestone File confirmation prompt}}{182}{figure.caption.1088}%
-\contentsline {figure}{\numberline {151}{\ignorespaces Submit Milestone Deliverables drawer with notes, demo links, and file upload}}{183}{figure.caption.1094}%
-\contentsline {figure}{\numberline {152}{\ignorespaces Deliverables \& Submissions History tab displaying delivery cards and status}}{184}{figure.caption.1102}%
-\contentsline {figure}{\numberline {153}{\ignorespaces Review Work Submission drawer detailing notes, verification links, and fee split}}{185}{figure.caption.1108}%
-\contentsline {figure}{\numberline {154}{\ignorespaces Requesting deliverable revisions with structured feedback and target due date}}{186}{figure.caption.1115}%
-\contentsline {figure}{\numberline {155}{\ignorespaces Approve \& Release deliverable confirmation inside Review Work Submission}}{187}{figure.caption.1123}%
-\contentsline {figure}{\numberline {156}{\ignorespaces Resolution Center drawer for proposing escrow split and uploading evidence}}{188}{figure.caption.1131}%
-\contentsline {figure}{\numberline {157}{\ignorespaces Disputes \& Arbitration queue displaying filter tabs, split outcomes, and details trigger}}{190}{figure.caption.1139}%
-\contentsline {figure}{\numberline {158}{\ignorespaces Resolution detail drawer showing 4-stage timeline, attached evidence, and final ruling}}{191}{figure.caption.1146}%
-\contentsline {figure}{\numberline {159}{\ignorespaces Contextual dispute lock banner on milestone workspace synced via \texttt {GET /api/disputes/milestone/:milestoneId}}}{192}{figure.caption.1153}%
-\contentsline {figure}{\numberline {160}{\ignorespaces Respondent reviewing the claim and submitting an acceptance or reasoned decline}}{193}{figure.caption.1159}%
-\contentsline {figure}{\numberline {161}{\ignorespaces Initiator withdrawing an active dispute via Withdraw Request}}{194}{figure.caption.1166}%
-\contentsline {figure}{\numberline {162}{\ignorespaces Escalating an expired or declined Step 1 dispute to a Frevia Expert arbitrator}}{195}{figure.caption.1172}%
-\contentsline {figure}{\numberline {163}{\ignorespaces Expert Arbitration Console listing escalated and resolved dispute dossiers}}{196}{figure.caption.1178}%
-\contentsline {figure}{\numberline {164}{\ignorespaces Comprehensive Expert case file showing evidence, deliverables, and chat audit log}}{197}{figure.caption.1185}%
-\contentsline {figure}{\numberline {165}{\ignorespaces Expert setting exact escrow split percentages and issuing a final binding decision}}{198}{figure.caption.1192}%
-\contentsline {figure}{\numberline {166}{\ignorespaces Freelancer Billing \& Payments dashboard with Stripe Express onboarding card}}{199}{figure.caption.1201}%
-\contentsline {figure}{\numberline {167}{\ignorespaces Verifying live Stripe Express readiness and payout capability status}}{201}{figure.caption.1208}%
-\contentsline {figure}{\numberline {168}{\ignorespaces Saved Payment Methods wallet dialog displaying tokenized Stripe cards}}{202}{figure.caption.1215}%
-\contentsline {figure}{\numberline {169}{\ignorespaces Promoting a saved Stripe card as the default funding method}}{203}{figure.caption.1221}%
-\contentsline {figure}{\numberline {170}{\ignorespaces Remove Payment Method confirmation dialog showing masked last 4 digits}}{204}{figure.caption.1227}%
-\contentsline {figure}{\numberline {171}{\ignorespaces Authorize Contract Escrow Hold drawer calculating selected milestones plus 3\% client fee}}{205}{figure.caption.1233}%
-\contentsline {figure}{\numberline {172}{\ignorespaces Hosted Stripe Checkout page for milestone escrow deposit}}{206}{figure.caption.1240}%
-\contentsline {figure}{\numberline {173}{\ignorespaces Fund Milestone Escrow drawer with 1-Click Saved Card deposit and fallback Stripe Checkout option}}{207}{figure.caption.1247}%
-\contentsline {figure}{\numberline {174}{\ignorespaces Releasing 95\% milestone escrow funds to Freelancer via Stripe Connect}}{209}{figure.caption.1254}%
-\contentsline {figure}{\numberline {175}{\ignorespaces Billing \& Payments ledger with saved card preview, escrow spend metrics, and filters}}{210}{figure.caption.1261}%
+\contentsline {figure}{\numberline {69}{\ignorespaces Freelancer Best Matches feed displaying Top 5 AI-ranked open jobs, cache freshness, match percentage, and dismissal controls}}{96}{figure.caption.530}%
+\contentsline {figure}{\numberline {70}{\ignorespaces Real-time SSE refresh progress bar on Best Matches keeping cached recommendations visible during re-scoring}}{97}{figure.caption.538}%
+\contentsline {figure}{\numberline {71}{\ignorespaces Client AI Recommended Candidates panel displaying Top 10 eKYC-verified available freelancers, sub-scores, and Refresh control}}{98}{figure.caption.545}%
+\contentsline {figure}{\numberline {72}{\ignorespaces Profile Match Details dialog displaying Layer 1 deterministic breakdown, matched skills, actionable tip, and Layer 2 evidence claims}}{99}{figure.caption.553}%
+\contentsline {figure}{\numberline {73}{\ignorespaces Hide job recommendation confirmation modal preventing accidental permanent dismissal from the AI feed}}{100}{figure.caption.561}%
+\contentsline {figure}{\numberline {74}{\ignorespaces Admin AI Matching Operations console with per-feature kill switches, optional audit reason input, and immediate Disable/Enable toggles}}{101}{figure.caption.568}%
+\contentsline {figure}{\numberline {75}{\ignorespaces Freelancer Resume / CV panel displaying AI Draft Ready badge, Review AI CV Draft action, asynchronous re-analysis, and PDF file controls}}{102}{figure.caption.576}%
+\contentsline {figure}{\numberline {76}{\ignorespaces AI CV Analysis Results modal showing extraction statistics, editable Candidate Summary, skill selection with proficiency dropdowns, and verbatim CV evidence}}{103}{figure.caption.582}%
+\contentsline {figure}{\numberline {77}{\ignorespaces Central Administrator Dashboard and operational KPI metrics at \texttt {/admin}}}{104}{figure.caption.591}%
+\contentsline {figure}{\numberline {78}{\ignorespaces Administrator profile identity, standing, and granted privileges at \texttt {/admin/users/1}}}{106}{figure.caption.599}%
+\contentsline {figure}{\numberline {79}{\ignorespaces System and Custom Roles management console at \texttt {/admin/roles} (UC-06.01, UC-06.03--06.05)}}{107}{figure.caption.607}%
+\contentsline {figure}{\numberline {80}{\ignorespaces Role Detail screen displaying role metadata at \texttt {/admin/roles/1} (UC-06.02)}}{108}{figure.caption.613}%
+\contentsline {figure}{\numberline {81}{\ignorespaces Dynamic RBAC role-permission matrix configuration at \texttt {/admin/assign-role} (UC-06.06)}}{109}{figure.caption.616}%
+\contentsline {figure}{\numberline {82}{\ignorespaces System API Permission catalog with method and module filters at \texttt {/admin/permissions} (UC-17.01)}}{110}{figure.caption.626}%
+\contentsline {figure}{\numberline {83}{\ignorespaces Permission Detail view displaying ID, Function Name, Method, Path, and Module (UC-17.02)}}{111}{figure.caption.633}%
+\contentsline {figure}{\numberline {84}{\ignorespaces User directory table and account provisioning interface at \texttt {/admin/users} (UC-30.01, UC-30.03)}}{112}{figure.caption.636}%
+\contentsline {figure}{\numberline {85}{\ignorespaces Edit User modal dialog featuring the Banned account toggle at \texttt {/admin/users}}}{113}{figure.caption.645}%
+\contentsline {figure}{\numberline {86}{\ignorespaces Admin inspection view of Client Profile tab at \texttt {/admin/users/2} (UC-30.02, UC-30.05)}}{114}{figure.caption.654}%
+\contentsline {figure}{\numberline {87}{\ignorespaces Freelancer Profile tab with Edit Profile, Skills, and Portfolio management at \texttt {/admin/users/2} (UC-30.06--30.08)}}{115}{figure.caption.660}%
+\contentsline {figure}{\numberline {88}{\ignorespaces Expert Profile tab and Edit Profile action for Expert accounts (UC-30.09)}}{115}{figure.caption.665}%
+\contentsline {figure}{\numberline {89}{\ignorespaces Skills catalog management console with search and soft delete at \texttt {/admin/skills}}}{116}{figure.caption.669}%
+\contentsline {figure}{\numberline {90}{\ignorespaces Job Categories management console at \texttt {/admin/job-categories}}}{118}{figure.caption.678}%
+\contentsline {figure}{\numberline {91}{\ignorespaces Forum Discussion Categories management console at \texttt {/admin/categories}}}{119}{figure.caption.687}%
+\contentsline {figure}{\numberline {92}{\ignorespaces Advertisement Banners management console at \texttt {/admin/banners} (UC-39.01, UC-39.02, UC-39.04, UC-39.05)}}{120}{figure.caption.696}%
+\contentsline {figure}{\numberline {93}{\ignorespaces Create New Banner dialog configuring title, position, image upload, target link, and schedule (UC-39.03)}}{121}{figure.caption.703}%
+\contentsline {figure}{\numberline {94}{\ignorespaces Review form: rating, breakdown, comment and submit action.}}{122}{figure.caption.708}%
+\contentsline {figure}{\numberline {95}{\ignorespaces Review response editor and Save response action.}}{123}{figure.caption.717}%
+\contentsline {figure}{\numberline {96}{\ignorespaces Banner list, filters and Create Banner action (left); create Banner dialog and form fields.}}{124}{figure.caption.725}%
+\contentsline {figure}{\numberline {97}{\ignorespaces Identity verification queue with search and status tabs.}}{125}{figure.caption.734}%
+\contentsline {figure}{\numberline {98}{\ignorespaces Profile review queue and Review actions (left); published and Submitted field comparison.}}{126}{figure.caption.742}%
+\contentsline {figure}{\numberline {99}{\ignorespaces Forum home (Talks) displaying discussion tabs, category panel, and post feed}}{127}{figure.caption.751}%
+\contentsline {figure}{\numberline {100}{\ignorespaces Forum category detail page with search and post creation}}{128}{figure.caption.759}%
+\contentsline {figure}{\numberline {101}{\ignorespaces Paginated list of approved forum posts}}{129}{figure.caption.766}%
+\contentsline {figure}{\numberline {102}{\ignorespaces Forum post detail view with engagement bar and related posts}}{130}{figure.caption.773}%
+\contentsline {figure}{\numberline {103}{\ignorespaces Create Post dialog with rich-text editor}}{131}{figure.caption.781}%
+\contentsline {figure}{\numberline {104}{\ignorespaces Update Post modal for editing title or body}}{132}{figure.caption.788}%
+\contentsline {figure}{\numberline {105}{\ignorespaces Soft-delete confirmation dialog for forum post}}{133}{figure.caption.795}%
+\contentsline {figure}{\numberline {106}{\ignorespaces Liking a forum post}}{134}{figure.caption.801}%
+\contentsline {figure}{\numberline {107}{\ignorespaces Removing a like from a forum post}}{135}{figure.caption.807}%
+\contentsline {figure}{\numberline {108}{\ignorespaces Modal showing users who liked the post}}{136}{figure.caption.813}%
+\contentsline {figure}{\numberline {109}{\ignorespaces Viewing post comments thread}}{137}{figure.caption.819}%
+\contentsline {figure}{\numberline {110}{\ignorespaces Adding a new comment to a forum post}}{138}{figure.caption.825}%
+\contentsline {figure}{\numberline {111}{\ignorespaces Editing an existing comment}}{139}{figure.caption.831}%
+\contentsline {figure}{\numberline {112}{\ignorespaces Soft-deleting a comment}}{140}{figure.caption.837}%
+\contentsline {figure}{\numberline {113}{\ignorespaces Liking a comment}}{141}{figure.caption.843}%
+\contentsline {figure}{\numberline {114}{\ignorespaces Unliking a comment}}{142}{figure.caption.848}%
+\contentsline {figure}{\numberline {115}{\ignorespaces Reporting inappropriate forum content}}{143}{figure.caption.853}%
+\contentsline {figure}{\numberline {116}{\ignorespaces Conversation list with last message preview and unread count}}{144}{figure.caption.860}%
+\contentsline {figure}{\numberline {117}{\ignorespaces Starting or resuming a direct conversation}}{145}{figure.caption.867}%
+\contentsline {figure}{\numberline {118}{\ignorespaces Full chronological message thread view}}{146}{figure.caption.874}%
+\contentsline {figure}{\numberline {119}{\ignorespaces Sending a real-time text message via Socket.IO}}{147}{figure.caption.881}%
+\contentsline {figure}{\numberline {120}{\ignorespaces Marking incoming messages as read}}{148}{figure.caption.888}%
+\contentsline {figure}{\numberline {121}{\ignorespaces Recalling a sent message}}{149}{figure.caption.894}%
+\contentsline {figure}{\numberline {122}{\ignorespaces Pinning or unpinning a conversation to top}}{150}{figure.caption.900}%
+\contentsline {figure}{\numberline {123}{\ignorespaces Real-time Messaging and File Attachment Sharing (/messages)}}{151}{figure.caption.906}%
+\contentsline {figure}{\numberline {124}{\ignorespaces Admin Content Moderation Queue}}{152}{figure.caption.915}%
+\contentsline {figure}{\numberline {125}{\ignorespaces Inspecting flagged moderation item details}}{153}{figure.caption.922}%
+\contentsline {figure}{\numberline {126}{\ignorespaces Approving or rejecting a moderation item}}{154}{figure.caption.929}%
+\contentsline {figure}{\numberline {127}{\ignorespaces Updated Admin ID Verification Request queue with ID Number, green AI Check scores ($\ge 30\%$), and approval status}}{155}{figure.caption.935}%
+\contentsline {figure}{\numberline {128}{\ignorespaces Admin Two-Column Inspection Modal: Document Photos, Extracted OCR/QR Info, and all-green AI Verification Scorecard}}{156}{figure.caption.942}%
+\contentsline {figure}{\numberline {129}{\ignorespaces Side-by-Side Face Comparison modal cropping only the CCCD portrait corner beside the live frontal selfie}}{157}{figure.caption.943}%
+\contentsline {figure}{\numberline {130}{\ignorespaces Approving an eKYC identity verification request with AI Scorecard and Review Notes}}{158}{figure.caption.951}%
+\contentsline {figure}{\numberline {131}{\ignorespaces Rejecting an eKYC verification request with quick rejection reasons and notes}}{159}{figure.caption.958}%
+\contentsline {figure}{\numberline {132}{\ignorespaces Admin Forum Trash list of soft-deleted and rejected items}}{160}{figure.caption.965}%
+\contentsline {figure}{\numberline {133}{\ignorespaces Inspecting deleted or rejected forum item details}}{161}{figure.caption.972}%
+\contentsline {figure}{\numberline {134}{\ignorespaces Restoring a deleted or rejected forum item}}{162}{figure.caption.978}%
+\contentsline {figure}{\numberline {135}{\ignorespaces AI Content Moderation scoring during forum post creation (Vietnamese--English hybrid pipeline)}}{163}{figure.caption.985}%
+\contentsline {figure}{\numberline {136}{\ignorespaces Locked Banking-Style Oval Liveness Face Scanner Modal with 3-Second Hold Countdown and 4-Step Progress Timeline}}{164}{figure.caption.993}%
+\contentsline {figure}{\numberline {137}{\ignorespaces Create Contract \& Hire Freelancer drawer with milestone builder}}{166}{figure.caption.1002}%
+\contentsline {figure}{\numberline {138}{\ignorespaces Edit Contract Agreement drawer for modifying end date and terms}}{168}{figure.caption.1010}%
+\contentsline {figure}{\numberline {139}{\ignorespaces My Contracts directory with status tabs, search, and document cards}}{169}{figure.caption.1018}%
+\contentsline {figure}{\numberline {140}{\ignorespaces Contract detail workspace displaying legal agreement, signatures, actions, and shared files}}{170}{figure.caption.1026}%
+\contentsline {figure}{\numberline {141}{\ignorespaces Sign Contract Agreement confirmation modal}}{171}{figure.caption.1034}%
+\contentsline {figure}{\numberline {142}{\ignorespaces Downloading the generated signed Contract PDF agreement}}{172}{figure.caption.1040}%
+\contentsline {figure}{\numberline {143}{\ignorespaces Cancel Contract confirmation dialog}}{173}{figure.caption.1046}%
+\contentsline {figure}{\numberline {144}{\ignorespaces Complete Contract confirmation dialog for finalizing an active engagement}}{174}{figure.caption.1052}%
+\contentsline {figure}{\numberline {145}{\ignorespaces Shared Files panel listing contract documents and download triggers}}{175}{figure.caption.1058}%
+\contentsline {figure}{\numberline {146}{\ignorespaces Uploading a shared file attachment via the contract workspace}}{176}{figure.caption.1064}%
+\contentsline {figure}{\numberline {147}{\ignorespaces Delete Shared File confirmation dialog}}{177}{figure.caption.1071}%
+\contentsline {figure}{\numberline {148}{\ignorespaces Decline Contract Offer dialog explaining automatic Stripe hold release}}{178}{figure.caption.1077}%
+\contentsline {figure}{\numberline {149}{\ignorespaces Contract Milestones list with status filter tabs, search, and escrow actions}}{179}{figure.caption.1085}%
+\contentsline {figure}{\numberline {150}{\ignorespaces Milestone detail workspace displaying tabs, latest delivery, and 95\% net financials}}{181}{figure.caption.1093}%
+\contentsline {figure}{\numberline {151}{\ignorespaces Add New Milestone slide-over drawer with unallocated budget check}}{182}{figure.caption.1100}%
+\contentsline {figure}{\numberline {152}{\ignorespaces Edit Milestone drawer for updating scope, amount, and deadline}}{183}{figure.caption.1107}%
+\contentsline {figure}{\numberline {153}{\ignorespaces Delete Milestone confirmation modal showing budget reallocation}}{184}{figure.caption.1114}%
+\contentsline {figure}{\numberline {154}{\ignorespaces Freelancer advancing a funded milestone to In Progress via Start Work}}{185}{figure.caption.1120}%
+\contentsline {figure}{\numberline {155}{\ignorespaces Milestone Shared Files tab with upload action and download links}}{186}{figure.caption.1126}%
+\contentsline {figure}{\numberline {156}{\ignorespaces Uploading a milestone-specific brief or asset file from disk}}{187}{figure.caption.1133}%
+\contentsline {figure}{\numberline {157}{\ignorespaces Delete Milestone File confirmation prompt}}{188}{figure.caption.1140}%
+\contentsline {figure}{\numberline {158}{\ignorespaces Submit Milestone Deliverables drawer with notes, demo links, and file upload}}{189}{figure.caption.1146}%
+\contentsline {figure}{\numberline {159}{\ignorespaces Deliverables \& Submissions History tab displaying delivery cards and status}}{190}{figure.caption.1154}%
+\contentsline {figure}{\numberline {160}{\ignorespaces Review Work Submission drawer detailing notes, verification links, and fee split}}{191}{figure.caption.1160}%
+\contentsline {figure}{\numberline {161}{\ignorespaces Requesting deliverable revisions with structured feedback and target due date}}{192}{figure.caption.1167}%
+\contentsline {figure}{\numberline {162}{\ignorespaces Approve \& Release deliverable confirmation inside Review Work Submission}}{193}{figure.caption.1175}%
+\contentsline {figure}{\numberline {163}{\ignorespaces Resolution Center drawer for proposing escrow split and uploading evidence}}{194}{figure.caption.1183}%
+\contentsline {figure}{\numberline {164}{\ignorespaces Disputes \& Arbitration queue displaying filter tabs, split outcomes, and details trigger}}{196}{figure.caption.1191}%
+\contentsline {figure}{\numberline {165}{\ignorespaces Resolution detail drawer showing 4-stage timeline, attached evidence, and final ruling}}{197}{figure.caption.1198}%
+\contentsline {figure}{\numberline {166}{\ignorespaces Contextual dispute lock banner on milestone workspace synced via \texttt {GET /api/disputes/milestone/:milestoneId}}}{198}{figure.caption.1205}%
+\contentsline {figure}{\numberline {167}{\ignorespaces Respondent reviewing the claim and submitting an acceptance or reasoned decline}}{199}{figure.caption.1211}%
+\contentsline {figure}{\numberline {168}{\ignorespaces Initiator withdrawing an active dispute via Withdraw Request}}{200}{figure.caption.1218}%
+\contentsline {figure}{\numberline {169}{\ignorespaces Escalating an expired or declined Step 1 dispute to a Frevia Expert arbitrator}}{201}{figure.caption.1224}%
+\contentsline {figure}{\numberline {170}{\ignorespaces Expert Arbitration Console listing escalated and resolved dispute dossiers}}{202}{figure.caption.1230}%
+\contentsline {figure}{\numberline {171}{\ignorespaces Comprehensive Expert case file showing evidence, deliverables, and chat audit log}}{203}{figure.caption.1237}%
+\contentsline {figure}{\numberline {172}{\ignorespaces Expert setting exact escrow split percentages and issuing a final binding decision}}{204}{figure.caption.1244}%
+\contentsline {figure}{\numberline {173}{\ignorespaces Freelancer Billing \& Payments dashboard with Stripe Express onboarding card}}{205}{figure.caption.1253}%
+\contentsline {figure}{\numberline {174}{\ignorespaces Verifying live Stripe Express readiness and payout capability status}}{207}{figure.caption.1260}%
+\contentsline {figure}{\numberline {175}{\ignorespaces Saved Payment Methods wallet dialog displaying tokenized Stripe cards}}{208}{figure.caption.1267}%
+\contentsline {figure}{\numberline {176}{\ignorespaces Promoting a saved Stripe card as the default funding method}}{209}{figure.caption.1273}%
+\contentsline {figure}{\numberline {177}{\ignorespaces Remove Payment Method confirmation dialog showing masked last 4 digits}}{210}{figure.caption.1279}%
+\contentsline {figure}{\numberline {178}{\ignorespaces Authorize Contract Escrow Hold drawer calculating selected milestones plus 3\% client fee}}{211}{figure.caption.1285}%
+\contentsline {figure}{\numberline {179}{\ignorespaces Hosted Stripe Checkout page for milestone escrow deposit}}{212}{figure.caption.1292}%
+\contentsline {figure}{\numberline {180}{\ignorespaces Fund Milestone Escrow drawer with 1-Click Saved Card deposit and fallback Stripe Checkout option}}{213}{figure.caption.1299}%
+\contentsline {figure}{\numberline {181}{\ignorespaces Releasing 95\% milestone escrow funds to Freelancer via Stripe Connect}}{215}{figure.caption.1306}%
+\contentsline {figure}{\numberline {182}{\ignorespaces Billing \& Payments ledger with saved card preview, escrow spend metrics, and filters}}{216}{figure.caption.1313}%

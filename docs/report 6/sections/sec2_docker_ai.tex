@@ -18,7 +18,7 @@ When operating the complete system on a local host or cloud virtual machine, the
 \rowcolor{hdrfill}\hd{Service Name} & \hd{Container Name} & \hd{Port} & \hd{Endpoint URL \& Functional Role} \\ \hline
 \textbf{Frontend Web} & \texttt{frevia-frontend} & \texttt{3003} & \url{http://localhost:3003} -- Next.js 16 Client Portal and Admin Management Console. \\ \hline
 \textbf{Backend API} & \texttt{frevia-backend} & \texttt{3002} & \url{http://localhost:3002} -- NestJS 11 RESTful API (\texttt{/api}) and Socket.IO WebSocket gateway. \\ \hline
-\textbf{CV Matching AI} & \texttt{frevia-cv-matching} & \texttt{8000} & \url{http://localhost:8000} -- FastAPI service for CV extraction, ChromaDB indexing, and matching. \\ \hline
+\textbf{CV Matching AI} & \texttt{frevia-cv-matching} & \texttt{8000} & \url{http://localhost:8000} -- FastAPI service for CV extraction, PostgreSQL \texttt{pgvector} indexing, and hybrid matching. \\ \hline
 \textbf{ID Verification AI} & \texttt{frevia-\allowbreak{}id-\allowbreak{}verification} & \texttt{8001} & \url{http://localhost:8001} -- FastAPI eKYC service (RapidOCR, UltraFace/ArcFace ONNX, MediaPipe). \\ \hline
 \textbf{Ollama LLM} & \texttt{frevia-ollama} & \texttt{11434} & \url{http://localhost:11434} -- Local LLM runtime serving \texttt{qwen3:4b} for \texttt{cv-matching}. \\ \hline
 \textbf{\revtext{AI Moderation (Optional)}} & \revtext{Configurable internal/host service} & \texttt{8002} & \url{http://host.docker.internal:8002/api/v1} -- \revtext{Configurable content moderation service} (\texttt{AI\_MODERATION\_URL}); auto-approves fallback when unreachable. \\ \hline
