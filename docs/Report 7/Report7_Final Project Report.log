@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  9 DEC 2026 01:18
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  9 DEC 2026 02:47
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1139,32 +1139,7 @@ o.png>]) (table_of_contents.tex (Report7_Final Project Report.toc [1])
 \openout6 = `"Report7_Final Project Report.lot"'.
 
  [7]) (acknowledgement.tex [8])
-(definition_and_acronyms.tex
-Overfull \hbox (1.33258pt too wide) in alignment at lines 13--18
- [] [] 
- []
-
-
-Overfull \hbox (1.33258pt too wide) in alignment at lines 18--24
- [] [] 
- []
-
-
-Overfull \hbox (1.33258pt too wide) in alignment at lines 24--26
- [] [] 
- []
-
-
-Overfull \hbox (1.33258pt too wide) in alignment at lines 26--27
- [] [] 
- []
-
-
-Overfull \hbox (1.33258pt too wide) in alignment at lines 27--46
- [] [] 
- []
-
-[9]) (sections/1.Project_Introduction.tex
+(definition_and_acronyms.tex [9]) (sections/1.Project_Introduction.tex
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10.95> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 19.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <8> not available
@@ -1176,11 +1151,11 @@ LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 50.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7.4> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 50.
- [11]
+
+[11]
 LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 6
 6.
-
-(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ts1ptm.fd
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 )
 [12]
@@ -2473,11 +2448,11 @@ changed.
 (rerunfilecheck)             Checksum: 33C2A212D16B67A43B6413E3973CF868;12375.
  ) 
 Here is how much of TeX's memory you used:
- 19336 strings out of 467871
- 352541 string characters out of 5418860
+ 19334 strings out of 467871
+ 352517 string characters out of 5418860
  1092682 words of memory out of 5000000
- 47433 multiletter control sequences out of 15000+600000
- 740279 words of font info for 204 fonts, out of 8000000 for 9000
+ 47432 multiletter control sequences out of 15000+600000
+ 737431 words of font info for 202 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  75i,18n,83p,1616b,724s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1
@@ -2495,7 +2470,7 @@ grams/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/Users/ASUS/AppData/Local/Pro
 grams/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/ASUS/AppData/Local/Prog
 rams/MiKTeX/fonts/type1/vntex/urwvn/utmr8v.pfb><C:/Users/ASUS/AppData/Local/Pro
 grams/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on "Report7_Final Project Report.pdf" (162 pages, 13966234 bytes
+Output written on "Report7_Final Project Report.pdf" (162 pages, 13967734 bytes
 ).
 PDF statistics:
  2689 PDF objects out of 2984 (max. 8388607)

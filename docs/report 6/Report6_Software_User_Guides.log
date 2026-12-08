@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  9 DEC 2026 02:31
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  9 DEC 2026 02:53
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -655,35 +655,61 @@ File: md-frame-0.mdf 2013/07/01\ 1.9b: md-frame-0
 \c@mdf@env@ii=\count341
 \c@mdf@zref@counter=\count342
 Package zref Info: New property: mdf@pagevalue on input line 895.
-)
-Package hyperref Info: Option `hypertexnames' set `false' on input line 87.
-Package hyperref Info: Option `colorlinks' set `true' on input line 87.
-LaTeX Font Info:    Trying to load font information for T1+ptm on input line 12
-9.
- (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1ptm.fd
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/soul\soul.sty
+Package: soul 2026-03-06 v3.2 Permit use of UTF-8 characters in soul (HO)
+
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/soul\soul-ori.sty
+Package: soul-ori 2026-03-06 v3.2 letterspacing/underlining (mf)
+\SOUL@word=\toks35
+\SOUL@lasttoken=\toks36
+\SOUL@syllable=\toks37
+\SOUL@cmds=\toks38
+\SOUL@buffer=\toks39
+\SOUL@token=\toks40
+\SOUL@syllgoal=\dimen262
+\SOUL@syllwidth=\dimen263
+\SOUL@charkern=\dimen264
+\SOUL@hyphkern=\dimen265
+\SOUL@dimen=\dimen266
+\SOUL@dimeni=\dimen267
+\SOUL@minus=\count343
+\SOUL@comma=\count344
+\SOUL@apo=\count345
+\SOUL@grave=\count346
+\SOUL@spaceskip=\skip177
+\SOUL@ttwidth=\dimen268
+\SOUL@uldp=\dimen269
+\SOUL@ulht=\dimen270
+))
+Package hyperref Info: Option `hypertexnames' set `false' on input line 90.
+Package hyperref Info: Option `colorlinks' set `true' on input line 90.
+LaTeX Font Info:    Trying to load font information for T1+ptm on input line 13
+2.
+
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1ptm.fd
 File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
 )
 (Report6_Software_User_Guides.aux)
 \openout1 = `Report6_Software_User_Guides.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 129.
-LaTeX Font Info:    ... okay on input line 129.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 129.
-LaTeX Font Info:    ... okay on input line 129.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 129.
-LaTeX Font Info:    ... okay on input line 129.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 129.
-LaTeX Font Info:    ... okay on input line 129.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 129.
-LaTeX Font Info:    ... okay on input line 129.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 129.
-LaTeX Font Info:    ... okay on input line 129.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 129.
-LaTeX Font Info:    ... okay on input line 129.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 129.
-LaTeX Font Info:    ... okay on input line 129.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 129.
-LaTeX Font Info:    ... okay on input line 129.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 132.
+LaTeX Font Info:    ... okay on input line 132.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 132.
+LaTeX Font Info:    ... okay on input line 132.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 132.
+LaTeX Font Info:    ... okay on input line 132.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 132.
+LaTeX Font Info:    ... okay on input line 132.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 132.
+LaTeX Font Info:    ... okay on input line 132.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 132.
+LaTeX Font Info:    ... okay on input line 132.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 132.
+LaTeX Font Info:    ... okay on input line 132.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 132.
+LaTeX Font Info:    ... okay on input line 132.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 132.
+LaTeX Font Info:    ... okay on input line 132.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -723,17 +749,17 @@ LaTeX Font Info:    ... okay on input line 129.
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mki
 i
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count343
-\scratchdimen=\dimen262
+\scratchcounter=\count347
+\scratchdimen=\dimen271
 \scratchbox=\box73
-\nofMPsegments=\count344
-\nofMParguments=\count345
-\everyMPshowfont=\toks35
-\MPscratchCnt=\count346
-\MPscratchDim=\dimen263
-\MPnumerator=\count347
-\makeMPintoPDFobject=\count348
-\everyMPtoPDFconversion=\toks36
+\nofMPsegments=\count348
+\nofMParguments=\count349
+\everyMPshowfont=\toks41
+\MPscratchCnt=\count350
+\MPscratchDim=\dimen272
+\MPnumerator=\count351
+\makeMPintoPDFobject=\count352
+\everyMPtoPDFconversion=\toks42
 )
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-ba
 se.sty
@@ -745,11 +771,11 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 g
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
-\c@lstlisting=\count349
+\c@lstlisting=\count353
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring ON on input line 129.
+Package hyperref Info: Link coloring ON on input line 132.
  (Report6_Software_User_Guides.out) (Report6_Software_User_Guides.out)
 \@outlinefile=\write3
 \openout3 = `Report6_Software_User_Guides.out'.
@@ -757,7 +783,7 @@ Package hyperref Info: Link coloring ON on input line 129.
 <fpt_logo_r6.png, id=123, 1284.8pt x 500.87125pt>
 File: fpt_logo_r6.png Graphic file (type png)
 <use fpt_logo_r6.png>
-Package pdftex.def Info: fpt_logo_r6.png  used on input line 138.
+Package pdftex.def Info: fpt_logo_r6.png  used on input line 141.
 (pdftex.def)             Requested size: 184.9429pt x 72.09329pt.
 
 [1
@@ -816,17 +842,17 @@ LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7> not available
 \openout6 = `Report6_Software_User_Guides.lot'.
 
  [8]
-Overfull \hbox (0.32083pt too wide) in alignment at lines 170--173
- [] [] [] [] 
- []
-
-
 Overfull \hbox (0.32083pt too wide) in alignment at lines 173--176
  [] [] [] [] 
  []
 
 
-Overfull \hbox (0.32083pt too wide) in alignment at lines 176--194
+Overfull \hbox (0.32083pt too wide) in alignment at lines 176--179
+ [] [] [] [] 
+ []
+
+
+Overfull \hbox (0.32083pt too wide) in alignment at lines 179--197
  [] [] [] [] 
  []
 
@@ -2568,13 +2594,13 @@ anged.
 (rerunfilecheck)             Checksum: 058EBCF8AD3B9A128476045E7A41CF20;8520.
  ) 
 Here is how much of TeX's memory you used:
- 19180 strings out of 467871
- 352396 string characters out of 5418860
- 1180218 words of memory out of 5000000
- 46267 multiletter control sequences out of 15000+600000
+ 19415 strings out of 467871
+ 355951 string characters out of 5418860
+ 1184969 words of memory out of 5000000
+ 46495 multiletter control sequences out of 15000+600000
  683885 words of font info for 103 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 76i,14n,83p,883b,1242s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 76i,14n,83p,873b,1242s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecit1
 200.pk> <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\
 ectt1000.pk> <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dp
@@ -2587,7 +2613,7 @@ ams/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/ASUS/AppData/Local/Progra
 ms/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/Users/ASUS/AppData/Local/Progra
 ms/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/ASUS/AppData/Local/Program
 s/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on Report6_Software_User_Guides.pdf (212 pages, 28097941 bytes).
+Output written on Report6_Software_User_Guides.pdf (212 pages, 28098447 bytes).
 
 PDF statistics:
  3329 PDF objects out of 3580 (max. 8388607)
