@@ -77,7 +77,7 @@ export function TransactionStatusPill({
 
   if (type === "REFUND" && status === "SUCCEEDED") {
     return (
-      <span className="inline-flex items-center rounded-none border border-rose-500/30 bg-rose-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-rose-700 dark:border-rose-400/30 dark:bg-rose-950/50 dark:text-rose-300">
+      <span className="inline-flex items-center rounded-none border border-rose-500/30 bg-rose-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-rose-700 dark:border-rose-400/30 dark:bg-rose-950/50 dark:text-rose-300">
         {t("statuses.REFUNDED")}
       </span>
     );
@@ -86,25 +86,25 @@ export function TransactionStatusPill({
   switch (status) {
     case "SUCCEEDED":
       return (
-        <span className="inline-flex items-center rounded-none border border-emerald-500/30 bg-emerald-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-emerald-700 dark:border-emerald-400/30 dark:bg-emerald-950/50 dark:text-emerald-300">
+        <span className="inline-flex items-center rounded-none border border-emerald-500/30 bg-emerald-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-700 dark:border-emerald-400/30 dark:bg-emerald-950/50 dark:text-emerald-300">
           {t("statuses.PAID")}
         </span>
       );
     case "PENDING":
       return (
-        <span className="inline-flex items-center rounded-none border border-amber-500/30 bg-amber-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-amber-700 dark:border-amber-400/30 dark:bg-amber-950/50 dark:text-amber-300">
+        <span className="inline-flex items-center rounded-none border border-amber-500/30 bg-amber-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-amber-700 dark:border-amber-400/30 dark:bg-amber-950/50 dark:text-amber-300">
           {t("statuses.PENDING")}
         </span>
       );
     case "FAILED":
       return (
-        <span className="inline-flex items-center rounded-none border border-red-500/30 bg-red-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-red-700 dark:border-red-400/30 dark:bg-red-950/50 dark:text-red-300">
+        <span className="inline-flex items-center rounded-none border border-red-500/30 bg-red-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-red-700 dark:border-red-400/30 dark:bg-red-950/50 dark:text-red-300">
           {t("statuses.FAILED")}
         </span>
       );
     default:
       return (
-        <span className="inline-flex items-center rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#686c72] dark:border-white/15 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
+        <span className="inline-flex items-center rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#686c72] dark:border-white/15 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
           {status}
         </span>
       );

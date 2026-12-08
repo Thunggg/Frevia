@@ -209,7 +209,7 @@ export function ContractActionDialogs({
             <div className="space-y-4 pt-4 text-xs">
               <div className="grid grid-cols-2 gap-3 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] p-3 dark:border-white/10 dark:bg-[#1a1d21]">
                 <div>
-                  <span className="block font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+                  <span className="block font-mono text-[10px] text-[#686c72] dark:text-[#9a9fa5]">
                     {t("totalAmount")}
                   </span>
                   <span className="font-mono font-bold text-[#090a0c] dark:text-[#f0f2f5]">
@@ -217,7 +217,7 @@ export function ContractActionDialogs({
                   </span>
                 </div>
                 <div>
-                  <span className="block font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+                  <span className="block font-mono text-[10px] text-[#686c72] dark:text-[#9a9fa5]">
                     {t("statusLabel")}
                   </span>
                   <span className="font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
@@ -227,7 +227,7 @@ export function ContractActionDialogs({
               </div>
 
               <div>
-                <span className="mb-1.5 block font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
+                <span className="mb-1.5 block font-mono text-[11px] font-bold text-[#090a0c] dark:text-[#f0f2f5]">
                   {t("termsTitle")}
                 </span>
                 <div className="max-h-96 overflow-y-auto whitespace-pre-wrap rounded-none border border-[#090a0c]/12 bg-[#f4f5f7]/40 p-4 text-xs leading-relaxed text-[#4b5563] dark:border-white/10 dark:bg-[#1a1d21]/40 dark:text-[#c7ccd2]">
@@ -261,7 +261,7 @@ export function ContractActionDialogs({
               <Button
                 disabled={isSigning}
                 onClick={onSign}
-                className="w-full cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                className="w-full cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] font-semibold text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
               >
                 {isSigning ? (
                   <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -272,7 +272,7 @@ export function ContractActionDialogs({
               </Button>
               <AlertDialogCancel
                 disabled={isSigning}
-                className="w-full cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
+                className="w-full cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/15"
               >
                 {tCommon("cancel")}
               </AlertDialogCancel>
@@ -298,7 +298,7 @@ export function ContractActionDialogs({
               <Button
                 disabled={isCompleting}
                 onClick={onComplete}
-                className="w-full cursor-pointer rounded-none bg-emerald-600 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-white hover:bg-emerald-700"
+                className="w-full cursor-pointer rounded-none bg-emerald-600 font-mono text-[11px] font-semibold text-white hover:bg-emerald-700"
               >
                 {isCompleting ? (
                   <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -309,7 +309,7 @@ export function ContractActionDialogs({
               </Button>
               <AlertDialogCancel
                 disabled={isCompleting}
-                className="w-full cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
+                className="w-full cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/15"
               >
                 {tCommon("cancel")}
               </AlertDialogCancel>
@@ -383,7 +383,7 @@ export function ContractActionDialogs({
               <Button
                 disabled={isCancelling}
                 onClick={onCancel}
-                className="w-full cursor-pointer rounded-none bg-red-600 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-white hover:bg-red-700"
+                className="w-full cursor-pointer rounded-none bg-red-600 font-mono text-[11px] font-semibold text-white hover:bg-red-700"
               >
                 {isCancelling ? (
                   <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -394,7 +394,7 @@ export function ContractActionDialogs({
               </Button>
               <AlertDialogCancel
                 disabled={isCancelling}
-                className="w-full cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
+                className="w-full cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/15"
               >
                 {t("goBack")}
               </AlertDialogCancel>
@@ -447,7 +447,7 @@ export function ContractActionDialogs({
               <Button
                 disabled={isRejecting}
                 onClick={onReject}
-                className="h-10 w-full cursor-pointer rounded-none bg-rose-600 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-white hover:bg-rose-700"
+                className="h-10 w-full cursor-pointer rounded-none bg-rose-600 font-mono text-[11px] font-semibold text-white hover:bg-rose-700"
               >
                 {isRejecting ? (
                   <Loader2 className="mr-1.5 size-4 animate-spin" />
@@ -458,7 +458,7 @@ export function ContractActionDialogs({
               </Button>
               <AlertDialogCancel
                 disabled={isRejecting}
-                className="w-full cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
+                className="w-full cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/15"
               >
                 {t("goBack")}
               </AlertDialogCancel>
@@ -491,7 +491,7 @@ export function ContractActionDialogs({
                 variant="destructive"
                 disabled={isDeletingMilestone}
                 onClick={onDeleteMilestoneConfirm}
-                className="w-full cursor-pointer rounded-none bg-rose-600 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-white hover:bg-rose-700"
+                className="w-full cursor-pointer rounded-none bg-rose-600 font-mono text-[11px] font-semibold text-white hover:bg-rose-700"
               >
                 {isDeletingMilestone ? (
                   <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -502,7 +502,7 @@ export function ContractActionDialogs({
               </Button>
               <AlertDialogCancel
                 disabled={isDeletingMilestone}
-                className="w-full cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
+                className="w-full cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/15"
               >
                 {tCommon("cancel")}
               </AlertDialogCancel>

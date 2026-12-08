@@ -359,6 +359,21 @@ export class PaymentRepository {
       });
     }
 
+    // Bảo vệ nguyên tử khi giải ngân: chỉ chuyển FUNDED -> RELEASED một lần duy nhất
+    if (paymentStatus === MilestonePaymentStatus.RELEASED) {
+      return this.prisma.milestone.updateMany({
+        where: {
+          id: milestoneId,
+          paymentStatus: MilestonePaymentStatus.FUNDED,
+          deletedAt: null,
+        },
+        data: {
+          paymentStatus,
+          ...(status && { status }),
+        },
+      });
+    }
+
     return this.prisma.milestone.update({
       where: { id: milestoneId },
       data: {
@@ -605,6 +620,107 @@ export class PaymentRepository {
       data: {
         paymentStatus: toStatus,
       },
+    });
+  }
+
+  async applyManualReleaseTransaction(params: {
+    contractId: number;
+    milestoneId: number;
+    freelancerId: number;
+    transferId: string;
+    payoutAmount: number;
+    feeAmount: number;
+    now?: Date;
+  }): Promise<{ released: boolean; contractCompleted: boolean }> {
+    const now = params.now ?? new Date();
+    return this.prisma.$transaction(async (tx) => {
+      const claimed = await tx.milestone.updateMany({
+        where: {
+          id: params.milestoneId,
+          paymentStatus: MilestonePaymentStatus.FUNDED,
+          deletedAt: null,
+        },
+        data: {
+          paymentStatus: MilestonePaymentStatus.RELEASED,
+          status: MilestoneStatus.COMPLETED,
+          completedAt: now,
+        },
+      });
+
+      if (claimed.count === 0) {
+        return { released: false, contractCompleted: false };
+      }
+
+      await tx.milestoneSubmission.updateMany({
+        where: {
+          milestoneId: params.milestoneId,
+          status: SubmissionStatus.PENDING_REVIEW,
+        },
+        data: {
+          status: SubmissionStatus.APPROVED,
+          reviewedAt: now,
+        },
+      });
+
+      await tx.transaction.create({
+        data: {
+          userId: params.freelancerId,
+          contractId: params.contractId,
+          milestoneId: params.milestoneId,
+          amount: params.payoutAmount,
+          currency: 'usd',
+          type: TransactionType.MILESTONE_PAYOUT,
+          status: TransactionStatus.SUCCEEDED,
+          stripeTransferId: params.transferId,
+        },
+      });
+
+      if (params.feeAmount > 0) {
+        await tx.transaction.create({
+          data: {
+            userId: params.freelancerId,
+            contractId: params.contractId,
+            milestoneId: params.milestoneId,
+            amount: params.feeAmount,
+            currency: 'usd',
+            type: TransactionType.PLATFORM_FEE,
+            status: TransactionStatus.SUCCEEDED,
+            metadata: {
+              type: 'FREELANCER_RELEASE_FEE',
+              feeRole: 'FREELANCER',
+              feePercent: 5,
+              transferId: params.transferId,
+            } as Prisma.InputJsonValue,
+          },
+        });
+      }
+
+      const unreleasedMilestones = await tx.milestone.count({
+        where: {
+          contractId: params.contractId,
+          deletedAt: null,
+          paymentStatus: {
+            not: MilestonePaymentStatus.RELEASED,
+          },
+        },
+      });
+
+      if (unreleasedMilestones === 0) {
+        await tx.contract.update({
+          where: { id: params.contractId },
+          data: {
+            freelancerFeeStatus: PlatformFeeStatus.PAID,
+            freelancerFeePaidAt: now,
+          },
+        });
+      }
+
+      const contractCompleted = await syncContractAndJobCompletion(
+        tx,
+        params.contractId,
+      );
+
+      return { released: true, contractCompleted };
     });
   }
 

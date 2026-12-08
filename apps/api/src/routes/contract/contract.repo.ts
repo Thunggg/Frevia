@@ -16,6 +16,10 @@ import {
   UpdateContractBodyType,
 } from '@shared/types';
 import { PrismaService } from '../../shared/services/prisma.service';
+import {
+  ProposalJobPositionsFilledException,
+  ProposalNotActionableException,
+} from './contract.error';
 import { createContractSlug } from '../../shared/helper/contract.slug';
 
 const contractDetailSelect = {
@@ -267,23 +271,63 @@ export class ContractRepository {
         data: milestonesData,
       });
 
-      // 3. Chuyển trạng thái proposal được chọn sang HIRED
-      await tx.proposal.update({
-        where: { id: data.proposalId },
+      // 3. Chuyển trạng thái proposal được chọn sang HIRED (atomic guard chống tạo trùng)
+      const claimedProposal = await tx.proposal.updateMany({
+        where: {
+          id: data.proposalId,
+          status: ProposalStatus.SUBMITTED,
+          deletedAt: null,
+        },
         data: {
           status: ProposalStatus.HIRED,
           acceptedAt: now,
           expiresAt: null,
         },
       });
+      if (claimedProposal.count === 0) {
+        throw ProposalNotActionableException();
+      }
 
-      // 4. Tăng positionsFilled cho Job
-      await tx.job.update({
+      // 4. Giữ chỗ slot trên Job trong transaction để tránh race condition vượt positionsRequired
+      const jobInfo = await tx.job.findUnique({
         where: { id: jobId },
+        select: { positionsRequired: true },
+      });
+      const slot = await tx.job.updateMany({
+        where: {
+          id: jobId,
+          positionsFilled: { lt: jobInfo?.positionsRequired ?? 1 },
+        },
         data: {
           positionsFilled: { increment: 1 },
         },
       });
+      if (slot.count === 0) {
+        throw ProposalJobPositionsFilledException();
+      }
+
+      const updatedJob =
+        typeof tx.job.findUnique === 'function'
+          ? await tx.job.findUnique({
+              where: { id: jobId },
+              select: {
+                status: true,
+                positionsFilled: true,
+                positionsRequired: true,
+              },
+            })
+          : null;
+
+      if (
+        updatedJob &&
+        updatedJob.status === JobStatus.OPEN &&
+        updatedJob.positionsFilled >= updatedJob.positionsRequired
+      ) {
+        await tx.job.update({
+          where: { id: jobId },
+          data: { status: JobStatus.IN_PROGRESS },
+        });
+      }
 
       // 5. Gửi thông báo cho freelancer
       await tx.notification.create({
@@ -403,12 +447,36 @@ export class ContractRepository {
         },
       });
 
-      await tx.job.update({
-        where: { id: rejectedContract.jobId },
-        data: {
-          positionsFilled: { decrement: 1 },
-        },
-      });
+      if (typeof tx.job.findUnique === 'function') {
+        const job = await tx.job.findUnique({
+          where: { id: rejectedContract.jobId },
+          select: {
+            status: true,
+            positionsFilled: true,
+            positionsRequired: true,
+          },
+        });
+        if (job && job.positionsFilled > 0) {
+          const newFilled = job.positionsFilled - 1;
+          await tx.job.update({
+            where: { id: rejectedContract.jobId },
+            data: {
+              positionsFilled: { decrement: 1 },
+              ...(job.status === JobStatus.IN_PROGRESS &&
+              newFilled < job.positionsRequired
+                ? { status: JobStatus.OPEN }
+                : {}),
+            },
+          });
+        }
+      } else {
+        await tx.job.update({
+          where: { id: rejectedContract.jobId },
+          data: {
+            positionsFilled: { decrement: 1 },
+          },
+        });
+      }
 
       await tx.notification.create({
         data: {
@@ -659,13 +727,22 @@ export class ContractRepository {
 
       const job = await tx.job.findUnique({
         where: { id: existing.jobId },
-        select: { positionsFilled: true },
+        select: {
+          status: true,
+          positionsFilled: true,
+          positionsRequired: true,
+        },
       });
       if (job && job.positionsFilled > 0) {
+        const newFilled = job.positionsFilled - 1;
         await tx.job.update({
           where: { id: existing.jobId },
           data: {
             positionsFilled: { decrement: 1 },
+            ...(job.status === JobStatus.IN_PROGRESS &&
+            newFilled < job.positionsRequired
+              ? { status: JobStatus.OPEN }
+              : {}),
           },
         });
       }

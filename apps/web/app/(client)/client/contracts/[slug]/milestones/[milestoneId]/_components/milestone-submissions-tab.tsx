@@ -80,7 +80,7 @@ export function MilestoneSubmissionsTab({
       return (
         <Button
           onClick={onFund}
-          className="h-7 cursor-pointer self-start rounded-none border border-[#090a0c] bg-[#090a0c] px-3.5 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa] sm:self-auto"
+          className="h-7 cursor-pointer self-start rounded-none border border-[#090a0c] bg-[#090a0c] px-3.5 font-mono text-[10px] font-medium text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa] sm:self-auto"
         >
           <CreditCard className="mr-1.5 size-3" />
           {tCard("fundEscrow")}
@@ -92,7 +92,7 @@ export function MilestoneSubmissionsTab({
       return (
         <Button
           onClick={() => onReviewSubmission()}
-          className="h-7 cursor-pointer self-start rounded-none border border-[#090a0c] bg-[#090a0c] px-3.5 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa] sm:self-auto"
+          className="h-7 cursor-pointer self-start rounded-none border border-[#090a0c] bg-[#090a0c] px-3.5 font-mono text-[10px] font-medium text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa] sm:self-auto"
         >
           <FileCheck className="mr-1.5 size-3" />
           {tCard("reviewDelivery")}
@@ -110,7 +110,7 @@ export function MilestoneSubmissionsTab({
       return (
         <Button
           onClick={onRelease}
-          className="h-7 cursor-pointer self-start rounded-none bg-emerald-600 px-3.5 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-white hover:bg-emerald-700 sm:self-auto"
+          className="h-7 cursor-pointer self-start rounded-none bg-emerald-600 px-3.5 font-mono text-[10px] font-medium text-white hover:bg-emerald-700 sm:self-auto"
         >
           <Check className="mr-1.5 size-3" />
           {tCard("releasePayment")}
@@ -131,7 +131,7 @@ export function MilestoneSubmissionsTab({
           disabled={Boolean(startWorkBlockedReason)}
           title={startWorkBlockedReason ?? undefined}
           onClick={onStartWork}
-          className="h-7 cursor-pointer self-start rounded-none border border-[#090a0c] bg-[#090a0c] px-3.5 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white disabled:opacity-50 dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa] sm:self-auto"
+          className="h-7 cursor-pointer self-start rounded-none border border-[#090a0c] bg-[#090a0c] px-3.5 font-mono text-[10px] font-medium text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white disabled:opacity-50 dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa] sm:self-auto"
         >
           {startWorkBlockedReason ? (
             <Lock className="mr-1.5 size-3" />
@@ -157,8 +157,8 @@ export function MilestoneSubmissionsTab({
           onClick={onSubmitWork}
           className={
             isResubmit
-              ? "h-7 cursor-pointer self-start rounded-none bg-amber-600 px-3.5 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-white hover:bg-amber-700 sm:self-auto"
-              : "h-7 cursor-pointer self-start rounded-none border border-[#090a0c] bg-[#090a0c] px-3.5 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa] sm:self-auto"
+              ? "h-7 cursor-pointer self-start rounded-none bg-amber-600 px-3.5 font-mono text-[10px] font-medium text-white hover:bg-amber-700 sm:self-auto"
+              : "h-7 cursor-pointer self-start rounded-none border border-[#090a0c] bg-[#090a0c] px-3.5 font-mono text-[10px] font-medium text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa] sm:self-auto"
           }
         >
           {isResubmit ? (
@@ -379,7 +379,7 @@ export function MilestoneSubmissionsTab({
                     <Button
                       size="sm"
                       onClick={() => onReviewSubmission(sub)}
-                      className="h-7 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-3.5 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                      className="h-7 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-3.5 font-mono text-[10px] font-medium text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                     >
                       <Check className="mr-1.5 size-3" />
                       {tOverview("reviewApproveDelivery")}

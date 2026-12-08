@@ -26,7 +26,7 @@ import { contractApiRequest, extractContractData } from "@/apiRequests/contract"
 import { paymentApiRequest } from "@/apiRequests/payment";
 import { disputeApiRequest } from "@/apiRequests/dispute";
 import { useActionPermission } from "@/hooks/use-action-permission";
-import { ApiFail } from "@/lib/http";
+import { getApiErrorMessage } from "@/lib/http";
 import type {
   ContractDetailType,
   GetSubmissionResponseType,
@@ -239,10 +239,7 @@ export function MilestonesPageContent({
       });
     } catch (error) {
       toastError({
-        message:
-          error instanceof ApiFail
-            ? error.response.error.message
-            : t("toasts.startFailed"),
+        message: getApiErrorMessage(error, t("toasts.startFailed")),
       });
     }
   };
@@ -268,10 +265,7 @@ export function MilestonesPageContent({
       });
     } catch (error) {
       toastError({
-        message:
-          error instanceof ApiFail
-            ? error.response.error.message
-            : t("toasts.releaseFailed"),
+        message: getApiErrorMessage(error, t("toasts.releaseFailed")),
       });
     }
   };
@@ -299,10 +293,7 @@ export function MilestonesPageContent({
       setMilestoneToDelete(null);
     } catch (error) {
       toastError({
-        message:
-          error instanceof ApiFail
-            ? error.response.error.message
-            : t("toasts.deleteFailed"),
+        message: getApiErrorMessage(error, t("toasts.deleteFailed")),
       });
     } finally {
       setIsDeletingMilestone(false);
@@ -382,7 +373,7 @@ export function MilestonesPageContent({
     <div className="mx-auto space-y-4 pb-16 font-sans">
       {/* ── Top Bar: Breadcrumb + Add Milestone (No big title, no progress bar) ── */}
       <div className="flex items-center justify-between gap-4 border-b border-[#090a0c]/12 pb-3 dark:border-white/10">
-        <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+        <div className="flex items-center gap-2 font-mono text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
           <Link
             href={`${basePath}/contracts`}
             className="inline-flex items-center gap-1 transition-colors hover:text-[#090a0c] dark:hover:text-[#f0f2f5]"
@@ -411,7 +402,7 @@ export function MilestonesPageContent({
               setMilestoneToEdit(null);
               setMilestoneModalOpen(true);
             }}
-            className="h-8 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+            className="h-8 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-3.5 font-mono text-[11px] font-medium text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
           >
             <Plus className="mr-1 size-3.5" />
             {t("list.addMilestone")}
@@ -433,7 +424,7 @@ export function MilestonesPageContent({
                 className={`
                   inline-flex h-7 cursor-pointer items-center gap-1.5
                   whitespace-nowrap rounded-none px-3
-                  font-mono text-[11px] uppercase tracking-[0.05em] transition-all
+                  font-mono text-[11px] transition-all
                   ${isActive
                     ? "bg-[#ffffff] font-semibold text-[#090a0c] dark:bg-[#1a1d21] dark:text-[#f0f2f5]"
                     : "text-[#686c72] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]"
@@ -600,7 +591,7 @@ export function MilestonesPageContent({
                 setMilestoneToEdit(null);
                 setMilestoneModalOpen(true);
               }}
-              className="mt-2 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+              className="mt-2 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] font-medium text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
             >
               <Plus className="mr-1 size-3.5" />
               {t("list.addFirstMilestone")}
@@ -713,7 +704,7 @@ export function MilestonesPageContent({
                 variant="destructive"
                 disabled={isDeletingMilestone}
                 onClick={() => void handleConfirmDeleteMilestone()}
-                className="w-full cursor-pointer rounded-none bg-rose-600 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-white hover:bg-rose-700"
+                className="w-full cursor-pointer rounded-none bg-rose-600 font-mono text-[11px] font-semibold text-white hover:bg-rose-700"
               >
                 {isDeletingMilestone ? (
                   <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -724,7 +715,7 @@ export function MilestonesPageContent({
               </Button>
               <AlertDialogCancel
                 disabled={isDeletingMilestone}
-                className="w-full cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
+                className="w-full cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/15"
               >
                 {tCommon("cancel")}
               </AlertDialogCancel>

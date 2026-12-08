@@ -54,7 +54,7 @@ export function ClientProfileSheet({
         className="flex w-full flex-col gap-0 overflow-hidden rounded-none border-l border-[#090a0c]/12 bg-[#ffffff] p-0 font-sans text-[#090a0c] dark:border-white/10 dark:bg-[#090a0c] dark:text-[#f0f2f5] sm:max-w-xl md:max-w-2xl"
       >
         <SheetHeader className="border-b border-[#090a0c]/12 bg-[#f4f5f7] px-6 py-5 pr-12 text-left dark:border-white/10 dark:bg-[#121416]">
-          <SheetTitle className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
+          <SheetTitle className="font-mono text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
             {t("breadcrumb")}
           </SheetTitle>
           <SheetDescription className="text-xs text-[#686c72] dark:text-[#9a9fa5]">
@@ -71,7 +71,7 @@ export function ClientProfileSheet({
               </p>
               <Button
                 variant="outline"
-                className="h-9 cursor-pointer rounded-none border-[#090a0c]/15 bg-transparent font-mono text-[11px] uppercase tracking-[0.06em] hover:border-[#0069d3] hover:text-[#0069d3] dark:border-white/12"
+                className="h-9 cursor-pointer rounded-none border-[#090a0c]/15 bg-transparent font-mono text-[11px] hover:border-[#0069d3] hover:text-[#0069d3] dark:border-white/12"
                 onClick={() => void query.refetch()}
               >
                 {t("tryAgain")}
@@ -80,7 +80,7 @@ export function ClientProfileSheet({
           ) : (
             <div className="space-y-5 p-6">
               <section className="space-y-4 rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 dark:border-white/10 dark:bg-[#121416]">
-                <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#686c72] dark:text-[#9a9fa5]">
+                <h2 className="font-mono text-xs font-semibold text-[#686c72] dark:text-[#9a9fa5]">
                   {t("clientContact")}
                 </h2>
                 <div className="flex items-center gap-3.5">
@@ -97,7 +97,7 @@ export function ClientProfileSheet({
                     <h3 className="text-lg font-semibold tracking-tight text-[#090a0c] dark:text-[#f0f2f5]">
                       {profile.displayName ?? role("CLIENT")}
                     </h3>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.04em] tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
+                    <p className="font-mono text-[11px] tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
                       {t("memberSince", {
                         year: new Date(profile.createdAt).getFullYear(),
                       })}
@@ -118,7 +118,7 @@ export function ClientProfileSheet({
                       t("companyNameMissing")}
                   </h2>
                 </div>
-                <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+                <h3 className="font-mono text-[11px] font-semibold text-[#686c72] dark:text-[#9a9fa5]">
                   {t("aboutCompany")}
                 </h3>
                 <p className="whitespace-pre-wrap break-words text-sm leading-6 text-[#4b5563] dark:text-[#c7ccd2]">
@@ -143,7 +143,7 @@ export function ClientProfileSheet({
                 )}
               </section>
               <section className="rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 dark:border-white/10 dark:bg-[#121416]">
-                <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#686c72] dark:text-[#9a9fa5]">
+                <h2 className="font-mono text-xs font-semibold text-[#686c72] dark:text-[#9a9fa5]">
                   {t("socialLinks")}
                 </h2>
                 {profile.socialLinks.length ? (

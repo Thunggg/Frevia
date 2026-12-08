@@ -370,7 +370,7 @@ export function ReviewManager({ userId }: { userId: number }) {
             <CheckCircle2 className="size-5" aria-hidden="true" />
           </div>
           <div>
-            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
+            <h2 className="font-mono text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
               {t("completedTitle")}
             </h2>
             <p className="mt-1 text-sm leading-6 text-[#686c72] dark:text-[#9a9fa5]">
@@ -380,7 +380,7 @@ export function ReviewManager({ userId }: { userId: number }) {
         </div>
 
         <div className="mt-5 space-y-2">
-          <Label htmlFor="review-contract" className="font-mono text-[11px] uppercase tracking-[0.06em]">
+          <Label htmlFor="review-contract" className="font-mono text-[11px]">
             {t("completedContractLabel")}
           </Label>
           {contractsLoading ? (
@@ -478,7 +478,7 @@ export function ReviewManager({ userId }: { userId: number }) {
             <Button
               type="button"
               variant="outline"
-              className="mt-4 h-9 rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
+              className="mt-4 h-9 rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/12"
               onClick={() => void loadReviews(contractId)}
             >
               {tSettings("tryAgain")}
@@ -501,7 +501,7 @@ export function ReviewManager({ userId }: { userId: number }) {
                   <div>
                     <div className="flex items-center gap-2 text-[#0069d3] dark:text-[#388efa]">
                       <CheckCircle2 className="size-5" aria-hidden="true" />
-                      <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.08em]">{t("ownReviewTitle")}</h2>
+                      <h2 className="font-mono text-xs font-semibold">{t("ownReviewTitle")}</h2>
                     </div>
                     <p className="mt-2 text-sm leading-6 text-[#686c72] dark:text-[#9a9fa5]">
                       {t("ownReviewHint")}
@@ -510,7 +510,7 @@ export function ReviewManager({ userId }: { userId: number }) {
                       <Button
                         type="button"
                         variant="outline"
-                        className="mt-4 h-9 rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] hover:border-[#0069d3] hover:text-[#0069d3] dark:border-white/12 dark:hover:border-[#388efa] dark:hover:text-[#388efa]"
+                        className="mt-4 h-9 rounded-none border-[#090a0c]/15 font-mono text-[11px] hover:border-[#0069d3] hover:text-[#0069d3] dark:border-white/12 dark:hover:border-[#388efa] dark:hover:text-[#388efa]"
                         onClick={() => startEdit(ownReview)}
                       >
                         <Pencil aria-hidden="true" /> {t("editYourReview")}
@@ -531,7 +531,7 @@ export function ReviewManager({ userId }: { userId: number }) {
                     </p>
                     <form className="mt-5 space-y-5" onSubmit={submitReview}>
                     <fieldset className="space-y-2">
-                      <legend className="font-mono text-[11px] font-medium uppercase tracking-[0.06em]">
+                      <legend className="font-mono text-[11px] font-medium">
                         {t("overallRating")}
                       </legend>
                       <div className="flex gap-1" role="radiogroup">
@@ -559,7 +559,7 @@ export function ReviewManager({ userId }: { userId: number }) {
 
                     {Object.entries(breakdown).map(([key, value]) => (
                       <div className="space-y-2" key={key}>
-                        <Label htmlFor={`rating-${key}`} className="font-mono text-[11px] uppercase tracking-[0.06em]">
+                        <Label htmlFor={`rating-${key}`} className="font-mono text-[11px]">
                           {breakdownLabel(key)}
                         </Label>
                         <Input
@@ -582,7 +582,7 @@ export function ReviewManager({ userId }: { userId: number }) {
                     ))}
 
                     <div className="space-y-2">
-                      <Label htmlFor="review-comment" className="font-mono text-[11px] uppercase tracking-[0.06em]">{t("commentLabel")}</Label>
+                      <Label htmlFor="review-comment" className="font-mono text-[11px]">{t("commentLabel")}</Label>
                       <Textarea
                         id="review-comment"
                         maxLength={3000}
@@ -599,7 +599,7 @@ export function ReviewManager({ userId }: { userId: number }) {
 
                     <div className="flex flex-wrap gap-2">
                       <Button
-                        className="h-10 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                        className="h-10 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-4 font-mono text-[11px] font-medium text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                         disabled={
                           pending === "create" ||
                           pending === `review-${editingId}`
@@ -624,7 +624,7 @@ export function ReviewManager({ userId }: { userId: number }) {
                         <Button
                           type="button"
                           variant="ghost"
-                          className="h-10 rounded-none font-mono text-[11px] uppercase tracking-[0.06em]"
+                          className="h-10 rounded-none font-mono text-[11px]"
                           onClick={resetReviewForm}
                         >
                           {tCommon("cancel")}
@@ -641,7 +641,7 @@ export function ReviewManager({ userId }: { userId: number }) {
               <div className="mb-4 flex items-center justify-between gap-3">
                 <h2
                   id="contract-review-list-heading"
-                  className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]"
+                  className="font-mono text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]"
                 >
                   {t("contractFeedback")}
                 </h2>
@@ -710,7 +710,7 @@ export function ReviewManager({ userId }: { userId: number }) {
                         <div className="mt-4 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] p-4 text-sm dark:border-white/10 dark:bg-[#1a1d21]">
                           <dl className="grid gap-3 sm:grid-cols-2">
                             <div>
-                              <dt className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+                              <dt className="font-mono text-[10px] text-[#686c72] dark:text-[#9a9fa5]">
                                 {t("createdLabel")}
                               </dt>
                               <dd className="mt-1 font-mono text-xs font-medium tabular-nums">
@@ -718,7 +718,7 @@ export function ReviewManager({ userId }: { userId: number }) {
                               </dd>
                             </div>
                             <div>
-                              <dt className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+                              <dt className="font-mono text-[10px] text-[#686c72] dark:text-[#9a9fa5]">
                                 {t("lastUpdated")}
                               </dt>
                               <dd className="mt-1 font-mono text-xs font-medium tabular-nums">
@@ -733,7 +733,7 @@ export function ReviewManager({ userId }: { userId: number }) {
                                   key={key}
                                   className="rounded-none border border-[#090a0c]/12 bg-[#ffffff] px-3 py-2 dark:border-white/10 dark:bg-[#121416]"
                                 >
-                                  <p className="font-mono text-[10px] uppercase tracking-[0.05em] text-[#686c72] dark:text-[#9a9fa5]">
+                                  <p className="font-mono text-[10px] text-[#686c72] dark:text-[#9a9fa5]">
                                     {breakdownLabel(key)}
                                   </p>
                                   <p className="mt-1 font-mono text-sm font-semibold tabular-nums text-[#090a0c] dark:text-[#f0f2f5]">
@@ -748,7 +748,7 @@ export function ReviewManager({ userId }: { userId: number }) {
 
                       {review.response ? (
                         <div className="mt-5 border-l-2 border-[#0069d3] pl-4 dark:border-[#388efa]">
-                          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.04em] text-[#686c72] dark:text-[#9a9fa5]">
+                          <p className="font-mono text-[11px] font-medium text-[#686c72] dark:text-[#9a9fa5]">
                             {t("responseFrom", {
                               name: responseUserName(review, memberFallback),
                             })}
@@ -770,7 +770,7 @@ export function ReviewManager({ userId }: { userId: number }) {
                                 <Button
                                   size="sm"
                                   variant="ghost"
-                                  className="h-8 rounded-none font-mono text-[11px] uppercase tracking-[0.06em]"
+                                  className="h-8 rounded-none font-mono text-[11px]"
                                   onClick={() => {
                                     setResponseReviewId(review.id);
                                     setEditingResponseId(
@@ -789,7 +789,7 @@ export function ReviewManager({ userId }: { userId: number }) {
                                 <Button
                                   size="sm"
                                   variant="ghost"
-                                  className="h-8 rounded-none font-mono text-[11px] uppercase tracking-[0.06em] text-destructive hover:text-destructive"
+                                  className="h-8 rounded-none font-mono text-[11px] text-destructive hover:text-destructive"
                                   onClick={() =>
                                     setDeleteResponseReviewId(review.id)
                                   }
@@ -816,7 +816,7 @@ export function ReviewManager({ userId }: { userId: number }) {
                             void submitResponse(event, review)
                           }
                         >
-                          <Label htmlFor={`response-${review.id}`} className="font-mono text-[11px] uppercase tracking-[0.06em]">
+                          <Label htmlFor={`response-${review.id}`} className="font-mono text-[11px]">
                             {editingResponseId
                               ? t("editResponse")
                               : t("respondToReview")}
@@ -835,7 +835,7 @@ export function ReviewManager({ userId }: { userId: number }) {
                           <div className="flex gap-2">
                             <Button
                               size="sm"
-                              className="h-9 rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                              className="h-9 rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                               disabled={pending === `response-${review.id}`}
                             >
                               {t("saveResponse")}
@@ -844,7 +844,7 @@ export function ReviewManager({ userId }: { userId: number }) {
                               type="button"
                               size="sm"
                               variant="ghost"
-                              className="h-9 rounded-none font-mono text-[11px] uppercase tracking-[0.06em]"
+                              className="h-9 rounded-none font-mono text-[11px]"
                               onClick={() => {
                                 setResponseReviewId(null);
                                 setEditingResponseId(null);
@@ -862,7 +862,7 @@ export function ReviewManager({ userId }: { userId: number }) {
                           <Button
                             size="sm"
                             variant="outline"
-                            className="h-8 rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
+                            className="h-8 rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/12"
                             onClick={() => void viewDetail(review.id)}
                             disabled={pending === `detail-${review.id}`}
                           >
@@ -885,7 +885,7 @@ export function ReviewManager({ userId }: { userId: number }) {
                               <Button
                                 size="sm"
                                 variant="outline"
-                                className="h-8 rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
+                                className="h-8 rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/12"
                                 onClick={() => startEdit(review)}
                               >
                                 <Pencil aria-hidden="true" /> {t("edit")}
@@ -895,7 +895,7 @@ export function ReviewManager({ userId }: { userId: number }) {
                               <Button
                                 size="sm"
                                 variant="ghost"
-                                className="h-8 rounded-none font-mono text-[11px] uppercase tracking-[0.06em] text-destructive hover:text-destructive"
+                                className="h-8 rounded-none font-mono text-[11px] text-destructive hover:text-destructive"
                                 onClick={() => setDeleteReviewId(review.id)}
                               >
                                 <Trash2 aria-hidden="true" /> {t("delete")}
@@ -909,7 +909,7 @@ export function ReviewManager({ userId }: { userId: number }) {
                           <Button
                             size="sm"
                             variant="outline"
-                            className="h-8 rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
+                            className="h-8 rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/12"
                             onClick={() => {
                               setResponseReviewId(review.id);
                               setEditingResponseId(null);
@@ -974,12 +974,12 @@ export function ReviewManager({ userId }: { userId: number }) {
           <AlertDialogFooter>
             <AlertDialogCancel
               disabled={pending?.startsWith("delete-")}
-              className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
+              className="rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/12"
             >
               {tCommon("cancel")}
             </AlertDialogCancel>
             <AlertDialogAction
-              className="rounded-none bg-destructive font-mono text-[11px] uppercase tracking-[0.06em] text-white hover:bg-destructive/90"
+              className="rounded-none bg-destructive font-mono text-[11px] text-white hover:bg-destructive/90"
               disabled={pending?.startsWith("delete-")}
               onClick={(event) => {
                 event.preventDefault();
@@ -1015,12 +1015,12 @@ export function ReviewManager({ userId }: { userId: number }) {
           <AlertDialogFooter>
             <AlertDialogCancel
               disabled={pending?.startsWith("response-delete-")}
-              className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
+              className="rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/12"
             >
               {tCommon("cancel")}
             </AlertDialogCancel>
             <AlertDialogAction
-              className="rounded-none bg-destructive font-mono text-[11px] uppercase tracking-[0.06em] text-white hover:bg-destructive/90"
+              className="rounded-none bg-destructive font-mono text-[11px] text-white hover:bg-destructive/90"
               disabled={pending?.startsWith("response-delete-")}
               onClick={(event) => {
                 event.preventDefault();

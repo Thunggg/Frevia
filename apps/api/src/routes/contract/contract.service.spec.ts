@@ -503,4 +503,131 @@ describe('ContractService date validation', () => {
     expect(cancelContract).toHaveBeenCalledWith(99);
     expect(result.status).toBe(ContractStatus.CANCELLED);
   });
+
+  it('aborts cancelContract without marking CANCELLED if escrow settlement throws', async () => {
+    const settleContractEscrowOnCancel = jest
+      .fn()
+      .mockRejectedValue(new UnprocessableEntityException('Payout failed'));
+    const cancelContract = jest.fn();
+    const repository = {
+      findContractById: jest.fn().mockResolvedValue({
+        id: 99,
+        clientId: 10,
+        freelancerId: 20,
+        status: ContractStatus.ACTIVE,
+      }),
+      findContractMilestonesWithStatus: jest.fn().mockResolvedValue([
+        {
+          id: 1,
+          status: MilestoneStatus.IN_PROGRESS,
+          paymentStatus: 'FUNDED',
+        },
+      ]),
+      cancelContract,
+    } as unknown as ContractRepository;
+    const service = new ContractService(
+      repository,
+      {} as ContractPdfService,
+      {
+        settleContractEscrowOnCancel,
+      } as unknown as PaymentService,
+    );
+
+    await expect(service.cancelContract(10, 99)).rejects.toThrow(
+      UnprocessableEntityException,
+    );
+    expect(cancelContract).not.toHaveBeenCalled();
+  });
+
+  it('aborts rejectContract if releasing hold payment intent fails', async () => {
+    const cancelContractHold = jest
+      .fn()
+      .mockRejectedValue(
+        new UnprocessableEntityException('Hold cancel failed'),
+      );
+    const rejectContract = jest.fn();
+    const repository = {
+      findContractById: jest.fn().mockResolvedValue({
+        id: 99,
+        clientId: 10,
+        freelancerId: 20,
+        status: ContractStatus.PENDING_SIGN,
+        holdPaymentIntentId: 'pi_hold_1',
+        expiresAt: new Date('2027-02-15T16:59:59.999Z'),
+      }),
+      rejectContract,
+    } as unknown as ContractRepository;
+    const service = new ContractService(
+      repository,
+      {} as ContractPdfService,
+      {
+        cancelContractHold,
+        refundContractEscrow: jest.fn(),
+      } as unknown as PaymentService,
+    );
+
+    await expect(service.rejectContract(20, 99, 'No capacity')).rejects.toThrow(
+      UnprocessableEntityException,
+    );
+    expect(rejectContract).not.toHaveBeenCalled();
+  });
+
+  it('rejects client signing when active milestones total no longer matches contract totalAmount', async () => {
+    const signContract = jest.fn();
+    const repository = {
+      findContractById: jest.fn().mockResolvedValue({
+        id: 99,
+        clientId: 10,
+        freelancerId: 20,
+        status: ContractStatus.PENDING_SIGN,
+        totalAmount: 1000,
+        signedByClient: false,
+        signedByFreelancer: false,
+        expiresAt: new Date('2027-02-15T16:59:59.999Z'),
+      }),
+      findContractMilestonesWithStatus: jest
+        .fn()
+        .mockResolvedValue([
+          { id: 1, amount: 400, status: MilestoneStatus.PENDING },
+        ]),
+      signContract,
+    } as unknown as ContractRepository;
+    const service = new ContractService(
+      repository,
+      {} as ContractPdfService,
+      {} as PaymentService,
+    );
+
+    await expect(service.signContract(10, 99)).rejects.toThrow(
+      UnprocessableEntityException,
+    );
+    expect(signContract).not.toHaveBeenCalled();
+  });
+
+  it('rejects creating another contract from a proposal that is already HIRED', async () => {
+    const { service, createContract } = buildService({
+      findProposalWithJob: jest.fn().mockResolvedValue({
+        id: 1,
+        status: 'HIRED',
+        freelancerId: 20,
+        job: {
+          id: 5,
+          clientId: 10,
+          title: 'Build Landing Page',
+          hiringType: 'SINGLE',
+          positionsFilled: 0,
+          positionsRequired: 1,
+        },
+      }),
+    });
+
+    await expect(
+      service.createContract(10, {
+        proposalId: 1,
+        totalAmount: 500,
+        expiresAt: '2027-02-10T16:59:59.999Z',
+      }),
+    ).rejects.toThrow(UnprocessableEntityException);
+    expect(createContract).not.toHaveBeenCalled();
+  });
 });

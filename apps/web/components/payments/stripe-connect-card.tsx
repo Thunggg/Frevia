@@ -16,7 +16,7 @@ import { Button } from "@repo/ui/components/shadcn/button";
 import { toastError } from "@repo/ui/components/shadcn/toast";
 import { useActionPermission } from "@/hooks/use-action-permission";
 import { paymentApiRequest } from "@/apiRequests/payment";
-import { ApiFail } from "@/lib/http";
+import { getApiErrorMessage } from "@/lib/http";
 import type { StripeConnectStatusResponseType } from "@shared/types";
 
 interface StripeConnectCardProps {
@@ -69,10 +69,7 @@ export function StripeConnectCard({ returnPath }: StripeConnectCardProps) {
       }
     } catch (err: unknown) {
       toastError({
-        message:
-          err instanceof ApiFail
-            ? err.response.error.message
-            : t("initFailed"),
+        message: getApiErrorMessage(err, t("initFailed")),
       });
     } finally {
       setOnboardingLoading(false);
@@ -94,12 +91,12 @@ export function StripeConnectCard({ returnPath }: StripeConnectCardProps) {
     <div className="flex h-full flex-col gap-3.5 rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 dark:border-white/10 dark:bg-[#121416]">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
+          <h3 className="font-mono text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
             {t("title")}
           </h3>
           {!isLoading && (
             <span
-              className={`inline-flex items-center gap-1 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] ${isVerified
+              className={`inline-flex items-center gap-1 px-2 py-0.5 font-mono text-[10px] font-semibold ${isVerified
                 ? "text-[#0069d3] dark:text-[#34d399]"
                 : isPartiallyConnected
                   ? "text-amber-600 dark:text-amber-300"
@@ -186,7 +183,7 @@ export function StripeConnectCard({ returnPath }: StripeConnectCardProps) {
               variant={isVerified ? "outline" : "default"}
               onClick={() => void handleStartOnboarding()}
               disabled={onboardingLoading}
-              className={`h-9 w-full cursor-pointer rounded-none font-mono text-[11px] font-medium uppercase tracking-[0.06em] ${isVerified
+              className={`h-9 w-full cursor-pointer rounded-none font-mono text-[11px] font-medium ${isVerified
                 ? "border-[#090a0c]/15 bg-[#ffffff] text-[#090a0c] hover:border-[#0069d3] hover:text-[#0069d3] dark:border-white/12 dark:bg-[#121416] dark:text-[#f0f2f5] dark:hover:border-[#388efa] dark:hover:text-[#388efa]"
                 : "border border-[#090a0c] bg-[#090a0c] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                 }`}

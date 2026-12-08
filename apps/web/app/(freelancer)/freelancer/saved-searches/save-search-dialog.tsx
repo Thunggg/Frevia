@@ -451,7 +451,7 @@ export function SaveSearchModal({
         <button
           type="button"
           onClick={handleOpen}
-          className="inline-flex h-9 min-w-fit shrink-0 cursor-pointer items-center gap-2 rounded-none border border-[#0069d3]/35 bg-[#0069d3]/10 px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] whitespace-nowrap text-[#0069d3] transition-colors hover:bg-[#0069d3]/15 dark:border-[#388efa]/35 dark:bg-[#388efa]/15 dark:text-[#388efa]"
+          className="inline-flex h-9 min-w-fit shrink-0 cursor-pointer items-center gap-2 rounded-none border border-[#0069d3]/35 bg-[#0069d3]/10 px-4 py-1.5 font-mono text-[11px] font-semibold whitespace-nowrap text-[#0069d3] transition-colors hover:bg-[#0069d3]/15 dark:border-[#388efa]/35 dark:bg-[#388efa]/15 dark:text-[#388efa]"
           title={t("currentSaved")}
         >
           <BookmarkCheck className="size-3.5 shrink-0" />
@@ -462,7 +462,7 @@ export function SaveSearchModal({
           type="button"
           onClick={handleOpen}
           disabled={isLimitReached}
-          className="inline-flex h-9 min-w-fit shrink-0 cursor-pointer items-center gap-2 rounded-none border border-[#090a0c]/15 bg-[#ffffff] px-4 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] whitespace-nowrap text-[#090a0c] transition-colors hover:border-[#0069d3] hover:text-[#0069d3] disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/15 dark:bg-[#121416] dark:text-[#f0f2f5] dark:hover:border-[#388efa] dark:hover:text-[#388efa]"
+          className="inline-flex h-9 min-w-fit shrink-0 cursor-pointer items-center gap-2 rounded-none border border-[#090a0c]/15 bg-[#ffffff] px-4 py-1.5 font-mono text-[11px] font-medium whitespace-nowrap text-[#090a0c] transition-colors hover:border-[#0069d3] hover:text-[#0069d3] disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/15 dark:bg-[#121416] dark:text-[#f0f2f5] dark:hover:border-[#388efa] dark:hover:text-[#388efa]"
           title={isLimitReached ? t("limitReached") : t("saveSearch")}
         >
           <BookmarkPlus className="size-3.5 shrink-0 text-[#0069d3] dark:text-[#388efa]" />
@@ -514,7 +514,7 @@ export function SaveSearchModal({
 
             {/* Active Criteria breakdown */}
             <div className="space-y-2 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] p-3.5 text-xs dark:border-white/10 dark:bg-[#1a1d21]">
-              <span className="block font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+              <span className="block font-mono text-[10.5px] font-semibold text-[#686c72] dark:text-[#9a9fa5]">
                 {t("filtersTitle")}
               </span>
               {filterList.length > 0 ? (
@@ -650,7 +650,7 @@ export function SavedSearchesDialog({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex h-9 min-w-fit shrink-0 cursor-pointer items-center gap-2 rounded-none border border-[#090a0c]/15 bg-[#ffffff] px-4 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] whitespace-nowrap text-[#4b5563] transition-colors hover:border-[#0069d3] hover:text-[#0069d3] dark:border-white/15 dark:bg-[#121416] dark:text-[#9a9fa5] dark:hover:border-[#388efa] dark:hover:text-[#388efa]"
+        className="inline-flex h-9 min-w-fit shrink-0 cursor-pointer items-center gap-2 rounded-none border border-[#090a0c]/15 bg-[#ffffff] px-4 py-1.5 font-mono text-[11px] font-medium whitespace-nowrap text-[#4b5563] transition-colors hover:border-[#0069d3] hover:text-[#0069d3] dark:border-white/15 dark:bg-[#121416] dark:text-[#9a9fa5] dark:hover:border-[#388efa] dark:hover:text-[#388efa]"
       >
         <Bookmark className="size-3.5 shrink-0 text-[#0069d3] dark:text-[#388efa]" />
         <span className="whitespace-nowrap">
@@ -714,7 +714,7 @@ export function SavedSearchesDialog({
                           {savedSearch.name}
                         </span>
                         {isCurrent && (
-                          <span className="inline-flex shrink-0 items-center gap-1 rounded-none border border-[#0069d3]/30 bg-[#0069d3]/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-[#0069d3] dark:border-[#388efa]/35 dark:bg-[#388efa]/15 dark:text-[#388efa]">
+                          <span className="inline-flex shrink-0 items-center gap-1 rounded-none border border-[#0069d3]/30 bg-[#0069d3]/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#0069d3] dark:border-[#388efa]/35 dark:bg-[#388efa]/15 dark:text-[#388efa]">
                             <Check className="size-2.5" />
                             {t("currentActive")}
                           </span>
@@ -737,7 +737,7 @@ export function SavedSearchesDialog({
                         type="button"
                         variant="ghost"
                         size="sm"
-                        className="h-8 cursor-pointer rounded-none px-2.5 font-mono text-[11px] uppercase tracking-[0.04em] text-[#0069d3] hover:bg-[#0069d3]/10 dark:text-[#388efa] dark:hover:bg-[#388efa]/15"
+                        className="h-8 cursor-pointer rounded-none px-2.5 font-mono text-[11px] text-[#0069d3] hover:bg-[#0069d3]/10 dark:text-[#388efa] dark:hover:bg-[#388efa]/15"
                         onClick={() => setViewingItem(savedSearch)}
                       >
                         {t("viewDetails")}
@@ -770,7 +770,7 @@ export function SavedSearchesDialog({
             <Button
               asChild
               variant="ghost"
-              className="w-full rounded-none font-mono text-xs uppercase tracking-[0.06em] text-[#0069d3] hover:bg-[#f4f5f7] dark:text-[#388efa] dark:hover:bg-[#1a1d21]"
+              className="w-full rounded-none font-mono text-xs text-[#0069d3] hover:bg-[#f4f5f7] dark:text-[#388efa] dark:hover:bg-[#1a1d21]"
               onClick={() => setOpen(false)}
             >
               <Link

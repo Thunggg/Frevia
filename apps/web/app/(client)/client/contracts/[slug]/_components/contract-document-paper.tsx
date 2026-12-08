@@ -147,7 +147,7 @@ export function ContractDocumentPaper({
           </span>
         </div>
         <div className="text-right">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-900">
+          <p className="text-[11px] font-bold text-zinc-900">
             {t("topHeader")}
           </p>
           <p className="font-mono text-xs font-semibold text-zinc-700 mt-0.5">
@@ -216,13 +216,13 @@ export function ContractDocumentPaper({
       <div className="space-y-7 text-xs sm:text-[13px] leading-relaxed text-zinc-700">
         {/* ── 1. PARTIES ── */}
         <section className="pt-2">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-zinc-950 mb-3">
+          <h2 className="text-sm font-bold text-zinc-950 mb-3">
             {t("sec1Title")}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Client */}
             <div>
-              <span className="text-[11px] font-semibold text-zinc-500 uppercase tracking-wider block">
+              <span className="text-[11px] font-semibold text-zinc-500 block">
                 {t("clientLabel")}
               </span>
               <p className="text-sm font-bold text-zinc-950 mt-1">
@@ -236,7 +236,7 @@ export function ContractDocumentPaper({
 
             {/* Freelancer */}
             <div className="md:border-l md:border-zinc-200 md:pl-6">
-              <span className="text-[11px] font-semibold text-zinc-500 uppercase tracking-wider block">
+              <span className="text-[11px] font-semibold text-zinc-500 block">
                 {t("freelancerLabel")}
               </span>
               <p className="text-sm font-bold text-zinc-950 mt-1">
@@ -255,7 +255,7 @@ export function ContractDocumentPaper({
         {/* ── 2. SCOPE AND DELIVERABLES ── */}
         <section>
           <div className="flex items-center justify-between mb-2">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-zinc-950">
+            <h2 className="text-sm font-bold text-zinc-950">
               {t("sec2Title")}
             </h2>
             {canEditContract && onEditContract && (
@@ -288,14 +288,14 @@ export function ContractDocumentPaper({
         {/* ── 3. PRICE AND PAYMENT SCHEDULE (WITH MILESTONE ACTIONS) ── */}
         <section>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-zinc-950">
+            <h2 className="text-sm font-bold text-zinc-950">
               {t("sec3Title")}
             </h2>
             <div className="flex items-center gap-3 self-start sm:self-auto">
               {hasRealMilestones && canViewMilestoneDetail && (
                 <Link
                   href={`${basePath}/contracts/${encodeURIComponent(contract.slug || String(contract.id))}/milestones`}
-                  className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#0069D3] hover:underline"
+                  className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#0069D3] hover:underline"
                 >
                   <span>{tWorkspace("breadcrumbMilestone")}</span>
                   <ArrowUpRight className="size-3.5" />
@@ -400,7 +400,7 @@ export function ContractDocumentPaper({
 
         {/* ── 4. REVISIONS AND EXTRA WORK ── */}
         <section>
-          <h2 className="text-sm font-bold uppercase tracking-wider text-zinc-950 mb-1.5">
+          <h2 className="text-sm font-bold text-zinc-950 mb-1.5">
             {t("sec4Title")}
           </h2>
           <p className="text-zinc-600">{t("sec4Body")}</p>
@@ -410,7 +410,7 @@ export function ContractDocumentPaper({
 
         {/* ── 5. TIMELINE AND CLIENT DEPENDENCIES ── */}
         <section>
-          <h2 className="text-sm font-bold uppercase tracking-wider text-zinc-950 mb-1.5">
+          <h2 className="text-sm font-bold text-zinc-950 mb-1.5">
             {t("sec5Title")}
           </h2>
           <p className="text-zinc-600">
@@ -424,7 +424,7 @@ export function ContractDocumentPaper({
 
         {/* ── 6. OWNERSHIP ── */}
         <section>
-          <h2 className="text-sm font-bold uppercase tracking-wider text-zinc-950 mb-1.5">
+          <h2 className="text-sm font-bold text-zinc-950 mb-1.5">
             {t("sec6Title")}
           </h2>
           <p className="text-zinc-600">{t("sec6Body")}</p>
@@ -434,7 +434,7 @@ export function ContractDocumentPaper({
 
         {/* ── 7. CONFIDENTIALITY AND NON-DISCLOSURE ── */}
         <section>
-          <h2 className="text-sm font-bold uppercase tracking-wider text-zinc-950 mb-1.5">
+          <h2 className="text-sm font-bold text-zinc-950 mb-1.5">
             {t("sec7Title")}
           </h2>
           <p className="text-zinc-600">{t("sec7Body")}</p>
@@ -444,7 +444,7 @@ export function ContractDocumentPaper({
 
         {/* ── 8. ESCROW ARBITRATION AND DISPUTE RESOLUTION ── */}
         <section>
-          <h2 className="text-sm font-bold uppercase tracking-wider text-zinc-950 mb-1.5">
+          <h2 className="text-sm font-bold text-zinc-950 mb-1.5">
             {t("sec8Title")}
           </h2>
           <p className="text-zinc-600">{t("sec8Body")}</p>
@@ -454,7 +454,7 @@ export function ContractDocumentPaper({
 
         {/* ── 9. ANTI-CIRCUMVENTION AND PLATFORM INTEGRITY ── */}
         <section>
-          <h2 className="text-sm font-bold uppercase tracking-wider text-zinc-950 mb-1.5">
+          <h2 className="text-sm font-bold text-zinc-950 mb-1.5">
             {t("sec9Title")}
           </h2>
           <p className="text-zinc-600">{t("sec9Body")}</p>
@@ -464,7 +464,7 @@ export function ContractDocumentPaper({
 
         {/* ── 10. TERMINATION AND CANCELLATION ── */}
         <section>
-          <h2 className="text-sm font-bold uppercase tracking-wider text-zinc-950 mb-1.5">
+          <h2 className="text-sm font-bold text-zinc-950 mb-1.5">
             {t("sec10Title")}
           </h2>
           <p className="text-zinc-600">{t("sec10Body")}</p>
@@ -474,7 +474,7 @@ export function ContractDocumentPaper({
 
         {/* ── 11. GENERAL TERMS AND INDEPENDENT CONTRACTOR ── */}
         <section>
-          <h2 className="text-sm font-bold uppercase tracking-wider text-zinc-950 mb-1.5">
+          <h2 className="text-sm font-bold text-zinc-950 mb-1.5">
             {t("sec11Title")}
           </h2>
           <p className="text-zinc-600">{t("sec11Body")}</p>
@@ -484,7 +484,7 @@ export function ContractDocumentPaper({
 
         {/* ── 12. SIGNATURES AND ELECTRONIC ACKNOWLEDGEMENT ── */}
         <section className="pt-2">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-zinc-950 mb-1.5">
+          <h2 className="text-sm font-bold text-zinc-950 mb-1.5">
             {t("sec12Title")}
           </h2>
           <p className="text-zinc-600 mb-8">{t("sec12Intro")}</p>

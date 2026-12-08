@@ -26,7 +26,7 @@ import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
 import { contractApiRequest } from "@/apiRequests/contract";
 import { useActionPermission } from "@/hooks/use-action-permission";
 import { toEndOfDayIso } from "@/lib/format";
-import { ApiFail } from "@/lib/http";
+import { getApiErrorMessage } from "@/lib/http";
 import type { GetSubmissionResponseType } from "@shared/types";
 
 interface ReviewSubmissionDialogProps {
@@ -130,10 +130,7 @@ export function ReviewSubmissionDialog({
       onOpenChange(false);
     } catch (error) {
       toastError({
-        message:
-          error instanceof ApiFail
-            ? error.response.error.message
-            : t("approveFailed"),
+        message: getApiErrorMessage(error, t("approveFailed")),
       });
     } finally {
       setIsApproving(false);
@@ -190,10 +187,7 @@ export function ReviewSubmissionDialog({
       onOpenChange(false);
     } catch (error) {
       toastError({
-        message:
-          error instanceof ApiFail
-            ? error.response.error.message
-            : t("requestFailed"),
+        message: getApiErrorMessage(error, t("requestFailed")),
       });
     } finally {
       setIsRequestingChanges(false);
@@ -236,7 +230,7 @@ export function ReviewSubmissionDialog({
 
             {/* Freelancer Notes */}
             <div className="space-y-1.5">
-              <h4 className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#686c72] dark:text-[#9a9fa5]">
+              <h4 className="font-mono text-[11px] font-bold text-[#686c72] dark:text-[#9a9fa5]">
                 {t("notesHeading")}
               </h4>
               <div className="whitespace-pre-wrap rounded-none border border-[#090a0c]/12 bg-[#f4f5f7]/50 p-4 leading-relaxed dark:border-white/10 dark:bg-[#1a1d21]/50">
@@ -247,7 +241,7 @@ export function ReviewSubmissionDialog({
             {/* Links */}
             {submission.links && submission.links.length > 0 && (
               <div className="space-y-1.5">
-                <h4 className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#686c72] dark:text-[#9a9fa5]">
+                <h4 className="font-mono text-[11px] font-bold text-[#686c72] dark:text-[#9a9fa5]">
                   {t("linksHeading")}
                 </h4>
                 <div className="space-y-2">
@@ -270,7 +264,7 @@ export function ReviewSubmissionDialog({
             {/* Files */}
             {submission.files && submission.files.length > 0 && (
               <div className="space-y-1.5">
-                <h4 className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#686c72] dark:text-[#9a9fa5]">
+                <h4 className="font-mono text-[11px] font-bold text-[#686c72] dark:text-[#9a9fa5]">
                   {t("filesHeading")}
                 </h4>
                 <div className="space-y-2">
@@ -308,7 +302,7 @@ export function ReviewSubmissionDialog({
             {showChangesForm && (
               <form onSubmit={handleRequestChanges} className="space-y-3 border-t border-[#090a0c]/12 pt-3 dark:border-white/10">
                 <div>
-                  <label className="block font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
+                  <label className="block font-mono text-[11px] font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                     {t("changesLabel")} <span className="text-rose-500">*</span>
                   </label>
                   <textarea
@@ -322,7 +316,7 @@ export function ReviewSubmissionDialog({
                 </div>
 
                 <div>
-                  <label className="block font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
+                  <label className="block font-mono text-[11px] font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                     {t("dueDateLabel")}
                   </label>
                   <input
@@ -340,7 +334,7 @@ export function ReviewSubmissionDialog({
                     variant="outline"
                     size="sm"
                     onClick={() => setShowChangesForm(false)}
-                    className="cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
+                    className="cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/15"
                   >
                     {t("back")}
                   </Button>
@@ -348,7 +342,7 @@ export function ReviewSubmissionDialog({
                     type="submit"
                     size="sm"
                     disabled={isRequestingChanges}
-                    className="cursor-pointer rounded-none bg-amber-600 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-white hover:bg-amber-700"
+                    className="cursor-pointer rounded-none bg-amber-600 font-mono text-[11px] font-semibold text-white hover:bg-amber-700"
                   >
                     {isRequestingChanges ? (
                       <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -396,7 +390,7 @@ export function ReviewSubmissionDialog({
                   type="button"
                   variant="outline"
                   onClick={() => setShowChangesForm(true)}
-                  className="w-full cursor-pointer rounded-none border-amber-500/40 font-mono text-[11px] uppercase tracking-[0.06em] text-amber-700 hover:bg-amber-50 dark:border-amber-800 dark:text-amber-400 dark:hover:bg-amber-950/30 sm:w-auto"
+                  className="w-full cursor-pointer rounded-none border-amber-500/40 font-mono text-[11px] text-amber-700 hover:bg-amber-50 dark:border-amber-800 dark:text-amber-400 dark:hover:bg-amber-950/30 sm:w-auto"
                 >
                   <RotateCcw className="mr-1.5 size-3.5" />
                   {t("requestChanges")}
@@ -408,7 +402,7 @@ export function ReviewSubmissionDialog({
                   type="button"
                   disabled={isApproving}
                   onClick={() => void handleApprove()}
-                  className="w-full cursor-pointer rounded-none bg-emerald-600 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-white hover:bg-emerald-700 sm:w-auto"
+                  className="w-full cursor-pointer rounded-none bg-emerald-600 font-mono text-[11px] font-semibold text-white hover:bg-emerald-700 sm:w-auto"
                 >
                   {isApproving ? (
                     <Loader2 className="mr-1.5 size-3.5 animate-spin" />

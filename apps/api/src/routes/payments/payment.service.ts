@@ -4,6 +4,7 @@ import {
   Injectable,
   Logger,
   Optional,
+  UnprocessableEntityException,
 } from '@nestjs/common';
 import Stripe from 'stripe';
 import {
@@ -33,8 +34,10 @@ import {
   MilestoneNotEligibleForFundingException,
   MilestoneNotFundedException,
   PaymentForbiddenException,
+  RefundFailedException,
   StripeAccountNotConnectedException,
   StripeOnboardingIncompleteException,
+  TransferFailedException,
   WebhookSignatureInvalidException,
 } from './payment.error';
 import { PaymentRepository } from './payment.repo';
@@ -333,6 +336,20 @@ export class PaymentService {
 
     if (contract.expiresAt && new Date(contract.expiresAt) < new Date()) {
       throw ContractExpiredException();
+    }
+
+    const totalMilestonesBudget =
+      Math.round(
+        contract.milestones.reduce((sum, m) => sum + Number(m.amount), 0) * 100,
+      ) / 100;
+    if (Math.abs(totalMilestonesBudget - Number(contract.totalAmount)) > 0.01) {
+      throw new UnprocessableEntityException([
+        {
+          message:
+            'Total milestone amounts must equal the contract total budget',
+          path: 'milestones',
+        },
+      ]);
     }
 
     const uniqueIds = Array.from(new Set(milestoneIds));
@@ -881,8 +898,15 @@ export class PaymentService {
       throw PaymentForbiddenException();
     }
 
-    if (milestone.status === MilestoneStatus.DISPUTED) {
-      throw PaymentForbiddenException();
+    if (milestone.contract.status !== ContractStatus.ACTIVE) {
+      throw ContractNotActiveException();
+    }
+
+    if (
+      milestone.status === MilestoneStatus.DISPUTED ||
+      milestone.status === MilestoneStatus.PENDING
+    ) {
+      throw MilestoneNotEligibleForFundingException();
     }
 
     if (milestone.paymentStatus === MilestonePaymentStatus.RELEASED) {
@@ -922,45 +946,17 @@ export class PaymentService {
       },
     });
 
-    await this.paymentRepo.updateMilestonePaymentStatus(
-      milestoneId,
-      MilestonePaymentStatus.RELEASED,
-      MilestoneStatus.COMPLETED,
-    );
-
-    await this.paymentRepo.approvePendingSubmissionsForMilestone(milestoneId);
-
-    await this.paymentRepo.createTransaction({
-      userId: freelancer.id,
+    const releaseResult = await this.paymentRepo.applyManualReleaseTransaction({
       contractId,
       milestoneId,
-      amount: freelancerPayout,
-      currency: 'usd',
-      type: TransactionType.MILESTONE_PAYOUT,
-      status: TransactionStatus.SUCCEEDED,
-      stripeTransferId: transfer.id,
+      freelancerId: freelancer.id,
+      transferId: transfer.id,
+      payoutAmount: freelancerPayout,
+      feeAmount: freelancerFee,
     });
-
-    if (freelancerFee > 0) {
-      await this.paymentRepo.createTransaction({
-        userId: freelancer.id,
-        contractId,
-        milestoneId,
-        amount: freelancerFee,
-        currency: 'usd',
-        type: TransactionType.PLATFORM_FEE,
-        status: TransactionStatus.SUCCEEDED,
-        metadata: {
-          type: 'FREELANCER_RELEASE_FEE',
-          feeRole: 'FREELANCER',
-          feePercent: 5,
-          transferId: transfer.id,
-        } as Prisma.InputJsonValue,
-      });
+    if (!releaseResult.released) {
+      throw MilestoneAlreadyReleasedException();
     }
-
-    await this.paymentRepo.checkAndCompleteFreelancerFee(contractId);
-    await this.paymentRepo.syncContractCompletion(contractId);
 
     await this.notificationService?.sendMany([
       {
@@ -1013,11 +1009,16 @@ export class PaymentService {
       clientAmount,
     } = params;
 
-    // 1. Process Client refund first if any
+    // Kiểm tra trước cả 2 vế hoàn tiền & giải ngân trước khi gọi Stripe để tránh lệch 1 chiều
+    let targetRefundDeposit:
+      | Awaited<
+          ReturnType<PaymentRepository['findContractEscrowDeposits']>
+        >[number]
+      | undefined;
     if (clientAmount > 0) {
       const deposits =
         await this.paymentRepo.findContractEscrowDeposits(contractId);
-      const targetDeposit =
+      targetRefundDeposit =
         deposits.find((d) => {
           if (!d.stripePaymentIntentId) return false;
           const meta = (d.metadata as { milestoneIds?: unknown } | null) ?? {};
@@ -1025,37 +1026,14 @@ export class PaymentService {
             return meta.milestoneIds.map(Number).includes(milestoneId);
           }
           return d.milestoneId === milestoneId;
-        }) ?? deposits[0];
+        }) ?? deposits.find((d) => Boolean(d.stripePaymentIntentId));
 
-      if (targetDeposit?.stripePaymentIntentId) {
-        const refund = await this.stripeService.createRefund({
-          paymentIntentId: targetDeposit.stripePaymentIntentId,
-          amountInCents: Math.round(clientAmount * 100),
-          idempotencyKey: `dispute-refund-${disputeId}`,
-          metadata: {
-            type: TransactionType.REFUND,
-            contractId: String(contractId),
-            disputeId: String(disputeId),
-            milestoneId: String(milestoneId),
-            reason: 'dispute_settlement',
-          },
-        });
-
-        await this.paymentRepo.createTransaction({
-          userId: clientId,
-          contractId,
-          milestoneId,
-          disputeId,
-          amount: clientAmount,
-          currency: 'usd',
-          type: TransactionType.REFUND,
-          status: TransactionStatus.SUCCEEDED,
-          stripeRefundId: refund.id,
-        });
+      if (!targetRefundDeposit?.stripePaymentIntentId) {
+        throw RefundFailedException();
       }
     }
 
-    // 2. Process Freelancer payout
+    let freelancerStripeAccountId: string | undefined;
     if (freelancerAmount > 0) {
       const freelancer = await this.paymentRepo.findUserById(freelancerId);
       if (!freelancer?.stripeAccountId) {
@@ -1064,7 +1042,39 @@ export class PaymentService {
       if (!freelancer.stripeOnboardingCompleted) {
         throw StripeOnboardingIncompleteException();
       }
+      freelancerStripeAccountId = freelancer.stripeAccountId;
+    }
 
+    // 1. Process Client refund first if any
+    if (clientAmount > 0 && targetRefundDeposit?.stripePaymentIntentId) {
+      const refund = await this.stripeService.createRefund({
+        paymentIntentId: targetRefundDeposit.stripePaymentIntentId,
+        amountInCents: Math.round(clientAmount * 100),
+        idempotencyKey: `dispute-refund-${disputeId}`,
+        metadata: {
+          type: TransactionType.REFUND,
+          contractId: String(contractId),
+          disputeId: String(disputeId),
+          milestoneId: String(milestoneId),
+          reason: 'dispute_settlement',
+        },
+      });
+
+      await this.paymentRepo.createTransaction({
+        userId: clientId,
+        contractId,
+        milestoneId,
+        disputeId,
+        amount: clientAmount,
+        currency: 'usd',
+        type: TransactionType.REFUND,
+        status: TransactionStatus.SUCCEEDED,
+        stripeRefundId: refund.id,
+      });
+    }
+
+    // 2. Process Freelancer payout
+    if (freelancerAmount > 0 && freelancerStripeAccountId) {
       const freelancerFee = Math.round(freelancerAmount * 0.05 * 100) / 100;
       const freelancerPayout =
         Math.round((freelancerAmount - freelancerFee) * 100) / 100;
@@ -1073,7 +1083,7 @@ export class PaymentService {
       const transfer = await this.stripeService.createTransfer({
         amountInCents,
         currency: 'usd',
-        destination: freelancer.stripeAccountId,
+        destination: freelancerStripeAccountId,
         transferGroup: `contract_${contractId}`,
         idempotencyKey: `dispute-transfer-${disputeId}`,
         metadata: {
@@ -1135,26 +1145,46 @@ export class PaymentService {
 
     const refundResults: { refundId: string; amount: number }[] = [];
     const refundedMilestoneIds = new Set<number>();
+    let failedRefundCount = 0;
+
     for (const deposit of deposits) {
       if (!deposit.stripePaymentIntentId) continue;
 
       const meta =
         (deposit.metadata as { milestoneIds?: unknown } | null) ?? {};
-      let refundableAmount = Number(deposit.amount);
+      let refundableAmount = 0;
       const depositMilestoneIds: number[] = [];
       if (Array.isArray(meta.milestoneIds)) {
         refundableAmount = meta.milestoneIds.reduce<number>((sum, rawId) => {
           const mId = Number(rawId);
-          const milestoneAmount = fundedByMilestoneId.get(mId) ?? 0;
+          const milestoneAmount = refundedMilestoneIds.has(mId)
+            ? 0
+            : (fundedByMilestoneId.get(mId) ?? 0);
           if (milestoneAmount > 0) depositMilestoneIds.push(mId);
           return Math.round((sum + milestoneAmount) * 100) / 100;
         }, 0);
       } else if (deposit.milestoneId) {
-        refundableAmount = fundedByMilestoneId.get(deposit.milestoneId) ?? 0;
+        const milestoneAmount = refundedMilestoneIds.has(deposit.milestoneId)
+          ? 0
+          : (fundedByMilestoneId.get(deposit.milestoneId) ?? 0);
+        refundableAmount = milestoneAmount;
         if (refundableAmount > 0) depositMilestoneIds.push(deposit.milestoneId);
+      } else {
+        // Fallback nếu deposit thiếu metadata.milestoneIds: khớp tuần tự với các milestone đang FUNDED còn lại
+        const depositCap = Number(deposit.amount);
+        let remainingCap = depositCap;
+        for (const [mId, mAmt] of fundedByMilestoneId.entries()) {
+          if (refundedMilestoneIds.has(mId)) continue;
+          if (mAmt > 0 && mAmt <= remainingCap + 0.01) {
+            depositMilestoneIds.push(mId);
+            refundableAmount =
+              Math.round((refundableAmount + mAmt) * 100) / 100;
+            remainingCap = Math.round((remainingCap - mAmt) * 100) / 100;
+          }
+        }
       }
 
-      if (refundableAmount <= 0) continue;
+      if (refundableAmount <= 0 || depositMilestoneIds.length === 0) continue;
 
       try {
         const refund = await this.stripeService.createRefund({
@@ -1188,6 +1218,7 @@ export class PaymentService {
           amount: refundableAmount,
         });
       } catch (err) {
+        failedRefundCount++;
         this.logger.error(
           `Failed to refund deposit tx #${deposit.id} for contract #${contractId}:`,
           err,
@@ -1203,6 +1234,10 @@ export class PaymentService {
         MilestonePaymentStatus.FUNDED,
         MilestonePaymentStatus.REFUNDED,
       );
+    }
+
+    if (failedRefundCount > 0) {
+      throw RefundFailedException();
     }
 
     return {
@@ -1239,43 +1274,46 @@ export class PaymentService {
       const milestoneAmount = Number(m.amount);
       if (cancelledByRole === 'freelancer') {
         // Freelancer cancels -> 100% refund of all funded milestones to Client
+        const escrowTx = await this.paymentRepo.findEscrowDepositTransaction(
+          m.id,
+          contractId,
+        );
+        if (!escrowTx?.stripePaymentIntentId) {
+          throw RefundFailedException();
+        }
+        let refund: Stripe.Refund;
         try {
-          const escrowTx = await this.paymentRepo.findEscrowDepositTransaction(
-            m.id,
-            contractId,
-          );
-          if (escrowTx?.stripePaymentIntentId) {
-            const refund = await this.stripeService.createRefund({
-              paymentIntentId: escrowTx.stripePaymentIntentId,
-              amountInCents: Math.round(milestoneAmount * 100),
-              metadata: {
-                type: TransactionType.REFUND,
-                contractId: String(contractId),
-                milestoneId: String(m.id),
-                reason: 'FREELANCER_CANCELLED_CONTRACT',
-              },
-              idempotencyKey: `refund-cancel-contract-${contractId}-m-${m.id}`,
-            });
-
-            await this.paymentRepo.applyMilestoneRefundTransaction({
-              milestoneId: m.id,
-              contractId,
-              contractSlug: contract.slug,
-              clientId: contract.clientId,
-              freelancerId: contract.freelancerId,
-              milestoneTitle: m.title,
-              amount: milestoneAmount,
-              refundId: refund.id,
+          refund = await this.stripeService.createRefund({
+            paymentIntentId: escrowTx.stripePaymentIntentId,
+            amountInCents: Math.round(milestoneAmount * 100),
+            metadata: {
+              type: TransactionType.REFUND,
+              contractId: String(contractId),
+              milestoneId: String(m.id),
               reason: 'FREELANCER_CANCELLED_CONTRACT',
-              isAuto: true,
-            });
-            refundedMilestoneIds.push(m.id);
-          }
+            },
+            idempotencyKey: `refund-cancel-contract-${contractId}-m-${m.id}`,
+          });
         } catch (err) {
           this.logger.error(
             `Failed to refund milestone #${m.id} on contract #${contractId} freelancer cancel: ${err instanceof Error ? err.message : String(err)}`,
           );
+          throw RefundFailedException();
         }
+
+        await this.paymentRepo.applyMilestoneRefundTransaction({
+          milestoneId: m.id,
+          contractId,
+          contractSlug: contract.slug,
+          clientId: contract.clientId,
+          freelancerId: contract.freelancerId,
+          milestoneTitle: m.title,
+          amount: milestoneAmount,
+          refundId: refund.id,
+          reason: 'FREELANCER_CANCELLED_CONTRACT',
+          isAuto: true,
+        });
+        refundedMilestoneIds.push(m.id);
       } else {
         // Client cancels:
         const isWorkInProgressOrSubmitted =
@@ -1285,25 +1323,22 @@ export class PaymentService {
 
         if (isWorkInProgressOrSubmitted) {
           // Release to freelancer!
+          const freelancer = contract.freelancer;
+          if (!freelancer?.stripeAccountId) {
+            throw StripeAccountNotConnectedException();
+          }
+          if (!freelancer?.stripeOnboardingCompleted) {
+            throw StripeOnboardingIncompleteException();
+          }
+
+          const freelancerFee = Math.round(milestoneAmount * 0.05 * 100) / 100;
+          const freelancerPayout =
+            Math.round((milestoneAmount - freelancerFee) * 100) / 100;
+          const amountInCents = Math.round(freelancerPayout * 100);
+
+          let transfer: Stripe.Transfer;
           try {
-            const freelancer = contract.freelancer;
-            const freelancerFee =
-              Math.round(milestoneAmount * 0.05 * 100) / 100;
-            const freelancerPayout =
-              Math.round((milestoneAmount - freelancerFee) * 100) / 100;
-            const amountInCents = Math.round(freelancerPayout * 100);
-
-            if (
-              !freelancer?.stripeAccountId ||
-              !freelancer?.stripeOnboardingCompleted
-            ) {
-              this.logger.warn(
-                `Skipping payout release for milestone #${m.id} on client cancel: freelancer #${contract.freelancerId} has not completed Stripe Connect onboarding.`,
-              );
-              continue;
-            }
-
-            const transfer = await this.stripeService.createTransfer({
+            transfer = await this.stripeService.createTransfer({
               amountInCents,
               currency: 'usd',
               destination: freelancer.stripeAccountId,
@@ -1317,92 +1352,95 @@ export class PaymentService {
                 freelancerFee: String(freelancerFee),
               },
             });
-            const transferId = transfer.id;
-
-            await this.paymentRepo.updateMilestonePaymentStatus(
-              m.id,
-              MilestonePaymentStatus.RELEASED,
-              MilestoneStatus.COMPLETED,
-            );
-
-            await this.paymentRepo.approvePendingSubmissionsForMilestone(m.id);
-
-            await this.paymentRepo.createTransaction({
-              userId: contract.freelancerId,
-              contractId,
-              milestoneId: m.id,
-              amount: freelancerPayout,
-              currency: 'usd',
-              type: TransactionType.MILESTONE_PAYOUT,
-              status: TransactionStatus.SUCCEEDED,
-              stripeTransferId: transferId,
-            });
-
-            if (freelancerFee > 0) {
-              await this.paymentRepo.createTransaction({
-                userId: contract.freelancerId,
-                contractId,
-                milestoneId: m.id,
-                amount: freelancerFee,
-                currency: 'usd',
-                type: TransactionType.PLATFORM_FEE,
-                status: TransactionStatus.SUCCEEDED,
-                metadata: {
-                  type: 'FREELANCER_RELEASE_FEE',
-                  feeRole: 'FREELANCER',
-                  feePercent: 5,
-                  transferId,
-                } as Prisma.InputJsonValue,
-              });
-            }
-
-            await this.paymentRepo.checkAndCompleteFreelancerFee(contractId);
-            releasedMilestoneIds.push(m.id);
           } catch (err) {
             this.logger.error(
               `Failed to release milestone #${m.id} on client cancel: ${err instanceof Error ? err.message : String(err)}`,
             );
+            throw TransferFailedException();
           }
+          const transferId = transfer.id;
+
+          await this.paymentRepo.updateMilestonePaymentStatus(
+            m.id,
+            MilestonePaymentStatus.RELEASED,
+            MilestoneStatus.COMPLETED,
+          );
+
+          await this.paymentRepo.approvePendingSubmissionsForMilestone(m.id);
+
+          await this.paymentRepo.createTransaction({
+            userId: contract.freelancerId,
+            contractId,
+            milestoneId: m.id,
+            amount: freelancerPayout,
+            currency: 'usd',
+            type: TransactionType.MILESTONE_PAYOUT,
+            status: TransactionStatus.SUCCEEDED,
+            stripeTransferId: transferId,
+          });
+
+          if (freelancerFee > 0) {
+            await this.paymentRepo.createTransaction({
+              userId: contract.freelancerId,
+              contractId,
+              milestoneId: m.id,
+              amount: freelancerFee,
+              currency: 'usd',
+              type: TransactionType.PLATFORM_FEE,
+              status: TransactionStatus.SUCCEEDED,
+              metadata: {
+                type: 'FREELANCER_RELEASE_FEE',
+                feeRole: 'FREELANCER',
+                feePercent: 5,
+                transferId,
+              } as Prisma.InputJsonValue,
+            });
+          }
+
+          await this.paymentRepo.checkAndCompleteFreelancerFee(contractId);
+          releasedMilestoneIds.push(m.id);
         } else {
           // Unstarted milestone -> Refund to client!
+          const escrowTx = await this.paymentRepo.findEscrowDepositTransaction(
+            m.id,
+            contractId,
+          );
+          if (!escrowTx?.stripePaymentIntentId) {
+            throw RefundFailedException();
+          }
+          let refund: Stripe.Refund;
           try {
-            const escrowTx =
-              await this.paymentRepo.findEscrowDepositTransaction(
-                m.id,
-                contractId,
-              );
-            if (escrowTx?.stripePaymentIntentId) {
-              const refund = await this.stripeService.createRefund({
-                paymentIntentId: escrowTx.stripePaymentIntentId,
-                amountInCents: Math.round(milestoneAmount * 100),
-                metadata: {
-                  type: TransactionType.REFUND,
-                  contractId: String(contractId),
-                  milestoneId: String(m.id),
-                  reason: 'CLIENT_CANCELLED_UNSTARTED_MILESTONE',
-                },
-                idempotencyKey: `refund-cancel-contract-${contractId}-m-${m.id}`,
-              });
-
-              await this.paymentRepo.applyMilestoneRefundTransaction({
-                milestoneId: m.id,
-                contractId,
-                contractSlug: contract.slug,
-                clientId: contract.clientId,
-                freelancerId: contract.freelancerId,
-                milestoneTitle: m.title,
-                amount: milestoneAmount,
-                refundId: refund.id,
+            refund = await this.stripeService.createRefund({
+              paymentIntentId: escrowTx.stripePaymentIntentId,
+              amountInCents: Math.round(milestoneAmount * 100),
+              metadata: {
+                type: TransactionType.REFUND,
+                contractId: String(contractId),
+                milestoneId: String(m.id),
                 reason: 'CLIENT_CANCELLED_UNSTARTED_MILESTONE',
-                isAuto: true,
-              });
-              refundedMilestoneIds.push(m.id);
-            }
+              },
+              idempotencyKey: `refund-cancel-contract-${contractId}-m-${m.id}`,
+            });
           } catch (err) {
             this.logger.error(
               `Failed to refund milestone #${m.id} on client cancel: ${err instanceof Error ? err.message : String(err)}`,
             );
+            throw RefundFailedException();
           }
+
+          await this.paymentRepo.applyMilestoneRefundTransaction({
+            milestoneId: m.id,
+            contractId,
+            contractSlug: contract.slug,
+            clientId: contract.clientId,
+            freelancerId: contract.freelancerId,
+            milestoneTitle: m.title,
+            amount: milestoneAmount,
+            refundId: refund.id,
+            reason: 'CLIENT_CANCELLED_UNSTARTED_MILESTONE',
+            isAuto: true,
+          });
+          refundedMilestoneIds.push(m.id);
         }
       }
     }

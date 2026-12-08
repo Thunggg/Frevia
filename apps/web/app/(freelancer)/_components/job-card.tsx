@@ -233,7 +233,7 @@ export function JobCard({
 
     if (job.status === "CLOSED") {
       return (
-        <span className="inline-flex items-center rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#686c72] dark:border-white/15 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
+        <span className="inline-flex items-center rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#686c72] dark:border-white/15 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
           {t("statusClosed")}
         </span>
       );
@@ -241,7 +241,7 @@ export function JobCard({
 
     if (job.status === "IN_PROGRESS") {
       return (
-        <span className="inline-flex items-center rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:border-white/15 dark:bg-[#1a1d21] dark:text-[#f0f2f5]">
+        <span className="inline-flex items-center rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#090a0c] dark:border-white/15 dark:bg-[#1a1d21] dark:text-[#f0f2f5]">
           {t("statusInProgress")}
         </span>
       );
@@ -249,7 +249,7 @@ export function JobCard({
 
     if (job.status === "COMPLETED") {
       return (
-        <span className="inline-flex items-center rounded-none border border-[#0069d3]/30 bg-[#0069d3]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#0069d3] dark:border-[#388efa]/30 dark:bg-[#388efa]/15 dark:text-[#388efa]">
+        <span className="inline-flex items-center rounded-none border border-[#0069d3]/30 bg-[#0069d3]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#0069d3] dark:border-[#388efa]/30 dark:bg-[#388efa]/15 dark:text-[#388efa]">
           {t("statusCompleted")}
         </span>
       );
@@ -257,7 +257,7 @@ export function JobCard({
 
     if (job.status === "CANCELLED") {
       return (
-        <span className="inline-flex items-center rounded-none border border-red-500/30 bg-red-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-red-600 dark:text-red-400">
+        <span className="inline-flex items-center rounded-none border border-red-500/30 bg-red-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-red-600 dark:text-red-400">
           {t("statusCancelled")}
         </span>
       );
@@ -265,14 +265,14 @@ export function JobCard({
 
     if (isExpired) {
       return (
-        <span className="inline-flex items-center rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#686c72] dark:border-white/15 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
+        <span className="inline-flex items-center rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#686c72] dark:border-white/15 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
           {t("statusExpired")}
         </span>
       );
     }
 
     return (
-      <span className="inline-flex items-center rounded-none border border-[#0069d3]/30 bg-[#0069d3]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#0069d3] dark:border-[#388efa]/30 dark:bg-[#388efa]/15 dark:text-[#388efa]">
+      <span className="inline-flex items-center rounded-none border border-[#0069d3]/30 bg-[#0069d3]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#0069d3] dark:border-[#388efa]/30 dark:bg-[#388efa]/15 dark:text-[#388efa]">
         {t("statusOpen")}
       </span>
     );
@@ -319,12 +319,12 @@ export function JobCard({
               }}
               className={
                 isEditorial
-                  ? `inline-flex items-center gap-1.5 rounded-none border border-[var(--lp-accent)]/30 bg-[var(--lp-accent-glow)] px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.04em] text-[var(--lp-accent)] ${
+                  ? `inline-flex items-center gap-1.5 rounded-none border border-[var(--lp-accent)]/30 bg-[var(--lp-accent-glow)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--lp-accent)] ${
                       recommendationId && onViewExplanation
                         ? "cursor-pointer hover:border-[var(--lp-accent)]"
                         : ""
                     }`
-                  : `inline-flex items-center gap-1 rounded-none border border-[#0069d3]/30 bg-[#0069d3]/10 px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.04em] text-[#0069d3] dark:border-[#388efa]/30 dark:bg-[#388efa]/15 dark:text-[#388efa] ${
+                  : `inline-flex items-center gap-1 rounded-none border border-[#0069d3]/30 bg-[#0069d3]/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#0069d3] dark:border-[#388efa]/30 dark:bg-[#388efa]/15 dark:text-[#388efa] ${
                       recommendationId && onViewExplanation
                         ? "hover:border-[#0069d3] cursor-pointer"
                         : ""
@@ -346,8 +346,8 @@ export function JobCard({
             <span
               className={
                 isEditorial
-                  ? "inline-flex items-center rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--lp-fg-muted)]"
-                  : "inline-flex items-center rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.04em] text-[#686c72] dark:border-white/15 dark:bg-[#1a1d21] dark:text-[#9a9fa5]"
+                  ? "inline-flex items-center rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-2.5 py-1 font-mono text-[11px] text-[var(--lp-fg-muted)]"
+                  : "inline-flex items-center rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-2.5 py-0.5 font-mono text-[10px] text-[#686c72] dark:border-white/15 dark:bg-[#1a1d21] dark:text-[#9a9fa5]"
               }
             >
               {t("positionsFilledLabel", {
@@ -405,8 +405,8 @@ export function JobCard({
             prefetch={false}
             className={
               isEditorial
-                ? "inline-flex shrink-0 items-center gap-1.5 self-start sm:self-auto rounded-none border border-[var(--lp-accent)] bg-[var(--lp-accent)] px-4 py-2 font-mono text-xs uppercase tracking-[0.06em] text-white transition-colors hover:bg-[var(--lp-hero-cta-hover)]"
-                : "inline-flex shrink-0 items-center gap-1.5 self-start sm:self-auto rounded-none border border-[#0069d3] bg-[#0069d3] px-4 py-1.5 font-mono text-xs uppercase tracking-[0.06em] text-white transition-colors hover:bg-[#005bb8] dark:border-[#388efa] dark:bg-[#388efa] dark:hover:bg-[#1a7ae0]"
+                ? "inline-flex shrink-0 items-center gap-1.5 self-start sm:self-auto rounded-none border border-[var(--lp-accent)] bg-[var(--lp-accent)] px-4 py-2 font-mono text-xs text-white transition-colors hover:bg-[var(--lp-hero-cta-hover)]"
+                : "inline-flex shrink-0 items-center gap-1.5 self-start sm:self-auto rounded-none border border-[#0069d3] bg-[#0069d3] px-4 py-1.5 font-mono text-xs text-white transition-colors hover:bg-[#005bb8] dark:border-[#388efa] dark:bg-[#388efa] dark:hover:bg-[#1a7ae0]"
             }
           >
             {t("applyNow")}
@@ -494,8 +494,8 @@ export function JobCard({
             prefetch={false}
             className={
               isEditorial
-                ? "rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--lp-fg-sub)] transition-colors hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)] cursor-pointer"
-                : "rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.04em] text-[#4b5563] transition-colors hover:border-[#0069d3] hover:text-[#0069d3] dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#c7ccd2] dark:hover:border-[#388efa] dark:hover:text-[#388efa] cursor-pointer"
+                ? "rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-3 py-1.5 font-mono text-[11px] text-[var(--lp-fg-sub)] transition-colors hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)] cursor-pointer"
+                : "rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-2.5 py-1 font-mono text-[11px] text-[#4b5563] transition-colors hover:border-[#0069d3] hover:text-[#0069d3] dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#c7ccd2] dark:hover:border-[#388efa] dark:hover:text-[#388efa] cursor-pointer"
             }
           >
             {skill.name}
@@ -521,8 +521,8 @@ export function JobCard({
             prefetch={false}
             className={
               isEditorial
-                ? "inline-flex items-center gap-1.5 rounded-none border border-[var(--lp-ring)] bg-transparent px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--lp-fg-muted)] transition-colors hover:border-[var(--lp-accent)] hover:text-[var(--lp-fg)]"
-                : "inline-flex items-center gap-1 rounded-none border border-[#090a0c]/15 bg-transparent px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.04em] text-[#686c72] hover:border-[#0069d3] hover:text-[#090a0c] dark:border-white/12 dark:text-[#9a9fa5] dark:hover:border-[#388efa] dark:hover:text-[#f0f2f5]"
+                ? "inline-flex items-center gap-1.5 rounded-none border border-[var(--lp-ring)] bg-transparent px-3 py-1.5 font-mono text-[11px] text-[var(--lp-fg-muted)] transition-colors hover:border-[var(--lp-accent)] hover:text-[var(--lp-fg)]"
+                : "inline-flex items-center gap-1 rounded-none border border-[#090a0c]/15 bg-transparent px-2.5 py-1 font-mono text-[11px] text-[#686c72] hover:border-[#0069d3] hover:text-[#090a0c] dark:border-white/12 dark:text-[#9a9fa5] dark:hover:border-[#388efa] dark:hover:text-[#f0f2f5]"
             }
           >
             <Tag className="size-3" />

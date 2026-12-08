@@ -54,7 +54,7 @@ import { ContractPdfService } from '../../shared/services/contract-pdf.service';
 import { PaymentService } from '../payments/payment.service';
 import { AppNotificationService } from '../../shared/services/app-notification.service';
 
-const ALLOWED_PROPOSAL_STATUSES = ['SUBMITTED', 'HIRED'];
+const ALLOWED_PROPOSAL_STATUSES = ['SUBMITTED'];
 
 @Injectable()
 export class ContractService implements OnModuleInit, OnModuleDestroy {
@@ -266,6 +266,26 @@ export class ContractService implements OnModuleInit, OnModuleDestroy {
       if (isFreelancer && contract.signedByFreelancer)
         throw AlreadySignedException();
 
+      if (
+        isClient &&
+        typeof this.contractRepository.findContractMilestonesWithStatus ===
+          'function'
+      ) {
+        const milestones =
+          await this.contractRepository.findContractMilestonesWithStatus(
+            contractId,
+          );
+        if (Array.isArray(milestones) && milestones.length > 0) {
+          const milestonesTotal = milestones.reduce(
+            (sum, m) => sum + Number((m as { amount?: unknown }).amount ?? 0),
+            0,
+          );
+          if (Math.abs(milestonesTotal - Number(contract.totalAmount)) > 0.01) {
+            throw MilestoneAmountMismatchException();
+          }
+        }
+      }
+
       if (isFreelancer && !contract.signedByClient) {
         throw ClientMustSignFirstException();
       }
@@ -375,33 +395,18 @@ export class ContractService implements OnModuleInit, OnModuleDestroy {
       }
 
       if (contract.holdPaymentIntentId) {
-        try {
-          await this.paymentService.cancelContractHold(
-            contract.holdPaymentIntentId,
-            reason || 'Freelancer declined contract offer',
-          );
-        } catch (cancelErr) {
-          this.logger.error(
-            `Failed to cancel hold intent ${contract.holdPaymentIntentId} on reject for contract #${contractId}:`,
-            cancelErr,
-          );
-        }
+        await this.paymentService.cancelContractHold(
+          contract.holdPaymentIntentId,
+          reason || 'Freelancer declined contract offer',
+        );
       }
+
+      await this.paymentService.refundContractEscrow(contractId);
 
       const rejected = await this.contractRepository.rejectContract(
         contractId,
         reason,
       );
-
-      // Fallback hoàn tiền nếu có khoản escrow đã từng được capture trước đó
-      try {
-        await this.paymentService.refundContractEscrow(contractId);
-      } catch (refundErr) {
-        this.logger.error(
-          `Failed to auto-refund deposit on contract reject for #${contractId}:`,
-          refundErr,
-        );
-      }
 
       return rejected;
     } catch (error) {
@@ -515,17 +520,10 @@ export class ContractService implements OnModuleInit, OnModuleDestroy {
         contract.holdPaymentIntentId &&
         contract.status !== ContractStatus.ACTIVE
       ) {
-        try {
-          await this.paymentService.cancelContractHold(
-            contract.holdPaymentIntentId,
-            'Contract cancelled prior to capture',
-          );
-        } catch (cancelErr) {
-          this.logger.error(
-            `Failed to cancel hold intent ${contract.holdPaymentIntentId} on cancel for contract #${contractId}:`,
-            cancelErr,
-          );
-        }
+        await this.paymentService.cancelContractHold(
+          contract.holdPaymentIntentId,
+          'Contract cancelled prior to capture',
+        );
       }
 
       if (contract.status === ContractStatus.ACTIVE) {
@@ -550,17 +548,10 @@ export class ContractService implements OnModuleInit, OnModuleDestroy {
           ? 'client'
           : 'freelancer';
 
-        try {
-          await this.paymentService.settleContractEscrowOnCancel(
-            contractId,
-            cancelledByRole,
-          );
-        } catch (refundErr) {
-          this.logger.error(
-            `Failed to settle escrow on cancel for contract #${contractId}:`,
-            refundErr,
-          );
-        }
+        await this.paymentService.settleContractEscrowOnCancel(
+          contractId,
+          cancelledByRole,
+        );
       }
 
       const cancelled =

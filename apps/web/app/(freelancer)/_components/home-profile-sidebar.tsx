@@ -59,7 +59,7 @@ export function HomeProfileSidebar({
             >
               {displayName}
             </Link>
-            <p className="mt-0.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-[var(--lp-accent)]">
+            <p className="mt-0.5 font-mono text-[10.5px] text-[var(--lp-accent)]">
               {t("defaultRoleBadge")}
             </p>
           </div>
@@ -68,7 +68,7 @@ export function HomeProfileSidebar({
         {/* Profile Visibility */}
         <div className="space-y-1.5 border-t border-[var(--lp-ring)] pt-3">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
+            <span className="font-mono text-[11px] text-[var(--lp-fg-muted)]">
               {t("profileVisibility")}
             </span>
             <Link
@@ -117,7 +117,7 @@ export function HomeProfileSidebar({
         </p>
         <Link
           href="/freelancer/profile?tab=identity"
-          className="inline-flex items-center gap-1.5 pt-1 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-accent)] transition-opacity hover:opacity-80"
+          className="inline-flex items-center gap-1.5 pt-1 font-mono text-[11px] font-medium text-[var(--lp-accent)] transition-opacity hover:opacity-80"
         >
           <span>{t("getIdvBadge")}</span>
           <ArrowUpRight className="size-3.5" />
@@ -148,7 +148,7 @@ export function HomeProfileSidebar({
                 <span className="text-[var(--lp-fg-sub)]">{t("workNow")}</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
+                <span className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-2 py-0.5 font-mono text-[10px] text-[var(--lp-fg-muted)]">
                   {t("statusOff")}
                 </span>
                 <Link
@@ -169,7 +169,7 @@ export function HomeProfileSidebar({
                 <HelpCircle className="size-3 text-[var(--lp-fg-muted)]" />
               </div>
               <div className="flex items-center gap-2">
-                <span className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
+                <span className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-2 py-0.5 font-mono text-[10px] text-[var(--lp-fg-muted)]">
                   {t("statusOff")}
                 </span>
                 <Link
@@ -190,7 +190,7 @@ export function HomeProfileSidebar({
                 <HelpCircle className="size-3 text-[var(--lp-fg-muted)]" />
               </div>
               <div className="flex items-center gap-2">
-                <span className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
+                <span className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-2 py-0.5 font-mono text-[10px] text-[var(--lp-fg-muted)]">
                   {t("statusOff")}
                 </span>
                 <Link

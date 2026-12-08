@@ -72,9 +72,14 @@ export class RecommendationService {
 
     // Cache-First (24h TTL): return saved recommendations immediately unless ?fresh=true
     if (!query.fresh) {
-      const cached = await this.loadCachedJobs(userId, cv.profileId, query.limit, {
-        withinTtl: true,
-      });
+      const cached = await this.loadCachedJobs(
+        userId,
+        cv.profileId,
+        query.limit,
+        {
+          withinTtl: true,
+        },
+      );
       if (cached && cached.data.length > 0) {
         return {
           data: cached.data,
@@ -123,7 +128,12 @@ export class RecommendationService {
           skillNames: cv.skills.map((s) => s.name),
         });
         if (jobs.length === 0) {
-          return { data: [], updatedAt: new Date().toISOString(), fromCache: false, notice: null };
+          return {
+            data: [],
+            updatedAt: new Date().toISOString(),
+            fromCache: false,
+            notice: null,
+          };
         }
         const result = await this.rank({
           direction: 'cv2jd',
@@ -146,7 +156,12 @@ export class RecommendationService {
       );
 
       if (rankedItems.length === 0) {
-        return { data: [], updatedAt: new Date().toISOString(), fromCache: false, notice: null };
+        return {
+          data: [],
+          updatedAt: new Date().toISOString(),
+          fromCache: false,
+          notice: null,
+        };
       }
 
       const nowIso = new Date().toISOString();
@@ -213,9 +228,14 @@ export class RecommendationService {
         }`,
       );
 
-      const cached = await this.loadCachedJobs(userId, cv.profileId, query.limit, {
-        withinTtl: false,
-      });
+      const cached = await this.loadCachedJobs(
+        userId,
+        cv.profileId,
+        query.limit,
+        {
+          withinTtl: false,
+        },
+      );
       if (cached && cached.data.length > 0) {
         return {
           data: cached.data,
@@ -287,9 +307,14 @@ export class RecommendationService {
 
     // Cache-First (24h TTL): return saved recommendations immediately unless ?fresh=true
     if (!query.fresh) {
-      const cached = await this.loadCachedFreelancers(userId, job.id, query.limit, {
-        withinTtl: true,
-      });
+      const cached = await this.loadCachedFreelancers(
+        userId,
+        job.id,
+        query.limit,
+        {
+          withinTtl: true,
+        },
+      );
       if (cached && cached.data.length > 0) {
         return {
           data: cached.data,
@@ -301,8 +326,10 @@ export class RecommendationService {
     }
 
     try {
-      let rankedItems: Array<{ doc: FreelancerDocument; item: AiRecommendItem }> =
-        [];
+      let rankedItems: Array<{
+        doc: FreelancerDocument;
+        item: AiRecommendItem;
+      }> = [];
       let embeddingModel = DEFAULT_EMBED_MODEL;
 
       if (typeof this.repository.findFreelancersByProfileIds === 'function') {
@@ -341,7 +368,12 @@ export class RecommendationService {
           skillNames: job.skills,
         });
         if (freelancers.length === 0) {
-          return { data: [], updatedAt: new Date().toISOString(), fromCache: false, notice: null };
+          return {
+            data: [],
+            updatedAt: new Date().toISOString(),
+            fromCache: false,
+            notice: null,
+          };
         }
         const result = await this.rank({
           direction: 'jd2cv',
@@ -364,7 +396,12 @@ export class RecommendationService {
       );
 
       if (rankedItems.length === 0) {
-        return { data: [], updatedAt: new Date().toISOString(), fromCache: false, notice: null };
+        return {
+          data: [],
+          updatedAt: new Date().toISOString(),
+          fromCache: false,
+          notice: null,
+        };
       }
 
       const nowIso = new Date().toISOString();
@@ -428,9 +465,14 @@ export class RecommendationService {
         }`,
       );
 
-      const cached = await this.loadCachedFreelancers(userId, job.id, query.limit, {
-        withinTtl: false,
-      });
+      const cached = await this.loadCachedFreelancers(
+        userId,
+        job.id,
+        query.limit,
+        {
+          withinTtl: false,
+        },
+      );
       if (cached && cached.data.length > 0) {
         return {
           data: cached.data,
@@ -819,7 +861,9 @@ export class RecommendationService {
     this.refreshTimestamps.set(key, Date.now());
   }
 
-  private toAiUnavailableException(error: unknown): ServiceUnavailableException {
+  private toAiUnavailableException(
+    error: unknown,
+  ): ServiceUnavailableException {
     const raw = error instanceof Error ? error.message : String(error);
     const disabled = raw.includes('AI_FEATURE_DISABLED');
     return new ServiceUnavailableException({

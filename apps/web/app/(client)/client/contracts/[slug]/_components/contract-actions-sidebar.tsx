@@ -210,37 +210,37 @@ export function ContractActionsSidebar({
     switch (contract.status) {
       case "ACTIVE":
         return (
-          <Badge className="rounded-none border border-emerald-500/30 bg-emerald-50 font-mono text-[10px] uppercase tracking-[0.06em] text-emerald-800 shadow-none hover:bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-300">
+          <Badge className="rounded-none border border-emerald-500/30 bg-emerald-50 font-mono text-[10px] text-emerald-800 shadow-none hover:bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-300">
             {tStatus("ACTIVE")}
           </Badge>
         );
       case "PENDING_SIGN":
         return (
-          <Badge className="rounded-none border border-amber-500/30 bg-amber-50 font-mono text-[10px] uppercase tracking-[0.06em] text-amber-800 shadow-none hover:bg-amber-50 dark:bg-amber-950/60 dark:text-amber-300">
+          <Badge className="rounded-none border border-amber-500/30 bg-amber-50 font-mono text-[10px] text-amber-800 shadow-none hover:bg-amber-50 dark:bg-amber-950/60 dark:text-amber-300">
             {tStatus("PENDING_SIGN")}
           </Badge>
         );
       case "COMPLETED":
         return (
-          <Badge className="rounded-none border border-[#0069d3]/30 bg-[#0069d3]/10 font-mono text-[10px] uppercase tracking-[0.06em] text-[#0069d3] shadow-none hover:bg-[#0069d3]/10 dark:border-[#388efa]/30 dark:bg-[#388efa]/10 dark:text-[#388efa]">
+          <Badge className="rounded-none border border-[#0069d3]/30 bg-[#0069d3]/10 font-mono text-[10px] text-[#0069d3] shadow-none hover:bg-[#0069d3]/10 dark:border-[#388efa]/30 dark:bg-[#388efa]/10 dark:text-[#388efa]">
             {tStatus("COMPLETED")}
           </Badge>
         );
       case "DISPUTED":
         return (
-          <Badge className="rounded-none border border-amber-500/30 bg-amber-50 font-mono text-[10px] uppercase tracking-[0.06em] text-amber-800 shadow-none hover:bg-amber-50 dark:bg-amber-950/60 dark:text-amber-300">
+          <Badge className="rounded-none border border-amber-500/30 bg-amber-50 font-mono text-[10px] text-amber-800 shadow-none hover:bg-amber-50 dark:bg-amber-950/60 dark:text-amber-300">
             {tStatus("DISPUTED")}
           </Badge>
         );
       case "CANCELLED":
         return (
-          <Badge className="rounded-none border border-rose-500/30 bg-rose-50 font-mono text-[10px] uppercase tracking-[0.06em] text-rose-800 shadow-none hover:bg-rose-50 dark:bg-rose-950/60 dark:text-rose-300">
+          <Badge className="rounded-none border border-rose-500/30 bg-rose-50 font-mono text-[10px] text-rose-800 shadow-none hover:bg-rose-50 dark:bg-rose-950/60 dark:text-rose-300">
             {tStatus("CANCELLED")}
           </Badge>
         );
       default:
         return (
-          <Badge variant="outline" className="rounded-none font-mono text-[10px] uppercase tracking-[0.06em]">
+          <Badge variant="outline" className="rounded-none font-mono text-[10px]">
             {tStatus(contract.status) || contract.status}
           </Badge>
         );
@@ -252,7 +252,7 @@ export function ContractActionsSidebar({
       {/* ── Status & Summary ── */}
       <div className="border-b border-[#090a0c]/12 pb-4 dark:border-white/10">
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+          <span className="font-mono text-[11px] font-semibold text-[#686c72] dark:text-[#9a9fa5]">
             {tSidebar("contractStatus")}
           </span>
           {getStatusBadge()}
@@ -294,7 +294,7 @@ export function ContractActionsSidebar({
 
       {/* ── Action Buttons ── */}
       <div className="space-y-2.5">
-        <span className="block font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+        <span className="block font-mono text-[11px] font-bold text-[#686c72] dark:text-[#9a9fa5]">
           {tSidebar("actionsTitle")}
         </span>
         {/* 1. Authorize Escrow Hold (Client while AWAITING_PAYMENT) */}
@@ -302,7 +302,7 @@ export function ContractActionsSidebar({
           <div className="space-y-1.5">
             <Button
               onClick={onOpenFundHold}
-              className="h-10 w-full cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+              className="h-10 w-full cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] font-semibold text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
             >
               <CreditCard className="mr-2 size-4" />
               {tSidebar("fundContractEscrow")}
@@ -342,7 +342,7 @@ export function ContractActionsSidebar({
               type="button"
               disabled={isGettingOnboardingLink}
               onClick={() => void handleConnectStripe()}
-              className="inline-flex h-8 w-full cursor-pointer items-center justify-center gap-1.5 rounded-none bg-amber-600 font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-white transition-colors hover:bg-amber-700"
+              className="inline-flex h-8 w-full cursor-pointer items-center justify-center gap-1.5 rounded-none bg-amber-600 font-mono text-[10px] font-medium text-white transition-colors hover:bg-amber-700"
             >
               {isGettingOnboardingLink ? (
                 <Loader2 className="size-3.5 animate-spin" />
@@ -361,7 +361,7 @@ export function ContractActionsSidebar({
               isSigning ||
               (shouldCheckStripeOnboarding && isConnectLoading)
             }
-            className="h-10 w-full cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white disabled:opacity-50 dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+            className="h-10 w-full cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] font-semibold text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white disabled:opacity-50 dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
           >
             {isSigning || (shouldCheckStripeOnboarding && isConnectLoading) ? (
               <Loader2 className="mr-2 size-4 animate-spin" />
@@ -383,7 +383,7 @@ export function ContractActionsSidebar({
           <Button
             asChild
             variant="outline"
-            className="h-9 w-full cursor-pointer justify-between rounded-none border-[#090a0c]/15 bg-transparent px-3 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#090a0c] hover:border-[#0069d3] hover:bg-[#f4f5f7] hover:text-[#0069d3] dark:border-white/15 dark:text-[#f0f2f5] dark:hover:border-[#388efa] dark:hover:bg-[#1a1d21] dark:hover:text-[#388efa]"
+            className="h-9 w-full cursor-pointer justify-between rounded-none border-[#090a0c]/15 bg-transparent px-3 font-mono text-[11px] font-medium text-[#090a0c] hover:border-[#0069d3] hover:bg-[#f4f5f7] hover:text-[#0069d3] dark:border-white/15 dark:text-[#f0f2f5] dark:hover:border-[#388efa] dark:hover:bg-[#1a1d21] dark:hover:text-[#388efa]"
           >
             <Link href={milestonesHref}>
               <span className="inline-flex items-center gap-2">
@@ -401,7 +401,7 @@ export function ContractActionsSidebar({
             variant="outline"
             onClick={onMessageCounterparty}
             disabled={isStartingChat}
-            className="h-9 w-full cursor-pointer rounded-none border-[#090a0c]/15 bg-transparent font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#090a0c] hover:bg-[#f4f5f7] dark:border-white/15 dark:text-[#f0f2f5] dark:hover:bg-[#1a1d21]"
+            className="h-9 w-full cursor-pointer rounded-none border-[#090a0c]/15 bg-transparent font-mono text-[11px] font-medium text-[#090a0c] hover:bg-[#f4f5f7] dark:border-white/15 dark:text-[#f0f2f5] dark:hover:bg-[#1a1d21]"
           >
             {isStartingChat ? (
               <Loader2 className="mr-2 size-3.5 animate-spin" />
@@ -420,7 +420,7 @@ export function ContractActionsSidebar({
             <Button
               variant="outline"
               onClick={onOpenConfirmComplete}
-              className="h-8 w-full cursor-pointer rounded-none border-emerald-500/40 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-emerald-700 hover:bg-emerald-50 dark:border-emerald-800 dark:text-emerald-300 dark:hover:bg-emerald-950/40"
+              className="h-8 w-full cursor-pointer rounded-none border-emerald-500/40 font-mono text-[11px] font-medium text-emerald-700 hover:bg-emerald-50 dark:border-emerald-800 dark:text-emerald-300 dark:hover:bg-emerald-950/40"
             >
               <ShieldCheck className="mr-1.5 size-3.5 text-emerald-600" />
               {t("completeContract")}
@@ -431,7 +431,7 @@ export function ContractActionsSidebar({
             <Button
               variant="ghost"
               onClick={onOpenConfirmReject}
-              className="h-8 w-full cursor-pointer rounded-none font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-rose-600 hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-rose-950/40"
+              className="h-8 w-full cursor-pointer rounded-none font-mono text-[11px] font-medium text-rose-600 hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-rose-950/40"
             >
               <XCircle className="mr-1.5 size-3.5 text-rose-500" />
               {tSidebar("declineOffer")}
@@ -442,7 +442,7 @@ export function ContractActionsSidebar({
             <Button
               variant="outline"
               onClick={onOpenConfirmCancel}
-              className="h-9 w-full cursor-pointer rounded-none border-rose-500/40 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-rose-600 hover:bg-rose-50 hover:text-rose-700 dark:border-rose-900/60 dark:hover:bg-rose-950/40"
+              className="h-9 w-full cursor-pointer rounded-none border-rose-500/40 font-mono text-[11px] font-semibold text-rose-600 hover:bg-rose-50 hover:text-rose-700 dark:border-rose-900/60 dark:hover:bg-rose-950/40"
             >
               <XCircle className="mr-1.5 size-4 text-rose-500" />
               {t("cancelContract")}
@@ -468,7 +468,7 @@ export function ContractActionsSidebar({
           <AlertDialogFooter>
             <AlertDialogCancel
               disabled={isGettingOnboardingLink}
-              className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
+              className="rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/15"
             >
               {tCommon("cancel")}
             </AlertDialogCancel>
@@ -478,7 +478,7 @@ export function ContractActionsSidebar({
                 e.preventDefault();
                 void handleConnectStripe();
               }}
-              className="rounded-none bg-[#0069D3] font-mono text-[11px] uppercase tracking-[0.06em] text-white hover:bg-[#0055b3] dark:bg-[#388efa] dark:text-[#090a0c]"
+              className="rounded-none bg-[#0069D3] font-mono text-[11px] text-white hover:bg-[#0055b3] dark:bg-[#388efa] dark:text-[#090a0c]"
             >
               {isGettingOnboardingLink ? (
                 <Loader2 className="mr-2 size-4 animate-spin" />

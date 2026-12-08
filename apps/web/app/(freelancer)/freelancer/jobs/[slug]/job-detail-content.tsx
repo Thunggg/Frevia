@@ -503,8 +503,8 @@ export function JobDetailContent({
           size={compact ? "sm" : "default"}
           className={
             compact
-              ? "btn-primary-themed cursor-pointer rounded-none px-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em]"
-              : "btn-primary-themed h-10 w-full cursor-pointer rounded-none px-5 font-mono text-[11px] font-medium uppercase tracking-[0.06em]"
+              ? "btn-primary-themed cursor-pointer rounded-none px-4 font-mono text-[11px] font-medium"
+              : "btn-primary-themed h-10 w-full cursor-pointer rounded-none px-5 font-mono text-[11px] font-medium"
           }
         >
           <Link href={`/client/jobs/${job.id}/proposals`}>
@@ -522,8 +522,8 @@ export function JobDetailContent({
             size={compact ? "sm" : "default"}
             className={
               compact
-                ? "btn-primary-themed cursor-pointer rounded-none px-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em]"
-                : "btn-primary-themed h-11 w-full cursor-pointer rounded-none px-5 font-mono text-[11px] font-medium uppercase tracking-[0.06em]"
+                ? "btn-primary-themed cursor-pointer rounded-none px-4 font-mono text-[11px] font-medium"
+                : "btn-primary-themed h-11 w-full cursor-pointer rounded-none px-5 font-mono text-[11px] font-medium"
             }
             disabled={canBookmark && activeProposalQuery.isFetching}
             onClick={openProposalAction}
@@ -541,7 +541,7 @@ export function JobDetailContent({
             className={
               compact
                 ? "size-10 cursor-pointer rounded-none border-[var(--lp-ring)] bg-transparent text-[var(--lp-fg)] hover:border-[var(--lp-accent)] hover:bg-[var(--lp-surface)] hover:text-[var(--lp-fg)]"
-                : "h-11 w-full cursor-pointer gap-2 rounded-none border-[var(--lp-ring)] bg-transparent px-5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg)] hover:border-[var(--lp-accent)] hover:bg-[var(--lp-surface)] hover:text-[var(--lp-fg)]"
+                : "h-11 w-full cursor-pointer gap-2 rounded-none border-[var(--lp-ring)] bg-transparent px-5 font-mono text-[11px] font-medium text-[var(--lp-fg)] hover:border-[var(--lp-accent)] hover:bg-[var(--lp-surface)] hover:text-[var(--lp-fg)]"
             }
             onClick={toggleBookmark}
             disabled={isBookmarkLoading}
@@ -576,7 +576,7 @@ export function JobDetailContent({
           }
         >
           {/* Top Breadcrumb & Back Link */}
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--lp-ring)] pb-4 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--lp-ring)] pb-4 font-mono text-[11px] text-[var(--lp-fg-muted)]">
             <nav className="flex min-w-0 items-center gap-2">
               <Link href="/" className="transition-colors hover:text-[var(--lp-accent)]">
                 {tCommon("home")}
@@ -611,7 +611,7 @@ export function JobDetailContent({
                     {job.status !== "OPEN" && (
                       <Badge
                         variant="secondary"
-                        className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg)]"
+                        className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] font-mono text-[11px] font-medium text-[var(--lp-fg)]"
                       >
                         {tStatus(job.status)}
                       </Badge>
@@ -619,7 +619,7 @@ export function JobDetailContent({
                     {deadlineUrgencyLabel && (
                       <Badge
                         variant="outline"
-                        className="rounded-none border-amber-500/40 bg-amber-500/10 font-mono text-[11px] uppercase tracking-[0.05em] text-amber-700 dark:text-amber-300"
+                        className="rounded-none border-amber-500/40 bg-amber-500/10 font-mono text-[11px] text-amber-700 dark:text-amber-300"
                       >
                         {deadlineUrgencyLabel}
                       </Badge>
@@ -654,7 +654,7 @@ export function JobDetailContent({
                     <div className="flex items-center gap-2">
                       <Badge
                         variant="secondary"
-                        className={`rounded-none font-mono text-[11px] uppercase tracking-[0.05em] ${proposalPresentation.badgeClassName}`}
+                        className={`rounded-none font-mono text-[11px] ${proposalPresentation.badgeClassName}`}
                       >
                         {tProposalStatus(activeProposal.status)}
                       </Badge>
@@ -684,7 +684,7 @@ export function JobDetailContent({
 
               {/* 2. Description / Scope Section */}
               <section className="border-t border-[var(--lp-ring)] pt-6">
-                <h2 className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[var(--lp-fg)]">
+                <h2 className="mb-3 font-mono text-xs font-semibold text-[var(--lp-fg)]">
                   {t("summaryHeading")}
                 </h2>
                 <JobDescription description={job.description} />
@@ -692,7 +692,7 @@ export function JobDetailContent({
 
               {/* 3. Skills and Expertise */}
               <section className="border-t border-[var(--lp-ring)] pt-6">
-                <h2 className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[var(--lp-fg)]">
+                <h2 className="mb-3 font-mono text-xs font-semibold text-[var(--lp-fg)]">
                   {t("skillsAndExpertise")}
                 </h2>
                 <div className="flex flex-wrap gap-2">
@@ -700,7 +700,7 @@ export function JobDetailContent({
                     job.skills.map((skill) => (
                       <span
                         key={skill.skillId}
-                        className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-3 py-1.5 font-mono text-xs uppercase tracking-[0.04em] text-[var(--lp-fg-sub)]"
+                        className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-3 py-1.5 font-mono text-xs text-[var(--lp-fg-sub)]"
                       >
                         {skill.skill.name}
                       </span>
@@ -717,13 +717,13 @@ export function JobDetailContent({
               {relatedJobs.length > 0 && (
                 <section className="border-t border-[var(--lp-ring)] pt-6">
                   <div className="flex items-center justify-between pb-3">
-                    <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[var(--lp-fg)]">
+                    <h2 className="font-mono text-xs font-semibold text-[var(--lp-fg)]">
                       {t("similarProjects")}
                     </h2>
                     {relatedSkill && (
                       <Link
                         href={`${basePath}?keyword=${encodeURIComponent(relatedSkill)}`}
-                        className="inline-flex items-center gap-1 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-accent)] hover:underline"
+                        className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-[var(--lp-accent)] hover:underline"
                       >
                         {t("viewMore")}
                         <ArrowRight className="size-3.5" />
@@ -761,13 +761,13 @@ export function JobDetailContent({
               <div className="space-y-5 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-6">
                 <div className="space-y-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-[var(--lp-fg-muted)]">
                       <DollarSign className="size-3.5" />
                       {t("summary.budget")}
                     </span>
                     <Badge
                       variant="outline"
-                      className="rounded-none border-[var(--lp-ring)] font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg-sub)]"
+                      className="rounded-none border-[var(--lp-ring)] font-mono text-[10px] font-medium text-[var(--lp-fg-sub)]"
                     >
                       {tBudgetType(job.budgetType)}
                     </Badge>
@@ -802,10 +802,10 @@ export function JobDetailContent({
               {/* About the Client Card */}
               <div className="space-y-4 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-6">
                 <div className="flex items-center justify-between gap-2">
-                  <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[var(--lp-fg)]">
+                  <h2 className="font-mono text-xs font-semibold text-[var(--lp-fg)]">
                     {t("aboutTheClient")}
                   </h2>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.04em] text-[var(--lp-fg-muted)]">
+                  <span className="font-mono text-[10px] text-[var(--lp-fg-muted)]">
                     {t("memberSince", {
                       date: clientData?.createdAt
                         ? formatDate(clientData.createdAt)
@@ -842,7 +842,7 @@ export function JobDetailContent({
                   <Button
                     variant="outline"
                     size="sm"
-                    className="h-10 w-full cursor-pointer rounded-none border-[var(--lp-ring)] bg-transparent px-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg)] hover:border-[var(--lp-accent)] hover:bg-[var(--lp-surface)] hover:text-[var(--lp-fg)]"
+                    className="h-10 w-full cursor-pointer rounded-none border-[var(--lp-ring)] bg-transparent px-4 font-mono text-[11px] font-medium text-[var(--lp-fg)] hover:border-[var(--lp-accent)] hover:bg-[var(--lp-surface)] hover:text-[var(--lp-fg)]"
                     onClick={() => setIsClientProfileOpen(true)}
                   >
                     {t("viewClientProfile")}
@@ -852,7 +852,7 @@ export function JobDetailContent({
                     <Button
                       variant="outline"
                       size="sm"
-                      className="h-10 w-full cursor-pointer gap-2 rounded-none border-[var(--lp-ring)] bg-transparent px-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg)] hover:border-[var(--lp-accent)] hover:bg-[var(--lp-surface)] hover:text-[var(--lp-fg)]"
+                      className="h-10 w-full cursor-pointer gap-2 rounded-none border-[var(--lp-ring)] bg-transparent px-4 font-mono text-[11px] font-medium text-[var(--lp-fg)] hover:border-[var(--lp-accent)] hover:bg-[var(--lp-surface)] hover:text-[var(--lp-fg)]"
                       onClick={() => {
                         requireFreelancer(() => {
                           router.push(
@@ -872,7 +872,7 @@ export function JobDetailContent({
               <div className="flex items-start gap-3 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] p-5">
                 <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[var(--lp-accent)]" />
                 <div className="space-y-1">
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--lp-fg)]">
+                  <p className="font-mono text-[11px] font-semibold text-[var(--lp-fg)]">
                     {t("escrowProtectionTitle")}
                   </p>
                   <p className="text-[11px] leading-relaxed text-[var(--lp-fg-sub)]">
@@ -889,7 +889,7 @@ export function JobDetailContent({
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--lp-ring)] bg-[var(--lp-bg)]/95 p-3 backdrop-blur lg:hidden">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-3">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">{t("summary.budget")}</p>
+            <p className="font-mono text-[10px] text-[var(--lp-fg-muted)]">{t("summary.budget")}</p>
             <p className="font-mono text-sm font-bold tabular-nums text-[var(--lp-fg)]">{formatBudget(job)}</p>
           </div>
           <div className="flex items-center gap-2">
@@ -908,12 +908,12 @@ export function JobDetailContent({
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12">
+            <AlertDialogCancel className="rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/12">
               {t("removeDialog.cancel")}
             </AlertDialogCancel>
             <Button
               variant="destructive"
-              className="rounded-none font-mono text-[11px] uppercase tracking-[0.06em]"
+              className="rounded-none font-mono text-[11px]"
               disabled={isBookmarkLoading}
               onClick={removeBookmark}
             >
@@ -934,11 +934,11 @@ export function JobDetailContent({
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12">
+            <AlertDialogCancel className="rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/12">
               {t("kycDialog.cancel")}
             </AlertDialogCancel>
             <Button
-              className="rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+              className="rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
               onClick={() => {
                 setIsKYCDialogOpen(false);
                 router.push("/freelancer/profile?tab=identity");

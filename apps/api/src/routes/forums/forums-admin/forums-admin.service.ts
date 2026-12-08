@@ -267,9 +267,7 @@ export class ForumAdminService {
         await this.appNotification?.send({
           userId: reviewed.userId,
           type: NotificationType.SYSTEM_ANNOUNCEMENT,
-          title: isApproved
-            ? 'Forum post approved'
-            : 'Forum post rejected',
+          title: isApproved ? 'Forum post approved' : 'Forum post rejected',
           message: isApproved
             ? `Your forum post "${reviewed.title}" has been approved and is now public.`
             : `Your forum post "${reviewed.title}" was rejected by a moderator.`,

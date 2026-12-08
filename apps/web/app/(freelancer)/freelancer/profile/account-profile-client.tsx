@@ -167,7 +167,7 @@ function FreelancerListSkeleton({ label }: { label: string }) {
 }
 
 const profileTabClassName =
-  "h-auto flex-1 cursor-pointer justify-center gap-2 rounded-none border border-transparent px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.06em] whitespace-nowrap text-[var(--lp-fg-muted)] transition-colors hover:text-[var(--lp-fg)] data-[state=active]:border-[var(--lp-ring)] data-[state=active]:bg-[var(--lp-surface-alt)] data-[state=active]:font-semibold data-[state=active]:text-[var(--lp-fg)] data-[state=active]:shadow-none";
+  "h-auto flex-1 cursor-pointer justify-center gap-2 rounded-none border border-transparent px-3 py-2 font-mono text-[11px] font-medium whitespace-nowrap text-[var(--lp-fg-muted)] transition-colors hover:text-[var(--lp-fg)] data-[state=active]:border-[var(--lp-ring)] data-[state=active]:bg-[var(--lp-surface-alt)] data-[state=active]:font-semibold data-[state=active]:text-[var(--lp-fg)] data-[state=active]:shadow-none";
 
 export function AccountProfileClient({
   userId,
@@ -536,7 +536,7 @@ export function AccountProfileClient({
           title={t("pageTitle")}
           breadcrumb={
             !embedded ? (
-              <nav className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
+              <nav className="font-mono text-[11px] text-[var(--lp-fg-muted)]">
                 <Link
                   href="/"
                   className="transition-colors hover:text-[var(--lp-accent)]"
@@ -645,7 +645,7 @@ export function AccountProfileClient({
 
               <TabsContent className="mt-0" value="company">
                 <div className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-5 sm:p-6">
-                  <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[var(--lp-fg)]">
+                  <h2 className="font-mono text-xs font-semibold text-[var(--lp-fg)]">
                     {t("companyInfoTitle")}
                   </h2>
                   <p className="mt-1 text-sm text-[var(--lp-fg-sub)]">
@@ -656,7 +656,7 @@ export function AccountProfileClient({
                     onSubmit={saveCompanyProfile}
                   >
                     <div className="space-y-2">
-                      <Label htmlFor="companyName" className="font-mono text-[11px] uppercase tracking-[0.06em]">
+                      <Label htmlFor="companyName" className="font-mono text-[11px]">
                         {tSettings("companyName")}
                       </Label>
                       <Input
@@ -669,7 +669,7 @@ export function AccountProfileClient({
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="companyDescription" className="font-mono text-[11px] uppercase tracking-[0.06em]">
+                      <Label htmlFor="companyDescription" className="font-mono text-[11px]">
                         {t("descriptionLabel")}
                       </Label>
                       <textarea
@@ -685,7 +685,7 @@ export function AccountProfileClient({
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="companyWebsite" className="font-mono text-[11px] uppercase tracking-[0.06em]">
+                      <Label htmlFor="companyWebsite" className="font-mono text-[11px]">
                         {tSettings("websiteUrl")}
                       </Label>
                       <Input
@@ -700,7 +700,7 @@ export function AccountProfileClient({
                     </div>
                     {canUpdateClientProfile && (
                       <Button
-                        className="btn-primary-themed h-10 cursor-pointer rounded-none font-mono text-[11px] font-medium uppercase tracking-[0.06em]"
+                        className="btn-primary-themed h-10 cursor-pointer rounded-none font-mono text-[11px] font-medium"
                         disabled={pending === "company"}
                       >
                         {pending === "company" ? (
@@ -720,7 +720,7 @@ export function AccountProfileClient({
                   >
                     {(canAiCheck || canUploadIdentityDoc) && (
                       <div className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-5 sm:p-6">
-                        <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[var(--lp-fg)]">
+                        <h2 className="font-mono text-xs font-semibold text-[var(--lp-fg)]">
                           {t("aiCheckTitle")}
                         </h2>
                         <p className="mt-1.5 text-sm text-[var(--lp-fg-sub)]">
@@ -735,14 +735,14 @@ export function AccountProfileClient({
                     {canViewIdentityStatus && (
                       <div className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-5 sm:p-6">
                         <div className="flex items-start justify-between gap-3">
-                          <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[var(--lp-fg)]">
+                          <h2 className="font-mono text-xs font-semibold text-[var(--lp-fg)]">
                             {t("verificationStatusTitle")}
                           </h2>
                           <Badge
                             className={
                               identity?.status === VerificationStatus.APPROVED
-                                ? "rounded-none border-transparent bg-[#0069d3] font-mono text-[10px] uppercase tracking-[0.06em] text-white"
-                                : "rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--lp-fg)]"
+                                ? "rounded-none border-transparent bg-[#0069d3] font-mono text-[10px] text-white"
+                                : "rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] font-mono text-[10px] text-[var(--lp-fg)]"
                             }
                             variant={
                               identity?.status === VerificationStatus.APPROVED
@@ -766,7 +766,7 @@ export function AccountProfileClient({
                                   variant="ghost"
                                   size="sm"
                                   onClick={() => setIdentityVisible(false)}
-                                  className="h-8 gap-2 rounded-none font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-accent)]"
+                                  className="h-8 gap-2 rounded-none font-mono text-[11px] text-[var(--lp-accent)]"
                                 >
                                   <EyeOff className="size-4" />
                                   {t("hideIdentityDetails")}
@@ -801,7 +801,7 @@ export function AccountProfileClient({
                                       <div className="flex min-w-0 flex-col gap-4">
                                         {canDownloadIdentityDoc ? (
                                           <>
-                                            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
+                                            <span className="font-mono text-[11px] font-medium text-[var(--lp-fg-muted)]">
                                               {t("frontImageLabel")}
                                             </span>
                                             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -812,7 +812,7 @@ export function AccountProfileClient({
                                             />
                                             {document.backFileUrl ? (
                                               <>
-                                                <span className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
+                                                <span className="font-mono text-[11px] font-medium text-[var(--lp-fg-muted)]">
                                                   {t("backImageLabel")}
                                                 </span>
                                                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -850,7 +850,7 @@ export function AccountProfileClient({
                                 <span className="text-xs text-[var(--lp-fg-sub)]">
                                   {t("identityHiddenHint")}
                                 </span>
-                                <span className="btn-primary-themed inline-flex items-center gap-2 rounded-none px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.06em]">
+                                <span className="btn-primary-themed inline-flex items-center gap-2 rounded-none px-4 py-2 font-mono text-[11px] font-medium">
                                   <Eye className="size-4" />
                                   {t("showIdentityDetails")}
                                 </span>
@@ -873,7 +873,7 @@ export function AccountProfileClient({
                   <div className="grid gap-8 lg:grid-cols-[360px_1fr]">
                     {canAddSocialLink && (
                       <div className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-5 sm:p-6">
-                        <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[var(--lp-fg)]">
+                        <h2 className="font-mono text-xs font-semibold text-[var(--lp-fg)]">
                           {tSettings("addSocialLink")}
                         </h2>
                         <form
@@ -908,7 +908,7 @@ export function AccountProfileClient({
                             }
                           />
                           <Button
-                            className="btn-primary-themed h-10 cursor-pointer rounded-none font-mono text-[11px] font-medium uppercase tracking-[0.06em]"
+                            className="btn-primary-themed h-10 cursor-pointer rounded-none font-mono text-[11px] font-medium"
                             disabled={pending === "social"}
                           >
                             <Plus /> {tSettings("addLink")}
@@ -918,7 +918,7 @@ export function AccountProfileClient({
                     )}
 
                     <div className={`rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-5 sm:p-6 ${canAddSocialLink ? "" : "lg:col-span-2"}`}>
-                      <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[var(--lp-fg)]">
+                      <h2 className="font-mono text-xs font-semibold text-[var(--lp-fg)]">
                         {t("yourLinksTitle")}
                       </h2>
                       {socialLinks.length ? (
@@ -935,7 +935,7 @@ export function AccountProfileClient({
                                 target="_blank"
                                 rel="noreferrer"
                               >
-                                <span className="mr-2 font-mono text-xs font-semibold uppercase tracking-[0.04em] text-[var(--lp-fg)]">
+                                <span className="mr-2 font-mono text-xs font-semibold text-[var(--lp-fg)]">
                                   {platformLabel(link.platform)}
                                 </span>
                                 {link.url}
@@ -1011,8 +1011,8 @@ export function AccountProfileClient({
                             size="sm"
                             className={
                               freelancerView === "all"
-                                ? "cursor-pointer rounded-none bg-[var(--lp-inv-bg)] font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-inv-fg)] hover:bg-[var(--lp-inv-bg)]"
-                                : "cursor-pointer rounded-none font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)] hover:text-[var(--lp-fg)]"
+                                ? "cursor-pointer rounded-none bg-[var(--lp-inv-bg)] font-mono text-[11px] text-[var(--lp-inv-fg)] hover:bg-[var(--lp-inv-bg)]"
+                                : "cursor-pointer rounded-none font-mono text-[11px] text-[var(--lp-fg-muted)] hover:text-[var(--lp-fg)]"
                             }
                             aria-pressed={freelancerView === "all"}
                             onClick={() => setFreelancerView("all")}
@@ -1027,8 +1027,8 @@ export function AccountProfileClient({
                             size="sm"
                             className={
                               freelancerView === "following"
-                                ? "cursor-pointer rounded-none bg-[var(--lp-inv-bg)] font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-inv-fg)] hover:bg-[var(--lp-inv-bg)]"
-                                : "cursor-pointer rounded-none font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)] hover:text-[var(--lp-fg)]"
+                                ? "cursor-pointer rounded-none bg-[var(--lp-inv-bg)] font-mono text-[11px] text-[var(--lp-inv-fg)] hover:bg-[var(--lp-inv-bg)]"
+                                : "cursor-pointer rounded-none font-mono text-[11px] text-[var(--lp-fg-muted)] hover:text-[var(--lp-fg)]"
                             }
                             aria-pressed={freelancerView === "following"}
                             onClick={() => setFreelancerView("following")}
@@ -1073,7 +1073,7 @@ export function AccountProfileClient({
                       <Button
                         variant="outline"
                         size="sm"
-                        className="mt-4 cursor-pointer rounded-none border-[var(--lp-ring)] font-mono text-[11px] uppercase tracking-[0.06em] active:translate-y-px"
+                        className="mt-4 cursor-pointer rounded-none border-[var(--lp-ring)] font-mono text-[11px] active:translate-y-px"
                         onClick={() => void loadFreelancers()}
                       >
                         <RefreshCw /> {tSettings("tryAgain")}
@@ -1169,7 +1169,7 @@ export function AccountProfileClient({
                                     tRole("FREELANCER")}
                                 </p>
                                 <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                                  <Badge variant="outline" className="rounded-none font-mono text-[10px] uppercase tracking-[0.04em]">
+                                  <Badge variant="outline" className="rounded-none font-mono text-[10px]">
                                     {availabilityLabel(
                                       freelancer.profile.availabilityStatus,
                                     )}
@@ -1178,7 +1178,7 @@ export function AccountProfileClient({
                                     .idVerified ? (
                                     <Badge
                                       variant="outline"
-                                      className="rounded-none border-[var(--lp-accent)]/30 font-mono text-[10px] uppercase tracking-[0.04em] text-[var(--lp-accent)]"
+                                      className="rounded-none border-[var(--lp-accent)]/30 font-mono text-[10px] text-[var(--lp-accent)]"
                                     >
                                       <ShieldCheck /> {tCommon("verified")}
                                     </Badge>
@@ -1214,7 +1214,7 @@ export function AccountProfileClient({
                               <Button
                                 variant="outline"
                                 size="sm"
-                                className="flex-1 cursor-pointer rounded-none border-[var(--lp-ring)] font-mono text-[11px] uppercase tracking-[0.05em] active:translate-y-px"
+                                className="flex-1 cursor-pointer rounded-none border-[var(--lp-ring)] font-mono text-[11px] active:translate-y-px"
                                 asChild
                               >
                                 <button
@@ -1236,7 +1236,7 @@ export function AccountProfileClient({
                                       <Button
                                         variant="outline"
                                         size="sm"
-                                        className="cursor-pointer rounded-none border-[var(--lp-accent)]/35 font-mono text-[11px] uppercase tracking-[0.05em] text-[var(--lp-accent)] hover:bg-destructive/10 hover:text-destructive"
+                                        className="cursor-pointer rounded-none border-[var(--lp-accent)]/35 font-mono text-[11px] text-[var(--lp-accent)] hover:bg-destructive/10 hover:text-destructive"
                                         disabled={isPending}
                                       >
                                         {isPending ? (
@@ -1259,11 +1259,11 @@ export function AccountProfileClient({
                                         </AlertDialogDescription>
                                       </AlertDialogHeader>
                                       <AlertDialogFooter>
-                                        <AlertDialogCancel className="rounded-none font-mono text-[11px] uppercase tracking-[0.05em]">
+                                        <AlertDialogCancel className="rounded-none font-mono text-[11px]">
                                           {t("keepFollowing")}
                                         </AlertDialogCancel>
                                         <AlertDialogAction
-                                          className="rounded-none bg-destructive font-mono text-[11px] uppercase tracking-[0.05em] text-white hover:bg-destructive/90"
+                                          className="rounded-none bg-destructive font-mono text-[11px] text-white hover:bg-destructive/90"
                                           onClick={() =>
                                             void unfollowFreelancer(
                                               freelancer.freelancerId,
@@ -1279,7 +1279,7 @@ export function AccountProfileClient({
                               ) : canFollowFreelancer ? (
                                 <Button
                                   size="sm"
-                                  className="cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white active:translate-y-px dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                                  className="cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white active:translate-y-px dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                                   disabled={isPending}
                                   onClick={() =>
                                     void followFreelancer(freelancer)
@@ -1331,7 +1331,7 @@ export function AccountProfileClient({
                                 ))}
                             </div>
                             <Button
-                              className="mt-4 cursor-pointer rounded-none border-[var(--lp-ring)] font-mono text-[11px] uppercase tracking-[0.05em]"
+                              className="mt-4 cursor-pointer rounded-none border-[var(--lp-ring)] font-mono text-[11px]"
                               variant="outline"
                               size="sm"
                               asChild
@@ -1379,7 +1379,7 @@ export function AccountProfileClient({
                       {tSettings("noFavoritesHint")}
                     </p>
                     <Button
-                      className="mt-6 rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                      className="mt-6 rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                       asChild
                     >
                       <Link href="/forum">{t("visitForum")}</Link>

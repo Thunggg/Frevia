@@ -82,7 +82,7 @@ export function CategoryDetailContent({
     <div className="frevia-landing flex flex-1 flex-col bg-[var(--lp-bg)] pb-[calc(5rem+env(safe-area-inset-bottom))] font-sans text-[var(--lp-fg)]">
       <div className="mx-auto w-full max-w-[1440px] px-4 pt-6 sm:px-8 lg:px-10">
         {/* Breadcrumb */}
-        <nav className="flex min-w-0 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
+        <nav className="flex min-w-0 items-center gap-2 font-mono text-[11px] text-[var(--lp-fg-muted)]">
           <Link
             href={CATEGORY_BASE_PATH}
             className="transition-colors hover:text-[var(--lp-accent)]"
@@ -122,7 +122,7 @@ export function CategoryDetailContent({
                 asChild
                 variant="outline"
                 size="sm"
-                className="h-9 rounded-none border-[var(--lp-ring)] bg-transparent px-4 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg)] shadow-none hover:border-[var(--lp-accent)] hover:bg-[var(--lp-surface)] hover:text-[var(--lp-accent)]"
+                className="h-9 rounded-none border-[var(--lp-ring)] bg-transparent px-4 font-mono text-[11px] text-[var(--lp-fg)] shadow-none hover:border-[var(--lp-accent)] hover:bg-[var(--lp-surface)] hover:text-[var(--lp-accent)]"
               >
                 <Link href={CATEGORY_BASE_PATH}>
                   <ArrowLeft className="mr-1.5 size-3.5" />
@@ -163,7 +163,7 @@ export function CategoryDetailContent({
                 type="submit"
                 size="sm"
                 disabled={isPending}
-                className="h-10 shrink-0 cursor-pointer rounded-none border border-[var(--lp-accent)] bg-[var(--lp-accent)] px-5 font-mono text-xs uppercase tracking-[0.08em] text-white shadow-none hover:bg-[var(--lp-hero-cta-hover)]"
+                className="h-10 shrink-0 cursor-pointer rounded-none border border-[var(--lp-accent)] bg-[var(--lp-accent)] px-5 font-mono text-xs text-white shadow-none hover:bg-[var(--lp-hero-cta-hover)]"
               >
                 {isPending ? (
                   <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -210,7 +210,7 @@ export function CategoryDetailContent({
                   variant="outline"
                   size="sm"
                   onClick={handleClearSearch}
-                  className="mt-5 h-9 cursor-pointer rounded-none border-[var(--lp-ring)] bg-[var(--lp-bg)] px-4 font-mono text-[11px] uppercase tracking-[0.06em] shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
+                  className="mt-5 h-9 cursor-pointer rounded-none border-[var(--lp-ring)] bg-[var(--lp-bg)] px-4 font-mono text-[11px] shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
                 >
                   {t("clearSearch")}
                 </Button>
@@ -219,7 +219,7 @@ export function CategoryDetailContent({
                   asChild
                   variant="outline"
                   size="sm"
-                  className="mt-5 h-9 rounded-none border-[var(--lp-ring)] bg-[var(--lp-bg)] px-4 font-mono text-[11px] uppercase tracking-[0.06em] shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
+                  className="mt-5 h-9 rounded-none border-[var(--lp-ring)] bg-[var(--lp-bg)] px-4 font-mono text-[11px] shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
                 >
                   <Link href={FIND_WORK_PATH}>{t("browseAllJobs")}</Link>
                 </Button>

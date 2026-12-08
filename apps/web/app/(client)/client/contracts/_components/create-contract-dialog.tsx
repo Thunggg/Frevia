@@ -33,7 +33,7 @@ import {
 } from "@/components/icons";
 import { contractApiRequest } from "@/apiRequests/contract";
 import { useActionPermission } from "@/hooks/use-action-permission";
-import { ApiFail } from "@/lib/http";
+import { getApiErrorMessage } from "@/lib/http";
 import { getTodayDateInputValue, toEndOfDayIso } from "@/lib/format";
 import type { SubmittedProposalStatusType } from "@shared/types";
 
@@ -271,10 +271,7 @@ export function CreateContractDialog({
       }
     } catch (error) {
       toastError({
-        message:
-          error instanceof ApiFail
-            ? error.response.error.message
-            : t("createFailedDetailed"),
+        message: getApiErrorMessage(error, t("createFailedDetailed")),
       });
     } finally {
       setIsSubmitting(false);
@@ -326,7 +323,7 @@ export function CreateContractDialog({
                 </div>
 
                 <div className="text-right">
-                  <span className="block font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+                  <span className="block font-mono text-[10px] text-[#686c72] dark:text-[#9a9fa5]">
                     {t("proposalBid")}
                   </span>
                   <span className="font-mono text-base font-bold text-[#090a0c] dark:text-[#f0f2f5]">
@@ -341,7 +338,7 @@ export function CreateContractDialog({
               {/* Budget & Expiration Grid */}
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
+                  <label className="mb-1.5 block font-mono text-[11px] font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                     {t("totalBudgetLabel")}{" "}
                     <span className="text-red-500">*</span>
                   </label>
@@ -371,7 +368,7 @@ export function CreateContractDialog({
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
+                  <label className="mb-1.5 block font-mono text-[11px] font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                     {t("endDateLabel")} <span className="text-red-500">*</span>
                   </label>
                   <div className="relative">
@@ -411,7 +408,7 @@ export function CreateContractDialog({
                     variant="outline"
                     size="sm"
                     onClick={handleAddMilestone}
-                    className="h-8 shrink-0 cursor-pointer gap-1 rounded-none border-[#0069D3]/40 font-mono text-[11px] font-semibold uppercase tracking-[0.05em] text-[#0069D3] transition-colors hover:bg-[#0069D3]/5 dark:border-[#388efa]/40 dark:text-[#388efa]"
+                    className="h-8 shrink-0 cursor-pointer gap-1 rounded-none border-[#0069D3]/40 font-mono text-[11px] font-semibold text-[#0069D3] transition-colors hover:bg-[#0069D3]/5 dark:border-[#388efa]/40 dark:text-[#388efa]"
                   >
                     <Plus className="size-3.5" />
                     {t("addMilestone")}
@@ -578,7 +575,7 @@ export function CreateContractDialog({
 
               {/* Terms / Scope of Work */}
               <div className="border-t border-[#090a0c]/12 pt-4 dark:border-white/10">
-                <label className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
+                <label className="mb-1.5 block font-mono text-[11px] font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                   {t("termsSectionLabel")}
                 </label>
                 <Textarea
@@ -598,7 +595,7 @@ export function CreateContractDialog({
                 variant="outline"
                 disabled={isSubmitting}
                 onClick={() => onOpenChange(false)}
-                className="h-9 cursor-pointer rounded-none border-[#090a0c]/15 px-5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] dark:border-white/15"
+                className="h-9 cursor-pointer rounded-none border-[#090a0c]/15 px-5 font-mono text-[11px] font-medium dark:border-white/15"
               >
                 {t("cancel")}
               </Button>
@@ -606,7 +603,7 @@ export function CreateContractDialog({
               <Button
                 type="submit"
                 disabled={isSubmitting || !isBudgetValid}
-                className="h-9 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-6 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#fafafa] transition-colors hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                className="h-9 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-6 font-mono text-[11px] font-semibold text-[#fafafa] transition-colors hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
               >
                 {isSubmitting ? (
                   <Loader2 className="mr-1.5 size-3.5 animate-spin" />

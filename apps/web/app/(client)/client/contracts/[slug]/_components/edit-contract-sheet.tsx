@@ -16,7 +16,7 @@ import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
 import { DollarSign, FileText, Loader2 } from "@/components/icons";
 import { contractApiRequest } from "@/apiRequests/contract";
 import { useActionPermission } from "@/hooks/use-action-permission";
-import { ApiFail } from "@/lib/http";
+import { getApiErrorMessage } from "@/lib/http";
 import {
   getTodayDateInputValue,
   toDateInputValue,
@@ -144,32 +144,7 @@ export function EditContractSheet({
       onSuccess?.();
       onOpenChange(false);
     } catch (error) {
-      let errorMessage = t("updateFailed");
-      if (error instanceof ApiFail) {
-        const errResp = error.response as unknown as Record<string, unknown>;
-        if (Array.isArray(errResp?.message)) {
-          errorMessage = errResp.message
-            .map((item: unknown) =>
-              typeof item === "object" && item !== null && "message" in item
-                ? String((item as { message: string }).message)
-                : String(item),
-            )
-            .join(", ");
-        } else if (typeof errResp?.message === "string") {
-          errorMessage = errResp.message;
-        } else if (
-          typeof errResp?.error === "object" &&
-          errResp.error !== null &&
-          "message" in errResp.error
-        ) {
-          errorMessage = String((errResp.error as { message: string }).message);
-        } else if (typeof errResp?.error === "string") {
-          errorMessage = errResp.error;
-        } else if (error.message) {
-          errorMessage = error.message;
-        }
-      }
-      toastError({ message: errorMessage });
+      toastError({ message: getApiErrorMessage(error, t("updateFailed")) });
     } finally {
       setIsSubmitting(false);
     }
@@ -203,7 +178,7 @@ export function EditContractSheet({
             {/* Total Budget */}
             <div>
               <div className="flex items-center justify-between">
-                <label className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
+                <label className="font-mono text-[11px] font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                   {t("totalBudget")}{" "}
                   <span className="text-red-500">*</span>
                 </label>
@@ -249,7 +224,7 @@ export function EditContractSheet({
 
             {/* Expiration Date */}
             <div>
-              <label className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
+              <label className="font-mono text-[11px] font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                 {tExtra("endDateLabel")} <span className="text-red-500">*</span>
               </label>
               <input
@@ -269,7 +244,7 @@ export function EditContractSheet({
 
             {/* Terms of Engagement */}
             <div>
-              <label className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
+              <label className="font-mono text-[11px] font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("termsLabel")}
               </label>
               <textarea
@@ -289,7 +264,7 @@ export function EditContractSheet({
             variant="outline"
             disabled={isSubmitting}
             onClick={() => onOpenChange(false)}
-            className="cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
+            className="cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/15"
           >
             {tCommon("cancel")}
           </Button>
@@ -297,7 +272,7 @@ export function EditContractSheet({
             type="submit"
             form="edit-contract-form"
             disabled={isSubmitting}
-            className="cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+            className="cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] font-semibold text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
           >
             {isSubmitting ? (
               <Loader2 className="mr-1.5 size-3.5 animate-spin" />

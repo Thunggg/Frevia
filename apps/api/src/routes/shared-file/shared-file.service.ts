@@ -1,6 +1,6 @@
-import { HttpException, Injectable } from '@nestjs/common';
+import { HttpException, Injectable, Logger } from '@nestjs/common';
 import { ContractStatus } from '@prisma/client';
-import { RoleName } from '@shared/types';
+import { getEffectiveContractDeadlineMs, RoleName } from '@shared/types';
 import { CloudinaryService } from '../../shared/services/cloudinary.service';
 import {
   ContractNotFoundException,
@@ -16,6 +16,8 @@ import { SharedFileRepository } from './shared-file.repo';
 
 @Injectable()
 export class SharedFileService {
+  private readonly logger = new Logger(SharedFileService.name);
+
   constructor(
     private readonly sharedFileRepository: SharedFileRepository,
     private readonly cloudinaryService: CloudinaryService,
@@ -90,7 +92,7 @@ export class SharedFileService {
 
       if (
         contract.expiresAt &&
-        new Date(contract.expiresAt).getTime() < Date.now()
+        getEffectiveContractDeadlineMs(contract.expiresAt) < Date.now()
       ) {
         throw SharedFileForbiddenException();
       }
@@ -100,13 +102,26 @@ export class SharedFileService {
         `frevia/contracts/${contractId}`,
       );
 
-      return await this.sharedFileRepository.create({
-        contractId,
-        uploaderId: userId,
-        fileUrl: cloudinaryResult.secure_url,
-        publicId: cloudinaryResult.public_id,
-        fileName: file.originalname,
-      });
+      try {
+        return await this.sharedFileRepository.create({
+          contractId,
+          uploaderId: userId,
+          fileUrl: cloudinaryResult.secure_url,
+          publicId: cloudinaryResult.public_id,
+          fileName: file.originalname,
+        });
+      } catch (dbError) {
+        if (cloudinaryResult.public_id) {
+          await this.cloudinaryService
+            .deleteFile(cloudinaryResult.public_id)
+            .catch((cleanupErr) => {
+              this.logger.warn(
+                `Failed to rollback shared file ${cloudinaryResult.public_id} on Cloudinary: ${cleanupErr instanceof Error ? cleanupErr.message : String(cleanupErr)}`,
+              );
+            });
+        }
+        throw dbError;
+      }
     } catch (error) {
       if (error instanceof HttpException) {
         throw error;
@@ -135,8 +150,19 @@ export class SharedFileService {
       }
 
       const fileNameLower = file.fileName?.toLowerCase() ?? '';
+      const contractSlug =
+        'slug' in contract && typeof contract.slug === 'string'
+          ? contract.slug.toLowerCase()
+          : '';
+      const expectedContractPdfName = contractSlug
+        ? `contract-${contract.id}-${contractSlug}.pdf`
+        : null;
       const isContractPdf =
-        fileNameLower.startsWith('contract-') && fileNameLower.endsWith('.pdf');
+        file.publicId === `contract-${contract.id}-pdf` ||
+        (expectedContractPdfName !== null
+          ? fileNameLower === expectedContractPdfName
+          : fileNameLower.startsWith(`contract-${contract.id}-`) &&
+            fileNameLower.endsWith('.pdf'));
 
       if (isContractPdf) {
         throw ContractPdfCannotBeDeletedException();
@@ -151,6 +177,21 @@ export class SharedFileService {
         throw SharedFileForbiddenException();
       }
 
+      const ALLOWED_DELETE_STATUSES: ContractStatus[] = [
+        ContractStatus.ACTIVE,
+        ContractStatus.PENDING_SIGN,
+        ContractStatus.AWAITING_PAYMENT,
+      ];
+
+      if (
+        !isAdmin &&
+        (!ALLOWED_DELETE_STATUSES.includes(contract.status as ContractStatus) ||
+          (contract.expiresAt &&
+            getEffectiveContractDeadlineMs(contract.expiresAt) < Date.now()))
+      ) {
+        throw SharedFileForbiddenException();
+      }
+
       const ONE_HOUR_MS = 60 * 60 * 1000;
       const isExpired = Date.now() - file.createdAt.getTime() > ONE_HOUR_MS;
 
@@ -158,11 +199,19 @@ export class SharedFileService {
         throw SharedFileDeleteExpiredException();
       }
 
+      const deletedFile = await this.sharedFileRepository.softDelete(fileId);
+
       if (file.publicId) {
-        await this.cloudinaryService.deleteFile(file.publicId);
+        try {
+          await this.cloudinaryService.deleteFile(file.publicId);
+        } catch (cleanupErr) {
+          this.logger.warn(
+            `Failed to delete shared file ${file.publicId} on Cloudinary after DB soft-delete: ${cleanupErr instanceof Error ? cleanupErr.message : String(cleanupErr)}`,
+          );
+        }
       }
 
-      return await this.sharedFileRepository.softDelete(fileId);
+      return deletedFile;
     } catch (error) {
       if (error instanceof HttpException) {
         throw error;

@@ -27,7 +27,7 @@ import {
   extractProposalData,
   proposalApiRequest,
 } from "@/apiRequests/proposal";
-import { ApiFail } from "@/lib/http";
+import { getApiErrorMessage } from "@/lib/http";
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -117,7 +117,7 @@ function ProposalStatusBadge({ status }: { status: ProposalStatus }) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] ${colorClass}`}
+      className={`inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold ${colorClass}`}
     >
       <span className="size-1.5 rounded-none bg-current" />
       {tStatus(status)}
@@ -327,11 +327,7 @@ export function ProposalList({
       toastSuccess({ message: t("rejected") });
       setRejecting(null);
     } catch (error) {
-      const message =
-        error instanceof ApiFail
-          ? error.response.error.message
-          : t("rejectFailed");
-      toastError({ message });
+      toastError({ message: getApiErrorMessage(error, t("rejectFailed")) });
     } finally {
       setIsRejecting(false);
     }
@@ -343,7 +339,7 @@ export function ProposalList({
         <DashboardPageHeader
           title={jobTitle}
           breadcrumb={
-            <nav className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
+            <nav className="flex items-center gap-2 font-mono text-[11px] text-[var(--lp-fg-muted)]">
               <Link
                 href="/client/jobs"
                 className="font-medium hover:text-[var(--lp-fg)]"
@@ -396,7 +392,7 @@ export function ProposalList({
               <TabsList className="h-auto w-full flex-wrap justify-start gap-1 rounded-none bg-transparent p-0 font-sans">
                 <TabsTrigger
                   value="ALL"
-                  className="cursor-pointer rounded-none px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-[var(--lp-fg-muted)] data-[state=active]:bg-[var(--lp-surface-alt)] data-[state=active]:font-semibold data-[state=active]:text-[var(--lp-fg)] data-[state=active]:shadow-none"
+                  className="cursor-pointer rounded-none px-3 py-1.5 font-mono text-[11px] font-medium text-[var(--lp-fg-muted)] data-[state=active]:bg-[var(--lp-surface-alt)] data-[state=active]:font-semibold data-[state=active]:text-[var(--lp-fg)] data-[state=active]:shadow-none"
                 >
                   {t("allTab", { count: totalItems })}
                 </TabsTrigger>
@@ -412,7 +408,7 @@ export function ProposalList({
                   <TabsTrigger
                     key={item}
                     value={item}
-                    className="cursor-pointer rounded-none px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-[var(--lp-fg-muted)] data-[state=active]:bg-[var(--lp-surface-alt)] data-[state=active]:font-semibold data-[state=active]:text-[var(--lp-fg)] data-[state=active]:shadow-none"
+                    className="cursor-pointer rounded-none px-3 py-1.5 font-mono text-[11px] font-medium text-[var(--lp-fg-muted)] data-[state=active]:bg-[var(--lp-surface-alt)] data-[state=active]:font-semibold data-[state=active]:text-[var(--lp-fg)] data-[state=active]:shadow-none"
                   >
                     {tStatus(item)}
                   </TabsTrigger>
@@ -470,7 +466,7 @@ export function ProposalList({
                   {t("loadFailedHint")}
                 </p>
                 <Button
-                  className="mt-4 cursor-pointer rounded-none border-[var(--lp-ring)] font-mono text-[11px] uppercase tracking-[0.06em]"
+                  className="mt-4 cursor-pointer rounded-none border-[var(--lp-ring)] font-mono text-[11px]"
                   variant="outline"
                   size="sm"
                   onClick={() => void proposalsQuery.refetch()}
@@ -574,8 +570,8 @@ export function ProposalList({
                             size="sm"
                             className={
                               isActionable
-                                ? "h-8 cursor-pointer rounded-none border-[var(--lp-ring)] px-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.05em]"
-                                : "h-8 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-4 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                                ? "h-8 cursor-pointer rounded-none border-[var(--lp-ring)] px-3.5 font-mono text-[11px] font-medium"
+                                : "h-8 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-4 font-mono text-[11px] font-medium text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                             }
                             onClick={() => handleOpenProposalDetail(proposal)}
                           >
@@ -589,7 +585,7 @@ export function ProposalList({
                               <Button
                                 type="button"
                                 size="sm"
-                                className="h-8 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                                className="h-8 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-3.5 font-mono text-[11px] font-medium text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                                 onClick={() => setContractingProposal(proposal)}
                                 disabled={cannotHireMore}
                                 title={
@@ -607,7 +603,7 @@ export function ProposalList({
                                 type="button"
                                 variant="outline"
                                 size="sm"
-                                className="h-8 cursor-pointer rounded-none border-destructive/30 px-3 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-destructive hover:text-destructive"
+                                className="h-8 cursor-pointer rounded-none border-destructive/30 px-3 font-mono text-[11px] font-medium text-destructive hover:text-destructive"
                                 onClick={() => setRejecting(proposal)}
                               >
                                 {t("reject")}
@@ -672,7 +668,7 @@ export function ProposalList({
                       <X className="size-3.5" />
                     )}
                   </div>
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.05em]">
+                  <span className="font-mono text-[11px] font-semibold">
                     {t("rejectTitle")}
                   </span>
                 </div>
@@ -687,7 +683,7 @@ export function ProposalList({
                   <div className="flex size-7 shrink-0 items-center justify-center rounded-none bg-[#ffffff] text-[#686c72] dark:bg-[#121416] dark:text-[#9a9fa5]">
                     <X className="size-3.5" />
                   </div>
-                  <span className="font-mono text-[11px] font-medium uppercase tracking-[0.05em]">
+                  <span className="font-mono text-[11px] font-medium">
                     {tCommon("cancel")}
                   </span>
                 </div>

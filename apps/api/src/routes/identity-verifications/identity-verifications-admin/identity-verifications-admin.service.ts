@@ -38,9 +38,7 @@ export class IdentityVerificationsAdminService {
         ? (document.aiSelfieSummary as Record<string, unknown>)
         : null;
     const rawSelfieUrl =
-      typeof selfieSummary?.fileUrl === 'string'
-        ? selfieSummary.fileUrl
-        : null;
+      typeof selfieSummary?.fileUrl === 'string' ? selfieSummary.fileUrl : null;
     const presentedSelfieSummary =
       selfieSummary && rawSelfieUrl?.startsWith('local://')
         ? {
@@ -149,10 +147,7 @@ export class IdentityVerificationsAdminService {
     return this.presentFileUrl(reviewed);
   }
 
-  async getLocalFile(
-    id: number,
-    side: 'front' | 'back' | 'selfie' = 'front',
-  ) {
+  async getLocalFile(id: number, side: 'front' | 'back' | 'selfie' = 'front') {
     const document = await this.repository.findDocumentRaw(id);
     if (!document) throw IdentityVerificationNotFoundException();
     const selfieSummary =
@@ -165,9 +160,9 @@ export class IdentityVerificationsAdminService {
       side === 'back'
         ? document.backFileUrl
         : side === 'selfie'
-          ? (typeof selfieSummary?.fileUrl === 'string'
-              ? selfieSummary.fileUrl
-              : null)
+          ? typeof selfieSummary?.fileUrl === 'string'
+            ? selfieSummary.fileUrl
+            : null
           : document.fileUrl;
     if (!source?.startsWith('local://')) {
       throw IdentityVerificationFileInvalidException();

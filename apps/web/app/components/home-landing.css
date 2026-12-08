@@ -31,9 +31,9 @@
   --lp-grid-line: rgba(9, 10, 12, 0.055);
   --lp-cad-muted: rgba(9, 10, 12, 0.28);
 
-  --lp-font-sans: "Be Vietnam Pro", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --lp-font-num: "Be Vietnam Pro", "Inter", sans-serif;
-  --lp-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --lp-font-sans: "Be Vietnam Pro", sans-serif;
+  --lp-font-num: "Be Vietnam Pro", sans-serif;
+  --lp-font-mono: "Be Vietnam Pro", sans-serif;
 
   --lp-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --lp-ease-stage: cubic-bezier(0.65, 0, 0.35, 1);

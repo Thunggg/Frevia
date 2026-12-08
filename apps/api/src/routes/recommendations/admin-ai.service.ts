@@ -67,7 +67,9 @@ export class AdminAiService {
     }
     this.bulkReindexInFlight = true;
     try {
-      return await this.runAi(() => this.indexService.enqueueBulkReindex(version));
+      return await this.runAi(() =>
+        this.indexService.enqueueBulkReindex(version),
+      );
     } finally {
       this.bulkReindexInFlight = false;
     }

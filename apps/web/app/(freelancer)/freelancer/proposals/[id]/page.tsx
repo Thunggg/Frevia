@@ -42,7 +42,7 @@ export default async function FreelancerProposalDetailPage({
               <Button
                 asChild
                 variant="outline"
-                className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
+                className="rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/15"
               >
                 <Link href="/freelancer/proposals">
                   <ArrowLeft className="mr-2 size-4" />

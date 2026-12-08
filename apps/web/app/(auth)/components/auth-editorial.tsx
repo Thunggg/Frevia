@@ -33,8 +33,7 @@ export const EDITORIAL_PASSWORD_TOGGLE_CLASS =
   "absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-[#686c72] transition-colors hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]";
 
 export const EDITORIAL_DIVIDER_TEXT_STYLE = {
-  fontFamily:
-    '"Geist Mono", var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace',
+  fontFamily: '"Be Vietnam Pro", sans-serif',
 } as const;
 
 export function EditorialPrimaryArrow() {

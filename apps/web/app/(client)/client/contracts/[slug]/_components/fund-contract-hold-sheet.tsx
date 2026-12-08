@@ -28,7 +28,7 @@ import { CheckCircle2, CreditCard, ExternalLink, Loader2, ShieldCheck } from "@/
 import { Zap } from "lucide-react";
 import { useActionPermission } from "@/hooks/use-action-permission";
 import { paymentApiRequest } from "@/apiRequests/payment";
-import { ApiFail } from "@/lib/http";
+import { getApiErrorMessage } from "@/lib/http";
 import type { ContractDetailType } from "@shared/types";
 
 interface FundContractHoldSheetProps {
@@ -169,18 +169,7 @@ export function FundContractHoldSheet({
       });
       setIsRedirecting(false);
     } catch (error) {
-      let errorMessage = t("initFailed");
-      if (error instanceof ApiFail) {
-        const resp = error.response as unknown as Record<string, unknown>;
-        if (Array.isArray(resp?.message) && resp.message[0]?.message) {
-          errorMessage = String(resp.message[0].message);
-        } else if (typeof resp?.message === "string") {
-          errorMessage = resp.message;
-        }
-      } else if (error instanceof Error) {
-        errorMessage = error.message;
-      }
-      toastError({ message: errorMessage });
+      toastError({ message: getApiErrorMessage(error, t("initFailed")) });
       setIsRedirecting(false);
     }
   };
@@ -216,18 +205,7 @@ export function FundContractHoldSheet({
       onSuccess?.();
       onOpenChange(false);
     } catch (error) {
-      let errorMessage = t("initFailed");
-      if (error instanceof ApiFail) {
-        const resp = error.response as unknown as Record<string, unknown>;
-        if (Array.isArray(resp?.message) && resp.message[0]?.message) {
-          errorMessage = String(resp.message[0].message);
-        } else if (typeof resp?.message === "string") {
-          errorMessage = resp.message;
-        }
-      } else if (error instanceof Error) {
-        errorMessage = error.message;
-      }
-      toastError({ message: errorMessage });
+      toastError({ message: getApiErrorMessage(error, t("initFailed")) });
       // Fallback to Checkout
       await handleAuthorizeHold();
     } finally {
@@ -259,7 +237,7 @@ export function FundContractHoldSheet({
 
           {/* Quick Selection Buttons */}
           <div className="flex items-center justify-between text-xs">
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
+            <span className="font-mono text-[11px] font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
               {t("selectMilestones", {
                 selected: selectedIds.length,
                 total: pendingMilestones.length,
@@ -358,7 +336,7 @@ export function FundContractHoldSheet({
           {/* Saved Card Option if available */}
           {savedCards.length > 0 && (
             <div className="space-y-2 pt-2">
-              <span className="block font-mono text-[10px] font-bold uppercase tracking-wider text-[#686c72] dark:text-[#9a9fa5]">
+              <span className="block font-mono text-[10px] font-bold text-[#686c72] dark:text-[#9a9fa5]">
                 Saved Payment Method
               </span>
               <div className="flex flex-col gap-2">
@@ -385,12 +363,12 @@ export function FundContractHoldSheet({
                           {card.expYear}
                         </span>
                         {card.isDefault && (
-                          <span className="rounded-none border border-[#0069d3]/30 bg-[#0069D3]/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.04em] text-[#0069D3] dark:text-[#388efa]">
+                          <span className="rounded-none border border-[#0069d3]/30 bg-[#0069D3]/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#0069D3] dark:text-[#388efa]">
                             Default
                           </span>
                         )}
                       </div>
-                      <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.04em] text-[#0069D3] dark:text-[#388efa]">
+                      <span className="font-mono text-[11px] font-semibold text-[#0069D3] dark:text-[#388efa]">
                         {isSelected ? "Selected" : "Select"}
                       </span>
                     </div>
@@ -407,7 +385,7 @@ export function FundContractHoldSheet({
             variant="outline"
             onClick={() => onOpenChange(false)}
             disabled={isRedirecting}
-            className="cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
+            className="cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/15"
           >
             {tCommon("cancel")}
           </Button>
@@ -420,7 +398,7 @@ export function FundContractHoldSheet({
                     variant="outline"
                     onClick={handleAuthorizeHold}
                     disabled={isRedirecting || selectedIds.length === 0}
-                    className="cursor-pointer gap-1.5 rounded-none border-[#090a0c]/15 px-4 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
+                    className="cursor-pointer gap-1.5 rounded-none border-[#090a0c]/15 px-4 font-mono text-[11px] dark:border-white/15"
                   >
                     <ExternalLink className="size-3.5" />
                     Stripe Checkout
@@ -429,7 +407,7 @@ export function FundContractHoldSheet({
                     type="button"
                     onClick={() => setIsConfirmOpen(true)}
                     disabled={isRedirecting || selectedIds.length === 0}
-                    className="cursor-pointer gap-1.5 rounded-none border border-[#090a0c] bg-[#090a0c] px-5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                    className="cursor-pointer gap-1.5 rounded-none border border-[#090a0c] bg-[#090a0c] px-5 font-mono text-[11px] font-semibold text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                   >
                     {isRedirecting ? (
                       <Loader2 className="size-3.5 animate-spin" />
@@ -446,7 +424,7 @@ export function FundContractHoldSheet({
                   type="button"
                   onClick={handleAuthorizeHold}
                   disabled={isRedirecting || selectedIds.length === 0}
-                  className="cursor-pointer gap-1.5 rounded-none border border-[#090a0c] bg-[#090a0c] px-5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                  className="cursor-pointer gap-1.5 rounded-none border border-[#090a0c] bg-[#090a0c] px-5 font-mono text-[11px] font-semibold text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                 >
                   {isRedirecting ? (
                     <Loader2 className="size-3.5 animate-spin" />
@@ -478,7 +456,7 @@ export function FundContractHoldSheet({
           <AlertDialogFooter>
             <AlertDialogCancel
               disabled={isRedirecting}
-              className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
+              className="rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/15"
             >
               {tCommon("cancel")}
             </AlertDialogCancel>
@@ -489,7 +467,7 @@ export function FundContractHoldSheet({
                 setIsConfirmOpen(false);
                 void handleAuthorizeWithSavedCard(activeCard?.id);
               }}
-              className="rounded-none bg-[#0069D3] font-mono text-[11px] uppercase tracking-[0.06em] text-white hover:bg-[#0055b3] dark:bg-[#388efa] dark:text-[#090a0c]"
+              className="rounded-none bg-[#0069D3] font-mono text-[11px] text-white hover:bg-[#0055b3] dark:bg-[#388efa] dark:text-[#090a0c]"
             >
               {isRedirecting ? (
                 <Loader2 className="mr-2 size-4 animate-spin" />

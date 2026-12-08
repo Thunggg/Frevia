@@ -117,8 +117,8 @@ export function ClientProfileOverview({
                 variant="secondary"
                 className={
                   role.isPrimary
-                    ? "rounded-none border border-[#0069d3]/30 bg-[#0069d3]/10 font-mono text-[10px] uppercase tracking-[0.06em] text-[#0069d3] dark:border-[#388efa]/30 dark:bg-[#388efa]/15 dark:text-[#388efa]"
-                    : "rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#9a9fa5]"
+                    ? "rounded-none border border-[#0069d3]/30 bg-[#0069d3]/10 font-mono text-[10px] text-[#0069d3] dark:border-[#388efa]/30 dark:bg-[#388efa]/15 dark:text-[#388efa]"
+                    : "rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] font-mono text-[10px] text-[#686c72] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#9a9fa5]"
                 }
               >
                 {tRole.has(role.name) ? tRole(role.name) : role.name}
@@ -155,7 +155,7 @@ export function ClientProfileOverview({
         ) : null}
         <div className="space-y-3 border-t border-[#090a0c]/12 pt-6 dark:border-white/10">
           <div className="flex justify-between gap-3 font-mono text-xs font-medium">
-            <span className="uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+            <span className="text-[#686c72] dark:text-[#9a9fa5]">
               {tProfile("completion")}
             </span>
             <span className="tabular-nums text-[#090a0c] dark:text-[#f0f2f5]">{completion}%</span>
@@ -179,7 +179,7 @@ export function ClientProfileOverview({
           {canEditCompany && (
             <Button
               variant="outline"
-              className="mt-1 w-full cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] hover:bg-[#f4f5f7] dark:border-white/15 dark:hover:bg-[#1a1d21]"
+              className="mt-1 w-full cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] hover:bg-[#f4f5f7] dark:border-white/15 dark:hover:bg-[#1a1d21]"
               onClick={onEditCompany}
             >
               {t("editCompany")}{" "}
@@ -198,7 +198,7 @@ export function ClientProfileOverview({
         )}
         <section className={`${panel} space-y-5`}>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
+            <h3 className="font-mono text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
               {tProfile("about")}
             </h3>
             {canEditPersonal && (
@@ -206,7 +206,7 @@ export function ClientProfileOverview({
                 size="sm"
                 variant="ghost"
                 onClick={onEditPersonal}
-                className="cursor-pointer rounded-none font-mono text-[11px] uppercase tracking-[0.06em]"
+                className="cursor-pointer rounded-none font-mono text-[11px]"
               >
                 <Pencil className="size-3.5" aria-hidden="true" />
                 {tProfile("edit")}
@@ -219,7 +219,7 @@ export function ClientProfileOverview({
         </section>
         <section className={`${panel} space-y-5`}>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h3 className="flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
+            <h3 className="flex items-center gap-2.5 font-mono text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
               <Building2
                 className="size-4 text-[#0069d3] dark:text-[#388efa]"
                 aria-hidden="true"
@@ -231,7 +231,7 @@ export function ClientProfileOverview({
                 size="sm"
                 variant="ghost"
                 onClick={onEditCompany}
-                className="cursor-pointer rounded-none font-mono text-[11px] uppercase tracking-[0.06em]"
+                className="cursor-pointer rounded-none font-mono text-[11px]"
               >
                 <Pencil className="size-3.5" aria-hidden="true" />
                 {tProfile("edit")}

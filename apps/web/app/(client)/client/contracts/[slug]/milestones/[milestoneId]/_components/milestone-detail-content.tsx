@@ -8,7 +8,7 @@ import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
 import { contractApiRequest, extractContractData } from "@/apiRequests/contract";
 import { paymentApiRequest } from "@/apiRequests/payment";
 import { useActionPermission } from "@/hooks/use-action-permission";
-import { ApiFail } from "@/lib/http";
+import { getApiErrorMessage } from "@/lib/http";
 import { ContractChatPopup } from "../../../_components/contract-chat-popup";
 import { useCreateConversation } from "@/hooks/use-conversation";
 import type {
@@ -16,6 +16,7 @@ import type {
   GetSubmissionResponseType,
   MilestoneFileType,
   MilestoneType,
+  SharedFileType,
 } from "@shared/types";
 import { SubmitMilestoneDialog } from "../../_components/submit-milestone-dialog";
 import { ReviewSubmissionDialog } from "../../_components/review-submission-dialog";
@@ -113,6 +114,7 @@ export function MilestoneDetailContent({
   const canViewDetail = can("GET", "/api/contracts/:contractId/milestones/:id");
   const canViewSubmissions = can("GET", "/api/contracts/:contractId/milestones/:milestoneId/submissions");
   const canViewFiles = can("GET", "/api/contracts/:contractId/milestones/:milestoneId/files");
+  const canViewSharedFiles = can("GET", "/api/contracts/:contractId/files");
 
   const [activeTab, setActiveTab] = useState<MilestoneTabKey>("overview");
 
@@ -171,6 +173,18 @@ export function MilestoneDetailContent({
         }),
     initialData: initialFiles,
     enabled: canViewFiles,
+  });
+
+  const { data: sharedFiles = [] } = useQuery<SharedFileType[]>({
+    queryKey: ["contract-shared-files", contract.id],
+    queryFn: () =>
+      contractApiRequest
+        .getSharedFiles(contract.id)
+        .then((res) => {
+          const data = extractContractData(res);
+          return Array.isArray(data) ? data : [];
+        }),
+    enabled: canViewSharedFiles,
   });
 
   // Sync Stripe Checkout session on return
@@ -261,10 +275,7 @@ export function MilestoneDetailContent({
       });
     } catch (error) {
       toastError({
-        message:
-          error instanceof ApiFail
-            ? error.response.error.message
-            : t("toasts.startFailed"),
+        message: getApiErrorMessage(error, t("toasts.startFailed")),
       });
     }
   };
@@ -301,10 +312,7 @@ export function MilestoneDetailContent({
       });
     } catch (error) {
       toastError({
-        message:
-          error instanceof ApiFail
-            ? error.response.error.message
-            : t("toasts.releaseFailed"),
+        message: getApiErrorMessage(error, t("toasts.releaseFailed")),
       });
     }
   };
@@ -397,6 +405,9 @@ export function MilestoneDetailContent({
           <MilestoneFilesTab
             contractId={contract.id}
             milestoneId={milestone.id}
+            milestoneStatus={milestone.status}
+            contractStatus={contract.status}
+            currentUserId={currentUserId}
             files={files}
             onFilesChanged={() => {
               void queryClient.invalidateQueries({
@@ -448,6 +459,7 @@ export function MilestoneDetailContent({
         contractId={contract.id}
         contractExpiresAt={contract.expiresAt}
         milestone={milestone}
+        sharedFiles={sharedFiles}
         isClient={isClient}
         onCreated={() => {
           setViewDisputeSheet(true);

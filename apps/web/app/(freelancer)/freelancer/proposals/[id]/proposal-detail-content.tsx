@@ -264,7 +264,7 @@ export function ProposalDetailContent({
           breadcrumb={
             <Link
               href={effectiveBasePath}
-              className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg-muted)] transition-colors hover:text-[var(--lp-accent)]"
+              className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-[var(--lp-fg-muted)] transition-colors hover:text-[var(--lp-accent)]"
             >
               <ArrowLeft className="size-3.5" />
               {t("backToList")}
@@ -273,7 +273,7 @@ export function ProposalDetailContent({
           eyebrow={
             <Badge
               variant="secondary"
-              className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg)]"
+              className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] font-mono text-[11px] font-medium text-[var(--lp-fg)]"
             >
               {tStatus(proposal.status)}
             </Badge>
@@ -291,7 +291,7 @@ export function ProposalDetailContent({
           actions={
             <Link
               href={`${jobBaseUrl}/${proposal.job.slug}`}
-              className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--lp-accent)] hover:underline"
+              className="font-mono text-[11px] font-semibold text-[var(--lp-accent)] hover:underline"
             >
               {t("viewJob")}
             </Link>
@@ -307,7 +307,7 @@ export function ProposalDetailContent({
             </div>
           ) : null}
           <section className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-6">
-            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[var(--lp-fg)]">
+            <h2 className="font-mono text-xs font-semibold text-[var(--lp-fg)]">
               {t("yourProposal")}
             </h2>
             <form onSubmit={submit} className="mt-5">
@@ -317,7 +317,7 @@ export function ProposalDetailContent({
                   control={form.control}
                   render={({ field, fieldState }) => (
                     <Field data-invalid={fieldState.invalid}>
-                      <FieldLabel className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg)]">
+                      <FieldLabel className="font-mono text-[11px] font-medium text-[var(--lp-fg)]">
                         {t("coverLetter")}
                       </FieldLabel>
                       <Textarea
@@ -346,7 +346,7 @@ export function ProposalDetailContent({
                     render={({ field, fieldState }) => (
                       <Field data-invalid={fieldState.invalid}>
                         <div className="flex flex-col gap-0.5">
-                          <FieldLabel className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg)]">
+                          <FieldLabel className="font-mono text-[11px] font-medium text-[var(--lp-fg)]">
                             {t("yourBid")}
                           </FieldLabel>
                           {budgetMin || budgetMax ? (
@@ -406,7 +406,7 @@ export function ProposalDetailContent({
                     render={({ field, fieldState }) => (
                       <Field data-invalid={fieldState.invalid}>
                         <div className="flex flex-col gap-0.5">
-                          <FieldLabel className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg)]">
+                          <FieldLabel className="font-mono text-[11px] font-medium text-[var(--lp-fg)]">
                             {t("deliveryDaysInput")}
                           </FieldLabel>
                           {proposal.job.deadline && maxDaysFromDeadline ? (
@@ -457,7 +457,7 @@ export function ProposalDetailContent({
                     <Button
                       type="button"
                       variant="outline"
-                      className="h-10 cursor-pointer rounded-none border-[var(--lp-ring)] bg-transparent font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg)] hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
+                      className="h-10 cursor-pointer rounded-none border-[var(--lp-ring)] bg-transparent font-mono text-[11px] font-medium text-[var(--lp-fg)] hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
                       disabled={action !== null}
                       onClick={() => void saveDraft()}
                     >
@@ -470,7 +470,7 @@ export function ProposalDetailContent({
                   {canSubmitDraft ? (
                     <Button
                       type="submit"
-                      className="btn-primary-themed h-10 cursor-pointer rounded-none font-mono text-[11px] font-medium uppercase tracking-[0.06em]"
+                      className="btn-primary-themed h-10 cursor-pointer rounded-none font-mono text-[11px] font-medium"
                       disabled={action !== null}
                     >
                       {action === "submit" ? (
@@ -489,12 +489,12 @@ export function ProposalDetailContent({
             </form>
           </section>
           <aside className="h-fit rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] p-6">
-            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[var(--lp-fg)]">
+            <h2 className="font-mono text-xs font-semibold text-[var(--lp-fg)]">
               {t("summaryTitle")}
             </h2>
             <dl className="mt-4 divide-y divide-[var(--lp-ring)] border-t border-[var(--lp-ring)] text-sm">
               <div className="py-3">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
+                <dt className="font-mono text-[10px] text-[var(--lp-fg-muted)]">
                   {tList("bidLabel")}
                 </dt>
                 <dd className="mt-1 font-mono font-semibold tabular-nums text-[var(--lp-fg)]">
@@ -504,7 +504,7 @@ export function ProposalDetailContent({
                 </dd>
               </div>
               <div className="py-3">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
+                <dt className="font-mono text-[10px] text-[var(--lp-fg-muted)]">
                   {tList("deliveryLabel")}
                 </dt>
                 <dd className="mt-1 font-mono font-semibold tabular-nums text-[var(--lp-fg)]">
@@ -514,7 +514,7 @@ export function ProposalDetailContent({
                 </dd>
               </div>
               <div className="py-3">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
+                <dt className="font-mono text-[10px] text-[var(--lp-fg-muted)]">
                   {t("submittedLabel")}
                 </dt>
                 <dd className="mt-1 font-mono font-semibold tabular-nums text-[var(--lp-fg)]">
@@ -531,7 +531,7 @@ export function ProposalDetailContent({
             {isActionable && canWithdraw ? (
               <Button
                 variant="outline"
-                className="mt-5 h-10 w-full cursor-pointer rounded-none border-destructive/40 bg-transparent font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-destructive hover:bg-destructive/10 hover:text-destructive"
+                className="mt-5 h-10 w-full cursor-pointer rounded-none border-destructive/40 bg-transparent font-mono text-[11px] font-medium text-destructive hover:bg-destructive/10 hover:text-destructive"
                 onClick={() => setWithdrawOpen(true)}
               >
                 {t("withdrawAction")}
@@ -551,13 +551,13 @@ export function ProposalDetailContent({
           <AlertDialogFooter>
             <AlertDialogCancel
               disabled={action === "withdraw"}
-              className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
+              className="rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/12"
             >
               {tCommon("cancel")}
             </AlertDialogCancel>
             <AlertDialogAction
               disabled={action === "withdraw"}
-              className="rounded-none bg-destructive font-mono text-[11px] uppercase tracking-[0.06em] text-white hover:bg-destructive/90"
+              className="rounded-none bg-destructive font-mono text-[11px] text-white hover:bg-destructive/90"
               onClick={(event) => {
                 event.preventDefault();
                 void withdraw();

@@ -102,6 +102,10 @@ describe('PaymentService', () => {
       applyAutoReleaseTransaction: jest.fn(),
       findCandidateOverdueMilestones: jest.fn(),
       markMilestoneLateAndNotify: jest.fn(),
+      applyManualReleaseTransaction: jest.fn().mockResolvedValue({
+        released: true,
+        contractCompleted: false,
+      }),
       applyMilestoneRefundTransaction: jest.fn().mockResolvedValue({
         refunded: true,
         contractCompleted: false,
@@ -467,8 +471,10 @@ describe('PaymentService', () => {
       stripeService.createTransfer.mockResolvedValue({
         id: 'tr_payout_123',
       } as any);
-      repo.updateMilestonePaymentStatus.mockResolvedValue({} as any);
-      repo.createTransaction.mockResolvedValue({} as any);
+      repo.applyManualReleaseTransaction.mockResolvedValue({
+        released: true,
+        contractCompleted: false,
+      });
 
       const result = await service.releaseMilestone(1, 10, 20);
 
@@ -482,12 +488,14 @@ describe('PaymentService', () => {
         idempotencyKey: 'release-milestone-20',
         metadata: expect.any(Object),
       });
-      expect(repo.updateMilestonePaymentStatus).toHaveBeenCalledWith(
-        20,
-        MilestonePaymentStatus.RELEASED,
-        MilestoneStatus.COMPLETED,
-      );
-      expect(repo.syncContractCompletion).toHaveBeenCalledWith(10);
+      expect(repo.applyManualReleaseTransaction).toHaveBeenCalledWith({
+        contractId: 10,
+        milestoneId: 20,
+        freelancerId: 2,
+        transferId: 'tr_payout_123',
+        payoutAmount: 237.5,
+        feeAmount: 12.5,
+      });
     });
 
     it('throws UnprocessableEntityException if milestone is not funded', async () => {
@@ -718,6 +726,137 @@ describe('PaymentService', () => {
 
       expect(stripeService.detachPaymentMethod).toHaveBeenCalledWith('pm_old');
       expect(res.success).toBe(true);
+    });
+  });
+
+  describe('business logic safeguards', () => {
+    it('rejects createContractHoldIntent when active milestones sum does not equal contract totalAmount', async () => {
+      repo.findContractById.mockResolvedValue({
+        ...mockContract,
+        status: ContractStatus.AWAITING_PAYMENT,
+        expiresAt: new Date(Date.now() + 86400000),
+        milestones: [
+          {
+            id: 20,
+            title: 'Milestone 1',
+            amount: new Prisma.Decimal(300),
+            status: MilestoneStatus.PENDING,
+            paymentStatus: MilestonePaymentStatus.PENDING,
+          },
+        ],
+      } as any);
+
+      await expect(
+        service.createContractHoldIntent(1, 10, [20]),
+      ).rejects.toThrow(UnprocessableEntityException);
+      expect(stripeService.createPaymentIntent).not.toHaveBeenCalled();
+    });
+
+    it('rejects releaseMilestone when contract is not ACTIVE or milestone is still PENDING', async () => {
+      repo.findMilestoneById.mockResolvedValueOnce({
+        ...mockMilestone,
+        paymentStatus: MilestonePaymentStatus.FUNDED,
+        contract: { ...mockContract, status: ContractStatus.CANCELLED },
+      } as any);
+      await expect(service.releaseMilestone(1, 10, 20)).rejects.toThrow(
+        UnprocessableEntityException,
+      );
+
+      repo.findMilestoneById.mockResolvedValueOnce({
+        ...mockMilestone,
+        status: MilestoneStatus.PENDING,
+        paymentStatus: MilestonePaymentStatus.FUNDED,
+      } as any);
+      await expect(service.releaseMilestone(1, 10, 20)).rejects.toThrow(
+        UnprocessableEntityException,
+      );
+      expect(stripeService.createTransfer).not.toHaveBeenCalled();
+    });
+
+    it('prevents duplicate Transaction rows when concurrent releaseMilestone claims 0 rows', async () => {
+      repo.findMilestoneById.mockResolvedValue({
+        ...mockMilestone,
+        paymentStatus: MilestonePaymentStatus.FUNDED,
+      } as any);
+      stripeService.createTransfer.mockResolvedValue({ id: 'tr_123' } as any);
+      repo.applyManualReleaseTransaction.mockResolvedValue({
+        released: false,
+        contractCompleted: false,
+      });
+
+      await expect(service.releaseMilestone(1, 10, 20)).rejects.toThrow(
+        UnprocessableEntityException,
+      );
+      expect(repo.createTransaction).not.toHaveBeenCalled();
+    });
+
+    it('validates freelancer onboarding before issuing client refund in executeDisputeSettlementPayout', async () => {
+      repo.findContractEscrowDeposits.mockResolvedValue([
+        {
+          id: 50,
+          stripePaymentIntentId: 'pi_dep_1',
+          milestoneId: 20,
+          metadata: { milestoneIds: [20] },
+        },
+      ] as any);
+      repo.findUserById.mockResolvedValue({
+        ...mockFreelancer,
+        stripeOnboardingCompleted: false,
+      } as any);
+
+      await expect(
+        service.executeDisputeSettlementPayout({
+          disputeId: 9,
+          contractId: 10,
+          milestoneId: 20,
+          freelancerId: 2,
+          clientId: 1,
+          freelancerAmount: 100,
+          clientAmount: 150,
+        }),
+      ).rejects.toThrow(UnprocessableEntityException);
+      expect(stripeService.createRefund).not.toHaveBeenCalled();
+      expect(stripeService.createTransfer).not.toHaveBeenCalled();
+    });
+
+    it('throws InternalServerErrorException instead of skipping refund when clientAmount > 0 has no deposit intent', async () => {
+      repo.findContractEscrowDeposits.mockResolvedValue([]);
+
+      await expect(
+        service.executeDisputeSettlementPayout({
+          disputeId: 9,
+          contractId: 10,
+          milestoneId: 20,
+          freelancerId: 2,
+          clientId: 1,
+          freelancerAmount: 0,
+          clientAmount: 150,
+        }),
+      ).rejects.toThrow(InternalServerErrorException);
+    });
+
+    it('throws instead of silently skipping payout when client cancels in-progress milestone and freelancer lacks Stripe Connect', async () => {
+      repo.findContractById.mockResolvedValue({
+        ...mockContract,
+        freelancer: {
+          ...mockFreelancer,
+          stripeAccountId: null,
+          stripeOnboardingCompleted: false,
+        },
+        milestones: [
+          {
+            id: 20,
+            title: 'M1',
+            amount: new Prisma.Decimal(250),
+            status: MilestoneStatus.IN_PROGRESS,
+            paymentStatus: MilestonePaymentStatus.FUNDED,
+          },
+        ],
+      } as any);
+
+      await expect(
+        service.settleContractEscrowOnCancel(10, 'client'),
+      ).rejects.toThrow(UnprocessableEntityException);
     });
   });
 });

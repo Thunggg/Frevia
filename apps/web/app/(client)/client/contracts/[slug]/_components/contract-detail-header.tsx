@@ -55,25 +55,25 @@ export function ContractDetailHeader({
     switch (contract.status) {
       case "ACTIVE":
         return (
-          <span className="inline-flex items-center gap-1.5 rounded-none border border-[#0069d3]/30 bg-[#0069d3]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#0069d3] dark:border-[#388efa]/35 dark:bg-[#388efa]/15 dark:text-[#388efa]">
+          <span className="inline-flex items-center gap-1.5 rounded-none border border-[#0069d3]/30 bg-[#0069d3]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#0069d3] dark:border-[#388efa]/35 dark:bg-[#388efa]/15 dark:text-[#388efa]">
             {tStatus("ACTIVE")}
           </span>
         );
       case "PENDING_SIGN":
         return (
-          <span className="inline-flex items-center gap-1.5 rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:border-white/15 dark:bg-[#1a1d21] dark:text-[#f0f2f5]">
+          <span className="inline-flex items-center gap-1.5 rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#090a0c] dark:border-white/15 dark:bg-[#1a1d21] dark:text-[#f0f2f5]">
             {tStatus("PENDING_SIGN")}
           </span>
         );
       case "AWAITING_PAYMENT":
         return (
-          <span className="inline-flex items-center gap-1.5 rounded-none border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-indigo-700 dark:border-indigo-400/30 dark:bg-indigo-400/10 dark:text-indigo-300">
+          <span className="inline-flex items-center gap-1.5 rounded-none border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-indigo-700 dark:border-indigo-400/30 dark:bg-indigo-400/10 dark:text-indigo-300">
             {tStatus("AWAITING_PAYMENT")}
           </span>
         );
       case "COMPLETED":
         return (
-          <span className="inline-flex items-center gap-1.5 rounded-none border border-[#0069d3]/25 bg-[#f4f5f7] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#0069d3] dark:border-[#388efa]/30 dark:bg-[#1a1d21] dark:text-[#388efa]">
+          <span className="inline-flex items-center gap-1.5 rounded-none border border-[#0069d3]/25 bg-[#f4f5f7] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#0069d3] dark:border-[#388efa]/30 dark:bg-[#1a1d21] dark:text-[#388efa]">
             {tStatus("COMPLETED")}
           </span>
         );
@@ -82,7 +82,7 @@ export function ContractDetailHeader({
       case "EXPIRED":
       case "DISPUTED":
         return (
-          <span className="inline-flex items-center gap-1.5 rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#686c72] dark:border-white/15 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
+          <span className="inline-flex items-center gap-1.5 rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#686c72] dark:border-white/15 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
             {(CONTRACT_STATUSES as readonly string[]).includes(contract.status)
               ? tStatus(contract.status)
               : contract.status}
@@ -90,7 +90,7 @@ export function ContractDetailHeader({
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1.5 rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#686c72] dark:border-white/15 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
+          <span className="inline-flex items-center gap-1.5 rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#686c72] dark:border-white/15 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
             {contract.status}
           </span>
         );
@@ -115,7 +115,7 @@ export function ContractDetailHeader({
             size="sm"
             onClick={onMessageCounterparty}
             disabled={isStartingChat}
-            className="h-9 rounded-none border-[#090a0c]/15 bg-transparent font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#090a0c] hover:bg-[#f4f5f7] dark:border-white/15 dark:text-[#f0f2f5] dark:hover:bg-[#1a1d21] gap-1.5 cursor-pointer"
+            className="h-9 rounded-none border-[#090a0c]/15 bg-transparent font-mono text-[11px] font-medium text-[#090a0c] hover:bg-[#f4f5f7] dark:border-white/15 dark:text-[#f0f2f5] dark:hover:bg-[#1a1d21] gap-1.5 cursor-pointer"
           >
             {isStartingChat ? (
               <Loader2 className="size-3.5 animate-spin" />

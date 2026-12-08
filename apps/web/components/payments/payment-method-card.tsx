@@ -163,10 +163,10 @@ export function PaymentMethodCard() {
   return (
     <div className="flex h-full flex-col justify-between gap-4 rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 dark:border-white/10 dark:bg-[#121416]">
       <div className="flex items-center justify-between gap-2">
-        <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
+        <h3 className="font-mono text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
           {t("title")}
         </h3>
-        <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.04em] text-[#686c72] dark:text-[#9a9fa5]">
+        <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[#686c72] dark:text-[#9a9fa5]">
           <ShieldCheck className="size-3.5 text-[#0069d3] dark:text-[#388efa]" />
           {t("securedByStripe")}
         </span>
@@ -185,11 +185,11 @@ export function PaymentMethodCard() {
           {/* Top Row */}
           <div className="relative flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <span className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-white/90">
+              <span className="font-mono text-xs font-medium text-white/90">
                 {t("virtualCard")}
               </span>
               {defaultCard.isDefault && (
-                <span className="inline-flex items-center gap-1 rounded-none border border-[#388efa]/40 bg-[#388efa]/20 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.04em] text-blue-200">
+                <span className="inline-flex items-center gap-1 rounded-none border border-[#388efa]/40 bg-[#388efa]/20 px-2 py-0.5 font-mono text-[10px] font-medium text-blue-200">
                   <Check className="size-2.5" />
                   {t("defaultBadge")}
                 </span>
@@ -212,7 +212,7 @@ export function PaymentMethodCard() {
           {/* Bottom Row: Cardholder Name & Brand Mark */}
           <div className="relative flex items-end justify-between gap-3">
             <div className="min-w-0">
-              <span className="mb-0.5 block font-mono text-[10px] uppercase tracking-[0.06em] text-white/45">
+              <span className="mb-0.5 block font-mono text-[10px] text-white/45">
                 {t("nameLabel")}
               </span>
               <p className="truncate text-sm font-normal tracking-wide text-white/95">
@@ -232,10 +232,10 @@ export function PaymentMethodCard() {
           />
 
           <div className="relative flex items-center justify-between gap-2">
-            <span className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-white/75">
+            <span className="font-mono text-xs font-medium text-white/75">
               {t("virtualCard")}
             </span>
-            <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-white/45">{t("noCardSaved")}</span>
+            <span className="font-mono text-[10px] text-white/45">{t("noCardSaved")}</span>
           </div>
 
           <div className="relative my-3">
@@ -246,7 +246,7 @@ export function PaymentMethodCard() {
 
           <div className="relative flex items-end justify-between gap-3">
             <div className="min-w-0">
-              <span className="mb-0.5 block font-mono text-[10px] uppercase tracking-[0.06em] text-white/40">
+              <span className="mb-0.5 block font-mono text-[10px] text-white/40">
                 {t("nameLabel")}
               </span>
               <p className="truncate text-xs text-white/60">
@@ -271,7 +271,7 @@ export function PaymentMethodCard() {
             type="button"
             variant="outline"
             size="sm"
-            className="h-8 cursor-pointer gap-1.5 rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
+            className="h-8 cursor-pointer gap-1.5 rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/12"
             onClick={() => setIsManageOpen(true)}
           >
             <CreditCard className="size-3.5" />
@@ -284,7 +284,7 @@ export function PaymentMethodCard() {
       <Dialog open={isManageOpen} onOpenChange={setIsManageOpen}>
         <DialogContent className="rounded-none border-[#090a0c]/15 bg-[#ffffff] dark:border-white/12 dark:bg-[#121416] sm:max-w-[520px]">
           <DialogHeader>
-            <DialogTitle className="font-mono text-xs font-semibold uppercase tracking-[0.08em]">
+            <DialogTitle className="font-mono text-xs font-semibold">
               {t("manageDialogTitle")}
             </DialogTitle>
             <DialogDescription className="text-xs text-[#686c72] dark:text-[#9a9fa5]">
@@ -318,7 +318,7 @@ export function PaymentMethodCard() {
                         {isDefault && (
                           <Badge
                             variant="default"
-                            className="h-4 rounded-none bg-[#0069d3] px-1.5 font-mono text-[10px] font-normal uppercase tracking-[0.04em] dark:bg-[#388efa] dark:text-[#090a0c]"
+                            className="h-4 rounded-none bg-[#0069d3] px-1.5 font-mono text-[10px] font-normal dark:bg-[#388efa] dark:text-[#090a0c]"
                           >
                             {t("defaultBadge")}
                           </Badge>
@@ -338,7 +338,7 @@ export function PaymentMethodCard() {
                         type="button"
                         variant="outline"
                         size="sm"
-                        className="h-8 cursor-pointer rounded-none border-[#0069d3]/30 font-mono text-[11px] uppercase tracking-[0.04em] text-[#0069d3] hover:bg-[#0069d3]/10 dark:border-[#388efa]/30 dark:text-[#388efa]"
+                        className="h-8 cursor-pointer rounded-none border-[#0069d3]/30 font-mono text-[11px] text-[#0069d3] hover:bg-[#0069d3]/10 dark:border-[#388efa]/30 dark:text-[#388efa]"
                         disabled={isUpdating}
                         onClick={() => handleSetDefault(card.id)}
                       >
@@ -398,7 +398,7 @@ export function PaymentMethodCard() {
           <AlertDialogFooter className="gap-2 sm:gap-0">
             <AlertDialogCancel
               disabled={isDeleting}
-              className="h-9 rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
+              className="h-9 rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/12"
             >
               {t("cancel")}
             </AlertDialogCancel>
@@ -408,7 +408,7 @@ export function PaymentMethodCard() {
                 e.preventDefault();
                 handleRemove();
               }}
-              className="h-9 rounded-none bg-destructive font-mono text-[11px] uppercase tracking-[0.06em] text-white hover:bg-destructive/90"
+              className="h-9 rounded-none bg-destructive font-mono text-[11px] text-white hover:bg-destructive/90"
             >
               {isDeleting ? (
                 <>

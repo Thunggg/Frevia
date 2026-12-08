@@ -10,7 +10,7 @@ import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
 import { contractApiRequest, extractContractData } from "@/apiRequests/contract";
 import { paymentApiRequest } from "@/apiRequests/payment";
 import { useActionPermission } from "@/hooks/use-action-permission";
-import { ApiFail } from "@/lib/http";
+import { getApiErrorMessage } from "@/lib/http";
 import type {
   ContractDetailType,
   GetSharedFilesResponseType,
@@ -271,10 +271,7 @@ export function ContractDetail({
       setConfirmSign(false);
     } catch (error) {
       toastError({
-        message:
-          error instanceof ApiFail
-            ? error.response.error.message
-            : t("signFailed"),
+        message: getApiErrorMessage(error, t("signFailed")),
       });
     } finally {
       setIsSigning(false);
@@ -304,10 +301,7 @@ export function ContractDetail({
       setMilestoneToDelete(null);
     } catch (error) {
       toastError({
-        message:
-          error instanceof ApiFail
-            ? error.response.error.message
-            : tWorkspace("milestoneDeleteFailed"),
+        message: getApiErrorMessage(error, tWorkspace("milestoneDeleteFailed")),
       });
     } finally {
       setIsDeletingMilestone(false);
@@ -330,10 +324,7 @@ export function ContractDetail({
       setConfirmComplete(false);
     } catch (error) {
       toastError({
-        message:
-          error instanceof ApiFail
-            ? error.response.error.message
-            : t("completeFailed"),
+        message: getApiErrorMessage(error, t("completeFailed")),
       });
     } finally {
       setIsCompleting(false);
@@ -357,10 +348,7 @@ export function ContractDetail({
       router.push(`${basePath}/contracts`);
     } catch (error) {
       toastError({
-        message:
-          error instanceof ApiFail
-            ? error.response.error.message
-            : t("cancelFailed"),
+        message: getApiErrorMessage(error, t("cancelFailed")),
       });
     } finally {
       setIsCancelling(false);
@@ -389,10 +377,7 @@ export function ContractDetail({
       setRejectReason("");
     } catch (error) {
       toastError({
-        message:
-          error instanceof ApiFail
-            ? error.response.error.message
-            : tWorkspace("declineFailed"),
+        message: getApiErrorMessage(error, tWorkspace("declineFailed")),
       });
     } finally {
       setIsRejecting(false);
@@ -403,7 +388,7 @@ export function ContractDetail({
     <div className="space-y-6 font-sans">
       {/* ── Breadcrumb & Top Bar ── */}
       <div className="flex items-center justify-between border-b border-[#090a0c]/12 pb-3 text-xs dark:border-white/10">
-        <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em]">
+        <div className="flex items-center gap-2 font-mono text-[11px]">
           <Link
             href={`${basePath}/contracts`}
             className="inline-flex items-center gap-1 font-medium text-[#686c72] transition-colors hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]"
@@ -481,7 +466,7 @@ export function ContractDetail({
             <ContractSharedFilesSidebar
               contractId={contract.id}
               sharedFiles={sharedFilesList}
-              isFreelancer={isFreelancer}
+              currentUserId={currentUserId}
               contractStatus={contract.status}
               contractExpiresAt={contract.expiresAt}
             />

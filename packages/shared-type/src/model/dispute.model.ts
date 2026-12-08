@@ -10,6 +10,7 @@ import {
 
 export const DisputeEvidenceFileItemSchema = z.object({
   fileId: z.number().int().positive().optional(),
+  sharedFileId: z.number().int().positive().optional(),
   description: z.string().max(500).optional(),
 });
 export type DisputeEvidenceFileItemType = z.infer<

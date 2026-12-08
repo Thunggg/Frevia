@@ -227,9 +227,9 @@ describe('Session Management (UF-50 to UF-52)', () => {
 
     // Không cho phép thu hồi chính phiên hiện tại (phải dùng chức năng Logout).
     it('rejects revoking the currently active session with BadRequestException', async () => {
-      await expect(
-        service.revokeMySession(101, 10, 101),
-      ).rejects.toThrow(BadRequestException);
+      await expect(service.revokeMySession(101, 10, 101)).rejects.toThrow(
+        BadRequestException,
+      );
 
       expect(repository.deleteActiveByIdForUser).not.toHaveBeenCalled();
       expect(authGateway.emitForceLogoutSession).not.toHaveBeenCalled();

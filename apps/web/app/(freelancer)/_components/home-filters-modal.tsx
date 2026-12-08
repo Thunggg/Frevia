@@ -223,7 +223,7 @@ export function HomeFiltersModal({
             <button
               type="button"
               onClick={() => toggleSection("hiringType")}
-              className="flex w-full cursor-pointer items-center justify-between text-xs font-semibold uppercase tracking-[0.06em] text-[#090a0c] transition-colors hover:text-[#0069d3] dark:text-[#f0f2f5] dark:hover:text-[#388efa]"
+              className="flex w-full cursor-pointer items-center justify-between text-xs font-semibold text-[#090a0c] transition-colors hover:text-[#0069d3] dark:text-[#f0f2f5] dark:hover:text-[#388efa]"
             >
               <span>{t("modal.hiringType")}</span>
               {openSections.hiringType ? (
@@ -262,7 +262,7 @@ export function HomeFiltersModal({
             <button
               type="button"
               onClick={() => toggleSection("proposals")}
-              className="flex w-full cursor-pointer items-center justify-between text-xs font-semibold uppercase tracking-[0.06em] text-[#090a0c] transition-colors hover:text-[#0069d3] dark:text-[#f0f2f5] dark:hover:text-[#388efa]"
+              className="flex w-full cursor-pointer items-center justify-between text-xs font-semibold text-[#090a0c] transition-colors hover:text-[#0069d3] dark:text-[#f0f2f5] dark:hover:text-[#388efa]"
             >
               <span>{t("modal.proposals")}</span>
               {openSections.proposals ? (
@@ -298,7 +298,7 @@ export function HomeFiltersModal({
             <button
               type="button"
               onClick={() => toggleSection("budget")}
-              className="flex w-full cursor-pointer items-center justify-between text-xs font-semibold uppercase tracking-[0.06em] text-[#090a0c] transition-colors hover:text-[#0069d3] dark:text-[#f0f2f5] dark:hover:text-[#388efa]"
+              className="flex w-full cursor-pointer items-center justify-between text-xs font-semibold text-[#090a0c] transition-colors hover:text-[#0069d3] dark:text-[#f0f2f5] dark:hover:text-[#388efa]"
             >
               <span>{t("modal.budgetRange")}</span>
               {openSections.budget ? (
@@ -338,7 +338,7 @@ export function HomeFiltersModal({
             <button
               type="button"
               onClick={() => toggleSection("datePosted")}
-              className="flex w-full cursor-pointer items-center justify-between text-xs font-semibold uppercase tracking-[0.06em] text-[#090a0c] transition-colors hover:text-[#0069d3] dark:text-[#f0f2f5] dark:hover:text-[#388efa]"
+              className="flex w-full cursor-pointer items-center justify-between text-xs font-semibold text-[#090a0c] transition-colors hover:text-[#0069d3] dark:text-[#f0f2f5] dark:hover:text-[#388efa]"
             >
               <span>{t("modal.datePosted")}</span>
               {openSections.datePosted ? (
@@ -377,7 +377,7 @@ export function HomeFiltersModal({
               <button
                 type="button"
                 onClick={() => toggleSection("category")}
-                className="flex w-full cursor-pointer items-center justify-between text-xs font-semibold uppercase tracking-[0.06em] text-[#090a0c] transition-colors hover:text-[#0069d3] dark:text-[#f0f2f5] dark:hover:text-[#388efa]"
+                className="flex w-full cursor-pointer items-center justify-between text-xs font-semibold text-[#090a0c] transition-colors hover:text-[#0069d3] dark:text-[#f0f2f5] dark:hover:text-[#388efa]"
               >
                 <span>{t("modal.category", { count: categories.length })}</span>
                 {openSections.category ? (
@@ -417,7 +417,7 @@ export function HomeFiltersModal({
           <button
             type="button"
             onClick={handleClearAll}
-            className="cursor-pointer font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#686c72] transition-colors hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]"
+            className="cursor-pointer font-mono text-[11px] font-medium text-[#686c72] transition-colors hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]"
           >
             {t("modal.clear")}
           </button>
@@ -425,7 +425,7 @@ export function HomeFiltersModal({
           <button
             type="button"
             onClick={handleApply}
-            className="cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-5 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#fafafa] transition-colors hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+            className="cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-5 py-2 font-mono text-[11px] font-medium text-[#fafafa] transition-colors hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
           >
             {activeCount > 0
               ? t("modal.applyWithCount", { count: activeCount })

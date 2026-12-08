@@ -33,7 +33,7 @@ export function MilestoneDetailHeader({
   return (
     <div className="space-y-3 border-b border-[#090a0c]/12 pb-3 dark:border-white/10">
       {/* ── Breadcrumb ── */}
-      <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+      <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
         <Link
           href={`${basePath}/contracts`}
           className="inline-flex items-center gap-1 transition-colors hover:text-[#090a0c] dark:hover:text-[#f0f2f5]"

@@ -1,6 +1,6 @@
-import { HttpException, Injectable } from '@nestjs/common';
-import { MilestoneStatus } from '@prisma/client';
-import { RoleName } from '@shared/types';
+import { HttpException, Injectable, Logger } from '@nestjs/common';
+import { ContractStatus, MilestoneStatus } from '@prisma/client';
+import { getEffectiveContractDeadlineMs, RoleName } from '@shared/types';
 import { CloudinaryService } from '../../shared/services/cloudinary.service';
 import { MilestoneFileRepository } from './milestone-file.repo';
 import {
@@ -17,6 +17,8 @@ import {
 
 @Injectable()
 export class MilestoneFileService {
+  private readonly logger = new Logger(MilestoneFileService.name);
+
   constructor(
     private readonly milestoneFileRepository: MilestoneFileRepository,
     private readonly cloudinaryService: CloudinaryService,
@@ -83,10 +85,20 @@ export class MilestoneFileService {
       if (milestone.contractId !== contractId)
         throw MilestoneFileForbiddenException();
 
+      const ALLOWED_CONTRACT_STATUSES: ContractStatus[] = [
+        ContractStatus.ACTIVE,
+        ContractStatus.PENDING_SIGN,
+        ContractStatus.AWAITING_PAYMENT,
+      ];
+
       if (
+        !ALLOWED_CONTRACT_STATUSES.includes(
+          contract.status as ContractStatus,
+        ) ||
         milestone.status === MilestoneStatus.COMPLETED ||
+        milestone.status === MilestoneStatus.DISPUTED ||
         (contract.expiresAt &&
-          new Date(contract.expiresAt).getTime() < Date.now())
+          getEffectiveContractDeadlineMs(contract.expiresAt) < Date.now())
       ) {
         throw MilestoneFileForbiddenException();
       }
@@ -104,7 +116,15 @@ export class MilestoneFileService {
           fileName: file.originalname,
         });
       } catch (error) {
-        await this.cloudinaryService.deleteFile(cloudinaryResult.public_id);
+        if (cloudinaryResult.public_id) {
+          await this.cloudinaryService
+            .deleteFile(cloudinaryResult.public_id)
+            .catch((cleanupErr) => {
+              this.logger.warn(
+                `Failed to rollback milestone file ${cloudinaryResult.public_id} on Cloudinary: ${cleanupErr instanceof Error ? cleanupErr.message : String(cleanupErr)}`,
+              );
+            });
+        }
 
         throw error;
       }
@@ -139,7 +159,21 @@ export class MilestoneFileService {
       if (milestone.contractId !== contractId)
         throw MilestoneFileForbiddenException();
 
-      if (milestone.status === MilestoneStatus.COMPLETED) {
+      const ALLOWED_CONTRACT_STATUSES: ContractStatus[] = [
+        ContractStatus.ACTIVE,
+        ContractStatus.PENDING_SIGN,
+        ContractStatus.AWAITING_PAYMENT,
+      ];
+
+      if (
+        !ALLOWED_CONTRACT_STATUSES.includes(
+          contract.status as ContractStatus,
+        ) ||
+        milestone.status === MilestoneStatus.COMPLETED ||
+        milestone.status === MilestoneStatus.DISPUTED ||
+        (contract.expiresAt &&
+          getEffectiveContractDeadlineMs(contract.expiresAt) < Date.now())
+      ) {
         throw MilestoneFileForbiddenException();
       }
 
@@ -156,11 +190,20 @@ export class MilestoneFileService {
         throw MilestoneFileForbiddenException();
       }
 
+      const deletedFile =
+        await this.milestoneFileRepository.softDeleteFile(fileId);
+
       if (file.publicId) {
-        await this.cloudinaryService.deleteFile(file.publicId);
+        try {
+          await this.cloudinaryService.deleteFile(file.publicId);
+        } catch (cleanupErr) {
+          this.logger.warn(
+            `Failed to delete milestone file ${file.publicId} on Cloudinary after DB soft-delete: ${cleanupErr instanceof Error ? cleanupErr.message : String(cleanupErr)}`,
+          );
+        }
       }
 
-      return await this.milestoneFileRepository.softDeleteFile(fileId);
+      return deletedFile;
     } catch (error) {
       if (error instanceof HttpException) throw error;
       throw FailedToDeleteMilestoneFileException();

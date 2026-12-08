@@ -547,10 +547,10 @@ export function PostJobForm({
         render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid}>
             <div className="flex items-center justify-between">
-              <FieldLabel className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
+              <FieldLabel className="font-mono text-[11px] font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("titleLabel")}
               </FieldLabel>
-              <span className="rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-[#686c72] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
+              <span className="rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-2 py-0.5 font-mono text-[10px] font-medium text-[#686c72] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
                 {t("englishOnlyBadge")}
               </span>
             </div>
@@ -597,10 +597,10 @@ export function PostJobForm({
         render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid}>
             <div className="flex items-center justify-between">
-              <FieldLabel className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
+              <FieldLabel className="font-mono text-[11px] font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("descriptionLabel")}
               </FieldLabel>
-              <span className="rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-[#686c72] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
+              <span className="rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-2 py-0.5 font-mono text-[10px] font-medium text-[#686c72] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
                 {t("englishOnlyBadge")}
               </span>
             </div>
@@ -625,7 +625,7 @@ export function PostJobForm({
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">{t("minBudgetLabel")}</FieldLabel>
+              <FieldLabel className="font-mono text-[11px] font-semibold text-[#090a0c] dark:text-[#f0f2f5]">{t("minBudgetLabel")}</FieldLabel>
               <Input
                 type="text"
                 inputMode="decimal"
@@ -656,7 +656,7 @@ export function PostJobForm({
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">{t("maxBudgetLabel")}</FieldLabel>
+              <FieldLabel className="font-mono text-[11px] font-semibold text-[#090a0c] dark:text-[#f0f2f5]">{t("maxBudgetLabel")}</FieldLabel>
               <Input
                 type="text"
                 inputMode="decimal"
@@ -742,7 +742,7 @@ export function PostJobForm({
                             }
                           }
                         }}
-                        className={`cursor-pointer rounded-none border px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.05em] transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
+                        className={`cursor-pointer rounded-none border px-3 py-1.5 font-mono text-[11px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
                           isSelected
                             ? "border-[#090a0c] bg-[#090a0c] text-[#fafafa] dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c]"
                             : "border-[#090a0c]/15 bg-[#f4f5f7] text-[#090a0c] hover:bg-[#e8eaee] dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:hover:bg-[#23272c]"
@@ -927,7 +927,7 @@ export function PostJobForm({
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
+              <FieldLabel className="font-mono text-[11px] font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("expiryLabel")}
               </FieldLabel>
               <Input
@@ -956,7 +956,7 @@ export function PostJobForm({
         control={form.control}
         render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid}>
-            <FieldLabel className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">{t("skillsLabel")}</FieldLabel>
+            <FieldLabel className="font-mono text-[11px] font-semibold text-[#090a0c] dark:text-[#f0f2f5]">{t("skillsLabel")}</FieldLabel>
             <div ref={skillPickerRef} className="relative">
               <Input
                 value={skillInput}
@@ -1033,7 +1033,7 @@ export function PostJobForm({
 
           return (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">{t("categoriesLabel")}</FieldLabel>
+              <FieldLabel className="font-mono text-[11px] font-semibold text-[#090a0c] dark:text-[#f0f2f5]">{t("categoriesLabel")}</FieldLabel>
               <div ref={categoryPickerRef} className="relative">
                 <Input
                   value={categoryInput}
@@ -1127,14 +1127,14 @@ export function PostJobForm({
       <Button
         type="button"
         variant="ghost"
-        className="h-10 cursor-pointer rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#090a0c] transition-colors hover:bg-[#e8eaee] dark:border-white/15 dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:hover:bg-[#23272c]"
+        className="h-10 cursor-pointer rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-5 font-mono text-[11px] font-medium text-[#090a0c] transition-colors hover:bg-[#e8eaee] dark:border-white/15 dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:hover:bg-[#23272c]"
         onClick={close}
       >
         {t("cancel")}
       </Button>
       <Button
         type="submit"
-        className="h-10 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-6 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#fafafa] transition-colors hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+        className="h-10 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-6 font-mono text-[11px] font-semibold text-[#fafafa] transition-colors hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
         disabled={
           form.formState.isSubmitting ||
           !isJobEditable ||
@@ -1173,7 +1173,7 @@ export function PostJobForm({
 
           <div className="space-y-2.5 rounded-none border border-[#0069d3]/25 bg-[#0069d3]/5 p-4 dark:border-[#388efa]/25 dark:bg-[#388efa]/10">
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center rounded-none bg-[#0069D3] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.05em] text-white dark:bg-[#388efa] dark:text-[#090a0c]">
+              <span className="inline-flex items-center rounded-none bg-[#0069D3] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-white dark:bg-[#388efa] dark:text-[#090a0c]">
                 {t("existingProposalsCount", { count: proposalsCount })}
               </span>
             </div>
@@ -1202,7 +1202,7 @@ export function PostJobForm({
                   void executeSave(pendingUpdateData);
                 }
               }}
-              className="group flex w-full cursor-pointer items-center justify-between rounded-none border border-[#090a0c] bg-[#090a0c] px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#fafafa] transition-colors outline-none hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white disabled:opacity-50 dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+              className="group flex w-full cursor-pointer items-center justify-between rounded-none border border-[#090a0c] bg-[#090a0c] px-4 py-2.5 font-mono text-[11px] font-semibold text-[#fafafa] transition-colors outline-none hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white disabled:opacity-50 dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
             >
               <span>
                 {form.formState.isSubmitting
@@ -1214,7 +1214,7 @@ export function PostJobForm({
 
             <AlertDialogCancel
               disabled={form.formState.isSubmitting}
-              className="group m-0 flex h-auto w-full cursor-pointer items-center justify-between rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-4 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#090a0c] transition-colors outline-none hover:bg-[#e8eaee] dark:border-white/15 dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:hover:bg-[#23272c]"
+              className="group m-0 flex h-auto w-full cursor-pointer items-center justify-between rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-4 py-2.5 font-mono text-[11px] font-medium text-[#090a0c] transition-colors outline-none hover:bg-[#e8eaee] dark:border-white/15 dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:hover:bg-[#23272c]"
             >
               <div className="flex items-center gap-2">
                 <X className="size-3.5 text-[#686c72] dark:text-[#9a9fa5]" />
@@ -1250,14 +1250,14 @@ export function PostJobForm({
             <Button
               type="button"
               variant="ghost"
-              className="h-10 cursor-pointer rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#090a0c] transition-colors hover:bg-[#e8eaee] dark:border-white/15 dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:hover:bg-[#23272c]"
+              className="h-10 cursor-pointer rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-5 font-mono text-[11px] font-medium text-[#090a0c] transition-colors hover:bg-[#e8eaee] dark:border-white/15 dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:hover:bg-[#23272c]"
               onClick={close}
             >
               {t("cancel")}
             </Button>
             <Button
               type="submit"
-              className="h-10 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-6 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#fafafa] transition-colors hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+              className="h-10 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-6 font-mono text-[11px] font-semibold text-[#fafafa] transition-colors hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
               disabled={
                 form.formState.isSubmitting ||
                 !isJobEditable ||

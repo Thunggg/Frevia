@@ -462,7 +462,7 @@ export function PaymentAnalyticsCharts({
         <div className="grid grid-cols-2 gap-px border border-[#090a0c]/12 bg-[#090a0c]/12 lg:col-span-7 dark:border-white/10 dark:bg-white/10">
         <div className="flex flex-col justify-between gap-2 bg-[#ffffff] p-4 sm:p-5 dark:bg-[#121416]">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+            <span className="font-mono text-[10.5px] font-semibold text-[#686c72] dark:text-[#9a9fa5]">
               {isClient ? t("billing.totalFunded") : t("billing.grossEarnings")}
             </span>
             {isClient ? (
@@ -481,7 +481,7 @@ export function PaymentAnalyticsCharts({
 
         <div className="flex flex-col justify-between gap-2 bg-[#ffffff] p-4 sm:p-5 dark:bg-[#121416]">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+            <span className="font-mono text-[10.5px] font-semibold text-[#686c72] dark:text-[#9a9fa5]">
               {isClient ? t("billing.escrowReleased") : t("billing.netPayouts")}
             </span>
             <ArrowDownLeft className="size-3.5 text-emerald-600 dark:text-emerald-400" />
@@ -506,7 +506,7 @@ export function PaymentAnalyticsCharts({
 
         <div className="flex flex-col justify-between gap-2 bg-[#ffffff] p-4 sm:p-5 dark:bg-[#121416]">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+            <span className="font-mono text-[10.5px] font-semibold text-[#686c72] dark:text-[#9a9fa5]">
               {isClient ? t("billing.activeEscrow") : t("billing.pendingPayouts")}
             </span>
             {isClient ? (
@@ -527,7 +527,7 @@ export function PaymentAnalyticsCharts({
 
         <div className="flex flex-col justify-between gap-2 bg-[#ffffff] p-4 sm:p-5 dark:bg-[#121416]">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+            <span className="font-mono text-[10.5px] font-semibold text-[#686c72] dark:text-[#9a9fa5]">
               {isClient
                 ? t("billing.clientFeesAndRefunds")
                 : t("billing.freelancerPlatformFees")}
@@ -553,14 +553,14 @@ export function PaymentAnalyticsCharts({
         <section className="flex flex-col justify-between gap-4 rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 lg:col-span-8 dark:border-white/10 dark:bg-[#121416]">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
+              <h2 className="font-mono text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                 {isClient
                   ? t("billing.cashflowChartTitleClient")
                   : t("billing.cashflowChartTitleFreelancer")}
               </h2>
               {activeBucket && (
                 <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] tabular-nums">
-                  <span className="font-semibold uppercase text-[#090a0c] dark:text-[#f0f2f5]">
+                  <span className="font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                     {activeBucket.label}
                   </span>
                   <span className="inline-flex items-center gap-1.5 text-[#0069d3] dark:text-[#388efa]">
@@ -592,7 +592,7 @@ export function PaymentAnalyticsCharts({
                       setRange(option);
                       setHoveredBucketKey(null);
                     }}
-                    className={`cursor-pointer px-2.5 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] transition-colors ${
+                    className={`cursor-pointer px-2.5 py-1 font-mono text-[10.5px] font-semibold transition-colors ${
                       isActive
                         ? "bg-[#090a0c] text-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c]"
                         : "text-[#686c72] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]"
@@ -713,7 +713,7 @@ export function PaymentAnalyticsCharts({
                           x={centerX}
                           y={chartHeight - 10}
                           textAnchor="middle"
-                          className={`font-mono text-[10px] uppercase ${
+                          className={`font-mono text-[10px] ${
                             isHighlighted
                               ? "fill-[#090a0c] font-semibold dark:fill-[#f0f2f5]"
                               : "fill-[#686c72] dark:fill-[#9a9fa5]"
@@ -754,7 +754,7 @@ export function PaymentAnalyticsCharts({
         {/* Right: Segmented Breakdown Donut & Filter Legend */}
         <section className="flex flex-col justify-between gap-4 rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 lg:col-span-4 dark:border-white/10 dark:bg-[#121416]">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
+            <h2 className="font-mono text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
               {isClient
                 ? t("billing.breakdownTitleClient")
                 : t("billing.breakdownTitleFreelancer")}
@@ -763,7 +763,7 @@ export function PaymentAnalyticsCharts({
               <button
                 type="button"
                 onClick={() => onSelectTypeFilter("ALL")}
-                className="cursor-pointer font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#0069d3] hover:underline dark:text-[#388efa]"
+                className="cursor-pointer font-mono text-[10.5px] text-[#0069d3] hover:underline dark:text-[#388efa]"
               >
                 {t("billing.clearTypeFilter")}
               </button>
@@ -815,7 +815,7 @@ export function PaymentAnalyticsCharts({
                 <span className="font-mono text-sm font-semibold tabular-nums text-[#090a0c] dark:text-[#f0f2f5]">
                   {formatCompactAmount(donutCenterTotal)}
                 </span>
-                <span className="font-mono text-[9.5px] uppercase tracking-[0.08em] text-[#686c72] dark:text-[#9a9fa5]">
+                <span className="font-mono text-[9.5px] text-[#686c72] dark:text-[#9a9fa5]">
                   {isClient ? t("billing.totalFunded") : t("billing.grossEarnings")}
                 </span>
               </div>
@@ -868,7 +868,7 @@ export function PaymentAnalyticsCharts({
             </div>
           </div>
 
-          <p className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+          <p className="font-mono text-[10px] text-[#686c72] dark:text-[#9a9fa5]">
             {t("billing.clickToFilter")}
           </p>
         </section>

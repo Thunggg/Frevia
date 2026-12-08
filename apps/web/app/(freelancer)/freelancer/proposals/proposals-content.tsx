@@ -150,7 +150,7 @@ export function MyProposalsContent({
           description={t("subtitle")}
           actions={
             canViewMyProposals ? (
-              <span className="inline-flex h-8 items-center rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-3 font-mono text-[11px] font-medium uppercase tracking-[0.06em] tabular-nums text-[#686c72] dark:border-white/10 dark:bg-[#121416] dark:text-[#9a9fa5]">
+              <span className="inline-flex h-8 items-center rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-3 font-mono text-[11px] font-medium tabular-nums text-[#686c72] dark:border-white/10 dark:bg-[#121416] dark:text-[#9a9fa5]">
                 {t("count", { count: pagination.totalItems })}
               </span>
             ) : null
@@ -169,7 +169,7 @@ export function MyProposalsContent({
               <TabsList className="h-auto gap-1.5 rounded-none bg-transparent p-0 font-mono">
                 <TabsTrigger
                   value="ALL"
-                  className="cursor-pointer rounded-none border border-transparent px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg-muted)] transition-colors hover:text-[var(--lp-fg)] data-[state=active]:border-[var(--lp-ring)] data-[state=active]:bg-[var(--lp-surface)] data-[state=active]:font-semibold data-[state=active]:text-[var(--lp-fg)] data-[state=active]:shadow-none"
+                  className="cursor-pointer rounded-none border border-transparent px-3 py-1.5 text-[11px] font-medium text-[var(--lp-fg-muted)] transition-colors hover:text-[var(--lp-fg)] data-[state=active]:border-[var(--lp-ring)] data-[state=active]:bg-[var(--lp-surface)] data-[state=active]:font-semibold data-[state=active]:text-[var(--lp-fg)] data-[state=active]:shadow-none"
                 >
                   {t("allStatuses")}
                 </TabsTrigger>
@@ -177,7 +177,7 @@ export function MyProposalsContent({
                   <TabsTrigger
                     key={value}
                     value={value}
-                    className="cursor-pointer rounded-none border border-transparent px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg-muted)] transition-colors hover:text-[var(--lp-fg)] data-[state=active]:border-[var(--lp-ring)] data-[state=active]:bg-[var(--lp-surface)] data-[state=active]:font-semibold data-[state=active]:text-[var(--lp-fg)] data-[state=active]:shadow-none"
+                    className="cursor-pointer rounded-none border border-transparent px-3 py-1.5 text-[11px] font-medium text-[var(--lp-fg-muted)] transition-colors hover:text-[var(--lp-fg)] data-[state=active]:border-[var(--lp-ring)] data-[state=active]:bg-[var(--lp-surface)] data-[state=active]:font-semibold data-[state=active]:text-[var(--lp-fg)] data-[state=active]:shadow-none"
                   >
                     {tStatus(value)}
                   </TabsTrigger>
@@ -212,7 +212,7 @@ export function MyProposalsContent({
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-[var(--lp-fg-muted)]">
                           <span
-                            className={`inline-flex items-center gap-1.5 font-semibold uppercase tracking-[0.06em] ${STATUS_TEXT_COLORS[proposal.status]}`}
+                            className={`inline-flex items-center gap-1.5 font-semibold ${STATUS_TEXT_COLORS[proposal.status]}`}
                           >
                             <span className="size-1.5 rounded-none bg-current" />
                             <span>{tStatus(proposal.status)}</span>
@@ -264,7 +264,7 @@ export function MyProposalsContent({
                           asChild
                           variant="outline"
                           size="sm"
-                          className="h-9 shrink-0 cursor-pointer self-start rounded-none border-[var(--lp-ring)] bg-transparent px-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg)] hover:border-[var(--lp-accent)] hover:bg-[var(--lp-surface)] hover:text-[var(--lp-accent)]"
+                          className="h-9 shrink-0 cursor-pointer self-start rounded-none border-[var(--lp-ring)] bg-transparent px-3.5 font-mono text-[11px] font-medium text-[var(--lp-fg)] hover:border-[var(--lp-accent)] hover:bg-[var(--lp-surface)] hover:text-[var(--lp-accent)]"
                         >
                           <Link href={`${effectiveBasePath}/${proposal.id}`}>
                             <span>{tCommon("view")}</span>
@@ -288,7 +288,7 @@ export function MyProposalsContent({
                 <Button
                   asChild
                   size="sm"
-                  className="btn-primary-themed mt-5 h-9 rounded-none px-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em]"
+                  className="btn-primary-themed mt-5 h-9 rounded-none px-4 font-mono text-[11px] font-medium"
                 >
                   <Link href="/freelancer/find-work/best-matches">{t("findWork")}</Link>
                 </Button>

@@ -79,6 +79,22 @@ export const HoldIntentCancelFailedException = () =>
     },
   ]);
 
+export const TransferFailedException = () =>
+  new InternalServerErrorException([
+    {
+      message: ManagePaymentMessage.TRANSFER_FAILED,
+      path: 'transfer',
+    },
+  ]);
+
+export const RefundFailedException = () =>
+  new InternalServerErrorException([
+    {
+      message: ManagePaymentMessage.REFUND_FAILED,
+      path: 'refund',
+    },
+  ]);
+
 export const ContractNotSignedException = () =>
   new UnprocessableEntityException([
     {

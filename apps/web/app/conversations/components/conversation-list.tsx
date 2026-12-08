@@ -156,7 +156,7 @@ export function ConversationList({ currentUserId }: ConversationListProps) {
       {/* Header */}
       <div className="flex flex-col gap-3 border-b border-[#090a0c]/12 bg-[#f4f5f7] p-4 dark:border-white/10 dark:bg-[#121416]">
         <div className="flex items-center justify-between">
-          <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
+          <h2 className="font-mono text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
             {t("messages")}
           </h2>
         </div>
@@ -425,7 +425,7 @@ export function ConversationList({ currentUserId }: ConversationListProps) {
                       <Trash2 className="size-3.5" />
                     )}
                   </div>
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em]">
+                  <span className="font-mono text-[11px] font-semibold">
                     {t("deleteChat")}
                   </span>
                 </div>
@@ -436,7 +436,7 @@ export function ConversationList({ currentUserId }: ConversationListProps) {
                     <div className="flex size-7 shrink-0 items-center justify-center rounded-none border border-[#090a0c]/12 bg-[#ffffff] text-[#686c72] dark:border-white/10 dark:bg-[#121416] dark:text-[#9a9fa5]">
                       <X className="size-3.5" />
                     </div>
-                    <span className="font-mono text-[11px] font-medium uppercase tracking-[0.06em]">
+                    <span className="font-mono text-[11px] font-medium">
                       {tCommon("cancel")}
                     </span>
                   </div>

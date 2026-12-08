@@ -67,7 +67,7 @@ function buildPageHref(template: string, page: number): string {
 }
 
 const NAV_BUTTON_CLASS =
-  "h-8 cursor-pointer gap-1 rounded-none border-[#090a0c]/12 bg-transparent px-3 font-mono text-[11px] uppercase tracking-[0.06em] text-[#090a0c] shadow-none hover:border-[#0069d3] hover:bg-[#f4f5f7] hover:text-[#0069d3] disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/12 dark:text-[#f0f2f5] dark:hover:border-[#388efa] dark:hover:bg-[#1a1d21] dark:hover:text-[#388efa]";
+  "h-8 cursor-pointer gap-1 rounded-none border-[#090a0c]/12 bg-transparent px-3 font-mono text-[11px] text-[#090a0c] shadow-none hover:border-[#0069d3] hover:bg-[#f4f5f7] hover:text-[#0069d3] disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/12 dark:text-[#f0f2f5] dark:hover:border-[#388efa] dark:hover:bg-[#1a1d21] dark:hover:text-[#388efa]";
 
 export function EditorialPagination({
   currentPage,
@@ -102,7 +102,7 @@ export function EditorialPagination({
         .join(" ")}
     >
       {/* 1. Result Count */}
-      <div className="flex items-center font-mono text-[11px] uppercase tracking-[0.06em] tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
+      <div className="flex items-center font-mono text-[11px] tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
         <span>{t("paginationShowing", { from, to, total: totalResults })}</span>
       </div>
 
@@ -110,7 +110,7 @@ export function EditorialPagination({
       <div className="flex flex-wrap items-center gap-3 self-center sm:self-auto">
         {onPageSizeChange && (
           <div className="flex items-center gap-2">
-            <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+            <span className="font-mono text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
               {t("paginationPerPage")}
             </span>
             <Select

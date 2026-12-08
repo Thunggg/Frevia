@@ -236,7 +236,7 @@ export function FreelancerProfileSheet({
                 {userId && canCreateConversation ? (
                   <Button
                     size="sm"
-                    className="h-8 cursor-pointer gap-1.5 rounded-none border border-[#090a0c] bg-[#090a0c] px-4 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                    className="h-8 cursor-pointer gap-1.5 rounded-none border border-[#090a0c] bg-[#090a0c] px-4 font-mono text-[11px] font-semibold text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                     disabled={isStartingChat}
                     onClick={() => void handleMessage()}
                   >
@@ -293,7 +293,7 @@ export function FreelancerProfileSheet({
               <button
                 type="button"
                 onClick={() => setActiveTab("overview")}
-                className={`flex cursor-pointer items-center gap-1.5 border-b-2 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] transition-colors ${
+                className={`flex cursor-pointer items-center gap-1.5 border-b-2 py-3 font-mono text-[11px] font-semibold transition-colors ${
                   activeTab === "overview"
                     ? "border-[#0069D3] text-[#0069D3] dark:border-[#388efa] dark:text-[#388efa]"
                     : "border-transparent text-[#686c72] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]"
@@ -306,7 +306,7 @@ export function FreelancerProfileSheet({
               <button
                 type="button"
                 onClick={() => setActiveTab("portfolio")}
-                className={`flex cursor-pointer items-center gap-1.5 border-b-2 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] transition-colors ${
+                className={`flex cursor-pointer items-center gap-1.5 border-b-2 py-3 font-mono text-[11px] font-semibold transition-colors ${
                   activeTab === "portfolio"
                     ? "border-[#0069D3] text-[#0069D3] dark:border-[#388efa] dark:text-[#388efa]"
                     : "border-transparent text-[#686c72] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]"
@@ -324,7 +324,7 @@ export function FreelancerProfileSheet({
               <button
                 type="button"
                 onClick={() => setActiveTab("qualifications")}
-                className={`flex cursor-pointer items-center gap-1.5 border-b-2 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] transition-colors ${
+                className={`flex cursor-pointer items-center gap-1.5 border-b-2 py-3 font-mono text-[11px] font-semibold transition-colors ${
                   activeTab === "qualifications"
                     ? "border-[#0069D3] text-[#0069D3] dark:border-[#388efa] dark:text-[#388efa]"
                     : "border-transparent text-[#686c72] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]"
@@ -336,7 +336,7 @@ export function FreelancerProfileSheet({
               <button
                 type="button"
                 onClick={() => setActiveTab("reviews")}
-                className={`cursor-pointer border-b-2 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] transition-colors ${
+                className={`cursor-pointer border-b-2 py-3 font-mono text-[11px] font-semibold transition-colors ${
                   activeTab === "reviews"
                     ? "border-[#0069D3] text-[#0069D3] dark:border-[#388efa] dark:text-[#388efa]"
                     : "border-transparent text-[#686c72] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]"
@@ -358,7 +358,7 @@ export function FreelancerProfileSheet({
                   size="sm"
                   variant="outline"
                   onClick={() => targetId && void loadData(targetId)}
-                  className="mt-3 cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
+                  className="mt-3 cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/15"
                 >
                   {t("tryAgain")}
                 </Button>
@@ -379,7 +379,7 @@ export function FreelancerProfileSheet({
                   <div className="space-y-6">
                     {/* Bio */}
                     <div>
-                      <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                      <h3 className="text-xs font-bold text-muted-foreground">
                         {t("aboutFreelancer")}
                       </h3>
                       <p className="mt-2 text-sm leading-relaxed text-foreground/90 whitespace-pre-line">
@@ -389,7 +389,7 @@ export function FreelancerProfileSheet({
 
                     {/* Skills */}
                     <div className="pt-2 border-t border-border/60">
-                      <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                      <h3 className="text-xs font-bold text-muted-foreground">
                         {t("skillsCount", { count: skills.length })}
                       </h3>
                       {skills.length === 0 ? (
@@ -418,7 +418,7 @@ export function FreelancerProfileSheet({
                     {profile?.freelancerProfile?.languages &&
                       profile.freelancerProfile.languages.length > 0 && (
                         <div className="border-t border-[#090a0c]/12 pt-2 dark:border-white/10">
-                          <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+                          <h3 className="font-mono text-[11px] font-bold text-[#686c72] dark:text-[#9a9fa5]">
                             {t("languages")}
                           </h3>
                           <div className="mt-3 flex flex-wrap gap-2">
@@ -468,7 +468,7 @@ export function FreelancerProfileSheet({
                                   variant="ghost"
                                   size="sm"
                                   asChild
-                                  className="h-7 rounded-none px-2 font-mono text-[11px] uppercase tracking-[0.04em] text-[#0069D3] hover:bg-[#f4f5f7] dark:text-[#388efa] dark:hover:bg-[#121416]"
+                                  className="h-7 rounded-none px-2 font-mono text-[11px] text-[#0069D3] hover:bg-[#f4f5f7] dark:text-[#388efa] dark:hover:bg-[#121416]"
                                 >
                                   <a
                                     href={item.projectUrl}
@@ -516,7 +516,7 @@ export function FreelancerProfileSheet({
                     <div>
                       <div className="flex items-center gap-1.5">
                         <GraduationCap className="size-4 text-muted-foreground" />
-                        <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                        <h3 className="text-xs font-bold text-muted-foreground">
                           {t("education")}
                         </h3>
                       </div>
@@ -547,7 +547,7 @@ export function FreelancerProfileSheet({
                     <div className="pt-2 border-t border-border/60">
                       <div className="flex items-center gap-1.5">
                         <Award className="size-4 text-muted-foreground" />
-                        <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                        <h3 className="text-xs font-bold text-muted-foreground">
                           {t("certifications")}
                         </h3>
                       </div>

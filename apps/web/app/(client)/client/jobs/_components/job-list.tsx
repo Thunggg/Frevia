@@ -521,7 +521,7 @@ export function JobList({
               onClick={() =>
                 handleTabChange(activeTab === "DRAFT" ? "ALL" : "DRAFT")
               }
-              className="h-9 cursor-pointer rounded-none border-[var(--lp-ring)] bg-transparent px-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.05em] hover:bg-[var(--lp-surface)]"
+              className="h-9 cursor-pointer rounded-none border-[var(--lp-ring)] bg-transparent px-3.5 font-mono text-[11px] font-medium hover:bg-[var(--lp-surface)]"
             >
               <Inbox className="mr-1.5 size-4 text-[var(--lp-fg-muted)]" />
               <span>{t("draftBox", { count: draftCount })}</span>
@@ -533,7 +533,7 @@ export function JobList({
                 type="button"
                 disabled={isCheckingKyc}
                 onClick={() => void handleCreateJobClick()}
-                className="h-9 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                className="h-9 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-4 font-mono text-[11px] font-medium text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
               >
                 {isCheckingKyc ? (
                   <Loader2 className="mr-1.5 size-4 animate-spin" />
@@ -563,7 +563,7 @@ export function JobList({
             <Button
               asChild
               size="sm"
-              className="h-8 shrink-0 cursor-pointer self-start rounded-none border border-[#090a0c] bg-[#090a0c] px-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white sm:self-auto dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+              className="h-8 shrink-0 cursor-pointer self-start rounded-none border border-[#090a0c] bg-[#090a0c] px-3.5 font-mono text-[11px] font-medium text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white sm:self-auto dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
             >
               <Link href="/client/profile?tab=identity">
                 {t("kycDialog.confirm")}
@@ -575,7 +575,7 @@ export function JobList({
         {/* ── 3 Overview Statistics Cards (Clean, no decorative icons) ── */}
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-5">
-            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
+            <span className="font-mono text-[11px] font-medium text-[var(--lp-fg-muted)]">
               {t("statActive")}
             </span>
             <div className="mt-2 flex items-baseline gap-1.5">
@@ -589,7 +589,7 @@ export function JobList({
           </div>
 
           <div className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-5">
-            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
+            <span className="font-mono text-[11px] font-medium text-[var(--lp-fg-muted)]">
               {t("statInProgress")}
             </span>
             <div className="mt-2 flex items-baseline gap-1.5">
@@ -603,7 +603,7 @@ export function JobList({
           </div>
 
           <div className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-5">
-            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
+            <span className="font-mono text-[11px] font-medium text-[var(--lp-fg-muted)]">
               {t("statCompleted")}
             </span>
             <div className="mt-2 flex items-baseline gap-1.5">
@@ -628,7 +628,7 @@ export function JobList({
               variant="outline"
               size="sm"
               onClick={() => handleTabChange("EXPIRED")}
-              className="h-8 shrink-0 cursor-pointer self-start rounded-none border-[var(--lp-ring)] px-3 font-mono text-[11px] font-medium uppercase tracking-[0.05em] sm:self-auto"
+              className="h-8 shrink-0 cursor-pointer self-start rounded-none border-[var(--lp-ring)] px-3 font-mono text-[11px] font-medium sm:self-auto"
             >
               {t("viewExpiredJobs")}
             </Button>
@@ -654,7 +654,7 @@ export function JobList({
                   key={tab.id}
                   type="button"
                   onClick={() => handleTabChange(tab.id)}
-                  className={`shrink-0 cursor-pointer rounded-none px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.05em] transition-colors ${
+                  className={`shrink-0 cursor-pointer rounded-none px-3 py-1.5 font-mono text-[11px] transition-colors ${
                     isActive
                       ? "bg-[#090a0c] font-semibold text-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c]"
                       : "font-medium text-[var(--lp-fg-muted)] hover:bg-[var(--lp-surface)] hover:text-[var(--lp-fg)]"
@@ -766,7 +766,7 @@ export function JobList({
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex flex-wrap items-center gap-2.5 font-mono text-[11px] text-[var(--lp-fg-muted)]">
                       <span
-                        className={`inline-flex items-center gap-1.5 font-semibold uppercase tracking-[0.06em] ${statusTextColor}`}
+                        className={`inline-flex items-center gap-1.5 font-semibold ${statusTextColor}`}
                       >
                         <span className="size-1.5 rounded-none bg-current" />
                         <span>{statusText}</span>
@@ -954,8 +954,8 @@ export function JobList({
                         asChild
                         className={
                           proposalsCount > 0
-                            ? "h-8 cursor-pointer rounded-none border-[var(--lp-ring)] px-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.05em]"
-                            : "h-8 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-4 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                            ? "h-8 cursor-pointer rounded-none border-[var(--lp-ring)] px-3.5 font-mono text-[11px] font-medium"
+                            : "h-8 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-4 font-mono text-[11px] font-medium text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                         }
                       >
                         <Link href={`/client/jobs/${job.id}`}>
@@ -967,7 +967,7 @@ export function JobList({
                         <Button
                           size="sm"
                           onClick={() => setPendingPublishJobId(job.id)}
-                          className="h-8 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-4 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                          className="h-8 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-4 font-mono text-[11px] font-medium text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                         >
                           <span>{t("publish")}</span>
                         </Button>
@@ -977,7 +977,7 @@ export function JobList({
                         <Button
                           size="sm"
                           asChild
-                          className="h-8 cursor-pointer rounded-none border border-[#0069d3] bg-[#0069d3] px-4 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-white hover:bg-[#005bb8] dark:border-[#388efa] dark:bg-[#388efa] dark:text-[#090a0c]"
+                          className="h-8 cursor-pointer rounded-none border border-[#0069d3] bg-[#0069d3] px-4 font-mono text-[11px] font-medium text-white hover:bg-[#005bb8] dark:border-[#388efa] dark:bg-[#388efa] dark:text-[#090a0c]"
                         >
                           <Link href={`/client/jobs/${job.id}/proposals`}>
                             <span>
@@ -1030,12 +1030,12 @@ export function JobList({
           <AlertDialogTitle>{t("deleteTitle")}</AlertDialogTitle>
           <AlertDialogDescription>{t("deleteHint")}</AlertDialogDescription>
           <div className="mt-4 flex justify-end gap-2">
-            <AlertDialogCancel className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15">
+            <AlertDialogCancel className="rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/15">
               {t("cancel")}
             </AlertDialogCancel>
             <Button
               variant="destructive"
-              className="cursor-pointer rounded-none bg-red-600 font-mono text-[11px] uppercase tracking-[0.06em] text-white hover:bg-red-700"
+              className="cursor-pointer rounded-none bg-red-600 font-mono text-[11px] text-white hover:bg-red-700"
               onClick={() => void deleteJob()}
             >
               {t("deleteJob")}
@@ -1055,12 +1055,12 @@ export function JobList({
             {t("publishConfirmDesc")}
           </AlertDialogDescription>
           <div className="mt-4 flex justify-end gap-2">
-            <AlertDialogCancel className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15">
+            <AlertDialogCancel className="rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/15">
               {t("cancel")}
             </AlertDialogCancel>
             <Button
               disabled={isPublishing}
-              className="cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+              className="cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
               onClick={() => void confirmPublishJob()}
             >
               {isPublishing ? t("publishing") : t("confirmPublish")}
@@ -1078,13 +1078,13 @@ export function JobList({
           <AlertDialogTitle>{t("closeConfirmTitle")}</AlertDialogTitle>
           <AlertDialogDescription>{t("closeConfirmDesc")}</AlertDialogDescription>
           <div className="mt-4 flex justify-end gap-2">
-            <AlertDialogCancel className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15">
+            <AlertDialogCancel className="rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/15">
               {t("cancel")}
             </AlertDialogCancel>
             <Button
               disabled={isClosing}
               variant="outline"
-              className="cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
+              className="cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/15"
               onClick={() => void confirmCloseJob()}
             >
               {isClosing ? t("closing") : t("confirmClose")}
@@ -1104,12 +1104,12 @@ export function JobList({
             {t("reopenConfirmDesc")}
           </AlertDialogDescription>
           <div className="mt-4 flex justify-end gap-2">
-            <AlertDialogCancel className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15">
+            <AlertDialogCancel className="rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/15">
               {t("cancel")}
             </AlertDialogCancel>
             <Button
               disabled={isReopening}
-              className="cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+              className="cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
               onClick={() => void confirmReopenJob()}
             >
               {isReopening ? t("reopening") : t("confirmReopen")}
@@ -1126,11 +1126,11 @@ export function JobList({
             {t("kycDialog.description")}
           </AlertDialogDescription>
           <div className="mt-4 flex justify-end gap-2">
-            <AlertDialogCancel className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15">
+            <AlertDialogCancel className="rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/15">
               {t("kycDialog.cancel")}
             </AlertDialogCancel>
             <Button
-              className="cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+              className="cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
               onClick={() => {
                 setIsKYCDialogOpen(false);
                 router.push("/client/profile?tab=identity");

@@ -104,9 +104,7 @@ export const IdentityAiFramesInvalidException = () =>
     ),
   );
 export const IdentityAiRejectedException = (reason?: string) =>
-  new BadRequestException(
-    details(reason || 'AI verification failed.', 'ai'),
-  );
+  new BadRequestException(details(reason || 'AI verification failed.', 'ai'));
 export const IdentityAlreadyVerifiedException = () =>
   new ConflictException(
     details('Your identity has already been verified.', 'documentType'),

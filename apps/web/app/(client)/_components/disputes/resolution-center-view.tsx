@@ -143,7 +143,7 @@ export function ResolutionCenterView({
       <DashboardPageHeader
         title={t("breadcrumbDisputes")}
         breadcrumb={
-          <nav className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+          <nav className="flex items-center gap-2 font-mono text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
             <Link
               href={basePath}
               className="transition-colors hover:text-[#0069d3] dark:hover:text-[#388efa]"
@@ -195,7 +195,7 @@ export function ResolutionCenterView({
                   setStatusFilter(tabKey);
                   setPage(1);
                 }}
-                className={`inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-none border px-3 font-mono text-[11px] uppercase tracking-[0.06em] transition-colors ${
+                className={`inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-none border px-3 font-mono text-[11px] transition-colors ${
                   isActive
                     ? "border-[#090a0c]/15 bg-[#ffffff] font-semibold text-[#090a0c] dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#f0f2f5]"
                     : "border-transparent font-medium text-[#686c72] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]"
@@ -311,7 +311,7 @@ export function ResolutionCenterView({
                     <span className="block font-mono text-base font-bold leading-tight tabular-nums text-[#090a0c] dark:text-[#f0f2f5]">
                       {formatResolutionCurrency(item.milestone?.amount ?? 0)}
                     </span>
-                    <span className="block font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+                    <span className="block font-mono text-[10px] text-[#686c72] dark:text-[#9a9fa5]">
                       {t("escrowLabel")}
                     </span>
                   </div>
@@ -375,7 +375,7 @@ export function ResolutionCenterView({
                       e.stopPropagation();
                       setSelectedDispute(item);
                     }}
-                    className="h-8 shrink-0 cursor-pointer rounded-none border-[#090a0c]/15 bg-transparent px-3 font-mono text-[11px] uppercase tracking-[0.06em] hover:border-[#0069d3] hover:text-[#0069d3] dark:border-white/12 dark:hover:border-[#388efa] dark:hover:text-[#388efa]"
+                    className="h-8 shrink-0 cursor-pointer rounded-none border-[#090a0c]/15 bg-transparent px-3 font-mono text-[11px] hover:border-[#0069d3] hover:text-[#0069d3] dark:border-white/12 dark:hover:border-[#388efa] dark:hover:text-[#388efa]"
                   >
                     <Eye className="mr-1.5 size-3.5" />
                     <span>{t("viewDetail")}</span>

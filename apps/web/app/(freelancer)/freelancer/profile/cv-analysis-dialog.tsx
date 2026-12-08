@@ -298,7 +298,7 @@ export function CvAnalysisDialog({
       <Dialog open={open} onOpenChange={onOpenChange}>
         <DialogContent className="max-h-[90vh] overflow-y-auto rounded-none border-[#090a0c]/15 bg-[#ffffff] dark:border-white/12 dark:bg-[#121416] sm:max-w-3xl">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.08em]">
+            <DialogTitle className="flex items-center gap-2 font-mono text-xs font-semibold">
               <Sparkles className="size-4 text-[#0069d3] dark:text-[#388efa]" />
               {t("dialogTitle")}
             </DialogTitle>
@@ -342,7 +342,7 @@ export function CvAnalysisDialog({
 
             {draft.payload.summary && (
               <section className="space-y-2">
-                <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em]">{t("summaryTitle")}</h3>
+                <h3 className="font-mono text-[11px] font-semibold">{t("summaryTitle")}</h3>
                 <p className="rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] p-3 text-sm leading-relaxed dark:border-white/10 dark:bg-[#1a1d21]">
                   {draft.payload.summary}
                 </p>
@@ -351,7 +351,7 @@ export function CvAnalysisDialog({
 
             <section className="space-y-2">
               <div className="flex items-center justify-between">
-                <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em]">{t("skillsTitle")}</h3>
+                <h3 className="font-mono text-[11px] font-semibold">{t("skillsTitle")}</h3>
                 <span className="font-mono text-xs tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
                   {skills.length}
                 </span>
@@ -416,7 +416,7 @@ export function CvAnalysisDialog({
                             </select>
                           </div>
                           {s.confidence !== null && s.confidence < 0.5 && (
-                            <span className="inline-flex items-center gap-1 rounded-none border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.04em] text-amber-700 dark:text-amber-300">
+                            <span className="inline-flex items-center gap-1 rounded-none border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] text-amber-700 dark:text-amber-300">
                               {t("lowConfidence")}
                             </span>
                           )}
@@ -436,7 +436,7 @@ export function CvAnalysisDialog({
 
             <section className="space-y-2">
               <div className="flex items-center justify-between">
-                <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em]">
+                <h3 className="font-mono text-[11px] font-semibold">
                   {t("experienceTitleSection")}
                 </h3>
                 <span className="font-mono text-xs tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
@@ -565,7 +565,7 @@ export function CvAnalysisDialog({
                             rows={2}
                           />
                           {e.confidence !== null && e.confidence < 0.5 && (
-                            <span className="inline-flex items-center gap-1 rounded-none border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.04em] text-amber-700 dark:text-amber-300">
+                            <span className="inline-flex items-center gap-1 rounded-none border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] text-amber-700 dark:text-amber-300">
                               {t("lowConfidence")}
                             </span>
                           )}
@@ -579,7 +579,7 @@ export function CvAnalysisDialog({
 
             <section className="space-y-2">
               <div className="flex items-center justify-between">
-                <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em]">
+                <h3 className="font-mono text-[11px] font-semibold">
                   {t("educationTitleSection")}
                 </h3>
                 <span className="font-mono text-xs tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
@@ -686,7 +686,7 @@ export function CvAnalysisDialog({
                             rows={2}
                           />
                           {ed.confidence !== null && ed.confidence < 0.5 && (
-                            <span className="inline-flex items-center gap-1 rounded-none border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.04em] text-amber-700 dark:text-amber-300">
+                            <span className="inline-flex items-center gap-1 rounded-none border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] text-amber-700 dark:text-amber-300">
                               {t("lowConfidence")}
                             </span>
                           )}
@@ -700,7 +700,7 @@ export function CvAnalysisDialog({
 
             <section className="space-y-2">
               <div className="flex items-center justify-between">
-                <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em]">
+                <h3 className="font-mono text-[11px] font-semibold">
                   {t("projectsTitleSection")}
                 </h3>
                 <span className="font-mono text-xs tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
@@ -780,7 +780,7 @@ export function CvAnalysisDialog({
                             rows={2}
                           />
                           {p.confidence !== null && p.confidence < 0.5 && (
-                            <span className="inline-flex items-center gap-1 rounded-none border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.04em] text-amber-700 dark:text-amber-300">
+                            <span className="inline-flex items-center gap-1 rounded-none border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] text-amber-700 dark:text-amber-300">
                               {t("lowConfidence")}
                             </span>
                           )}
@@ -802,7 +802,7 @@ export function CvAnalysisDialog({
               <Button
                 type="button"
                 variant="destructive"
-                className="h-9 rounded-none font-mono text-[11px] uppercase tracking-[0.06em]"
+                className="h-9 rounded-none font-mono text-[11px]"
                 onClick={() => setDiscardOpen(true)}
                 disabled={submitting}
               >
@@ -818,7 +818,7 @@ export function CvAnalysisDialog({
               <Button
                 type="button"
                 variant="outline"
-                className="h-9 rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
+                className="h-9 rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/12"
                 onClick={() => onOpenChange(false)}
                 disabled={submitting}
               >
@@ -828,7 +828,7 @@ export function CvAnalysisDialog({
               {canConfirm && (
                 <Button
                   type="button"
-                  className="h-9 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                  className="h-9 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                   onClick={() => setConfirmOpen(true)}
                   disabled={submitting || selectedCount === 0}
                 >
@@ -856,12 +856,12 @@ export function CvAnalysisDialog({
           <AlertDialogFooter>
             <AlertDialogCancel
               disabled={submitting}
-              className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
+              className="rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/12"
             >
               {tCommon("cancel")}
             </AlertDialogCancel>
             <AlertDialogAction
-              className="rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+              className="rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
               onClick={handleConfirm}
               disabled={submitting}
             >
@@ -885,12 +885,12 @@ export function CvAnalysisDialog({
           <AlertDialogFooter>
             <AlertDialogCancel
               disabled={submitting}
-              className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
+              className="rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/12"
             >
               {tCommon("cancel")}
             </AlertDialogCancel>
             <AlertDialogAction
-              className="rounded-none bg-destructive font-mono text-[11px] uppercase tracking-[0.06em] text-destructive-foreground hover:bg-destructive/90"
+              className="rounded-none bg-destructive font-mono text-[11px] text-destructive-foreground hover:bg-destructive/90"
               onClick={handleDiscard}
               disabled={submitting}
             >

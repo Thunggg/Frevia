@@ -144,7 +144,7 @@ export function CategoryListContent({
 
               <button
                 type="submit"
-                className="inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-none border border-[var(--lp-accent)] bg-[var(--lp-accent)] px-5 font-mono text-xs uppercase tracking-[0.08em] text-white transition-colors hover:bg-[var(--lp-hero-cta-hover)]"
+                className="inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-none border border-[var(--lp-accent)] bg-[var(--lp-accent)] px-5 font-mono text-xs text-white transition-colors hover:bg-[var(--lp-hero-cta-hover)]"
               >
                 <span>{t("searchButton")}</span>
                 <ArrowUpRight className="size-3.5" aria-hidden="true" />
@@ -202,7 +202,7 @@ export function CategoryListContent({
                       </p>
                     </div>
 
-                    <div className="mt-5 flex items-center justify-between border-t border-[var(--lp-ring)] pt-4 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--lp-fg-sub)] transition-colors group-hover:text-[var(--lp-accent)]">
+                    <div className="mt-5 flex items-center justify-between border-t border-[var(--lp-ring)] pt-4 font-mono text-[11px] font-medium text-[var(--lp-fg-sub)] transition-colors group-hover:text-[var(--lp-accent)]">
                       <span>{t("viewCategory")}</span>
                       <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </div>

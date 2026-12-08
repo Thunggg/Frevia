@@ -551,7 +551,9 @@ export class AccountProfileService {
     }
 
     if (status === VerificationStatus.REJECTED) {
-      throw IdentityAiRejectedException(reviewNotes ?? 'AI verification failed.');
+      throw IdentityAiRejectedException(
+        reviewNotes ?? 'AI verification failed.',
+      );
     }
 
     const fileUrl = await this.persistIdentityFile(userId, front);

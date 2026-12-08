@@ -787,7 +787,7 @@ export function FindWorkContent({
                 </div>
                 <button
                   type="submit"
-                  className="inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-none border border-[var(--lp-accent)] bg-[var(--lp-accent)] px-5 font-mono text-xs uppercase tracking-[0.08em] text-white transition-colors hover:bg-[var(--lp-hero-cta-hover)]"
+                  className="inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-none border border-[var(--lp-accent)] bg-[var(--lp-accent)] px-5 font-mono text-xs text-white transition-colors hover:bg-[var(--lp-hero-cta-hover)]"
                 >
                   <span>{t("searchPage.search")}</span>
                   <ArrowUpRight className="size-3.5" aria-hidden="true" />
@@ -803,7 +803,7 @@ export function FindWorkContent({
                   <button
                     type="button"
                     onClick={() => handleTabSelect("best-matches")}
-                    className={`cursor-pointer border-b-2 px-4 py-3 font-mono text-xs uppercase tracking-[0.08em] whitespace-nowrap transition-colors ${
+                    className={`cursor-pointer border-b-2 px-4 py-3 font-mono text-xs whitespace-nowrap transition-colors ${
                       activeTab === "best-matches"
                         ? "border-[var(--lp-accent)] font-semibold text-[var(--lp-fg)]"
                         : "border-transparent text-[var(--lp-fg-muted)] hover:text-[var(--lp-fg)]"
@@ -822,7 +822,7 @@ export function FindWorkContent({
                 <button
                   type="button"
                   onClick={() => handleTabSelect("most-recent")}
-                  className={`cursor-pointer border-b-2 px-4 py-3 font-mono text-xs uppercase tracking-[0.08em] whitespace-nowrap transition-colors ${
+                  className={`cursor-pointer border-b-2 px-4 py-3 font-mono text-xs whitespace-nowrap transition-colors ${
                     activeTab === "most-recent"
                       ? "border-[var(--lp-accent)] font-semibold text-[var(--lp-fg)]"
                       : "border-transparent text-[var(--lp-fg-muted)] hover:text-[var(--lp-fg)]"
@@ -839,7 +839,7 @@ export function FindWorkContent({
                   <button
                     type="button"
                     onClick={() => handleTabSelect("saved-searches")}
-                    className={`cursor-pointer border-b-2 px-4 py-3 font-mono text-xs uppercase tracking-[0.08em] whitespace-nowrap transition-colors ${
+                    className={`cursor-pointer border-b-2 px-4 py-3 font-mono text-xs whitespace-nowrap transition-colors ${
                       activeTab === "saved-searches"
                         ? "border-[var(--lp-accent)] font-semibold text-[var(--lp-fg)]"
                         : "border-transparent text-[var(--lp-fg-muted)] hover:text-[var(--lp-fg)]"
@@ -858,7 +858,7 @@ export function FindWorkContent({
                 <button
                   type="button"
                   onClick={() => handleTabSelect("saved-jobs")}
-                  className={`cursor-pointer border-b-2 px-4 py-3 font-mono text-xs uppercase tracking-[0.08em] whitespace-nowrap transition-colors ${
+                  className={`cursor-pointer border-b-2 px-4 py-3 font-mono text-xs whitespace-nowrap transition-colors ${
                     activeTab === "saved-jobs"
                       ? "border-[var(--lp-accent)] font-semibold text-[var(--lp-fg)]"
                       : "border-transparent text-[var(--lp-fg-muted)] hover:text-[var(--lp-fg)]"
@@ -875,7 +875,7 @@ export function FindWorkContent({
                 <button
                   type="button"
                   onClick={() => handleTabSelect("find-clients")}
-                  className={`cursor-pointer border-b-2 px-4 py-3 font-mono text-xs uppercase tracking-[0.08em] whitespace-nowrap transition-colors ${
+                  className={`cursor-pointer border-b-2 px-4 py-3 font-mono text-xs whitespace-nowrap transition-colors ${
                     activeTab === "find-clients"
                       ? "border-[var(--lp-accent)] font-semibold text-[var(--lp-fg)]"
                       : "border-transparent text-[var(--lp-fg-muted)] hover:text-[var(--lp-fg)]"
@@ -901,7 +901,7 @@ export function FindWorkContent({
               </Link>
               <Link
                 href="/freelancer/profile?tab=identity"
-                className="inline-flex shrink-0 items-center gap-1 border border-[var(--lp-ring)] bg-[var(--lp-bg)] px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--lp-accent)] hover:border-[var(--lp-accent)]"
+                className="inline-flex shrink-0 items-center gap-1 border border-[var(--lp-ring)] bg-[var(--lp-bg)] px-2.5 py-1 font-mono text-[10px] font-semibold text-[var(--lp-accent)] hover:border-[var(--lp-accent)]"
               >
                 {tSidebar("getIdvBadge")}
               </Link>
@@ -923,7 +923,7 @@ export function FindWorkContent({
                       </span>
                       <div className="flex items-center gap-3">
                         {recsUpdatedAt && (
-                          <span className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
+                          <span className="font-mono text-[10.5px] text-[var(--lp-fg-muted)]">
                             {formatRelativeUpdatedAt(recsUpdatedAt, tRec)}
                           </span>
                         )}
@@ -935,7 +935,7 @@ export function FindWorkContent({
                             Boolean(refreshJobId)
                           }
                           onClick={refreshRecommendations}
-                          className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] px-3 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-sub)] transition-colors hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)] disabled:opacity-60"
+                          className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] px-3 font-mono text-[11px] text-[var(--lp-fg-sub)] transition-colors hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)] disabled:opacity-60"
                         >
                           <RefreshCw
                             className={`size-3 ${
@@ -1006,7 +1006,7 @@ export function FindWorkContent({
                             <Button
                               variant="outline"
                               size="sm"
-                              className="h-9 cursor-pointer rounded-none border-[var(--lp-ring)] bg-[var(--lp-bg)] px-4 font-mono text-[11px] uppercase tracking-[0.06em] shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
+                              className="h-9 cursor-pointer rounded-none border-[var(--lp-ring)] bg-[var(--lp-bg)] px-4 font-mono text-[11px] shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
                               onClick={() => {
                                 updateParams({
                                   category: null,
@@ -1059,7 +1059,7 @@ export function FindWorkContent({
                                 type="button"
                                 disabled={dismissingJobId === rec.job.id}
                                 onClick={() => void handleDismissJob(rec.job.id)}
-                                className="cursor-pointer font-mono text-[10.5px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)] transition-colors hover:text-[var(--lp-error)] disabled:opacity-50"
+                                className="cursor-pointer font-mono text-[10.5px] text-[var(--lp-fg-muted)] transition-colors hover:text-[var(--lp-error)] disabled:opacity-50"
                               >
                                 {dismissingJobId === rec.job.id
                                   ? tRec("dismissing")
@@ -1097,7 +1097,7 @@ export function FindWorkContent({
                           <Button
                             variant="outline"
                             size="sm"
-                            className="mt-5 h-9 cursor-pointer rounded-none border-[var(--lp-ring)] bg-[var(--lp-bg)] px-4 font-mono text-[11px] uppercase tracking-[0.06em] shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
+                            className="mt-5 h-9 cursor-pointer rounded-none border-[var(--lp-ring)] bg-[var(--lp-bg)] px-4 font-mono text-[11px] shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
                             onClick={() => {
                               updateParams({
                                 category: null,

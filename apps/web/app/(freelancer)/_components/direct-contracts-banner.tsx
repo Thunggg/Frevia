@@ -13,7 +13,7 @@ export function DirectContractsBanner() {
       <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
         {/* Left Text & CTA */}
         <div className="z-10 max-w-xl space-y-3">
-          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#9a9fa5]">
+          <p className="font-mono text-[11px] font-medium text-[#9a9fa5]">
             Direct Contracts
           </p>
           <h2 className="text-xl font-semibold leading-snug tracking-tight text-white sm:text-2xl lg:text-3xl">
@@ -23,7 +23,7 @@ export function DirectContractsBanner() {
           <div className="pt-2">
             <Link
               href="/freelancer/contracts"
-              className="inline-flex items-center rounded-none border border-white bg-white px-5 py-2.5 font-mono text-xs font-medium uppercase tracking-[0.06em] text-[#090a0c] transition-colors hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white"
+              className="inline-flex items-center rounded-none border border-white bg-white px-5 py-2.5 font-mono text-xs font-medium text-[#090a0c] transition-colors hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white"
             >
               Create contract
             </Link>

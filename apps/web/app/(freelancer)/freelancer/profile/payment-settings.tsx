@@ -217,7 +217,7 @@ export function PaymentSettings({ userRole }: PaymentSettingsProps) {
                 <div className="flex size-8 items-center justify-center rounded-none border border-[#0069d3]/25 bg-[#0069d3]/10 text-[#0069d3] dark:border-[#388efa]/25 dark:bg-[#388efa]/15 dark:text-[#388efa]">
                   <Wallet className="size-4" />
                 </div>
-                <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
+                <h3 className="font-mono text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                   {t("connect.title")}
                 </h3>
               </div>
@@ -232,7 +232,7 @@ export function PaymentSettings({ userRole }: PaymentSettingsProps) {
               size="sm"
               onClick={() => refetchConnect()}
               disabled={connectLoading}
-              className="h-9 shrink-0 cursor-pointer self-start rounded-none border-[#090a0c]/15 bg-transparent px-3.5 font-mono text-[11px] uppercase tracking-[0.06em] hover:border-[#0069d3] hover:text-[#0069d3] dark:border-white/12 dark:hover:border-[#388efa] dark:hover:text-[#388efa] sm:self-center"
+              className="h-9 shrink-0 cursor-pointer self-start rounded-none border-[#090a0c]/15 bg-transparent px-3.5 font-mono text-[11px] hover:border-[#0069d3] hover:text-[#0069d3] dark:border-white/12 dark:hover:border-[#388efa] dark:hover:text-[#388efa] sm:self-center"
             >
               <RefreshCw
                 className={`mr-1.5 size-3.5 ${connectLoading ? "animate-spin" : ""}`}
@@ -258,7 +258,7 @@ export function PaymentSettings({ userRole }: PaymentSettingsProps) {
                       <span className="text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                         {t("settings.connectedActive")}
                       </span>
-                      <Badge className="rounded-none border border-emerald-500/30 bg-emerald-600/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-emerald-700 dark:text-emerald-400">
+                      <Badge className="rounded-none border border-emerald-500/30 bg-emerald-600/10 px-2 py-0.5 font-mono text-[10px] text-emerald-700 dark:text-emerald-400">
                         {t("connect.verified")}
                       </Badge>
                     </div>
@@ -276,7 +276,7 @@ export function PaymentSettings({ userRole }: PaymentSettingsProps) {
                     size="sm"
                     onClick={handleStartOnboarding}
                     disabled={onboardingLoading}
-                    className="h-9 shrink-0 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                    className="h-9 shrink-0 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-4 font-mono text-[11px] font-medium text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                   >
                     {onboardingLoading ? (
                       <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -294,7 +294,7 @@ export function PaymentSettings({ userRole }: PaymentSettingsProps) {
                     <span className="text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                       {t("settings.noPayoutAccount")}
                     </span>
-                    <Badge className="rounded-none border border-amber-500/30 bg-amber-500/10 font-mono text-[10px] uppercase tracking-[0.06em] text-amber-700 dark:text-amber-400">
+                    <Badge className="rounded-none border border-amber-500/30 bg-amber-500/10 font-mono text-[10px] text-amber-700 dark:text-amber-400">
                       {t("settings.actionRequired")}
                     </Badge>
                   </div>
@@ -309,7 +309,7 @@ export function PaymentSettings({ userRole }: PaymentSettingsProps) {
                     size="sm"
                     onClick={handleStartOnboarding}
                     disabled={onboardingLoading}
-                    className="h-9 shrink-0 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                    className="h-9 shrink-0 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-5 font-mono text-[11px] font-medium text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                   >
                     {onboardingLoading ? (
                       <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -334,7 +334,7 @@ export function PaymentSettings({ userRole }: PaymentSettingsProps) {
                 <CreditCard className="size-4" />
               </div>
               <div>
-                <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
+                <h3 className="font-mono text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                   {t("settings.savedMethodsTitle")}
                 </h3>
                 <p className="mt-0.5 text-xs text-[#686c72] dark:text-[#9a9fa5]">
@@ -359,7 +359,7 @@ export function PaymentSettings({ userRole }: PaymentSettingsProps) {
                       {pm.brand}
                     </span>
                     {pm.isDefault && (
-                      <Badge className="rounded-none border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-emerald-700 dark:text-emerald-400">
+                      <Badge className="rounded-none border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] text-emerald-700 dark:text-emerald-400">
                         {t("settings.defaultBadge")}
                       </Badge>
                     )}
@@ -395,7 +395,7 @@ export function PaymentSettings({ userRole }: PaymentSettingsProps) {
               <ShieldCheck className="size-4" />
             </div>
             <div>
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
+              <h3 className="font-mono text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("settings.escrowInfoTitle")}
               </h3>
               <p className="mt-0.5 text-xs text-[#686c72] dark:text-[#9a9fa5]">
@@ -435,7 +435,7 @@ export function PaymentSettings({ userRole }: PaymentSettingsProps) {
               <History className="size-4" />
             </div>
             <div>
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
+              <h3 className="font-mono text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("settings.historyTitle")}
               </h3>
               <p className="text-xs text-[#686c72] dark:text-[#9a9fa5]">
@@ -482,7 +482,7 @@ export function PaymentSettings({ userRole }: PaymentSettingsProps) {
         {/* Transactions Table */}
         <div className="overflow-x-auto rounded-none border border-[#090a0c]/12 dark:border-white/10">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-[#090a0c]/12 bg-[#f4f5f7] font-mono text-[11px] uppercase tracking-[0.06em] text-[#686c72] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
+            <thead className="border-b border-[#090a0c]/12 bg-[#f4f5f7] font-mono text-[11px] text-[#686c72] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
               <tr>
                 <th className="px-4 py-3 font-semibold">{t("detail.date")}</th>
                 <th className="px-4 py-3 font-semibold">{t("detail.type")}</th>
@@ -517,7 +517,7 @@ export function PaymentSettings({ userRole }: PaymentSettingsProps) {
                       </td>
                       <td className="whitespace-nowrap px-4 py-3">
                         <span
-                          className={`inline-block rounded-none border px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.04em] ${typeBadge.className}`}
+                          className={`inline-block rounded-none border px-2 py-0.5 font-mono text-[10px] font-medium ${typeBadge.className}`}
                         >
                           {typeBadge.label}
                         </span>

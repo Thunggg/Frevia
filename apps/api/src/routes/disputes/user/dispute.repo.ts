@@ -75,6 +75,20 @@ export class DisputeRepository {
       where: {
         id: { in: fileIds },
         uploaderId,
+        disputeId: null,
+      },
+    });
+  }
+
+  async findContractSharedFilesByIds(
+    sharedFileIds: number[],
+    contractId: number,
+  ) {
+    return this.prisma.sharedFile.findMany({
+      where: {
+        id: { in: sharedFileIds },
+        contractId,
+        deletedAt: null,
       },
     });
   }
@@ -113,7 +127,20 @@ export class DisputeRepository {
     proposedDueDate?: Date | null;
     previousMilestoneStatus: MilestoneStatus;
     responseDeadline: Date;
-    evidenceFiles?: { fileId?: number; description?: string }[];
+    evidenceFiles?: {
+      fileId?: number;
+      sharedFileId?: number;
+      description?: string;
+    }[];
+    sharedFilesMap?: Record<
+      number,
+      {
+        uploaderId: number;
+        fileUrl: string;
+        publicId: string;
+        fileName?: string | null;
+      }
+    >;
     replaceCancelledDisputeId?: number;
   }) {
     return this.prisma.$transaction(async (tx) => {
@@ -149,25 +176,58 @@ export class DisputeRepository {
       });
 
       if (data.evidenceFiles && data.evidenceFiles.length > 0) {
-        const fileIds = data.evidenceFiles
+        const directFileIds = data.evidenceFiles
           .map((e) => e.fileId)
           .filter((id): id is number => typeof id === 'number');
 
-        if (fileIds.length > 0) {
+        if (directFileIds.length > 0) {
           await tx.disputeFile.updateMany({
-            where: { id: { in: fileIds } },
+            where: { id: { in: directFileIds }, disputeId: null },
             data: { disputeId: dispute.id },
           });
         }
 
-        await tx.disputeEvidence.createMany({
-          data: data.evidenceFiles.map((evidence) => ({
+        const resolvedEvidenceRows: {
+          disputeId: number;
+          submittedById: number;
+          type: DisputeEvidenceType;
+          description: string | null;
+          fileId: number | null;
+        }[] = [];
+
+        for (const evidence of data.evidenceFiles) {
+          let resolvedFileId: number | null = evidence.fileId ?? null;
+
+          if (
+            resolvedFileId == null &&
+            typeof evidence.sharedFileId === 'number' &&
+            data.sharedFilesMap?.[evidence.sharedFileId]
+          ) {
+            const shared = data.sharedFilesMap[evidence.sharedFileId]!;
+            const clonedFile = await tx.disputeFile.create({
+              data: {
+                disputeId: dispute.id,
+                uploaderId: shared.uploaderId,
+                fileUrl: shared.fileUrl,
+                publicId: shared.publicId,
+                fileName: shared.fileName ?? null,
+              },
+              select: { id: true },
+            });
+            resolvedFileId = clonedFile.id;
+          }
+
+          resolvedEvidenceRows.push({
             disputeId: dispute.id,
             submittedById: data.openedById,
             type: DisputeEvidenceType.CLAIM,
             description: evidence.description ?? null,
-            fileId: evidence.fileId ?? null,
-          })),
+            fileId: resolvedFileId,
+          });
+        }
+
+        await tx.disputeEvidence.createMany({
+          data: resolvedEvidenceRows,
         });
       }
 
@@ -217,7 +277,7 @@ export class DisputeRepository {
 
         if (fileIds.length > 0) {
           await tx.disputeFile.updateMany({
-            where: { id: { in: fileIds } },
+            where: { id: { in: fileIds }, disputeId: null },
             data: { disputeId },
           });
         }

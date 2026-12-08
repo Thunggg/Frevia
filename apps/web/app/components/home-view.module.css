@@ -71,8 +71,7 @@
 }
 
 .display {
-  font-family: var(--font-home-display), ui-serif, Georgia, "Times New Roman",
-    serif;
+  font-family: "Be Vietnam Pro", sans-serif;
   font-weight: 500;
   font-optical-sizing: auto;
 }
@@ -174,8 +173,7 @@
 }
 
 .heroHeadline {
-  font-family: var(--font-home-display), ui-serif, Georgia, "Times New Roman",
-    serif;
+  font-family: "Be Vietnam Pro", sans-serif;
   font-weight: 500;
   font-size: 1.75rem;
   line-height: 1.15;
@@ -531,6 +529,7 @@
   0% {
     transform: translateX(0);
   }
+
   100% {
     transform: translateX(-50%);
   }
@@ -546,4 +545,4 @@
 
 .marqueeTrack:hover {
   animation-play-state: paused;
-}
+}

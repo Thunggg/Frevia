@@ -97,10 +97,26 @@ export class DisputeService {
         throw DisputeEvidenceLimitExceededException();
       }
 
+      let sharedFilesMap:
+        | Record<
+            number,
+            {
+              uploaderId: number;
+              fileUrl: string;
+              publicId: string;
+              fileName?: string | null;
+            }
+          >
+        | undefined;
+
       if (body.evidenceFiles && body.evidenceFiles.length > 0) {
-        const fileIds = body.evidenceFiles
-          .map((f) => f.fileId)
-          .filter((id): id is number => typeof id === 'number');
+        const fileIds = Array.from(
+          new Set(
+            body.evidenceFiles
+              .map((f) => f.fileId)
+              .filter((id): id is number => typeof id === 'number'),
+          ),
+        );
 
         if (fileIds.length > 0) {
           const files = await this.disputeRepo.findDisputeFilesByIds(
@@ -110,6 +126,36 @@ export class DisputeService {
           if (files.length !== fileIds.length) {
             throw DisputeForbiddenException();
           }
+        }
+
+        const sharedFileIds = Array.from(
+          new Set(
+            body.evidenceFiles
+              .map((f) => f.sharedFileId)
+              .filter((id): id is number => typeof id === 'number'),
+          ),
+        );
+
+        if (sharedFileIds.length > 0) {
+          const sharedFiles =
+            await this.disputeRepo.findContractSharedFilesByIds(
+              sharedFileIds,
+              contract.id,
+            );
+          if (sharedFiles.length !== sharedFileIds.length) {
+            throw DisputeForbiddenException();
+          }
+          sharedFilesMap = Object.fromEntries(
+            sharedFiles.map((sf) => [
+              sf.id,
+              {
+                uploaderId: sf.uploaderId,
+                fileUrl: sf.fileUrl,
+                publicId: sf.publicId,
+                fileName: sf.fileName,
+              },
+            ]),
+          );
         }
       }
 
@@ -184,6 +230,7 @@ export class DisputeService {
         previousMilestoneStatus: milestone.status,
         responseDeadline,
         evidenceFiles: body.evidenceFiles,
+        ...(sharedFilesMap ? { sharedFilesMap } : {}),
         replaceCancelledDisputeId:
           canReplacePreviousDispute && existingDispute
             ? existingDispute.id
@@ -326,9 +373,13 @@ export class DisputeService {
       }
 
       if (body.evidenceFiles && body.evidenceFiles.length > 0) {
-        const fileIds = body.evidenceFiles
-          .map((f) => f.fileId)
-          .filter((id): id is number => typeof id === 'number');
+        const fileIds = Array.from(
+          new Set(
+            body.evidenceFiles
+              .map((f) => f.fileId)
+              .filter((id): id is number => typeof id === 'number'),
+          ),
+        );
 
         if (fileIds.length > 0) {
           const files = await this.disputeRepo.findDisputeFilesByIds(

@@ -267,7 +267,7 @@ export function NotificationsClient({
         title={t("title")}
         badge={
           unreadCount > 0 ? (
-            <span className="inline-flex items-center rounded-none border border-[var(--lp-accent)]/30 bg-[var(--lp-accent-soft)] px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] tabular-nums text-[var(--lp-accent)]">
+            <span className="inline-flex items-center rounded-none border border-[var(--lp-accent)]/30 bg-[var(--lp-accent-soft)] px-2.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-[var(--lp-accent)]">
               {t("newCount", { count: unreadCount })}
             </span>
           ) : undefined
@@ -286,7 +286,7 @@ export function NotificationsClient({
                   onError: () => toastError({ message: t("updateFailed") }),
                 })
               }
-              className="h-9 shrink-0 cursor-pointer self-start rounded-none border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] px-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg)] transition-colors hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)] sm:self-auto"
+              className="h-9 shrink-0 cursor-pointer self-start rounded-none border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] px-4 font-mono text-[11px] font-medium text-[var(--lp-fg)] transition-colors hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)] sm:self-auto"
             >
               {markAllRead.isPending ? (
                 <Loader2 className="size-4 animate-spin text-[var(--lp-accent)]" />
@@ -317,7 +317,7 @@ export function NotificationsClient({
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex h-8 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-none border px-3.5 font-mono text-[11px] uppercase tracking-[0.06em] transition-colors ${
+                  className={`inline-flex h-8 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-none border px-3.5 font-mono text-[11px] transition-colors ${
                     isActive
                       ? "border-[var(--lp-ring)] bg-[var(--lp-surface)] font-semibold text-[var(--lp-fg)]"
                       : "border-transparent font-medium text-[var(--lp-fg-muted)] hover:text-[var(--lp-fg)]"
@@ -343,7 +343,7 @@ export function NotificationsClient({
           filteredNotifications.length > 0 ? (
             isSelecting ? (
               <div className="flex flex-wrap items-center gap-2 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-3 py-1.5">
-                <label className="flex cursor-pointer items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.04em] text-[var(--lp-fg)] select-none">
+                <label className="flex cursor-pointer items-center gap-2 font-mono text-[11px] font-medium text-[var(--lp-fg)] select-none">
                   <Checkbox
                     checked={
                       allVisibleSelected
@@ -372,7 +372,7 @@ export function NotificationsClient({
                     deleteNotifications.isPending
                   }
                   onClick={() => setConfirmDeleteOpen(true)}
-                  className="h-7 cursor-pointer rounded-none px-3 font-mono text-[11px] font-medium uppercase tracking-[0.06em]"
+                  className="h-7 cursor-pointer rounded-none px-3 font-mono text-[11px] font-medium"
                 >
                   <Trash2 className="size-3.5" />
                   <span>
@@ -388,7 +388,7 @@ export function NotificationsClient({
                   size="sm"
                   disabled={deleteNotifications.isPending}
                   onClick={exitSelectionMode}
-                  className="h-7 cursor-pointer rounded-none px-2.5 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)] hover:text-[var(--lp-fg)]"
+                  className="h-7 cursor-pointer rounded-none px-2.5 font-mono text-[11px] text-[var(--lp-fg-muted)] hover:text-[var(--lp-fg)]"
                 >
                   {tCommon("cancel")}
                 </Button>
@@ -401,7 +401,7 @@ export function NotificationsClient({
                   setIsSelecting(true);
                   setSelectedIds([]);
                 }}
-                className="h-9 shrink-0 cursor-pointer rounded-none border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] px-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg)] transition-colors hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
+                className="h-9 shrink-0 cursor-pointer rounded-none border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] px-4 font-mono text-[11px] font-medium text-[var(--lp-fg)] transition-colors hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
               >
                 <CheckCircle className="size-4 text-[var(--lp-accent)]" />
                 <span>{t("selectMode")}</span>
@@ -426,7 +426,7 @@ export function NotificationsClient({
               type="button"
               variant="outline"
               onClick={() => void refetch()}
-              className="mt-5 h-9 cursor-pointer rounded-none border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] px-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em] hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
+              className="mt-5 h-9 cursor-pointer rounded-none border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] px-4 font-mono text-[11px] font-medium hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
             >
               <RefreshCw className="size-3.5" />
               <span>{t("loading").replace("...", "")}</span>
@@ -540,7 +540,7 @@ export function NotificationsClient({
                             {text.title}
                           </h3>
                           {isUnread && (
-                            <span className="inline-flex items-center rounded-none border border-[var(--lp-accent)]/30 bg-[var(--lp-accent-soft)] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] leading-none text-[var(--lp-accent)]">
+                            <span className="inline-flex items-center rounded-none border border-[var(--lp-accent)]/30 bg-[var(--lp-accent-soft)] px-2 py-0.5 font-mono text-[10px] font-semibold leading-none text-[var(--lp-accent)]">
                               {t("new")}
                             </span>
                           )}
@@ -583,7 +583,7 @@ export function NotificationsClient({
                                   markRead.mutate(notification.id);
                                 }
                               }}
-                              className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--lp-accent)] transition-colors hover:underline"
+                              className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[var(--lp-accent)] transition-colors hover:underline"
                             >
                               <span>{t("viewDetails")}</span>
                               <ChevronRight className="size-3.5" />
@@ -652,12 +652,12 @@ export function NotificationsClient({
           <AlertDialogFooter>
             <AlertDialogCancel
               disabled={deleteNotifications.isPending}
-              className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
+              className="rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/12"
             >
               {tCommon("cancel")}
             </AlertDialogCancel>
             <AlertDialogAction
-              className="rounded-none bg-destructive font-mono text-[11px] uppercase tracking-[0.06em] text-white hover:bg-destructive/90"
+              className="rounded-none bg-destructive font-mono text-[11px] text-white hover:bg-destructive/90"
               disabled={deleteNotifications.isPending}
               onClick={(event) => {
                 event.preventDefault();

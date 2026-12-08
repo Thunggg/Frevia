@@ -111,7 +111,7 @@ export function FreelancerReviews({ userId }: { userId: number }) {
             ) : null}
             {review.response ? (
               <div className="rounded-none border-l-2 border-[#0069d3] bg-[#f4f5f7] p-3 dark:border-[#388efa] dark:bg-[#1a1d21]">
-                <p className="mb-1 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">{t("response")}</p>
+                <p className="mb-1 font-mono text-[11px] font-semibold text-[#090a0c] dark:text-[#f0f2f5]">{t("response")}</p>
                 <p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-[#4b5563] dark:text-[#c7ccd2]">
                   {review.response.responseText}
                 </p>

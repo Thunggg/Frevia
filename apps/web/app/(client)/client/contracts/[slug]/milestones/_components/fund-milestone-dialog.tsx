@@ -33,7 +33,7 @@ import { Button } from "@repo/ui/components/shadcn/button";
 import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
 import { paymentApiRequest } from "@/apiRequests/payment";
 import { useActionPermission } from "@/hooks/use-action-permission";
-import { ApiFail } from "@/lib/http";
+import { getApiErrorMessage } from "@/lib/http";
 import type { MilestoneType } from "@shared/types";
 
 interface FundMilestoneDialogProps {
@@ -128,10 +128,7 @@ export function FundMilestoneDialog({
       onOpenChange(false);
     } catch (error) {
       toastError({
-        message:
-          error instanceof ApiFail
-            ? error.response.error.message
-            : t("savedCardFailed"),
+        message: getApiErrorMessage(error, t("savedCardFailed")),
       });
       // Fallback to Stripe Checkout
       await handleStripeCheckout();
@@ -153,10 +150,7 @@ export function FundMilestoneDialog({
       }
     } catch (error) {
       toastError({
-        message:
-          error instanceof ApiFail
-            ? error.response.error.message
-            : t("checkoutFailed"),
+        message: getApiErrorMessage(error, t("checkoutFailed")),
       });
       setIsProcessing(false);
     }
@@ -228,7 +222,7 @@ export function FundMilestoneDialog({
             {savedCards.length > 0 && canFundSavedCard && (
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#686c72] dark:text-[#9a9fa5]">
+                  <span className="font-mono text-[10px] font-bold text-[#686c72] dark:text-[#9a9fa5]">
                     {t("quickPay")}
                   </span>
                   <Link
@@ -262,12 +256,12 @@ export function FundMilestoneDialog({
                             {card.expYear}
                           </span>
                           {card.isDefault && (
-                            <span className="rounded-none border border-[#0069d3]/30 bg-[#0069D3]/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.04em] text-[#0069D3] dark:text-[#388efa]">
+                            <span className="rounded-none border border-[#0069d3]/30 bg-[#0069D3]/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#0069D3] dark:text-[#388efa]">
                               {t("defaultBadge")}
                             </span>
                           )}
                         </div>
-                        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.04em] text-[#0069D3] dark:text-[#388efa]">
+                        <span className="font-mono text-[11px] font-semibold text-[#0069D3] dark:text-[#388efa]">
                           {isSelected ? t("selected") : t("choose")}
                         </span>
                       </div>
@@ -279,7 +273,7 @@ export function FundMilestoneDialog({
                   type="button"
                   disabled={isProcessing}
                   onClick={() => setIsConfirmOpen(true)}
-                  className="h-9 w-full cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                  className="h-9 w-full cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] font-semibold text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                 >
                   {isProcessing ? (
                     <Loader2 className="mr-2 size-4 animate-spin" />
@@ -303,7 +297,7 @@ export function FundMilestoneDialog({
                   variant="outline"
                   disabled={isProcessing}
                   onClick={() => void handleStripeCheckout()}
-                  className="h-9 w-full cursor-pointer rounded-none border-[#090a0c]/15 bg-transparent font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-[#090a0c] hover:bg-[#f4f5f7] dark:border-white/15 dark:text-[#f0f2f5] dark:hover:bg-[#1a1d21]"
+                  className="h-9 w-full cursor-pointer rounded-none border-[#090a0c]/15 bg-transparent font-mono text-[11px] font-medium text-[#090a0c] hover:bg-[#f4f5f7] dark:border-white/15 dark:text-[#f0f2f5] dark:hover:bg-[#1a1d21]"
                 >
                   {isProcessing && savedCards.length === 0 ? (
                     <Loader2 className="mr-2 size-4 animate-spin" />
@@ -328,7 +322,7 @@ export function FundMilestoneDialog({
             size="sm"
             onClick={() => onOpenChange(false)}
             disabled={isProcessing}
-            className="h-8 cursor-pointer rounded-none font-mono text-[11px] uppercase tracking-[0.06em]"
+            className="h-8 cursor-pointer rounded-none font-mono text-[11px]"
           >
             {tCommon("cancel")}
           </Button>
@@ -350,7 +344,7 @@ export function FundMilestoneDialog({
           <AlertDialogFooter>
             <AlertDialogCancel
               disabled={isProcessing}
-              className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
+              className="rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/15"
             >
               {tCommon("cancel")}
             </AlertDialogCancel>
@@ -361,7 +355,7 @@ export function FundMilestoneDialog({
                 setIsConfirmOpen(false);
                 void handlePaySavedCard(activeCard?.id);
               }}
-              className="rounded-none bg-[#0069D3] font-mono text-[11px] uppercase tracking-[0.06em] text-white hover:bg-[#0055b3] dark:bg-[#388efa] dark:text-[#090a0c]"
+              className="rounded-none bg-[#0069D3] font-mono text-[11px] text-white hover:bg-[#0055b3] dark:bg-[#388efa] dark:text-[#090a0c]"
             >
               {isProcessing ? (
                 <Loader2 className="mr-2 size-4 animate-spin" />

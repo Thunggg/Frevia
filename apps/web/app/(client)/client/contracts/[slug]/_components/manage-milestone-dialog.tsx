@@ -16,7 +16,7 @@ import { Button } from "@repo/ui/components/shadcn/button";
 import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
 import { contractApiRequest } from "@/apiRequests/contract";
 import { useActionPermission } from "@/hooks/use-action-permission";
-import { ApiFail } from "@/lib/http";
+import { getApiErrorMessage } from "@/lib/http";
 import {
   getTodayDateInputValue,
   toDateInputValue,
@@ -155,22 +155,25 @@ export function ManageMilestoneDialog({
     try {
       const formattedDueDate = toEndOfDayIso(dueDate);
 
-      const payload = {
-        title: title.trim(),
-        description: description.trim() || undefined,
-        amount: parsedAmount,
-        dueDate: formattedDueDate,
-      };
-
       if (milestoneToEdit) {
         await contractApiRequest.updateMilestone(
           contractId,
           milestoneToEdit.id,
-          payload,
+          {
+            title: title.trim(),
+            description: description.trim() || undefined,
+            ...(isAmountLocked ? {} : { amount: parsedAmount }),
+            dueDate: formattedDueDate,
+          },
         );
         toastSuccess({ message: t("updated") });
       } else {
-        await contractApiRequest.createMilestone(contractId, payload);
+        await contractApiRequest.createMilestone(contractId, {
+          title: title.trim(),
+          description: description.trim() || undefined,
+          amount: parsedAmount,
+          dueDate: formattedDueDate,
+        });
         toastSuccess({ message: t("created") });
       }
 
@@ -187,20 +190,7 @@ export function ManageMilestoneDialog({
       onSuccess?.();
       onOpenChange(false);
     } catch (error) {
-      let errorMessage = t("saveFailed");
-      if (error instanceof ApiFail) {
-        const errResp = error.response as unknown as Record<string, unknown>;
-        if (typeof errResp?.message === "string") {
-          errorMessage = errResp.message;
-        } else if (
-          typeof errResp?.error === "object" &&
-          errResp.error !== null &&
-          "message" in errResp.error
-        ) {
-          errorMessage = String((errResp.error as { message: string }).message);
-        }
-      }
-      toastError({ message: errorMessage });
+      toastError({ message: getApiErrorMessage(error, t("saveFailed")) });
     } finally {
       setIsSubmitting(false);
     }
@@ -233,7 +223,7 @@ export function ManageMilestoneDialog({
           <form id="manage-milestone-form" onSubmit={handleSubmit} className="space-y-4 pt-4">
             {/* Milestone Title */}
             <div>
-              <label className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
+              <label className="font-mono text-[11px] font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("fieldTitle")} <span className="text-rose-500">*</span>
               </label>
               <input
@@ -249,7 +239,7 @@ export function ManageMilestoneDialog({
             {/* Amount */}
             <div>
               <div className="flex items-center justify-between">
-                <label className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
+                <label className="font-mono text-[11px] font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                   {t("fieldAmount")} <span className="text-rose-500">*</span>
                 </label>
                 <span className="font-mono text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
@@ -289,7 +279,7 @@ export function ManageMilestoneDialog({
             {/* Due Date */}
             <div>
               <div className="flex items-center justify-between">
-                <label className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
+                <label className="font-mono text-[11px] font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                   {t("fieldDueDate")} <span className="text-rose-500">*</span>
                 </label>
                 {contractEndDateStr && (
@@ -324,7 +314,7 @@ export function ManageMilestoneDialog({
 
             {/* Description */}
             <div>
-              <label className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
+              <label className="font-mono text-[11px] font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("fieldDescription")}
               </label>
               <textarea
@@ -344,7 +334,7 @@ export function ManageMilestoneDialog({
             variant="outline"
             disabled={isSubmitting}
             onClick={() => onOpenChange(false)}
-            className="h-8 cursor-pointer rounded-none border-[#090a0c]/15 bg-transparent px-3 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
+            className="h-8 cursor-pointer rounded-none border-[#090a0c]/15 bg-transparent px-3 font-mono text-[11px] dark:border-white/15"
           >
             {tCommon("cancel")}
           </Button>
@@ -353,7 +343,7 @@ export function ManageMilestoneDialog({
               type="submit"
               form="manage-milestone-form"
               disabled={isSubmitting}
-              className="h-8 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-4 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+              className="h-8 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-4 font-mono text-[11px] font-semibold text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
             >
               {isSubmitting && <Loader2 className="mr-1.5 size-3.5 animate-spin" />}
               {milestoneToEdit ? t("updateAction") : t("addAction")}

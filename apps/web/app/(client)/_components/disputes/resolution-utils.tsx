@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { ApiFail } from "@/lib/http";
+import { ApiFail, getApiErrorMessage } from "@/lib/http";
 import type {
   DisputeDetailType,
 } from "@shared/types";
@@ -13,8 +13,7 @@ export function getDisputeApiErrorMessage(
   if (!(error instanceof ApiFail)) {
     return fallback;
   }
-  const detailMessage = error.response.error.details?.[0]?.message;
-  return detailMessage || error.response.error.message || fallback;
+  return getApiErrorMessage(error, fallback);
 }
 
 const REASON_LABEL_TO_KEY: Record<string, string> = {
@@ -136,7 +135,7 @@ export function DisputeStatusBadge({
 
   if ((status === "OPEN" || status === "WAITING_RESPONSE") && declinedAt) {
     return (
-      <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-rose-600 dark:text-rose-400">
+      <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-rose-600 dark:text-rose-400">
         <span className="size-1.5 rounded-none bg-rose-500 shrink-0" />
         <span>{t("DECLINED_ESCALATE")}</span>
       </span>
@@ -147,49 +146,49 @@ export function DisputeStatusBadge({
     case "OPEN":
     case "WAITING_RESPONSE":
       return (
-        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-amber-600 dark:text-amber-400">
+        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-amber-600 dark:text-amber-400">
           <span className="size-1.5 rounded-none bg-amber-500 shrink-0" />
           <span>{t("WAITING_RESPONSE")}</span>
         </span>
       );
     case "UNDER_REVIEW":
       return (
-        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#0069d3] dark:text-[#388efa]">
+        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-[#0069d3] dark:text-[#388efa]">
           <span className="size-1.5 rounded-none bg-[#0069d3] dark:bg-[#388efa] shrink-0" />
           <span>{t("UNDER_REVIEW")}</span>
         </span>
       );
     case "DECISION_MADE":
       return (
-        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-indigo-600 dark:text-indigo-400">
+        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-indigo-600 dark:text-indigo-400">
           <span className="size-1.5 rounded-none bg-indigo-500 shrink-0" />
           <span>{t("DECISION_MADE")}</span>
         </span>
       );
     case "REVIEW_REQUESTED":
       return (
-        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-orange-600 dark:text-orange-400">
+        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-orange-600 dark:text-orange-400">
           <span className="size-1.5 rounded-none bg-orange-500 shrink-0" />
           <span>{t("REVIEW_REQUESTED")}</span>
         </span>
       );
     case "FINALIZED":
       return (
-        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-emerald-600 dark:text-emerald-400">
+        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
           <span className="size-1.5 rounded-none bg-emerald-500 shrink-0" />
           <span>{t("FINALIZED")}</span>
         </span>
       );
     case "CANCELLED":
       return (
-        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-[#686c72] dark:text-[#9a9fa5]">
           <span className="size-1.5 rounded-none bg-[#686c72]/60 dark:bg-[#9a9fa5]/60 shrink-0" />
           <span>{t("CANCELLED")}</span>
         </span>
       );
     default:
       return (
-        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-[#686c72] dark:text-[#9a9fa5]">
           <span className="size-1.5 rounded-none bg-[#686c72]/60 dark:bg-[#9a9fa5]/60 shrink-0" />
           <span>{status}</span>
         </span>

@@ -108,7 +108,7 @@ function PaymentForm({
     <form onSubmit={handleSubmit} className="space-y-5 pt-2">
       <div className="space-y-3 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] p-4 dark:border-white/10 dark:bg-[#1a1d21]">
         <div className="flex items-center justify-between border-b border-[#090a0c]/10 pb-2.5 text-xs text-[#686c72] dark:border-white/10 dark:text-[#9a9fa5]">
-          <span className="font-mono text-[11px] uppercase tracking-[0.06em]">{t("amountDue")}</span>
+          <span className="font-mono text-[11px]">{t("amountDue")}</span>
           <span className="font-mono text-base font-bold tabular-nums text-[#090a0c] dark:text-[#f0f2f5]">
             {money(amount, currency)}
           </span>
@@ -120,7 +120,7 @@ function PaymentForm({
       </div>
 
       <div className="space-y-2">
-        <label className="block font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
+        <label className="block font-mono text-[11px] font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
           {t("paymentMethodLabel")}
         </label>
         <div className="min-h-[140px] rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-3 dark:border-white/12 dark:bg-[#090a0c]">
@@ -135,7 +135,7 @@ function PaymentForm({
       )}
 
       <div className="flex items-center justify-between pt-2">
-        <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.04em] text-[#686c72] dark:text-[#9a9fa5]">
+        <div className="flex items-center gap-1.5 font-mono text-[10px] text-[#686c72] dark:text-[#9a9fa5]">
           <Lock className="size-3" />
           <span>{t("encryptionBadge")}</span>
         </div>
@@ -146,7 +146,7 @@ function PaymentForm({
             size="sm"
             onClick={onClose}
             disabled={submitting}
-            className="h-9 cursor-pointer rounded-none border-[#090a0c]/15 px-4 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
+            className="h-9 cursor-pointer rounded-none border-[#090a0c]/15 px-4 font-mono text-[11px] dark:border-white/12"
           >
             {t("cancel")}
           </Button>
@@ -154,7 +154,7 @@ function PaymentForm({
             type="submit"
             size="sm"
             disabled={!stripe || submitting}
-            className="h-9 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+            className="h-9 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-5 font-mono text-[11px] font-medium text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
           >
             {submitting
               ? t("processing")
@@ -198,7 +198,7 @@ export function StripePaymentDialog({
             <div className="flex size-7 items-center justify-center rounded-none border border-[#0069d3]/25 bg-[#0069d3]/10 text-[#0069d3] dark:border-[#388efa]/25 dark:bg-[#388efa]/15 dark:text-[#388efa]">
               <Lock className="size-3.5" />
             </div>
-            <DialogTitle className="font-mono text-xs font-semibold uppercase tracking-[0.08em]">
+            <DialogTitle className="font-mono text-xs font-semibold">
               {title}
             </DialogTitle>
           </div>

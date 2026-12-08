@@ -59,10 +59,10 @@ export function PaperContractCard({
     <div className="relative rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-6 font-serif text-[#090a0c] dark:border-white/12 dark:bg-[#121416] dark:text-[#f0f2f5]">
       {/* Paper aesthetic top stripe & header */}
       <div className="border-b border-[#090a0c]/12 pb-4 text-center dark:border-white/10">
-        <span className="block font-mono text-[10px] font-medium uppercase tracking-widest text-[#686c72] dark:text-[#9a9fa5]">
+        <span className="block font-mono text-[10px] font-medium text-[#686c72] dark:text-[#9a9fa5]">
           {t("serviceAgreementEyebrow")}
         </span>
-        <h4 className="mt-1 font-sans text-base font-bold uppercase tracking-wide text-[#090a0c] dark:text-[#f0f2f5]">
+        <h4 className="mt-1 font-sans text-base font-bold text-[#090a0c] dark:text-[#f0f2f5]">
           {t("electronicAgreementTitle")}
         </h4>
         <div className="mt-1 flex items-center justify-center gap-2 font-mono text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
@@ -91,7 +91,7 @@ export function PaperContractCard({
         {/* 2 Parties */}
         <div className="grid grid-cols-2 gap-3 border-b border-[#090a0c]/10 pb-2 dark:border-white/10">
           <div>
-            <span className="block font-mono text-[10px] font-medium uppercase tracking-wider text-[#686c72] dark:text-[#9a9fa5]">
+            <span className="block font-mono text-[10px] font-medium text-[#686c72] dark:text-[#9a9fa5]">
               {t("partyAClient")}
             </span>
             <p className="mt-0.5 font-bold text-[#090a0c] dark:text-[#f0f2f5]">{clientName}</p>
@@ -99,7 +99,7 @@ export function PaperContractCard({
           </div>
 
           <div>
-            <span className="block font-mono text-[10px] font-medium uppercase tracking-wider text-[#686c72] dark:text-[#9a9fa5]">
+            <span className="block font-mono text-[10px] font-medium text-[#686c72] dark:text-[#9a9fa5]">
               {t("partyBFreelancer")}
             </span>
             <p className="mt-0.5 font-bold text-[#090a0c] dark:text-[#f0f2f5]">{freelancerName}</p>
@@ -110,7 +110,7 @@ export function PaperContractCard({
         {/* Financial info */}
         <div className="grid grid-cols-2 gap-3 border-b border-[#090a0c]/10 pb-2 dark:border-white/10">
           <div>
-            <span className="block font-mono text-[10px] font-medium uppercase tracking-wider text-[#686c72] dark:text-[#9a9fa5]">
+            <span className="block font-mono text-[10px] font-medium text-[#686c72] dark:text-[#9a9fa5]">
               {t("totalContractValue")}
             </span>
             <p className="font-mono text-sm font-bold text-[#090a0c] dark:text-[#f0f2f5]">
@@ -118,7 +118,7 @@ export function PaperContractCard({
             </p>
           </div>
           <div>
-            <span className="block font-mono text-[10px] font-medium uppercase tracking-wider text-[#686c72] dark:text-[#9a9fa5]">
+            <span className="block font-mono text-[10px] font-medium text-[#686c72] dark:text-[#9a9fa5]">
               {t("platformFeesShort")}
             </span>
             <p className="font-mono text-xs font-semibold text-[#4b5563] dark:text-[#c7ccd2]">
@@ -131,7 +131,7 @@ export function PaperContractCard({
 
         {/* Execution & Signature Stamps */}
         <div className="pt-2">
-          <span className="mb-2 block font-mono text-[10px] font-medium uppercase tracking-wider text-[#686c72] dark:text-[#9a9fa5]">
+          <span className="mb-2 block font-mono text-[10px] font-medium text-[#686c72] dark:text-[#9a9fa5]">
             {t("signaturesVerification")}
           </span>
           <div className="grid grid-cols-2 gap-2 text-center">
@@ -188,7 +188,7 @@ export function PaperContractCard({
             target="_blank"
             rel="noopener noreferrer"
             download
-            className="inline-flex h-8 flex-1 items-center justify-center rounded-none border border-[#090a0c]/15 bg-transparent px-3 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-[#090a0c] transition-colors hover:bg-[#f4f5f7] dark:border-white/15 dark:text-[#f0f2f5] dark:hover:bg-[#1a1d21]"
+            className="inline-flex h-8 flex-1 items-center justify-center rounded-none border border-[#090a0c]/15 bg-transparent px-3 font-mono text-[11px] font-medium text-[#090a0c] transition-colors hover:bg-[#f4f5f7] dark:border-white/15 dark:text-[#f0f2f5] dark:hover:bg-[#1a1d21]"
           >
             <Download className="mr-1.5 size-3.5" />
             {t("downloadPdfContract")}
@@ -198,7 +198,7 @@ export function PaperContractCard({
             size="sm"
             onClick={onViewFullTerms}
             variant="outline"
-            className="h-8 flex-1 cursor-pointer rounded-none border-[#090a0c]/15 bg-transparent font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-[#090a0c] hover:bg-[#f4f5f7] dark:border-white/15 dark:text-[#f0f2f5] dark:hover:bg-[#1a1d21]"
+            className="h-8 flex-1 cursor-pointer rounded-none border-[#090a0c]/15 bg-transparent font-mono text-[11px] font-medium text-[#090a0c] hover:bg-[#f4f5f7] dark:border-white/15 dark:text-[#f0f2f5] dark:hover:bg-[#1a1d21]"
           >
             <FileText className="mr-1.5 size-3.5" />
             {t("viewTermsConditions")}
@@ -210,7 +210,7 @@ export function PaperContractCard({
             size="sm"
             onClick={onViewFullTerms}
             variant="ghost"
-            className="h-8 cursor-pointer rounded-none px-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-[#686c72] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]"
+            className="h-8 cursor-pointer rounded-none px-2.5 font-mono text-[11px] font-medium text-[#686c72] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]"
           >
             {t("details")}
           </Button>

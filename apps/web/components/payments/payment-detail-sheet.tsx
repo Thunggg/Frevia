@@ -139,7 +139,7 @@ export function PaymentDetailSheet({
           <SheetHeader className="space-y-1 border-b border-[#090a0c]/12 p-0 pb-4 dark:border-white/10">
             <div className="flex items-center justify-between gap-2 pr-6">
               <div>
-                <SheetTitle className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
+                <SheetTitle className="font-mono text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                   {t("title")}
                 </SheetTitle>
                 <SheetDescription className="mt-0.5 font-mono text-xs text-[#686c72] dark:text-[#9a9fa5]">
@@ -172,14 +172,14 @@ export function PaymentDetailSheet({
           {/* Essential Information List (Read-only, no page links) */}
           <div className="divide-y divide-[#090a0c]/10 text-xs dark:divide-white/10">
             <div className="flex items-center justify-between gap-4 py-3">
-              <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.05em] text-[#686c72] dark:text-[#9a9fa5]">{t("date")}</span>
+              <span className="shrink-0 font-mono text-[11px] text-[#686c72] dark:text-[#9a9fa5]">{t("date")}</span>
               <span className="text-right font-mono tabular-nums text-[#090a0c] dark:text-[#f0f2f5]">
                 {formatDateTime(transaction.createdAt, locale)}
               </span>
             </div>
 
             <div className="flex items-center justify-between gap-4 py-3">
-              <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.05em] text-[#686c72] dark:text-[#9a9fa5]">{t("type")}</span>
+              <span className="shrink-0 font-mono text-[11px] text-[#686c72] dark:text-[#9a9fa5]">{t("type")}</span>
               <span className="text-right font-medium text-[#090a0c] dark:text-[#f0f2f5]">
                 {getTransactionTypeLabel(transaction.type)}
               </span>
@@ -187,7 +187,7 @@ export function PaymentDetailSheet({
 
             {transaction.contractId && (
               <div className="flex items-start justify-between gap-4 py-3">
-                <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.05em] text-[#686c72] dark:text-[#9a9fa5]">
+                <span className="shrink-0 font-mono text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
                   {t("contract")}
                 </span>
                 <span className="text-right text-[#090a0c] dark:text-[#f0f2f5]">
@@ -201,7 +201,7 @@ export function PaymentDetailSheet({
 
             {transaction.milestoneId && (
               <div className="flex items-center justify-between gap-4 py-3">
-                <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.05em] text-[#686c72] dark:text-[#9a9fa5]">
+                <span className="shrink-0 font-mono text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
                   {t("milestone")}
                 </span>
                 <span className="text-right font-mono tabular-nums text-[#090a0c] dark:text-[#f0f2f5]">
@@ -212,7 +212,7 @@ export function PaymentDetailSheet({
 
             {transaction.disputeId && (
               <div className="flex items-center justify-between gap-4 py-3">
-                <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.05em] text-[#686c72] dark:text-[#9a9fa5]">
+                <span className="shrink-0 font-mono text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
                   {t("dispute")}
                 </span>
                 <span className="text-right font-mono tabular-nums text-[#090a0c] dark:text-[#f0f2f5]">
@@ -226,7 +226,7 @@ export function PaymentDetailSheet({
                 key={item.key}
                 className="flex items-start justify-between gap-4 py-3"
               >
-                <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.05em] text-[#686c72] dark:text-[#9a9fa5]">
+                <span className="shrink-0 font-mono text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
                   {item.label}
                 </span>
                 <span className="text-right font-mono tabular-nums text-[#090a0c] dark:text-[#f0f2f5]">
@@ -237,7 +237,7 @@ export function PaymentDetailSheet({
 
             {stripeRef && (
               <div className="flex items-center justify-between gap-3 py-3">
-                <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.05em] text-[#686c72] dark:text-[#9a9fa5]">
+                <span className="shrink-0 font-mono text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
                   {t("referenceId")}
                 </span>
                 <div className="flex min-w-0 items-center gap-1.5">
@@ -264,7 +264,7 @@ export function PaymentDetailSheet({
             variant="outline"
             size="sm"
             onClick={() => onOpenChange(false)}
-            className="h-9 cursor-pointer rounded-none border-[#090a0c]/15 px-4 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
+            className="h-9 cursor-pointer rounded-none border-[#090a0c]/15 px-4 font-mono text-[11px] dark:border-white/12"
           >
             {t("close")}
           </Button>

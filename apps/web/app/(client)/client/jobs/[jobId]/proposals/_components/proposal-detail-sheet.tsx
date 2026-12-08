@@ -45,7 +45,7 @@ import {
   proposalApiRequest,
 } from "@/apiRequests/proposal";
 import { useCreateConversation } from "@/hooks/use-conversation";
-import { ApiFail } from "@/lib/http";
+import { getApiErrorMessage } from "@/lib/http";
 import { useActionPermission } from "@/hooks/use-action-permission";
 import type {
   ClientProposalDetailType,
@@ -228,10 +228,7 @@ export function ProposalDetailSheet({
       setConfirmReject(false);
     } catch (error) {
       toastError({
-        message:
-          error instanceof ApiFail
-            ? error.response.error.message
-            : t("rejectFailed"),
+        message: getApiErrorMessage(error, t("rejectFailed")),
       });
     } finally {
       setIsRejecting(false);
@@ -260,10 +257,7 @@ export function ProposalDetailSheet({
       }
     } catch (error) {
       toastError({
-        message:
-          error instanceof ApiFail
-            ? error.response.error.message
-            : t("acceptFailed"),
+        message: getApiErrorMessage(error, t("acceptFailed")),
       });
     } finally {
       setIsAccepting(false);
@@ -341,7 +335,7 @@ export function ProposalDetailSheet({
                   <Button
                     variant="outline"
                     size="sm"
-                    className="h-8 cursor-pointer gap-1.5 rounded-none border-[#090a0c]/15 bg-transparent px-3 font-mono text-[11px] uppercase tracking-[0.05em] hover:bg-[#f4f5f7] dark:border-white/15 dark:hover:bg-[#1a1d21]"
+                    className="h-8 cursor-pointer gap-1.5 rounded-none border-[#090a0c]/15 bg-transparent px-3 font-mono text-[11px] hover:bg-[#f4f5f7] dark:border-white/15 dark:hover:bg-[#1a1d21]"
                     disabled={isStartingChat}
                     onClick={() => void handleMessageFreelancer()}
                   >
@@ -359,7 +353,7 @@ export function ProposalDetailSheet({
                 <Button
                   variant="outline"
                   size="sm"
-                  className="h-8 cursor-pointer gap-1 rounded-none border-[#090a0c]/15 bg-transparent px-3 font-mono text-[11px] uppercase tracking-[0.05em] hover:bg-[#f4f5f7] dark:border-white/15 dark:hover:bg-[#1a1d21]"
+                  className="h-8 cursor-pointer gap-1 rounded-none border-[#090a0c]/15 bg-transparent px-3 font-mono text-[11px] hover:bg-[#f4f5f7] dark:border-white/15 dark:hover:bg-[#1a1d21]"
                   onClick={() => setProfileSheetOpen(true)}
                 >
                   <UserRound className="size-3.5 text-[#686c72] dark:text-[#9a9fa5]" />
@@ -371,7 +365,7 @@ export function ProposalDetailSheet({
             {/* Key Proposal Metrics - Minimal & Uncluttered (No nested boxes) */}
             <div className="grid grid-cols-2 gap-4 border-b border-[#090a0c]/12 pb-5 dark:border-white/10 sm:grid-cols-3">
               <div>
-                <p className="flex items-center gap-1 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+                <p className="flex items-center gap-1 font-mono text-[11px] font-medium text-[#686c72] dark:text-[#9a9fa5]">
                   <DollarSign className="size-3.5" />
                   {t("proposedBid")}
                 </p>
@@ -381,7 +375,7 @@ export function ProposalDetailSheet({
               </div>
 
               <div>
-                <p className="flex items-center gap-1 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+                <p className="flex items-center gap-1 font-mono text-[11px] font-medium text-[#686c72] dark:text-[#9a9fa5]">
                   <Clock className="size-3.5" />
                   {t("deliveryTime")}
                 </p>
@@ -392,7 +386,7 @@ export function ProposalDetailSheet({
 
               {jobTitle && (
                 <div className="col-span-2 sm:col-span-1">
-                  <p className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+                  <p className="font-mono text-[11px] font-medium text-[#686c72] dark:text-[#9a9fa5]">
                     {t("appliedFor")}
                   </p>
                   <p className="mt-1 truncate text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]" title={jobTitle}>
@@ -404,7 +398,7 @@ export function ProposalDetailSheet({
 
             {/* Cover Letter - Clean Text Typography (No heavy box or background) */}
             <div className="space-y-2">
-              <h4 className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+              <h4 className="font-mono text-[11px] font-bold text-[#686c72] dark:text-[#9a9fa5]">
                 {t("coverLetterHeading")}
               </h4>
               <div className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-[#4b5563] dark:text-[#c7ccd2]">
@@ -420,7 +414,7 @@ export function ProposalDetailSheet({
                     <Button
                       variant="outline"
                       size="sm"
-                      className="h-9 cursor-pointer rounded-none border-red-500/30 bg-transparent px-4 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-red-600 hover:bg-red-50 dark:border-red-900/50 dark:text-red-400 dark:hover:bg-red-950/30"
+                      className="h-9 cursor-pointer rounded-none border-red-500/30 bg-transparent px-4 font-mono text-[11px] font-semibold text-red-600 hover:bg-red-50 dark:border-red-900/50 dark:text-red-400 dark:hover:bg-red-950/30"
                       onClick={() => setConfirmReject(true)}
                       disabled={isAccepting || isRejecting}
                     >
@@ -439,7 +433,7 @@ export function ProposalDetailSheet({
                     {canAccept ? (
                       <Button
                         size="sm"
-                        className="h-9 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                        className="h-9 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-5 font-mono text-[11px] font-semibold text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                         onClick={() => void handleAccept()}
                         disabled={
                           isAccepting ||
@@ -469,7 +463,7 @@ export function ProposalDetailSheet({
                   <Button
                     asChild
                     size="sm"
-                    className="h-9 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                    className="h-9 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-5 font-mono text-[11px] font-semibold text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                   >
                     <Link href="/client/contracts">
                       <FileText className="mr-1.5 size-3.5" />
@@ -512,7 +506,7 @@ export function ProposalDetailSheet({
                   ) : (
                     <X className="size-3.5" />
                   )}
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.05em]">
+                  <span className="font-mono text-[11px] font-semibold">
                     {t("rejectTitle")}
                   </span>
                 </div>
@@ -521,7 +515,7 @@ export function ProposalDetailSheet({
 
               <AlertDialogCancel
                 disabled={isRejecting}
-                className="m-0 flex h-auto w-full cursor-pointer items-center justify-center rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-[#090a0c] transition-colors outline-none hover:bg-[#e8eaee] dark:border-white/15 dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:hover:bg-[#23272c]"
+                className="m-0 flex h-auto w-full cursor-pointer items-center justify-center rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-4 py-2 font-mono text-[11px] font-medium text-[#090a0c] transition-colors outline-none hover:bg-[#e8eaee] dark:border-white/15 dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:hover:bg-[#23272c]"
               >
                 {tCommon("cancel")}
               </AlertDialogCancel>

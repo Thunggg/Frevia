@@ -28,6 +28,7 @@ import { Textarea } from "@repo/ui/components/shadcn/textarea";
 import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
 import { disputeApiRequest } from "@/apiRequests/dispute";
 import { useMe } from "@/hooks/use-auth";
+import { validateUploadFile } from "@/lib/file-upload-validation";
 import type { DisputeDetailType, DisputeFileType } from "@shared/types";
 import {
   DisputeStatusBadge,
@@ -168,7 +169,21 @@ export function ResolutionDetailSheet({
     if (!files.length) return;
     if (declineUploadedFiles.length + files.length > 5) {
       toastError({ message: t("maxEvidenceToast") });
+      if (declineFileInputRef.current) declineFileInputRef.current.value = "";
       return;
+    }
+    for (const file of files) {
+      const validationError = validateUploadFile(file);
+      if (validationError === "size") {
+        toastError({ message: t("fileTooLarge") });
+        if (declineFileInputRef.current) declineFileInputRef.current.value = "";
+        return;
+      }
+      if (validationError === "type") {
+        toastError({ message: t("invalidFileType") });
+        if (declineFileInputRef.current) declineFileInputRef.current.value = "";
+        return;
+      }
     }
     setIsUploadingDeclineFile(true);
     try {
@@ -303,7 +318,7 @@ export function ResolutionDetailSheet({
         {isLoading || !dispute ? (
           <div className="flex flex-col items-center justify-center gap-2 py-20 text-xs text-[#686c72] dark:text-[#9a9fa5]">
             <Loader2 className="size-5 animate-spin text-[#0069d3] dark:text-[#388efa]" />
-            <span className="font-mono uppercase tracking-[0.06em]">{t("loading")}</span>
+            <span className="font-mono">{t("loading")}</span>
           </div>
         ) : (
           <div className="space-y-5">
@@ -327,7 +342,7 @@ export function ResolutionDetailSheet({
               </div>
 
               {isWaitingResponse && !dispute.declinedAt && (
-                <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-amber-700 dark:text-amber-300">
+                <div className="inline-flex items-center gap-1.5 font-mono text-[11px] text-amber-700 dark:text-amber-300">
                   <Clock className="size-3.5" />
                   <span>{countdown.label}</span>
                 </div>
@@ -335,7 +350,7 @@ export function ResolutionDetailSheet({
             </SheetHeader>
 
             {/* 4-Step Progress Bar */}
-            <div className="grid grid-cols-4 gap-1.5 font-mono text-[10px] uppercase tracking-[0.06em]">
+            <div className="grid grid-cols-4 gap-1.5 font-mono text-[10px]">
               {[
                 { idx: 1, label: t("stepRequest") },
                 { idx: 2, label: t("stepResponse") },
@@ -479,7 +494,7 @@ export function ResolutionDetailSheet({
                                     t("evidenceFallback", { id: ev.id })}
                                 </span>
                               </a>
-                              <span className="shrink-0 rounded-none border border-[#090a0c]/12 bg-[#ffffff] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:border-white/10 dark:bg-[#121416] dark:text-[#9a9fa5]">
+                              <span className="shrink-0 rounded-none border border-[#090a0c]/12 bg-[#ffffff] px-1.5 py-0.5 font-mono text-[10px] text-[#686c72] dark:border-white/10 dark:bg-[#121416] dark:text-[#9a9fa5]">
                                 {submitterLabel}
                               </span>
                             </div>
@@ -493,7 +508,7 @@ export function ResolutionDetailSheet({
               {dispute.declineReason && (
                 <div className="border-l-2 border-rose-500/80 pl-3 py-1 space-y-1 text-xs">
                   <div className="flex items-center justify-between text-[11px] text-rose-600 dark:text-rose-400">
-                    <span className="font-mono uppercase tracking-[0.06em] font-medium flex items-center gap-1.5">
+                    <span className="font-mono font-medium flex items-center gap-1.5">
                       <span className="size-1.5 rounded-none bg-rose-500" />
                       {t("proposalDeclined")}
                     </span>
@@ -513,7 +528,7 @@ export function ResolutionDetailSheet({
                 dispute.status === "FINALIZED") &&
                 dispute.decisionReason && (
                   <div className="border-l-2 border-emerald-500/80 pl-3 py-1 space-y-1.5 text-xs">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.06em] font-medium text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+                    <span className="font-mono text-[11px] font-medium text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
                       <span className="size-1.5 rounded-none bg-emerald-500" />
                       {dispute.status === "FINALIZED"
                         ? t("finalOutcome")
@@ -552,7 +567,7 @@ export function ResolutionDetailSheet({
                       size="sm"
                       disabled={isBusy}
                       onClick={() => void handleAccept()}
-                      className="h-9 flex-1 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                      className="h-9 flex-1 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                     >
                       {isBusy ? (
                         <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -567,7 +582,7 @@ export function ResolutionDetailSheet({
                       size="sm"
                       disabled={isBusy}
                       onClick={() => setShowDeclineForm(true)}
-                      className="h-9 flex-1 cursor-pointer rounded-none border-[#090a0c]/15 bg-transparent font-mono text-[11px] uppercase tracking-[0.06em] hover:bg-[#f4f5f7] dark:border-white/15 dark:hover:bg-[#1a1d21]"
+                      className="h-9 flex-1 cursor-pointer rounded-none border-[#090a0c]/15 bg-transparent font-mono text-[11px] hover:bg-[#f4f5f7] dark:border-white/15 dark:hover:bg-[#1a1d21]"
                     >
                       <X className="mr-1.5 size-3.5" />
                       {t("decline")}
@@ -657,7 +672,7 @@ export function ResolutionDetailSheet({
                         size="sm"
                         disabled={isBusy}
                         onClick={() => setShowDeclineForm(false)}
-                        className="h-8 cursor-pointer rounded-none font-mono text-[11px] uppercase tracking-[0.06em]"
+                        className="h-8 cursor-pointer rounded-none font-mono text-[11px]"
                       >
                         {t("cancel")}
                       </Button>
@@ -666,7 +681,7 @@ export function ResolutionDetailSheet({
                         size="sm"
                         disabled={isBusy}
                         onClick={() => void handleDecline()}
-                        className="h-8 cursor-pointer rounded-none bg-rose-600 font-mono text-[11px] uppercase tracking-[0.06em] text-white hover:bg-rose-700"
+                        className="h-8 cursor-pointer rounded-none bg-rose-600 font-mono text-[11px] text-white hover:bg-rose-700"
                       >
                         {isBusy && (
                           <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -688,7 +703,7 @@ export function ResolutionDetailSheet({
                     size="sm"
                     disabled={isBusy}
                     onClick={() => void handleEscalate()}
-                    className="h-9 flex-1 cursor-pointer rounded-none border border-[#0069d3] bg-[#0069d3] font-mono text-[11px] uppercase tracking-[0.06em] text-white hover:bg-[#0055b3] dark:border-[#388efa] dark:bg-[#388efa] dark:text-[#090a0c]"
+                    className="h-9 flex-1 cursor-pointer rounded-none border border-[#0069d3] bg-[#0069d3] font-mono text-[11px] text-white hover:bg-[#0055b3] dark:border-[#388efa] dark:bg-[#388efa] dark:text-[#090a0c]"
                   >
                     {isBusy ? (
                       <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -706,7 +721,7 @@ export function ResolutionDetailSheet({
                     size="sm"
                     disabled={isBusy}
                     onClick={() => void handleWithdraw()}
-                    className="h-9 cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
+                    className="h-9 cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/15"
                   >
                     <Undo2 className="mr-1.5 size-3.5" />
                     {t("withdrawRequest")}
@@ -723,7 +738,7 @@ export function ResolutionDetailSheet({
             variant="outline"
             size="sm"
             onClick={() => onOpenChange(false)}
-            className="h-8 cursor-pointer rounded-none border-[#090a0c]/15 px-4 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
+            className="h-8 cursor-pointer rounded-none border-[#090a0c]/15 px-4 font-mono text-[11px] dark:border-white/15"
           >
             {t("close")}
           </Button>

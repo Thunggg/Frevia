@@ -293,14 +293,14 @@ export function SearchFiltersSidebar({
     <aside className="w-full shrink-0 space-y-5 border border-[#090a0c]/12 bg-[#ffffff] p-5 font-sans text-sm dark:border-white/10 dark:bg-[#121416] lg:w-72">
       {/* Header with Clear Action */}
       <div className="flex items-center justify-between border-b border-[#090a0c]/12 pb-3 dark:border-white/10">
-        <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
+        <h2 className="font-mono text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
           {t("sidebar.title")}
         </h2>
         {hasActiveFilters && (
           <button
             type="button"
             onClick={handleClearAllFilters}
-            className="inline-flex cursor-pointer items-center gap-1 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#0069d3] hover:underline dark:text-[#388efa]"
+            className="inline-flex cursor-pointer items-center gap-1 font-mono text-[11px] font-medium text-[#0069d3] hover:underline dark:text-[#388efa]"
           >
             <RotateCcw className="size-3" />
             <span>{t("sidebar.clearFilters")}</span>
@@ -313,7 +313,7 @@ export function SearchFiltersSidebar({
         <button
           type="button"
           onClick={() => toggleSection("category")}
-          className="flex w-full cursor-pointer items-center justify-between text-xs font-semibold uppercase tracking-[0.06em] text-[#090a0c] transition-colors hover:text-[#0069d3] dark:text-[#f0f2f5] dark:hover:text-[#388efa]"
+          className="flex w-full cursor-pointer items-center justify-between text-xs font-semibold text-[#090a0c] transition-colors hover:text-[#0069d3] dark:text-[#f0f2f5] dark:hover:text-[#388efa]"
         >
           <span>{t("sidebar.category")}</span>
           {openSections.category ? (
@@ -451,7 +451,7 @@ export function SearchFiltersSidebar({
         <button
           type="button"
           onClick={() => toggleSection("budget")}
-          className="flex w-full cursor-pointer items-center justify-between text-xs font-semibold uppercase tracking-[0.06em] text-[#090a0c] transition-colors hover:text-[#0069d3] dark:text-[#f0f2f5] dark:hover:text-[#388efa]"
+          className="flex w-full cursor-pointer items-center justify-between text-xs font-semibold text-[#090a0c] transition-colors hover:text-[#0069d3] dark:text-[#f0f2f5] dark:hover:text-[#388efa]"
         >
           <span>{t("sidebar.budget")}</span>
           {openSections.budget ? (
@@ -495,7 +495,7 @@ export function SearchFiltersSidebar({
 
             {/* Custom Range Inputs */}
             <div className="border-t border-[#090a0c]/10 pt-2.5 dark:border-white/10">
-              <span className="mb-1.5 block font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+              <span className="mb-1.5 block font-mono text-[10px] font-medium text-[#686c72] dark:text-[#9a9fa5]">
                 {t("sidebar.customBudget")}
               </span>
               <div className="flex items-center gap-2">
@@ -561,7 +561,7 @@ export function SearchFiltersSidebar({
         <button
           type="button"
           onClick={() => toggleSection("hiringType")}
-          className="flex w-full cursor-pointer items-center justify-between text-xs font-semibold uppercase tracking-[0.06em] text-[#090a0c] transition-colors hover:text-[#0069d3] dark:text-[#f0f2f5] dark:hover:text-[#388efa]"
+          className="flex w-full cursor-pointer items-center justify-between text-xs font-semibold text-[#090a0c] transition-colors hover:text-[#0069d3] dark:text-[#f0f2f5] dark:hover:text-[#388efa]"
         >
           <span>{t("sidebar.hiringType")}</span>
           {openSections.hiringType ? (
@@ -601,7 +601,7 @@ export function SearchFiltersSidebar({
         <button
           type="button"
           onClick={() => toggleSection("time")}
-          className="flex w-full cursor-pointer items-center justify-between text-xs font-semibold uppercase tracking-[0.06em] text-[#090a0c] transition-colors hover:text-[#0069d3] dark:text-[#f0f2f5] dark:hover:text-[#388efa]"
+          className="flex w-full cursor-pointer items-center justify-between text-xs font-semibold text-[#090a0c] transition-colors hover:text-[#0069d3] dark:text-[#f0f2f5] dark:hover:text-[#388efa]"
         >
           <span>{t("sidebar.datePosted")}</span>
           {openSections.time ? (
@@ -641,7 +641,7 @@ export function SearchFiltersSidebar({
         <button
           type="button"
           onClick={() => toggleSection("skill")}
-          className="flex w-full cursor-pointer items-center justify-between text-xs font-semibold uppercase tracking-[0.06em] text-[#090a0c] transition-colors hover:text-[#0069d3] dark:text-[#f0f2f5] dark:hover:text-[#388efa]"
+          className="flex w-full cursor-pointer items-center justify-between text-xs font-semibold text-[#090a0c] transition-colors hover:text-[#0069d3] dark:text-[#f0f2f5] dark:hover:text-[#388efa]"
         >
           <span>{t("sidebar.skills")}</span>
           {openSections.skill ? (
@@ -771,7 +771,7 @@ export function SearchFiltersSidebar({
                     onClick={() => {
                       applyUpdates({ skill: null });
                     }}
-                    className="cursor-pointer px-1 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] hover:text-[#e7000b] dark:text-[#9a9fa5]"
+                    className="cursor-pointer px-1 py-0.5 font-mono text-[10px] text-[#686c72] hover:text-[#e7000b] dark:text-[#9a9fa5]"
                   >
                     {t("clearSearch")}
                   </button>

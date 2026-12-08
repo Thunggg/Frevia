@@ -356,7 +356,7 @@ export function BookmarksContent({
         <DashboardPageHeader
           breadcrumb={
             !embedded ? (
-              <nav className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
+              <nav className="flex items-center gap-2 font-mono text-[11px] text-[var(--lp-fg-muted)]">
                 <Link
                   href="/"
                   className="transition-colors hover:text-[var(--lp-accent)]"
@@ -373,7 +373,7 @@ export function BookmarksContent({
           title={t("title")}
           description={t("subtitle")}
           actions={
-            <span className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] tabular-nums text-[var(--lp-fg-muted)]">
+            <span className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-3 py-1.5 font-mono text-[11px] font-medium tabular-nums text-[var(--lp-fg-muted)]">
               {t("count", { count: totalCount })}
             </span>
           }
@@ -413,7 +413,7 @@ export function BookmarksContent({
                       key={item.key}
                       type="button"
                       onClick={() => handleStatusFilterChange(item.value)}
-                      className={`cursor-pointer rounded-none px-3 py-1 font-mono text-[11px] uppercase tracking-[0.06em] transition-colors ${
+                      className={`cursor-pointer rounded-none px-3 py-1 font-mono text-[11px] transition-colors ${
                         statusFilter === item.value
                           ? "bg-[var(--lp-inv-bg)] font-semibold text-[var(--lp-inv-fg)]"
                           : "text-[var(--lp-fg-muted)] hover:bg-[var(--lp-bg)] hover:text-[var(--lp-fg)]"
@@ -434,7 +434,7 @@ export function BookmarksContent({
                 <button
                   type="button"
                   onClick={handleSortOrderToggle}
-                  className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] px-3.5 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg)] transition-colors hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
+                  className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] px-3.5 font-mono text-[11px] text-[var(--lp-fg)] transition-colors hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
                   title={sortOrder === "desc" ? t("sortNewest") : t("sortOldest")}
                 >
                   <ArrowUpDown className="size-3.5 text-[var(--lp-fg-muted)]" />
@@ -445,7 +445,7 @@ export function BookmarksContent({
 
                 {/* Per Page (Limit) Selector */}
                 <div className="hidden items-center gap-1 pl-1 font-mono text-[11px] text-[var(--lp-fg-muted)] sm:flex">
-                  <span className="uppercase">{t("perPage")}:</span>
+                  <span>{t("perPage")}:</span>
                   {PAGE_SIZE_OPTIONS.map((size) => (
                     <button
                       key={size}
@@ -469,7 +469,7 @@ export function BookmarksContent({
         <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-8 lg:px-10">
           {/* Loading Transition Indicator */}
           {isPending ? (
-            <div className="mb-4 flex animate-pulse items-center justify-center gap-2 py-4 font-mono text-xs uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
+            <div className="mb-4 flex animate-pulse items-center justify-center gap-2 py-4 font-mono text-xs text-[var(--lp-fg-muted)]">
               <Loader2 className="size-4 animate-spin text-[var(--lp-accent)]" />
               <span>{tCommon("loading")}</span>
             </div>
@@ -519,7 +519,7 @@ export function BookmarksContent({
                             />
                             {t(availability.key)}
                           </span>
-                          <span className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-sub)]">
+                          <span className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-2.5 py-1 font-mono text-[11px] text-[var(--lp-fg-sub)]">
                             {(JOB_STATUS_KEYS as readonly string[]).includes(
                               job.status,
                             )
@@ -592,7 +592,7 @@ export function BookmarksContent({
                           job.skills.map((skill) => (
                             <span
                               key={skill.skillId}
-                              className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--lp-fg-sub)]"
+                              className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-2.5 py-1 font-mono text-[11px] text-[var(--lp-fg-sub)]"
                             >
                               {skill.skill.name}
                             </span>
@@ -618,7 +618,7 @@ export function BookmarksContent({
                         {isAvailableToApply ? (
                           <Link
                             href={`${jobBaseUrl}/${job.slug}`}
-                            className="inline-flex h-9 items-center gap-1.5 rounded-none border border-[var(--lp-accent)] bg-[var(--lp-accent)] px-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-white transition-colors hover:bg-[var(--lp-hero-cta-hover)]"
+                            className="inline-flex h-9 items-center gap-1.5 rounded-none border border-[var(--lp-accent)] bg-[var(--lp-accent)] px-4 font-mono text-[11px] font-medium text-white transition-colors hover:bg-[var(--lp-hero-cta-hover)]"
                           >
                             <BriefcaseBusiness className="size-3.5" />
                             <span>{t("viewJob")}</span>
@@ -631,7 +631,7 @@ export function BookmarksContent({
                             </span>
                             <Link
                               href={`${jobBaseUrl}/${job.slug}`}
-                              className="inline-flex h-9 items-center gap-1.5 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-bg)] px-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg)] transition-colors hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
+                              className="inline-flex h-9 items-center gap-1.5 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-bg)] px-3.5 font-mono text-[11px] font-medium text-[var(--lp-fg)] transition-colors hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
                             >
                               <span>{t("viewJob")}</span>
                               <ArrowRight className="size-3" />
@@ -664,7 +664,7 @@ export function BookmarksContent({
               <Button
                 onClick={handleResetAllFilters}
                 variant="outline"
-                className="mt-6 h-9 cursor-pointer rounded-none border-[var(--lp-ring)] bg-[var(--lp-bg)] px-4 font-mono text-[11px] uppercase tracking-[0.06em] shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
+                className="mt-6 h-9 cursor-pointer rounded-none border-[var(--lp-ring)] bg-[var(--lp-bg)] px-4 font-mono text-[11px] shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
               >
                 {t("clearFilters")}
               </Button>
@@ -722,7 +722,7 @@ export function BookmarksContent({
                 <div className="mb-2 flex flex-wrap items-center gap-2">
                   <Badge
                     variant="outline"
-                    className={`rounded-none px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-[0.06em] ${
+                    className={`rounded-none px-2.5 py-0.5 font-mono text-[11px] ${
                       quickViewJob.status === "OPEN"
                         ? "border-[#0069d3]/40 bg-[#0069d3]/10 text-[#0069d3] dark:border-[#388efa]/40 dark:bg-[#388efa]/15 dark:text-[#388efa]"
                         : "border-[#090a0c]/15 bg-[#f4f5f7] text-[#686c72] dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#9a9fa5]"
@@ -748,7 +748,7 @@ export function BookmarksContent({
                 {/* Highlights grid */}
                 <div className="grid grid-cols-2 gap-3 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] p-4 dark:border-white/10 dark:bg-[#1a1d21]">
                   <div>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+                    <span className="font-mono text-[10px] text-[#686c72] dark:text-[#9a9fa5]">
                       {tCommon("budget", { defaultValue: "Budget" })}
                     </span>
                     <p className="mt-0.5 font-mono font-semibold tabular-nums">
@@ -756,7 +756,7 @@ export function BookmarksContent({
                     </p>
                   </div>
                   <div>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+                    <span className="font-mono text-[10px] text-[#686c72] dark:text-[#9a9fa5]">
                       {tCommon("deadline", { defaultValue: "Deadline" })}
                     </span>
                     <p className="mt-0.5 font-semibold">
@@ -764,7 +764,7 @@ export function BookmarksContent({
                     </p>
                   </div>
                   <div>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+                    <span className="font-mono text-[10px] text-[#686c72] dark:text-[#9a9fa5]">
                       {tCommon("expires", { defaultValue: "Expires" })}
                     </span>
                     <p className="mt-0.5 font-semibold">
@@ -772,7 +772,7 @@ export function BookmarksContent({
                     </p>
                   </div>
                   <div>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+                    <span className="font-mono text-[10px] text-[#686c72] dark:text-[#9a9fa5]">
                       {t("client")}
                     </span>
                     <p className="mt-0.5 font-mono font-semibold">
@@ -783,7 +783,7 @@ export function BookmarksContent({
 
                 {/* Description snippet */}
                 <div>
-                  <h4 className="mb-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#686c72] dark:text-[#9a9fa5]">
+                  <h4 className="mb-1.5 font-mono text-[10.5px] font-semibold text-[#686c72] dark:text-[#9a9fa5]">
                     {t("description")}
                   </h4>
                   <div className="max-h-56 overflow-y-auto rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-3.5 text-xs leading-relaxed whitespace-pre-wrap text-[#4b5563] dark:border-white/10 dark:bg-[#090a0c] dark:text-[#e4e4e7]">
@@ -793,7 +793,7 @@ export function BookmarksContent({
 
                 {/* Skills */}
                 <div>
-                  <h4 className="mb-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#686c72] dark:text-[#9a9fa5]">
+                  <h4 className="mb-1.5 font-mono text-[10.5px] font-semibold text-[#686c72] dark:text-[#9a9fa5]">
                     {t("skillsRequired")}
                   </h4>
                   <div className="flex flex-wrap gap-1.5">
@@ -801,7 +801,7 @@ export function BookmarksContent({
                       quickViewJob.skills.map((skill) => (
                         <span
                           key={skill.skillId}
-                          className="rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.04em] text-[#090a0c] dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#f0f2f5]"
+                          className="rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-2.5 py-1 font-mono text-[11px] text-[#090a0c] dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#f0f2f5]"
                         >
                           {skill.skill.name}
                         </span>

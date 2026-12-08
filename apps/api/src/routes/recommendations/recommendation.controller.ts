@@ -111,10 +111,7 @@ export class RecommendationController {
   }
 
   @Get('progress/:jobId/stream')
-  streamMatchingProgress(
-    @Param('jobId') jobId: string,
-    @Res() res: Response,
-  ) {
+  streamMatchingProgress(@Param('jobId') jobId: string, @Res() res: Response) {
     return this.recommendationService.proxyJobProgressStream(jobId, res);
   }
 

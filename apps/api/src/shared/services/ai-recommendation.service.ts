@@ -335,15 +335,24 @@ export class AiRecommendationService {
   }
 
   async getJobStatus(jobId: string): Promise<AiJobStatus> {
-    return (await this.request('GET', `/internal/jobs/${encodeURIComponent(jobId)}`)) as AiJobStatus;
+    return (await this.request(
+      'GET',
+      `/internal/jobs/${encodeURIComponent(jobId)}`,
+    )) as AiJobStatus;
   }
 
   async cancelJob(jobId: string): Promise<AiJobStatus> {
-    return (await this.request('DELETE', `/internal/jobs/${encodeURIComponent(jobId)}`)) as AiJobStatus;
+    return (await this.request(
+      'DELETE',
+      `/internal/jobs/${encodeURIComponent(jobId)}`,
+    )) as AiJobStatus;
   }
 
   async retryJob(jobId: string): Promise<AiJobStatus> {
-    return (await this.post(`/internal/jobs/${encodeURIComponent(jobId)}/retry`, {})) as AiJobStatus;
+    return (await this.post(
+      `/internal/jobs/${encodeURIComponent(jobId)}/retry`,
+      {},
+    )) as AiJobStatus;
   }
 
   async dismissRecommendation(input: {
@@ -402,7 +411,10 @@ export class AiRecommendationService {
   ): Promise<{ logs: Array<Record<string, unknown>> }> {
     const qs = new URLSearchParams({ limit: String(limit) });
     if (featureKey) qs.set('feature_key', featureKey);
-    return (await this.request('GET', `/internal/admin/error-logs?${qs.toString()}`)) as {
+    return (await this.request(
+      'GET',
+      `/internal/admin/error-logs?${qs.toString()}`,
+    )) as {
       logs: Array<Record<string, unknown>>;
     };
   }
@@ -413,10 +425,10 @@ export class AiRecommendationService {
   ): Promise<Record<string, unknown>> {
     const qs = new URLSearchParams({ limit: String(limit) });
     if (status) qs.set('status', status);
-    return (await this.request('GET', `/internal/admin/queue?${qs.toString()}`)) as Record<
-      string,
-      unknown
-    >;
+    return (await this.request(
+      'GET',
+      `/internal/admin/queue?${qs.toString()}`,
+    )) as Record<string, unknown>;
   }
 
   async controlQueue(
@@ -431,11 +443,21 @@ export class AiRecommendationService {
   async bulkReindex(
     documents: AiIndexDocument[],
     version = 1,
-  ): Promise<{ enqueued: number; deduplicated: number; total: number; job_ids: string[] }> {
+  ): Promise<{
+    enqueued: number;
+    deduplicated: number;
+    total: number;
+    job_ids: string[];
+  }> {
     return (await this.post('/internal/admin/reindex', {
       documents,
       version,
-    })) as { enqueued: number; deduplicated: number; total: number; job_ids: string[] };
+    })) as {
+      enqueued: number;
+      deduplicated: number;
+      total: number;
+      job_ids: string[];
+    };
   }
 
   async debugScore(input: {

@@ -669,7 +669,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                     key={tab.id}
                     type="button"
                     onClick={() => handleTabChange(tab.id)}
-                    className={`flex flex-1 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-none px-3 py-2 font-mono text-[11px] uppercase tracking-[0.06em] transition-all duration-150 ${
+                    className={`flex flex-1 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-none px-3 py-2 font-mono text-[11px] transition-all duration-150 ${
                       isActive
                         ? "bg-[var(--lp-surface-alt)] font-semibold text-[var(--lp-accent)]"
                         : "font-medium text-[var(--lp-fg-muted)] hover:bg-[var(--lp-surface-alt)]/60 hover:text-[var(--lp-fg)]"
@@ -762,7 +762,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                         <Button
                           variant="outline"
                           onClick={() => void load()}
-                          className="cursor-pointer rounded-none border-[var(--lp-ring)] font-mono text-[11px] uppercase tracking-[0.06em]"
+                          className="cursor-pointer rounded-none border-[var(--lp-ring)] font-mono text-[11px]"
                         >
                           {t("retryCompany")}
                         </Button>
@@ -789,7 +789,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                         <div className="space-y-2">
                           <Label
                             htmlFor="company-name"
-                            className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em]"
+                            className="font-mono text-[11px] font-semibold"
                           >
                             {t("companyName")}{" "}
                             <span className="text-destructive">*</span>
@@ -811,7 +811,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                         <div className="space-y-2">
                           <Label
                             htmlFor="company-desc"
-                            className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em]"
+                            className="font-mono text-[11px] font-semibold"
                           >
                             {t("companyDescription")}
                           </Label>
@@ -833,7 +833,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                         <div className="space-y-2">
                           <Label
                             htmlFor="company-website"
-                            className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em]"
+                            className="font-mono text-[11px] font-semibold"
                           >
                             {t("websiteUrl")}
                           </Label>
@@ -859,7 +859,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                                 !companyName.trim() ||
                                 !companyDirty
                               }
-                              className="cursor-pointer gap-2 rounded-none border border-[#090a0c] bg-[#090a0c] px-6 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white disabled:opacity-50 dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                              className="cursor-pointer gap-2 rounded-none border border-[#090a0c] bg-[#090a0c] px-6 py-2.5 font-mono text-[11px] font-semibold text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white disabled:opacity-50 dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                             >
                               {pending === "company" ? (
                                 <Loader2 className="size-4 animate-spin" />
@@ -876,7 +876,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                               type="button"
                               variant="ghost"
                               disabled={!companyDirty || pending === "company"}
-                              className="cursor-pointer rounded-none font-mono text-[11px] uppercase tracking-[0.06em]"
+                              className="cursor-pointer rounded-none font-mono text-[11px]"
                               onClick={() => {
                                 setCompanyName(savedCompany.companyName);
                                 setCompanyDescription(
@@ -935,8 +935,8 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                           <Badge
                             className={
                               identity?.status === VerificationStatus.APPROVED
-                                ? "rounded-none border-transparent bg-emerald-600 font-mono text-[10px] uppercase tracking-[0.06em] text-white hover:bg-emerald-600"
-                                : "rounded-none font-mono text-[10px] uppercase tracking-[0.06em]"
+                                ? "rounded-none border-transparent bg-emerald-600 font-mono text-[10px] text-white hover:bg-emerald-600"
+                                : "rounded-none font-mono text-[10px]"
                             }
                             variant={
                               identity?.status === VerificationStatus.APPROVED
@@ -1004,7 +1004,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                           <div className="flex size-8 items-center justify-center rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] text-[var(--lp-accent)]">
                             <Plus className="size-4" />
                           </div>
-                          <h3 className="font-mono text-xs font-bold uppercase tracking-[0.06em] text-[var(--lp-fg)]">
+                          <h3 className="font-mono text-xs font-bold text-[var(--lp-fg)]">
                             {t("addSocialLink")}
                           </h3>
                         </div>
@@ -1014,7 +1014,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                           onSubmit={handleAddSocialLink}
                         >
                           <div className="space-y-1.5">
-                            <Label className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em]">
+                            <Label className="font-mono text-[11px] font-semibold">
                               {t("platform")}
                             </Label>
                             <Select
@@ -1051,7 +1051,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                           </div>
 
                           <div className="space-y-1.5">
-                            <Label className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em]">
+                            <Label className="font-mono text-[11px] font-semibold">
                               {t("profileUrl")}
                             </Label>
                             <Input
@@ -1067,7 +1067,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                           <Button
                             type="submit"
                             disabled={pending === "social" || !socialUrl.trim()}
-                            className="w-full cursor-pointer gap-1.5 rounded-none border border-[#090a0c] bg-[#090a0c] py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                            className="w-full cursor-pointer gap-1.5 rounded-none border border-[#090a0c] bg-[#090a0c] py-2.5 font-mono text-[11px] font-semibold text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                           >
                             {pending === "social" ? (
                               <Loader2 className="mr-1 size-3.5 animate-spin" />
@@ -1085,7 +1085,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                       className={`rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-6 sm:p-7 ${canAddSocialLink ? "" : "lg:col-span-2"}`}
                     >
                       <div className="flex items-center justify-between border-b border-[var(--lp-ring)] pb-4">
-                        <h3 className="font-mono text-xs font-bold uppercase tracking-[0.06em] text-[var(--lp-fg)]">
+                        <h3 className="font-mono text-xs font-bold text-[var(--lp-fg)]">
                           {t("connectedLinks", { count: socialLinks.length })}
                         </h3>
                       </div>
@@ -1166,7 +1166,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                           variant="outline"
                           onClick={() => void favoritesQuery.refetch()}
                           disabled={favoritesQuery.isFetching}
-                          className="cursor-pointer rounded-none border-[var(--lp-ring)] font-mono text-[11px] uppercase tracking-[0.06em]"
+                          className="cursor-pointer rounded-none border-[var(--lp-ring)] font-mono text-[11px]"
                         >
                           {tCommon("tryAgain")}
                         </Button>
@@ -1325,7 +1325,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                               type="button"
                               aria-pressed={freelancerView === "discover"}
                               onClick={() => setFreelancerView("discover")}
-                              className={`cursor-pointer rounded-none px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.05em] transition-colors ${
+                              className={`cursor-pointer rounded-none px-3.5 py-1.5 font-mono text-[11px] font-semibold transition-colors ${
                                 freelancerView === "discover"
                                   ? "bg-[var(--lp-surface-alt)] text-[var(--lp-accent)]"
                                   : "text-[var(--lp-fg-muted)] hover:text-[var(--lp-fg)]"
@@ -1343,7 +1343,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                               type="button"
                               aria-pressed={freelancerView === "following"}
                               onClick={() => setFreelancerView("following")}
-                              className={`cursor-pointer rounded-none px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.05em] transition-colors ${
+                              className={`cursor-pointer rounded-none px-3.5 py-1.5 font-mono text-[11px] font-semibold transition-colors ${
                                 freelancerView === "following"
                                   ? "bg-[var(--lp-surface-alt)] text-[var(--lp-accent)]"
                                   : "text-[var(--lp-fg-muted)] hover:text-[var(--lp-fg)]"
@@ -1389,7 +1389,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                           type="button"
                           variant="outline"
                           size="sm"
-                          className="mt-4 cursor-pointer rounded-none border-[var(--lp-ring)] font-mono text-[11px] uppercase tracking-[0.06em]"
+                          className="mt-4 cursor-pointer rounded-none border-[var(--lp-ring)] font-mono text-[11px]"
                           onClick={() => void load()}
                         >
                           <RefreshCw className="size-3.5" />
@@ -1521,7 +1521,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                                   type="button"
                                   variant="outline"
                                   size="sm"
-                                  className="flex-1 cursor-pointer rounded-none border-[var(--lp-ring)] font-mono text-[11px] uppercase tracking-[0.05em]"
+                                  className="flex-1 cursor-pointer rounded-none border-[var(--lp-ring)] font-mono text-[11px]"
                                   onClick={() =>
                                     handleOpenProfile(freelancer.profile.id, {
                                       displayName,
@@ -1545,7 +1545,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                                           freelancer.freelancerId,
                                         )
                                       }
-                                      className="cursor-pointer rounded-none border-[var(--lp-accent)]/35 font-mono text-[11px] uppercase tracking-[0.05em] text-[var(--lp-accent)] hover:bg-destructive/10 hover:text-destructive"
+                                      className="cursor-pointer rounded-none border-[var(--lp-accent)]/35 font-mono text-[11px] text-[var(--lp-accent)] hover:bg-destructive/10 hover:text-destructive"
                                     >
                                       {isPending ? (
                                         <Loader2 className="size-3.5 animate-spin" />
@@ -1566,7 +1566,7 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
                                         freelancer.freelancerId,
                                       )
                                     }
-                                    className="cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                                    className="cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                                   >
                                     {isPending ? (
                                       <Loader2 className="size-3.5 animate-spin" />
@@ -1609,14 +1609,14 @@ export function ClientProfileSettings({ userId }: ClientProfileSettingsProps) {
           <AlertDialogFooter>
             <AlertDialogCancel
               disabled={deletingSocialLink}
-              className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
+              className="rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/15"
             >
               {tCommon("cancel")}
             </AlertDialogCancel>
             <Button
               variant="destructive"
               disabled={deletingSocialLink || !canDeleteSocialLink}
-              className="cursor-pointer rounded-none font-mono text-[11px] uppercase tracking-[0.06em]"
+              className="cursor-pointer rounded-none font-mono text-[11px]"
               onClick={() => {
                 if (socialLinkToDelete) void handleDeleteSocialLink(socialLinkToDelete.id);
               }}

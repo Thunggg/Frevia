@@ -134,6 +134,12 @@ export function MilestoneCard({
   const isClient = !isFreelancer;
   const canEdit =
     isClient &&
+    milestone.status === "PENDING" &&
+    (contractStatus === "AWAITING_PAYMENT" ||
+      contractStatus === "PENDING_SIGN");
+  const canDelete =
+    isClient &&
+    milestone.status === "PENDING" &&
     (contractStatus === "AWAITING_PAYMENT" ||
       (contractStatus === "PENDING_SIGN" && !isHeldInContract));
   const canFundMilestone =
@@ -358,7 +364,7 @@ export function MilestoneCard({
               <Button
                 size="sm"
                 onClick={() => onFund(milestone)}
-                className="h-7 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-3 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                className="h-7 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-3 font-mono text-[10px] font-medium text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
               >
                 <CreditCard className="mr-1 size-3" />
                 {t("fundEscrow")}
@@ -373,7 +379,7 @@ export function MilestoneCard({
                 <Button
                   size="sm"
                   onClick={() => onReview(milestone)}
-                  className="h-7 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-3 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                  className="h-7 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-3 font-mono text-[10px] font-medium text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                 >
                   <FileCheck className="mr-1 size-3" />
                   {t("reviewDelivery")}
@@ -385,7 +391,7 @@ export function MilestoneCard({
               <Button
                 size="sm"
                 onClick={() => onRelease(milestone)}
-                className="h-7 cursor-pointer rounded-none bg-emerald-600 px-3 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-white hover:bg-emerald-700"
+                className="h-7 cursor-pointer rounded-none bg-emerald-600 px-3 font-mono text-[10px] font-medium text-white hover:bg-emerald-700"
               >
                 <Check className="mr-1 size-3" />
                 {t("releasePayment")}
@@ -403,7 +409,7 @@ export function MilestoneCard({
                   disabled={Boolean(startWorkBlockedReason)}
                   title={startWorkBlockedReason ?? undefined}
                   onClick={() => onStartWork(milestone)}
-                  className="h-7 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-3 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white disabled:opacity-50 dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                  className="h-7 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-3 font-mono text-[10px] font-medium text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white disabled:opacity-50 dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                 >
                   {startWorkBlockedReason ? (
                     <Lock className="mr-1 size-3" />
@@ -423,7 +429,7 @@ export function MilestoneCard({
                 <Button
                   size="sm"
                   onClick={() => onSubmitWork(milestone)}
-                  className="h-7 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-3 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                  className="h-7 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-3 font-mono text-[10px] font-medium text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                 >
                   <Upload className="mr-1 size-3" />
                   {milestone.status === "LATE"
@@ -441,7 +447,7 @@ export function MilestoneCard({
                 <Button
                   size="sm"
                   onClick={() => onSubmitWork(milestone)}
-                  className="h-7 cursor-pointer rounded-none bg-amber-600 px-3 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-white hover:bg-amber-700"
+                  className="h-7 cursor-pointer rounded-none bg-amber-600 px-3 font-mono text-[10px] font-medium text-white hover:bg-amber-700"
                 >
                   <RotateCcw className="mr-1 size-3" />
                   {t("resubmitWork")}
@@ -456,7 +462,7 @@ export function MilestoneCard({
                   variant="outline"
                   size="sm"
                   onClick={() => onViewDispute(milestone)}
-                  className="h-7 cursor-pointer rounded-none border-rose-500/40 px-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-rose-600 hover:bg-rose-50 dark:border-rose-800 dark:text-rose-400 dark:hover:bg-rose-950/40"
+                  className="h-7 cursor-pointer rounded-none border-rose-500/40 px-2.5 font-mono text-[10px] font-medium text-rose-600 hover:bg-rose-50 dark:border-rose-800 dark:text-rose-400 dark:hover:bg-rose-950/40"
                 >
                   <Scale className="mr-1 size-3" />
                   {t("dispute")}
@@ -493,8 +499,8 @@ export function MilestoneCard({
               </Button>
             )}
 
-            {/* Client: Delete Milestone (when pending sign) */}
-            {canEdit && canDeletePermission && onDelete && (
+            {/* Client: Delete Milestone (when pending sign and not held) */}
+            {canDelete && canDeletePermission && onDelete && (
               <Button
                 variant="ghost"
                 size="sm"
@@ -512,7 +518,7 @@ export function MilestoneCard({
                 asChild
                 variant="ghost"
                 size="sm"
-                className="h-7 cursor-pointer rounded-none px-2 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-[#686c72] hover:text-[#0069D3] dark:text-[#9a9fa5] dark:hover:text-[#388efa]"
+                className="h-7 cursor-pointer rounded-none px-2 font-mono text-[10px] font-medium text-[#686c72] hover:text-[#0069D3] dark:text-[#9a9fa5] dark:hover:text-[#388efa]"
               >
                 <Link href={detailUrl} className="inline-flex items-center gap-1">
                   <span>{t("details")}</span>

@@ -171,7 +171,7 @@ export function MilestoneWorkflowStepper({
                 {/* Step Label & Sublabel */}
                 <div className="space-y-0.5">
                   <p
-                    className={`font-mono text-[11px] uppercase tracking-[0.04em] leading-tight ${
+                    className={`font-mono text-[11px] leading-tight ${
                       step.status === "completed"
                         ? "font-bold text-[#090a0c] dark:text-[#f0f2f5]"
                         : step.status === "current"

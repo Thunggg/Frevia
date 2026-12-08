@@ -290,7 +290,11 @@ export class RecommendationRepository {
     targetType: 'cv' | 'jd';
     targetId: number;
     reason?: string;
-  }): Promise<{ dismissed: boolean; targetType: 'cv' | 'jd'; targetId: number }> {
+  }): Promise<{
+    dismissed: boolean;
+    targetType: 'cv' | 'jd';
+    targetId: number;
+  }> {
     await this.prisma.$executeRaw`
       INSERT INTO ai.match_dismissals (user_id, target_type, target_id, reason)
       VALUES (${input.userId}, ${input.targetType}, ${input.targetId}, ${input.reason ?? null})
@@ -473,9 +477,7 @@ export class RecommendationRepository {
         ...(options.excludeUserId !== undefined && {
           userId: { not: options.excludeUserId },
         }),
-        ...(options.excludeBusy
-          ? { availabilityStatus: { not: 'BUSY' } }
-          : {}),
+        ...(options.excludeBusy ? { availabilityStatus: { not: 'BUSY' } } : {}),
         user: { isBanned: false, deletedAt: null },
       },
     };

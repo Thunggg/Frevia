@@ -35,7 +35,7 @@ export function PostJobPageContent({
               <Button
                 asChild
                 variant="outline"
-                className="rounded-none border-[var(--lp-ring)] font-mono text-[11px] uppercase tracking-[0.06em]"
+                className="rounded-none border-[var(--lp-ring)] font-mono text-[11px]"
               >
                 <Link href="/client/jobs">
                   <ArrowLeft className="mr-2 size-4" />
@@ -68,7 +68,7 @@ export function PostJobPageContent({
                 <Button
                   asChild
                   variant="outline"
-                  className="rounded-none border-[var(--lp-ring)] font-mono text-[11px] uppercase tracking-[0.06em]"
+                  className="rounded-none border-[var(--lp-ring)] font-mono text-[11px]"
                 >
                   <Link href="/client/jobs">
                     <ArrowLeft className="mr-2 size-4" />
@@ -77,7 +77,7 @@ export function PostJobPageContent({
                 </Button>
                 <Button
                   asChild
-                  className="rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                  className="rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                 >
                   <Link href="/client/profile?tab=identity">
                     {t("verifyNow")}
@@ -97,7 +97,7 @@ export function PostJobPageContent({
         <DashboardPageHeader
           title={t("breadcrumb")}
           breadcrumb={
-            <nav className="flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
+            <nav className="flex items-center gap-2 font-mono text-[11px] font-medium text-[var(--lp-fg-muted)]">
               <Link
                 href="/client/jobs"
                 className="transition-colors hover:text-[var(--lp-accent)]"

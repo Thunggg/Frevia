@@ -122,7 +122,7 @@ export function NewConversationView({
             <h3 className="truncate font-sans text-sm font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
               {loadingParticipant ? t("loading") : displayName}
             </h3>
-            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+            <p className="font-mono text-[10px] font-medium text-[#686c72] dark:text-[#9a9fa5]">
               {t("newConversationLabel")}
             </p>
           </div>

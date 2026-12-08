@@ -422,4 +422,126 @@ describe('ContractRepository', () => {
       data: { status: 'COMPLETED' },
     });
   });
+
+  it('reopens job to OPEN when rejectContract drops positionsFilled below positionsRequired', async () => {
+    const rejectedContract = {
+      id: 11,
+      jobId: 45,
+      proposalId: 210,
+      clientId: 50,
+      slug: 'contract-slug-11',
+      status: ContractStatus.REJECTED,
+      totalAmount: 500,
+      platformFee: 15,
+      clientPlatformFee: 15,
+    };
+    const transaction = {
+      contract: {
+        update: jest.fn().mockResolvedValue(rejectedContract),
+      },
+      proposal: {
+        update: jest.fn().mockResolvedValue({ id: 210, status: 'SUBMITTED' }),
+      },
+      job: {
+        findUnique: jest.fn().mockResolvedValue({
+          status: JobStatus.IN_PROGRESS,
+          positionsFilled: 1,
+          positionsRequired: 1,
+        }),
+        update: jest.fn().mockResolvedValue({ id: 45 }),
+      },
+      notification: {
+        create: jest.fn().mockResolvedValue({ id: 1 }),
+      },
+    };
+    const prisma = {
+      $transaction: jest.fn(
+        (callback: (client: typeof transaction) => unknown) =>
+          callback(transaction),
+      ),
+    };
+    const repository = new ContractRepository(
+      prisma as unknown as PrismaService,
+    );
+
+    await repository.rejectContract(11, 'Busy');
+
+    expect(transaction.job.update).toHaveBeenCalledWith({
+      where: { id: 45 },
+      data: {
+        positionsFilled: { decrement: 1 },
+        status: JobStatus.OPEN,
+      },
+    });
+  });
+
+  it('updates job status to IN_PROGRESS when createContract fills the last required position', async () => {
+    const createdContract = {
+      id: 99,
+      slug: 'contract-slug-99',
+      jobId: 45,
+      proposalId: 210,
+      clientId: 50,
+      freelancerId: 60,
+      totalAmount: 500,
+      clientPlatformFee: 15,
+      platformFee: 15,
+      status: ContractStatus.AWAITING_PAYMENT,
+    };
+    const transaction = {
+      contract: {
+        create: jest.fn().mockResolvedValue(createdContract),
+      },
+      milestone: {
+        createMany: jest.fn().mockResolvedValue({ count: 1 }),
+      },
+      proposal: {
+        updateMany: jest.fn().mockResolvedValue({ count: 1 }),
+      },
+      job: {
+        findUnique: jest
+          .fn()
+          .mockResolvedValueOnce({ positionsRequired: 1 })
+          .mockResolvedValueOnce({
+            status: JobStatus.OPEN,
+            positionsFilled: 1,
+            positionsRequired: 1,
+          }),
+        updateMany: jest.fn().mockResolvedValue({ count: 1 }),
+        update: jest.fn().mockResolvedValue({ id: 45 }),
+      },
+      notification: {
+        create: jest.fn().mockResolvedValue({ id: 1 }),
+      },
+    };
+    const prisma = {
+      job: {
+        findUnique: jest.fn().mockResolvedValue({ title: 'Test Job' }),
+      },
+      $transaction: jest.fn(
+        (callback: (client: typeof transaction) => unknown) =>
+          callback(transaction),
+      ),
+    };
+    const repository = new ContractRepository(
+      prisma as unknown as PrismaService,
+    );
+
+    await repository.createContract(
+      {
+        proposalId: 210,
+        totalAmount: 500,
+        expiresAt: new Date(Date.now() + 86400000).toISOString(),
+        milestones: [],
+      },
+      50,
+      60,
+      45,
+    );
+
+    expect(transaction.job.update).toHaveBeenCalledWith({
+      where: { id: 45 },
+      data: { status: JobStatus.IN_PROGRESS },
+    });
+  });
 });

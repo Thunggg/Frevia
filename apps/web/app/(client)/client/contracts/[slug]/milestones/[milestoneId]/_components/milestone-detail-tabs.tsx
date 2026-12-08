@@ -68,7 +68,7 @@ export function MilestoneDetailTabs({
             className={`
               inline-flex h-7 cursor-pointer items-center gap-1.5
               whitespace-nowrap rounded-none px-3
-              font-mono text-[11px] uppercase tracking-[0.05em] transition-all
+              font-mono text-[11px] transition-all
               ${
                 isActive
                   ? "bg-[#ffffff] font-semibold text-[#090a0c] dark:bg-[#1a1d21] dark:text-[#f0f2f5]"

@@ -416,7 +416,7 @@ export function DashboardSidebar({
               frevia
             </span>
           </Link>
-          <span className="border border-[#090a0c]/12 bg-[#f4f5f7] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[#686c72] dark:border-white/12 dark:bg-[#121416] dark:text-[#9a9fa5]">
+          <span className="border border-[#090a0c]/12 bg-[#f4f5f7] px-2 py-0.5 font-mono text-[10px] text-[#686c72] dark:border-white/12 dark:bg-[#121416] dark:text-[#9a9fa5]">
             {roleLabel}
           </span>
         </div>
@@ -472,7 +472,7 @@ export function DashboardSidebar({
                 <p className="truncate text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                   {displayName}
                 </p>
-                <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#686c72] dark:text-[#9a9fa5]">
+                <p className="font-mono text-[10px] text-[#686c72] dark:text-[#9a9fa5]">
                   {roleLabel}
                 </p>
               </div>
@@ -480,7 +480,7 @@ export function DashboardSidebar({
           </div>
 
           <nav className="flex-1 overflow-y-auto px-2.5 py-4">
-            <p className="mb-2 px-3 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#686c72] dark:text-[#9a9fa5]">
+            <p className="mb-2 px-3 font-mono text-[10px] font-medium text-[#686c72] dark:text-[#9a9fa5]">
               {t("mainMenu")}
             </p>
             <div className="space-y-0.5">
@@ -588,7 +588,7 @@ export function DashboardSidebar({
                     <p className="truncate text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                       {displayName}
                     </p>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#686c72] dark:text-[#9a9fa5]">
+                    <p className="font-mono text-[10px] text-[#686c72] dark:text-[#9a9fa5]">
                       {roleLabel}
                     </p>
                   </div>
@@ -617,7 +617,7 @@ export function DashboardSidebar({
         {/* Navigation links */}
         <nav className="flex-1 overflow-y-auto px-2.5 py-4">
           {!collapsed && (
-            <p className="mb-2 px-3 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#686c72] dark:text-[#9a9fa5]">
+            <p className="mb-2 px-3 font-mono text-[10px] font-medium text-[#686c72] dark:text-[#9a9fa5]">
               {t("mainMenu")}
             </p>
           )}

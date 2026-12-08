@@ -279,7 +279,7 @@ export function SearchJobsContent({
       <div className="mx-auto w-full max-w-[1440px] space-y-6 px-4 py-6 sm:px-8 lg:px-10">
       {/* 1. Header with Breadcrumb & Search Input */}
       <div className="space-y-4">
-        <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
+        <div className="flex items-center gap-2 font-mono text-[11px] text-[var(--lp-fg-muted)]">
           <Link
             href="/freelancer/find-work/best-matches"
             className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--lp-fg)]"
@@ -316,7 +316,7 @@ export function SearchJobsContent({
             )}
             <button
               type="submit"
-              className="btn-primary-themed absolute right-1.5 top-1/2 -translate-y-1/2 cursor-pointer rounded-none px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.06em] transition-colors"
+              className="btn-primary-themed absolute right-1.5 top-1/2 -translate-y-1/2 cursor-pointer rounded-none px-4 py-2 font-mono text-[11px] font-medium transition-colors"
             >
               {t("searchPage.search")}
             </button>
@@ -387,16 +387,16 @@ export function SearchJobsContent({
 
         {/* Right: Results count & Sort by */}
         <div className="flex items-center gap-3">
-          <span className="whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.06em] tabular-nums text-[var(--lp-fg-muted)]">
+          <span className="whitespace-nowrap font-mono text-[11px] tabular-nums text-[var(--lp-fg-muted)]">
             {t("searchPage.totalJobs", { count: initialPagination.total })}
           </span>
 
           <div className="flex items-center gap-2">
-            <span className="hidden font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)] md:inline">
+            <span className="hidden font-mono text-[11px] text-[var(--lp-fg-muted)] md:inline">
               {t("searchPage.sortBy")}
             </span>
             <Select value={initialSort} onValueChange={handleSortChange}>
-              <SelectTrigger className="h-9 w-44 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] font-mono text-xs uppercase tracking-[0.04em] text-[var(--lp-fg)]">
+              <SelectTrigger className="h-9 w-44 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] font-mono text-xs text-[var(--lp-fg)]">
                 <SelectValue placeholder={t("searchPage.sortBy")} />
               </SelectTrigger>
               <SelectContent className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-1 text-[var(--lp-fg)] shadow-none">
@@ -404,7 +404,7 @@ export function SearchJobsContent({
                   <SelectItem
                     key={opt.value}
                     value={opt.value}
-                    className="cursor-pointer rounded-none font-mono text-xs uppercase tracking-[0.04em]"
+                    className="cursor-pointer rounded-none font-mono text-xs"
                   >
                     {opt.label}
                   </SelectItem>
@@ -444,7 +444,7 @@ export function SearchJobsContent({
             (initialHiringType && initialHiringType !== "all") ||
             selectedSkills.length > 0) && (
             <div className="flex flex-wrap items-center gap-1.5 pb-2">
-              <span className="mr-1 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
+              <span className="mr-1 font-mono text-[11px] text-[var(--lp-fg-muted)]">
                 {t("filters")}:
               </span>
               {initialQ && (
@@ -591,7 +591,7 @@ export function SearchJobsContent({
                 variant="outline"
                 size="sm"
                 onClick={handleClearAllFilters}
-                className="mt-5 h-9 rounded-none border-[var(--lp-ring)] bg-transparent px-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg)] hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
+                className="mt-5 h-9 rounded-none border-[var(--lp-ring)] bg-transparent px-4 font-mono text-[11px] font-medium text-[var(--lp-fg)] hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
               >
                 {t("searchPage.clearAll")}
               </Button>

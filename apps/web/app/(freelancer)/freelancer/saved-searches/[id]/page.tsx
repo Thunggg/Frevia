@@ -101,7 +101,7 @@ export default async function FreelancerSavedSearchDetailPage({
             <Button
               asChild
               variant="ghost"
-              className="-ml-3 gap-2 rounded-none font-mono text-xs uppercase tracking-[0.06em] text-[#686c72] hover:bg-transparent hover:text-[#0069d3] dark:text-[#9a9fa5] dark:hover:text-[#388efa]"
+              className="-ml-3 gap-2 rounded-none font-mono text-xs text-[#686c72] hover:bg-transparent hover:text-[#0069d3] dark:text-[#9a9fa5] dark:hover:text-[#388efa]"
             >
               <Link href="/freelancer/saved-searches">
                 <ArrowLeft className="size-4" />
@@ -110,7 +110,7 @@ export default async function FreelancerSavedSearchDetailPage({
             </Button>
           }
           eyebrow={
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#0069d3] dark:text-[#388efa]">
+            <p className="font-mono text-[11px] font-semibold text-[#0069d3] dark:text-[#388efa]">
               {t("detailBadge")}
             </p>
           }
@@ -119,7 +119,7 @@ export default async function FreelancerSavedSearchDetailPage({
 
         <section className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
           <div className="rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 sm:p-6 dark:border-white/10 dark:bg-[#121416]">
-            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#686c72] dark:text-[#9a9fa5]">
+            <h2 className="font-mono text-xs font-semibold text-[#686c72] dark:text-[#9a9fa5]">
               {t("filtersTitle")}
             </h2>
             {filters.length ? (
@@ -129,7 +129,7 @@ export default async function FreelancerSavedSearchDetailPage({
                     key={key}
                     className="rounded-none border border-[#090a0c]/10 bg-[#f4f5f7] px-4 py-3 dark:border-white/10 dark:bg-[#1a1d21]"
                   >
-                    <dt className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+                    <dt className="font-mono text-[10.5px] text-[#686c72] dark:text-[#9a9fa5]">
                       {filterName(key)}
                     </dt>
                     <dd className="mt-1 break-words text-sm font-medium">

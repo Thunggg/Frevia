@@ -14,7 +14,7 @@ import {
 
 import { contractApi } from "@/apiRequests/contract";
 import { useActionPermission } from "@/hooks/use-action-permission";
-import { ApiFail } from "@/lib/http";
+import { getApiErrorMessage } from "@/lib/http";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -44,7 +44,7 @@ const CONTRACT_STATUSES = [
 ] as const;
 
 function errorMessage(error: unknown, fallback: string) {
-  return error instanceof ApiFail ? error.response.error.message : fallback;
+  return getApiErrorMessage(error, fallback);
 }
 
 export function ContractLifecyclePanel({
@@ -132,7 +132,7 @@ export function ContractLifecyclePanel({
             </p>
             <Button
               variant="outline"
-              className="mt-4 cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
+              className="mt-4 cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/15"
               onClick={() => void contractsQuery.refetch()}
             >
               {t("tryAgain")}
@@ -206,7 +206,7 @@ export function ContractLifecyclePanel({
           </div>
           <Badge
             variant="secondary"
-            className="rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] font-mono text-[10px] uppercase tracking-[0.06em] text-[#090a0c] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#f0f2f5]"
+            className="rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] font-mono text-[10px] text-[#090a0c] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#f0f2f5]"
           >
             {statusText}
           </Badge>
@@ -214,7 +214,7 @@ export function ContractLifecyclePanel({
 
         <div className="mt-5 grid gap-3 sm:grid-cols-3">
           <div className="rounded-none border border-[#090a0c]/12 bg-[#f4f5f7]/60 p-3 dark:border-white/10 dark:bg-[#1a1d21]/60">
-            <p className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+            <p className="font-mono text-[10px] text-[#686c72] dark:text-[#9a9fa5]">
               {t("contractValue")}
             </p>
             <p className="mt-1 font-mono font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
@@ -237,7 +237,7 @@ export function ContractLifecyclePanel({
         <div className="mt-5 flex flex-wrap gap-3">
           {canSign ? (
             <Button
-              className="cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white active:translate-y-px dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+              className="cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] font-medium text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white active:translate-y-px dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
               onClick={() => setConfirmAction("sign")}
             >
               <FileSignature className="size-4" />
@@ -256,7 +256,7 @@ export function ContractLifecyclePanel({
           ) : null}
           {canComplete ? (
             <Button
-              className="cursor-pointer rounded-none bg-emerald-600 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-white hover:bg-emerald-700 active:translate-y-px"
+              className="cursor-pointer rounded-none bg-emerald-600 font-mono text-[11px] font-medium text-white hover:bg-emerald-700 active:translate-y-px"
               onClick={() => setConfirmAction("complete")}
             >
               <ClipboardCheck className="size-4" />
@@ -271,7 +271,7 @@ export function ContractLifecyclePanel({
           {isCompleted ? (
             <Button
               asChild
-              className="cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+              className="cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] font-medium text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
             >
               <Link
                 href={
@@ -307,13 +307,13 @@ export function ContractLifecyclePanel({
           <AlertDialogFooter>
             <AlertDialogCancel
               disabled={pendingAction !== null}
-              className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
+              className="rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/15"
             >
               {tCommon("cancel")}
             </AlertDialogCancel>
             <AlertDialogAction
               disabled={pendingAction !== null}
-              className="rounded-none bg-[#090a0c] font-mono text-[11px] uppercase tracking-[0.06em] text-[#fafafa] hover:bg-[#0069d3] hover:text-white dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+              className="rounded-none bg-[#090a0c] font-mono text-[11px] text-[#fafafa] hover:bg-[#0069d3] hover:text-white dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
               onClick={(event) => {
                 event.preventDefault();
                 if (confirmAction) void runAction(confirmAction);
@@ -338,7 +338,7 @@ function SignatureState({ label, signed }: { label: string; signed: boolean }) {
 
   return (
     <div className="rounded-none border border-[#090a0c]/12 bg-[#f4f5f7]/60 p-3 dark:border-white/10 dark:bg-[#1a1d21]/60">
-      <p className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">{label}</p>
+      <p className="font-mono text-[10px] text-[#686c72] dark:text-[#9a9fa5]">{label}</p>
       <p className="mt-1 flex items-center gap-1.5 text-sm font-medium text-[#090a0c] dark:text-[#f0f2f5]">
         {signed ? <Check className="size-4 text-emerald-600 dark:text-emerald-400" /> : null}
         {signed ? t("signatureSigned") : t("signatureWaiting")}

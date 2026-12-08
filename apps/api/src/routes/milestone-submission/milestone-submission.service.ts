@@ -1,11 +1,18 @@
-import { HttpException, Injectable, Optional } from '@nestjs/common';
 import {
+  HttpException,
+  Injectable,
+  Optional,
+  UnprocessableEntityException,
+} from '@nestjs/common';
+import {
+  ContractStatus,
   MilestonePaymentStatus,
   MilestoneStatus,
   NotificationType,
   SubmissionStatus,
 } from '@prisma/client';
 import {
+  ManageContractMessage,
   RequestChangesBodyType,
   RoleName,
   SubmitMilestoneBodyType,
@@ -83,6 +90,15 @@ export class MilestoneSubmissionService {
         milestoneId,
         'freelancer',
       );
+
+      if (contract.status !== ContractStatus.ACTIVE) {
+        throw new UnprocessableEntityException([
+          {
+            message: ManageContractMessage.CONTRACT_NOT_ACTIVE,
+            path: 'contractId',
+          },
+        ]);
+      }
 
       if (
         contract.expiresAt &&
@@ -197,6 +213,15 @@ export class MilestoneSubmissionService {
         'client',
       );
 
+      if (contract.status !== ContractStatus.ACTIVE) {
+        throw new UnprocessableEntityException([
+          {
+            message: ManageContractMessage.CONTRACT_NOT_ACTIVE,
+            path: 'contractId',
+          },
+        ]);
+      }
+
       const submission =
         await this.submissionRepository.findSubmissionById(submissionId);
       if (!submission || submission.milestoneId !== milestoneId) {
@@ -252,6 +277,15 @@ export class MilestoneSubmissionService {
         milestoneId,
         'client',
       );
+
+      if (contract.status !== ContractStatus.ACTIVE) {
+        throw new UnprocessableEntityException([
+          {
+            message: ManageContractMessage.CONTRACT_NOT_ACTIVE,
+            path: 'contractId',
+          },
+        ]);
+      }
 
       const submission =
         await this.submissionRepository.findSubmissionById(submissionId);

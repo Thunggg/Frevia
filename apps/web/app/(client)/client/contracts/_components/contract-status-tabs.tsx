@@ -40,7 +40,7 @@ export function ContractStatusTabs({
               inline-flex h-7 cursor-pointer
               items-center gap-1.5
               whitespace-nowrap rounded-none border
-              px-3 font-mono text-[11px] uppercase tracking-[0.06em]
+              px-3 font-mono text-[11px]
               transition-colors
               ${
                 isActive

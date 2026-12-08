@@ -25,6 +25,7 @@ import { Label } from "@repo/ui/components/shadcn/label";
 import { Textarea } from "@repo/ui/components/shadcn/textarea";
 import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
 import { disputeApiRequest } from "@/apiRequests/dispute";
+import { validateUploadFile } from "@/lib/file-upload-validation";
 import type {
   DisputeDetailType,
   DisputeFileType,
@@ -182,7 +183,22 @@ export function OpenResolutionDialog({
 
     if (uploadedFiles.length + selectedFileIds.length + files.length > 5) {
       toastError({ message: t("maxEvidenceToast") });
+      if (fileInputRef.current) fileInputRef.current.value = "";
       return;
+    }
+
+    for (const file of files) {
+      const validationError = validateUploadFile(file);
+      if (validationError === "size") {
+        toastError({ message: t("fileTooLarge") });
+        if (fileInputRef.current) fileInputRef.current.value = "";
+        return;
+      }
+      if (validationError === "type") {
+        toastError({ message: t("invalidFileType") });
+        if (fileInputRef.current) fileInputRef.current.value = "";
+        return;
+      }
     }
 
     setIsUploadingFile(true);
@@ -232,7 +248,7 @@ export function OpenResolutionDialog({
 
       const allEvidenceFiles = [
         ...uploadedFiles.map((f) => ({ fileId: f.id })),
-        ...selectedFileIds.map((fileId) => ({ fileId })),
+        ...selectedFileIds.map((sharedFileId) => ({ sharedFileId })),
       ];
 
       const payload = {
@@ -354,13 +370,13 @@ export function OpenResolutionDialog({
 
               {/* Quick Presets */}
               <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                <span className="mr-1 font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+                <span className="mr-1 font-mono text-[10px] text-[#686c72] dark:text-[#9a9fa5]">
                   {t("quickSplitPresets")}
                 </span>
                 <button
                   type="button"
                   onClick={() => handlePresetSplit(100)}
-                  className={`cursor-pointer rounded-none border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.05em] transition-colors ${clientNum === milestoneAmount
+                  className={`cursor-pointer rounded-none border px-2.5 py-0.5 font-mono text-[10px] transition-colors ${clientNum === milestoneAmount
                     ? "border-[#090a0c] bg-[#090a0c] font-medium text-[#fafafa] dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c]"
                     : "border-[#090a0c]/15 text-[#686c72] hover:bg-[#f4f5f7] dark:border-white/15 dark:text-[#9a9fa5] dark:hover:bg-[#1a1d21]"
                     }`}
@@ -370,7 +386,7 @@ export function OpenResolutionDialog({
                 <button
                   type="button"
                   onClick={() => handlePresetSplit(50)}
-                  className={`cursor-pointer rounded-none border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.05em] transition-colors ${clientNum === Number((milestoneAmount / 2).toFixed(2))
+                  className={`cursor-pointer rounded-none border px-2.5 py-0.5 font-mono text-[10px] transition-colors ${clientNum === Number((milestoneAmount / 2).toFixed(2))
                     ? "border-[#090a0c] bg-[#090a0c] font-medium text-[#fafafa] dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c]"
                     : "border-[#090a0c]/15 text-[#686c72] hover:bg-[#f4f5f7] dark:border-white/15 dark:text-[#9a9fa5] dark:hover:bg-[#1a1d21]"
                     }`}
@@ -380,7 +396,7 @@ export function OpenResolutionDialog({
                 <button
                   type="button"
                   onClick={() => handlePresetSplit(0)}
-                  className={`cursor-pointer rounded-none border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.05em] transition-colors ${freelancerNum === milestoneAmount
+                  className={`cursor-pointer rounded-none border px-2.5 py-0.5 font-mono text-[10px] transition-colors ${freelancerNum === milestoneAmount
                     ? "border-[#090a0c] bg-[#090a0c] font-medium text-[#fafafa] dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c]"
                     : "border-[#090a0c]/15 text-[#686c72] hover:bg-[#f4f5f7] dark:border-white/15 dark:text-[#9a9fa5] dark:hover:bg-[#1a1d21]"
                     }`}
@@ -543,7 +559,7 @@ export function OpenResolutionDialog({
             variant="ghost"
             size="sm"
             onClick={() => onOpenChange(false)}
-            className="h-8 cursor-pointer rounded-none font-mono text-[11px] uppercase tracking-[0.06em]"
+            className="h-8 cursor-pointer rounded-none font-mono text-[11px]"
           >
             {t("cancel")}
           </Button>
@@ -553,7 +569,7 @@ export function OpenResolutionDialog({
             size="sm"
             disabled={!isFormValid || isSubmitting}
             onClick={() => void handleSubmit()}
-            className="h-9 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+            className="h-9 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-4 font-mono text-[11px] font-medium text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
           >
             {isSubmitting ? (
               <Loader2 className="mr-1.5 size-3.5 animate-spin" />

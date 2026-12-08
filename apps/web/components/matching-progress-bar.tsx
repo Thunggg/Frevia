@@ -299,7 +299,7 @@ export function MatchingProgressBar({
               variant="ghost"
               disabled={busy}
               onClick={handleCancel}
-              className="h-6 rounded-none px-2 font-mono text-[10.5px] uppercase tracking-[0.06em]"
+              className="h-6 rounded-none px-2 font-mono text-[10.5px]"
             >
               {t("cancel")}
             </Button>
@@ -311,7 +311,7 @@ export function MatchingProgressBar({
               variant="outline"
               disabled={busy}
               onClick={handleRetry}
-              className="h-6 gap-1 rounded-none border-[#090a0c]/15 px-2 font-mono text-[10.5px] uppercase tracking-[0.06em] dark:border-white/15"
+              className="h-6 gap-1 rounded-none border-[#090a0c]/15 px-2 font-mono text-[10.5px] dark:border-white/15"
             >
               <RefreshCw className="size-3" />
               {t("retry")}

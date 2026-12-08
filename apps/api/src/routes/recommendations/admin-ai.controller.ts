@@ -31,7 +31,9 @@ export class AdminAiController {
     @Query('status') status?: string,
     @Query('limit') limitRaw?: string,
   ) {
-    const limit = limitRaw ? Math.min(200, Math.max(1, Number(limitRaw) || 50)) : 50;
+    const limit = limitRaw
+      ? Math.min(200, Math.max(1, Number(limitRaw) || 50))
+      : 50;
     return this.service.getQueueOverview(roleName, status, limit);
   }
 

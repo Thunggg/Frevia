@@ -121,7 +121,7 @@ export function RecommendationExplanationDialog({
 
             <div className="grid grid-cols-2 gap-2 pt-1 sm:grid-cols-4">
               <div className="rounded-none border border-[#090a0c]/10 bg-[#ffffff] p-2.5 text-center dark:border-white/10 dark:bg-[#121416]">
-                <p className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+                <p className="font-mono text-[10px] text-[#686c72] dark:text-[#9a9fa5]">
                   {t("skillsMatch")}
                 </p>
                 <p className="mt-1 font-mono text-base font-semibold tabular-nums text-[#090a0c] dark:text-[#f0f2f5]">
@@ -130,7 +130,7 @@ export function RecommendationExplanationDialog({
               </div>
 
               <div className="rounded-none border border-[#090a0c]/10 bg-[#ffffff] p-2.5 text-center dark:border-white/10 dark:bg-[#121416]">
-                <p className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+                <p className="font-mono text-[10px] text-[#686c72] dark:text-[#9a9fa5]">
                   {t("experienceMatch")}
                 </p>
                 <p className="mt-1 font-mono text-base font-semibold tabular-nums text-[#090a0c] dark:text-[#f0f2f5]">
@@ -139,7 +139,7 @@ export function RecommendationExplanationDialog({
               </div>
 
               <div className="rounded-none border border-[#090a0c]/10 bg-[#ffffff] p-2.5 text-center dark:border-white/10 dark:bg-[#121416]">
-                <p className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+                <p className="font-mono text-[10px] text-[#686c72] dark:text-[#9a9fa5]">
                   {t("budgetMatch")}
                 </p>
                 <p className="mt-1 font-mono text-base font-semibold tabular-nums text-[#090a0c] dark:text-[#f0f2f5]">
@@ -148,7 +148,7 @@ export function RecommendationExplanationDialog({
               </div>
 
               <div className="rounded-none border border-[#090a0c]/10 bg-[#ffffff] p-2.5 text-center dark:border-white/10 dark:bg-[#121416]">
-                <p className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+                <p className="font-mono text-[10px] text-[#686c72] dark:text-[#9a9fa5]">
                   {t("semanticMatch")}
                 </p>
                 <p className="mt-1 font-mono text-base font-semibold tabular-nums text-[#090a0c] dark:text-[#f0f2f5]">
@@ -184,7 +184,7 @@ export function RecommendationExplanationDialog({
                 <div className="space-y-3 rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-4 dark:border-white/10 dark:bg-[#1a1d21]">
                   {explanation.matchedSkills && explanation.matchedSkills.length > 0 && (
                     <div className="space-y-1.5">
-                      <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#059669] dark:text-[#34d399]">
+                      <p className="font-mono text-[10.5px] font-semibold text-[#059669] dark:text-[#34d399]">
                         {t("matchedSkillsTitle", {
                           count: explanation.matchedSkills.length,
                         })}
@@ -203,7 +203,7 @@ export function RecommendationExplanationDialog({
                   )}
                   {explanation.missingSkills && explanation.missingSkills.length > 0 && (
                     <div className="space-y-1.5">
-                      <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] text-amber-700 dark:text-amber-300">
+                      <p className="font-mono text-[10.5px] font-semibold text-amber-700 dark:text-amber-300">
                         {t("missingSkillsTitle", {
                           count: explanation.missingSkills.length,
                         })}
@@ -225,7 +225,7 @@ export function RecommendationExplanationDialog({
 
               {explanation.actionableTip && (
                 <div className="rounded-none border border-[#0069d3]/25 bg-[#0069d3]/8 p-3.5 text-xs leading-relaxed dark:border-[#388efa]/30 dark:bg-[#388efa]/10">
-                  <p className="mb-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#0069d3] dark:text-[#388efa]">
+                  <p className="mb-1 font-mono text-[10.5px] font-semibold text-[#0069d3] dark:text-[#388efa]">
                     {isCandidateMode ? t("tipForClient") : t("tipForFreelancer")}
                   </p>
                   <p className="text-[#090a0c] dark:text-[#f0f2f5]">
@@ -236,7 +236,7 @@ export function RecommendationExplanationDialog({
 
               {explanation.summary && (
                 <div className="rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-4 dark:border-white/10 dark:bg-[#1a1d21]">
-                  <p className="mb-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+                  <p className="mb-1 font-mono text-[10.5px] font-semibold text-[#686c72] dark:text-[#9a9fa5]">
                     {t("summaryTitle")}
                   </p>
                   <p className="text-xs leading-relaxed text-[#4b5563] sm:text-sm dark:text-[#e4e4e7]">
@@ -247,7 +247,7 @@ export function RecommendationExplanationDialog({
 
               {explanation.claims && explanation.claims.length > 0 && (
                 <div className="space-y-2.5">
-                  <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#686c72] dark:text-[#9a9fa5]">
+                  <p className="font-mono text-[10.5px] font-semibold text-[#686c72] dark:text-[#9a9fa5]">
                     {t("matchedRequirements")}
                   </p>
                   <div className="space-y-2">

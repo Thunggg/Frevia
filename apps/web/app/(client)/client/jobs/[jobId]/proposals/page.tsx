@@ -37,7 +37,7 @@ export default async function ClientJobProposalsPage({
               <Button
                 asChild
                 variant="outline"
-                className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
+                className="rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/15"
               >
                 <Link href={`/client/jobs/${jobId}`}>
                   <ArrowLeft className="mr-2 size-4" />

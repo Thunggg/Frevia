@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useQueryClient } from "@tanstack/react-query";
 import {
@@ -24,20 +24,27 @@ import {
 import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
 import { contractApiRequest } from "@/apiRequests/contract";
 import { useActionPermission } from "@/hooks/use-action-permission";
-import type { SharedFileType } from "@shared/types";
+import { validateUploadFile } from "@/lib/file-upload-validation";
+import { getApiErrorMessage } from "@/lib/http";
+import {
+  getEffectiveContractDeadlineMs,
+  type SharedFileType,
+} from "@shared/types";
 
 interface ContractSharedFilesSidebarProps {
   contractId: number;
   sharedFiles: SharedFileType[];
-  isFreelancer: boolean;
+  currentUserId?: number | null;
   contractStatus?: string;
   contractExpiresAt?: string | Date | null;
 }
 
+const ONE_HOUR_MS = 60 * 60 * 1000;
+
 export function ContractSharedFilesSidebar({
   contractId,
   sharedFiles = [],
-  isFreelancer,
+  currentUserId,
   contractStatus,
   contractExpiresAt,
 }: ContractSharedFilesSidebarProps) {
@@ -51,9 +58,16 @@ export function ContractSharedFilesSidebar({
   const canUploadSharedFile = can("POST", "/api/contracts/:contractId/files");
   const canDeleteSharedFile = can("DELETE", "/api/contracts/:contractId/files/:fileId");
 
-  const isContractExpired =
+  const [nowMs, setNowMs] = useState(() => Date.now());
+  useEffect(() => {
+    const timer = window.setInterval(() => setNowMs(Date.now()), 30_000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const isContractExpired = Boolean(
     contractExpiresAt &&
-    new Date(contractExpiresAt).getTime() < Date.now();
+      getEffectiveContractDeadlineMs(contractExpiresAt) < nowMs,
+  );
 
   const isUploadAllowedStatus =
     contractStatus === "ACTIVE" ||
@@ -93,8 +107,15 @@ export function ContractSharedFilesSidebar({
     const file = e.target.files?.[0];
     if (!file || !canUploadSharedFile) return;
 
-    if (file.size > 25 * 1024 * 1024) {
+    const validationError = validateUploadFile(file);
+    if (validationError === "size") {
       toastError({ message: t("fileTooLarge") });
+      if (fileInputRef.current) fileInputRef.current.value = "";
+      return;
+    }
+    if (validationError === "type") {
+      toastError({ message: t("invalidFileType") });
+      if (fileInputRef.current) fileInputRef.current.value = "";
       return;
     }
 
@@ -105,8 +126,10 @@ export function ContractSharedFilesSidebar({
         queryKey: ["contract-shared-files", contractId],
       });
       toastSuccess({ message: t("uploaded", { name: file.name }) });
-    } catch {
-      toastError({ message: t("uploadFailed") });
+    } catch (error) {
+      toastError({
+        message: getApiErrorMessage(error, t("uploadFailed")),
+      });
     } finally {
       setIsUploading(false);
       if (fileInputRef.current) {
@@ -125,8 +148,10 @@ export function ContractSharedFilesSidebar({
       });
       toastSuccess({ message: t("deleted", { name: fileName }) });
       setFileToDelete(null);
-    } catch {
-      toastError({ message: t("deleteFailed") });
+    } catch (error) {
+      toastError({
+        message: getApiErrorMessage(error, t("deleteFailed")),
+      });
     } finally {
       setDeletingId(null);
     }
@@ -142,7 +167,7 @@ export function ContractSharedFilesSidebar({
       <div className="flex items-center justify-between border-b border-[#090a0c]/12 pb-3 dark:border-white/10">
         <div className="flex items-center gap-2">
           <Paperclip className="size-4 text-[#0069D3] dark:text-[#388efa]" />
-          <h3 className="font-mono text-xs font-bold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
+          <h3 className="font-mono text-xs font-bold text-[#090a0c] dark:text-[#f0f2f5]">
             {t("title")}
           </h3>
           <span className="rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-2 py-0.5 font-mono text-[10px] font-semibold tabular-nums text-[#686c72] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
@@ -163,7 +188,7 @@ export function ContractSharedFilesSidebar({
               variant="ghost"
               disabled={isUploading}
               onClick={() => fileInputRef.current?.click()}
-              className="h-7 cursor-pointer rounded-none px-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-[#0069D3] hover:bg-[#0069D3]/10 dark:text-[#388efa]"
+              className="h-7 cursor-pointer rounded-none px-2.5 font-mono text-[11px] font-medium text-[#0069D3] hover:bg-[#0069D3]/10 dark:text-[#388efa]"
             >
               {isUploading ? (
                 <Loader2 className="mr-1.5 size-3 animate-spin" />
@@ -206,7 +231,7 @@ export function ContractSharedFilesSidebar({
                         {fileName}
                       </a>
                       {isContractPdf && (
-                        <span className="shrink-0 inline-flex items-center rounded-none border border-[#0069d3]/30 bg-[#0069d3]/10 px-1.5 py-0.5 font-mono text-[9px] font-medium uppercase tracking-[0.04em] text-[#0069d3] dark:border-[#388efa]/30 dark:bg-[#388efa]/10 dark:text-[#388efa]">
+                        <span className="shrink-0 inline-flex items-center rounded-none border border-[#0069d3]/30 bg-[#0069d3]/10 px-1.5 py-0.5 font-mono text-[9px] font-medium text-[#0069d3] dark:border-[#388efa]/30 dark:bg-[#388efa]/10 dark:text-[#388efa]">
                           Signed Contract
                         </span>
                       )}
@@ -229,21 +254,27 @@ export function ContractSharedFilesSidebar({
                     <Download className="size-3.5" />
                   </a>
 
-                  {/* Delete button (client or uploader) - Disabled for official signed contract PDF */}
-                  {!isFreelancer && canDeleteSharedFile && !isContractPdf && (
-                    <button
-                      onClick={() => setFileToDelete({ id: file.id, fileName })}
-                      disabled={deletingId === file.id}
-                      title={t("deleteTooltip")}
-                      className="flex size-7 cursor-pointer items-center justify-center rounded-none text-[#686c72] transition-colors hover:bg-rose-50 hover:text-rose-600 dark:text-[#9a9fa5] dark:hover:bg-rose-950/40"
-                    >
-                      {deletingId === file.id ? (
-                        <Loader2 className="size-3.5 animate-spin" />
-                      ) : (
-                        <Trash2 className="size-3.5" />
-                      )}
-                    </button>
-                  )}
+                  {/* Delete button (uploader only, within 1 hour, on active/modifiable contract) */}
+                  {canDeleteSharedFile &&
+                    !isContractPdf &&
+                    isUploadAllowedStatus &&
+                    !isContractExpired &&
+                    currentUserId != null &&
+                    file.uploaderId === currentUserId &&
+                    nowMs - new Date(file.createdAt).getTime() <= ONE_HOUR_MS && (
+                      <button
+                        onClick={() => setFileToDelete({ id: file.id, fileName })}
+                        disabled={deletingId === file.id}
+                        title={t("deleteTooltip")}
+                        className="flex size-7 cursor-pointer items-center justify-center rounded-none text-[#686c72] transition-colors hover:bg-rose-50 hover:text-rose-600 dark:text-[#9a9fa5] dark:hover:bg-rose-950/40"
+                      >
+                        {deletingId === file.id ? (
+                          <Loader2 className="size-3.5 animate-spin" />
+                        ) : (
+                          <Trash2 className="size-3.5" />
+                        )}
+                      </button>
+                    )}
                 </div>
               </div>
             );
@@ -288,7 +319,7 @@ export function ContractSharedFilesSidebar({
                     void handleDeleteFile(fileToDelete.id, fileToDelete.fileName);
                   }
                 }}
-                className="w-full cursor-pointer rounded-none bg-rose-600 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-white hover:bg-rose-700"
+                className="w-full cursor-pointer rounded-none bg-rose-600 font-mono text-[11px] font-semibold text-white hover:bg-rose-700"
               >
                 {deletingId !== null ? (
                   <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -299,7 +330,7 @@ export function ContractSharedFilesSidebar({
               </Button>
               <AlertDialogCancel
                 disabled={deletingId !== null}
-                className="w-full cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
+                className="w-full cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/15"
               >
                 {tCommon("cancel")}
               </AlertDialogCancel>

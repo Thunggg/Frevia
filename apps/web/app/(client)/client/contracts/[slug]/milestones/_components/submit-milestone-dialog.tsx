@@ -33,8 +33,13 @@ import {
 import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
 import { contractApiRequest, extractContractData } from "@/apiRequests/contract";
 import { useActionPermission } from "@/hooks/use-action-permission";
-import { ApiFail } from "@/lib/http";
-import type { MilestoneFileType, MilestoneType } from "@shared/types";
+import { validateUploadFile } from "@/lib/file-upload-validation";
+import { getApiErrorMessage } from "@/lib/http";
+import {
+  getEffectiveContractDeadlineMs,
+  type MilestoneFileType,
+  type MilestoneType,
+} from "@shared/types";
 
 interface SubmitMilestoneDialogProps {
   contractId: number;
@@ -75,7 +80,8 @@ export function SubmitMilestoneDialog({
   const [isRemovingFile, setIsRemovingFile] = useState(false);
 
   const isContractExpired = Boolean(
-    contractExpiresAt && new Date(contractExpiresAt).getTime() <= Date.now()
+    contractExpiresAt &&
+      getEffectiveContractDeadlineMs(contractExpiresAt) < Date.now(),
   );
 
   useEffect(() => {
@@ -152,8 +158,15 @@ export function SubmitMilestoneDialog({
     const file = files[0];
     if (!file) return;
 
-    if (file.size > 25 * 1024 * 1024) {
+    const validationError = validateUploadFile(file);
+    if (validationError === "size") {
       toastError({ message: t("fileTooLarge") });
+      if (fileInputRef.current) fileInputRef.current.value = "";
+      return;
+    }
+    if (validationError === "type") {
+      toastError({ message: t("invalidFileType") });
+      if (fileInputRef.current) fileInputRef.current.value = "";
       return;
     }
 
@@ -170,10 +183,7 @@ export function SubmitMilestoneDialog({
       toastSuccess({ message: t("uploaded", { name: file.name }) });
     } catch (error) {
       toastError({
-        message:
-          error instanceof ApiFail
-            ? error.response.error.message
-            : t("uploadFailed"),
+        message: getApiErrorMessage(error, t("uploadFailed")),
       });
     } finally {
       setIsUploadingFile(false);
@@ -203,10 +213,7 @@ export function SubmitMilestoneDialog({
       setFileToRemove(null);
     } catch (error) {
       toastError({
-        message:
-          error instanceof ApiFail
-            ? error.response.error.message
-            : t("removeFileFailed"),
+        message: getApiErrorMessage(error, t("removeFileFailed")),
       });
     } finally {
       setIsRemovingFile(false);
@@ -284,10 +291,7 @@ export function SubmitMilestoneDialog({
       onOpenChange(false);
     } catch (error) {
       toastError({
-        message:
-          error instanceof ApiFail
-            ? error.response.error.message
-            : t("submitFailed"),
+        message: getApiErrorMessage(error, t("submitFailed")),
       });
     } finally {
       setIsSubmitting(false);
@@ -371,7 +375,7 @@ export function SubmitMilestoneDialog({
                   variant="outline"
                   size="sm"
                   onClick={handleAddLink}
-                  className="h-8 shrink-0 cursor-pointer rounded-none border-[#090a0c]/15 bg-transparent px-2.5 font-mono text-[11px] uppercase tracking-[0.05em] hover:bg-[#f4f5f7] dark:border-white/15 dark:hover:bg-[#1a1d21]"
+                  className="h-8 shrink-0 cursor-pointer rounded-none border-[#090a0c]/15 bg-transparent px-2.5 font-mono text-[11px] hover:bg-[#f4f5f7] dark:border-white/15 dark:hover:bg-[#1a1d21]"
                 >
                   <Plus className="mr-1 size-3" />
                   {t("addLink")}
@@ -521,7 +525,7 @@ export function SubmitMilestoneDialog({
             size="sm"
             onClick={() => onOpenChange(false)}
             disabled={isSubmitting || isUploadingFile}
-            className="h-8 cursor-pointer rounded-none border-[#090a0c]/15 bg-transparent px-3 font-mono text-[11px] uppercase tracking-[0.06em] hover:bg-[#f4f5f7] dark:border-white/15 dark:hover:bg-[#1a1d21]"
+            className="h-8 cursor-pointer rounded-none border-[#090a0c]/15 bg-transparent px-3 font-mono text-[11px] hover:bg-[#f4f5f7] dark:border-white/15 dark:hover:bg-[#1a1d21]"
           >
             {tCommon("cancel")}
           </Button>
@@ -531,7 +535,7 @@ export function SubmitMilestoneDialog({
               form="submit-milestone-form"
               size="sm"
               disabled={isSubmitting || isUploadingFile || isContractExpired}
-              className="h-8 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-4 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white disabled:opacity-50 dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+              className="h-8 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-4 font-mono text-[11px] font-semibold text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white disabled:opacity-50 dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
             >
               {isSubmitting ? (
                 <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -567,7 +571,7 @@ export function SubmitMilestoneDialog({
                   variant="destructive"
                   disabled={isRemovingFile}
                   onClick={() => void handleConfirmRemoveFile()}
-                  className="w-full cursor-pointer rounded-none bg-rose-600 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-white hover:bg-rose-700"
+                  className="w-full cursor-pointer rounded-none bg-rose-600 font-mono text-[11px] font-semibold text-white hover:bg-rose-700"
                 >
                   {isRemovingFile ? (
                     <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -578,7 +582,7 @@ export function SubmitMilestoneDialog({
                 </Button>
                 <AlertDialogCancel
                   disabled={isRemovingFile}
-                  className="w-full cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
+                  className="w-full cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/15"
                 >
                   {tCommon("cancel")}
                 </AlertDialogCancel>

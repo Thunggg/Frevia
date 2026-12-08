@@ -36,7 +36,9 @@ export function AiOpsContent() {
   const t = useTranslations("adminAiOps");
   const { can } = useActionPermission();
 
-  const canReindex = can("POST", "/api/recommendations/reindex");
+  const canReindex =
+    can("POST", "/api/admin/ai/reindex") ||
+    can("POST", "/api/recommendations/reindex");
   const canProcessOutbox = can("POST", "/api/recommendations/outbox/process");
 
   const [activeTab, setActiveTab] = useState<AdminTab>("queue");
@@ -122,20 +124,23 @@ export function AiOpsContent() {
     }
   }, [activeTab, loadQueue, loadFlags]);
 
+  const hasAiOpsAccess = canReindex || canProcessOutbox;
+
   useEffect(() => {
+    if (!hasAiOpsAccess) return;
     void refreshActiveTab();
-  }, [refreshActiveTab]);
+  }, [hasAiOpsAccess, refreshActiveTab]);
 
   // Auto-refresh queue every 5s while on Queue tab
   useEffect(() => {
-    if (activeTab !== "queue") return;
+    if (!hasAiOpsAccess || activeTab !== "queue") return;
     const timer = setInterval(() => {
       void loadQueue();
     }, 5000);
     return () => clearInterval(timer);
-  }, [activeTab, loadQueue]);
+  }, [hasAiOpsAccess, activeTab, loadQueue]);
 
-  if (!canReindex && !canProcessOutbox) {
+  if (!hasAiOpsAccess) {
     return (
       <div className="space-y-6">
         <div>

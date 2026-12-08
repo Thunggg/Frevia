@@ -65,7 +65,7 @@ export function ClientDirectory() {
         </div>
         <Button
           type="submit"
-          className="h-10 shrink-0 cursor-pointer rounded-none border border-[var(--lp-inv-bg)] bg-[var(--lp-inv-bg)] px-5 font-mono text-xs uppercase tracking-[0.08em] text-[var(--lp-inv-fg)] shadow-none transition-colors hover:border-[var(--lp-accent)] hover:bg-[var(--lp-accent)] hover:text-white"
+          className="h-10 shrink-0 cursor-pointer rounded-none border border-[var(--lp-inv-bg)] bg-[var(--lp-inv-bg)] px-5 font-mono text-xs text-[var(--lp-inv-fg)] shadow-none transition-colors hover:border-[var(--lp-accent)] hover:bg-[var(--lp-accent)] hover:text-white"
         >
           {t("search")}
         </Button>
@@ -81,7 +81,7 @@ export function ClientDirectory() {
           <p className="text-sm text-[var(--lp-fg-muted)]">{t("loadError")}</p>
           <Button
             variant="outline"
-            className="mt-4 h-9 cursor-pointer rounded-none border-[var(--lp-ring)] font-mono text-xs uppercase tracking-[0.06em] shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
+            className="mt-4 h-9 cursor-pointer rounded-none border-[var(--lp-ring)] font-mono text-xs shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
             onClick={() => void query.refetch()}
           >
             {t("retry")}
@@ -101,7 +101,7 @@ export function ClientDirectory() {
           {search && (
             <Button
               variant="outline"
-              className="mt-4 h-9 cursor-pointer rounded-none border-[var(--lp-ring)] font-mono text-xs uppercase tracking-[0.06em] shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
+              className="mt-4 h-9 cursor-pointer rounded-none border-[var(--lp-ring)] font-mono text-xs shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
               onClick={() => {
                 setDraft("");
                 setSearch("");
@@ -115,7 +115,7 @@ export function ClientDirectory() {
       ) : (
         <>
           <p
-            className="font-mono text-[11px] uppercase tracking-[0.06em] tabular-nums text-[var(--lp-fg-muted)]"
+            className="font-mono text-[11px] tabular-nums text-[var(--lp-fg-muted)]"
             aria-live="polite"
           >
             {t("results", { count: query.data.total })}
@@ -160,7 +160,7 @@ export function ClientDirectory() {
                       client.bio?.trim() ||
                       t("noDescription")}
                   </p>
-                  <span className="mt-auto inline-flex w-full items-center justify-between border-t border-[var(--lp-ring)] pt-3 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg-sub)] transition-colors group-hover:text-[var(--lp-accent)]">
+                  <span className="mt-auto inline-flex w-full items-center justify-between border-t border-[var(--lp-ring)] pt-3 font-mono text-[11px] font-medium text-[var(--lp-fg-sub)] transition-colors group-hover:text-[var(--lp-accent)]">
                     <span>{t("viewProfile")}</span>
                     <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </span>

@@ -3039,9 +3039,37 @@
       "title": "Bạn có người theo dõi mới",
       "message": "{name} đã bắt đầu theo dõi bạn."
     },
+    "PROPOSAL_NEW": {
+      "title": "Có đề xuất mới",
+      "message": "Một freelancer đã gửi đề xuất cho công việc đang mở của bạn."
+    },
     "PROPOSAL_ACCEPTED": {
       "title": "Đề xuất của bạn đã được chấp nhận",
       "message": "Đề xuất của bạn cho {jobTitle} đã được chấp nhận. Hãy xem và ký hợp đồng để bắt đầu công việc."
+    },
+    "CONTRACT_CREATED": {
+      "title": "Cập nhật hợp đồng",
+      "message": "Hãy xem lại thông tin hợp đồng mới nhất trước khi bắt đầu công việc."
+    },
+    "PAYMENT_RELEASED": {
+      "title": "Cập nhật thanh toán",
+      "message": "Có cập nhật thanh toán mới cho hợp đồng của bạn."
+    },
+    "DISPUTE_OPENED": {
+      "title": "Cập nhật tranh chấp",
+      "message": "Có cập nhật mới về tranh chấp của cột mốc."
+    },
+    "MILESTONE_COMPLETED": {
+      "title": "Cột mốc hoàn thành",
+      "message": "Một cột mốc hoặc hợp đồng đã được hoàn tất."
+    },
+    "TASK_OVERDUE": {
+      "title": "Cột mốc quá hạn",
+      "message": "Một cột mốc đã quá hạn và cần bạn xử lý."
+    },
+    "JOB_ALERT": {
+      "title": "Thông báo hợp đồng & việc làm",
+      "message": "Có cập nhật mới liên quan đến hợp đồng hoặc công việc của bạn."
     },
     "REVIEW_RECEIVED": {
       "title": "Bạn có đánh giá mới",
@@ -3080,6 +3108,163 @@
       "title": "Xác minh CCCD bị từ chối",
       "message": "Hồ sơ xác minh danh tính (CCCD) của bạn đã bị từ chối.",
       "messageWithReason": "Hồ sơ xác minh danh tính (CCCD) của bạn đã bị từ chối. Lý do: {reviewNotes}"
+    },
+    "PROPOSAL_ACCEPTED_OFFER": {
+      "title": "Đề xuất của bạn đã được chấp nhận",
+      "message": "Bạn đã nhận được đề nghị hợp đồng cho {jobTitle}. Sau khi khách hàng ký quỹ khoản ban đầu, bạn sẽ được mời ký hợp đồng."
+    },
+    "CONTRACT_ACTIVATED": {
+      "title": "Hợp đồng đã kích hoạt",
+      "message": "Hợp đồng #{contractId} đã chính thức hoạt động. Có thể bắt đầu làm việc!"
+    },
+    "CONTRACT_SIGNED_BY_CLIENT": {
+      "title": "Khách hàng đã ký hợp đồng",
+      "message": "Khách hàng đã ký hợp đồng #{contractId}. Vui lòng xem và ký để kích hoạt hợp đồng."
+    },
+    "CONTRACT_OFFER_DECLINED": {
+      "title": "Đề nghị hợp đồng bị từ chối",
+      "message": "Freelancer đã từ chối đề nghị cho hợp đồng #{contractId}. Khoản giữ tiền tạm trên thẻ của bạn đã được tự động giải phóng.",
+      "messageWithReason": "Freelancer đã từ chối đề nghị cho hợp đồng #{contractId}. Lý do: {reason}. Khoản giữ tiền tạm trên thẻ của bạn đã được tự động giải phóng."
+    },
+    "CONTRACT_EXPIRED": {
+      "title": "Hợp đồng đã hết hạn",
+      "message": "Hợp đồng #{contractId} đã hết hạn trước khi hoàn tất việc ký. Khoản giữ tiền trên thẻ của bạn đã được giải phóng mà không thu phí."
+    },
+    "CONTRACT_CANCELLED_BY_CLIENT": {
+      "title": "Hợp đồng đã bị huỷ",
+      "message": "Hợp đồng #{contractId} đã bị khách hàng huỷ."
+    },
+    "CONTRACT_CANCELLED_BY_FREELANCER": {
+      "title": "Hợp đồng đã bị huỷ",
+      "message": "Hợp đồng #{contractId} đã bị freelancer huỷ."
+    },
+    "CONTRACT_AND_JOB_COMPLETED_CLIENT": {
+      "title": "Hợp đồng & Công việc đã hoàn thành",
+      "message": "Hợp đồng #{contractId} đã được đánh dấu Hoàn thành. Bây giờ bạn có thể để lại đánh giá."
+    },
+    "CONTRACT_AND_JOB_COMPLETED_FREELANCER": {
+      "title": "Hợp đồng & Công việc đã hoàn thành",
+      "message": "Khách hàng đã đánh dấu hợp đồng #{contractId} là Hoàn thành. Bây giờ bạn có thể để lại đánh giá."
+    },
+    "ALL_MILESTONES_SETTLED": {
+      "title": "Tất cả cột mốc đã quyết toán",
+      "message": "Tất cả cột mốc của hợp đồng #{contractId} (\"{jobTitle}\") đã được quyết toán. Bây giờ bạn có thể hoàn tất hợp đồng và để lại đánh giá."
+    },
+    "CONTRACT_COMPLETED": {
+      "title": "Hợp đồng đã hoàn thành",
+      "message": "Khách hàng đã đánh dấu hợp đồng #{contractId} là hoàn thành."
+    },
+    "MILESTONE_WORK_STARTED": {
+      "title": "Đã bắt đầu thực hiện cột mốc",
+      "message": "Freelancer đã bắt đầu làm việc cho cột mốc \"{milestoneTitle}\"."
+    },
+    "MILESTONE_SUBMITTED": {
+      "title": "Cột mốc đã nộp chờ duyệt",
+      "message": "Freelancer đã nộp sản phẩm cho cột mốc \"{milestoneTitle}\". Vui lòng kiểm tra và nghiệm thu."
+    },
+    "MILESTONE_REVISIONS_REQUESTED": {
+      "title": "Yêu cầu chỉnh sửa cột mốc",
+      "message": "Khách hàng đã yêu cầu chỉnh sửa cột mốc \"{milestoneTitle}\". Lý do: {reason}"
+    },
+    "MILESTONE_APPROVED": {
+      "title": "Sản phẩm cột mốc đã được duyệt",
+      "message": "Khách hàng đã phê duyệt sản phẩm của bạn cho cột mốc \"{milestoneTitle}\"."
+    },
+    "MILESTONE_AUTO_APPROVED": {
+      "title": "Cột mốc tự động duyệt & giải ngân",
+      "message": "Không có phản hồi nào trong vòng 7 ngày cho \"{milestoneTitle}\". Cột mốc đã tự động hoàn thành và tiền ký quỹ đã được giải ngân cho freelancer."
+    },
+    "MILESTONE_FUNDED": {
+      "title": "Cột mốc đã được ký quỹ",
+      "message": "Khách hàng đã nạp ${amount} vào ký quỹ cho cột mốc \"{milestoneTitle}\". Có thể bắt đầu làm việc!"
+    },
+    "MILESTONE_PAYMENT_RELEASED_FREELANCER": {
+      "title": "Đã giải ngân thanh toán cột mốc",
+      "message": "Khách hàng đã giải ngân ${amount} cho cột mốc \"{milestoneTitle}\". Tiền đã được chuyển vào tài khoản Stripe của bạn."
+    },
+    "MILESTONE_PAYMENT_RELEASED_CLIENT": {
+      "title": "Đã giải ngân thanh toán cột mốc",
+      "message": "Bạn đã giải ngân ${amount} cho freelancer ở cột mốc \"{milestoneTitle}\"."
+    },
+    "MILESTONE_PAYMENT_AUTO_RELEASED": {
+      "title": "Tự động giải ngân cột mốc",
+      "message": "Khách hàng không phản hồi trong 7 ngày sau khi bạn nộp bài cho \"{milestoneTitle}\". Khoản ký quỹ (${amount} thực nhận) đã được tự động chuyển vào tài khoản Stripe của bạn."
+    },
+    "MILESTONE_ESCROW_REFUNDED": {
+      "title": "Đã hoàn tiền ký quỹ cột mốc",
+      "message": "Khoản tiền ${amount} của cột mốc \"{milestoneTitle}\" đã được tự động hoàn về thẻ thanh toán của bạn."
+    },
+    "MILESTONE_OVERDUE_CLIENT_FUNDED": {
+      "title": "Cột mốc bị quá hạn",
+      "message": "Freelancer đã trễ hạn cho \"{milestoneTitle}\". Trạng thái cột mốc chuyển sang Trễ hạn. Bạn có thể yêu cầu hoàn tiền hoặc cho phép freelancer nộp bài trễ."
+    },
+    "MILESTONE_OVERDUE_CLIENT": {
+      "title": "Cột mốc bị quá hạn",
+      "message": "Freelancer đã trễ hạn cho \"{milestoneTitle}\". Trạng thái cột mốc đã chuyển sang Trễ hạn."
+    },
+    "MILESTONE_OVERDUE_FREELANCER_FUNDED": {
+      "title": "Cột mốc bị đánh dấu Trễ hạn",
+      "message": "Bạn đã trễ hạn cho \"{milestoneTitle}\". Cột mốc chuyển sang Trễ hạn. Vui lòng nộp sản phẩm sớm nhất có thể."
+    },
+    "MILESTONE_OVERDUE_FREELANCER": {
+      "title": "Cột mốc bị đánh dấu Trễ hạn",
+      "message": "Bạn đã trễ hạn cho \"{milestoneTitle}\". Trạng thái cột mốc đã chuyển sang Trễ hạn."
+    },
+    "MILESTONE_ESCROW_REFUNDED_FREELANCER_LATE": {
+      "title": "Tiền ký quỹ đã hoàn lại cho khách hàng",
+      "message": "Tiền ký quỹ (${amount}) cho cột mốc \"{milestoneTitle}\" đã được hoàn lại cho khách hàng (quá hạn mà chưa nộp sản phẩm)."
+    },
+    "MILESTONE_ESCROW_REFUNDED_FREELANCER_OVERDUE": {
+      "title": "Tiền ký quỹ đã hoàn lại cho khách hàng",
+      "message": "Tiền ký quỹ (${amount}) cho cột mốc \"{milestoneTitle}\" đã được hoàn lại cho khách hàng (chưa bắt đầu làm việc / quá hạn)."
+    },
+    "DISPUTE_OPENED_MILESTONE": {
+      "title": "Có tranh chấp mới trên cột mốc",
+      "message": "Một tranh chấp đã được mở cho cột mốc \"{milestoneTitle}\". Lý do: {reason}. Vui lòng xem xét phương án chia quỹ đề xuất."
+    },
+    "DISPUTE_PROPOSAL_ACCEPTED": {
+      "title": "Đề xuất giải quyết tranh chấp được chấp nhận",
+      "message": "Phương án chia quỹ cho cột mốc \"{milestoneTitle}\" đã được chấp nhận. Tiền đã được quyết toán theo thoả thuận."
+    },
+    "DISPUTE_PROPOSAL_DECLINED": {
+      "title": "Đề xuất giải quyết tranh chấp bị từ chối",
+      "message": "Phương án chia quỹ cho cột mốc \"{milestoneTitle}\" đã bị từ chối. Lý do: {reason}. Bạn có thể chuyển tranh chấp lên Chuyên gia Frevia."
+    },
+    "DISPUTE_WITHDRAWN": {
+      "title": "Tranh chấp đã được rút lại",
+      "message": "Tranh chấp cho cột mốc \"{milestoneTitle}\" đã được người mở rút lại. Trạng thái cột mốc đã được khôi phục."
+    },
+    "DISPUTE_ESCALATED": {
+      "title": "Tranh chấp đã chuyển lên Chuyên gia",
+      "message": "Tranh chấp cho cột mốc \"{milestoneTitle}\" đã được chuyển lên Chuyên gia Frevia để phân xử bắt buộc."
+    },
+    "DISPUTE_RESOLVED_EXPERT": {
+      "title": "Chuyên gia Frevia đã phân xử tranh chấp",
+      "message": "Chuyên gia Frevia đã giải quyết tranh chấp cho cột mốc \"{milestoneTitle}\". Kết quả: hoàn ${clientAmount} cho Khách hàng, giải ngân ${freelancerAmount} cho Freelancer."
+    },
+    "JOB_EXPIRED_CLIENT": {
+      "title": "Công việc đã hết hạn",
+      "message": "Công việc \"{jobTitle}\" của bạn đã hết hạn vì đã qua hạn nộp đề xuất."
+    },
+    "JOB_EXPIRED_FREELANCER": {
+      "title": "Công việc đã hết hạn",
+      "message": "Công việc \"{jobTitle}\" mà bạn đã ứng tuyển đã hết hạn."
+    },
+    "JOB_UPDATED": {
+      "title": "Công việc đã được cập nhật",
+      "message": "Công việc \"{jobTitle}\" bạn đã ứng tuyển vừa được khách hàng cập nhật."
+    },
+    "DEMO_PROFILE_UPDATED": {
+      "title": "Hồ sơ freelancer đã cập nhật",
+      "message": "{name} đã thêm kỹ năng và thông tin portfolio mới."
+    },
+    "DEMO_CONTRACT_READY": {
+      "title": "Trạng thái hợp đồng đã cập nhật",
+      "message": "Hãy xem lại chi tiết hợp đồng mới nhất trước khi bắt đầu công việc."
+    },
+    "DEMO_ACCOUNT_READY": {
+      "title": "Không gian làm việc đã sẵn sàng",
+      "message": "Tài khoản của bạn đã sẵn sàng để trải nghiệm hệ thống."
     }
   },
   "freelancerProfile": {
@@ -4835,6 +5020,7 @@
       "deleteHint": "Bạn có chắc muốn xóa \"{name}\"? Hành động này không thể hoàn tác.",
       "confirmDelete": "Xóa tệp",
       "fileTooLarge": "Dung lượng tệp vượt quá giới hạn 25MB.",
+      "invalidFileType": "Định dạng tệp không được phép vì lý do bảo mật.",
       "uploaded": "Đã tải lên \"{name}\" thành công!",
       "uploadFailed": "Không thể tải tệp lên. Vui lòng thử lại.",
       "deleted": "Đã xóa \"{name}\".",
@@ -5110,6 +5296,7 @@
       "deleteHint": "Bạn có chắc muốn xóa tệp \"{name}\"? Hành động này không thể hoàn tác.",
       "confirmDelete": "Xóa tệp",
       "fileTooLarge": "Dung lượng tệp vượt quá giới hạn 25MB.",
+      "invalidFileType": "Định dạng tệp không được phép vì lý do bảo mật.",
       "uploaded": "Đã tải lên tệp \"{name}\" thành công!",
       "uploadFailed": "Không thể tải tệp lên. Vui lòng thử lại.",
       "deleteConfirm": "Bạn có chắc muốn xóa tệp \"{name}\" không?",
@@ -5129,6 +5316,7 @@
       "emptyDesc": "Tải lên các tài liệu mô tả, tài nguyên hoặc đặc tả cần thiết cho cột mốc này.",
       "submittedBadge": "Đã nộp",
       "cannotDeleteSubmitted": "Tệp đã nộp không thể xóa.",
+      "lockedUploadDisabled": "Tính năng tải lên và xóa tệp đã khóa khi cột mốc hoàn thành hoặc đang tranh chấp.",
       "contractExpiredUploadDisabled": "Hợp đồng đã hết hạn. Đã khóa tải lên tệp mới."
     },
     "activity": {
@@ -5154,6 +5342,7 @@
     "submitDialog": {
       "invalidUrl": "Vui lòng nhập đường dẫn hợp lệ (vd: https://github.com/...)",
       "fileTooLarge": "Tệp vượt quá giới hạn 25MB",
+      "invalidFileType": "Định dạng tệp không được phép vì lý do bảo mật.",
       "uploaded": "Đã tải lên \"{name}\"",
       "uploadFailed": "Không thể tải tệp lên. Vui lòng thử lại.",
       "removedFile": "Đã gỡ tệp đính kèm",
@@ -5354,7 +5543,9 @@
       "evidenceSelectShared": "Chọn từ tệp chia sẻ hợp đồng:",
       "evidenceRemoveTooltip": "Xóa tệp trước khi gửi",
       "evidenceLockedNotice": "* Tệp bằng chứng đã tải lên sẽ được lưu trữ cố định và không thể chỉnh sửa hoặc xóa nhằm bảo đảm tính minh bạch trong phán quyết.",
-      "evidenceUploadError": "Không thể tải lên tệp bằng chứng."
+      "evidenceUploadError": "Không thể tải lên tệp bằng chứng.",
+      "fileTooLarge": "Dung lượng tệp vượt quá giới hạn 25MB.",
+      "invalidFileType": "Định dạng tệp không được phép vì lý do bảo mật."
     },
     "detailSheet": {
       "loading": "Đang tải chi tiết yêu cầu giải quyết...",
@@ -5411,6 +5602,8 @@
       "reviewError": "Không thể gửi phản hồi về phán quyết.",
       "maxEvidenceToast": "Bạn chỉ có thể đính kèm tối đa 5 tệp bằng chứng.",
       "evidenceUploadError": "Không thể tải lên tệp bằng chứng.",
+      "fileTooLarge": "Dung lượng tệp vượt quá giới hạn 25MB.",
+      "invalidFileType": "Định dạng tệp không được phép vì lý do bảo mật.",
       "uploadingFile": "Đang tải...",
       "chooseFile": "Chọn tệp"
     },

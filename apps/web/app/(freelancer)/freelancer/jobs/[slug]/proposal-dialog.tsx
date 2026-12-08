@@ -239,7 +239,7 @@ export function ProposalDialog({
               control={form.control}
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
+                  <FieldLabel className="font-mono text-[11px] font-medium text-[#090a0c] dark:text-[#f0f2f5]">
                     {t("coverLetter")}
                   </FieldLabel>
                   <Textarea
@@ -268,7 +268,7 @@ export function ProposalDialog({
                 render={({ field, fieldState }) => (
                   <Field data-invalid={fieldState.invalid}>
                     <div className="flex flex-col gap-0.5">
-                      <FieldLabel className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
+                      <FieldLabel className="font-mono text-[11px] font-medium text-[#090a0c] dark:text-[#f0f2f5]">
                         {t("bid")}
                       </FieldLabel>
                       {budgetMin || budgetMax ? (
@@ -328,7 +328,7 @@ export function ProposalDialog({
                 render={({ field, fieldState }) => (
                   <Field data-invalid={fieldState.invalid}>
                     <div className="flex flex-col gap-0.5">
-                      <FieldLabel className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
+                      <FieldLabel className="font-mono text-[11px] font-medium text-[#090a0c] dark:text-[#f0f2f5]">
                         {t("deliveryDays")}
                       </FieldLabel>
                       {deadline && maxDaysFromDeadline ? (
@@ -377,7 +377,7 @@ export function ProposalDialog({
               <Button
                 type="button"
                 variant="outline"
-                className="h-10 cursor-pointer rounded-none border-[#090a0c]/15 bg-transparent font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#090a0c] hover:border-[#0069d3] hover:text-[#0069d3] dark:border-white/12 dark:text-[#f0f2f5] dark:hover:border-[#388efa] dark:hover:text-[#388efa]"
+                className="h-10 cursor-pointer rounded-none border-[#090a0c]/15 bg-transparent font-mono text-[11px] font-medium text-[#090a0c] hover:border-[#0069d3] hover:text-[#0069d3] dark:border-white/12 dark:text-[#f0f2f5] dark:hover:border-[#388efa] dark:hover:text-[#388efa]"
                 disabled={action !== null}
                 onClick={() => void saveDraft()}
               >
@@ -390,7 +390,7 @@ export function ProposalDialog({
             {canCreate ? (
               <Button
                 type="submit"
-                className="h-10 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                className="h-10 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] font-medium text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                 disabled={action !== null}
               >
                 {action === "submit" ? (

@@ -108,6 +108,7 @@ describe('DisputeService', () => {
       findDisputeById: jest.fn(),
       findDisputeByMilestoneId: jest.fn(),
       findDisputeFilesByIds: jest.fn(),
+      findContractSharedFilesByIds: jest.fn(),
       createDisputeFile: jest.fn(),
       createDisputeTransaction: jest.fn(),
       declineDisputeTransaction: jest.fn(),
@@ -249,6 +250,59 @@ describe('DisputeService', () => {
           evidenceFiles: tooManyFiles,
         }),
       ).rejects.toThrow(BadRequestException);
+    });
+
+    it('links contract shared files via sharedFileId when valid', async () => {
+      repo.findMilestoneWithContract.mockResolvedValue(
+        mockMilestone as unknown as any,
+      );
+      repo.findContractSharedFilesByIds.mockResolvedValue([
+        {
+          id: 77,
+          contractId: 100,
+          uploaderId: 2,
+          fileUrl: 'https://cloudinary.com/spec.pdf',
+          publicId: 'frevia/contracts/100/spec',
+          fileName: 'spec.pdf',
+        } as any,
+      ]);
+      repo.createDisputeTransaction.mockResolvedValue(mockDispute as any);
+
+      await service.createDispute(1, {
+        milestoneId: 10,
+        reason: 'Spec mismatch',
+        description: 'Deliverable does not match shared contract spec.',
+        resolutionType: DisputeResolutionType.FULL_REFUND,
+        evidenceFiles: [{ sharedFileId: 77 }],
+      });
+
+      expect(repo.findContractSharedFilesByIds).toHaveBeenCalledWith([77], 100);
+      expect(repo.createDisputeTransaction).toHaveBeenCalledWith(
+        expect.objectContaining({
+          sharedFilesMap: {
+            77: expect.objectContaining({
+              fileName: 'spec.pdf',
+            }),
+          },
+        }),
+      );
+    });
+
+    it('rejects dispute if sharedFileId does not belong to contract', async () => {
+      repo.findMilestoneWithContract.mockResolvedValue(
+        mockMilestone as unknown as any,
+      );
+      repo.findContractSharedFilesByIds.mockResolvedValue([]);
+
+      await expect(
+        service.createDispute(1, {
+          milestoneId: 10,
+          reason: 'Invalid shared file',
+          description: 'Trying to attach shared file from another contract.',
+          resolutionType: DisputeResolutionType.FULL_REFUND,
+          evidenceFiles: [{ sharedFileId: 999 }],
+        }),
+      ).rejects.toThrow(ForbiddenException);
     });
   });
 

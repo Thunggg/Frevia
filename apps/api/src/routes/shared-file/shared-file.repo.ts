@@ -59,6 +59,7 @@ export class SharedFileRepository {
       where: { id: contractId },
       select: {
         id: true,
+        slug: true,
         clientId: true,
         freelancerId: true,
         status: true,

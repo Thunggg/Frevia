@@ -260,7 +260,7 @@ export function IdentityVerificationForm({
   return (
     <form className="mt-5 space-y-5" onSubmit={submit}>
       <div className="space-y-2">
-        <Label className="font-mono text-[11px] font-medium uppercase tracking-[0.06em]">
+        <Label className="font-mono text-[11px] font-medium">
           {t("documentTypeLabel")}
         </Label>
         <Select

@@ -303,7 +303,7 @@ export function MilestoneOverviewTab({
                 <Button
                   size="sm"
                   onClick={onSubmitWork}
-                  className="h-7 shrink-0 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-3 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                  className="h-7 shrink-0 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-3 font-mono text-[10px] font-medium text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                 >
                   <Upload className="mr-1 size-3" />
                   {milestone.status === "LATE"
@@ -337,7 +337,7 @@ export function MilestoneOverviewTab({
                 disabled={Boolean(startWorkBlockedReason)}
                 title={startWorkBlockedReason ?? undefined}
                 onClick={onStartWork}
-                className="h-7 shrink-0 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-3 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white disabled:opacity-50 dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                className="h-7 shrink-0 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-3 font-mono text-[10px] font-medium text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white disabled:opacity-50 dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
               >
                 {startWorkBlockedReason ? (
                   <Lock className="mr-1 size-3" />
@@ -364,7 +364,7 @@ export function MilestoneOverviewTab({
               <Button
                 size="sm"
                 onClick={onFund}
-                className="h-7 shrink-0 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-3 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                className="h-7 shrink-0 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-3 font-mono text-[10px] font-medium text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
               >
                 <CreditCard className="mr-1 size-3" />
                 {tCard("fundEscrow")}
@@ -482,7 +482,7 @@ export function MilestoneOverviewTab({
                 <Button
                   size="sm"
                   onClick={() => onReviewSubmission(latestSubmission)}
-                  className="h-8 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                  className="h-8 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-4 font-mono text-[11px] font-medium text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                 >
                   <Check className="mr-1.5 size-3.5" />
                   {t("reviewApproveDelivery")}
@@ -497,7 +497,7 @@ export function MilestoneOverviewTab({
                   <Button
                     size="sm"
                     onClick={onSubmitWork}
-                    className="h-8 cursor-pointer rounded-none bg-amber-600 px-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-white hover:bg-amber-700"
+                    className="h-8 cursor-pointer rounded-none bg-amber-600 px-4 font-mono text-[11px] font-medium text-white hover:bg-amber-700"
                   >
                     <RotateCcw className="mr-1.5 size-3.5" />
                     {t("resubmitUpdatedWork")}
@@ -512,7 +512,7 @@ export function MilestoneOverviewTab({
                   <Button
                     size="sm"
                     onClick={onRelease}
-                    className="h-8 cursor-pointer rounded-none bg-emerald-600 px-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-white hover:bg-emerald-700"
+                    className="h-8 cursor-pointer rounded-none bg-emerald-600 px-4 font-mono text-[11px] font-medium text-white hover:bg-emerald-700"
                   >
                     <Check className="mr-1.5 size-3.5" />
                     {tCard("releasePayment")}
@@ -540,7 +540,7 @@ export function MilestoneOverviewTab({
                 <Button
                   size="sm"
                   onClick={onSubmitWork}
-                  className="mt-2 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                  className="mt-2 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-3.5 font-mono text-[11px] font-medium text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                 >
                   <Upload className="mr-1.5 size-3.5" />
                   {t("deliverWorkNow")}

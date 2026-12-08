@@ -49,6 +49,10 @@ describe('Payment Management (UF-153 to UF-165)', () => {
     handleEscrowDepositSuccess: jest.fn(),
     approvePendingSubmissionsForMilestone: jest.fn().mockResolvedValue(0),
     syncContractCompletion: jest.fn().mockResolvedValue(false),
+    applyManualReleaseTransaction: jest.fn().mockResolvedValue({
+      released: true,
+      contractCompleted: false,
+    }),
     applyMilestoneRefundTransaction: jest.fn().mockResolvedValue({
       refunded: true,
       contractCompleted: false,
@@ -376,8 +380,10 @@ describe('Payment Management (UF-153 to UF-165)', () => {
       stripeService.createTransfer.mockResolvedValueOnce({
         id: 'tr_payout_123',
       });
-      repo.updateMilestonePaymentStatus.mockResolvedValueOnce({});
-      repo.createTransaction.mockResolvedValueOnce({});
+      repo.applyManualReleaseTransaction.mockResolvedValueOnce({
+        released: true,
+        contractCompleted: false,
+      });
 
       const result = await service.releaseMilestone(1, 10, 20);
 
@@ -389,11 +395,14 @@ describe('Payment Management (UF-153 to UF-165)', () => {
           transferGroup: 'contract_10',
         }),
       );
-      expect(repo.updateMilestonePaymentStatus).toHaveBeenCalledWith(
-        20,
-        MilestonePaymentStatus.RELEASED,
-        MilestoneStatus.COMPLETED,
-      );
+      expect(repo.applyManualReleaseTransaction).toHaveBeenCalledWith({
+        contractId: 10,
+        milestoneId: 20,
+        freelancerId: 2,
+        transferId: 'tr_payout_123',
+        payoutAmount: 237.5,
+        feeAmount: 12.5,
+      });
     });
 
     // Ném ngoại lệ UnprocessableEntityException khi giải ngân milestone chưa được nạp tiền ký quỹ.

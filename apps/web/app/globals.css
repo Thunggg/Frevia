@@ -8,8 +8,11 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: "Be Vietnam Pro", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: "Be Vietnam Pro", sans-serif;
+  --font-mono: "Be Vietnam Pro", sans-serif;
+  --font-serif: "Be Vietnam Pro", sans-serif;
+  --default-font-family: "Be Vietnam Pro", sans-serif;
+  --default-mono-font-family: "Be Vietnam Pro", sans-serif;
   --font-aquire: var(--font-aquire);
   --font-chunk: var(--font-aquire);
   --font-logo: var(--font-aquire);

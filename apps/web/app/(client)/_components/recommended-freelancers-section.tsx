@@ -312,7 +312,7 @@ export function RecommendedFreelancersSection({
             size="sm"
             disabled={recommendedQuery.isFetching || isRefreshingCandidates || Boolean(refreshJobId)}
             onClick={() => void handleRefreshCandidates()}
-            className="h-8 cursor-pointer gap-1.5 rounded-none border-[#090a0c]/15 px-3 font-mono text-[11px] font-medium uppercase tracking-[0.05em] hover:bg-[#f4f5f7] dark:border-white/15 dark:hover:bg-[#1a1d21]"
+            className="h-8 cursor-pointer gap-1.5 rounded-none border-[#090a0c]/15 px-3 font-mono text-[11px] font-medium hover:bg-[#f4f5f7] dark:border-white/15 dark:hover:bg-[#1a1d21]"
           >
             <RefreshCw
               className={`size-3.5 ${
@@ -365,7 +365,7 @@ export function RecommendedFreelancersSection({
             variant="outline"
             size="sm"
             onClick={() => void recommendedQuery.refetch()}
-            className="mt-3 h-8 cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
+            className="mt-3 h-8 cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/15"
           >
             {t("retry")}
           </Button>
@@ -502,7 +502,7 @@ export function RecommendedFreelancersSection({
                     variant="outline"
                     size="sm"
                     onClick={() => handleOpenProfile(candidate)}
-                    className="h-8 cursor-pointer gap-1.5 rounded-none border-[#090a0c]/15 px-3 font-mono text-[11px] font-medium uppercase tracking-[0.04em] hover:bg-[#ffffff] dark:border-white/15 dark:hover:bg-[#121416]"
+                    className="h-8 cursor-pointer gap-1.5 rounded-none border-[#090a0c]/15 px-3 font-mono text-[11px] font-medium hover:bg-[#ffffff] dark:border-white/15 dark:hover:bg-[#121416]"
                   >
                     <Eye className="size-3.5" />
                     <span>{t("viewProfile")}</span>
@@ -514,7 +514,7 @@ export function RecommendedFreelancersSection({
                       size="sm"
                       disabled={isMessaging}
                       onClick={() => void handleMessageCandidate(candidate)}
-                      className="h-8 cursor-pointer gap-1.5 rounded-none border border-[#090a0c] bg-[#090a0c] px-3 font-mono text-[11px] font-medium uppercase tracking-[0.04em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+                      className="h-8 cursor-pointer gap-1.5 rounded-none border border-[#090a0c] bg-[#090a0c] px-3 font-mono text-[11px] font-medium text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                     >
                       {isMessaging ? (
                         <Loader2 className="size-3.5 animate-spin" />
@@ -531,7 +531,7 @@ export function RecommendedFreelancersSection({
                       variant="ghost"
                       size="sm"
                       onClick={() => handleOpenExplanation(candidate)}
-                      className="ml-auto h-8 cursor-pointer rounded-none px-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.04em] text-[#686c72] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]"
+                      className="ml-auto h-8 cursor-pointer rounded-none px-2.5 font-mono text-[11px] font-medium text-[#686c72] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]"
                     >
                       {t("details")}
                     </Button>
@@ -543,7 +543,7 @@ export function RecommendedFreelancersSection({
                     size="sm"
                     disabled={dismissingId === candidate.profileId}
                     onClick={() => void handleDismissCandidate(candidate.profileId)}
-                    className="h-8 cursor-pointer rounded-none px-2 font-mono text-[10px] uppercase tracking-[0.04em] text-[#686c72] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]"
+                    className="h-8 cursor-pointer rounded-none px-2 font-mono text-[10px] text-[#686c72] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]"
                   >
                     {dismissingId === candidate.profileId ? "..." : t("hideCandidate")}
                   </Button>

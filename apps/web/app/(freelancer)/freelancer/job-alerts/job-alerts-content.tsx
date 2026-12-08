@@ -255,7 +255,7 @@ export function JobAlertsContent({
         actions={
           <>
             {canViewJobAlerts && (
-              <span className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] tabular-nums text-[var(--lp-fg-muted)]">
+              <span className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-3 py-1.5 font-mono text-[11px] font-medium tabular-nums text-[var(--lp-fg-muted)]">
                 {t("limitIndicator", { count: alerts.length })}
               </span>
             )}
@@ -347,7 +347,7 @@ export function JobAlertsContent({
             </p>
             <Button
               variant="outline"
-              className="mt-4 h-9 cursor-pointer rounded-none border-[var(--lp-ring)] font-mono text-xs uppercase tracking-[0.06em] shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
+              className="mt-4 h-9 cursor-pointer rounded-none border-[var(--lp-ring)] font-mono text-xs shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
               onClick={() => setSearchQuery("")}
             >
               <X className="mr-1.5 size-3.5" />
@@ -372,7 +372,7 @@ export function JobAlertsContent({
                             : "bg-[var(--lp-fg-muted)]/40"
                         }`}
                       />
-                      <span className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
+                      <span className="font-mono text-[10.5px] text-[var(--lp-fg-muted)]">
                         {alert.isActive ? t("statusActive") : t("statusPaused")}
                       </span>
                       <span className="text-[11px] text-[var(--lp-fg-muted)]/50">
@@ -423,7 +423,7 @@ export function JobAlertsContent({
 
                 {/* Configuration Meta */}
                 <div className="mt-4 flex items-center justify-between border-t border-[var(--lp-ring)] pt-3 text-[11px] text-[var(--lp-fg-muted)]">
-                  <span className="font-mono uppercase tracking-[0.06em]">
+                  <span className="font-mono">
                     {alert.frequency === "INSTANT"
                       ? t("frequencyInstant")
                       : alert.frequency === "WEEKLY"
@@ -434,7 +434,7 @@ export function JobAlertsContent({
                     {alert.channels?.includes("IN_APP") && (
                       <Badge
                         variant="outline"
-                        className="rounded-none border-[var(--lp-ring)] px-1.5 py-0 font-mono text-[10px] uppercase"
+                        className="rounded-none border-[var(--lp-ring)] px-1.5 py-0 font-mono text-[10px]"
                       >
                         In-App
                       </Badge>
@@ -442,7 +442,7 @@ export function JobAlertsContent({
                     {alert.channels?.includes("EMAIL") && (
                       <Badge
                         variant="outline"
-                        className="rounded-none border-[var(--lp-ring)] px-1.5 py-0 font-mono text-[10px] uppercase"
+                        className="rounded-none border-[var(--lp-ring)] px-1.5 py-0 font-mono text-[10px]"
                       >
                         Email
                       </Badge>
@@ -563,7 +563,7 @@ export function JobAlertsContent({
                   type="button"
                   variant="outline"
                   onClick={handleAddSkill}
-                  className="h-10 cursor-pointer rounded-none border-[#090a0c]/15 px-4 font-mono text-xs uppercase tracking-[0.06em] shadow-none dark:border-white/15"
+                  className="h-10 cursor-pointer rounded-none border-[#090a0c]/15 px-4 font-mono text-xs shadow-none dark:border-white/15"
                 >
                   <Plus className="mr-1 size-3.5" /> {t("addSkillBtn")}
                 </Button>
@@ -602,7 +602,7 @@ export function JobAlertsContent({
                     key={opt.value}
                     type="button"
                     onClick={() => setFrequency(opt.value)}
-                    className={`cursor-pointer rounded-none border p-2.5 text-center font-mono text-[11px] uppercase tracking-[0.06em] transition-colors ${
+                    className={`cursor-pointer rounded-none border p-2.5 text-center font-mono text-[11px] transition-colors ${
                       frequency === opt.value
                         ? "border-[#0069d3] bg-[#0069d3]/10 font-semibold text-[#0069d3] dark:border-[#388efa] dark:bg-[#388efa]/15 dark:text-[#388efa]"
                         : "border-[#090a0c]/12 bg-[#f4f5f7] text-[#686c72] hover:border-[#090a0c]/30 dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#9a9fa5]"

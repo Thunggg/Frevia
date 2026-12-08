@@ -66,7 +66,7 @@ export function ContractPartiesOverview({
               variant="outline"
               size="sm"
               onClick={onOpenEditContract}
-              className="h-8 cursor-pointer gap-1.5 self-start rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] hover:bg-[#f4f5f7] dark:border-white/15 dark:hover:bg-[#1a1d21] sm:self-auto"
+              className="h-8 cursor-pointer gap-1.5 self-start rounded-none border-[#090a0c]/15 font-mono text-[11px] hover:bg-[#f4f5f7] dark:border-white/15 dark:hover:bg-[#1a1d21] sm:self-auto"
             >
               <FileText className="size-3.5 text-[#0069D3] dark:text-[#388efa]" />
               {t("editContract")}
@@ -80,7 +80,7 @@ export function ContractPartiesOverview({
         <div className="space-y-4">
           {/* Job Link */}
           <div className="rounded-none border border-[#090a0c]/12 bg-[#f4f5f7]/60 p-3 dark:border-white/10 dark:bg-[#1a1d21]/60">
-            <span className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-[#686c72] dark:text-[#9a9fa5]">
+            <span className="block font-mono text-[10px] font-semibold text-[#686c72] dark:text-[#9a9fa5]">
               {t("jobLabel")}
             </span>
             <Link
@@ -99,7 +99,7 @@ export function ContractPartiesOverview({
           <div className="grid grid-cols-2 gap-3">
             {/* Client Info */}
             <div className="rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-3 dark:border-white/10 dark:bg-[#121416]">
-              <span className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-[#686c72] dark:text-[#9a9fa5]">
+              <span className="block font-mono text-[10px] font-semibold text-[#686c72] dark:text-[#9a9fa5]">
                 {tRole("CLIENT")}
               </span>
               <button
@@ -126,7 +126,7 @@ export function ContractPartiesOverview({
 
             {/* Freelancer Info */}
             <div className="rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-3 dark:border-white/10 dark:bg-[#121416]">
-              <span className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-[#686c72] dark:text-[#9a9fa5]">
+              <span className="block font-mono text-[10px] font-semibold text-[#686c72] dark:text-[#9a9fa5]">
                 {tRole("FREELANCER")}
               </span>
               <div
@@ -154,7 +154,7 @@ export function ContractPartiesOverview({
           {/* Total Budget & Payment Method */}
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-3 dark:border-white/10 dark:bg-[#121416]">
-              <span className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-[#686c72] dark:text-[#9a9fa5]">
+              <span className="block font-mono text-[10px] font-semibold text-[#686c72] dark:text-[#9a9fa5]">
                 {t("totalAmount")}
               </span>
               <span className="mt-1 block font-mono text-base font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
@@ -163,7 +163,7 @@ export function ContractPartiesOverview({
             </div>
 
             <div className="rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-3 dark:border-white/10 dark:bg-[#121416]">
-              <span className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-[#686c72] dark:text-[#9a9fa5]">
+              <span className="block font-mono text-[10px] font-semibold text-[#686c72] dark:text-[#9a9fa5]">
                 {t("paymentMethod")}
               </span>
               <span className="mt-1 block text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
@@ -235,13 +235,13 @@ export function ContractPartiesOverview({
         <div className="flex flex-col justify-between space-y-4">
           <div className="flex flex-1 flex-col space-y-1.5 rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-3.5 dark:border-white/10 dark:bg-[#121416]">
             <div className="flex items-center justify-between">
-              <span className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-[#686c72] dark:text-[#9a9fa5]">
+              <span className="block font-mono text-[10px] font-semibold text-[#686c72] dark:text-[#9a9fa5]">
                 {t("descriptionScope")}
               </span>
               <button
                 type="button"
                 onClick={onOpenFullAgreement}
-                className="cursor-pointer font-mono text-[11px] font-medium uppercase tracking-[0.04em] text-[#0069D3] hover:underline dark:text-[#388efa]"
+                className="cursor-pointer font-mono text-[11px] font-medium text-[#0069D3] hover:underline dark:text-[#388efa]"
               >
                 {t("viewFullAgreement")}
               </button>

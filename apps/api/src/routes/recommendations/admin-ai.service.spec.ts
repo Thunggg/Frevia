@@ -13,9 +13,9 @@ function buildAdminService() {
     getQueueOverview: jest.fn().mockResolvedValue({ worker_alive: true }),
     controlQueue: jest.fn().mockResolvedValue({ worker_paused: true }),
     listFeatureFlags: jest.fn().mockResolvedValue({ flags: [] }),
-    updateFeatureFlag: jest
-      .fn()
-      .mockResolvedValue({ flag: { feature_key: 'match_explanation', is_enabled: false } }),
+    updateFeatureFlag: jest.fn().mockResolvedValue({
+      flag: { feature_key: 'match_explanation', is_enabled: false },
+    }),
     clearAiCache: jest
       .fn()
       .mockResolvedValue({ cleared: { explanations: 4, recommendations: 2 } }),
@@ -43,10 +43,15 @@ describe('AdminAiService', () => {
 
   it('toggles kill switch and clears AI cache for Admin', async () => {
     const { service, ai } = buildAdminService();
-    const res = await service.updateFeatureFlag('Admin', 1, 'match_explanation', {
-      isEnabled: false,
-      reason: 'Ollama timeout',
-    });
+    const res = await service.updateFeatureFlag(
+      'Admin',
+      1,
+      'match_explanation',
+      {
+        isEnabled: false,
+        reason: 'Ollama timeout',
+      },
+    );
     expect(res.flag.is_enabled).toBe(false);
     expect(ai.updateFeatureFlag).toHaveBeenCalledWith('match_explanation', {
       isEnabled: false,
@@ -60,9 +65,9 @@ describe('AdminAiService', () => {
 
   it('validates queue actions and triggers bulk reindex', async () => {
     const { service, ai, indexService } = buildAdminService();
-    await expect(service.controlQueue('Admin', 'drop-db')).rejects.toBeInstanceOf(
-      BadRequestException,
-    );
+    await expect(
+      service.controlQueue('Admin', 'drop-db'),
+    ).rejects.toBeInstanceOf(BadRequestException);
 
     await service.controlQueue('Admin', 'pause');
     expect(ai.controlQueue).toHaveBeenCalledWith('pause');

@@ -166,7 +166,7 @@ export function BillingPaymentsView({ mode }: BillingPaymentsViewProps) {
         <div className="space-y-4 rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 dark:border-white/10 dark:bg-[#121416] sm:p-6">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div className="flex items-center gap-2">
-              <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
+              <h2 className="font-mono text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                 {isClient
                   ? t("billing.clientHistoryTitle")
                   : t("billing.freelancerHistoryTitle")}
@@ -314,7 +314,7 @@ export function BillingPaymentsView({ mode }: BillingPaymentsViewProps) {
                         <span className="font-mono text-sm font-semibold tabular-nums text-[#090a0c] dark:text-[#f0f2f5]">
                           {formatCurrency(tx.amount, tx.currency)}
                         </span>
-                        <span className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.04em] text-[#0069d3] dark:text-[#388efa]">
+                        <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#0069d3] dark:text-[#388efa]">
                           <Eye className="size-3.5" />
                           {t("billing.view")}
                         </span>
@@ -330,7 +330,7 @@ export function BillingPaymentsView({ mode }: BillingPaymentsViewProps) {
           <div className="hidden overflow-x-auto md:block">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-[#090a0c]/12 bg-[#f4f5f7] font-mono text-[11px] uppercase tracking-[0.06em] text-[#686c72] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
+                <tr className="border-b border-[#090a0c]/12 bg-[#f4f5f7] font-mono text-[11px] text-[#686c72] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
                   <th className="px-3 py-2.5 font-medium">
                     {t("billing.colTransaction")}
                   </th>
@@ -426,7 +426,7 @@ export function BillingPaymentsView({ mode }: BillingPaymentsViewProps) {
                             aria-label={t("billing.viewDetailAria", {
                               code: txCode,
                             })}
-                            className="inline-flex cursor-pointer items-center gap-1 rounded-none border border-transparent px-2 py-1 font-mono text-[11px] uppercase tracking-[0.04em] text-[#686c72] transition-colors hover:border-[#090a0c]/15 hover:bg-[#f4f5f7] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:border-white/12 dark:hover:bg-[#1a1d21] dark:hover:text-[#f0f2f5]"
+                            className="inline-flex cursor-pointer items-center gap-1 rounded-none border border-transparent px-2 py-1 font-mono text-[11px] text-[#686c72] transition-colors hover:border-[#090a0c]/15 hover:bg-[#f4f5f7] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:border-white/12 dark:hover:bg-[#1a1d21] dark:hover:text-[#f0f2f5]"
                           >
                             <Eye className="size-3.5" />
                             <span>{t("billing.view")}</span>

@@ -79,7 +79,7 @@ export default async function FreelancerCategoryDetailPage({
           <Button
             asChild
             variant="outline"
-            className="mt-5 rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
+            className="mt-5 rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/15"
           >
             <Link href="/freelancer/categories">{t("backToCategories")}</Link>
           </Button>

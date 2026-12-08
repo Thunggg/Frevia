@@ -183,7 +183,7 @@ export function SavedSearchesContent({
         <DashboardPageHeader
           breadcrumb={
             !embedded ? (
-              <nav className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
+              <nav className="flex items-center gap-2 font-mono text-[11px] text-[var(--lp-fg-muted)]">
                 <Link
                   href="/"
                   className="transition-colors hover:text-[var(--lp-accent)]"
@@ -205,7 +205,7 @@ export function SavedSearchesContent({
                 <span className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-2.5 py-1 font-mono text-[11px] font-semibold tabular-nums text-[var(--lp-fg)]">
                   {items.length}/30
                 </span>
-                <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
+                <p className="font-mono text-[11px] text-[var(--lp-fg-muted)]">
                   {t("count", { count: items.length })}
                 </p>
               </div>
@@ -250,14 +250,14 @@ export function SavedSearchesContent({
                 {/* Sort toggle */}
                 <div className="flex items-center gap-1.5 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] px-3 py-1.5 font-mono text-[11px] text-[var(--lp-fg-muted)]">
                   <ArrowUpDown className="size-3.5 text-[var(--lp-accent)]" />
-                  <span className="uppercase">{t("sortBy")}:</span>
+                  <span>{t("sortBy")}:</span>
                   <button
                     type="button"
                     onClick={() => {
                       setSortOrder(sortOrder === "desc" ? "asc" : "desc");
                       setCurrentPage(1);
                     }}
-                    className="cursor-pointer font-semibold uppercase text-[var(--lp-accent)] hover:underline"
+                    className="cursor-pointer font-semibold text-[var(--lp-accent)] hover:underline"
                   >
                     {sortOrder === "desc" ? t("sortNewest") : t("sortOldest")}
                   </button>
@@ -265,7 +265,7 @@ export function SavedSearchesContent({
 
                 {/* Page Size selector */}
                 <div className="flex items-center gap-1.5 font-mono text-[11px] text-[var(--lp-fg-muted)]">
-                  <span className="uppercase">{t("perPage")}:</span>
+                  <span>{t("perPage")}:</span>
                   <select
                     value={pageSize}
                     onChange={(e) => {
@@ -330,7 +330,7 @@ export function SavedSearchesContent({
               </p>
               <Button
                 variant="outline"
-                className="mt-4 h-9 cursor-pointer rounded-none border-[var(--lp-ring)] font-mono text-xs uppercase tracking-[0.06em] shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
+                className="mt-4 h-9 cursor-pointer rounded-none border-[var(--lp-ring)] font-mono text-xs shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
                 onClick={() => {
                   setSearchQuery("");
                   setCurrentPage(1);

@@ -59,7 +59,7 @@ export function ContractEmptyState({
             items-center justify-center
             rounded-none border border-[#090a0c]
             bg-[#090a0c] px-4 font-mono text-[11px] font-medium
-            uppercase tracking-[0.06em] text-[#fafafa] transition-colors
+             text-[#fafafa] transition-colors
             hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white
             dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c]
             dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]

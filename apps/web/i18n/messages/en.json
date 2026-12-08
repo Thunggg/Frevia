@@ -3039,9 +3039,37 @@
       "title": "You have a new follower",
       "message": "{name} started following you."
     },
+    "PROPOSAL_NEW": {
+      "title": "New proposal received",
+      "message": "A freelancer submitted a proposal for your active job."
+    },
     "PROPOSAL_ACCEPTED": {
       "title": "Your proposal was accepted",
       "message": "Your proposal for {jobTitle} was accepted. Review and sign the contract to begin work."
+    },
+    "CONTRACT_CREATED": {
+      "title": "Contract updated",
+      "message": "Review the latest contract details before work begins."
+    },
+    "PAYMENT_RELEASED": {
+      "title": "Payment update",
+      "message": "There is a payment update on your contract."
+    },
+    "DISPUTE_OPENED": {
+      "title": "Dispute update",
+      "message": "There is an update on a milestone dispute."
+    },
+    "MILESTONE_COMPLETED": {
+      "title": "Milestone completed",
+      "message": "A milestone or contract has been completed."
+    },
+    "TASK_OVERDUE": {
+      "title": "Milestone overdue",
+      "message": "A milestone deadline requires your attention."
+    },
+    "JOB_ALERT": {
+      "title": "Contract & job update",
+      "message": "There is a new update on your contract or job."
     },
     "REVIEW_RECEIVED": {
       "title": "You received a new review",
@@ -3080,6 +3108,163 @@
       "title": "Identity verification rejected",
       "message": "Your identity verification (ID card) was rejected.",
       "messageWithReason": "Your identity verification (ID card) was rejected. Reason: {reviewNotes}"
+    },
+    "PROPOSAL_ACCEPTED_OFFER": {
+      "title": "Your proposal was accepted",
+      "message": "You have been offered a contract for {jobTitle}. Once the initial deposit is funded by the client, you will be invited to sign."
+    },
+    "CONTRACT_ACTIVATED": {
+      "title": "Contract activated",
+      "message": "Contract #{contractId} is now active. Work can begin!"
+    },
+    "CONTRACT_SIGNED_BY_CLIENT": {
+      "title": "Contract signed by client",
+      "message": "The client has signed contract #{contractId}. Please review and sign to activate the contract."
+    },
+    "CONTRACT_OFFER_DECLINED": {
+      "title": "Contract offer declined",
+      "message": "The freelancer declined the contract offer for contract #{contractId}. Any payment authorization hold on your card has been released automatically.",
+      "messageWithReason": "The freelancer declined the contract offer for contract #{contractId}. Reason: {reason}. Any payment authorization hold on your card has been released automatically."
+    },
+    "CONTRACT_EXPIRED": {
+      "title": "Contract expired",
+      "message": "Contract #{contractId} expired before signing was completed. Any payment hold on your card has been released without charge."
+    },
+    "CONTRACT_CANCELLED_BY_CLIENT": {
+      "title": "Contract cancelled",
+      "message": "Contract #{contractId} has been cancelled by the client."
+    },
+    "CONTRACT_CANCELLED_BY_FREELANCER": {
+      "title": "Contract cancelled",
+      "message": "Contract #{contractId} has been cancelled by the freelancer."
+    },
+    "CONTRACT_AND_JOB_COMPLETED_CLIENT": {
+      "title": "Contract & Job completed",
+      "message": "Contract #{contractId} has been marked as Completed. You can now leave a review."
+    },
+    "CONTRACT_AND_JOB_COMPLETED_FREELANCER": {
+      "title": "Contract & Job completed",
+      "message": "Contract #{contractId} has been marked as Completed by the client. You can now leave a review."
+    },
+    "ALL_MILESTONES_SETTLED": {
+      "title": "All milestones settled",
+      "message": "All milestones under contract #{contractId} (\"{jobTitle}\") have been settled. You can now complete the contract and leave a review."
+    },
+    "CONTRACT_COMPLETED": {
+      "title": "Contract completed",
+      "message": "The client has marked contract #{contractId} as completed."
+    },
+    "MILESTONE_WORK_STARTED": {
+      "title": "Milestone work started",
+      "message": "Freelancer has started working on milestone \"{milestoneTitle}\"."
+    },
+    "MILESTONE_SUBMITTED": {
+      "title": "Milestone submitted for review",
+      "message": "Freelancer submitted work for milestone \"{milestoneTitle}\". Please review the deliverables."
+    },
+    "MILESTONE_REVISIONS_REQUESTED": {
+      "title": "Revisions requested on milestone",
+      "message": "Client requested revisions for milestone \"{milestoneTitle}\". Reason: {reason}"
+    },
+    "MILESTONE_APPROVED": {
+      "title": "Milestone deliverables approved",
+      "message": "Client approved your deliverables for milestone \"{milestoneTitle}\"."
+    },
+    "MILESTONE_AUTO_APPROVED": {
+      "title": "Milestone auto-approved & released",
+      "message": "No review was submitted within 7 days for \"{milestoneTitle}\". The milestone was marked Completed and escrowed funds were released to the freelancer."
+    },
+    "MILESTONE_FUNDED": {
+      "title": "Milestone funded in escrow",
+      "message": "Client deposited ${amount} into escrow for milestone \"{milestoneTitle}\". Work can begin!"
+    },
+    "MILESTONE_PAYMENT_RELEASED_FREELANCER": {
+      "title": "Milestone payment released",
+      "message": "Client released payment (${amount}) for milestone \"{milestoneTitle}\". Funds have been transferred to your Stripe account."
+    },
+    "MILESTONE_PAYMENT_RELEASED_CLIENT": {
+      "title": "Milestone payment released",
+      "message": "You released payment of ${amount} to the freelancer for milestone \"{milestoneTitle}\"."
+    },
+    "MILESTONE_PAYMENT_AUTO_RELEASED": {
+      "title": "Milestone payment auto-released",
+      "message": "Client did not respond within 7 days of your submission for \"{milestoneTitle}\". Escrow payment (${amount} net) has been automatically released to your Stripe account."
+    },
+    "MILESTONE_ESCROW_REFUNDED": {
+      "title": "Milestone escrow refunded",
+      "message": "${amount} for milestone \"{milestoneTitle}\" has been automatically refunded to your payment card."
+    },
+    "MILESTONE_OVERDUE_CLIENT_FUNDED": {
+      "title": "Milestone overdue",
+      "message": "Freelancer missed the deadline for \"{milestoneTitle}\". Milestone status is now Late. You can request a refund or allow the freelancer to submit late deliverables."
+    },
+    "MILESTONE_OVERDUE_CLIENT": {
+      "title": "Milestone overdue",
+      "message": "Freelancer missed the deadline for \"{milestoneTitle}\". Milestone status has been changed to Late."
+    },
+    "MILESTONE_OVERDUE_FREELANCER_FUNDED": {
+      "title": "Milestone marked as Late",
+      "message": "You missed the deadline for \"{milestoneTitle}\". The milestone was marked Late. Please submit your deliverables as soon as possible."
+    },
+    "MILESTONE_OVERDUE_FREELANCER": {
+      "title": "Milestone marked as Late",
+      "message": "You missed the deadline for \"{milestoneTitle}\". The milestone status was changed to Late."
+    },
+    "MILESTONE_ESCROW_REFUNDED_FREELANCER_LATE": {
+      "title": "Milestone escrow refunded to client",
+      "message": "Escrowed funds (${amount}) for milestone \"{milestoneTitle}\" were refunded to the client (deadline passed without submission)."
+    },
+    "MILESTONE_ESCROW_REFUNDED_FREELANCER_OVERDUE": {
+      "title": "Milestone escrow refunded to client",
+      "message": "Escrowed funds (${amount}) for milestone \"{milestoneTitle}\" were refunded to the client (work not started / overdue)."
+    },
+    "DISPUTE_OPENED_MILESTONE": {
+      "title": "Dispute opened on milestone",
+      "message": "A dispute has been opened for milestone \"{milestoneTitle}\". Reason: {reason}. Please review the proposed split."
+    },
+    "DISPUTE_PROPOSAL_ACCEPTED": {
+      "title": "Dispute proposal accepted",
+      "message": "The proposed split for milestone \"{milestoneTitle}\" was accepted. Funds have been settled as agreed."
+    },
+    "DISPUTE_PROPOSAL_DECLINED": {
+      "title": "Dispute proposal declined",
+      "message": "The proposed split for milestone \"{milestoneTitle}\" was declined. Reason: {reason}. You can escalate the dispute to a Frevia Expert."
+    },
+    "DISPUTE_WITHDRAWN": {
+      "title": "Dispute withdrawn",
+      "message": "The dispute for milestone \"{milestoneTitle}\" has been withdrawn by the opener. Milestone status has been restored."
+    },
+    "DISPUTE_ESCALATED": {
+      "title": "Dispute escalated to Expert",
+      "message": "The dispute for milestone \"{milestoneTitle}\" has been escalated to a Frevia Expert for binding arbitration."
+    },
+    "DISPUTE_RESOLVED_EXPERT": {
+      "title": "Dispute resolved by Frevia Expert",
+      "message": "Frevia Expert resolved the dispute for milestone \"{milestoneTitle}\". Final split: ${clientAmount} refunded to Client, ${freelancerAmount} released to Freelancer."
+    },
+    "JOB_EXPIRED_CLIENT": {
+      "title": "Job expired",
+      "message": "Your job \"{jobTitle}\" has expired because the application deadline passed."
+    },
+    "JOB_EXPIRED_FREELANCER": {
+      "title": "Job expired",
+      "message": "The job \"{jobTitle}\" you applied to has expired."
+    },
+    "JOB_UPDATED": {
+      "title": "Job updated",
+      "message": "The job \"{jobTitle}\" you applied to has been updated by the client."
+    },
+    "DEMO_PROFILE_UPDATED": {
+      "title": "Freelancer profile updated",
+      "message": "{name} added new skills and portfolio details."
+    },
+    "DEMO_CONTRACT_READY": {
+      "title": "Contract status updated",
+      "message": "Review the latest contract details before work begins."
+    },
+    "DEMO_ACCOUNT_READY": {
+      "title": "Workspace ready",
+      "message": "Your account is ready for the relationships and roles demo."
     }
   },
   "freelancerProfile": {
@@ -4835,6 +5020,7 @@
       "deleteHint": "Are you sure you want to delete \"{name}\"? This action cannot be undone.",
       "confirmDelete": "Delete File",
       "fileTooLarge": "File size exceeds the 25MB limit.",
+      "invalidFileType": "File format not allowed for security reasons.",
       "uploaded": "Uploaded \"{name}\" successfully!",
       "uploadFailed": "Failed to upload file. Please try again.",
       "deleted": "Deleted \"{name}\".",
@@ -5129,6 +5315,8 @@
       "emptyDesc": "Upload any briefs, assets, or specifications needed for this milestone.",
       "submittedBadge": "Submitted",
       "cannotDeleteSubmitted": "Submitted file cannot be deleted.",
+      "invalidFileType": "File format not allowed for security reasons.",
+      "lockedUploadDisabled": "File changes are locked while this milestone is completed or under dispute.",
       "contractExpiredUploadDisabled": "Contract deadline has passed. Uploading files is disabled."
     },
     "activity": {
@@ -5154,6 +5342,7 @@
     "submitDialog": {
       "invalidUrl": "Please enter a valid URL (e.g. https://github.com/...)",
       "fileTooLarge": "File exceeds 25MB limit",
+      "invalidFileType": "File format not allowed for security reasons.",
       "uploaded": "Uploaded \"{name}\"",
       "uploadFailed": "Failed to upload file. Please try again.",
       "removedFile": "Removed file attachment",
@@ -5354,7 +5543,9 @@
       "evidenceSelectShared": "Select from contract shared files:",
       "evidenceRemoveTooltip": "Remove before submit",
       "evidenceLockedNotice": "* Uploaded evidence files will be permanently locked and cannot be edited or deleted to ensure arbitration integrity.",
-      "evidenceUploadError": "Failed to upload evidence file."
+      "evidenceUploadError": "Failed to upload evidence file.",
+      "fileTooLarge": "File size exceeds the 25MB limit.",
+      "invalidFileType": "File format not allowed for security reasons."
     },
     "detailSheet": {
       "loading": "Loading resolution details...",
@@ -5411,6 +5602,8 @@
       "reviewError": "Failed to submit decision review.",
       "maxEvidenceToast": "You can attach up to 5 evidence files.",
       "evidenceUploadError": "Failed to upload evidence file.",
+      "fileTooLarge": "File size exceeds the 25MB limit.",
+      "invalidFileType": "File format not allowed for security reasons.",
       "uploadingFile": "Uploading...",
       "chooseFile": "Choose file"
     },

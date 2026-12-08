@@ -137,7 +137,7 @@ export function JobAlertDetailDialog({
               <Bell className="size-5" />
             </div>
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+              <div className="flex flex-wrap items-center gap-2 font-mono text-[10.5px] text-[#686c72] dark:text-[#9a9fa5]">
                 <span className="font-semibold text-[#0069d3] dark:text-[#388efa]">
                   {t("detailTitle")}
                 </span>
@@ -169,7 +169,7 @@ export function JobAlertDetailDialog({
         {/* Alert Criteria & Config */}
         <div className="mt-2 grid gap-3 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] p-4 text-xs sm:grid-cols-2 dark:border-white/10 dark:bg-[#1a1d21]">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+            <p className="font-mono text-[10px] text-[#686c72] dark:text-[#9a9fa5]">
               {t("keywordsLabel")}
             </p>
             <p className="mt-1 font-medium text-[#090a0c] dark:text-[#f0f2f5]">
@@ -178,7 +178,7 @@ export function JobAlertDetailDialog({
           </div>
 
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+            <p className="font-mono text-[10px] text-[#686c72] dark:text-[#9a9fa5]">
               {t("frequencyLabel")}
             </p>
             <p className="mt-1 font-medium text-[#090a0c] dark:text-[#f0f2f5]">
@@ -187,7 +187,7 @@ export function JobAlertDetailDialog({
           </div>
 
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+            <p className="font-mono text-[10px] text-[#686c72] dark:text-[#9a9fa5]">
               {t("skillsLabel")}
             </p>
             {alert.skills?.length > 0 ? (
@@ -210,7 +210,7 @@ export function JobAlertDetailDialog({
           </div>
 
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+            <p className="font-mono text-[10px] text-[#686c72] dark:text-[#9a9fa5]">
               {t("channelsLabel")}
             </p>
             <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -238,7 +238,7 @@ export function JobAlertDetailDialog({
         {canViewMatchingJobs && (
           <div className="mt-4 space-y-2.5">
             <div className="flex items-center justify-between">
-              <h3 className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#686c72] dark:text-[#9a9fa5]">
+              <h3 className="font-mono text-[10.5px] font-semibold text-[#686c72] dark:text-[#9a9fa5]">
                 {t("matchingJobsTitle")}
               </h3>
               {!isLoadingJobs && !jobsError && (

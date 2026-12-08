@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import {
   Download,
@@ -21,12 +21,19 @@ import {
 import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
 import { contractApiRequest } from "@/apiRequests/contract";
 import { useActionPermission } from "@/hooks/use-action-permission";
-import { ApiFail } from "@/lib/http";
-import type { MilestoneFileType } from "@shared/types";
+import { validateUploadFile } from "@/lib/file-upload-validation";
+import { getApiErrorMessage } from "@/lib/http";
+import {
+  getEffectiveContractDeadlineMs,
+  type MilestoneFileType,
+} from "@shared/types";
 
 interface MilestoneFilesTabProps {
   contractId: number;
   milestoneId: number;
+  milestoneStatus?: string;
+  contractStatus?: string;
+  currentUserId?: number | null;
   files: MilestoneFileType[];
   onFilesChanged: () => void;
   isFreelancer?: boolean;
@@ -36,6 +43,9 @@ interface MilestoneFilesTabProps {
 export function MilestoneFilesTab({
   contractId,
   milestoneId,
+  milestoneStatus,
+  contractStatus,
+  currentUserId,
   files,
   onFilesChanged,
   contractExpiresAt,
@@ -49,9 +59,26 @@ export function MilestoneFilesTab({
   const [deletingId, setDeletingId] = useState<number | null>(null);
   const [fileToDelete, setFileToDelete] = useState<MilestoneFileType | null>(null);
 
+  const [nowMs, setNowMs] = useState(() => Date.now());
+  useEffect(() => {
+    const timer = window.setInterval(() => setNowMs(Date.now()), 30_000);
+    return () => window.clearInterval(timer);
+  }, []);
+
   const isContractExpired = Boolean(
-    contractExpiresAt && new Date(contractExpiresAt).getTime() <= Date.now()
+    contractExpiresAt &&
+      getEffectiveContractDeadlineMs(contractExpiresAt) < nowMs,
   );
+  const isContractWritable =
+    !contractStatus ||
+    contractStatus === "ACTIVE" ||
+    contractStatus === "PENDING_SIGN" ||
+    contractStatus === "AWAITING_PAYMENT";
+  const isMilestoneLocked =
+    milestoneStatus === "COMPLETED" ||
+    milestoneStatus === "DISPUTED" ||
+    !isContractWritable;
+  const isMutationDisabled = isContractExpired || isMilestoneLocked;
 
   const canViewFiles = can("GET", "/api/contracts/:contractId/milestones/:milestoneId/files");
   const canUploadFile = can("POST", "/api/contracts/:contractId/milestones/:milestoneId/files");
@@ -72,13 +99,26 @@ export function MilestoneFilesTab({
   const handleUploadFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (isContractExpired) {
       toastError({ message: t("contractExpiredUploadDisabled") });
+      if (fileInputRef.current) fileInputRef.current.value = "";
+      return;
+    }
+    if (isMilestoneLocked) {
+      toastError({ message: t("lockedUploadDisabled") });
+      if (fileInputRef.current) fileInputRef.current.value = "";
       return;
     }
     const selectedFile = e.target.files?.[0];
     if (!selectedFile) return;
 
-    if (selectedFile.size > 25 * 1024 * 1024) {
+    const validationError = validateUploadFile(selectedFile);
+    if (validationError === "size") {
       toastError({ message: t("fileTooLarge") });
+      if (fileInputRef.current) fileInputRef.current.value = "";
+      return;
+    }
+    if (validationError === "type") {
+      toastError({ message: t("invalidFileType") });
+      if (fileInputRef.current) fileInputRef.current.value = "";
       return;
     }
 
@@ -93,10 +133,7 @@ export function MilestoneFilesTab({
       onFilesChanged();
     } catch (error) {
       toastError({
-        message:
-          error instanceof ApiFail
-            ? error.response.error.message
-            : t("uploadFailed"),
+        message: getApiErrorMessage(error, t("uploadFailed")),
       });
     } finally {
       setUploading(false);
@@ -127,10 +164,7 @@ export function MilestoneFilesTab({
       onFilesChanged();
     } catch (error) {
       toastError({
-        message:
-          error instanceof ApiFail
-            ? error.response.error.message
-            : t("deleteFailed"),
+        message: getApiErrorMessage(error, t("deleteFailed")),
       });
     } finally {
       setDeletingId(null);
@@ -170,13 +204,13 @@ export function MilestoneFilesTab({
               ref={fileInputRef}
               onChange={(e) => void handleUploadFile(e)}
               className="hidden"
-              disabled={isContractExpired || uploading}
+              disabled={isMutationDisabled || uploading}
             />
             <Button
               size="sm"
-              disabled={uploading || isContractExpired}
+              disabled={uploading || isMutationDisabled}
               onClick={() => fileInputRef.current?.click()}
-              className="h-8 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-4 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white disabled:opacity-50 dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+              className="h-8 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-4 font-mono text-[11px] font-semibold text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white disabled:opacity-50 dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
             >
               {uploading ? (
                 <>
@@ -197,6 +231,12 @@ export function MilestoneFilesTab({
       {isContractExpired && (
         <div className="rounded-none border border-amber-500/30 bg-amber-50 p-3 text-xs text-amber-800 dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-300">
           {t("contractExpiredUploadDisabled")}
+        </div>
+      )}
+
+      {!isContractExpired && isMilestoneLocked && (
+        <div className="rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] p-3 text-xs text-[#4b5563] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#c7ccd2]">
+          {t("lockedUploadDisabled")}
         </div>
       )}
 
@@ -252,7 +292,10 @@ export function MilestoneFilesTab({
                   </Button>
                 )}
 
-                {!file.isSubmitted && canDeleteFile && (
+                {!file.isSubmitted &&
+                  canDeleteFile &&
+                  !isMutationDisabled &&
+                  (currentUserId == null || file.uploaderId === currentUserId) && (
                   <Button
                     variant="ghost"
                     size="sm"
@@ -307,7 +350,7 @@ export function MilestoneFilesTab({
                 variant="destructive"
                 disabled={deletingId !== null}
                 onClick={() => void handleConfirmDelete()}
-                className="w-full cursor-pointer rounded-none bg-rose-600 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-white hover:bg-rose-700"
+                className="w-full cursor-pointer rounded-none bg-rose-600 font-mono text-[11px] font-semibold text-white hover:bg-rose-700"
               >
                 {deletingId !== null ? (
                   <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -318,7 +361,7 @@ export function MilestoneFilesTab({
               </Button>
               <AlertDialogCancel
                 disabled={deletingId !== null}
-                className="w-full cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
+                className="w-full cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/15"
               >
                 {tCommon("cancel")}
               </AlertDialogCancel>

@@ -51,7 +51,7 @@ export function AuthStageShell({ children }: { children: ReactNode }) {
                   href="/"
                   className="inline-flex items-center text-[22px] leading-none tracking-[-0.04em] lowercase text-[#090a0c] transition-opacity hover:opacity-75 dark:text-[#fafafa]"
                   style={{
-                    fontFamily: '"Inter", var(--font-geist-sans), sans-serif',
+                    fontFamily: '"Be Vietnam Pro", sans-serif',
                     fontWeight: 600,
                   }}
                 >
@@ -168,8 +168,7 @@ export function AuthPageIntro({
       <h1
         className="text-[32px] font-medium leading-[1.15] tracking-[-1px] text-[#090a0c] dark:text-[#f0f2f5]"
         style={{
-          fontFamily: '"Inter", var(--font-geist-sans), sans-serif',
-          fontVariationSettings: '"opsz" 32',
+          fontFamily: '"Be Vietnam Pro", sans-serif',
         }}
       >
         {title}

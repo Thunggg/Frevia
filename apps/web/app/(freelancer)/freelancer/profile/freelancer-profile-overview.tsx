@@ -51,7 +51,7 @@ function OverviewSection({
 }) {
   return (
     <section className={panelClassName}>
-      <h3 className="mb-5 flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
+      <h3 className="mb-5 flex items-center gap-2.5 font-mono text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
         <span className="text-[#686c72] dark:text-[#9a9fa5]" aria-hidden="true">
           {icon}
         </span>
@@ -177,8 +177,8 @@ export function FreelancerProfileOverview({
                 variant="secondary"
                 className={
                   role.isPrimary
-                    ? "rounded-none border border-[#0069d3]/30 bg-[#0069d3]/10 font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-[#0069d3] dark:border-[#388efa]/30 dark:bg-[#388efa]/15 dark:text-[#388efa]"
-                    : "rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-[#4b5563] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#9a9fa5]"
+                    ? "rounded-none border border-[#0069d3]/30 bg-[#0069d3]/10 font-mono text-[10px] font-medium text-[#0069d3] dark:border-[#388efa]/30 dark:bg-[#388efa]/15 dark:text-[#388efa]"
+                    : "rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] font-mono text-[10px] font-medium text-[#4b5563] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#9a9fa5]"
                 }
               >
                 {tRole.has(role.name) ? tRole(role.name) : role.name}
@@ -207,7 +207,7 @@ export function FreelancerProfileOverview({
         {canEditSocial && !links.length && (
           <Button
             variant="link"
-            className="h-auto p-0 font-mono text-xs uppercase tracking-[0.06em] text-[#0069d3] dark:text-[#388efa]"
+            className="h-auto p-0 font-mono text-xs text-[#0069d3] dark:text-[#388efa]"
             onClick={onEditSocial}
           >
             {t("addSocialLinks")}{" "}
@@ -224,7 +224,7 @@ export function FreelancerProfileOverview({
           </a>
         )}
         <div className="space-y-3 border-t border-[#090a0c]/12 pt-6 dark:border-white/10">
-          <div className="flex justify-between gap-3 font-mono text-[11px] font-medium uppercase tracking-[0.06em]">
+          <div className="flex justify-between gap-3 font-mono text-[11px] font-medium">
             <span className="text-[#686c72] dark:text-[#9a9fa5]">{t("completion")}</span>
             <span className="tabular-nums text-[#090a0c] dark:text-[#f0f2f5]">{completion}%</span>
           </div>
@@ -247,7 +247,7 @@ export function FreelancerProfileOverview({
           {canEditProfessional && (
             <Button
               variant="outline"
-              className="mt-1 h-9 w-full cursor-pointer rounded-none border-[#090a0c]/15 bg-transparent font-mono text-[11px] font-medium uppercase tracking-[0.06em] hover:border-[#0069d3] hover:text-[#0069d3] dark:border-white/12 dark:hover:border-[#388efa] dark:hover:text-[#388efa]"
+              className="mt-1 h-9 w-full cursor-pointer rounded-none border-[#090a0c]/15 bg-transparent font-mono text-[11px] font-medium hover:border-[#0069d3] hover:text-[#0069d3] dark:border-white/12 dark:hover:border-[#388efa] dark:hover:text-[#388efa]"
               onClick={onEditProfessional}
             >
               {t("editProfessional")}{" "}
@@ -274,7 +274,7 @@ export function FreelancerProfileOverview({
             <p className="text-sm text-destructive">{t("loadFailed")}</p>
             <Button
               variant="outline"
-              className="mt-4 h-9 rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
+              className="mt-4 h-9 rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/12"
               onClick={() => void refetch()}
               disabled={isFetching}
             >
@@ -299,12 +299,12 @@ export function FreelancerProfileOverview({
             )}
             <section className={`${panelClassName} space-y-5`}>
               <div className="flex items-center justify-between gap-4">
-                <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">{t("about")}</h3>
+                <h3 className="font-mono text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">{t("about")}</h3>
                 {canEditProfessional && (
                   <Button
                     size="sm"
                     variant="ghost"
-                    className="h-8 rounded-none font-mono text-[11px] uppercase tracking-[0.06em]"
+                    className="h-8 rounded-none font-mono text-[11px]"
                     onClick={onEditProfessional}
                   >
                     <Pencil className="size-3.5" aria-hidden="true" />{" "}
@@ -338,7 +338,7 @@ export function FreelancerProfileOverview({
                   <Button
                     size="sm"
                     variant="outline"
-                    className="h-8 rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
+                    className="h-8 rounded-none border-[#090a0c]/15 font-mono text-[11px] dark:border-white/12"
                     disabled={isFetching}
                     onClick={() => void refetch()}
                   >

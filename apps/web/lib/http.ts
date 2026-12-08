@@ -1,16 +1,68 @@
 import { ApiError, ApiSuccess } from "@shared/types";
 
+export function extractApiErrorMessage(
+  response: unknown,
+  fallback = "Request failed",
+): string {
+  if (!response || typeof response !== "object") return fallback;
+  const resp = response as {
+    error?: {
+      message?: unknown;
+      details?: unknown;
+    } | string;
+    message?: unknown;
+  };
+
+  if (typeof resp.error === "object" && resp.error !== null) {
+    const { details, message } = resp.error;
+    if (Array.isArray(details)) {
+      const detailMessages = details
+        .map((item) => {
+          if (typeof item === "string") return item.trim();
+          if (item && typeof item === "object" && "message" in item) {
+            return String((item as { message: unknown }).message ?? "").trim();
+          }
+          return "";
+        })
+        .filter(Boolean);
+      if (detailMessages.length > 0) {
+        return Array.from(new Set(detailMessages)).join(", ");
+      }
+    } else if (typeof details === "string" && details.trim()) {
+      return details.trim();
+    }
+
+    if (typeof message === "string" && message.trim()) {
+      return message.trim();
+    }
+  } else if (typeof resp.error === "string" && resp.error.trim()) {
+    return resp.error.trim();
+  }
+
+  if (typeof resp.message === "string" && resp.message.trim()) {
+    return resp.message.trim();
+  }
+
+  return fallback;
+}
+
+export function getApiErrorMessage(error: unknown, fallback: string): string {
+  if (error instanceof ApiFail) {
+    return extractApiErrorMessage(error.response, error.message || fallback);
+  }
+  if (error instanceof Error && error.message) {
+    return error.message;
+  }
+  return fallback;
+}
+
 export class ApiFail extends Error {
   readonly response: ApiError;
   readonly status: number;
 
   constructor(response: ApiError, status: number) {
-    // Proxy moderation trả về { success:false, message, moderation } (không có error.message)
-    const message =
-      response?.error?.message ??
-      (response as { message?: string }).message ??
-      "Request failed";
-    super(message);
+    // Ưu tiên error.details[].message (nơi BFF dịch key i18n), rơi về error.message / message
+    super(extractApiErrorMessage(response));
     this.response = response;
     this.status = status;
   }

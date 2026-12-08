@@ -3,8 +3,6 @@ import type {
   ChargeSavedCardResponseType,
   CreateCheckoutSessionResponseType,
   CreateContractHoldResponseType,
-  DisputeSettlementBodyType,
-  DisputeSettlementResponseType,
   GetSavedPaymentMethodsResponseType,
   GetTransactionListQueryType,
   GetTransactionListResponseType,
@@ -62,16 +60,6 @@ export const paymentApiRequest = {
     return http.post<ReleaseMilestoneResponseType>(
       `/payments/contracts/${contractId}/milestones/${milestoneId}/release`,
       {},
-    );
-  },
-
-  /**
-   * Phân chia tiền và hoàn tất tranh chấp (Admin hoặc Expert trọng tài)
-   */
-  settleDispute(disputeId: number, body: DisputeSettlementBodyType) {
-    return http.post<DisputeSettlementResponseType>(
-      `/payments/disputes/${disputeId}/settle`,
-      body,
     );
   },
 

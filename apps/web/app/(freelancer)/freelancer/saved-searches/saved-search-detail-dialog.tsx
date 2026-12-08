@@ -122,7 +122,7 @@ export function SavedSearchDetailDialog({
               <SlidersHorizontal className="size-5" />
             </div>
             <div className="min-w-0">
-              <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#0069d3] dark:text-[#388efa]">
+              <p className="font-mono text-[10.5px] font-semibold text-[#0069d3] dark:text-[#388efa]">
                 {t("detailBadge")}
               </p>
               <DialogTitle className="mt-0.5 break-words text-lg font-medium tracking-[-0.02em] text-[#090a0c] dark:text-[#f0f2f5]">
@@ -136,7 +136,7 @@ export function SavedSearchDetailDialog({
         </DialogHeader>
 
         <div className="my-2 space-y-2.5">
-          <h3 className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#686c72] dark:text-[#9a9fa5]">
+          <h3 className="font-mono text-[10.5px] font-semibold text-[#686c72] dark:text-[#9a9fa5]">
             {t("filtersTitle")}
           </h3>
           {filters.length > 0 ? (
@@ -146,7 +146,7 @@ export function SavedSearchDetailDialog({
                   key={key}
                   className="rounded-none border border-[#090a0c]/10 bg-[#f4f5f7] px-3.5 py-2.5 dark:border-white/10 dark:bg-[#1a1d21]"
                 >
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
+                  <dt className="font-mono text-[10px] text-[#686c72] dark:text-[#9a9fa5]">
                     {filterName(key)}
                   </dt>
                   <dd className="mt-0.5 break-words text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">

@@ -54,7 +54,10 @@ export class ForumCommentService {
       }
 
       // Nếu comment bị từ chối hoặc nghi ngờ có từ ngữ nhạy cảm -> không lưu vào DB
-      if (moderation?.status === 'REJECTED' || moderation?.status === 'PENDING') {
+      if (
+        moderation?.status === 'REJECTED' ||
+        moderation?.status === 'PENDING'
+      ) {
         return {
           id: -1,
           postId,
@@ -152,7 +155,10 @@ export class ForumCommentService {
       }
 
       // Nếu comment sửa bị từ chối hoặc nghi ngờ có từ ngữ nhạy cảm -> không ghi đè DB
-      if (moderation?.status === 'REJECTED' || moderation?.status === 'PENDING') {
+      if (
+        moderation?.status === 'REJECTED' ||
+        moderation?.status === 'PENDING'
+      ) {
         return {
           ...existingComment,
           moderationStatus: moderation.status,
