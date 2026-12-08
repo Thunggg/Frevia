@@ -1,0 +1,398 @@
+<mxfile host="Electron">
+  <diagram id="uc0707-cv-parsing-class" name="UC-07.07_CV_Parsing_Class_Diagram">
+    <mxGraphModel dx="3200" dy="1800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="2820" pageHeight="1340" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ctrl" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fontSize=12;labelBackgroundColor=none;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;&lt;controller&gt;&gt;&#10;ProfileController" vertex="1">
+          <mxGeometry height="200" width="470" x="60" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl_a0" parent="ctrl" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="-profileService: ProfileService" vertex="1">
+          <mxGeometry height="24" width="470" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl_sep" parent="ctrl" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;fontSize=11.5;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="8" width="470" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl_m0" parent="ctrl" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+POST /api/profiles/:id/cv/analyze?mode=async" vertex="1">
+          <mxGeometry height="24" width="470" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl_m1" parent="ctrl" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+GET /api/profiles/:id/cv/analyze/active" vertex="1">
+          <mxGeometry height="24" width="470" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl_m2" parent="ctrl" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+GET /api/profiles/:id/cv/analysis?jobId=..." vertex="1">
+          <mxGeometry height="24" width="470" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl_m3" parent="ctrl" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+POST /api/profiles/:id/cv/analysis/:analysisId/confirm" vertex="1">
+          <mxGeometry height="24" width="470" y="146" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl_m4" parent="ctrl" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+POST /api/profiles/:id/cv/analysis/:analysisId/discard" vertex="1">
+          <mxGeometry height="24" width="470" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="gAuth" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fontSize=12;labelBackgroundColor=none;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;&lt;guard&gt;&gt;&#10;AuthGuard" vertex="1">
+          <mxGeometry height="176" width="470" x="60" y="276" as="geometry" />
+        </mxCell>
+        <mxCell id="gAuth_a0" parent="gAuth" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="-tokenService: TokenService" vertex="1">
+          <mxGeometry height="24" width="470" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="gAuth_a1" parent="gAuth" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="-sharedSessionRepository: SharedSessionRepository" vertex="1">
+          <mxGeometry height="24" width="470" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="gAuth_a2" parent="gAuth" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="-reflector: Reflector" vertex="1">
+          <mxGeometry height="24" width="470" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="gAuth_sep" parent="gAuth" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;fontSize=11.5;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="8" width="470" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="gAuth_m0" parent="gAuth" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+canActivate(context: ExecutionContext): Promise&lt;boolean&gt;" vertex="1">
+          <mxGeometry height="24" width="470" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="gAuth_m1" parent="gAuth" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="-extractTokenFromHeader(request: Request): string | undefined" vertex="1">
+          <mxGeometry height="24" width="470" y="146" as="geometry" />
+        </mxCell>
+        <mxCell id="gPerm" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fontSize=12;labelBackgroundColor=none;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;&lt;guard&gt;&gt;&#10;PermissionGuard" vertex="1">
+          <mxGeometry height="128" width="470" x="60" y="482" as="geometry" />
+        </mxCell>
+        <mxCell id="gPerm_a0" parent="gPerm" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="-reflector: Reflector" vertex="1">
+          <mxGeometry height="24" width="470" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="gPerm_a1" parent="gPerm" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="-sharedPermissionRepository: SharedPermissionRepository" vertex="1">
+          <mxGeometry height="24" width="470" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="gPerm_sep" parent="gPerm" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;fontSize=11.5;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="8" width="470" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="gPerm_m0" parent="gPerm" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+canActivate(context: ExecutionContext): Promise&lt;boolean&gt;" vertex="1">
+          <mxGeometry height="24" width="470" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="dtos" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fontSize=12;labelBackgroundColor=none;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;&lt;dto&gt;&gt;&#10;CvAnalysisDTOs" vertex="1">
+          <mxGeometry height="152" width="470" x="60" y="646" as="geometry" />
+        </mxCell>
+        <mxCell id="dtos_a0" parent="dtos" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+CvAnalysisDraftDto { id, status, isStale, payload, meta }" vertex="1">
+          <mxGeometry height="24" width="470" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="dtos_a1" parent="dtos" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+CvAnalysisConfirmDto { skills?, experience?, education?, projects? }" vertex="1">
+          <mxGeometry height="24" width="470" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="dtos_a2" parent="dtos" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+CvAnalysisConfirmResultDto { status, counts, profileCompletionPercent }" vertex="1">
+          <mxGeometry height="24" width="470" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="dtos_a3" parent="dtos" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+CvAnalysisDiscardResultDto { message, status: 'DISCARDED' }" vertex="1">
+          <mxGeometry height="24" width="470" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="dtos_sep" parent="dtos" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;fontSize=11.5;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="8" width="470" y="138" as="geometry" />
+        </mxCell>
+        <mxCell id="svc" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fontSize=12;labelBackgroundColor=none;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;&lt;service&gt;&gt;&#10;ProfileService" vertex="1">
+          <mxGeometry height="272" width="510" x="660" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="svc_a0" parent="svc" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="-profileRepository: ProfileRepository" vertex="1">
+          <mxGeometry height="24" width="510" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="svc_a1" parent="svc" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="-aiCvAnalyzer: AiCvAnalyzerService" vertex="1">
+          <mxGeometry height="24" width="510" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="svc_a2" parent="svc" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="-skillResolver: SkillResolverService" vertex="1">
+          <mxGeometry height="24" width="510" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="svc_a3" parent="svc" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="-appNotification: AppNotificationService" vertex="1">
+          <mxGeometry height="24" width="510" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="svc_a4" parent="svc" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="-embeddingOutbox: EmbeddingOutboxService" vertex="1">
+          <mxGeometry height="24" width="510" y="138" as="geometry" />
+        </mxCell>
+        <mxCell id="svc_sep" parent="svc" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;fontSize=11.5;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="8" width="510" y="162" as="geometry" />
+        </mxCell>
+        <mxCell id="svc_m0" parent="svc" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+enqueueAnalyzeCv(profileId, userId): AsyncJobHandle" vertex="1">
+          <mxGeometry height="24" width="510" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="svc_m1" parent="svc" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+getActiveCvParseJob(profileId, userId) / getCvAnalysis(id, userId, jobId)" vertex="1">
+          <mxGeometry height="24" width="510" y="194" as="geometry" />
+        </mxCell>
+        <mxCell id="svc_m2" parent="svc" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+watchCvParseAndPersistDraft() (emits CV_ANALYSIS_READY/FAILED)" vertex="1">
+          <mxGeometry height="24" width="510" y="218" as="geometry" />
+        </mxCell>
+        <mxCell id="svc_m3" parent="svc" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+confirmCvAnalysis() (KYC isolated) / discardCvAnalysis()" vertex="1">
+          <mxGeometry height="24" width="510" y="242" as="geometry" />
+        </mxCell>
+        <mxCell id="repo" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fontSize=12;labelBackgroundColor=none;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;&lt;repository&gt;&gt;&#10;ProfileRepository" vertex="1">
+          <mxGeometry height="152" width="510" x="660" y="344" as="geometry" />
+        </mxCell>
+        <mxCell id="repo_a0" parent="repo" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="-prisma: PrismaService" vertex="1">
+          <mxGeometry height="24" width="510" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="repo_sep" parent="repo" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;fontSize=11.5;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="8" width="510" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="repo_m0" parent="repo" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+findFreelancerProfileById(id) / createCvAnalysis(data)" vertex="1">
+          <mxGeometry height="24" width="510" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="repo_m1" parent="repo" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+findPendingCvAnalysis(freelancerProfileId)" vertex="1">
+          <mxGeometry height="24" width="510" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="repo_m2" parent="repo" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+applyConfirmedCvAnalysisTx(profileId, analysisId, dto)" vertex="1">
+          <mxGeometry height="24" width="510" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="prisma" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fontSize=12;labelBackgroundColor=none;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;&lt;service&gt;&gt;&#10;PrismaService" vertex="1">
+          <mxGeometry height="152" width="510" x="660" y="528" as="geometry" />
+        </mxCell>
+        <mxCell id="prisma_a0" parent="prisma" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+cvAnalysis: Prisma.CvAnalysisDelegate" vertex="1">
+          <mxGeometry height="24" width="510" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="prisma_a1" parent="prisma" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+freelancerProfile: Prisma.FreelancerProfileDelegate" vertex="1">
+          <mxGeometry height="24" width="510" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="prisma_a2" parent="prisma" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+freelancerSkill / freelancerExperience / freelancerEducation / portfolioItem" vertex="1">
+          <mxGeometry height="24" width="510" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="prisma_sep" parent="prisma" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;fontSize=11.5;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="8" width="510" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="prisma_m0" parent="prisma" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+$transaction(fn): Promise&lt;T&gt;" vertex="1">
+          <mxGeometry height="24" width="510" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="schema_cv" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fontSize=12;labelBackgroundColor=none;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;&lt;schema&gt;&gt;&#10;CvAnalysis" vertex="1">
+          <mxGeometry height="152" width="510" x="660" y="712" as="geometry" />
+        </mxCell>
+        <mxCell id="schema_cv_a0" parent="schema_cv" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+id: number [PK], freelancerProfileId: number [FK]" vertex="1">
+          <mxGeometry height="24" width="510" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="schema_cv_a1" parent="schema_cv" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+status: 'PENDING' | 'CONFIRMED' | 'DISCARDED'" vertex="1">
+          <mxGeometry height="24" width="510" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="schema_cv_a2" parent="schema_cv" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+payload: JSONB (skills, experience, education, projects, summary)" vertex="1">
+          <mxGeometry height="24" width="510" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="schema_cv_a3" parent="schema_cv" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+meta: pages, chars, truncated, ocrUsed, model, warnings" vertex="1">
+          <mxGeometry height="24" width="510" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="schema_cv_sep" parent="schema_cv" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;fontSize=11.5;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="8" width="510" y="138" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_client" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fontSize=12;labelBackgroundColor=none;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;&lt;service&gt;&gt;&#10;AiCvAnalyzerService" vertex="1">
+          <mxGeometry height="128" width="510" x="660" y="896" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_client_a0" parent="cv_client" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="-baseUrl: string (FREVIA_AI_URL), timeoutMs: 300_000" vertex="1">
+          <mxGeometry height="24" width="510" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_client_sep" parent="cv_client" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;fontSize=11.5;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="8" width="510" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_client_m0" parent="cv_client" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+enqueueParseJob(buffer, fileName, meta) / getParseJobStatus(jobId)" vertex="1">
+          <mxGeometry height="24" width="510" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_client_m1" parent="cv_client" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+getActiveParseJob(profileId)" vertex="1">
+          <mxGeometry height="24" width="510" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_router" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fontSize=12;labelBackgroundColor=none;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;&lt;fastapi-router&gt;&gt;&#10;CvParseRouter" vertex="1">
+          <mxGeometry height="176" width="480" x="1380" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_router_a0" parent="cv_router" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="-featureFlags: FeatureFlagManager (parse_cv)" vertex="1">
+          <mxGeometry height="24" width="480" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_router_a1" parent="cv_router" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="-processingStore: PgProcessingStore" vertex="1">
+          <mxGeometry height="24" width="480" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_router_sep" parent="cv_router" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;fontSize=11.5;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="8" width="480" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_router_m0" parent="cv_router" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+POST /internal/jobs (multipart PDF, job_type=parse_cv)" vertex="1">
+          <mxGeometry height="24" width="480" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_router_m1" parent="cv_router" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+GET /internal/jobs/{id} &amp; /stream (SSE + heartbeat)" vertex="1">
+          <mxGeometry height="24" width="480" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_router_m2" parent="cv_router" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+GET /internal/jobs/active?document_id=cv_{id}" vertex="1">
+          <mxGeometry height="24" width="480" y="146" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_worker" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fontSize=12;labelBackgroundColor=none;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;&lt;queue-worker&gt;&gt;&#10;ProcessingWorker" vertex="1">
+          <mxGeometry height="128" width="480" x="1380" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_worker_a0" parent="cv_worker" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="-queue_table: ai.processing_jobs (FOR UPDATE SKIP LOCKED)" vertex="1">
+          <mxGeometry height="24" width="480" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_worker_a1" parent="cv_worker" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="-stages: RECEIVED -&gt; EXTRACTING -&gt; PARSING -&gt; FINALIZING -&gt; READY" vertex="1">
+          <mxGeometry height="24" width="480" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_worker_sep" parent="cv_worker" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;fontSize=11.5;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="8" width="480" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_worker_m0" parent="cv_worker" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+claim_next_job() / run_parse_cv_pipeline(job)" vertex="1">
+          <mxGeometry height="24" width="480" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_pipe" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fontSize=12;labelBackgroundColor=none;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;&lt;service&gt;&gt;&#10;CvParsePipeline" vertex="1">
+          <mxGeometry height="152" width="480" x="1380" y="512" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_pipe_a0" parent="cv_pipe" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="-extractor: CvTextExtractor" vertex="1">
+          <mxGeometry height="24" width="480" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_pipe_a1" parent="cv_pipe" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="-llm: LlmClient" vertex="1">
+          <mxGeometry height="24" width="480" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_pipe_a2" parent="cv_pipe" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="-validator: CvStructureValidator" vertex="1">
+          <mxGeometry height="24" width="480" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_pipe_sep" parent="cv_pipe" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;fontSize=11.5;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="8" width="480" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_pipe_m0" parent="cv_pipe" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+extract_and_parse(file_bytes, filename): ParsedCvResult" vertex="1">
+          <mxGeometry height="24" width="480" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_store" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fontSize=12;labelBackgroundColor=none;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;&lt;repository&gt;&gt;&#10;PgProcessingStore" vertex="1">
+          <mxGeometry height="104" width="480" x="1380" y="708" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_store_a0" parent="cv_store" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="-table: ai.processing_jobs (FOR UPDATE SKIP LOCKED)" vertex="1">
+          <mxGeometry height="24" width="480" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_store_sep" parent="cv_store" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;fontSize=11.5;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="8" width="480" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_store_m0" parent="cv_store" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+enqueue_parse_job / get_active / update_status" vertex="1">
+          <mxGeometry height="24" width="480" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="txt_ext" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fontSize=12;labelBackgroundColor=none;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;&lt;text-extractor&gt;&gt;&#10;CvTextExtractor" vertex="1">
+          <mxGeometry height="176" width="540" x="2040" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="txt_ext_a0" parent="txt_ext" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="-magic_bytes: '%PDF-' (1024B), max_upload_mb: 10, max_pages: 20" vertex="1">
+          <mxGeometry height="24" width="540" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="txt_ext_a1" parent="txt_ext" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="-primary: PyMuPDF (fallback: pypdf), OCR: RapidOCR (150 DPI)" vertex="1">
+          <mxGeometry height="24" width="540" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="txt_ext_a2" parent="txt_ext" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="-max_llm_chars: int = 24_000" vertex="1">
+          <mxGeometry height="24" width="540" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="txt_ext_sep" parent="txt_ext" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;fontSize=11.5;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="8" width="540" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="txt_ext_m0" parent="txt_ext" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+validate_file(raw) (raises CV_ENCRYPTED / CV_FILE_INVALID)" vertex="1">
+          <mxGeometry height="24" width="540" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="txt_ext_m1" parent="txt_ext" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+extract_text(path): Tuple&lt;str, pages, ocr_used, warnings&gt;" vertex="1">
+          <mxGeometry height="24" width="540" y="146" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_llm" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fontSize=12;labelBackgroundColor=none;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;&lt;llm-client&gt;&gt;&#10;LlmClient" vertex="1">
+          <mxGeometry height="152" width="540" x="2040" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_llm_a0" parent="cv_llm" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="-provider: 'ollama' | 'gemini'" vertex="1">
+          <mxGeometry height="24" width="540" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_llm_a1" parent="cv_llm" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="-ollama_model: str = 'qwen3:4b', gemini_model: str" vertex="1">
+          <mxGeometry height="24" width="540" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_llm_a2" parent="cv_llm" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="-strict_evidence: bool = True (UNTRUSTED_NOTE)" vertex="1">
+          <mxGeometry height="24" width="540" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_llm_sep" parent="cv_llm" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;fontSize=11.5;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="8" width="540" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_llm_m0" parent="cv_llm" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+extract_cv_json(clean_text): StructuredCvDraft" vertex="1">
+          <mxGeometry height="24" width="540" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_val" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fontSize=12;labelBackgroundColor=none;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;&lt;validator&gt;&gt;&#10;CvStructureValidator" vertex="1">
+          <mxGeometry height="152" width="540" x="2040" y="516" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_val_a0" parent="cv_val" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="-required_sections: skills | experience | education" vertex="1">
+          <mxGeometry height="24" width="540" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_val_a1" parent="cv_val" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="-kyc_protected: fullName, dob, identityNumber (never overwritten)" vertex="1">
+          <mxGeometry height="24" width="540" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_val_sep" parent="cv_val" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;fontSize=11.5;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="8" width="540" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_val_m0" parent="cv_val" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+validate_cv_structure(draft) (raises CV_NOT_VALID if empty)" vertex="1">
+          <mxGeometry height="24" width="540" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_val_m1" parent="cv_val" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=5;spacingRight=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11.5;labelBackgroundColor=none;" value="+resolveSkillEntries(names): NormalizedSkills" vertex="1">
+          <mxGeometry height="24" width="540" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_0" edge="1" parent="1" source="ctrl" target="gAuth" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=open;endSize=10;fontSize=11.5;labelBackgroundColor=#ffffff;strokeColor=#000000;dashed=1;exitX=0.500000;exitY=1.000000;exitDx=0;exitDy=0;entryX=0.500000;entryY=0.000000;entryDx=0;entryDy=0;" value="protected by">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_1" edge="1" parent="1" source="gAuth" target="gPerm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=open;endSize=10;fontSize=11.5;labelBackgroundColor=#ffffff;strokeColor=#000000;dashed=1;exitX=0.500000;exitY=1.000000;exitDx=0;exitDy=0;entryX=0.500000;entryY=0.000000;entryDx=0;entryDy=0;" value="then checks">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_2" edge="1" parent="1" source="ctrl" target="dtos" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=open;endSize=10;fontSize=11.5;labelBackgroundColor=#ffffff;strokeColor=#000000;dashed=1;exitX=0.000000;exitY=0.500000;exitDx=0;exitDy=0;entryX=0.000000;entryY=0.500000;entryDx=0;entryDy=0;" value="validates">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="20" y="140" />
+              <mxPoint x="20" y="722" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_3" edge="1" parent="1" source="ctrl" target="svc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=open;endSize=10;fontSize=11.5;labelBackgroundColor=#ffffff;strokeColor=#000000;exitX=1.000000;exitY=0.500000;exitDx=0;exitDy=0;entryX=0.000000;entryY=0.500000;entryDx=0;entryDy=0;" value="calls">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="595" y="140" />
+              <mxPoint x="595" y="176" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_4" edge="1" parent="1" source="svc" target="repo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=open;endSize=10;fontSize=11.5;labelBackgroundColor=#ffffff;strokeColor=#000000;exitX=0.500000;exitY=1.000000;exitDx=0;exitDy=0;entryX=0.500000;entryY=0.000000;entryDx=0;entryDy=0;" value="persists">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_5" edge="1" parent="1" source="repo" target="prisma" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=open;endSize=10;fontSize=11.5;labelBackgroundColor=#ffffff;strokeColor=#000000;exitX=0.500000;exitY=1.000000;exitDx=0;exitDy=0;entryX=0.500000;entryY=0.000000;entryDx=0;entryDy=0;" value="uses">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_6" edge="1" parent="1" source="prisma" target="schema_cv" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=open;endSize=10;fontSize=11.5;labelBackgroundColor=#ffffff;strokeColor=#000000;dashed=1;exitX=0.500000;exitY=1.000000;exitDx=0;exitDy=0;entryX=0.500000;entryY=0.000000;entryDx=0;entryDy=0;" value="maps">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_7" edge="1" parent="1" source="svc" target="cv_client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=open;endSize=10;fontSize=11.5;labelBackgroundColor=#ffffff;strokeColor=#000000;exitX=1.000000;exitY=0.250000;exitDx=0;exitDy=0;entryX=1.000000;entryY=0.250000;entryDx=0;entryDy=0;" value="calls AI">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1215" y="108" />
+              <mxPoint x="1215" y="928" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_8" edge="1" parent="1" source="cv_client" target="cv_router" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=open;endSize=10;fontSize=11.5;labelBackgroundColor=#ffffff;strokeColor=#000000;dashed=1;exitX=1.000000;exitY=0.750000;exitDx=0;exitDy=0;entryX=0.000000;entryY=0.500000;entryDx=0;entryDy=0;" value="HTTP Multipart / JSON">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1265" y="992" />
+              <mxPoint x="1265" y="208" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_9" edge="1" parent="1" source="cv_router" target="cv_worker" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=open;endSize=10;fontSize=11.5;labelBackgroundColor=#ffffff;strokeColor=#000000;exitX=0.500000;exitY=1.000000;exitDx=0;exitDy=0;entryX=0.500000;entryY=0.000000;entryDx=0;entryDy=0;" value="enqueues parse_cv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_10" edge="1" parent="1" source="cv_worker" target="cv_pipe" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=open;endSize=10;fontSize=11.5;labelBackgroundColor=#ffffff;strokeColor=#000000;exitX=0.500000;exitY=1.000000;exitDx=0;exitDy=0;entryX=0.500000;entryY=0.000000;entryDx=0;entryDy=0;" value="executes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_11" edge="1" parent="1" source="cv_worker" target="cv_store" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=open;endSize=10;fontSize=11.5;labelBackgroundColor=#ffffff;strokeColor=#000000;exitX=0.000000;exitY=0.750000;exitDx=0;exitDy=0;entryX=0.000000;entryY=0.500000;entryDx=0;entryDy=0;" value="persists status">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1325" y="436" />
+              <mxPoint x="1325" y="760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_12" edge="1" parent="1" source="cv_pipe" target="txt_ext" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=open;endSize=10;fontSize=11.5;labelBackgroundColor=#ffffff;strokeColor=#000000;exitX=1.000000;exitY=0.197368;exitDx=0;exitDy=0;entryX=0.000000;entryY=0.500000;entryDx=0;entryDy=0;" value="1. extract / OCR">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1910" y="542" />
+              <mxPoint x="1910" y="188" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_13" edge="1" parent="1" source="cv_pipe" target="cv_llm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=open;endSize=10;fontSize=11.5;labelBackgroundColor=#ffffff;strokeColor=#000000;exitX=1.000000;exitY=0.500000;exitDx=0;exitDy=0;entryX=0.000000;entryY=0.500000;entryDx=0;entryDy=0;" value="2. structured JSON">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1950" y="588" />
+              <mxPoint x="1950" y="396" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_14" edge="1" parent="1" source="cv_pipe" target="cv_val" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=open;endSize=10;fontSize=11.5;labelBackgroundColor=#ffffff;strokeColor=#000000;exitX=1.000000;exitY=0.802632;exitDx=0;exitDy=0;entryX=0.000000;entryY=0.500000;entryDx=0;entryDy=0;" value="3. validate &amp;amp; map">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1990" y="634" />
+              <mxPoint x="1990" y="592" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

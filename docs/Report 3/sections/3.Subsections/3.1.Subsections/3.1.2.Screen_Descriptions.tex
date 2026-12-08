@@ -47,7 +47,7 @@
 % ==========================================================
 % Freelancer Workspace
 % ==========================================================
-16 & Find Work \& Recommendations & Find Work Workspace & Main freelancer workspace (\texttt{/\allowbreak{}freelancer/\allowbreak{}find-work/\allowbreak{}[tab]}) with tabs for Best Matches (AI recommendations \& explanation dialog), Most Recent, Saved Searches, Saved Jobs, Invites, and Find Clients. \\ \hline
+16 & Find Work \& Recommendations & Find Work Workspace & Main freelancer workspace (\texttt{/\allowbreak{}freelancer/\allowbreak{}find-work/\allowbreak{}[tab]}) with tabs for Best Matches (AI recommendations, manual Refresh with 30s cooldown, real-time progress bar, explanation dialog, and Hide/Dismiss action), Most Recent, Saved Searches, Saved Jobs, Invites, and Find Clients. \\ \hline
 17 & Advanced Job Search & Job Search & Multi-filter job search page (\texttt{/\allowbreak{}freelancer/\allowbreak{}search/\allowbreak{}jobs}) with keyword, category, budget range, hiring type, skill filters, and Save Search modal. \\ \hline
 18 & Manage Saved Searches & Saved Searches & Saved searches list (\texttt{/\allowbreak{}freelancer/\allowbreak{}saved-searches}) allowing freelancers to inspect, re-run, or delete stored job filter queries. \\ \hline
 19 & View Saved Search Results & Saved Search Detail & Detail page (\texttt{/\allowbreak{}freelancer/\allowbreak{}saved-searches/\allowbreak{}[id]}) executing a saved query and listing matching open jobs. \\ \hline
@@ -68,7 +68,7 @@
 % ==========================================================
 32 & View \& Manage My Jobs & My Jobs & Default Client landing workspace (\texttt{/\allowbreak{}client/\allowbreak{}jobs}; \texttt{/\allowbreak{}client} redirects here) displaying posted jobs with publish, close, reopen, edit, and delete modal controls. \\ \hline
 33 & Create Job & Post Job & Job creation page (\texttt{/\allowbreak{}client/\allowbreak{}jobs/\allowbreak{}new}) for title, description, English compliance validation, budget range, deadline, categories, and skills. \\ \hline
-34 & View \& Edit Client Job & Client Job Detail & Client job overview page (\texttt{/\allowbreak{}client/\allowbreak{}jobs/\allowbreak{}[jobId]}) showing job specifications, hiring metrics, inline editing, and direct link to incoming proposals. \\ \hline
+34 & View \& Edit Client Job & Client Job Detail & Client job overview page (\texttt{/\allowbreak{}client/\allowbreak{}jobs/\allowbreak{}[jobId]}) showing job specifications, hiring metrics, inline editing, direct link to incoming proposals, and the embedded AI Recommended Candidates panel (refresh with 30s per-job cooldown, real-time progress bar, match explanation dialog, and candidate dismissal). \\ \hline
 35 & Review Job Proposals \& Hire & Job Proposals List & Candidate review page (\texttt{/\allowbreak{}client/\allowbreak{}jobs/\allowbreak{}[jobId]/\allowbreak{}proposals}) with \texttt{ProposalDetailSheet} for inspecting bids, rejecting proposals, and opening the \texttt{CreateContractDialog}. \\ \hline
 36 & Manage Client Reviews & Client Reviews & Review management page (\texttt{/\allowbreak{}client/\allowbreak{}reviews}) displaying completed contracts to submit, edit, delete, or respond to reviews. \\ \hline
 37 & Manage Client Profile, eKYC \& Lists & Client Profile Settings & Tabbed settings page (\texttt{/\allowbreak{}client/\allowbreak{}profile}) managing Company Information, Identity Verification, Social Links, Favorite Freelancers, and Following Freelancers. \\ \hline
@@ -115,5 +115,5 @@
 72 & Manage Forum Trash & Forum Trash Management & Trash console (\texttt{/\allowbreak{}admin/\allowbreak{}trash}) displaying soft-deleted and AI-\texttt{REJECTED} posts/comments with restore controls. \\ \hline
 73 & Verify User Identity Submissions & ID Verification Management & Verification queue (\texttt{/\allowbreak{}admin/\allowbreak{}identity-verifications}) presenting front/back ID documents, selfie/liveness results, and approve/reject actions. \\ \hline
 74 & Review Profile Revisions & Profile Revision Review & Revision queue (\texttt{/\allowbreak{}admin/\allowbreak{}profile-revisions}) comparing current vs.\ proposed profile snapshots with approve/reject and history views. \\ \hline
-75 & Manage AI Matching Operations & AI Ops Management & Operations dashboard (\texttt{/\allowbreak{}admin/\allowbreak{}ai-ops}) allowing administrators to toggle per-feature AI Kill Switches with audit reasons and clear cached AI explanations or recommendation scores. \\ \hline
+75 & Manage AI Matching Operations & AI Ops Management & Operations dashboard (\texttt{/\allowbreak{}admin/\allowbreak{}ai-ops}) allowing administrators to toggle per-feature AI Kill Switches with audit reasons. \\ \hline
 \end{longtable}

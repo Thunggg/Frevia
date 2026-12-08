@@ -631,3 +631,55 @@ Supports moderated community discussions, WebSocket direct messaging, and contai
 \kfig{0.85\textwidth}{images/sprint2/kvy/sequences/UC-29.04-send-message}{Sequence diagram of UC-29.04 Send Direct Message}{fig:sdd:seq_msg}
 \kfig{0.85\textwidth}{images/sprint4/kvy/sequences/AI_Content_Moderation_Pipeline}{Sequence diagram of AI Content Moderation Pipeline}{fig:sdd:seq_ai_mod}
 \kfig{0.85\textwidth}{images/sprint4/kvy/sequences/AI_eKYC_Verification_Pipeline}{Sequence diagram of AI eKYC Verification Pipeline}{fig:sdd:seq_ai_ekyc}
+
+\subsection{AI Matching, Evidence-Grounded Explanation \& CV Parsing}
+Provides two-stage \texttt{pgvector} semantic CV--job recommendations (\texttt{UC-44.01}--\texttt{UC-44.07}), runtime AI feature kill switches and transactional outbox auto-indexing (\texttt{UC-51.01}--\texttt{UC-51.02}), and asynchronous PDF/OCR CV parsing into staged profile drafts (\texttt{UC-07.07}).
+
+\wfstep{4.9.1. Class diagram -- AI Matching, Management \& CV Parsing}
+\kfig{0.94\textwidth}{images/sprint4/ptai/class-diagrams/UC-44_AI_Matching_Class_Diagram}{Class diagram of AI Matching (UC-44.01--UC-44.07)}{fig:sdd:cls_ai_match}
+\kfig{0.94\textwidth}{images/sprint4/ptai/class-diagrams/UC-51_AI_Matching_Management_Class_Diagram}{Class diagram of AI Matching Management (UC-51.01--UC-51.02)}{fig:sdd:cls_ai_mgmt}
+\kfig{0.94\textwidth}{images/sprint5/ptai/class-diagrams/UC-07.07_CV_Parsing_Class_Diagram}{Class diagram of AI CV Parsing and Profile Application (UC-07.07)}{fig:sdd:cls_cv_parse}
+
+\wfstep{4.9.2. Sequence diagram -- Core AI Matching, Explanation, Indexing \& CV Parsing Pipelines}
+\kfig{0.85\textwidth}{images/sprint4/ptai/UC-44.01_-_View_Best_Matches}{Sequence diagram of UC-44.01 View Best Matches}{fig:sdd:seq_uc44_01}
+\kfig{0.85\textwidth}{images/sprint4/ptai/UC-44.05_-_View_AI_Match_Explanation}{Sequence diagram of UC-44.05 View AI Match Explanation}{fig:sdd:seq_uc44_05}
+\kfig{0.85\textwidth}{images/sprint4/ptai/UC-51.02_-_Auto-Index_Entity_Embedding}{Sequence diagram of UC-51.02 Auto-Index Entity Embedding}{fig:sdd:seq_uc51_02}
+\kfig{0.85\textwidth}{images/sprint5/ptai/UC-07.07_-_Parse_and_Apply_CV_to_Profile}{Sequence diagram of UC-07.07 Parse and Apply CV to Profile}{fig:sdd:seq_uc07_07}
+
+\wfstep{4.9.3. Multi-Criteria Hybrid Scoring, Weight Basis \& 25\% Threshold}
+As illustrated in Figure~\ref{fig:sdd:seq_uc44_01}, the recommendation service applies a 24-hour cache-first policy before invoking the AI matching engine. Candidate ranking runs in two stages. In Stage~1, PostgreSQL \texttt{pgvector} performs an HNSW cosine similarity search over 1024-dimensional \texttt{BAAI/bge-m3} embeddings to retrieve up to 100 eligible candidates. In Stage~2, the ranker computes a composite score across five criteria normalized to $[0, 1]$:
+\begin{equation*}
+  \text{finalScore} = 0.40\, S_{\text{semantic}} + 0.35\, S_{\text{skills}} + 0.15\, S_{\text{experience}} + 0.05\, S_{\text{budget}} + 0.05\, S_{\text{preferences}}.
+\end{equation*}
+Here, $S_{\text{semantic}}$ blends full-document cosine similarity (40\%) with a weighted combination of four profile sections (60\%): skills (40\%), experience and projects (30\%), role and domain (25\%), and credentials (5\%). When optional criteria (experience, budget, or preferences) are unspecified on either side, their weights are excluded and the remaining weights are renormalized to sum to 1.00. This renormalization prevents missing optional fields from either penalizing or inflating a candidate's score. A mandatory-skill penalty further attenuates candidates who match fewer than half of the job's required skills.
+
+\textbf{Basis for the Weight Configuration and 25\% Relevance Floor:} Table~\ref{tab:sdd:hybrid_weights} summarizes the active weights and their marketplace roles. Semantic context ($0.40$) and explicit skill coverage ($0.35$) together account for $75\%$ of the total score because technical alignment is the primary hiring requirement. Experience ($0.15$) separates seniority levels among technically matched candidates. Budget ($0.05$) and preferences ($0.05$) receive minimal weight because fixed-price milestone rates on freelance platforms are commonly negotiated during proposal review, whereas core technical stack gaps are rarely negotiable. All weights are externalized in configuration so they can be calibrated empirically as platform interaction data grows. Finally, the $0.25$ (25\%) score floor filters out cross-domain noise after penalties and renormalization; returning fewer than Top~5 jobs (\texttt{UC-44.01}) or Top~10 candidates (\texttt{UC-44.03})---or an empty state---is preferable to padding the feed with irrelevant recommendations.
+
+\begin{table}[H]
+\centering
+\caption{Active Multi-Criteria Hybrid Ranking Weights}\label{tab:sdd:hybrid_weights}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{5pt}
+\small
+\begin{tabular}{|L{3.7cm}|C{1.6cm}|L{9.0cm}|}
+\hline
+\rowcolor{fptHeader}
+\textbf{Criterion} & \textbf{Weight} & \textbf{Computation and Marketplace Role} \\ \hline
+Semantic ($S_{\text{semantic}}$) & \textbf{0.40} & Cross-lingual contextual fit combining four weighted profile sections (60\%) with full-document cosine similarity (40\%). \\ \hline
+Skills ($S_{\text{skills}}$) & \textbf{0.35} & Explicit technical match weighting required skills (80\%) over optional skills (20\%), with attenuation when fewer than 50\% of required skills match. \\ \hline
+Experience ($S_{\text{experience}}$) & \textbf{0.15} & Seniority comparison between declared years of experience and the job minimum. \\ \hline
+Budget ($S_{\text{budget}}$) & \textbf{0.05} & Rate/budget overlap tie-breaker; kept low because milestone pricing is negotiable. \\ \hline
+Preferences ($S_{\text{preferences}}$) & \textbf{0.05} & Work-mode and location compatibility tie-breaker; excluded via renormalization when unspecified. \\ \hline
+\textbf{Total} & \textbf{1.00} & Renormalized automatically over the subset of criteria populated on both sides. \\ \hline
+\end{tabular}
+\end{table}
+
+\wfstep{4.9.4. Two-Layer Transparent Scoring \& Evidence-Grounded Explanation}
+Rather than referring to raw sub-score displays as ``Explainable AI,'' Frevia implements a two-layer transparency and explanation design:
+\begin{enumerate}[leftmargin=1.2cm,itemsep=3pt]
+  \item \textbf{Deterministic Score Breakdown and Skill-Gap Comparison:} Computed in under one millisecond for every match, surfacing all five normalized criterion scores, four section-similarity scores, and exact lists of matched and missing skills. This layer remains operational even when the language-model service is disabled or unreachable.
+  \item \textbf{Evidence-Grounded Language-Model Explanation (\texttt{UC-44.05}):} Protected by a per-user rate limit of 10 requests per minute and a concurrency cap of two active inference tasks. Before invoking the configured provider (local Ollama \texttt{qwen3:4b} or Google Gemini API), the service redacts personally identifiable information (emails, phone numbers, national ID numbers, and home addresses) and wraps user-authored text in untrusted-data delimiters against prompt injection. Each generated claim (met, missing, or unknown, up to twelve claims) must include a verbatim supporting quote from the job or CV, which is deterministically verified against the source documents via exact match, punctuation-normalized Vietnamese token matching, and an 80\% token-overlap check; unverified claims are downgraded to unknown with no supporting quote, and verified results are cached by document version in PostgreSQL.
+\end{enumerate}
+
+\wfstep{4.9.5. Background Processing Flow, Timeout, Retry \& Resume Architecture}
+Asynchronous AI indexing, match refresh, and CV parsing run on a persistent two-tier PostgreSQL pipeline. At the API tier, domain mutations record pending events in a transactional outbox without blocking user requests; a background worker drains up to 25 events every 30 seconds in batched indexing calls, retries failed dispatches up to 5 times, and reclaims stuck processing records on startup. At the AI service tier, indexing, refresh, and CV-parsing jobs persist in a PostgreSQL job queue claimed atomically via row-level locking (\texttt{FOR UPDATE SKIP LOCKED}) by a single-concurrency worker polling every 1 second. Timeouts are bounded at 180 seconds for recommendation and indexing calls, 300 seconds for CV parsing, and 180 seconds for language-model inference, while jobs stalled beyond 150 seconds (or orphaned by a worker crash) are automatically requeued on startup recovery. Permanent input errors (such as encrypted PDFs or non-CV documents) fail immediately with user guidance, whereas transient operational failures automatically retry up to 3 attempts with exponential backoff ($1\text{\,s}, 2\text{\,s}$). Canonical SHA-256 content hashing with monotonic version guards prevents redundant re-embedding on retries, active-job deduplication reuses in-flight tasks on duplicate triggers, real-time progress streams emit periodic heartbeats with automatic 500\,ms polling fallback, and users can cancel pending tasks or retry failed tasks cleanly.

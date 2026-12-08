@@ -8,7 +8,7 @@
 \subsection{AI Matching}
 \label{sec:ptai-ai-matching}
 
-AI Matching provides two-stage semantic job and freelancer recommendations powered by PostgreSQL \texttt{pgvector} (1024-dimensional \texttt{BAAI/bge-m3} embeddings with HNSW cosine indexing), hybrid multi-factor scoring (\texttt{hybrid-2.0.0-pgvector}), grounded LLM explanations via local Ollama (\texttt{qwen3:4b}), real-time SSE job progress tracking, and per-user dismissal persistence. Both freelancer-facing Best Matches and client-facing Recommended Freelancers enforce a 24-hour cache-first policy, a 60-second manual refresh cooldown, a 25\% minimum relevance threshold (\texttt{MIN\_RECOMMENDATION\_SCORE = 0.25}), and strict identity/status eligibility filters.
+AI Matching provides two-stage semantic job and freelancer recommendations powered by PostgreSQL \texttt{pgvector} (1024-dimensional \texttt{BAAI/bge-m3} embeddings with HNSW cosine indexing), hybrid multi-factor scoring (\texttt{hybrid-2.0.0-pgvector}), grounded LLM explanations via a configurable LLM provider (local Ollama \texttt{qwen3:4b} or Google Gemini API), decoupled background refresh and explanation tasks with seamless in-flight resume, real-time SSE job progress tracking (with periodic heartbeat keep-alives and 500\,ms polling fallback), and per-user dismissal persistence. Both freelancer-facing Best Matches (top 5) and client-facing Recommended Freelancers (top 10) enforce a 24-hour cache-first policy, a 30-second manual refresh cooldown (\texttt{REFRESH\_COOLDOWN\_MS = 30\_000}), a 25\% minimum relevance threshold (\texttt{MIN\_RECOMMENDATION\_SCORE = 0.25}), and strict identity/status eligibility filters.
 
 \subsubsection{UC-44.01 -- View Best Matches}
 
@@ -18,8 +18,32 @@ AI Matching provides two-stage semantic job and freelancer recommendations power
 \paragraph*{b. Sequence diagram}
 \kfig{0.84\textwidth}{images/sprint4/ptai/UC-44.01_-_View_Best_Matches}{Sequence diagram of UC-44.01 View Best Matches}{fig:ptai-seq-uc-44-01}
 
-\paragraph*{c. Design Rationale: Two-Stage \texttt{pgvector} Hybrid Retrieval and 25\% Threshold}
-As illustrated in Figure~\ref{fig:ptai-seq-uc-44-01}, \texttt{RecommendationService} executes a cache-first lookup (24-hour TTL in \texttt{Recommendation}) before invoking \texttt{cv-matching} (\texttt{POST /internal/recommend}). Stage~1 queries \texttt{ai.document\_embeddings} via an HNSW cosine index (\texttt{m=16, ef\_construction=64}) to retrieve candidate \texttt{OPEN} jobs; Stage~2 computes \texttt{hybrid-2.0.0-pgvector} combining semantic similarity, skill overlap, experience fit, budget alignment, and preference signals. Candidates scoring below \texttt{0.25} (25\%) are filtered out across both the AI service and NestJS persistence layers, and at most the top 5 highest-scoring non-dismissed jobs are returned.
+\paragraph*{c. Design Rationale: Hybrid Scoring, Weight Basis, and 25\% Threshold}
+As illustrated in Figure~\ref{fig:ptai-seq-uc-44-01}, the recommendation service applies a 24-hour cache-first policy before invoking the AI matching engine. Candidate ranking runs in two stages. In Stage~1, PostgreSQL \texttt{pgvector} performs an HNSW cosine similarity search over 1024-dimensional \texttt{BAAI/bge-m3} embeddings to retrieve up to 100 eligible candidates. In Stage~2, the ranker computes a composite score across five criteria normalized to $[0, 1]$:
+\begin{equation*}
+  \text{finalScore} = 0.40\, S_{\text{semantic}} + 0.35\, S_{\text{skills}} + 0.15\, S_{\text{experience}} + 0.05\, S_{\text{budget}} + 0.05\, S_{\text{preferences}}.
+\end{equation*}
+Here, $S_{\text{semantic}}$ blends full-document cosine similarity (40\%) with a weighted combination of four profile sections (60\%): skills (40\%), experience and projects (30\%), role and domain (25\%), and credentials (5\%). When optional criteria (experience, budget, or preferences) are unspecified on either side, their weights are excluded and the remaining weights are renormalized to sum to 1.00. This renormalization prevents missing optional fields from either penalizing or inflating a candidate's score. A mandatory-skill penalty further attenuates candidates who match fewer than half of the job's required skills.
+
+\textbf{Basis for the Weight Configuration and 25\% Relevance Floor:} Table~\ref{tab:ptai-hybrid-weights} summarizes the active weights and their marketplace roles. Semantic context ($0.40$) and explicit skill coverage ($0.35$) together account for $75\%$ of the total score because technical alignment is the primary hiring requirement. Experience ($0.15$) separates seniority levels among technically matched candidates. Budget ($0.05$) and preferences ($0.05$) receive minimal weight because fixed-price milestone rates on freelance platforms are commonly negotiated during proposal review, whereas core technical stack gaps are rarely negotiable. All weights are externalized in configuration so they can be calibrated empirically as platform interaction data grows. Finally, the $0.25$ (25\%) score floor filters out cross-domain noise after penalties and renormalization; returning fewer than Top~5 jobs (\texttt{UC-44.01}) or Top~10 candidates (\texttt{UC-44.03})---or an empty state---is preferable to padding the feed with irrelevant recommendations.
+
+\begin{table}[H]
+\centering
+\caption{Active Multi-Criteria Hybrid Ranking Weights}\label{tab:ptai-hybrid-weights}
+\small
+\renewcommand{\arraystretch}{1.22}
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{|L{3.7cm}|C{1.6cm}|Y|}
+\hline
+\rowcolor{tableHeaderOrange}\textbf{Criterion} & \textbf{Weight} & \textbf{Computation and Marketplace Role} \\ \hline
+Semantic ($S_{\text{semantic}}$) & \textbf{0.40} & Cross-lingual contextual fit combining four weighted profile sections (60\%) with full-document cosine similarity (40\%). \\ \hline
+Skills ($S_{\text{skills}}$) & \textbf{0.35} & Explicit technical match weighting required skills (80\%) over optional skills (20\%), with attenuation when fewer than 50\% of required skills match. \\ \hline
+Experience ($S_{\text{experience}}$) & \textbf{0.15} & Seniority comparison between declared years of experience and the job minimum. \\ \hline
+Budget ($S_{\text{budget}}$) & \textbf{0.05} & Rate/budget overlap tie-breaker; kept low because milestone pricing is negotiable. \\ \hline
+Preferences ($S_{\text{preferences}}$) & \textbf{0.05} & Work-mode and location compatibility tie-breaker; excluded via renormalization when unspecified. \\ \hline
+\textbf{Total} & \textbf{1.00} & Renormalized automatically over the subset of criteria populated on both sides. \\ \hline
+\end{tabularx}
+\end{table}
 
 \subsubsection{UC-44.02 -- Refresh Best Matches}
 
@@ -29,6 +53,9 @@ As illustrated in Figure~\ref{fig:ptai-seq-uc-44-01}, \texttt{RecommendationServ
 \paragraph*{b. Sequence diagram}
 \kfig{0.84\textwidth}{images/sprint4/ptai/UC-44.02_-_Refresh_Best_Matches}{Sequence diagram of UC-44.02 Refresh Best Matches}{fig:ptai-seq-uc-44-02}
 
+\paragraph*{c. Runtime Cooldown and Background Completion Note}
+The implemented refresh guard enforces a 30-second cooldown (\texttt{REFRESH\_COOLDOWN\_MS = 30\_000}) with single-flight in-memory deduplication (\texttt{resumed: true} if an active job is already running) and a detached background watcher that persists freshly scored recommendations to PostgreSQL even if the freelancer navigates away mid-refresh.
+
 \subsubsection{UC-44.03 -- View Recommended Freelancers}
 
 \paragraph*{a. Class diagram}
@@ -36,6 +63,9 @@ As illustrated in Figure~\ref{fig:ptai-seq-uc-44-01}, \texttt{RecommendationServ
 
 \paragraph*{b. Sequence diagram}
 \kfig{0.84\textwidth}{images/sprint4/ptai/UC-44.03_-_View_Recommended_Freelancers}{Sequence diagram of UC-44.03 View Recommended Freelancers}{fig:ptai-seq-uc-44-03}
+
+\paragraph*{c. Candidate Eligibility and Cap Note}
+Client job detail pages query up to the top 10 highest-scoring candidates (\texttt{limit = 10}, minimum compatibility 25\%) who are active, KYC-verified, currently available (not busy), possess declared skills, and have not applied, been invited, or been dismissed by the owning client.
 
 \subsubsection{UC-44.04 -- Refresh Recommended Freelancers}
 
@@ -45,6 +75,9 @@ As illustrated in Figure~\ref{fig:ptai-seq-uc-44-01}, \texttt{RecommendationServ
 \paragraph*{b. Sequence diagram}
 \kfig{0.84\textwidth}{images/sprint4/ptai/UC-44.04_-_Refresh_Recommended_Freelancers}{Sequence diagram of UC-44.04 Refresh Recommended Freelancers}{fig:ptai-seq-uc-44-04}
 
+\paragraph*{c. Per-Job Cooldown and Non-Destructive Refresh Note}
+Each open job maintains an independent 30-second cooldown (\texttt{jd\_\{jobId\}}), reuses any active scan task, and executes a detached background watcher that replaces cached candidate recommendations only after indexing and scoring succeed, leaving previously rendered cards intact on error.
+
 \subsubsection{UC-44.05 -- View AI Match Explanation}
 
 \paragraph*{a. Class diagram}
@@ -53,6 +86,14 @@ As illustrated in Figure~\ref{fig:ptai-seq-uc-44-01}, \texttt{RecommendationServ
 \paragraph*{b. Sequence diagram}
 \kfig{0.84\textwidth}{images/sprint4/ptai/UC-44.05_-_View_AI_Match_Explanation}{Sequence diagram of UC-44.05 View AI Match Explanation}{fig:ptai-seq-uc-44-05}
 
+\paragraph*{c. Design Rationale: Two-Layer Transparent Scoring and Evidence-Grounded Explanation}
+To distinguish genuine explanation from simple sub-score display, Frevia implements a two-layer transparency and explanation architecture:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
+  \item \textbf{Deterministic Score Breakdown and Skill-Gap Comparison:} For every recommendation, the platform computes the five normalized criterion scores, four section-similarity scores, and exact lists of matched and missing skills in under one millisecond. This deterministic layer remains available even when the language-model feature is disabled or unreachable.
+  \item \textbf{Evidence-Grounded Language-Model Explanation:} When a user opens the match details dialog, the service enforces a per-user rate limit of 10 requests per minute and caps concurrent model inference at two active tasks. Before invoking the configured language-model provider (local Ollama \texttt{qwen3:4b} or Google Gemini API), the pipeline redacts personally identifiable information (email addresses, phone numbers, national ID numbers, and home addresses) and wraps user-authored text in untrusted-data delimiters to mitigate prompt injection. The model generates a role-specific summary, a concrete actionable recommendation, and up to twelve structured claims categorized as met, missing, or unknown, each paired with a verbatim supporting excerpt from the job posting or CV. A deterministic post-verification step validates every cited excerpt against the source documents using exact matching, punctuation-normalized Vietnamese token matching, and an 80\% token-overlap threshold for multi-word citations; any claim whose citation cannot be substantiated is automatically downgraded to an unknown status with no supporting quote. Generation runs asynchronously and independently of the HTTP connection so reopening the dialog seamlessly resumes in-flight work, and verified outputs are cached in PostgreSQL keyed by source and target document versions.
+\end{enumerate}
+
 \subsubsection{UC-44.06 -- Track Real-time Matching Progress}
 
 \paragraph*{a. Class diagram}
@@ -60,6 +101,9 @@ As illustrated in Figure~\ref{fig:ptai-seq-uc-44-01}, \texttt{RecommendationServ
 
 \paragraph*{b. Sequence diagram}
 \kfig{0.84\textwidth}{images/sprint4/ptai/UC-44.06_-_Track_Real-time_Matching_Progress}{Sequence diagram of UC-44.06 Track Real-time Matching Progress}{fig:ptai-seq-uc-44-06}
+
+\paragraph*{c. Design Rationale: Heartbeat Streaming, Polling Fallback, and Task Control}
+The real-time progress stream reads job snapshots from PostgreSQL, emits periodic heartbeat frames to prevent reverse-proxy idle timeouts, and automatically switches to 500\,ms HTTP polling if the stream disconnects. Across page reloads or navigation, the web client reattaches to active pending or in-progress tasks without starting duplicate work. Users may cancel a queued task while it is still pending without affecting previously cached recommendations, or explicitly retry a failed task to requeue it for processing.
 
 \subsubsection{UC-44.07 -- Dismiss Match Recommendation}
 
@@ -74,7 +118,7 @@ As illustrated in Figure~\ref{fig:ptai-seq-uc-44-01}, \texttt{RecommendationServ
 \subsection{AI Matching Management}
 \label{sec:ptai-ai-matching-management}
 
-AI Matching Management equips Administrators and background infrastructure with deterministic operational control over the \texttt{pgvector} indexing pipeline: runtime feature kill switches and cache invalidation (\texttt{UC-51.01}), and transactional outbox auto-indexing whenever jobs or freelancer profiles change (\texttt{UC-51.02}).
+AI Matching Management equips Administrators and background infrastructure with deterministic operational control over the \texttt{pgvector} indexing pipeline: runtime feature kill switches (\texttt{UC-51.01}), and transactional outbox auto-indexing whenever jobs or freelancer profiles change (\texttt{UC-51.02}).
 
 \subsubsection{UC-51.01 -- Toggle AI Feature Kill Switch}
 
@@ -91,3 +135,31 @@ AI Matching Management equips Administrators and background infrastructure with 
 
 \paragraph*{b. Sequence diagram}
 \kfig{0.84\textwidth}{images/sprint4/ptai/UC-51.02_-_Auto-Index_Entity_Embedding}{Sequence diagram of UC-51.02 Auto-Index Entity Embedding}{fig:ptai-seq-uc-51-02}
+
+\paragraph*{c. Design Rationale: Background Processing Architecture, Timeouts, Retry, and Recovery}
+To decouple user-facing API responsiveness from CPU-intensive embedding, OCR, and language-model workloads, Frevia executes asynchronous AI tasks through a two-tier persistent PostgreSQL pipeline:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+  \item \textbf{Transactional Outbox (API Tier):} When a job posting, freelancer profile, or CV is created, updated, or deleted, the backend records a pending outbox event without blocking the user request and triggers an asynchronous drain. A background scheduler polls every 30 seconds in batches of up to 25 events, coalescing multiple updates into batched indexing requests. Failed dispatches retry up to 5 attempts, and an automated startup recovery sweep reclaims any events left in a processing state after an unexpected restart.
+  \item \textbf{Persistent Job Queue (AI Service Tier):} Long-running indexing, match-refresh, and CV-parsing tasks are stored in a PostgreSQL job queue and claimed atomically using row-level locking (\texttt{FOR UPDATE SKIP LOCKED}) by a single-concurrency background worker polling every 1 second to prevent CPU saturation.
+  \item \textbf{Timeout Bounds and Crash Recovery:} Service timeouts are bounded at 180 seconds for recommendation and indexing requests, 300 seconds for CV parsing, and 180 seconds for language-model inference. Any job remaining in a processing state beyond 150 seconds is classified as stale; upon worker startup, all orphaned in-progress jobs from a prior crashed instance are immediately requeued for automatic recovery.
+  \item \textbf{Fault Classification, Exponential Backoff, and Idempotent Resume:} The worker separates permanent input errors (such as encrypted PDFs or non-CV documents, which transition directly to a failed state) from transient operational failures (such as network or model timeouts). Transient failures automatically requeue up to 3 attempts using exponential backoff ($\Delta t = 1.0 \cdot 2^{a - 1}$ seconds for attempt $a$), recording the failing stage and diagnostic message. Canonical SHA-256 content hashing combined with monotonic document version guards prevents redundant re-embedding on retries, while active-job deduplication returns the existing in-flight task handle when duplicate triggers occur.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Background AI Processing Operational Parameters}\label{tab:ptai-bg-params}
+\small
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{|L{4.2cm}|C{3.2cm}|Y|}
+\hline
+\rowcolor{tableHeaderOrange}\textbf{Mechanism / Parameter} & \textbf{Configured Value} & \textbf{Operational Guarantee} \\ \hline
+Outbox poll interval / batch & 30\,s / 25 events & Non-blocking CRUD writes with batched vector synchronization. \\ \hline
+Outbox max retry attempts & 5 attempts & Recovers from temporary AI service downtime; startup sweep reclaims stuck rows. \\ \hline
+AI queue concurrency / poll & 1 worker / 1.0\,s & Atomic claiming via \texttt{FOR UPDATE SKIP LOCKED}; avoids CPU contention. \\ \hline
+API \& LLM timeouts & 180\,s (300\,s CV) & Bounds waiting time for indexing, inference, and multi-page OCR/LLM parsing. \\ \hline
+Stale recovery / queue retries & 150\,s / 3 attempts & Orphaned jobs requeue on restart; transient faults back off exponentially ($1\text{\,s}, 2\text{\,s}$). \\ \hline
+Idempotency \& resume & SHA-256 + version & Skips redundant re-embedding on retries and reuses active in-flight tasks. \\ \hline
+\end{tabularx}
+\end{table}

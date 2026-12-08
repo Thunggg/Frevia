@@ -372,70 +372,70 @@
 \contentsline {figure}{\numberline {371}{\ignorespaces Sequence diagram of UC-45.10 View Payment Transactions History}}{383}{figure.caption.651}%
 \contentsline {figure}{\numberline {372}{\ignorespaces Class diagram of UC-44.01 View Best Matches}}{384}{figure.caption.654}%
 \contentsline {figure}{\numberline {373}{\ignorespaces Sequence diagram of UC-44.01 View Best Matches}}{385}{figure.caption.655}%
-\contentsline {figure}{\numberline {374}{\ignorespaces Class diagram of UC-44.02 Refresh Best Matches}}{386}{figure.caption.657}%
-\contentsline {figure}{\numberline {375}{\ignorespaces Sequence diagram of UC-44.02 Refresh Best Matches}}{386}{figure.caption.658}%
-\contentsline {figure}{\numberline {376}{\ignorespaces Class diagram of UC-44.03 View Recommended Freelancers}}{387}{figure.caption.660}%
-\contentsline {figure}{\numberline {377}{\ignorespaces Sequence diagram of UC-44.03 View Recommended Freelancers}}{388}{figure.caption.661}%
-\contentsline {figure}{\numberline {378}{\ignorespaces Class diagram of UC-44.04 Refresh Recommended Freelancers}}{389}{figure.caption.663}%
-\contentsline {figure}{\numberline {379}{\ignorespaces Sequence diagram of UC-44.04 Refresh Recommended Freelancers}}{389}{figure.caption.664}%
-\contentsline {figure}{\numberline {380}{\ignorespaces Class diagram of UC-44.05 View AI Match Explanation}}{390}{figure.caption.666}%
-\contentsline {figure}{\numberline {381}{\ignorespaces Sequence diagram of UC-44.05 View AI Match Explanation}}{390}{figure.caption.667}%
-\contentsline {figure}{\numberline {382}{\ignorespaces Class diagram of UC-44.06 Track Real-time Matching Progress}}{391}{figure.caption.669}%
-\contentsline {figure}{\numberline {383}{\ignorespaces Sequence diagram of UC-44.06 Track Real-time Matching Progress}}{392}{figure.caption.670}%
-\contentsline {figure}{\numberline {384}{\ignorespaces Class diagram of UC-44.07 Dismiss Match Recommendation}}{393}{figure.caption.672}%
-\contentsline {figure}{\numberline {385}{\ignorespaces Sequence diagram of UC-44.07 Dismiss Match Recommendation}}{393}{figure.caption.673}%
-\contentsline {figure}{\numberline {386}{\ignorespaces Class diagram of UC-51.01 Toggle AI Feature Kill Switch}}{394}{figure.caption.676}%
-\contentsline {figure}{\numberline {387}{\ignorespaces Sequence diagram of UC-51.01 Toggle AI Feature Kill Switch}}{394}{figure.caption.677}%
-\contentsline {figure}{\numberline {388}{\ignorespaces Class diagram of UC-51.02 Auto-Index Entity Embedding}}{395}{figure.caption.679}%
-\contentsline {figure}{\numberline {389}{\ignorespaces Sequence diagram of UC-51.02 Auto-Index Entity Embedding}}{396}{figure.caption.680}%
-\contentsline {figure}{\numberline {390}{\ignorespaces Class diagram of UC-39.01 View Banners List}}{397}{figure.caption.683}%
-\contentsline {figure}{\numberline {391}{\ignorespaces Sequence diagram of UC-39.01 View Banners List}}{398}{figure.caption.684}%
-\contentsline {figure}{\numberline {392}{\ignorespaces Class diagram of UC-39.02 View Banner Details}}{399}{figure.caption.686}%
-\contentsline {figure}{\numberline {393}{\ignorespaces Sequence diagram of UC-39.02 View Banner Details}}{400}{figure.caption.687}%
-\contentsline {figure}{\numberline {394}{\ignorespaces Class diagram of UC-39.03 Create Banner}}{401}{figure.caption.689}%
-\contentsline {figure}{\numberline {395}{\ignorespaces Sequence diagram of UC-39.03 Create Banner}}{402}{figure.caption.690}%
-\contentsline {figure}{\numberline {396}{\ignorespaces Class diagram of UC-39.04 Update Banner}}{403}{figure.caption.692}%
-\contentsline {figure}{\numberline {397}{\ignorespaces Sequence diagram of UC-39.04 Update Banner}}{404}{figure.caption.693}%
-\contentsline {figure}{\numberline {398}{\ignorespaces Class diagram of UC-39.05 Delete Banner}}{405}{figure.caption.695}%
-\contentsline {figure}{\numberline {399}{\ignorespaces Sequence diagram of UC-39.05 Delete Banner}}{406}{figure.caption.696}%
-\contentsline {figure}{\numberline {400}{\ignorespaces Class diagram of UC-40.01 View Skills List}}{407}{figure.caption.699}%
-\contentsline {figure}{\numberline {401}{\ignorespaces Sequence diagram of UC-40.01 View Skills List}}{408}{figure.caption.700}%
-\contentsline {figure}{\numberline {402}{\ignorespaces Class diagram of UC-40.02 View Skill Details}}{409}{figure.caption.702}%
-\contentsline {figure}{\numberline {403}{\ignorespaces Sequence diagram of UC-40.02 View Skill Details}}{410}{figure.caption.703}%
-\contentsline {figure}{\numberline {404}{\ignorespaces Class diagram of UC-40.03 Create Skill}}{411}{figure.caption.705}%
-\contentsline {figure}{\numberline {405}{\ignorespaces Sequence diagram of UC-40.03 Create Skill}}{412}{figure.caption.706}%
-\contentsline {figure}{\numberline {406}{\ignorespaces Class diagram of UC-40.04 Update Skill}}{413}{figure.caption.708}%
-\contentsline {figure}{\numberline {407}{\ignorespaces Sequence diagram of UC-40.04 Update Skill}}{414}{figure.caption.709}%
-\contentsline {figure}{\numberline {408}{\ignorespaces Class diagram of UC-40.05 Delete Skill}}{415}{figure.caption.711}%
-\contentsline {figure}{\numberline {409}{\ignorespaces Sequence diagram of UC-40.05 Delete Skill}}{416}{figure.caption.712}%
-\contentsline {figure}{\numberline {410}{\ignorespaces Class diagram of UC-40.06 Restore Skill}}{417}{figure.caption.714}%
-\contentsline {figure}{\numberline {411}{\ignorespaces Sequence diagram of UC-40.06 Restore Skill}}{418}{figure.caption.715}%
-\contentsline {figure}{\numberline {412}{\ignorespaces Class diagram of Profile Update Review}}{419}{figure.caption.718}%
-\contentsline {figure}{\numberline {413}{\ignorespaces Sequence diagram of UC-49.01 View Pending Profile Update Requests List}}{419}{figure.caption.720}%
-\contentsline {figure}{\numberline {414}{\ignorespaces Sequence diagram of UC-49.02 View Profile Update Request Details}}{420}{figure.caption.722}%
-\contentsline {figure}{\numberline {415}{\ignorespaces Sequence diagram of UC-49.03 Approve Profile Update Request}}{421}{figure.caption.724}%
-\contentsline {figure}{\numberline {416}{\ignorespaces Sequence diagram of UC-49.04 Reject Profile Update Request}}{422}{figure.caption.726}%
-\contentsline {figure}{\numberline {417}{\ignorespaces Sequence diagram of UC-49.05 View Profile Update Request History}}{423}{figure.caption.728}%
-\contentsline {figure}{\numberline {418}{\ignorespaces Class diagram of Expert Profile Update}}{424}{figure.caption.731}%
-\contentsline {figure}{\numberline {419}{\ignorespaces Sequence diagram of UC-49.06 Update Profile Expert}}{425}{figure.caption.733}%
-\contentsline {figure}{\numberline {420}{\ignorespaces Class diagram of Freelancer CV Management}}{426}{figure.caption.736}%
-\contentsline {figure}{\numberline {421}{\ignorespaces Sequence diagram of UC-07.03 Upload CV}}{427}{figure.caption.738}%
-\contentsline {figure}{\numberline {422}{\ignorespaces Sequence diagram of UC-07.04 View CV}}{428}{figure.caption.740}%
-\contentsline {figure}{\numberline {423}{\ignorespaces Sequence diagram of UC-07.05 Replace CV}}{429}{figure.caption.742}%
-\contentsline {figure}{\numberline {424}{\ignorespaces Sequence diagram of UC-07.06 Delete CV}}{430}{figure.caption.744}%
-\contentsline {figure}{\numberline {425}{\ignorespaces Class diagram of UC-07.07 Parse and Apply CV to Profile}}{431}{figure.caption.747}%
-\contentsline {figure}{\numberline {426}{\ignorespaces Sequence diagram of UC-07.07 Parse and Apply CV to Profile}}{432}{figure.caption.748}%
-\contentsline {figure}{\numberline {427}{\ignorespaces Class diagram of UC-30.09 Update Expert Profile}}{433}{figure.caption.751}%
-\contentsline {figure}{\numberline {428}{\ignorespaces Sequence diagram of UC-30.09 Update Expert Profile}}{434}{figure.caption.752}%
-\contentsline {figure}{\numberline {429}{\ignorespaces Class diagram of UC-48.01 View Job Categories List}}{435}{figure.caption.755}%
-\contentsline {figure}{\numberline {430}{\ignorespaces Sequence diagram of UC-48.01 View Job Categories List}}{435}{figure.caption.756}%
-\contentsline {figure}{\numberline {431}{\ignorespaces Class diagram of UC-48.02 View Job Category Details}}{436}{figure.caption.758}%
-\contentsline {figure}{\numberline {432}{\ignorespaces Sequence diagram of UC-48.02 View Job Category Details}}{436}{figure.caption.759}%
-\contentsline {figure}{\numberline {433}{\ignorespaces Class diagram of UC-48.03 Create Job Category}}{437}{figure.caption.761}%
-\contentsline {figure}{\numberline {434}{\ignorespaces Sequence diagram of UC-48.03 Create Job Category}}{438}{figure.caption.762}%
-\contentsline {figure}{\numberline {435}{\ignorespaces Class diagram of UC-48.04 Update Job Category}}{439}{figure.caption.764}%
-\contentsline {figure}{\numberline {436}{\ignorespaces Sequence diagram of UC-48.04 Update Job Category}}{440}{figure.caption.765}%
-\contentsline {figure}{\numberline {437}{\ignorespaces Class diagram of UC-48.05 Delete Job Category}}{441}{figure.caption.767}%
-\contentsline {figure}{\numberline {438}{\ignorespaces Sequence diagram of UC-48.05 Delete Job Category}}{442}{figure.caption.768}%
-\contentsline {figure}{\numberline {439}{\ignorespaces Class diagram of UC-48.06 Restore Job Category}}{443}{figure.caption.770}%
-\contentsline {figure}{\numberline {440}{\ignorespaces Sequence diagram of UC-48.06 Restore Job Category}}{444}{figure.caption.771}%
+\contentsline {figure}{\numberline {374}{\ignorespaces Class diagram of UC-44.02 Refresh Best Matches}}{387}{figure.caption.658}%
+\contentsline {figure}{\numberline {375}{\ignorespaces Sequence diagram of UC-44.02 Refresh Best Matches}}{388}{figure.caption.659}%
+\contentsline {figure}{\numberline {376}{\ignorespaces Class diagram of UC-44.03 View Recommended Freelancers}}{389}{figure.caption.661}%
+\contentsline {figure}{\numberline {377}{\ignorespaces Sequence diagram of UC-44.03 View Recommended Freelancers}}{390}{figure.caption.662}%
+\contentsline {figure}{\numberline {378}{\ignorespaces Class diagram of UC-44.04 Refresh Recommended Freelancers}}{391}{figure.caption.664}%
+\contentsline {figure}{\numberline {379}{\ignorespaces Sequence diagram of UC-44.04 Refresh Recommended Freelancers}}{392}{figure.caption.665}%
+\contentsline {figure}{\numberline {380}{\ignorespaces Class diagram of UC-44.05 View AI Match Explanation}}{393}{figure.caption.667}%
+\contentsline {figure}{\numberline {381}{\ignorespaces Sequence diagram of UC-44.05 View AI Match Explanation}}{394}{figure.caption.668}%
+\contentsline {figure}{\numberline {382}{\ignorespaces Class diagram of UC-44.06 Track Real-time Matching Progress}}{395}{figure.caption.672}%
+\contentsline {figure}{\numberline {383}{\ignorespaces Sequence diagram of UC-44.06 Track Real-time Matching Progress}}{396}{figure.caption.673}%
+\contentsline {figure}{\numberline {384}{\ignorespaces Class diagram of UC-44.07 Dismiss Match Recommendation}}{397}{figure.caption.675}%
+\contentsline {figure}{\numberline {385}{\ignorespaces Sequence diagram of UC-44.07 Dismiss Match Recommendation}}{398}{figure.caption.676}%
+\contentsline {figure}{\numberline {386}{\ignorespaces Class diagram of UC-51.01 Toggle AI Feature Kill Switch}}{399}{figure.caption.679}%
+\contentsline {figure}{\numberline {387}{\ignorespaces Sequence diagram of UC-51.01 Toggle AI Feature Kill Switch}}{400}{figure.caption.680}%
+\contentsline {figure}{\numberline {388}{\ignorespaces Class diagram of UC-51.02 Auto-Index Entity Embedding}}{401}{figure.caption.682}%
+\contentsline {figure}{\numberline {389}{\ignorespaces Sequence diagram of UC-51.02 Auto-Index Entity Embedding}}{402}{figure.caption.683}%
+\contentsline {figure}{\numberline {390}{\ignorespaces Class diagram of UC-39.01 View Banners List}}{404}{figure.caption.687}%
+\contentsline {figure}{\numberline {391}{\ignorespaces Sequence diagram of UC-39.01 View Banners List}}{405}{figure.caption.688}%
+\contentsline {figure}{\numberline {392}{\ignorespaces Class diagram of UC-39.02 View Banner Details}}{406}{figure.caption.690}%
+\contentsline {figure}{\numberline {393}{\ignorespaces Sequence diagram of UC-39.02 View Banner Details}}{407}{figure.caption.691}%
+\contentsline {figure}{\numberline {394}{\ignorespaces Class diagram of UC-39.03 Create Banner}}{408}{figure.caption.693}%
+\contentsline {figure}{\numberline {395}{\ignorespaces Sequence diagram of UC-39.03 Create Banner}}{409}{figure.caption.694}%
+\contentsline {figure}{\numberline {396}{\ignorespaces Class diagram of UC-39.04 Update Banner}}{410}{figure.caption.696}%
+\contentsline {figure}{\numberline {397}{\ignorespaces Sequence diagram of UC-39.04 Update Banner}}{411}{figure.caption.697}%
+\contentsline {figure}{\numberline {398}{\ignorespaces Class diagram of UC-39.05 Delete Banner}}{412}{figure.caption.699}%
+\contentsline {figure}{\numberline {399}{\ignorespaces Sequence diagram of UC-39.05 Delete Banner}}{413}{figure.caption.700}%
+\contentsline {figure}{\numberline {400}{\ignorespaces Class diagram of UC-40.01 View Skills List}}{414}{figure.caption.703}%
+\contentsline {figure}{\numberline {401}{\ignorespaces Sequence diagram of UC-40.01 View Skills List}}{415}{figure.caption.704}%
+\contentsline {figure}{\numberline {402}{\ignorespaces Class diagram of UC-40.02 View Skill Details}}{416}{figure.caption.706}%
+\contentsline {figure}{\numberline {403}{\ignorespaces Sequence diagram of UC-40.02 View Skill Details}}{417}{figure.caption.707}%
+\contentsline {figure}{\numberline {404}{\ignorespaces Class diagram of UC-40.03 Create Skill}}{418}{figure.caption.709}%
+\contentsline {figure}{\numberline {405}{\ignorespaces Sequence diagram of UC-40.03 Create Skill}}{419}{figure.caption.710}%
+\contentsline {figure}{\numberline {406}{\ignorespaces Class diagram of UC-40.04 Update Skill}}{420}{figure.caption.712}%
+\contentsline {figure}{\numberline {407}{\ignorespaces Sequence diagram of UC-40.04 Update Skill}}{421}{figure.caption.713}%
+\contentsline {figure}{\numberline {408}{\ignorespaces Class diagram of UC-40.05 Delete Skill}}{422}{figure.caption.715}%
+\contentsline {figure}{\numberline {409}{\ignorespaces Sequence diagram of UC-40.05 Delete Skill}}{423}{figure.caption.716}%
+\contentsline {figure}{\numberline {410}{\ignorespaces Class diagram of UC-40.06 Restore Skill}}{424}{figure.caption.718}%
+\contentsline {figure}{\numberline {411}{\ignorespaces Sequence diagram of UC-40.06 Restore Skill}}{425}{figure.caption.719}%
+\contentsline {figure}{\numberline {412}{\ignorespaces Class diagram of Profile Update Review}}{426}{figure.caption.722}%
+\contentsline {figure}{\numberline {413}{\ignorespaces Sequence diagram of UC-49.01 View Pending Profile Update Requests List}}{426}{figure.caption.724}%
+\contentsline {figure}{\numberline {414}{\ignorespaces Sequence diagram of UC-49.02 View Profile Update Request Details}}{427}{figure.caption.726}%
+\contentsline {figure}{\numberline {415}{\ignorespaces Sequence diagram of UC-49.03 Approve Profile Update Request}}{428}{figure.caption.728}%
+\contentsline {figure}{\numberline {416}{\ignorespaces Sequence diagram of UC-49.04 Reject Profile Update Request}}{429}{figure.caption.730}%
+\contentsline {figure}{\numberline {417}{\ignorespaces Sequence diagram of UC-49.05 View Profile Update Request History}}{430}{figure.caption.732}%
+\contentsline {figure}{\numberline {418}{\ignorespaces Class diagram of Expert Profile Update}}{431}{figure.caption.735}%
+\contentsline {figure}{\numberline {419}{\ignorespaces Sequence diagram of UC-49.06 Update Profile Expert}}{432}{figure.caption.737}%
+\contentsline {figure}{\numberline {420}{\ignorespaces Class diagram of Freelancer CV Management}}{433}{figure.caption.740}%
+\contentsline {figure}{\numberline {421}{\ignorespaces Sequence diagram of UC-07.03 Upload CV}}{434}{figure.caption.742}%
+\contentsline {figure}{\numberline {422}{\ignorespaces Sequence diagram of UC-07.04 View CV}}{435}{figure.caption.744}%
+\contentsline {figure}{\numberline {423}{\ignorespaces Sequence diagram of UC-07.05 Replace CV}}{436}{figure.caption.746}%
+\contentsline {figure}{\numberline {424}{\ignorespaces Sequence diagram of UC-07.06 Delete CV}}{437}{figure.caption.748}%
+\contentsline {figure}{\numberline {425}{\ignorespaces Class diagram of UC-07.07 Parse and Apply CV to Profile}}{438}{figure.caption.751}%
+\contentsline {figure}{\numberline {426}{\ignorespaces Sequence diagram of UC-07.07 Parse and Apply CV to Profile}}{439}{figure.caption.752}%
+\contentsline {figure}{\numberline {427}{\ignorespaces Class diagram of UC-30.09 Update Expert Profile}}{441}{figure.caption.755}%
+\contentsline {figure}{\numberline {428}{\ignorespaces Sequence diagram of UC-30.09 Update Expert Profile}}{442}{figure.caption.756}%
+\contentsline {figure}{\numberline {429}{\ignorespaces Class diagram of UC-48.01 View Job Categories List}}{443}{figure.caption.759}%
+\contentsline {figure}{\numberline {430}{\ignorespaces Sequence diagram of UC-48.01 View Job Categories List}}{443}{figure.caption.760}%
+\contentsline {figure}{\numberline {431}{\ignorespaces Class diagram of UC-48.02 View Job Category Details}}{444}{figure.caption.762}%
+\contentsline {figure}{\numberline {432}{\ignorespaces Sequence diagram of UC-48.02 View Job Category Details}}{444}{figure.caption.763}%
+\contentsline {figure}{\numberline {433}{\ignorespaces Class diagram of UC-48.03 Create Job Category}}{445}{figure.caption.765}%
+\contentsline {figure}{\numberline {434}{\ignorespaces Sequence diagram of UC-48.03 Create Job Category}}{446}{figure.caption.766}%
+\contentsline {figure}{\numberline {435}{\ignorespaces Class diagram of UC-48.04 Update Job Category}}{447}{figure.caption.768}%
+\contentsline {figure}{\numberline {436}{\ignorespaces Sequence diagram of UC-48.04 Update Job Category}}{448}{figure.caption.769}%
+\contentsline {figure}{\numberline {437}{\ignorespaces Class diagram of UC-48.05 Delete Job Category}}{449}{figure.caption.771}%
+\contentsline {figure}{\numberline {438}{\ignorespaces Sequence diagram of UC-48.05 Delete Job Category}}{450}{figure.caption.772}%
+\contentsline {figure}{\numberline {439}{\ignorespaces Class diagram of UC-48.06 Restore Job Category}}{451}{figure.caption.774}%
+\contentsline {figure}{\numberline {440}{\ignorespaces Sequence diagram of UC-48.06 Restore Job Category}}{452}{figure.caption.775}%

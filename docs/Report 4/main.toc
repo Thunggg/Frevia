@@ -273,53 +273,53 @@
 \contentsline {subsubsection}{\numberline {3.40.10}UC-45.10 -- View Payment Transactions History}{383}{subsubsection*.649}%
 \contentsline {subsection}{\numberline {3.41}AI Matching}{384}{subsection*.652}%
 \contentsline {subsubsection}{\numberline {3.41.1}UC-44.01 -- View Best Matches}{384}{subsubsection*.653}%
-\contentsline {subsubsection}{\numberline {3.41.2}UC-44.02 -- Refresh Best Matches}{386}{subsubsection*.656}%
-\contentsline {subsubsection}{\numberline {3.41.3}UC-44.03 -- View Recommended Freelancers}{387}{subsubsection*.659}%
-\contentsline {subsubsection}{\numberline {3.41.4}UC-44.04 -- Refresh Recommended Freelancers}{389}{subsubsection*.662}%
-\contentsline {subsubsection}{\numberline {3.41.5}UC-44.05 -- View AI Match Explanation}{390}{subsubsection*.665}%
-\contentsline {subsubsection}{\numberline {3.41.6}UC-44.06 -- Track Real-time Matching Progress}{391}{subsubsection*.668}%
-\contentsline {subsubsection}{\numberline {3.41.7}UC-44.07 -- Dismiss Match Recommendation}{393}{subsubsection*.671}%
-\contentsline {subsection}{\numberline {3.42}AI Matching Management}{393}{subsection*.674}%
-\contentsline {subsubsection}{\numberline {3.42.1}UC-51.01 -- Toggle AI Feature Kill Switch}{394}{subsubsection*.675}%
-\contentsline {subsubsection}{\numberline {3.42.2}UC-51.02 -- Auto-Index Entity Embedding}{395}{subsubsection*.678}%
-\contentsline {subsection}{\numberline {3.43}Banner Management}{396}{subsection*.681}%
-\contentsline {subsubsection}{\numberline {3.43.1}UC-39.01 -- View Banners List}{397}{subsubsection*.682}%
-\contentsline {subsubsection}{\numberline {3.43.2}UC-39.02 -- View Banner Details}{399}{subsubsection*.685}%
-\contentsline {subsubsection}{\numberline {3.43.3}UC-39.03 -- Create Banner}{401}{subsubsection*.688}%
-\contentsline {subsubsection}{\numberline {3.43.4}UC-39.04 -- Update Banner}{403}{subsubsection*.691}%
-\contentsline {subsubsection}{\numberline {3.43.5}UC-39.05 -- Delete Banner}{405}{subsubsection*.694}%
-\contentsline {subsection}{\numberline {3.44}Skill Management}{406}{subsection*.697}%
-\contentsline {subsubsection}{\numberline {3.44.1}UC-40.01 -- View Skills List}{407}{subsubsection*.698}%
-\contentsline {subsubsection}{\numberline {3.44.2}UC-40.02 -- View Skill Details}{409}{subsubsection*.701}%
-\contentsline {subsubsection}{\numberline {3.44.3}UC-40.03 -- Create Skill}{411}{subsubsection*.704}%
-\contentsline {subsubsection}{\numberline {3.44.4}UC-40.04 -- Update Skill}{413}{subsubsection*.707}%
-\contentsline {subsubsection}{\numberline {3.44.5}UC-40.05 -- Delete Skill}{415}{subsubsection*.710}%
-\contentsline {subsubsection}{\numberline {3.44.6}UC-40.06 -- Restore Skill}{417}{subsubsection*.713}%
-\contentsline {subsection}{\numberline {3.45}Profile Update Review}{418}{subsection*.716}%
-\contentsline {subsubsection}{\numberline {3.45.1}Class Diagram}{419}{subsubsection*.717}%
-\contentsline {subsubsection}{\numberline {3.45.2}UC-49.01 -- View Pending Profile Update Requests List}{419}{subsubsection*.719}%
-\contentsline {subsubsection}{\numberline {3.45.3}UC-49.02 -- View Profile Update Request Details}{420}{subsubsection*.721}%
-\contentsline {subsubsection}{\numberline {3.45.4}UC-49.03 -- Approve Profile Update Request}{421}{subsubsection*.723}%
-\contentsline {subsubsection}{\numberline {3.45.5}UC-49.04 -- Reject Profile Update Request}{422}{subsubsection*.725}%
-\contentsline {subsubsection}{\numberline {3.45.6}UC-49.05 -- View Profile Update Request History}{423}{subsubsection*.727}%
-\contentsline {subsection}{\numberline {3.46}Expert Profile Update}{423}{subsection*.729}%
-\contentsline {subsubsection}{\numberline {3.46.1}Class Diagram}{424}{subsubsection*.730}%
-\contentsline {subsubsection}{\numberline {3.46.2}UC-49.06 -- Update Profile Expert}{425}{subsubsection*.732}%
-\contentsline {subsection}{\numberline {3.47}Freelancer CV Management}{425}{subsection*.734}%
-\contentsline {subsubsection}{\numberline {3.47.1}Class Diagram}{426}{subsubsection*.735}%
-\contentsline {subsubsection}{\numberline {3.47.2}UC-07.03 -- Upload CV}{427}{subsubsection*.737}%
-\contentsline {subsubsection}{\numberline {3.47.3}UC-07.04 -- View CV}{428}{subsubsection*.739}%
-\contentsline {subsubsection}{\numberline {3.47.4}UC-07.05 -- Replace CV}{429}{subsubsection*.741}%
-\contentsline {subsubsection}{\numberline {3.47.5}UC-07.06 -- Delete CV}{430}{subsubsection*.743}%
-\contentsline {subsection}{\numberline {3.48}AI CV Parsing and Profile Application}{430}{subsection*.745}%
-\contentsline {subsubsection}{\numberline {3.48.1}UC-07.07 -- Parse and Apply CV to Profile}{431}{subsubsection*.746}%
-\contentsline {subsection}{\numberline {3.49}Expert Profile Management}{432}{subsection*.749}%
-\contentsline {subsubsection}{\numberline {3.49.1}UC-30.09 -- Update Expert Profile}{433}{subsubsection*.750}%
-\contentsline {subsection}{\numberline {3.50}Job Category Management}{434}{subsection*.753}%
-\contentsline {subsubsection}{\numberline {3.50.1}UC-48.01 -- View Job Categories List}{435}{subsubsection*.754}%
-\contentsline {subsubsection}{\numberline {3.50.2}UC-48.02 -- View Job Category Details}{436}{subsubsection*.757}%
-\contentsline {subsubsection}{\numberline {3.50.3}UC-48.03 -- Create Job Category}{437}{subsubsection*.760}%
-\contentsline {subsubsection}{\numberline {3.50.4}UC-48.04 -- Update Job Category}{439}{subsubsection*.763}%
-\contentsline {subsubsection}{\numberline {3.50.5}UC-48.05 -- Delete Job Category}{441}{subsubsection*.766}%
-\contentsline {subsubsection}{\numberline {3.50.6}UC-48.06 -- Restore Job Category}{443}{subsubsection*.769}%
-\contentsline {section}{\numberline {4.}Reference}{445}{section*.772}%
+\contentsline {subsubsection}{\numberline {3.41.2}UC-44.02 -- Refresh Best Matches}{387}{subsubsection*.657}%
+\contentsline {subsubsection}{\numberline {3.41.3}UC-44.03 -- View Recommended Freelancers}{389}{subsubsection*.660}%
+\contentsline {subsubsection}{\numberline {3.41.4}UC-44.04 -- Refresh Recommended Freelancers}{391}{subsubsection*.663}%
+\contentsline {subsubsection}{\numberline {3.41.5}UC-44.05 -- View AI Match Explanation}{393}{subsubsection*.666}%
+\contentsline {subsubsection}{\numberline {3.41.6}UC-44.06 -- Track Real-time Matching Progress}{395}{subsubsection*.671}%
+\contentsline {subsubsection}{\numberline {3.41.7}UC-44.07 -- Dismiss Match Recommendation}{397}{subsubsection*.674}%
+\contentsline {subsection}{\numberline {3.42}AI Matching Management}{398}{subsection*.677}%
+\contentsline {subsubsection}{\numberline {3.42.1}UC-51.01 -- Toggle AI Feature Kill Switch}{399}{subsubsection*.678}%
+\contentsline {subsubsection}{\numberline {3.42.2}UC-51.02 -- Auto-Index Entity Embedding}{401}{subsubsection*.681}%
+\contentsline {subsection}{\numberline {3.43}Banner Management}{404}{subsection*.685}%
+\contentsline {subsubsection}{\numberline {3.43.1}UC-39.01 -- View Banners List}{404}{subsubsection*.686}%
+\contentsline {subsubsection}{\numberline {3.43.2}UC-39.02 -- View Banner Details}{406}{subsubsection*.689}%
+\contentsline {subsubsection}{\numberline {3.43.3}UC-39.03 -- Create Banner}{408}{subsubsection*.692}%
+\contentsline {subsubsection}{\numberline {3.43.4}UC-39.04 -- Update Banner}{410}{subsubsection*.695}%
+\contentsline {subsubsection}{\numberline {3.43.5}UC-39.05 -- Delete Banner}{412}{subsubsection*.698}%
+\contentsline {subsection}{\numberline {3.44}Skill Management}{413}{subsection*.701}%
+\contentsline {subsubsection}{\numberline {3.44.1}UC-40.01 -- View Skills List}{414}{subsubsection*.702}%
+\contentsline {subsubsection}{\numberline {3.44.2}UC-40.02 -- View Skill Details}{416}{subsubsection*.705}%
+\contentsline {subsubsection}{\numberline {3.44.3}UC-40.03 -- Create Skill}{418}{subsubsection*.708}%
+\contentsline {subsubsection}{\numberline {3.44.4}UC-40.04 -- Update Skill}{420}{subsubsection*.711}%
+\contentsline {subsubsection}{\numberline {3.44.5}UC-40.05 -- Delete Skill}{422}{subsubsection*.714}%
+\contentsline {subsubsection}{\numberline {3.44.6}UC-40.06 -- Restore Skill}{424}{subsubsection*.717}%
+\contentsline {subsection}{\numberline {3.45}Profile Update Review}{425}{subsection*.720}%
+\contentsline {subsubsection}{\numberline {3.45.1}Class Diagram}{426}{subsubsection*.721}%
+\contentsline {subsubsection}{\numberline {3.45.2}UC-49.01 -- View Pending Profile Update Requests List}{426}{subsubsection*.723}%
+\contentsline {subsubsection}{\numberline {3.45.3}UC-49.02 -- View Profile Update Request Details}{427}{subsubsection*.725}%
+\contentsline {subsubsection}{\numberline {3.45.4}UC-49.03 -- Approve Profile Update Request}{428}{subsubsection*.727}%
+\contentsline {subsubsection}{\numberline {3.45.5}UC-49.04 -- Reject Profile Update Request}{429}{subsubsection*.729}%
+\contentsline {subsubsection}{\numberline {3.45.6}UC-49.05 -- View Profile Update Request History}{430}{subsubsection*.731}%
+\contentsline {subsection}{\numberline {3.46}Expert Profile Update}{430}{subsection*.733}%
+\contentsline {subsubsection}{\numberline {3.46.1}Class Diagram}{431}{subsubsection*.734}%
+\contentsline {subsubsection}{\numberline {3.46.2}UC-49.06 -- Update Profile Expert}{432}{subsubsection*.736}%
+\contentsline {subsection}{\numberline {3.47}Freelancer CV Management}{432}{subsection*.738}%
+\contentsline {subsubsection}{\numberline {3.47.1}Class Diagram}{433}{subsubsection*.739}%
+\contentsline {subsubsection}{\numberline {3.47.2}UC-07.03 -- Upload CV}{434}{subsubsection*.741}%
+\contentsline {subsubsection}{\numberline {3.47.3}UC-07.04 -- View CV}{435}{subsubsection*.743}%
+\contentsline {subsubsection}{\numberline {3.47.4}UC-07.05 -- Replace CV}{436}{subsubsection*.745}%
+\contentsline {subsubsection}{\numberline {3.47.5}UC-07.06 -- Delete CV}{437}{subsubsection*.747}%
+\contentsline {subsection}{\numberline {3.48}AI CV Parsing and Profile Application}{437}{subsection*.749}%
+\contentsline {subsubsection}{\numberline {3.48.1}UC-07.07 -- Parse and Apply CV to Profile}{438}{subsubsection*.750}%
+\contentsline {subsection}{\numberline {3.49}Expert Profile Management}{440}{subsection*.753}%
+\contentsline {subsubsection}{\numberline {3.49.1}UC-30.09 -- Update Expert Profile}{441}{subsubsection*.754}%
+\contentsline {subsection}{\numberline {3.50}Job Category Management}{442}{subsection*.757}%
+\contentsline {subsubsection}{\numberline {3.50.1}UC-48.01 -- View Job Categories List}{443}{subsubsection*.758}%
+\contentsline {subsubsection}{\numberline {3.50.2}UC-48.02 -- View Job Category Details}{444}{subsubsection*.761}%
+\contentsline {subsubsection}{\numberline {3.50.3}UC-48.03 -- Create Job Category}{445}{subsubsection*.764}%
+\contentsline {subsubsection}{\numberline {3.50.4}UC-48.04 -- Update Job Category}{447}{subsubsection*.767}%
+\contentsline {subsubsection}{\numberline {3.50.5}UC-48.05 -- Delete Job Category}{449}{subsubsection*.770}%
+\contentsline {subsubsection}{\numberline {3.50.6}UC-48.06 -- Restore Job Category}{451}{subsubsection*.773}%
+\contentsline {section}{\numberline {4.}Reference}{453}{section*.776}%

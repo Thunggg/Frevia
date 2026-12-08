@@ -1,9 +1,15 @@
 \babel@toc {english}{}\relax 
-\contentsline {table}{\numberline {1}{\ignorespaces Test levels table}}{11}{table.caption.1}%
-\contentsline {table}{\numberline {2}{\ignorespaces Supporting tools table}}{12}{table.caption.2}%
-\contentsline {table}{\numberline {3}{\ignorespaces Human resources table}}{13}{table.caption.3}%
-\contentsline {table}{\numberline {4}{\ignorespaces Test environment table}}{14}{table.caption.4}%
-\contentsline {table}{\numberline {5}{\ignorespaces Test milestones table}}{15}{table.caption.5}%
-\contentsline {table}{\numberline {6}{\ignorespaces Summary of unit and system test cases in Report5\_Unit Test.xls and Report5\_Test Report.xlsx}}{16}{table.caption.6}%
-\contentsline {table}{\numberline {7}{\ignorespaces Test execution summary table}}{17}{table.caption.7}%
-\contentsline {table}{\numberline {8}{\ignorespaces Defect summary table}}{17}{table.caption.8}%
+\contentsline {table}{\numberline {1}{\ignorespaces Test levels table}}{13}{table.caption.1}%
+\contentsline {table}{\numberline {2}{\ignorespaces Supporting tools table}}{13}{table.caption.2}%
+\contentsline {table}{\numberline {3}{\ignorespaces Human resources table}}{14}{table.caption.3}%
+\contentsline {table}{\numberline {4}{\ignorespaces Test environment table}}{15}{table.caption.4}%
+\contentsline {table}{\numberline {5}{\ignorespaces Test milestones table}}{16}{table.caption.5}%
+\contentsline {table}{\numberline {6}{\ignorespaces Summary of unit and system test cases in Report5\_Unit Test.xls and Report5\_Test Report.xlsx}}{18}{table.caption.6}%
+\contentsline {table}{\numberline {7}{\ignorespaces Test execution summary table}}{19}{table.caption.7}%
+\contentsline {table}{\numberline {8}{\ignorespaces Defect summary table}}{19}{table.caption.8}%
+\contentsline {table}{\numberline {9}{\ignorespaces Face matching evaluation metrics (ArcFace, $\tau _{\mathrm {cos}} = 0.30$)}}{20}{table.9}%
+\contentsline {table}{\numberline {10}{\ignorespaces Liveness and anti-spoofing evaluation per ISO/IEC 30107-3 (CASIA-FASD crops)}}{21}{table.10}%
+\contentsline {table}{\numberline {11}{\ignorespaces Component-level benchmarks: Language Detection, Rule Engines, and Monolingual Classifiers}}{22}{table.11}%
+\contentsline {table}{\numberline {12}{\ignorespaces Full multilingual hybrid and end-to-end (E2E) moderation performance}}{22}{table.12}%
+\contentsline {table}{\numberline {13}{\ignorespaces Candidate recommendation (JD $\to $ CV) ranking benchmarks on \texttt {resume-job-description-fit} (61 positive queries, 477 CVs)}}{23}{table.13}%
+\contentsline {table}{\numberline {14}{\ignorespaces Job recommendation (CV $\to $ JD) ranking benchmarks on \texttt {resume-job-fit-merged-v1} (272 valid CV queries, 41 JDs)}}{24}{table.14}%

@@ -1,0 +1,475 @@
+<mxfile host="Electron">
+  <diagram id="uc51-02-seq" name="UC-51.02_-_Auto-Index_Entity_Embedding">
+    <mxGraphModel dx="2400" dy="1600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1910" pageHeight="2898" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="dom" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;size=48;" value="&amp;lt;&amp;lt;service&amp;gt;&amp;gt;&lt;br&gt;:DomainService" vertex="1">
+          <mxGeometry height="2758" width="145" x="60" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="dom_bar0" parent="dom" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="220" width="10" x="67" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="outbox" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;size=48;" value="&amp;lt;&amp;lt;service&amp;gt;&amp;gt;&lt;br&gt;:EmbeddingOutboxService" vertex="1">
+          <mxGeometry height="2758" width="180" x="260" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="outbox_bar0" parent="outbox" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="2548" width="10" x="85" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="prisma" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;size=48;" value="&amp;lt;&amp;lt;service&amp;gt;&amp;gt;&lt;br&gt;:PrismaService" vertex="1">
+          <mxGeometry height="2758" width="145" x="495" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="prisma_bar0" parent="prisma" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="132" width="10" x="67" y="144" as="geometry" />
+        </mxCell>
+        <mxCell id="prisma_bar1" parent="prisma" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="132" width="10" x="67" y="438" as="geometry" />
+        </mxCell>
+        <mxCell id="prisma_bar2" parent="prisma" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="132" width="10" x="67" y="1174" as="geometry" />
+        </mxCell>
+        <mxCell id="prisma_bar3" parent="prisma" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="132" width="10" x="67" y="2516" as="geometry" />
+        </mxCell>
+        <mxCell id="worker" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;size=48;" value="&amp;lt;&amp;lt;queue-worker&amp;gt;&amp;gt;&lt;br&gt;:ProcessingWorker" vertex="1">
+          <mxGeometry height="2758" width="160" x="695" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="worker_bar0" parent="worker" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="1858" width="10" x="75" y="614" as="geometry" />
+        </mxCell>
+        <mxCell id="pstore" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;size=48;" value="&amp;lt;&amp;lt;repository&amp;gt;&amp;gt;&lt;br&gt;:PgProcessingStore" vertex="1">
+          <mxGeometry height="2758" width="160" x="910" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="pstore_bar0" parent="pstore" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="132" width="10" x="75" y="658" as="geometry" />
+        </mxCell>
+        <mxCell id="pstore_bar1" parent="pstore" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="132" width="10" x="75" y="1782" as="geometry" />
+        </mxCell>
+        <mxCell id="pstore_bar2" parent="pstore" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="132" width="10" x="75" y="2270" as="geometry" />
+        </mxCell>
+        <mxCell id="guard" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;size=48;" value="&amp;lt;&amp;lt;pii-guard&amp;gt;&amp;gt;&lt;br&gt;:PiiMasker" vertex="1">
+          <mxGeometry height="2758" width="135" x="1125" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="guard_bar0" parent="guard" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="44" width="10" x="62" y="1398" as="geometry" />
+        </mxCell>
+        <mxCell id="bge" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;size=48;" value="&amp;lt;&amp;lt;embedder&amp;gt;&amp;gt;&lt;br&gt;:BgeM3Embedder" vertex="1">
+          <mxGeometry height="2758" width="150" x="1315" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="bge_bar0" parent="bge" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="44" width="10" x="70" y="2006" as="geometry" />
+        </mxCell>
+        <mxCell id="pgv" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;size=48;" value="&amp;lt;&amp;lt;repository&amp;gt;&amp;gt;&lt;br&gt;:PgVectorStore" vertex="1">
+          <mxGeometry height="2758" width="150" x="1520" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="pgv_bar0" parent="pgv" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="132" width="10" x="70" y="954" as="geometry" />
+        </mxCell>
+        <mxCell id="pgv_bar1" parent="pgv" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="132" width="10" x="70" y="1486" as="geometry" />
+        </mxCell>
+        <mxCell id="pgv_bar2" parent="pgv" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="132" width="10" x="70" y="2094" as="geometry" />
+        </mxCell>
+        <mxCell id="db" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.database;whiteSpace=wrap;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="56" width="50" x="1745" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="db_lbl" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;labelBackgroundColor=none;" value="Database" vertex="1">
+          <mxGeometry height="26" width="90" x="1725" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="db_line" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;labelBackgroundColor=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1770" y="168" as="sourcePoint" />
+            <mxPoint x="1770" y="2878" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="db_bar0" parent="1" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="44" width="10" x="1765" y="308" as="geometry" />
+        </mxCell>
+        <mxCell id="db_bar1" parent="1" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="44" width="10" x="1765" y="602" as="geometry" />
+        </mxCell>
+        <mxCell id="db_bar2" parent="1" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="44" width="10" x="1765" y="822" as="geometry" />
+        </mxCell>
+        <mxCell id="db_bar3" parent="1" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="44" width="10" x="1765" y="1118" as="geometry" />
+        </mxCell>
+        <mxCell id="db_bar4" parent="1" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="44" width="10" x="1765" y="1338" as="geometry" />
+        </mxCell>
+        <mxCell id="db_bar5" parent="1" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="44" width="10" x="1765" y="1650" as="geometry" />
+        </mxCell>
+        <mxCell id="db_bar6" parent="1" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="44" width="10" x="1765" y="1946" as="geometry" />
+        </mxCell>
+        <mxCell id="db_bar7" parent="1" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="44" width="10" x="1765" y="2258" as="geometry" />
+        </mxCell>
+        <mxCell id="db_bar8" parent="1" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="44" width="10" x="1765" y="2434" as="geometry" />
+        </mxCell>
+        <mxCell id="db_bar9" parent="1" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="44" width="10" x="1765" y="2680" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_0" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=70;height=30;fontSize=12;fillColor=none;" value="alt" vertex="1">
+          <mxGeometry height="1802" width="1540" x="290" y="1016" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_0_div0" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;strokeColor=#000000;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="290" y="1464" as="sourcePoint" />
+            <mxPoint x="1830" y="1464" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fr_0_g0" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11.5;fontStyle=1;labelBackgroundColor=none;" value="[eventType == DELETE || job != OPEN || user banned]" vertex="1">
+          <mxGeometry height="22" width="520" x="372" y="1020" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_0_g1" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11.5;fontStyle=1;labelBackgroundColor=none;" value="[eventType == UPSERT &amp;amp;&amp;amp; active entity]" vertex="1">
+          <mxGeometry height="22" width="520" x="372" y="1470" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_1" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=70;height=30;fontSize=12;fillColor=none;" value="alt" vertex="1">
+          <mxGeometry height="728" width="1099" x="723" y="1844" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_1_div0" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;strokeColor=#000000;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="723" y="2072" as="sourcePoint" />
+            <mxPoint x="1822" y="2072" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fr_1_g0" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11.5;fontStyle=1;labelBackgroundColor=none;" value="[content_hash unchanged || version &amp;lt; stored_version]" vertex="1">
+          <mxGeometry height="22" width="520" x="805" y="1848" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_1_g1" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11.5;fontStyle=1;labelBackgroundColor=none;" value="[content_hash changed &amp;amp;&amp;amp; version &amp;gt;= stored_version]" vertex="1">
+          <mxGeometry height="22" width="520" x="805" y="2078" as="geometry" />
+        </mxCell>
+        <mxCell id="m_0" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="1. enqueueUpsert / enqueueDelete(entityType, entityId)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="137" y="220" as="sourcePoint" />
+            <mxPoint x="345" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_1" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="2. embeddingOutboxEvent.create({ status: PENDING })">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="355" y="264" as="sourcePoint" />
+            <mxPoint x="562" y="264" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_2" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="3. Execute INSERT query">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="572" y="308" as="sourcePoint" />
+            <mxPoint x="1765" y="308" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_3" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="4. Return created outbox event">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1765" y="352" as="sourcePoint" />
+            <mxPoint x="572" y="352" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_4" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="5. Return outbox event">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="562" y="396" as="sourcePoint" />
+            <mxPoint x="355" y="396" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_5" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="6. Confirm enqueued (non-blocking)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="345" y="440" as="sourcePoint" />
+            <mxPoint x="137" y="440" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_6" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;align=left;labelPosition=right;verticalLabelPosition=middle;verticalAlign=middle;" value="7. Scheduled cron tick (30s): processPendingBatch()">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="355" y="496" as="sourcePoint" />
+            <mxPoint x="355" y="518" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="391" y="496" />
+              <mxPoint x="391" y="518" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_7" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="8. embeddingOutboxEvent.findMany({ status: PENDING, take: 25 })">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="355" y="558" as="sourcePoint" />
+            <mxPoint x="562" y="558" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_8" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="9. Execute SELECT &amp;amp; UPDATE status = PROCESSING">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="572" y="602" as="sourcePoint" />
+            <mxPoint x="1765" y="602" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_9" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="10. Return pending batch">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1765" y="646" as="sourcePoint" />
+            <mxPoint x="572" y="646" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_10" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="11. Return pending batch">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="562" y="690" as="sourcePoint" />
+            <mxPoint x="355" y="690" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_11" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="12. POST /internal/index (or DELETE /internal/index)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="355" y="734" as="sourcePoint" />
+            <mxPoint x="770" y="734" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_12" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="13. claim_next_job()">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="780" y="778" as="sourcePoint" />
+            <mxPoint x="985" y="778" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_13" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="14. SELECT ... FROM ai.processing_jobs FOR UPDATE SKIP LOCKED">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="995" y="822" as="sourcePoint" />
+            <mxPoint x="1765" y="822" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_14" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="15. Return claimed job">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1765" y="866" as="sourcePoint" />
+            <mxPoint x="995" y="866" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_15" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="16. Return claimed job">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="985" y="910" as="sourcePoint" />
+            <mxPoint x="780" y="910" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_16" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;align=left;labelPosition=right;verticalLabelPosition=middle;verticalAlign=middle;" value="17. Check eventType &amp;amp; entity status">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="780" y="954" as="sourcePoint" />
+            <mxPoint x="780" y="976" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="816" y="954" />
+              <mxPoint x="816" y="976" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_17" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="17.1.1. delete_embedding(doc_type, doc_id)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="780" y="1074" as="sourcePoint" />
+            <mxPoint x="1590" y="1074" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_18" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="17.1.2. DELETE FROM ai.document_embeddings WHERE doc_type &amp;amp; doc_id">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1600" y="1118" as="sourcePoint" />
+            <mxPoint x="1765" y="1118" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_19" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="17.1.3. Confirm deleted">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1765" y="1162" as="sourcePoint" />
+            <mxPoint x="1600" y="1162" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_20" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="17.1.4. Confirm deleted">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1590" y="1206" as="sourcePoint" />
+            <mxPoint x="780" y="1206" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_21" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="17.1.5. Return 200 OK (deleted)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="770" y="1250" as="sourcePoint" />
+            <mxPoint x="355" y="1250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_22" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="17.1.6. embeddingOutboxEvent.update({ status: DONE })">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="355" y="1294" as="sourcePoint" />
+            <mxPoint x="562" y="1294" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_23" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="17.1.7. Execute UPDATE query">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="572" y="1338" as="sourcePoint" />
+            <mxPoint x="1765" y="1338" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_24" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="17.1.8. Confirm updated">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1765" y="1382" as="sourcePoint" />
+            <mxPoint x="572" y="1382" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_25" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="17.1.9. Return updated event">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="562" y="1426" as="sourcePoint" />
+            <mxPoint x="355" y="1426" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_26" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="17.2.1. mask_pii(payload) &amp;amp; compute SHA-256 content_hash">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="780" y="1518" as="sourcePoint" />
+            <mxPoint x="1187" y="1518" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_27" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="17.2.2. Return clean_doc &amp;amp; content_hash">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1187" y="1562" as="sourcePoint" />
+            <mxPoint x="780" y="1562" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_28" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="17.2.3. get_stored_hash_and_version(doc_type, doc_id)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="780" y="1606" as="sourcePoint" />
+            <mxPoint x="1590" y="1606" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_29" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="17.2.4. SELECT content_hash, version FROM ai.document_embeddings">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1600" y="1650" as="sourcePoint" />
+            <mxPoint x="1765" y="1650" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_30" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="17.2.5. Return stored hash &amp;amp; version">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1765" y="1694" as="sourcePoint" />
+            <mxPoint x="1600" y="1694" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_31" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="17.2.6. Return stored hash &amp;amp; version">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1590" y="1738" as="sourcePoint" />
+            <mxPoint x="780" y="1738" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_32" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;align=left;labelPosition=right;verticalLabelPosition=middle;verticalAlign=middle;" value="17.2.7. Compare content_hash &amp;amp; monotonic version">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="780" y="1782" as="sourcePoint" />
+            <mxPoint x="780" y="1804" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="816" y="1782" />
+              <mxPoint x="816" y="1804" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_33" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="17.2.7.1.1. mark_ready(job_id) (skip re-embed)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="780" y="1902" as="sourcePoint" />
+            <mxPoint x="985" y="1902" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_34" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="17.2.7.1.2. UPDATE ai.processing_jobs SET status = READY">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="995" y="1946" as="sourcePoint" />
+            <mxPoint x="1765" y="1946" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_35" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="17.2.7.1.3. Confirm updated">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1765" y="1990" as="sourcePoint" />
+            <mxPoint x="995" y="1990" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_36" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="17.2.7.1.4. Confirm ready">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="985" y="2034" as="sourcePoint" />
+            <mxPoint x="780" y="2034" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_37" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="17.2.7.2.1. encode_document(clean_doc) (1024-dim + 4 sections)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="780" y="2126" as="sourcePoint" />
+            <mxPoint x="1385" y="2126" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_38" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="17.2.7.2.2. Return vector(1024) &amp;amp; section_embeddings">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1385" y="2170" as="sourcePoint" />
+            <mxPoint x="780" y="2170" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_39" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="17.2.7.2.3. upsert_embedding(doc_type, doc_id, vec, content_hash, version)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="780" y="2214" as="sourcePoint" />
+            <mxPoint x="1590" y="2214" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_40" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="17.2.7.2.4. UPSERT ai.document_embeddings (HNSW)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1600" y="2258" as="sourcePoint" />
+            <mxPoint x="1765" y="2258" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_41" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="17.2.7.2.5. Confirm upserted">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1765" y="2302" as="sourcePoint" />
+            <mxPoint x="1600" y="2302" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_42" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="17.2.7.2.6. Confirm upserted">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1590" y="2346" as="sourcePoint" />
+            <mxPoint x="780" y="2346" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_43" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="17.2.7.2.7. mark_ready(job_id)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="780" y="2390" as="sourcePoint" />
+            <mxPoint x="985" y="2390" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_44" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="17.2.7.2.8. UPDATE ai.processing_jobs SET status = READY">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="995" y="2434" as="sourcePoint" />
+            <mxPoint x="1765" y="2434" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_45" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="17.2.7.2.9. Confirm updated">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1765" y="2478" as="sourcePoint" />
+            <mxPoint x="995" y="2478" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_46" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="17.2.7.2.10. Confirm ready">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="985" y="2522" as="sourcePoint" />
+            <mxPoint x="780" y="2522" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_47" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="17.2.8. Return 200 OK (indexed)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="770" y="2592" as="sourcePoint" />
+            <mxPoint x="355" y="2592" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_48" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="17.2.9. embeddingOutboxEvent.update({ status: DONE })">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="355" y="2636" as="sourcePoint" />
+            <mxPoint x="562" y="2636" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_49" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="17.2.10. Execute UPDATE query">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="572" y="2680" as="sourcePoint" />
+            <mxPoint x="1765" y="2680" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_50" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="17.2.11. Confirm updated">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1765" y="2724" as="sourcePoint" />
+            <mxPoint x="572" y="2724" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_51" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="17.2.12. Return updated event">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="562" y="2768" as="sourcePoint" />
+            <mxPoint x="355" y="2768" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

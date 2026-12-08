@@ -302,7 +302,7 @@ primary key and its foreign keys.
 % ========================================================
 \subsubsection*{AI Vector \& Operations Schema (\texttt{ai.*})}
 
-In addition to the 55 active Prisma domain tables in the \texttt{public} schema, the \texttt{cv-matching} microservice shares the same PostgreSQL instance through a dedicated \texttt{ai} schema powered by the \texttt{pgvector} extension for unified vector and queue storage. Table~\ref{tab:db:ai-tables} summarizes the five active tables supporting \texttt{UC-44.01}--\texttt{UC-44.07} and \texttt{UC-51.01}--\texttt{UC-51.02}.
+In addition to the 55 active Prisma domain tables in the \texttt{public} schema, the \texttt{cv-matching} microservice shares the same PostgreSQL instance through a dedicated \texttt{ai} schema powered by the \texttt{pgvector} extension for unified vector and queue storage. Table~\ref{tab:db:ai-tables} summarizes the five active tables supporting \texttt{UC-07.07}, \texttt{UC-44.01}--\texttt{UC-44.07}, and \texttt{UC-51.01}--\texttt{UC-51.02}.
 
 {\small
 \begin{longtable}{|C{0.9cm}|L{5.0cm}|L{8.8cm}|}
@@ -319,9 +319,9 @@ In addition to the 55 active Prisma domain tables in the \texttt{public} schema,
 \hline\endlastfoot
 \texttt{01} & \texttt{ai.document\_embeddings} & Stores 1024-dimensional \texttt{BAAI/bge-m3} dense vectors (\texttt{vector(1024)}) with an HNSW cosine index (\texttt{m=16, ef\_construction=64}), section embeddings JSONB, PII-masked structured payload, SHA-256 \texttt{content\_hash}, and monotonic \texttt{version} guard for both \texttt{cv} and \texttt{jd} documents.
 \newline \textbullet~\textbf{Primary keys:} \texttt{doc\_type}, \texttt{doc\_id} \\ \hline
-\texttt{02} & \texttt{ai.processing\_jobs} & Durable async processing queue backing automatic entity indexing (\texttt{UC-51.02}) and on-demand matching refreshes (\texttt{UC-44.02}, \texttt{UC-44.04}, \texttt{UC-44.06}) with statuses \texttt{PENDING}, \texttt{PROCESSING}, \texttt{READY}, \texttt{FAILED}, and \texttt{CANCELLED}.
+\texttt{02} & \texttt{ai.processing\_jobs} & Durable async processing queue backing background CV parsing and active-job recovery (\texttt{parse\_cv}, \texttt{UC-07.07}), automatic entity indexing (\texttt{index\_doc}, \texttt{UC-51.02}), and on-demand matching refreshes (\texttt{refresh\_match}, \texttt{UC-44.02}, \texttt{UC-44.04}, \texttt{UC-44.06}) with statuses \texttt{PENDING}, \texttt{PROCESSING}, \texttt{READY}, \texttt{FAILED}, and \texttt{CANCELLED}.
 \newline \textbullet~\textbf{Primary keys:} \texttt{id} (unique index on \texttt{document\_type}, \texttt{document\_id}, \texttt{version}) \\ \hline
-\texttt{03} & \texttt{ai.match\_explanations} & Versioned cache of Ollama (\texttt{qwen3:4b}) grounded match explanations (\texttt{summary}, evidence \texttt{claims}, actionable tip, fallback reason) keyed by source/target IDs and versions (\texttt{UC-44.05}).
+\texttt{03} & \texttt{ai.match\_explanations} & Versioned cache of evidence-grounded LLM match explanations (local Ollama \texttt{qwen3:4b} or configured Google Gemini provider; storing \texttt{summary}, evidence \texttt{claims}, \texttt{actionable\_tip}, and \texttt{fallback\_reason}) keyed by source/target IDs, versions, and viewer role (\texttt{UC-44.05}).
 \newline \textbullet~\textbf{Primary keys:} \texttt{id} \\ \hline
 \texttt{04} & \texttt{ai.match\_dismissals} & Stores user-dismissed recommendations (\texttt{user\_id}, \texttt{target\_type}, \texttt{target\_id}, \texttt{reason}) so dismissed jobs or freelancers are excluded from future recommendation lists (\texttt{UC-44.07}).
 \newline \textbullet~\textbf{Primary keys:} \texttt{id} (unique on \texttt{user\_id}, \texttt{target\_type}, \texttt{target\_id}) \\ \hline

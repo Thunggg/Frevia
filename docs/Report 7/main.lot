@@ -1,20 +1,22 @@
 \babel@toc {english}{}\relax 
-\contentsline {table}{\numberline {1}{\ignorespaces Project Overview Summary}}{10}{table.caption.3}%
-\contentsline {table}{\numberline {2}{\ignorespaces Objective Fee Structure and Pricing Rationale Comparison}}{12}{table.caption.10}%
-\contentsline {table}{\numberline {3}{\ignorespaces Summary of Frevia Major Features (FE-01 to FE-21)}}{13}{table.3}%
-\contentsline {table}{\numberline {4}{\ignorespaces Project Execution Timeline and Sprint Deliverables}}{15}{table.4}%
-\contentsline {table}{\numberline {5}{\ignorespaces Project Team Members and Role Assignments}}{17}{table.5}%
-\contentsline {table}{\numberline {6}{\ignorespaces Actors of the Frevia Platform}}{18}{table.6}%
-\contentsline {table}{\numberline {7}{\ignorespaces Use case table}}{37}{table.7}%
-\contentsline {table}{\numberline {8}{\ignorespaces Frontend package description (\texttt {apps/web})}}{66}{table.8}%
-\contentsline {table}{\numberline {9}{\ignorespaces Backend package description (\texttt {apps/api})}}{67}{table.9}%
-\contentsline {table}{\numberline {10}{\ignorespaces Shared and tooling packages description (\texttt {packages/})}}{69}{table.10}%
-\contentsline {table}{\numberline {11}{\ignorespaces AI microservices package description (\texttt {ai-services/})}}{69}{table.11}%
-\contentsline {table}{\numberline {12}{\ignorespaces Table descriptions of the Frevia database}}{73}{table.12}%
-\contentsline {table}{\numberline {13}{\ignorespaces Software Module Overview}}{82}{table.13}%
-\contentsline {table}{\numberline {14}{\ignorespaces Implemented Technology Stack}}{117}{table.caption.104}%
-\contentsline {table}{\numberline {15}{\ignorespaces Overall Test Case Statistics by Testing Level}}{118}{table.caption.107}%
-\contentsline {table}{\numberline {16}{\ignorespaces Unit Test Distribution Across Team Members (UF-01 to UF-246)}}{119}{table.caption.108}%
-\contentsline {table}{\numberline {17}{\ignorespaces Defect Summary and Resolution Status}}{119}{table.caption.110}%
-\contentsline {table}{\numberline {18}{\ignorespaces Frevia v1.0 Release Package Deliverables}}{121}{table.18}%
-\contentsline {table}{\numberline {19}{\ignorespaces Orchestrated Container Service Port Mapping}}{122}{table.caption.113}%
+\contentsline {table}{\numberline {1}{\ignorespaces Project Overview Summary}}{11}{table.caption.3}%
+\contentsline {table}{\numberline {2}{\ignorespaces Objective Fee Structure and Pricing Rationale Comparison}}{13}{table.caption.10}%
+\contentsline {table}{\numberline {3}{\ignorespaces Summary of Frevia Major Features (FE-01 to FE-21)}}{14}{table.3}%
+\contentsline {table}{\numberline {4}{\ignorespaces Project Execution Timeline and Sprint Deliverables}}{16}{table.4}%
+\contentsline {table}{\numberline {5}{\ignorespaces Project Team Members and Role Assignments}}{18}{table.5}%
+\contentsline {table}{\numberline {6}{\ignorespaces Actors of the Frevia Platform}}{19}{table.6}%
+\contentsline {table}{\numberline {7}{\ignorespaces Use case table}}{38}{table.7}%
+\contentsline {table}{\numberline {8}{\ignorespaces Frontend package description (\texttt {apps/web})}}{69}{table.8}%
+\contentsline {table}{\numberline {9}{\ignorespaces Backend package description (\texttt {apps/api})}}{70}{table.9}%
+\contentsline {table}{\numberline {10}{\ignorespaces Shared and tooling packages description (\texttt {packages/})}}{72}{table.10}%
+\contentsline {table}{\numberline {11}{\ignorespaces AI microservices package description (\texttt {ai-services/})}}{72}{table.11}%
+\contentsline {table}{\numberline {12}{\ignorespaces Table descriptions of the Frevia database}}{76}{table.12}%
+\contentsline {table}{\numberline {13}{\ignorespaces Software Module Overview}}{85}{table.13}%
+\contentsline {table}{\numberline {14}{\ignorespaces Active Multi-Criteria Hybrid Ranking Weights}}{126}{table.caption.110}%
+\contentsline {table}{\numberline {15}{\ignorespaces Implemented Technology Stack}}{128}{table.caption.115}%
+\contentsline {table}{\numberline {16}{\ignorespaces Overall Test Case Statistics by Testing Level}}{129}{table.caption.118}%
+\contentsline {table}{\numberline {17}{\ignorespaces Unit Test Distribution Across Team Members (UF-01 to UF-258)}}{130}{table.caption.119}%
+\contentsline {table}{\numberline {18}{\ignorespaces Defect Summary and Resolution Status}}{130}{table.caption.121}%
+\contentsline {table}{\numberline {19}{\ignorespaces AI CV--Job Matching Offline Ranking Evaluation Summary}}{131}{table.caption.123}%
+\contentsline {table}{\numberline {20}{\ignorespaces Frevia v1.0 Release Package Deliverables}}{132}{table.20}%
+\contentsline {table}{\numberline {21}{\ignorespaces Orchestrated Container Service Port Mapping}}{133}{table.caption.126}%

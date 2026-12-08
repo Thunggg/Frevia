@@ -21,7 +21,7 @@ The \textbf{Frevia} platform is implemented as a unified \textbf{Turborepo Monor
 \textbf{Frontend Web (\texttt{apps/web})} & Next.js 16 (App Router), React 19, TypeScript 5.9, Tailwind CSS v4, Radix/Shadcn UI, TanStack Query, \texttt{next-intl} bilingual (\texttt{en}/\texttt{vi}), Tiptap rich text editor. \\ \hline
 \textbf{Backend API (\texttt{apps/api})} & NestJS 11, RESTful APIs (\texttt{/api}), Socket.IO WebSocket gateway, JWT + Refresh Token session management, Google OAuth 2.0, Zod DTO validation, Nodemailer SMTP. \\ \hline
 \textbf{Database \& Storage} & PostgreSQL 16 managed via Prisma 7 ORM (\revtext{\texttt{71} models}, \texttt{43} enumerations, \texttt{72} SQL migrations) and Cloudinary CDN for multimedia/deliverable objects. \\ \hline
-\textbf{AI Microservices (\texttt{ai-services/})} & FastAPI (Python): \texttt{id-verification} (RapidOCR, UltraFace, ArcFace ONNX, MediaPipe liveness), \texttt{cv-matching} (BGE-M3 embeddings, ChromaDB, Ollama \texttt{qwen3:4b}), plus \revtext{configurable internal \texttt{ai-moderation}}. \\ \hline
+\textbf{AI Microservices (\texttt{ai-services/})} & FastAPI (Python): \texttt{id-verification} (RapidOCR, UltraFace, ArcFace ONNX, MediaPipe liveness), \texttt{cv-matching} (PostgreSQL \texttt{pgvector} HNSW, \texttt{BAAI/bge-m3} embeddings, Ollama \texttt{qwen3:4b} / Google Gemini API), plus \revtext{configurable internal \texttt{ai-moderation}}. \\ \hline
 \textbf{Payments \& Escrow} & Stripe Connect Express onboarding, Stripe Checkout Session \& \texttt{PaymentIntent}, raw-body cryptographic webhook reconciliation, milestone fund transfers \& dispute split settlements. \\ \hline
 \textbf{Quality \& Deployment} & Docker \& Docker Compose (5-container orchestration), Turborepo, ESLint 9, Jest 30, Supertest, \texttt{@nestjs/testing}, Infisical secret management. \\ \hline
 \end{tabular}
@@ -39,7 +39,7 @@ Testing activities were structured across four coordinated verification levels t
 
 \subsection{Test Case Statistics}
 
-All planned verification activities were tracked across the Frevia test suite artifacts (\texttt{Report5\_Unit Test.xls}, \texttt{Report5\_Test Report.xlsx}, and Jest execution logs). Across all four testing levels, \textbf{3,066 test cases} were defined and tracked, achieving \textbf{2,984 passed cases}, \textbf{0 failed cases}, and \textbf{82 pending cases} (all 82 pending cases correspond to \revtext{GPU-dependent internal AI/moderation assertions deferred from CI runs}), representing an overall pass rate of \textbf{97.33\%}. Table~\ref{tab:test_overall_stats} presents the aggregated test statistics by level, and Table~\ref{tab:test_unit_members} details the unit test distribution per team member.
+All planned verification activities were tracked across the Frevia test suite artifacts (\texttt{Report5\_Unit Test.xls}, \texttt{Report5\_Test Report.xlsx}, and Jest execution logs). Across all four testing levels, \textbf{3,131 test cases} were defined and tracked, achieving \textbf{3,049 passed cases}, \textbf{0 failed cases}, and \textbf{82 pending cases} (all 82 pending cases correspond to \revtext{GPU-dependent internal AI/moderation assertions deferred from CI runs}), representing an overall pass rate of \textbf{97.38\%}. Table~\ref{tab:test_overall_stats} presents the aggregated test statistics by level, and Table~\ref{tab:test_unit_members} details the unit test distribution per team member.
 
 \begin{table}[H]
 \centering
@@ -51,18 +51,18 @@ All planned verification activities were tracked across the Frevia test suite ar
 \hline
 \rowcolor{fptHeader}
 \textbf{Testing Level} & \textbf{Total Cases} & \textbf{Passed} & \textbf{Failed} & \textbf{Pending} & \textbf{Pass Rate} \\ \hline
-Unit Testing & 2,005 & 1,972 & 0 & 33 & 98.35\% \\ \hline
+Unit Testing & 2,033 & 2,000 & 0 & 33 & 98.38\% \\ \hline
 Integration Testing & 84 & 84 & 0 & 0 & 100.00\% \\ \hline
-System Testing & 935 & 886 & 0 & 49 & 94.76\% \\ \hline
+System Testing & 972 & 923 & 0 & 49 & 94.96\% \\ \hline
 Acceptance Testing (UAT) & 42 & 42 & 0 & 0 & 100.00\% \\ \hline
 \rowcolor{fptHeader}
-\textbf{Overall Total} & \textbf{3,066} & \textbf{2,984} & \textbf{0} & \textbf{82} & \textbf{97.33\%} \\ \hline
+\textbf{Overall Total} & \textbf{3,131} & \textbf{3,049} & \textbf{0} & \textbf{82} & \textbf{97.38\%} \\ \hline
 \end{tabular}
 \end{table}
 
 \begin{table}[H]
 \centering
-\caption{Unit Test Distribution Across Team Members (UF-01 to UF-246)}\label{tab:test_unit_members}
+\caption{Unit Test Distribution Across Team Members (UF-01 to UF-258)}\label{tab:test_unit_members}
 \renewcommand{\arraystretch}{1.32}
 \setlength{\tabcolsep}{5pt}
 \small
@@ -70,13 +70,13 @@ Acceptance Testing (UAT) & 42 & 42 & 0 & 0 & 100.00\% \\ \hline
 \hline
 \rowcolor{fptHeader}
 \textbf{Member (Code)} & \textbf{Tested Domain Scope} & \textbf{Passed} & \textbf{Pending} & \textbf{Total Cases} \\ \hline
-Nguyen Lu Nhat Huy (\texttt{HuyNLN}) & Profiles, skills, portfolio, eKYC upload, notifications, reviews, CV & 588 & 0 & 588 \\ \hline
+Tran Phat Tai (\texttt{TaiTP}) & Jobs, bookmarks, saved searches, alerts, proposals, AI matching/mgmt, AI CV parsing & 547 & 0 & 547 \\ \hline
+Nguyen Lu Nhat Huy (\texttt{HuyNLN}) & Profiles, skills, portfolio, eKYC upload, notifications, reviews, CV upload/delete & 492 & 0 & 492 \\ \hline
 Vo Nhut Tin (\texttt{TinVN}) & Contracts, shared files, milestones, submissions, disputes, Stripe escrow & 454 & 0 & 454 \\ \hline
-Tran Phat Tai (\texttt{TaiTP}) & Jobs, bookmarks, saved searches, job alerts, proposals & 423 & 0 & 423 \\ \hline
 Nguyen Tien Thuan (\texttt{ThuanNT}) & Auth, RBAC roles/permissions, sessions, users, banners, admin catalogs & 288 & 0 & 288 \\ \hline
 Pham Kha Vy (\texttt{VyPK}) & Forum, messaging, moderation, ID review, AI moderation/liveness & 219 & 33 & 252 \\ \hline
 \rowcolor{fptHeader}
-\textbf{Total Unit Cases} & \textbf{246 Service \& Schema Functions} & \textbf{1,972} & \textbf{33} & \textbf{2,005} \\ \hline
+\textbf{Total Unit Cases} & \textbf{258 Service \& Schema Functions} & \textbf{2,000} & \textbf{33} & \textbf{2,033} \\ \hline
 \end{tabular}
 \end{table}
 
@@ -108,3 +108,31 @@ Key verification outcomes confirm system readiness for release:
     \item \textbf{Security \& Financial Integrity:} All unauthorized route probes cleanly returned \texttt{401 Unauthorized} or \texttt{403 Forbidden}, raw-body Stripe webhooks verified signatures consistently in Test Mode, and atomic \texttt{prisma.\$transaction} blocks preserved strict escrow ledger invariants.
     \item \textbf{Docker Container Health:} All five containerized services (\texttt{frontend}, \texttt{backend}, \texttt{cv-matching}, \texttt{id-verification}, and \texttt{ollama}) built cleanly and reported \texttt{Up (healthy)} under \texttt{docker compose up -d}.
 \end{itemize}
+
+\subsection{AI CV--Job Matching \& CV Parser Evaluation}
+
+To complement functional system testing (detailed alongside eKYC and Content Moderation metrics in Report~5, Section~4.4), the \texttt{cv-matching} ranking engine was evaluated offline in both recommendation directions using standard Information Retrieval metrics (\textbf{NDCG@5}, \textbf{NDCG@10}, \textbf{Precision@5}, \textbf{Precision@10}, \textbf{MRR}, and \textbf{MAP}):
+\begin{itemize}[leftmargin=1.0cm, itemsep=3pt]
+    \item \textbf{Candidate Recommendation (JD $\to$ CV, 61 positive queries across 477 CVs):} Calibrated Hybrid achieves \textbf{NDCG@5 = 0.7014}, \textbf{NDCG@10 = 0.7212}, \textbf{P@5 = 0.5574}, \textbf{P@10 = 0.5180}, and \textbf{MRR = 0.8087} at \textbf{2.51\,ms/query} (over $430\times$ faster than Cross-Encoder reranking at 1,081.89\,ms), while section-aware \texttt{BGE-M3} improves NDCG@5 by +0.0287 and MRR by +0.0664 over flat \texttt{BGE-M3} (Table~\ref{tab:r7_ai_match_eval}).
+    \item \textbf{Job Recommendation (CV $\to$ JD, 272 valid CV queries across 41 JDs):} Calibrated Hybrid achieves \textbf{NDCG@5 = 0.5880}, \textbf{NDCG@10 = 0.6401}, \textbf{P@5 = 0.7000}, and \textbf{MAP = 0.6853}, outperforming flat Single-Vector Dense by +0.0860 NDCG@10 ($t = 8.753$, $p = 2.28 \times 10^{-16}$).
+    \item \textbf{Structured CV / JD Section Parser (50 annotated documents):} Achieves \textbf{93.55\% Precision} (116 TP, 8 FP), \textbf{84.06\% Recall} (22 FN), \textbf{88.55\% F1}, and a \textbf{6.45\% False Positive Rate}.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{AI CV--Job Matching Offline Ranking Evaluation Summary}\label{tab:r7_ai_match_eval}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{4pt}
+\small
+\begin{tabular}{|L{4.8cm}|C{2.4cm}|C{1.5cm}|C{1.6cm}|C{1.4cm}|C{1.5cm}|}
+\hline
+\rowcolor{fptHeader}
+\textbf{Direction \& Model} & \textbf{Dataset} & \textbf{NDCG@5} & \textbf{NDCG@10} & \textbf{P@5} & \textbf{MRR} \\ \hline
+JD $\to$ CV: BGE-M3 Flat & 61 Q / 477 CVs & 0.6620 & 0.6910 & 0.5574 & 0.7630 \\ \hline
+JD $\to$ CV: BGE-M3 Section-Aware & 61 Q / 477 CVs & 0.6907 & 0.7084 & \textbf{0.5705} & \textbf{0.8294} \\ \hline
+JD $\to$ CV: Calibrated Hybrid & 61 Q / 477 CVs & \textbf{0.7014} & \textbf{0.7212} & 0.5574 & 0.8087 \\ \hline
+CV $\to$ JD: Single-Vector Flat & 272 Q / 41 JDs & 0.5303 & 0.5540 & 0.6596 & \textbf{0.8324} \\ \hline
+CV $\to$ JD: Section-Aware Dense & 272 Q / 41 JDs & 0.5453 & 0.5725 & 0.6743 & 0.8211 \\ \hline
+CV $\to$ JD: Calibrated Hybrid & 272 Q / 41 JDs & \textbf{0.5880} & \textbf{0.6401} & \textbf{0.7000} & 0.8202 \\ \hline
+\end{tabular}
+\end{table}
