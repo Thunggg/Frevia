@@ -35,7 +35,7 @@ export class AdminAiService {
     }
   }
 
-  // UC-51.02: Toggle AI Feature Kill Switch & Clear Cache
+  // UC-51.01: Toggle AI Feature Kill Switch
   async listFeatureFlags(roleName: string) {
     this.assertAdmin(roleName);
     return this.runAi(() => this.ai.listFeatureFlags());
@@ -55,13 +55,5 @@ export class AdminAiService {
         updatedBy: adminUserId,
       }),
     );
-  }
-
-  async clearCache(
-    roleName: string,
-    scope: 'all' | 'explanations' | 'recommendations' = 'all',
-  ) {
-    this.assertAdmin(roleName);
-    return this.runAi(() => this.ai.clearAiCache(scope));
   }
 }

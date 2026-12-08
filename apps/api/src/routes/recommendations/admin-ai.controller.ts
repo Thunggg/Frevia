@@ -5,13 +5,12 @@ import {
   Get,
   Param,
   Patch,
-  Post,
 } from '@nestjs/common';
 
 import { UserActive } from '../../shared/decorators/user-active.decorators';
 import { AdminAiService } from './admin-ai.service';
 
-// Admin AI Feature Controls & Cache Management (UC-51.02)
+// Admin AI Feature Controls (UC-51.01)
 @Controller('admin/ai')
 export class AdminAiController {
   constructor(private readonly service: AdminAiService) {}
@@ -35,19 +34,5 @@ export class AdminAiController {
       isEnabled: body.isEnabled,
       reason: body.reason,
     });
-  }
-
-  @Post('cache/clear')
-  clearCache(
-    @UserActive('roleName') roleName: string,
-    @Body() body?: { scope?: 'all' | 'explanations' | 'recommendations' },
-  ) {
-    const scope = body?.scope ?? 'all';
-    if (!['all', 'explanations', 'recommendations'].includes(scope)) {
-      throw new BadRequestException(
-        'scope must be "all", "explanations", or "recommendations".',
-      );
-    }
-    return this.service.clearCache(roleName, scope);
   }
 }

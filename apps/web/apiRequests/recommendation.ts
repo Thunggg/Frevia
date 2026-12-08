@@ -102,7 +102,7 @@ export const recommendationApiRequest = {
       {},
     ),
 
-  // Admin AI Management (UC-51.02)
+  // Admin AI Management (UC-51.01)
   adminGetFeatureFlags: () =>
     http.get<{ flags: AiFeatureFlagItem[] }>("/admin/ai/feature-flags"),
 
@@ -114,12 +114,6 @@ export const recommendationApiRequest = {
     http.patch<{ flag: AiFeatureFlagItem }>(
       `/admin/ai/feature-flags/${encodeURIComponent(featureKey)}`,
       { isEnabled, ...(reason !== undefined ? { reason } : {}) },
-    ),
-
-  adminClearCache: (scope: "all" | "explanations" | "recommendations" = "all") =>
-    http.post<{ cleared: { explanations: number; recommendations: number } }>(
-      "/admin/ai/cache/clear",
-      { scope },
     ),
 };
 

@@ -403,14 +403,6 @@ export class AiRecommendationService {
     )) as { flag: AiFeatureFlag };
   }
 
-  async clearAiCache(
-    scope: 'all' | 'explanations' | 'recommendations' = 'all',
-  ): Promise<{ cleared: { explanations: number; recommendations: number } }> {
-    return (await this.post('/internal/admin/cache/clear', { scope })) as {
-      cleared: { explanations: number; recommendations: number };
-    };
-  }
-
   async debugScore(input: {
     direction: 'jd2cv' | 'cv2jd';
     query: Record<string, unknown>;

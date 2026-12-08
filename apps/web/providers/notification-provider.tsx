@@ -381,15 +381,16 @@ export function NotificationProvider({
       const profileIdNum =
         typeof payload?.profileId === "number" ? payload.profileId : null;
 
-      if (
-        (kind === "CV_ANALYSIS_READY" || kind === "CV_ANALYSIS_FAILED") &&
-        profileIdNum
-      ) {
-        if (!isCvPanelMounted()) {
-          writePersistedActiveJobId(`frevia_cv_parse_job_${profileIdNum}`, null);
-        }
-        if (!shouldShowCvToast(`${kind}:${profileIdNum}`)) {
+      if (kind === "CV_ANALYSIS_READY" || kind === "CV_ANALYSIS_FAILED") {
+        // User is already on the Professional tab — review dialog / inline error opens automatically.
+        if (isCvPanelMounted()) {
           return;
+        }
+        if (profileIdNum) {
+          writePersistedActiveJobId(`frevia_cv_parse_job_${profileIdNum}`, null);
+          if (!shouldShowCvToast(`${kind}:${profileIdNum}`)) {
+            return;
+          }
         }
       }
 

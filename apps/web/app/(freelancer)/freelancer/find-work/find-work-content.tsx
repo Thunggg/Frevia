@@ -490,6 +490,10 @@ export function FindWorkContent({
     () => initialRecommendedJobsUpdatedAt ?? null,
   );
   const [dismissingJobId, setDismissingJobId] = useState<number | null>(null);
+  const [confirmDismissJob, setConfirmDismissJob] = useState<{
+    id: number;
+    title: string;
+  } | null>(null);
 
   const reloadRecommendedJobs = useCallback(async (fresh = true) => {
     setIsRefreshingRecs(true);
@@ -570,6 +574,7 @@ export function FindWorkContent({
     try {
       await recommendationApiRequest.dismiss("jd", jobId, "not_relevant");
       setRecommendedJobs((prev) => prev.filter((item) => item.job.id !== jobId));
+      setConfirmDismissJob(null);
       toastSuccess({ message: tRec("dismissJobSuccess") });
     } catch {
       toastError({ message: tRec("dismissJobFailed") });
@@ -1044,7 +1049,12 @@ export function FindWorkContent({
                                 <button
                                   type="button"
                                   disabled={dismissingJobId === rec.job.id}
-                                  onClick={() => void handleDismissJob(rec.job.id)}
+                                  onClick={() =>
+                                    setConfirmDismissJob({
+                                      id: rec.job.id,
+                                      title: rec.job.title,
+                                    })
+                                  }
                                   className="text-[11px] text-muted-foreground hover:text-foreground cursor-pointer disabled:opacity-50"
                                 >
                                   {dismissingJobId === rec.job.id
@@ -1298,6 +1308,60 @@ export function FindWorkContent({
         categories={initialCategories}
         onApply={applySavedSearch}
       />
+
+      {/* Dismiss Job Recommendation Confirmation Dialog */}
+      {confirmDismissJob && (
+        <Dialog
+          open
+          onOpenChange={(nextOpen) => {
+            if (!nextOpen && dismissingJobId === null) {
+              setConfirmDismissJob(null);
+            }
+          }}
+        >
+          <DialogContent className="sm:max-w-sm rounded-2xl border border-border bg-card p-6 shadow-2xl font-sans">
+            <DialogHeader>
+              <DialogTitle className="text-base font-bold text-foreground">
+                {tRec("dismissJobConfirmTitle")}
+              </DialogTitle>
+              <DialogDescription className="text-xs text-muted-foreground">
+                {tRec("dismissJobConfirmDesc", {
+                  title: confirmDismissJob.title,
+                })}
+              </DialogDescription>
+            </DialogHeader>
+            <DialogFooter className="mt-3 flex gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="rounded-full text-xs"
+                disabled={dismissingJobId === confirmDismissJob.id}
+                onClick={() => setConfirmDismissJob(null)}
+              >
+                {tRec("dismissCancelBtn")}
+              </Button>
+              <Button
+                type="button"
+                variant="destructive"
+                size="sm"
+                className="rounded-full text-xs font-semibold"
+                disabled={dismissingJobId === confirmDismissJob.id}
+                onClick={() => void handleDismissJob(confirmDismissJob.id)}
+              >
+                {dismissingJobId === confirmDismissJob.id ? (
+                  <>
+                    <Loader2 className="size-3.5 mr-1.5 animate-spin" />
+                    {tRec("dismissing")}
+                  </>
+                ) : (
+                  tRec("dismissJobConfirmBtn")
+                )}
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      )}
 
       {/* Delete Saved Search Confirmation Dialog */}
       {deletingSavedSearch && (

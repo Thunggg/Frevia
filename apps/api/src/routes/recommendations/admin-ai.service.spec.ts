@@ -9,14 +9,9 @@ import { AdminAiService } from './admin-ai.service';
 function buildAdminService() {
   const ai = {
     listFeatureFlags: jest.fn().mockResolvedValue({ flags: [] }),
-    updateFeatureFlag: jest
-      .fn()
-      .mockResolvedValue({
-        flag: { feature_key: 'match_explanation', is_enabled: false },
-      }),
-    clearAiCache: jest
-      .fn()
-      .mockResolvedValue({ cleared: { explanations: 4, recommendations: 2 } }),
+    updateFeatureFlag: jest.fn().mockResolvedValue({
+      flag: { feature_key: 'match_explanation', is_enabled: false },
+    }),
   };
 
   const service = new AdminAiService(ai as never);
@@ -29,12 +24,14 @@ describe('AdminAiService', () => {
     await expect(service.listFeatureFlags('Freelancer')).rejects.toBeInstanceOf(
       ForbiddenException,
     );
-    await expect(service.clearCache('Client', 'all')).rejects.toBeInstanceOf(
-      ForbiddenException,
-    );
+    await expect(
+      service.updateFeatureFlag('Client', 2, 'match_explanation', {
+        isEnabled: false,
+      }),
+    ).rejects.toBeInstanceOf(ForbiddenException);
   });
 
-  it('toggles kill switch and clears AI cache for Admin', async () => {
+  it('toggles kill switch for Admin', async () => {
     const { service, ai } = buildAdminService();
     const res = await service.updateFeatureFlag('Admin', 1, 'match_explanation', {
       isEnabled: false,
@@ -46,9 +43,6 @@ describe('AdminAiService', () => {
       reason: 'Ollama timeout',
       updatedBy: 1,
     });
-
-    const cleared = await service.clearCache('Admin', 'explanations');
-    expect(cleared.cleared.explanations).toBe(4);
   });
 
   it('maps AiServiceError to 503 ServiceUnavailableException when AI is offline', async () => {

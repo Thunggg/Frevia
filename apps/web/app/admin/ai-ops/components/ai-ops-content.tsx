@@ -23,13 +23,10 @@ export function AiOpsContent() {
   const [aiOffline, setAiOffline] = useState(false);
   const [offlineMessage, setOfflineMessage] = useState<string | null>(null);
 
-  // UC-51.02 Feature Flags & Cache
+  // UC-51.01 Feature Flags (AI Feature Kill Switch)
   const [flags, setFlags] = useState<AiFeatureFlagItem[]>([]);
   const [reasonDrafts, setReasonDrafts] = useState<Record<string, string>>({});
   const [togglingKey, setTogglingKey] = useState<string | null>(null);
-  const [clearingCacheScopes, setClearingCacheScopes] = useState<
-    Record<string, boolean>
-  >({});
 
   // Anti-spam cooldown locks per action key
   const [cooldowns, setCooldowns] = useState<Record<string, boolean>>({});
@@ -129,33 +126,6 @@ export function AiOpsContent() {
     }
   };
 
-  const handleClearCache = async (
-    scope: "all" | "explanations" | "recommendations",
-  ) => {
-    const lockKey = `cache:${scope}`;
-    if (inFlightRef.current.has(lockKey) || cooldowns[lockKey]) {
-      return;
-    }
-    inFlightRef.current.add(lockKey);
-    setClearingCacheScopes((prev) => ({ ...prev, [scope]: true }));
-    try {
-      const res = await recommendationApiRequest.adminClearCache(scope);
-      toastSuccess({
-        message: t("clearCacheSuccess", {
-          explanations: res.data.cleared.explanations,
-          recommendations: res.data.cleared.recommendations,
-        }),
-      });
-      startCooldown(lockKey, 3_000);
-    } catch {
-      toastError({ message: t("clearCacheFailed") });
-      startCooldown(lockKey, 2_500);
-    } finally {
-      inFlightRef.current.delete(lockKey);
-      setClearingCacheScopes((prev) => ({ ...prev, [scope]: false }));
-    }
-  };
-
   return (
     <div className="space-y-6 font-sans">
       {/* Header */}
@@ -192,7 +162,7 @@ export function AiOpsContent() {
         </div>
       )}
 
-      {/* Feature Controls & Cache */}
+      {/* Feature Controls */}
       <div className="space-y-5">
         {/* Feature Flags List */}
         <div className="rounded-lg border border-border bg-card divide-y divide-border">
@@ -262,67 +232,6 @@ export function AiOpsContent() {
               </div>
             </div>
           ))}
-        </div>
-
-        {/* Cache Controls */}
-        <div className="rounded-lg border border-border bg-card p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="space-y-0.5">
-            <h2 className="text-sm font-semibold text-foreground">
-              {t("cacheTitle")}
-            </h2>
-            <p className="text-xs text-muted-foreground">{t("cacheDesc")}</p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <Button
-              size="sm"
-              variant="outline"
-              disabled={
-                aiOffline ||
-                Boolean(clearingCacheScopes["explanations"]) ||
-                Boolean(cooldowns["cache:explanations"])
-              }
-              onClick={() => void handleClearCache("explanations")}
-              className="h-8 text-xs gap-1.5"
-            >
-              {clearingCacheScopes["explanations"] && (
-                <Loader2 className="size-3.5 animate-spin" />
-              )}
-              {t("clearExplanationsBtn")}
-            </Button>
-            <Button
-              size="sm"
-              variant="outline"
-              disabled={
-                aiOffline ||
-                Boolean(clearingCacheScopes["recommendations"]) ||
-                Boolean(cooldowns["cache:recommendations"])
-              }
-              onClick={() => void handleClearCache("recommendations")}
-              className="h-8 text-xs gap-1.5"
-            >
-              {clearingCacheScopes["recommendations"] && (
-                <Loader2 className="size-3.5 animate-spin" />
-              )}
-              {t("clearRecommendationsBtn")}
-            </Button>
-            <Button
-              size="sm"
-              variant="outline"
-              disabled={
-                aiOffline ||
-                Boolean(clearingCacheScopes["all"]) ||
-                Boolean(cooldowns["cache:all"])
-              }
-              onClick={() => void handleClearCache("all")}
-              className="h-8 text-xs gap-1.5 text-destructive border-destructive/30 hover:bg-destructive/10 hover:text-destructive"
-            >
-              {clearingCacheScopes["all"] && (
-                <Loader2 className="size-3.5 animate-spin" />
-              )}
-              {t("clearAllCacheBtn")}
-            </Button>
-          </div>
         </div>
       </div>
     </div>

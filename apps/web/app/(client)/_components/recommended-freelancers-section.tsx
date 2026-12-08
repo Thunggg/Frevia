@@ -17,6 +17,14 @@ import {
   AvatarImage,
 } from "@repo/ui/components/shadcn/avatar";
 import { Button } from "@repo/ui/components/shadcn/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@repo/ui/components/shadcn/dialog";
 import { Skeleton } from "@repo/ui/components/shadcn/skeleton";
 import type {
   RecommendationComponentsType,
@@ -156,6 +164,10 @@ export function RecommendedFreelancersSection({
   const [updatedAt, setUpdatedAt] = useState<string | null>(null);
   const [dismissedIds, setDismissedIds] = useState<number[]>([]);
   const [dismissingId, setDismissingId] = useState<number | null>(null);
+  const [confirmDismissCandidate, setConfirmDismissCandidate] = useState<{
+    profileId: number;
+    name: string;
+  } | null>(null);
   const [freshCandidates, setFreshCandidates] = useState<
     RecommendedFreelancerType[] | null
   >(null);
@@ -304,6 +316,7 @@ export function RecommendedFreelancersSection({
     try {
       await recommendationApiRequest.dismiss("cv", profileId, "not_relevant");
       setDismissedIds((prev) => [...prev, profileId]);
+      setConfirmDismissCandidate(null);
       toastSuccess({ message: t("dismissCandidateSuccess") });
     } catch {
       toastError({ message: t("dismissCandidateFailed") });
@@ -611,7 +624,12 @@ export function RecommendedFreelancersSection({
                     variant="ghost"
                     size="sm"
                     disabled={dismissingId === candidate.profileId}
-                    onClick={() => void handleDismissCandidate(candidate.profileId)}
+                    onClick={() =>
+                      setConfirmDismissCandidate({
+                        profileId: candidate.profileId,
+                        name,
+                      })
+                    }
                     className="h-8 rounded-lg px-2 text-[11px] text-muted-foreground hover:text-foreground cursor-pointer"
                   >
                     {dismissingId === candidate.profileId ? "..." : t("hideCandidate")}
@@ -621,6 +639,62 @@ export function RecommendedFreelancersSection({
             );
           })}
         </div>
+      )}
+
+      {/* Dismiss Candidate Recommendation Confirmation Dialog */}
+      {confirmDismissCandidate && (
+        <Dialog
+          open
+          onOpenChange={(nextOpen) => {
+            if (!nextOpen && dismissingId === null) {
+              setConfirmDismissCandidate(null);
+            }
+          }}
+        >
+          <DialogContent className="sm:max-w-sm rounded-2xl border border-border bg-card p-6 shadow-2xl font-sans">
+            <DialogHeader>
+              <DialogTitle className="text-base font-bold text-foreground">
+                {t("dismissCandidateConfirmTitle")}
+              </DialogTitle>
+              <DialogDescription className="text-xs text-muted-foreground">
+                {t("dismissCandidateConfirmDesc", {
+                  name: confirmDismissCandidate.name,
+                })}
+              </DialogDescription>
+            </DialogHeader>
+            <DialogFooter className="mt-3 flex gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="rounded-full text-xs"
+                disabled={dismissingId === confirmDismissCandidate.profileId}
+                onClick={() => setConfirmDismissCandidate(null)}
+              >
+                {t("dismissCancelBtn")}
+              </Button>
+              <Button
+                type="button"
+                variant="destructive"
+                size="sm"
+                className="rounded-full text-xs font-semibold"
+                disabled={dismissingId === confirmDismissCandidate.profileId}
+                onClick={() =>
+                  void handleDismissCandidate(confirmDismissCandidate.profileId)
+                }
+              >
+                {dismissingId === confirmDismissCandidate.profileId ? (
+                  <>
+                    <Loader2 className="size-3.5 mr-1.5 animate-spin" />
+                    {t("dismissing")}
+                  </>
+                ) : (
+                  t("dismissCandidateConfirmBtn")
+                )}
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
       )}
 
       {/* AI Match Explanation Dialog */}
