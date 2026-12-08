@@ -108,3 +108,31 @@ Key verification outcomes confirm system readiness for release:
     \item \textbf{Security \& Financial Integrity:} All unauthorized route probes cleanly returned \texttt{401 Unauthorized} or \texttt{403 Forbidden}, raw-body Stripe webhooks verified signatures consistently in Test Mode, and atomic \texttt{prisma.\$transaction} blocks preserved strict escrow ledger invariants.
     \item \textbf{Docker Container Health:} All five containerized services (\texttt{frontend}, \texttt{backend}, \texttt{cv-matching}, \texttt{id-verification}, and \texttt{ollama}) built cleanly and reported \texttt{Up (healthy)} under \texttt{docker compose up -d}.
 \end{itemize}
+
+\subsection{\revtext{AI Model Evaluation, Threshold Rationale \& System Resilience}}
+
+\revtext{To validate the three internal AI microservices (\texttt{id-verification}, \texttt{cv-matching}, and \texttt{ai-moderation}) with quantitative evidence, Table~\ref{tab:r7_ai_eval} consolidates the held-out benchmark evaluations detailed in Report~5 (Section~5.4).}
+
+\begin{table}[H]
+\centering
+\caption[Quantitative AI Model Evaluation Summary]{\revtext{Quantitative AI Model Evaluation Summary Across All Internal AI Services}}\label{tab:r7_ai_eval}
+\renewcommand{\arraystretch}{1.28}
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{tabular}{|L{2.8cm}|L{3.5cm}|L{3.2cm}|L{5.1cm}|}
+\hline
+\rowcolor{fptHeader}
+\textbf{AI Module} & \textbf{Evaluation Dataset} & \textbf{Protocol / Scope} & \textbf{Measured Held-Out Metrics} \\ \hline
+\rowcolor{revBg}\textbf{eKYC Face Match} (ArcFace 512-d) & LFW View~1 (deep-funneled) & DevTrain 2,200 pairs; DevTest 1,000 pairs (500G/500I) & \textbf{FAR@0.30 = 0.00\%}, FRR = 3.40\%, TAR = 96.60\%, Acc = 98.30\%, EER = 2.00\%, AUC = 0.9918 (genuine med.\ 0.606 vs.\ max impostor 0.2362). \\ \hline
+\rowcolor{revBg}\textbf{eKYC Anti-Spoof} (\texttt{MiniFASNetV2}) & CASIA-FASD crops (print, cut-photo, screen replay) & ISO/IEC 30107-3; 30 subjects, 360 videos (90 real / 270 attack) & Video (TTA off): \textbf{APCER = 0.00\%}, \textbf{BPCER = 7.78\%}, ACER = 3.89\%, EER = 2.22\%, AUC = 0.9981 (8.48\,ms); blur gate \texttt{AI\_FAS\_BLUR\_GATE=25}. \\ \hline
+\rowcolor{revBg}\textbf{eKYC Tamper \& CCCD OCR/QR} & FantasyID (1,385 test) + VN CCCD fixtures & 7 CCCD fields + QR cross-check; advisory tamper mode & FantasyID Val F1 = 0.8113 (@0.57), Test AP = 0.7429, face-attack recall = 79.33\% (\texttt{AI\_TAMPER\_ADVISORY=true}); 44/44 \texttt{pytest} passed; 2.89\,s median eKYC latency. \\ \hline
+\rowcolor{revBg}\textbf{CV--Job Matching} (\texttt{BAAI/bge-m3}) & \texttt{resume-job-description-fit} & 71 queries, 477 unique CVs; sensitivity sweep (50 q / 1,627 pairs) & BGE-M3 Section-Aware: \textbf{NDCG@5 = 0.5934}, \textbf{NDCG@10 = 0.6086}, \textbf{P@5 = 0.4901}, \textbf{P@10 = 0.4465}, \textbf{MRR = 0.7126} (0.09\,ms); Calibrated Hybrid: \textbf{NDCG@10 = 0.6162}, MAP = 0.6366 (3.31\,ms). \\ \hline
+\rowcolor{revBg}\textbf{AI Moderation} (\texttt{mDeBERTa-v3} + Rules) & ViNLI, Wortschatz, UIT-ViHSD (6,680), Davidson EN (2,478) & Full multilingual E2E (9,158) + Bilingual Mixed (1,000) & VI Hybrid Acc = 87.74\% (M-F1 66.02\%); EN Acc = 90.84\% (M-F1 76.76\%); Full E2E Acc = \textbf{87.10\%}, \textbf{M-F1 = 77.81\%} (9.21\,ms median). \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{itemize}[leftmargin=1.0cm, itemsep=3pt]
+    \item \textbf{\revtext{ArcFace Threshold Rationale ($\tau_{\mathrm{cos}} = 0.30$ Floor vs.\ $\ge 0.55$ Auto-Approval):}} \revtext{On LFW View~1, the maximum impostor cosine similarity is $0.2362$ and the genuine median is $0.606$. Setting $\tau_{\mathrm{cos}} = 0.30$ therefore achieves $0.00\%$ FAR (0/500 impostors) while accommodating multi-year aging and lamination glare on printed Vietnamese CCCDs. Importantly, \textbf{0.30 is never used for automatic approval}: submissions scoring $\ge 0.55$ ($> 2.3\times$ max impostor, after passing liveness, anti-occlusion, age $\ge 18$, QR/OCR, and duplicate-ID checks) are \texttt{APPROVED} automatically with Gmail confirmation; scores in $0.30$--$0.54$ are routed to \texttt{PENDING} for manual Administrator verification using cropped Side-by-Side Face Comparison; scores $< 0.30$ are automatically rejected.}
+    \item \textbf{\revtext{CV--Job Matching \texttt{finalScore} Formula \& Weight Basis (Transparent Score Breakdown):}} \revtext{Rather than claiming post-hoc ``explainable AI'' attribution, Frevia displays a \textbf{transparent multi-factor score breakdown} computed as $S_{\mathrm{final}} = 0.40\,S_{\mathrm{semantic}} + 0.30\,S_{\mathrm{skills}} + 0.15\,S_{\mathrm{experience}} + 0.10\,S_{\mathrm{budget}} + 0.05\,S_{\mathrm{preferences}}$ (all $S_i \in [0,1]$, with section-aware \texttt{BAAI/bge-m3} sub-weights $0.40$ Skills, $0.35$ Experience, $0.15$ Education, $0.10$ Summary). The weights reflect recruitment domain priors (70\% core semantic/skill competency fit) and were verified via sensitivity sweeps on 50 training queries / 1,627 pairs (default section weights \texttt{NDCG@10 = 0.6601} vs.\ equal \texttt{0.6613}; dense--lexical fusion peaking at $\alpha \in [0.5, 0.6]$ with \texttt{NDCG@10 = 0.6951--0.6994}; taxonomy $\beta = 0.6$ reaching \texttt{0.7078}).}
+    \item \textbf{\revtext{Caching Strategy (No Redis in Single-Node v1) \& Background AI Processing Resilience:}} \revtext{The v1 single-host release intentionally omits Redis (scoped to multi-replica horizontal scaling under LI-13) and uses TanStack Query mutation-invalidated client caching paired with ChromaDB vector persistence and SQLite version deduplication (\texttt{skip\_reembed=True}). Asynchronous CV/Job indexing runs via a durable SQLite \texttt{DocumentProcessingJob} queue (\texttt{PENDING} $\rightarrow$ \texttt{PROCESSING} $\rightarrow$ \texttt{READY/FAILED/CANCELLED}) across five stages (\texttt{RECEIVED}, \texttt{EXTRACTING}, \texttt{PARSING}, \texttt{EMBEDDING}, \texttt{FINALIZING}) on a sequential daemon worker (\texttt{concurrency=1}, $1.0$\,s poll). Permanent errors fail fast; transient errors (Ollama timeout, Chroma lock) retry with exponential backoff ($1.0 \times 2^{\text{attempt}-1}$\,s, up to 3 attempts); service restarts automatically reclaim stale jobs exceeding $300$\,s (\texttt{STALE\_TIMEOUT}), and failed jobs retain uploaded files on disk to allow manual retry.}
+\end{itemize}

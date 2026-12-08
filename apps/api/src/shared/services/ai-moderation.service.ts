@@ -32,9 +32,16 @@ export class AIModerationService {
   private readonly timeout: number;
 
   constructor() {
-    this.baseUrl =
-      process.env.AI_MODERATION_URL || 'http://127.0.0.1:8000/api/v1';
-    this.timeout = parseInt(process.env.AI_MODERATION_TIMEOUT || '30000', 10);
+    const rawUrl = (
+      process.env.AI_MODERATION_URL || 'http://127.0.0.1:8000/api/v1'
+    ).replace(/\/+$/, '');
+    this.baseUrl = rawUrl.endsWith('/api/v1') ? rawUrl : `${rawUrl}/api/v1`;
+    this.timeout = parseInt(
+      process.env.AI_MODERATION_TIMEOUT_MS ||
+        process.env.AI_MODERATION_TIMEOUT ||
+        '60000',
+      10,
+    );
   }
 
   /**
@@ -150,7 +157,8 @@ export class AIModerationService {
    */
   async healthCheck(): Promise<boolean> {
     try {
-      const response = await fetch(`${this.baseUrl}/health`, {
+      const rootUrl = this.baseUrl.replace(/\/api\/v1$/, '');
+      const response = await fetch(`${rootUrl}/health`, {
         method: 'GET',
         signal: AbortSignal.timeout(5000),
       });
