@@ -137,7 +137,7 @@ describe('ManageJobService', () => {
         } as never),
       ).rejects.toThrow();
     });
-    it('queues an upsert after creating a job', async () => {
+    it('queues an upsert after creating an OPEN job', async () => {
       await service.createJob(1, RoleName.CLIENT, {} as never);
 
       expect(embeddingOutbox.enqueueAndProcess).toHaveBeenCalledWith({
@@ -145,6 +145,13 @@ describe('ManageJobService', () => {
         documentType: 'JOB',
         documentId: 5,
       });
+    });
+    it('does NOT enqueue embedding outbox when creating a DRAFT job', async () => {
+      repository.createJob.mockResolvedValueOnce({ ...mockJob, status: 'DRAFT' });
+
+      await service.createJob(1, RoleName.CLIENT, {} as never);
+
+      expect(embeddingOutbox.enqueueAndProcess).not.toHaveBeenCalled();
     });
   });
 
@@ -154,7 +161,7 @@ describe('ManageJobService', () => {
         service.updateJob(1, RoleName.FREELANCER, 5, {} as never),
       ).rejects.toThrow(JobOnlyForClientException());
     });
-    it('queues an upsert after updating a job', async () => {
+    it('queues an upsert after updating an OPEN job', async () => {
       await service.updateJob(1, RoleName.CLIENT, 5, {} as never);
 
       expect(embeddingOutbox.enqueueAndProcess).toHaveBeenCalledWith({
@@ -162,6 +169,13 @@ describe('ManageJobService', () => {
         documentType: 'JOB',
         documentId: 5,
       });
+    });
+    it('does NOT enqueue embedding outbox when updating a DRAFT job', async () => {
+      repository.updateJob.mockResolvedValueOnce({ ...mockJob, status: 'DRAFT' });
+
+      await service.updateJob(1, RoleName.CLIENT, 5, {} as never);
+
+      expect(embeddingOutbox.enqueueAndProcess).not.toHaveBeenCalled();
     });
     it('notifies active applicants when a job is updated', async () => {
       const sendMany = jest.fn().mockResolvedValue([]);

@@ -4,6 +4,7 @@ import {
   ExecutionContext,
   Injectable,
   NestInterceptor,
+  StreamableFile,
 } from '@nestjs/common';
 import { ApiSuccess } from '@shared/types';
 import { map, Observable } from 'rxjs';
@@ -11,18 +12,23 @@ import { map, Observable } from 'rxjs';
 @Injectable()
 export class ApiResponseInterceptor<T> implements NestInterceptor<
   T,
-  ApiSuccess<T>
+  ApiSuccess<T> | StreamableFile
 > {
   intercept(
     _ctx: ExecutionContext,
     next: CallHandler,
-  ): Observable<ApiSuccess<T>> {
+  ): Observable<ApiSuccess<T> | StreamableFile> {
     return next.handle().pipe(
-      map((data) => ({
-        success: true as const,
-        data,
-        timestamp: new Date().toISOString(),
-      })),
+      map((data) => {
+        if (data instanceof StreamableFile) {
+          return data;
+        }
+        return {
+          success: true as const,
+          data,
+          timestamp: new Date().toISOString(),
+        };
+      }),
     );
   }
 }

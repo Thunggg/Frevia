@@ -1,0 +1,400 @@
+<mxfile host="Electron">
+  <diagram id="uc44-01-seq" name="UC-44.01_-_View_Best_Matches">
+    <mxGraphModel dx="2400" dy="1600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="2080" pageHeight="2560" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="fl" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;whiteSpace=wrap;labelBackgroundColor=none;" value="Freelancer" vertex="1">
+          <mxGeometry height="60" width="30" x="80" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="fl_line" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;labelBackgroundColor=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="95" y="164" as="sourcePoint" />
+            <mxPoint x="95" y="2540" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fl_bar0" parent="1" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="2184" width="10" x="90" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="ui" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;size=48;" value="&amp;lt;&amp;lt;boundary&amp;gt;&amp;gt;&lt;br&gt;BestMatchesPage" vertex="1">
+          <mxGeometry height="2420" width="155" x="185" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="ui_bar0" parent="ui" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="2184" width="10" x="72" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;size=48;" value="&amp;lt;&amp;lt;controller&amp;gt;&amp;gt;&lt;br&gt;:RecommendationController" vertex="1">
+          <mxGeometry height="2420" width="180" x="395" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl_bar0" parent="ctrl" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="2034" width="10" x="85" y="206" as="geometry" />
+        </mxCell>
+        <mxCell id="svc" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;size=48;" value="&amp;lt;&amp;lt;service&amp;gt;&amp;gt;&lt;br&gt;:RecommendationService" vertex="1">
+          <mxGeometry height="2420" width="170" x="630" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="svc_bar0" parent="svc" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="1568" width="10" x="80" y="628" as="geometry" />
+        </mxCell>
+        <mxCell id="repo" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;size=48;" value="&amp;lt;&amp;lt;repository&amp;gt;&amp;gt;&lt;br&gt;:RecommendationRepo" vertex="1">
+          <mxGeometry height="2420" width="165" x="855" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="repo_bar0" parent="repo" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="220" width="10" x="77" y="672" as="geometry" />
+        </mxCell>
+        <mxCell id="repo_bar1" parent="repo" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="220" width="10" x="77" y="1932" as="geometry" />
+        </mxCell>
+        <mxCell id="prisma" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;size=48;" value="&amp;lt;&amp;lt;service&amp;gt;&amp;gt;&lt;br&gt;:PrismaService" vertex="1">
+          <mxGeometry height="2420" width="145" x="1075" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="prisma_bar0" parent="prisma" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="132" width="10" x="67" y="716" as="geometry" />
+        </mxCell>
+        <mxCell id="prisma_bar1" parent="prisma" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="132" width="10" x="67" y="1976" as="geometry" />
+        </mxCell>
+        <mxCell id="ai" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;size=48;" value="&amp;lt;&amp;lt;fastapi-router&amp;gt;&amp;gt;&lt;br&gt;:MatchingRouter" vertex="1">
+          <mxGeometry height="2420" width="160" x="1275" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="ai_bar0" parent="ai" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="652" width="10" x="75" y="1236" as="geometry" />
+        </mxCell>
+        <mxCell id="pgv" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;size=48;" value="&amp;lt;&amp;lt;repository&amp;gt;&amp;gt;&lt;br&gt;:PgVectorStore" vertex="1">
+          <mxGeometry height="2420" width="150" x="1490" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="pgv_bar0" parent="pgv" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="132" width="10" x="70" y="1624" as="geometry" />
+        </mxCell>
+        <mxCell id="rank" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;size=48;" value="&amp;lt;&amp;lt;ranker&amp;gt;&amp;gt;&lt;br&gt;:HybridRanker" vertex="1">
+          <mxGeometry height="2420" width="145" x="1695" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="rank_bar0" parent="rank" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="44" width="10" x="67" y="1800" as="geometry" />
+        </mxCell>
+        <mxCell id="db" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.database;whiteSpace=wrap;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="56" width="50" x="1915" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="db_lbl" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;labelBackgroundColor=none;" value="Database" vertex="1">
+          <mxGeometry height="26" width="90" x="1895" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="db_line" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;labelBackgroundColor=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1940" y="168" as="sourcePoint" />
+            <mxPoint x="1940" y="2540" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="db_bar0" parent="1" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="44" width="10" x="1935" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="db_bar1" parent="1" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="44" width="10" x="1935" y="1788" as="geometry" />
+        </mxCell>
+        <mxCell id="db_bar2" parent="1" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="44" width="10" x="1935" y="2140" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_0" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=70;height=30;fontSize=12;fillColor=none;" value="alt" vertex="1">
+          <mxGeometry height="294" width="525" x="20" y="434" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_0_div0" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;strokeColor=#000000;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="577" as="sourcePoint" />
+            <mxPoint x="545" y="577" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fr_0_g0" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11.5;fontStyle=1;labelBackgroundColor=none;" value="[no Bearer token || verify failed&lt;br&gt;|| session is null]" vertex="1">
+          <mxGeometry height="37" width="433" x="102" y="438" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_0_g1" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11.5;fontStyle=1;labelBackgroundColor=none;" value="[user is banned || roleId is missing&lt;br&gt;|| permission denied]" vertex="1">
+          <mxGeometry height="37" width="433" x="102" y="583" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_1" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=70;height=30;fontSize=12;fillColor=none;" value="alt" vertex="1">
+          <mxGeometry height="1362" width="1980" x="20" y="1118" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_1_div0" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;strokeColor=#000000;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="1302" as="sourcePoint" />
+            <mxPoint x="2000" y="1302" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fr_1_g0" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11.5;fontStyle=1;labelBackgroundColor=none;" value="[valid 24h cache hit &amp;amp;&amp;amp; fresh != true]" vertex="1">
+          <mxGeometry height="22" width="520" x="102" y="1122" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_1_g1" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11.5;fontStyle=1;labelBackgroundColor=none;" value="[cache miss || fresh == true]" vertex="1">
+          <mxGeometry height="22" width="520" x="102" y="1308" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_2" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=70;height=30;fontSize=12;fillColor=none;" value="alt" vertex="1">
+          <mxGeometry height="992" width="1964" x="28" y="1462" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_2_div0" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;strokeColor=#000000;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="28" y="1690" as="sourcePoint" />
+            <mxPoint x="1992" y="1690" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fr_2_g0" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11.5;fontStyle=1;labelBackgroundColor=none;" value="[best_matches disabled || AI unavailable]" vertex="1">
+          <mxGeometry height="22" width="520" x="110" y="1466" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_2_g1" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11.5;fontStyle=1;labelBackgroundColor=none;" value="[best_matches enabled]" vertex="1">
+          <mxGeometry height="22" width="520" x="110" y="1696" as="geometry" />
+        </mxCell>
+        <mxCell id="ref_0" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=50;height=22;fontSize=12;fillColor=#ffffff;" value="ref" vertex="1">
+          <mxGeometry height="50" width="210" x="380" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="ref_0_lbl" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;" value="3.1. Verify jwt" vertex="1">
+          <mxGeometry height="22" width="154" x="432" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="m_0" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="1. Open Best Matches tab">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="100" y="220" as="sourcePoint" />
+            <mxPoint x="257" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_1" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;align=left;labelPosition=right;verticalLabelPosition=middle;verticalAlign=middle;" value="2. Prepare query parameters (limit=5)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="267" y="264" as="sourcePoint" />
+            <mxPoint x="267" y="286" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="303" y="264" />
+              <mxPoint x="303" y="286" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_2" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="3. GET /api/recommendations/jobs?limit=5">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="267" y="326" as="sourcePoint" />
+            <mxPoint x="480" y="326" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_3" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="3.1.1. Return 401 response">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480" y="507" as="sourcePoint" />
+            <mxPoint x="267" y="507" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_4" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="3.1.2. Display error message">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="257" y="545" as="sourcePoint" />
+            <mxPoint x="100" y="545" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_5" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="3.2.1. Return 403 response">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480" y="646" as="sourcePoint" />
+            <mxPoint x="267" y="646" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_6" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="3.2.2. Display error message">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="257" y="684" as="sourcePoint" />
+            <mxPoint x="100" y="684" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_7" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="4. getRecommendedJobs(userId, roleName, query)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="490" y="748" as="sourcePoint" />
+            <mxPoint x="710" y="748" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_8" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="5. findLatestCachedForSource(userId, 'JOB', 24h)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="720" y="792" as="sourcePoint" />
+            <mxPoint x="932" y="792" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_9" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="6. recommendation.findMany({ requesterId, withinTtl })">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="942" y="836" as="sourcePoint" />
+            <mxPoint x="1142" y="836" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_10" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="7. Execute SELECT query">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1152" y="880" as="sourcePoint" />
+            <mxPoint x="1935" y="880" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_11" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="8. Return cached rows">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1935" y="924" as="sourcePoint" />
+            <mxPoint x="1152" y="924" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_12" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="9. Return cached rows">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1142" y="968" as="sourcePoint" />
+            <mxPoint x="942" y="968" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_13" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="10. Return cached recommendations">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="932" y="1012" as="sourcePoint" />
+            <mxPoint x="720" y="1012" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_14" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;align=left;labelPosition=right;verticalLabelPosition=middle;verticalAlign=middle;" value="11. Check 24h cache validity &amp;amp; fresh flag">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="720" y="1056" as="sourcePoint" />
+            <mxPoint x="720" y="1078" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="756" y="1056" />
+              <mxPoint x="756" y="1078" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_15" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="11.1.1. Return cached Top-5 jobs">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="710" y="1176" as="sourcePoint" />
+            <mxPoint x="490" y="1176" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_16" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="11.1.2. Return 200 response">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480" y="1220" as="sourcePoint" />
+            <mxPoint x="267" y="1220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_17" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="11.1.3. Display Best Matches job cards">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="257" y="1264" as="sourcePoint" />
+            <mxPoint x="100" y="1264" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_18" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="11.2.1. POST /internal/recommend (cv2jd, topK=5)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="720" y="1356" as="sourcePoint" />
+            <mxPoint x="1350" y="1356" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_19" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;align=left;labelPosition=right;verticalLabelPosition=middle;verticalAlign=middle;" value="11.2.2. Check best_matches feature flag">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1360" y="1400" as="sourcePoint" />
+            <mxPoint x="1360" y="1422" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1396" y="1400" />
+              <mxPoint x="1396" y="1422" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_20" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="11.2.2.1.1. Return AI_FEATURE_DISABLED / 503">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1350" y="1520" as="sourcePoint" />
+            <mxPoint x="720" y="1520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_21" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="11.2.2.1.2. Return cached fallback &amp;amp; notice">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="710" y="1564" as="sourcePoint" />
+            <mxPoint x="490" y="1564" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_22" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="11.2.2.1.3. Return 200 response">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480" y="1608" as="sourcePoint" />
+            <mxPoint x="267" y="1608" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_23" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="11.2.2.1.4. Display fallback cards &amp;amp; notice">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="257" y="1652" as="sourcePoint" />
+            <mxPoint x="100" y="1652" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_24" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="11.2.2.2.1. retrieve_candidates(cv_vec, top_n=100)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1360" y="1744" as="sourcePoint" />
+            <mxPoint x="1560" y="1744" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_25" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="11.2.2.2.2. Execute HNSW vector SELECT query">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1570" y="1788" as="sourcePoint" />
+            <mxPoint x="1935" y="1788" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_26" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="11.2.2.2.3. Return Top-100 OPEN job candidates">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1935" y="1832" as="sourcePoint" />
+            <mxPoint x="1570" y="1832" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_27" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="11.2.2.2.4. Return candidate pool">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1560" y="1876" as="sourcePoint" />
+            <mxPoint x="1360" y="1876" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_28" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="11.2.2.2.5. rank(profile, candidates, min_score=0.25, top_k=5)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1360" y="1920" as="sourcePoint" />
+            <mxPoint x="1762" y="1920" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_29" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="11.2.2.2.6. Return Top-5 ranked jobs &amp;amp; scores">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1762" y="1964" as="sourcePoint" />
+            <mxPoint x="1360" y="1964" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_30" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="11.2.2.2.7. Return Top-5 recommendations">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1350" y="2008" as="sourcePoint" />
+            <mxPoint x="720" y="2008" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_31" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="11.2.2.2.8. saveRecommendations(rows)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="720" y="2052" as="sourcePoint" />
+            <mxPoint x="932" y="2052" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_32" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="11.2.2.2.9. recommendation.createMany({ data })">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="942" y="2096" as="sourcePoint" />
+            <mxPoint x="1142" y="2096" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_33" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="11.2.2.2.10. Execute INSERT query">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1152" y="2140" as="sourcePoint" />
+            <mxPoint x="1935" y="2140" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_34" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="11.2.2.2.11. Return inserted count">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1935" y="2184" as="sourcePoint" />
+            <mxPoint x="1152" y="2184" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_35" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="11.2.2.2.12. Return saved rows">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1142" y="2228" as="sourcePoint" />
+            <mxPoint x="942" y="2228" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_36" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="11.2.2.2.13. Return saved recommendations">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="932" y="2272" as="sourcePoint" />
+            <mxPoint x="720" y="2272" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_37" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="11.2.2.2.14. Return Top-5 recommendations">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="710" y="2316" as="sourcePoint" />
+            <mxPoint x="490" y="2316" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_38" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="11.2.2.2.15. Return 200 response">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480" y="2360" as="sourcePoint" />
+            <mxPoint x="267" y="2360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_39" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=#ffffff;strokeColor=#000000;fontSize=11.5;" value="11.2.2.2.16. Display Best Matches job cards">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="257" y="2404" as="sourcePoint" />
+            <mxPoint x="100" y="2404" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

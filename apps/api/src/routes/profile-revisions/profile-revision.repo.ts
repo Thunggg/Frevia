@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Optional } from '@nestjs/common';
 import {
   AvailabilityStatus,
   NotificationType,
@@ -7,6 +7,7 @@ import {
   RevisionStatus,
 } from '@prisma/client';
 import { PrismaService } from '../../shared/services/prisma.service';
+import { NotificationRealtimeService } from '../../shared/services/notification-realtime.service';
 import { RoleName } from '@shared/types';
 import {
   calculateClientProfileStrength,
@@ -75,7 +76,10 @@ type ExpertProposal = {
 
 @Injectable()
 export class ProfileRevisionRepository {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    @Optional() private readonly realtime?: NotificationRealtimeService,
+  ) {}
 
   findProfileForSnapshot(userId: number, profileId: number) {
     return this.prisma.profile.findFirst({
@@ -459,7 +463,7 @@ export class ProfileRevisionRepository {
       }
 
       const approved = status === RevisionStatus.APPROVED;
-      await transaction.notification.create({
+      const notification = await transaction.notification.create({
         data: {
           userId: revision.userId,
           type: NotificationType.SYSTEM_ANNOUNCEMENT,
@@ -483,10 +487,28 @@ export class ProfileRevisionRepository {
         },
       });
 
-      return transaction.profileRevision.findUnique({
+      const updatedRevision = await transaction.profileRevision.findUnique({
         where: { id },
         select: revisionSelect,
       });
+
+      return { updatedRevision, notification };
+    }).then((result) => {
+      if (!result) return null;
+      const { updatedRevision, notification } = result;
+      if (notification) {
+        this.realtime?.emit(notification.userId, {
+          id: notification.id,
+          userId: notification.userId,
+          type: notification.type,
+          title: notification.title,
+          message: notification.message,
+          data: notification.data,
+          isRead: notification.isRead,
+          createdAt: notification.createdAt,
+        });
+      }
+      return updatedRevision;
     });
   }
 }

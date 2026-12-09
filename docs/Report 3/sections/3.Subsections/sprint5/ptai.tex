@@ -194,3 +194,106 @@ Category Detail & Object with \texttt{id}, \texttt{name}, \texttt{slug}, \texttt
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
     \item Category details and matching open job listings are displayed cleanly.
 \end{itemize}
+
+% =================================================================
+% Sprint 5 - AI CV Parsing & Profile Application (ptai)
+% =================================================================
+\Needspace{12\baselineskip}
+\begin{yellowhl}
+\subsection{AI CV Parsing and Profile Application}
+
+% -----------------------------------------------------------------
+% UC-07.07: Parse & Apply CV to Profile
+% -----------------------------------------------------------------
+\Needspace{12\baselineskip}
+\subsubsection{Parse and Apply CV to Profile}
+
+\fnhead{Function Trigger}
+Triggered automatically after a freelancer uploads or replaces a CV document (when permitted) or manually when the freelancer clicks ``Analyze CV with AI'' / ``Re-analyze with AI'' in Freelancer Professional Settings.\newline
+\textbf{Navigation path:} Freelancer Workspace $\rightarrow$ Profile Settings $\rightarrow$ Professional Settings $\rightarrow$ CV Section $\rightarrow$ ``Analyze CV with AI''.
+
+\fnhead{Function Description}
+
+\sublabel{Actors / Roles}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item \textbf{Primary Actor:} Freelancer (profile owner).
+    \item \textbf{Supporting Systems:} Frevia Web Application, Frevia Backend API, AI CV Extraction Service (PyMuPDF/\texttt{pypdf} document text extractor with RapidOCR fallback and configurable Ollama or Google Gemini LLM provider), Asynchronous Processing Queue (\texttt{ai.processing\_jobs}), In-App Notification Service, Background Indexing Queue, and Relational Database.
+\end{itemize}
+
+\sublabel{Purpose}
+\noindent Extracts structured professional data—including skills with suggested proficiency levels, work experience, education, portfolio projects, and candidate summary—from a freelancer's uploaded CV into a reviewable draft, allowing selective editing and explicit confirmation before updating the live profile and queuing vector re-indexing.
+
+\sublabel{Interface}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item ``Analyze CV with AI'' / ``Re-analyze with AI'' trigger inside the CV management section of Freelancer Professional Settings.
+    \item Interactive review modal displaying document metadata (page and character counts), OCR or truncation notices, editable checkboxes for extracted skills (with proficiency rating 1--10 and low-confidence badges), work experience, education, and projects, alongside ``Discard results'' and ``Apply to Profile'' buttons.
+\end{itemize}
+
+\sublabel{Data Processing Overview}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item \textbf{Background Extraction, Validation, and Draft Staging:} The backend verifies profile ownership, uploaded CV availability, and active CV parsing feature status, then enqueues (or deduplicates and resumes) a background parsing job in \texttt{ai.processing\_jobs} so extraction continues reliably even if the freelancer navigates away or closes the browser tab. The AI service validates file integrity and readability (rejecting encrypted, empty, or non-CV documents lacking valid skills, experience, and education via \texttt{CV\_NOT\_VALID}, and applying RapidOCR when needed), extracts structured sections via the configured LLM provider (local Ollama or Google Gemini API), persists a pending review draft without altering the live profile, and dispatches a cross-page in-app notification upon completion or failure. Returning users automatically recover active jobs or completed pending drafts.
+    \item \textbf{Review and Transactional Application:} When the freelancer confirms selected items, the backend normalizes skill names against the platform skill catalog, updates only the chosen professional profile sections inside an atomic transaction (strictly excluding verified identity fields such as legal name, date of birth, or citizen ID number), recalculates profile completion percentage, and enqueues an automatic vector index update.
+    \item \textbf{Draft Dismissal:} If the freelancer chooses to discard the draft, the pending analysis is marked as discarded while leaving the live profile completely untouched.
+\end{itemize}
+
+\fnhead{Function Details}
+
+\sublabel{Input Data}
+\end{yellowhl}
+\begin{specdatatable}{Data Name}{Description}
+\rowcolor{revBg}\texttt{id}, \texttt{mode}, \texttt{jobId} & Freelancer profile ID (\texttt{id}), optional execution mode (\texttt{mode=async} for background queue), and optional \texttt{jobId} for recovering a completed draft.\\ \hline
+\rowcolor{revBg}\texttt{analysisId} & Positive integer identifying the staged \texttt{CvAnalysis} draft when confirming or discarding results.\\ \hline
+\rowcolor{revBg}\texttt{skills}, \texttt{experience}, \texttt{education}, \texttt{projects} & User-reviewed arrays of selected skills (\texttt{skillName}, \texttt{proficiencyLevel} 1--10), work experience, education, and portfolio projects.\\ \hline
+\end{specdatatable}
+
+\begin{yellowhl}
+\sublabel{Validation Rules}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item The caller must own the target profile and hold permission to analyze, confirm, or discard CV drafts.
+    \item At least one extracted item must be selected before applying changes; skill proficiency levels must be integers between 1 and 10.
+    \item Password-protected files, unreadable image-only documents without extractable text, or non-CV documents lacking valid CV structure (\texttt{CV\_NOT\_VALID}) are rejected with clear localized guidance.
+\end{itemize}
+
+\sublabel{Business Rules}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]\brrulelist
+    \item BR-CVA-01: Human-in-the-Loop Draft Staging: AI CV parsing never overwrites live freelancer profile sections automatically; all extracted items are staged as a reviewable draft for explicit user inspection, editing, and selective confirmation.
+    \item BR-CVA-02: KYC Identity Isolation: Applying a CV analysis draft updates only professional profile sections (skills, experience, education, and projects) and strictly prohibits modifying verified identity (KYC) fields.
+    \item BR-CVA-03: Confidence Pre-Selection and Post-Confirm Vector Sync: Extracted items with low extraction confidence are clearly flagged and unchecked by default; confirming a draft automatically queues background vector re-indexing so job recommendations stay up to date.
+\end{itemize}
+
+\sublabel{Normal Flow}
+\begin{enumerate}[leftmargin=1.8em,topsep=3pt,itemsep=2pt,parsep=0pt]
+    \item The freelancer uploads a PDF CV or clicks ``Analyze CV with AI'' in Professional Settings.
+    \item The backend reads the stored CV file, enqueues (or resumes) a background parsing job in the AI extraction service, and streams live stage progress via the unified progress tracker while persisting the extracted results as a pending review draft and sending a completion notification if the user has navigated away.
+    \item The interface opens the review dialog (automatically or from the completion notification / pending draft banner) with high-confidence items pre-selected and displays any OCR or truncation notices.
+    \item The freelancer reviews, edits, selects, or deselects skills, experience, education, and projects, then clicks ``Apply to Profile''.
+    \item The backend atomically persists the selected sections, recalculates profile completion percentage, queues a background embedding update, and returns the updated profile status.
+\end{enumerate}
+
+\sublabel{Abnormal Flow / Exception Handling}
+\end{yellowhl}
+\begin{flowtable}{Abnormal Case}{Handling \& System Response}
+\rowcolor{revBg}No CV uploaded on the profile & The system informs the user that a CV must be uploaded before analysis.\\ \hline
+\rowcolor{revBg}Password-protected PDF file & The system rejects the file and displays localized guidance asking the user to upload an unlocked PDF.\\ \hline
+\rowcolor{revBg}Empty or unreadable text layer & The system rejects the file and advises uploading a document with selectable text.\\ \hline
+\rowcolor{revBg}Uploaded file is not a valid CV (\texttt{CV\_NOT\_VALID}) & The system rejects the document because it lacks recognizable CV structure (skills, experience, and education) and prompts the freelancer to upload a valid resume.\\ \hline
+\rowcolor{revBg}Freelancer navigates away or reloads during analysis & Background parsing continues in \texttt{ai.processing\_jobs}; returning to Professional Settings recovers the active job progress bar or finished \texttt{PENDING} draft, and a cross-page notification links directly to the review dialog.\\ \hline
+\rowcolor{revBg}AI service offline or CV Parsing Kill Switch disabled & The system logs internal diagnostics without exposing technical details and displays a friendly retry or maintenance message.\\ \hline
+\rowcolor{revBg}Freelancer discards the analysis draft & The draft is marked as discarded and the live profile remains completely unchanged.\\ \hline
+\end{flowtable}
+
+\begin{yellowhl}
+\sublabel{Output Data}
+\end{yellowhl}
+\begin{specdatatable}{Data Name}{Description}
+\rowcolor{revBg}\texttt{jobId}, \texttt{status}, \texttt{deduplicated}, \texttt{resumed} & Background parse task handle returned when invoked with \texttt{mode=async}.\\ \hline
+\rowcolor{revBg}\texttt{analysis} & Staged draft object containing \texttt{id}, \texttt{status}, \texttt{isStale}, \texttt{payload} (\texttt{skills}, \texttt{experience}, \texttt{education}, \texttt{projects}, \texttt{summary}), and \texttt{meta} (\texttt{source}, \texttt{pages}, \texttt{chars}, \texttt{truncated}, \texttt{ocrUsed}, \texttt{warnings}).\\ \hline
+\rowcolor{revBg}\texttt{status}, \texttt{counts}, \texttt{profile\allowbreak{}Completion\allowbreak{}Percent} & Confirmation or discard outcome, applied section counts, and recalculated profile completion percentage.\\ \hline
+\end{specdatatable}
+
+\begin{yellowhl}
+\sublabel{Post-Conditions}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item Confirmed CV data is saved to the freelancer's professional profile (with verified KYC fields untouched), profile completion is recalculated, and background vector re-indexing is queued.
+\end{itemize}
+\end{yellowhl}

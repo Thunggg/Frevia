@@ -17,9 +17,9 @@
 \contentsline {subsection}{\numberline {4.1}Team \& Structure}{28}{subsection.4.1}%
 \contentsline {subsection}{\numberline {4.2}Role \& Responsibilities}{29}{subsection.4.2}%
 \contentsline {subsection}{\numberline {4.3}Responsibility Assignment Matrix}{30}{subsection.4.3}%
-\contentsline {section}{\numberline {5.}Project Communications}{34}{section.5}%
-\contentsline {section}{\numberline {6.}Configuration Management}{36}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Document Management}{36}{subsection.6.1}%
-\contentsline {subsection}{\numberline {6.2}Source Code Management}{37}{subsection.6.2}%
-\contentsline {subsection}{\numberline {6.3}Tools \& Infrastructures}{38}{subsection.6.3}%
-\contentsline {section}{\numberline {7.}References}{40}{section.7}%
+\contentsline {section}{\numberline {5.}Project Communications}{35}{section.5}%
+\contentsline {section}{\numberline {6.}Configuration Management}{37}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Document Management}{37}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Source Code Management}{38}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Tools \& Infrastructures}{39}{subsection.6.3}%
+\contentsline {section}{\numberline {7.}References}{41}{section.7}%

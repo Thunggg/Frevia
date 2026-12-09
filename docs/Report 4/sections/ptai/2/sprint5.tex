@@ -1,0 +1,27 @@
+% =================================================================
+% FILE: sections/ptai/2/sprint5.tex -- Sprint 5
+% AI CV Parsing and Profile Application (UC-07.07)
+% Note: UC-50.01--UC-50.02 are documented in sections/ptai/2/sprint2.tex.
+% =================================================================
+
+% ================= AI CV Parsing and Profile Application =================
+
+\begin{yellowhl}
+\subsection{AI CV Parsing and Profile Application}
+\label{sec:ptai-cv-parsing}
+
+AI CV Parsing and Profile Application allows freelancers who have uploaded a PDF CV (\texttt{UC-07.03}) to extract structured profile fields---skills with suggested proficiency levels, work experience, education, portfolio projects, and summary---using the \texttt{cv-matching} microservice (PyMuPDF/\texttt{pypdf} text extraction with RapidOCR fallback, CV-structure validation rejecting non-CV documents via \texttt{CV\_NOT\_VALID}, and configurable LLM structured JSON inference via local Ollama \texttt{qwen3:4b} or Google Gemini API). Parsing runs asynchronously in the PostgreSQL \texttt{ai.processing\_jobs} queue (\texttt{POST /api/profiles/:id/cv/analyze?mode=async}) with active-job lookup and recovery (\texttt{GET /api/profiles/:id/cv/analyze/active}) and cross-page in-app notifications (\texttt{CV\_ANALYSIS\_READY} / \texttt{CV\_ANALYSIS\_FAILED}), staging extracted results as a \texttt{PENDING} \texttt{CvAnalysis} draft for human review before committing selected professional sections atomically into \texttt{FreelancerProfile} (strictly excluding KYC identity fields) and enqueuing \texttt{pgvector} re-indexing (\texttt{UC-51.02}).
+
+\subsubsection{UC-07.07 -- Parse and Apply CV to Profile}
+\end{yellowhl}
+
+\paragraph*{a. Class diagram}
+\kfig{0.94\textwidth}{images/sprint5/ptai/class-diagrams/UC-07.07_CV_Parsing_Class_Diagram}{Class diagram of UC-07.07 Parse and Apply CV to Profile}{fig:ptai-cls-uc-07-07}
+
+\paragraph*{b. Sequence diagram}
+\kfig{0.84\textwidth}{images/sprint5/ptai/UC-07.07_-_Parse_and_Apply_CV_to_Profile}{Sequence diagram of UC-07.07 Parse and Apply CV to Profile}{fig:ptai-seq-uc-07-07}
+
+\begin{yellowhl}
+\paragraph*{c. Design Rationale: Asynchronous Queue, Timeouts, Recovery, and CV Validation}
+To prevent browser navigation or gateway timeouts from interrupting multi-stage PDF extraction, OCR, and structured language-model parsing, CV analysis is dispatched asynchronously to the PostgreSQL job queue with a 300-second API timeout and a 180-second language-model inference timeout. Active-job deduplication ensures repeated requests for the same uploaded CV reattach to the running job rather than duplicating compute, while a detached backend watcher persists the completed analysis as a pending draft and issues a cross-page notification upon completion or failure. Permanent input errors---such as encrypted PDFs, unreadable text, or non-CV documents lacking recognizable skills, experience, or education---fail immediately with clear user guidance, whereas transient network or model failures automatically retry up to 3 times with exponential backoff and recover stalled jobs after worker restarts (150-second stale threshold). Returning freelancers automatically resume active tasks or load completed drafts, and confirming a draft commits only selected professional profile sections in an atomic database transaction while strictly preserving KYC identity fields and triggering background vector re-indexing.
+\end{yellowhl}

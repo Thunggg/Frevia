@@ -31,7 +31,7 @@ Testing activities were structured across four coordinated verification levels t
 \begin{itemize}[leftmargin=1.0cm, itemsep=3pt]
     \item \textbf{Unit Testing:} Isolated validation of NestJS service business rules, repository queries (mocked \texttt{PrismaService}), RBAC guards, and Zod validators across normal (\texttt{N}), abnormal (\texttt{A}), and boundary (\texttt{B}) branches.
     \item \textbf{Integration Testing:} Multi-layer Controller--Service--Repository--PostgreSQL flows, transactional rollbacks (\texttt{prisma.\$transaction}), Stripe Test Mode webhooks, Socket.IO real-time messaging, and AI HTTP adapter contracts.
-    \item \textbf{System Testing:} Black-box end-to-end validation across \revtext{all 44 system test modules (granular UI/API workflow suites in \texttt{Report5\_Test Report.xlsx} covering the 21 Major Features and 33 backend API route modules)} exercising role permissions (\texttt{Guest}, \texttt{Client}, \texttt{Freelancer}, \texttt{Expert}, \texttt{Admin}), empty/error UI states, and bilingual formatting.
+    \item \textbf{System Testing:} Black-box end-to-end validation across \revtext{all \colorbox{revBg}{45 system test modules} (granular UI/API workflow suites in \texttt{Report5\_Test Report.xlsx} covering the \colorbox{revBg}{22 Major Features} and 33 backend API route modules)} exercising role permissions (\texttt{Guest}, \texttt{Client}, \texttt{Freelancer}, \texttt{Expert}, \texttt{Admin}), empty/error UI states, and bilingual formatting.
     \item \textbf{Acceptance \& Non-Functional Testing:} Sprint-end stakeholder walkthroughs verifying core business lifecycles alongside RBAC privilege-escalation checks (\texttt{401}/\texttt{403}), sub-500~ms list query checks, and \texttt{check-i18n} key parity.
 \end{itemize}
 
@@ -39,7 +39,7 @@ Testing activities were structured across four coordinated verification levels t
 
 \subsection{Test Case Statistics}
 
-All planned verification activities were tracked across the Frevia test suite artifacts (\texttt{Report5\_Unit Test.xls}, \texttt{Report5\_Test Report.xlsx}, and Jest execution logs). Across all four testing levels, \textbf{3,066 test cases} were defined and tracked, achieving \textbf{2,984 passed cases}, \textbf{0 failed cases}, and \textbf{82 pending cases} (all 82 pending cases correspond to \revtext{GPU-dependent internal AI/moderation assertions deferred from CI runs}), representing an overall pass rate of \textbf{97.33\%}. Table~\ref{tab:test_overall_stats} presents the aggregated test statistics by level, and Table~\ref{tab:test_unit_members} details the unit test distribution per team member.
+All planned verification activities were tracked across the Frevia test suite artifacts (\texttt{Report5\_Unit Test.xls}, \texttt{Report5\_Test Report.xlsx}, and Jest execution logs). Across all four testing levels, \textbf{3,131 test cases} were defined and tracked, achieving \textbf{3,049 passed cases}, \textbf{0 failed cases}, and \textbf{82 pending cases} (all 82 pending cases correspond to \revtext{GPU-dependent internal AI/moderation assertions deferred from CI runs}), representing an overall pass rate of \textbf{97.38\%}. Table~\ref{tab:test_overall_stats} presents the aggregated test statistics by level, and Table~\ref{tab:test_unit_members} details the unit test distribution per team member.
 
 \begin{table}[H]
 \centering
@@ -51,18 +51,18 @@ All planned verification activities were tracked across the Frevia test suite ar
 \hline
 \rowcolor{fptHeader}
 \textbf{Testing Level} & \textbf{Total Cases} & \textbf{Passed} & \textbf{Failed} & \textbf{Pending} & \textbf{Pass Rate} \\ \hline
-Unit Testing & 2,005 & 1,972 & 0 & 33 & 98.35\% \\ \hline
+Unit Testing & 2,033 & 2,000 & 0 & 33 & 98.38\% \\ \hline
 Integration Testing & 84 & 84 & 0 & 0 & 100.00\% \\ \hline
-System Testing & 935 & 886 & 0 & 49 & 94.76\% \\ \hline
+System Testing & 972 & 923 & 0 & 49 & 94.96\% \\ \hline
 Acceptance Testing (UAT) & 42 & 42 & 0 & 0 & 100.00\% \\ \hline
 \rowcolor{fptHeader}
-\textbf{Overall Total} & \textbf{3,066} & \textbf{2,984} & \textbf{0} & \textbf{82} & \textbf{97.33\%} \\ \hline
+\textbf{Overall Total} & \textbf{3,131} & \textbf{3,049} & \textbf{0} & \textbf{82} & \textbf{97.38\%} \\ \hline
 \end{tabular}
 \end{table}
 
 \begin{table}[H]
 \centering
-\caption{Unit Test Distribution Across Team Members (UF-01 to UF-246)}\label{tab:test_unit_members}
+\caption{Unit Test Distribution Across Team Members (UF-01 to UF-258)}\label{tab:test_unit_members}
 \renewcommand{\arraystretch}{1.32}
 \setlength{\tabcolsep}{5pt}
 \small
@@ -70,13 +70,13 @@ Acceptance Testing (UAT) & 42 & 42 & 0 & 0 & 100.00\% \\ \hline
 \hline
 \rowcolor{fptHeader}
 \textbf{Member (Code)} & \textbf{Tested Domain Scope} & \textbf{Passed} & \textbf{Pending} & \textbf{Total Cases} \\ \hline
-Nguyen Lu Nhat Huy (\texttt{HuyNLN}) & Profiles, skills, portfolio, eKYC upload, notifications, reviews, CV & 588 & 0 & 588 \\ \hline
+Tran Phat Tai (\texttt{TaiTP}) & Jobs, bookmarks, saved searches, alerts, proposals, AI matching/mgmt, AI CV parsing & 547 & 0 & 547 \\ \hline
+Nguyen Lu Nhat Huy (\texttt{HuyNLN}) & Profiles, skills, portfolio, eKYC upload, notifications, reviews, CV upload/delete & 492 & 0 & 492 \\ \hline
 Vo Nhut Tin (\texttt{TinVN}) & Contracts, shared files, milestones, submissions, disputes, Stripe escrow & 454 & 0 & 454 \\ \hline
-Tran Phat Tai (\texttt{TaiTP}) & Jobs, bookmarks, saved searches, job alerts, proposals & 423 & 0 & 423 \\ \hline
 Nguyen Tien Thuan (\texttt{ThuanNT}) & Auth, RBAC roles/permissions, sessions, users, banners, admin catalogs & 288 & 0 & 288 \\ \hline
 Pham Kha Vy (\texttt{VyPK}) & Forum, messaging, moderation, ID review, AI moderation/liveness & 219 & 33 & 252 \\ \hline
 \rowcolor{fptHeader}
-\textbf{Total Unit Cases} & \textbf{246 Service \& Schema Functions} & \textbf{1,972} & \textbf{33} & \textbf{2,005} \\ \hline
+\textbf{Total Unit Cases} & \textbf{258 Service \& Schema Functions} & \textbf{2,000} & \textbf{33} & \textbf{2,033} \\ \hline
 \end{tabular}
 \end{table}
 
@@ -111,7 +111,7 @@ Key verification outcomes confirm system readiness for release:
 
 \subsection{\revtext{AI Model Evaluation, Threshold Rationale \& System Resilience}}
 
-\revtext{To validate the three internal AI microservices (\texttt{id-verification}, \texttt{cv-matching}, and \texttt{ai-moderation}) with quantitative evidence, Table~\ref{tab:r7_ai_eval} consolidates the held-out benchmark evaluations detailed in Report~5 (Section~5.4).}
+\revtext{To validate all three internal AI microservices (\texttt{id-verification}, \texttt{cv-matching}, and \texttt{ai-moderation}) with quantitative evidence, Table~\ref{tab:r7_ai_eval} consolidates the held-out benchmark evaluations detailed in Report~5 (Section~4.4).}
 
 \begin{table}[H]
 \centering
@@ -126,13 +126,13 @@ Key verification outcomes confirm system readiness for release:
 \rowcolor{revBg}\textbf{eKYC Face Match} (ArcFace 512-d) & LFW View~1 (deep-funneled) & DevTrain 2,200 pairs; DevTest 1,000 pairs (500G/500I) & \textbf{FAR@0.30 = 0.00\%}, FRR = 3.40\%, TAR = 96.60\%, Acc = 98.30\%, EER = 2.00\%, AUC = 0.9918 (genuine med.\ 0.606 vs.\ max impostor 0.2362). \\ \hline
 \rowcolor{revBg}\textbf{eKYC Anti-Spoof} (\texttt{MiniFASNetV2}) & CASIA-FASD crops (print, cut-photo, screen replay) & ISO/IEC 30107-3; 30 subjects, 360 videos (90 real / 270 attack) & Video (TTA off): \textbf{APCER = 0.00\%}, \textbf{BPCER = 7.78\%}, ACER = 3.89\%, EER = 2.22\%, AUC = 0.9981 (8.48\,ms); blur gate \texttt{AI\_FAS\_BLUR\_GATE=25}. \\ \hline
 \rowcolor{revBg}\textbf{eKYC Tamper \& CCCD OCR/QR} & FantasyID (1,385 test) + VN CCCD fixtures & 7 CCCD fields + QR cross-check; advisory tamper mode & FantasyID Val F1 = 0.8113 (@0.57), Test AP = 0.7429, face-attack recall = 79.33\% (\texttt{AI\_TAMPER\_ADVISORY=true}); 44/44 \texttt{pytest} passed; 2.89\,s median eKYC latency. \\ \hline
-\rowcolor{revBg}\textbf{CV--Job Matching} (\texttt{BAAI/bge-m3}) & \texttt{resume-job-description-fit} & 71 queries, 477 unique CVs; sensitivity sweep (50 q / 1,627 pairs) & BGE-M3 Section-Aware: \textbf{NDCG@5 = 0.5934}, \textbf{NDCG@10 = 0.6086}, \textbf{P@5 = 0.4901}, \textbf{P@10 = 0.4465}, \textbf{MRR = 0.7126} (0.09\,ms); Calibrated Hybrid: \textbf{NDCG@10 = 0.6162}, MAP = 0.6366 (3.31\,ms). \\ \hline
+\rowcolor{revBg}\textbf{CV--Job Matching \& Parser} (\texttt{BAAI/bge-m3}) & \texttt{cnamuangtoun/\allowbreak{}resume-job-description-fit} (+ 50-doc subset) & 61 pos.\ Q / 477 CVs (71 total Q); Parser (25 CV + 25 JD) & BGE-M3 Section-Aware (4-section): \textbf{NDCG@10 = 0.7005}, \textbf{P@5 = 0.5541}, \textbf{MRR = 0.7980}, \textbf{MAP = 0.7381} (0.10\,ms, vs.\ Flat 0.6949 \& BM25 0.6805); Parser: \textbf{F1 = 88.55\%} (CV F1 95.92\%). \\ \hline
 \rowcolor{revBg}\textbf{AI Moderation} (\texttt{mDeBERTa-v3} + Rules) & ViNLI, Wortschatz, UIT-ViHSD (6,680), Davidson EN (2,478) & Full multilingual E2E (9,158) + Bilingual Mixed (1,000) & VI Hybrid Acc = 87.74\% (M-F1 66.02\%); EN Acc = 90.84\% (M-F1 76.76\%); Full E2E Acc = \textbf{87.10\%}, \textbf{M-F1 = 77.81\%} (9.21\,ms median). \\ \hline
 \end{tabular}
 \end{table}
 
 \begin{itemize}[leftmargin=1.0cm, itemsep=3pt]
     \item \textbf{\revtext{ArcFace Threshold Rationale ($\tau_{\mathrm{cos}} = 0.30$ Floor vs.\ $\ge 0.55$ Auto-Approval):}} \revtext{On LFW View~1, the maximum impostor cosine similarity is $0.2362$ and the genuine median is $0.606$. Setting $\tau_{\mathrm{cos}} = 0.30$ therefore achieves $0.00\%$ FAR (0/500 impostors) while accommodating multi-year aging and lamination glare on printed Vietnamese CCCDs. Importantly, \textbf{0.30 is never used for automatic approval}: submissions scoring $\ge 0.55$ ($> 2.3\times$ max impostor, after passing liveness, anti-occlusion, age $\ge 18$, QR/OCR, and duplicate-ID checks) are \texttt{APPROVED} automatically with Gmail confirmation; scores in $0.30$--$0.54$ are routed to \texttt{PENDING} for manual Administrator verification using cropped Side-by-Side Face Comparison; scores $< 0.30$ are automatically rejected.}
-    \item \textbf{\revtext{CV--Job Matching \texttt{finalScore} Formula \& Weight Basis (Transparent Score Breakdown):}} \revtext{Rather than claiming post-hoc ``explainable AI'' attribution, Frevia displays a \textbf{transparent multi-factor score breakdown} computed as $S_{\mathrm{final}} = 0.40\,S_{\mathrm{semantic}} + 0.30\,S_{\mathrm{skills}} + 0.15\,S_{\mathrm{experience}} + 0.10\,S_{\mathrm{budget}} + 0.05\,S_{\mathrm{preferences}}$ (all $S_i \in [0,1]$, with section-aware \texttt{BAAI/bge-m3} sub-weights $0.40$ Skills, $0.35$ Experience, $0.15$ Education, $0.10$ Summary). The weights reflect recruitment domain priors (70\% core semantic/skill competency fit) and were verified via sensitivity sweeps on 50 training queries / 1,627 pairs (default section weights \texttt{NDCG@10 = 0.6601} vs.\ equal \texttt{0.6613}; dense--lexical fusion peaking at $\alpha \in [0.5, 0.6]$ with \texttt{NDCG@10 = 0.6951--0.6994}; taxonomy $\beta = 0.6$ reaching \texttt{0.7078}).}
-    \item \textbf{\revtext{Caching Strategy (No Redis in Single-Node v1) \& Background AI Processing Resilience:}} \revtext{The v1 single-host release intentionally omits Redis (scoped to multi-replica horizontal scaling under LI-13) and uses TanStack Query mutation-invalidated client caching paired with ChromaDB vector persistence and SQLite version deduplication (\texttt{skip\_reembed=True}). Asynchronous CV/Job indexing runs via a durable SQLite \texttt{DocumentProcessingJob} queue (\texttt{PENDING} $\rightarrow$ \texttt{PROCESSING} $\rightarrow$ \texttt{READY/FAILED/CANCELLED}) across five stages (\texttt{RECEIVED}, \texttt{EXTRACTING}, \texttt{PARSING}, \texttt{EMBEDDING}, \texttt{FINALIZING}) on a sequential daemon worker (\texttt{concurrency=1}, $1.0$\,s poll). Permanent errors fail fast; transient errors (Ollama timeout, Chroma lock) retry with exponential backoff ($1.0 \times 2^{\text{attempt}-1}$\,s, up to 3 attempts); service restarts automatically reclaim stale jobs exceeding $300$\,s (\texttt{STALE\_TIMEOUT}), and failed jobs retain uploaded files on disk to allow manual retry.}
+    \item \textbf{\revtext{CV--Job Matching \texttt{finalScore} Formula \& Evidence-Grounded Layer:}} \revtext{Frevia exposes a deterministic \textbf{transparent multi-factor score breakdown} computed as $\text{finalScore} = 0.40\,S_{\mathrm{semantic}} + 0.35\,S_{\mathrm{skills}} + 0.15\,S_{\mathrm{experience}} + 0.05\,S_{\mathrm{budget}} + 0.05\,S_{\mathrm{preferences}}$ (automatic renormalization when optional fields are omitted, $0.25$ relevance floor), paired with a source-verified LLM explanation layer (\texttt{UC-44.05}, Google Gemini API primary or optional local Ollama) whose claims must quote verbatim job/CV evidence. Semantic context (4-section \texttt{BAAI/bge-m3} weighted $0.40/0.30/0.25/0.05$) and direct alias-normalized skill matching account for $75\%$ of the score, verified on \texttt{cnamuangtoun/resume-job-description-fit} via train sensitivity sweeps (50 queries / 1,305 pairs: deployed \texttt{NDCG@10 = 0.7139} vs.\ equal $0.7115$, variance $< 0.005$) and held-out testing (61 positive queries / 477 CVs: \texttt{NDCG@10 = 0.7005}, \texttt{MAP = 0.7381}).}
+    \item \textbf{\revtext{Caching Strategy (No Redis in Single-Node v1) \& Background AI Processing Resilience:}} \revtext{The v1 single-host release intentionally omits Redis (scoped to multi-replica horizontal scaling under LI-13) and pairs TanStack Query mutation-invalidated client caching with a 24-hour PostgreSQL \texttt{Recommendation} cache, PostgreSQL \texttt{pgvector} HNSW vector persistence, and content-hash deduplication (\texttt{skip\_reembed=True}). Entity updates sync via \texttt{EmbeddingOutboxEvent} (batch 25, max 5 attempts), while async CV parsing (\texttt{UC-07.07}) and refresh jobs (\texttt{UC-44.02}/\texttt{44.04}) execute in PostgreSQL \texttt{ai.processing\_jobs} across five stages (\texttt{RECEIVED} $\rightarrow$ \texttt{FINALIZING}) on a sequential worker (\texttt{concurrency=1}, $1.0$\,s poll) with permanent fast-fail, 3-attempt exponential backoff, \colorbox{revBg}{$150$\,s} stale-job reclaim on restart, and SSE/polling progress tracking.}
 \end{itemize}

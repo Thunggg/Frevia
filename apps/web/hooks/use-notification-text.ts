@@ -17,6 +17,7 @@ export const TRANSLATABLE_NOTIFICATION_TYPES = [
   "POST_COMMENT",
   "POST_LIKE",
   "NEW_FOLLOWER",
+  "PROPOSAL_NEW",
   "PROPOSAL_ACCEPTED",
   "REVIEW_RECEIVED",
   "REVIEW_RESPONSE_RECEIVED",
@@ -31,10 +32,14 @@ export const TRANSLATABLE_NOTIFICATION_KINDS = [
   "PROFILE_SUPERSEDED",
   "PROFILE_APPROVED",
   "PROFILE_REJECTED",
+  "PROPOSAL_REJECTED",
+  "PROPOSAL_WITHDRAWN",
   "FORUM_POST_APPROVED",
   "FORUM_POST_REJECTED",
   "IDENTITY_APPROVED",
   "IDENTITY_REJECTED",
+  "CV_ANALYSIS_READY",
+  "CV_ANALYSIS_FAILED",
 ] as const;
 
 type NotificationSource = Pick<
@@ -50,6 +55,7 @@ const NAME_PARAM_KEYS = [
   "senderName",
   "commenterName",
   "likerName",
+  "freelancerName",
 ] as const;
 
 /**
@@ -134,6 +140,7 @@ export function useNotificationText() {
         jobTitle: readText(payload, "jobTitle"),
         contractId: readText(payload, "contractId"),
         notes: readText(payload, "reviewNotes"),
+        fileName: readText(payload, "fileName"),
         preview: notification.message ?? "",
       };
 

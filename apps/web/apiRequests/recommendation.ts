@@ -27,6 +27,9 @@ export type MatchingJobProgress = {
   document_type: "cv" | "jd";
   document_id: string;
   version: number;
+  created_at?: number;
+  updated_at?: number;
+  finished_at?: number | null;
   duration_ms: number | null;
 };
 
@@ -37,35 +40,6 @@ export type AiFeatureFlagItem = {
   reason: string | null;
   updated_by: number | null;
   updated_at: string | null;
-};
-
-export type AiQueueOverview = {
-  worker_alive: boolean;
-  worker_paused: boolean;
-  active_bulk_reindex?: number;
-  embeddings: { cv: number; jd: number; total: number };
-  stats: {
-    counts: Record<string, number>;
-    queue_depth: { PENDING: number; PROCESSING: number };
-    failed_total: number;
-    completion_pct?: number;
-    jobs_per_min?: number;
-    eta_seconds?: number | null;
-  };
-  jobs: Array<{
-    id: string;
-    job_type?: string;
-    document_type: string;
-    document_id: string;
-    version: number;
-    status: string;
-    step: string;
-    progress: number;
-    attempt_count: number;
-    last_error: string | null;
-    duration_ms: number | null;
-    updated_at: number;
-  }>;
 };
 
 export type ExplanationWithMeta = RecommendationExplanationType & {
@@ -128,22 +102,7 @@ export const recommendationApiRequest = {
       {},
     ),
 
-  // Admin AI Management (UC-51.01, UC-51.02)
-  adminBulkReindex: () =>
-    http.post<{ enqueued: number; deduplicated: number; total: number }>(
-      "/admin/ai/reindex",
-      {},
-    ),
-
-  adminGetQueue: (status?: string, limit = 50) =>
-    http.get<AiQueueOverview>(
-      `/admin/ai/queue?limit=${limit}${status ? `&status=${encodeURIComponent(status)}` : ""}`,
-    ),
-
-  adminControlQueue: (
-    action: "pause" | "resume" | "retry-failed" | "cancel-pending",
-  ) => http.post<Record<string, unknown>>(`/admin/ai/queue/${action}`, {}),
-
+  // Admin AI Management (UC-51.01)
   adminGetFeatureFlags: () =>
     http.get<{ flags: AiFeatureFlagItem[] }>("/admin/ai/feature-flags"),
 
@@ -155,12 +114,6 @@ export const recommendationApiRequest = {
     http.patch<{ flag: AiFeatureFlagItem }>(
       `/admin/ai/feature-flags/${encodeURIComponent(featureKey)}`,
       { isEnabled, ...(reason !== undefined ? { reason } : {}) },
-    ),
-
-  adminClearCache: (scope: "all" | "explanations" | "recommendations" = "all") =>
-    http.post<{ cleared: { explanations: number; recommendations: number } }>(
-      "/admin/ai/cache/clear",
-      { scope },
     ),
 };
 

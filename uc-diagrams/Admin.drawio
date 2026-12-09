@@ -241,7 +241,7 @@
     </mxGraphModel>
   </diagram>
   <diagram name="Admin 3/4" id="Admin_3">
-    <mxGraphModel dx="1489" dy="963" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1250" pageHeight="1150" math="0" shadow="0">
+    <mxGraphModel dx="1042" dy="674" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1250" pageHeight="1150" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -357,7 +357,7 @@
           <mxGeometry height="60" width="150" x="50" y="992" as="geometry" />
         </mxCell>
         <mxCell id="uc_sub_adm_21_1" parent="swimlane_frevia" style="ellipse;whiteSpace=wrap;html=1;fontSize=10;fontFamily=Tahoma;fillColor=#ffffff;strokeColor=#000000;" value="View Client Profile&#xa;UC-21.01" vertex="1">
-          <mxGeometry height="48" width="145" x="240" y="998" as="geometry" />
+          <mxGeometry height="48" width="145" x="226.5" y="960" as="geometry" />
         </mxCell>
         <mxCell id="inc_52" edge="1" parent="swimlane_frevia" source="uc_mod_50" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=open;dashed=1;html=1;strokeColor=#000000;fontSize=10;fontFamily=Tahoma;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;" target="uc_2" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;">
           <mxGeometry relative="1" x="-0.0116" as="geometry">
@@ -416,7 +416,7 @@
         <mxCell id="m_24" edge="1" parent="1" source="uc_mod_4" style="endArrow=none;html=1;rounded=0;fontFamily=Tahoma;fontSize=13;" target="uc_sub_23">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="m_31" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;fontFamily=Tahoma;fontSize=13;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc_mod_30">
+        <mxCell id="m_31" edge="1" parent="1" source="act_1" style="endArrow=none;html=1;rounded=0;fontFamily=Tahoma;fontSize=13;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;" target="uc_mod_30">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="58" y="533" as="sourcePoint" />
           </mxGeometry>
@@ -450,12 +450,12 @@
     </mxGraphModel>
   </diagram>
   <diagram name="Admin 4/4" id="Admin_4">
-    <mxGraphModel dx="1895" dy="1225" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1250" pageHeight="1150" math="0" shadow="0">
+    <mxGraphModel dx="595" dy="385" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1250" pageHeight="1150" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="swimlane_frevia" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fontSize=15;fontFamily=Tahoma;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Frevia" vertex="1">
-          <mxGeometry height="960" width="890" x="130" y="50" as="geometry" />
+          <mxGeometry height="1100" width="890" x="130" y="50" as="geometry" />
         </mxCell>
         <mxCell id="uc_2" parent="swimlane_frevia" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fontFamily=Tahoma;fontStyle=1;fillColor=#ffffff;strokeColor=#000000;" value="Login&#xa;UC-02" vertex="1">
           <mxGeometry height="55" width="105" x="750" y="481.5" as="geometry" />
@@ -622,6 +622,15 @@
             <mxPoint x="388" y="713" as="targetPoint" />
           </mxGeometry>
         </mxCell>
+        <mxCell id="uc_mod_51" parent="swimlane_frevia" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Tahoma;fontStyle=1;fillColor=#ffffff;strokeColor=#000000;" value="AI Matching Management&#xa;UC-51" vertex="1">
+          <mxGeometry height="60" width="150" x="30" y="990" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_sub_5101" parent="swimlane_frevia" style="ellipse;whiteSpace=wrap;html=1;fontSize=10;fontFamily=Tahoma;fillColor=#ffffff;strokeColor=#000000;" value="Toggle AI Feature Kill Switch&#xa;UC-51.01" vertex="1">
+          <mxGeometry height="48" width="135" x="214" y="938" as="geometry" />
+        </mxCell>
+        <mxCell id="m_5101" edge="1" parent="swimlane_frevia" source="uc_mod_51" style="endArrow=none;html=1;rounded=0;fontFamily=Tahoma;fontSize=13;" target="uc_sub_5101">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
         <mxCell id="act_1" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=14;fontFamily=Tahoma;" value="Admin" vertex="1">
           <mxGeometry height="70" width="35" x="40" y="524" as="geometry" />
         </mxCell>
@@ -651,6 +660,17 @@
         <mxCell id="inc_19" edge="1" parent="1" source="uc_mod_17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=open;dashed=1;html=1;strokeColor=#000000;fontSize=10;fontFamily=Tahoma;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;" target="uc_2" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;">
           <mxGeometry relative="1" x="0.1136" as="geometry">
             <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_act_51" edge="1" parent="1" source="act_1" style="endArrow=none;html=1;rounded=0;fontFamily=Tahoma;fontSize=13;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;" target="uc_mod_51">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_51" edge="1" parent="1" source="uc_mod_51" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=open;dashed=1;html=1;strokeColor=#000000;fontSize=10;fontFamily=Tahoma;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;" target="uc_2" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" x="0.05" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="970" y="1070" />
+            </Array>
           </mxGeometry>
         </mxCell>
       </root>
