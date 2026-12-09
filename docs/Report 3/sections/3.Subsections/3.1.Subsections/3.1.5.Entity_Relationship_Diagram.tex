@@ -10,11 +10,13 @@
 \Needspace{12\baselineskip}
 \paragraph{Overall Entity Relationship Diagram}
 \label{sec:erd-overall}
-The full-system schema overview across all platform domains is presented in Figure~\ref{fig:erd-overall} on an A4 landscape page. Because the complete schema spans over fifty tables and cross-domain foreign keys, detailed readable module-by-module entity relationship diagrams and field descriptions are provided in Sections~3.1.5.2 through~3.1.5.23 below.
+\begin{yellowhl}
+The full-system schema overview across all platform domains is presented in Figure~\ref{fig:erd-overall} on an A4 landscape page (updated from \texttt{ERD-ALL.drawio} with non-overlapping entity relationships). Because the complete schema spans over fifty tables and cross-domain foreign keys, detailed readable module-by-module entity relationship diagrams and field descriptions are provided in Sections~3.1.5.2 through~3.1.5.23 below.
+\end{yellowhl}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\linewidth]{image/ERD/ERD-ALL.drawio.pdf}
-    \caption{Overall Entity Relationship Diagram}
+    \setlength{\fboxrule}{1.2pt}\setlength{\fboxsep}{5pt}\fcolorbox{yellow!80!orange}{yellow!30}{\includegraphics[width=0.96\linewidth]{image/ERD/ERD-ALL.drawio.pdf}}
+    \caption{Overall Entity Relationship Diagram (updated non-overlapping relationships)}
     \label{fig:erd-overall}
 \end{figure}
 \end{landscape}

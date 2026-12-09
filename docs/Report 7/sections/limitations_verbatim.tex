@@ -28,7 +28,7 @@ Each limitation below details the concrete operational boundary, its resolution 
 \begin{itemize}[leftmargin=0.5cm, label=--]
 \item \textbf{Problem Statement:} The platform supports only fixed-price milestone contracts. Hourly contracts, automated time-tracking desktop applications, activity screenshot logging, and automated hourly billing are excluded from the current scope.
 \item \textbf{Current Status:} Solved by Scope Design (Controlled Scope).
-\item \textbf{Resolution / Mitigation Method:} Fixed-price milestone contracts provide the strongest legal and financial protection for a new marketplace, as funds are guaranteed in escrow before work begins. To accommodate hourly billing in subsequent versions, the data model includes a contract type discriminator, allowing an independent hourly timesheet module to be introduced that plugs into the existing milestone release pipeline.
+\item \textbf{Resolution / Mitigation Method:} Fixed-price milestone contracts provide the strongest legal and financial protection for a new marketplace, as funds are guaranteed in escrow before work begins. Hourly billing can be introduced in a subsequent version by extending the contract schema with a billing-type discriminator and adding an independent hourly timesheet module that plugs into the existing milestone release pipeline.
 \end{itemize}
 
 \Needspace{6\baselineskip}
@@ -42,7 +42,7 @@ Each limitation below details the concrete operational boundary, its resolution 
 \Needspace{6\baselineskip}
 \item[LI-05] \textbf{Artificial Intelligence Scope and Autonomous Decision-Making}
 \begin{itemize}[leftmargin=0.5cm, label=--]
-\item \textbf{Problem Statement:} AI integration is scoped strictly to four advisory workflows: CV skill extraction, identity document OCR/liveness verification, community forum moderation scoring, and \revtext{transparent multi-factor score-breakdown} job--freelancer recommendation ranking. Autonomous AI hiring, automated contract formation, and autonomous dispute adjudication are excluded.
+\item \textbf{Problem Statement:} AI integration is scoped strictly to four advisory workflows: CV skill extraction, identity document OCR/liveness verification, community forum moderation scoring, and explainable job--freelancer recommendation ranking. Autonomous AI hiring, automated contract formation, and autonomous dispute adjudication are excluded.
 \item \textbf{Current Status:} Solved by Architectural Design (Human-in-the-Loop Governance).
 \item \textbf{Resolution / Mitigation Method:} Keeping AI in an advisory role is a deliberate design decision to prevent algorithmic bias, hallucination, and legal liability. All legally binding decisions (hiring candidates, verifying identity badges, banning accounts, and settling financial disputes) strictly require explicit human authorization \revtext{(Client, Expert, or Administrator)}.
 \end{itemize}
@@ -58,7 +58,7 @@ Each limitation below details the concrete operational boundary, its resolution 
 \Needspace{6\baselineskip}
 \item[LI-07] \textbf{Identity Verification Document Scope \revtext{(CCCD Focus with Foreign ID Benchmark Support)}}
 \begin{itemize}[leftmargin=0.5cm, label=--]
-\item \textbf{Problem Statement:} \revtext{The production identity verification OCR and QR pipeline is tuned primarily to Vietnamese National Identity Cards ({\fontencoding{T5}\selectfont Căn cước công dân} -- CCCD) to serve Frevia's core Vietnamese market. While the tamper-detection and facial verification pipeline has also been tested against international multi-language ID templates using the public FantasyID dataset~[14], foreign passports, driver's licenses, and unfamiliar national ID layouts that lack a Vietnamese QR payload or a 9--12 digit document number format may return empty parsed OCR number fields.}
+\item \textbf{Problem Statement:} \revtext{The production identity verification OCR and QR pipeline is tuned primarily to Vietnamese National Identity Cards (\mbox{\fontencoding{T5}\selectfont Căn cước công dân} -- CCCD) to serve Frevia's core Vietnamese market. While the tamper-detection and facial verification pipeline has also been tested against international multi-language ID templates using the public FantasyID dataset~[14], foreign passports, driver's licenses, and unfamiliar national ID layouts that lack a Vietnamese QR payload or a 9--12 digit document number format may return empty parsed OCR number fields.}
 \item \textbf{Current Status:} Partially Mitigated.
 \item \textbf{Resolution / Mitigation Method:} \revtext{With default non-mandatory QR settings (\texttt{AI\_QR\_REQUIRE=false}), foreign or non-CCCD documents that satisfy facial matching, liveness, and tamper checks still enter the Administrator \texttt{PENDING} queue for manual review even when regex OCR document-number extraction returns empty, and users also have a manual upload path. Administrators inspect front and back scans alongside AI biometric/tamper results before approving or rejecting credentials.}
 \end{itemize}
@@ -84,7 +84,7 @@ Each limitation below details the concrete operational boundary, its resolution 
 \begin{itemize}[leftmargin=0.5cm, label=--]
 \item \textbf{Problem Statement:} Account OTP codes, password resets, and notifications are delivered via SMTP email. SMS delivery, WhatsApp messaging, and hardware authenticator (TOTP) apps are excluded.
 \item \textbf{Current Status:} Partially Mitigated.
-\item \textbf{Resolution / Mitigation Method:} Email delivery uses a reliable SMTP provider with retry queues and clear delivery logging. The notification and verification service is architected behind an interface (\texttt{NotificationProvider}), enabling SMS gateways (e.g. Twilio) or push notification adapters (Firebase Cloud Messaging) to be plugged in seamlessly in future releases.
+\item \textbf{Resolution / Mitigation Method:} Email delivery uses a reliable SMTP provider with retry queues and clear delivery logging. Notification and verification delivery is isolated in dedicated backend services, so SMS gateways (e.g. Twilio) or push notification adapters (Firebase Cloud Messaging) can be added in future releases.
 \end{itemize}
 
 \Needspace{6\baselineskip}
@@ -96,11 +96,11 @@ Each limitation below details the concrete operational boundary, its resolution 
 \end{itemize}
 
 \Needspace{6\baselineskip}
-\item[LI-12] \textbf{Notification Delivery Model (Polling vs. Real-Time WebSocket Push)}
+\item[LI-12] \textbf{Notification Delivery Model (Real-Time WebSocket Push)}
 \begin{itemize}[leftmargin=0.5cm, label=--]
-\item \textbf{Problem Statement:} While messaging uses real-time WebSockets, system notifications are persisted in the database and fetched via REST endpoints upon page load or client polling rather than pushed over WebSockets.
-\item \textbf{Current Status:} Resolved for Core Use Cases (Future Enhancement for Real-Time).
-\item \textbf{Resolution / Mitigation Method:} Polling on route change and window focus provides high reliability, zero WebSocket connection overhead for background events, and complete offline persistence. A real-time notification push event can be hooked directly into the existing Socket.IO gateway by broadcasting on user-specific socket rooms in the next phase.
+\item \textbf{Problem Statement:} Notifications are persisted in the database and pushed in real time through the Socket.IO gateway; however, cross-replica fan-out relies on the single in-memory gateway instance, so horizontal multi-node delivery is not yet available.
+\item \textbf{Current Status:} Resolved for Real-Time Core Use Cases (Scaling Enhancement Planned).
+\item \textbf{Resolution / Mitigation Method:} \texttt{NotificationRealtimeService} emits every new notification to the gateway, which broadcasts the \texttt{notification:new} event to the user-specific socket room, and the web client updates its notification cache immediately while REST endpoints provide history and offline resynchronization. A Redis Pub/Sub adapter can distribute these events across scaled API replicas in the next phase.
 \end{itemize}
 
 \Needspace{6\baselineskip}

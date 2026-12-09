@@ -78,7 +78,20 @@
 \definecolor{revBg}{HTML}{FFF3A8}
 \definecolor{revFg}{HTML}{9A3412}
 \newcommand{\revtag}[1][UPDATED]{\colorbox{revBg}{\textbf{\scriptsize\textcolor{revFg}{#1}}}}
-\newcommand{\revtext}[1]{{\color{blue!75!black}#1}}
+\usepackage{soul}
+\soulregister\textbf1
+\soulregister\textit1
+\soulregister\texttt7
+\soulregister\mbox7
+\soulregister\ref7
+\soulregister\url7
+\soulregister\cite7
+\soulregister\allowbreak0
+\soulregister\revtext1
+\sethlcolor{revBg}
+\DeclareRobustCommand{\revtext}[1]{{\color{black}\hl{#1}}}
+\DeclareRobustCommand{\revurlpart}[2]{\href{#1}{{\sethlcolor{revBg}\color{fptBlue}\ttfamily\hl{#2}}}}
+\AtBeginDocument{\pdfstringdefDisableCommands{\def\revtext#1{#1}\def\revurlpart#1#2{#2}}}
 
 %====================================================
 % SECTION FORMAT
@@ -186,6 +199,7 @@
 %====================================================
 % HYPERLINKS
 %====================================================
+\usepackage{xurl}
 \usepackage{hyperref}
 
 \hypersetup{

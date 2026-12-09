@@ -16,6 +16,7 @@
 \usepackage{caption}
 \usepackage{titlesec}
 \usepackage{tocloft}
+\usepackage{xurl}
 \usepackage{hyperref}
 \usepackage{fancyhdr}
 \usepackage{amsmath}
@@ -29,8 +30,21 @@
 \definecolor{headerbg}{RGB}{255,232,225}
 \definecolor{captiongray}{RGB}{89,89,89}
 \definecolor{revBg}{HTML}{FFF3A8}
-\newcommand{\revtext}[1]{{\color{blue!75!black}#1}}
+\usepackage{soul}
+\soulregister\textbf1
+\soulregister\textit1
+\soulregister\texttt7
+\soulregister\mbox7
+\soulregister\ref7
+\soulregister\url7
+\soulregister\cite7
+\soulregister\allowbreak0
+\soulregister\revtext1
+\sethlcolor{revBg}
+\DeclareRobustCommand{\revtext}[1]{{\color{black}\hl{#1}}}
+\AtBeginDocument{\pdfstringdefDisableCommands{\def\revtext#1{#1}}}
 
+\setlength{\emergencystretch}{3em}
 \hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
 \onehalfspacing
 \renewcommand{\arraystretch}{1.35}
@@ -610,7 +624,7 @@ Video-level (Aggregate PAIs) & TTA disabled (\texttt{AI\_FAS\_TTA=false}) & 0.00
 \subsubsection{Document Tampering \& Per-Field CCCD OCR Verification}
 \begin{itemize}
   \item \textbf{Document Tampering (\texttt{TamperNet\allowbreak{}TriStreamCNN}):} Evaluated on the official \textbf{FantasyID} split (284 validation images: Best F1 = \textbf{0.8113} at threshold $0.570$, P = $0.7701$, R = $0.8571$; 1,385 held-out test images: F1 = $0.4481$ at threshold $0.550$, AP = \textbf{0.7429}, face-attack recall = \textbf{79.33\%}, text-attack recall = $26.31\%$, median latency $252.4$\,ms). Because held-out test analysis revealed cross-device domain shift (unseen \texttt{iphone15} capture devices), the model is deliberately deployed in \textbf{advisory mode} (\texttt{AI\_TAMPER\_\allowbreak{}ADVISORY=true}) so tamper indicators inform Admin review without causing false automated rejections.
-  \item \textbf{Per-Field CCCD OCR \& QR Cross-Validation (\texttt{RapidOcrEngine} + \texttt{WeChatQRDetector}):} Table~\ref{tab:r5-ocr-fields} details the validation rules and automated test coverage across all seven structured Vietnamese CCCD fields (44/44 \texttt{pytest} regression tests passing; end-to-end sequential eKYC median latency = \textbf{2.89\,s}). Because collecting a large-scale annotated corpus of real citizens' CCCDs is restricted under Vietnam's Personal Data Protection Decree~13/2023/ND-CP, deterministic per-field verification is enforced via regex normalization, QR-to-OCR cross-checking, and fixture regression suites (\texttt{test\_ocr\_\allowbreak{}service.py}, \texttt{test\_qr\_\allowbreak{}service.py}, \texttt{cccd\_back\_\allowbreak{}qr.png}), while large-scale consented field-level Exact Match (EM) / Character Error Rate (CER) benchmarking is deferred to regulated production auditing.
+  \item \textbf{Per-Field CCCD OCR \& QR Cross-Validation (\texttt{RapidOcrEngine} + \texttt{WeChat\allowbreak{}QRDetector}):} Table~\ref{tab:r5-ocr-fields} details the validation rules and automated test coverage across all seven structured Vietnamese CCCD fields (44/44 \texttt{pytest} regression tests passing; end-to-end sequential eKYC median latency = \textbf{2.89\,s}). Because collecting a large-scale annotated corpus of real citizens' CCCDs is restricted under Vietnam's Personal Data Protection Decree~13/2023/ND-CP, deterministic per-field verification is enforced via regex normalization, QR-to-OCR cross-checking, and fixture regression suites (\texttt{test\_ocr\_\allowbreak{}service.py}, \texttt{test\_qr\_\allowbreak{}service.py}, \texttt{cccd\_back\_\allowbreak{}qr.png}), while large-scale consented field-level Exact Match (EM) / Character Error Rate (CER) benchmarking is deferred to regulated production auditing.
 \end{itemize}
 
 \begin{center}
@@ -643,7 +657,7 @@ where $S_{\mathrm{semantic}}$ blends full-document cosine similarity (40\%) with
 
 \noindent\begin{minipage}{\linewidth}
 \centering
-\captionof{table}{Held-out test split per-query reranking progression on \texttt{cnamuangtoun/resume-job-description-fit} judged pool (exact same 61 positive queries, $\approx 25$ judged CVs/query from 477 unique CVs)}
+\captionof{table}{Held-out test split per-query reranking progression on \texttt{cnamuangtoun/\allowbreak{}resume-job-\allowbreak{}description-\allowbreak{}fit} judged pool (exact same 61 positive queries, $\approx 25$ judged CVs/query from 477 unique CVs)}
 \label{tab:r5-match-jd2cv}
 \small\setlength{\tabcolsep}{2.8pt}
 \begin{tabularx}{\linewidth}{|Y|c|c|c|c|c|c|c|}
@@ -662,7 +676,7 @@ BGE-M3 Section-Aware ($S_{\mathrm{semantic}}$) & 0.6654 & 0.7005 & \textbf{0.554
 \noindent\textbf{Weight Basis \& Layer Progression:} The composite weights ($0.40/0.35/0.15/0.05/0.05$) are domain-initialized priors tailored to short-term fixed-price freelance hiring: semantic context ($0.40$) and explicit skill coverage ($0.35$) together carry $75\%$ of the score because technical competence is the primary prerequisite, experience ($0.15$) differentiates seniority, and budget ($0.05$) and work preferences ($0.05$) act as light tie-breakers because fixed-price rates are typically negotiated during proposal submission. All weights are externalized in \texttt{configs/base.yaml} so they can be recalibrated without code changes once live user-interaction telemetry accumulates. Empirically (Table~\ref{tab:r5-match-jd2cv}), each layer improves top-rank quality on the held-out test set: BGE-M3 Section-Aware lifts \texttt{MRR} ($+0.0245$) and \texttt{MAP} ($+0.0210$) over Single-Vector Flat, and full production \texttt{finalScore} (\texttt{must\_have\_penalty=True}) reaches \texttt{NDCG@5} $= 0.6901$ ($+0.0247$), \texttt{NDCG@10} $= 0.7176$ ($+0.0171$ over $S_{\mathrm{semantic}}$ only; $+0.0441$ over $S_{\mathrm{skills}}$ only), \texttt{MRR} $= 0.8211$, and \texttt{MAP} $= 0.7400$ (disabling \texttt{must\_have\_penalty} yields nearly identical \texttt{NDCG@10} $= 0.7178$, confirming stability while preserving the core-skill safeguard).
 
 \subsubsection{AI Content Moderation Evaluation (Full Multilingual System)}
-The deployed multilingual \texttt{AIModerationContent} pipeline routes incoming text through a language detector (\texttt{FastText} / \texttt{langid}), applies language-specific Lexicon/Rule engines alongside Vietnamese (\texttt{sensitiveai-vi-custom}, \texttt{mDeBERTa-v3-base}) and English (\texttt{sensitiveai-en-stage2}, \texttt{Davidson et al.}) transformer classifiers, and fuses scores via per-channel thresholds ($< 0.30$ \texttt{ALLOW}; $0.30$--$0.50$ \texttt{REVIEW}; $\ge 0.50$ \texttt{BLOCK}). Tables~\ref{tab:r5-mod-components} and~\ref{tab:r5-mod-e2e} summarize the measured component-level and full multilingual system results across all evaluated datasets.
+The deployed multilingual \texttt{AIModeration\allowbreak{}Content} pipeline routes incoming text through a language detector (\texttt{FastText} / \texttt{langid}), applies language-specific Lexicon/Rule engines alongside Vietnamese (\texttt{sensitiveai-\allowbreak{}vi-custom}, \texttt{mDeBERTa-v3-base}) and English (\texttt{sensitiveai-\allowbreak{}en-stage2}, \texttt{Davidson et al.}) transformer classifiers, and fuses scores via per-channel thresholds ($< 0.30$ \texttt{ALLOW}; $0.30$--$0.50$ \texttt{REVIEW}; $\ge 0.50$ \texttt{BLOCK}). Tables~\ref{tab:r5-mod-components} and~\ref{tab:r5-mod-e2e} summarize the measured component-level and full multilingual system results across all evaluated datasets.
 
 \noindent\begin{minipage}{\linewidth}
 \centering
@@ -702,8 +716,8 @@ Bilingual Mixed (VI+EN) & Mixed Bilingual (1,000) & 87.20\% & 78.29\% & -- & -- 
 
 \subsubsection{Background AI Processing Resilience \& Caching Architecture Verification}
 \begin{itemize}
-  \item \textbf{Caching Strategy (No Redis in Single-Node Release):} The current single-host release does \textbf{not} deploy Redis (reserved for multi-replica horizontal scaling with \texttt{@socket.io/\allowbreak{}redis-adapter} under LI-13). Instead, caching is verified across three deterministic layers: (i)~\textbf{Client Server-State Cache} via TanStack Query with automatic mutation invalidation (\texttt{invalidate\allowbreak{}Queries}); (ii)~\textbf{24-Hour PostgreSQL Recommendation Cache} in \texttt{public.\allowbreak{}"Recommendation"} with live post-filtering of closed/applied/dismissed records and cached verified explanations in \texttt{ai.match\_\allowbreak{}explanations}; and (iii)~\textbf{Persistent \texttt{pgvector} Embedding \& Content-Hash Deduplication} (\texttt{skip\_\allowbreak{}reembed=True}), preventing redundant LLM extraction and BGE-M3 re-embedding whenever CV/Job content is unchanged.
-  \item \textbf{Asynchronous CV/Job Processing, Timeout, Retry \& Resume Flow:} Entity updates write to the transactional \texttt{Embedding\allowbreak{}OutboxEvent} table (drained every $30$\,s in batches of 25, up to 5 attempts, with startup stuck-row recovery). Asynchronous CV parsing (\texttt{UC-07.07}) and manual refresh jobs (\texttt{UC-44.02}/\texttt{44.04}) run in PostgreSQL \texttt{ai.\allowbreak{}processing\_jobs} (\texttt{PENDING} $\rightarrow$ \texttt{PROCESSING} $\rightarrow$ \texttt{READY}/\allowbreak{}\texttt{FAILED}/\allowbreak{}\texttt{CANCELLED}) across five tracked stages (\texttt{RECEIVED} $\rightarrow$ \texttt{EXTRACTING} $\rightarrow$ \texttt{PARSING} $\rightarrow$ \texttt{EMBEDDING} $\rightarrow$ \texttt{FINALIZING}) on a sequential background worker (\texttt{concurrency=1}, $1.0$\,s poll) streamed to clients via SSE with polling fallback. Permanent errors (encrypted/non-CV PDF) fail fast; transient errors retry with exponential backoff ($1.0 \times 2^{\text{attempt}-1}$\,s, up to 3 attempts); service restarts reclaim stale \texttt{PROCESSING} jobs exceeding $150$\,s, and active-job lookup (\texttt{GET /cv/\allowbreak{}analyze/\allowbreak{}active}) seamlessly resumes progress across browser reloads.
+  \item \textbf{Caching Strategy (No Redis in Single-Node Release):} The current single-host release does \textbf{not} deploy Redis (reserved for multi-replica horizontal scaling with \texttt{@socket.io/\allowbreak{}redis-adapter} under LI-13). Instead, caching is verified across three deterministic layers: (i)~\textbf{Client Server-State Cache} via TanStack Query with automatic mutation invalidation (\texttt{invalidate\allowbreak{}Queries}); (ii)~\textbf{24-Hour PostgreSQL Recommendation Cache} in \texttt{public.\allowbreak{}"Recommendation"} with live post-filtering of closed/\allowbreak{}applied/\allowbreak{}dismissed records and cached verified explanations in \texttt{ai.match\_\allowbreak{}explanations}; and (iii)~\textbf{Persistent \texttt{pgvector} Embedding \& Content-Hash Deduplication} (\texttt{skip\_\allowbreak{}reembed=True}), preventing redundant LLM extraction and BGE-M3 re-embedding whenever CV/Job content is unchanged.
+  \item \textbf{Asynchronous CV/Job Processing, Timeout, Retry \& Resume Flow:} Entity updates write to the transactional \texttt{Embedding\allowbreak{}OutboxEvent} table (drained every $30$\,s in batches of 25, up to 5 attempts, with startup stuck-row recovery). Asynchronous CV parsing (\texttt{UC-07.07}) and manual refresh jobs (\texttt{UC-44.02}/\allowbreak{}\texttt{UC-44.04}) run in PostgreSQL \texttt{ai.\allowbreak{}processing\_jobs} (\texttt{PENDING} $\rightarrow$ \texttt{PROCESSING} $\rightarrow$ \texttt{READY}/\allowbreak{}\texttt{FAILED}/\allowbreak{}\texttt{CANCELLED}) across five tracked stages (\texttt{RECEIVED} $\rightarrow$ \texttt{EXTRACTING} $\rightarrow$ \texttt{PARSING} $\rightarrow$ \texttt{EMBEDDING} $\rightarrow$ \texttt{FINALIZING}) on a sequential background worker (\texttt{concurrency=1}, $1.0$\,s poll) streamed to clients via SSE with polling fallback. Permanent errors (encrypted/non-CV PDF) fail fast; transient errors retry with exponential backoff ($1.0 \times 2^{\text{attempt}-1}$\,s, up to 3 attempts); service restarts reclaim stale \texttt{PROCESSING} jobs exceeding $150$\,s, and active-job lookup (\texttt{GET /cv/\allowbreak{}analyze/\allowbreak{}active}) seamlessly resumes progress across browser reloads.
 \end{itemize}
 \end{yellowhl}
 

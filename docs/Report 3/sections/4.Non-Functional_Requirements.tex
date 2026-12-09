@@ -30,7 +30,7 @@ The system communicates with four kinds of external element. Each interface is l
 \subsubsection{Reliability}
 \begin{itemize}
     \item \textbf{System Uptime:} The system core services must maintain a 99.9\% monthly uptime, excluding scheduled maintenance.
-    \item \textbf{Service Resilience \& Fallback:} In case \revtext{internal AI microservices} (eKYC verification, \colorbox{revBg}{AI matching/CV parsing}, or content moderation) or \colorbox{revBg}{PostgreSQL recommendation caches} experience transient downtime or timeouts, core platform workflows must degrade gracefully, log telemetry, and preserve cached views or route pending verification items to manual administrative review without crashing active sessions.
+    \item \textbf{Service Resilience \& Fallback:} In case \revtext{internal AI microservices} (eKYC verification, \revtext{AI matching/CV parsing}, or content moderation) or \revtext{PostgreSQL recommendation caches} experience transient downtime or timeouts, core platform workflows must degrade gracefully, log telemetry, and preserve cached views or route pending verification items to manual administrative review without crashing active sessions.
     \item \textbf{Escrow Reliability:} All milestone escrow deposits, holds, releases, refunds, and dispute split settlements must be processed through Stripe Connect Express and PaymentIntent webhooks with signature verification and idempotent ledger persistence.
 \end{itemize}
 

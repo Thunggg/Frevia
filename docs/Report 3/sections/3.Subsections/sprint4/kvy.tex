@@ -20,13 +20,15 @@
 \Needspace{12\baselineskip}
 \subsubsection{Moderate Content by AI}
 
+\begin{yellowhl}
 \functionfield{Function Trigger} A logged-in Client or Freelancer clicks \textbf{+ Create new talk} on the Talks page (\texttt{/forum}) or \textbf{+ New Post} inside a category, fills in the category (when on Talks), title and rich-text content, and presses \textbf{Post}.
 
 \functionfield{Function Description} This function automatically scores the content of a forum post with a hybrid bilingual (Vietnamese and English) AI moderation service when the post is submitted. The title and content are sent to \texttt{AIModerationService} (via \texttt{AI\_MODERATION\_URL}/moderate, automatically normalized to \texttt{/api/v1} with a 60-second timeout for serverless cloud execution), which runs language detection (\texttt{LanguageDetector}), a tuned Vietnamese--English lexicon rule engine (\texttt{LanguageRouter}), and fine-tuned \texttt{mDeBERTa-v3-base} classifiers (\texttt{sensitiveai-vi-custom} for Vietnamese and \texttt{sensitiveai-en-stage2} for English) with chunked long-text and mixed-language fusion. It returns a score, detected categories, localized policy message, and a moderation verdict (\texttt{BLOCK} mapped to \texttt{REJECTED}, \texttt{REVIEW} to \texttt{PENDING}, and \texttt{ALLOW} to \texttt{APPROVED}). Regardless of the verdict, the post is persisted in PostgreSQL with its moderation status: \texttt{REJECTED} posts stay hidden from public listings and appear in the administrator trash (with HTTP 201 returned and an inline localized moderation alert shown in the dialog); \texttt{PENDING} posts wait in the moderation queue; and \texttt{APPROVED} posts become publicly visible immediately. When the \revtext{AI moderation service} is unavailable, the backend defaults to \texttt{APPROVED} so posting is not blocked.
+\end{yellowhl}
 
-\screenfield[0.92]{image/screenshot/sprint4/kvy/CreatePostDialog.png}{Create new talk dialog with category selector, title, and rich-text content}
-\screenfield[0.92]{image/screenshot/sprint4/kvy/AdminModeration.png}{Administrator moderation queue for posts that need manual review}
-\screenfield[0.92]{image/screenshot/sprint4/kvy/AdminTrash.png}{Trash list with posts rejected during moderation}
+\screenfieldyellow[0.92]{image/screenshot/sprint4/kvy/CreatePostDialog.png}{Create new talk dialog with category selector, title, and rich-text content}
+\screenfieldyellow[0.92]{image/screenshot/sprint4/kvy/AdminModeration.png}{Administrator moderation queue for posts that need manual review}
+\screenfieldyellow[0.92]{image/screenshot/sprint4/kvy/AdminTrash.png}{Trash list with posts rejected during moderation}
 
 \functionfield{Function Details}
 \begin{itemize}[leftmargin=1.6em,topsep=4pt,itemsep=3pt,parsep=0pt,label=$\bullet$]
@@ -97,6 +99,7 @@
 \Needspace{12\baselineskip}
 \subsubsection{Scan Face and Detect Duplicate Identity}
 
+\begin{yellowhl}
 \functionfield{Function Trigger} A logged-in Freelancer or Client opens \textbf{Profile} $\rightarrow$ \textbf{Identity} tab, uploads the front photo of their Vietnamese Citizen Identity Card (CCCD; the back side is optional), clicks \textbf{Start liveness check}, and completes the 4-step biometric face scan, which automatically submits the verification request upon completion.
 
 \functionfield{Function Description} This function integrates the \texttt{id-verification} AI microservice (RapidOCR, QR decoder, UltraFace/ArcFace ONNX, MediaPipe FaceLandmarker, MiniFASNetV2 passive liveness, and advisory TamperNet) tailored for Vietnamese CCCD verification. During the locked biometric oval scan, every frame is validated in real time against occlusion and quality violations (face mask, prescription glasses or sunglasses, half-face or boundary cut-off, hair covering eyes/eyebrows, covered ears, smiling or open mouth, closed eyes, excessive head tilt $> 15^\circ$, poor lighting, blur, too far/close, multiple faces, and cross-frame face switching), and each required pose (\textit{Look straight}, \textit{Turn left}, \textit{Turn right}) enforces a continuous \textbf{3-second hold countdown} before capturing a verified frame. For facial comparison, \texttt{FaceService} crops the left portrait region of the CCCD ($x \in [0\%, 48\%]$, $y \in [12\%, 96\%]$) for sharper 5-point landmark alignment and ArcFace 112$\times$112 cosine similarity matching against the frontal selfie, exporting normalized \texttt{id\_face\_box} and \texttt{selfie\_face\_box} coordinates for cropped side-by-side inspection.
@@ -107,10 +110,11 @@
     \item \textbf{Pending Admin Review ($0.30 \le \text{match\_score} < 0.55$, AI \texttt{VERIFIED}, no duplicate ID):} Borderline genuine scores (such as older ID card portraits or harsh lighting) are marked green ($\ge 30\%$) and saved as \texttt{PENDING} so an administrator can visually verify them using the cropped Side-by-Side Face Comparison modal, OCR/QR metadata, and AI Scorecard.
     \item \textbf{Rejected ($\text{match\_score} < 0.30$, AI \texttt{REJECTED}/\texttt{RETRY}, or duplicate ID):} If AI rejects the submission or an extracted \texttt{document\_number} matches another account's already-approved record, the submission is rejected (storing \texttt{duplicateOfId} when duplicated) with an actionable error message for the user to retake.
 \end{itemize}
+\end{yellowhl}
 
-\screenfield[0.92]{image/screenshot/sprint4/kvy/IdentityVerificationTab.png}{Identity verification tab with live front CCCD preview, optional back upload, 55\% auto-approval notice, and biometric readiness card}
-\screenfield[0.92]{image/screenshot/sprint4/kvy/IdentityLivenessCheck.png}{Locked banking-style oval liveness scanner modal with 3-second hold countdown and 4-step progress timeline}
-\screenfield[0.92]{image/screenshot/sprint4/kvy/AdminIdentityVerifications.png}{Administrator ID verification request list displaying extracted ID number, AI match score ($\ge 30\%$ green), and approval status}
+\screenfieldyellow[0.92]{image/screenshot/sprint4/kvy/IdentityVerificationTab.png}{Identity verification tab with live front CCCD preview, optional back upload, 55\% auto-approval notice, and biometric readiness card}
+\screenfieldyellow[0.92]{image/screenshot/sprint4/kvy/IdentityLivenessCheck.png}{Locked banking-style oval liveness scanner modal with 3-second hold countdown and 4-step progress timeline}
+\screenfieldyellow[0.92]{image/screenshot/sprint4/kvy/AdminIdentityVerifications.png}{Administrator ID verification request list displaying extracted ID number, AI match score ($\ge 30\%$ green), and approval status}
 
 \functionfield{Function Details}
 \begin{itemize}[leftmargin=1.6em,topsep=4pt,itemsep=3pt,parsep=0pt,label=$\bullet$]
