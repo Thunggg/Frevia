@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  9 DEC 2026 11:27
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  9 DEC 2026 20:18
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -975,62 +975,63 @@ ignored error: Infinite glue shrinkage found in box being split [6]
 ignored error: Infinite glue shrinkage found in box being split [7]
 ignored error: Infinite glue shrinkage found in box being split [8]
 ignored error: Infinite glue shrinkage found in box being split [9]
-ignored error: Infinite glue shrinkage found in box being split [10]) [11]
-(sections/1.2-project-objectives.tex
+ignored error: Infinite glue shrinkage found in box being split [10]
+ignored error: Infinite glue shrinkage found in box being split [11] [12])
+(sections/1.2-project-objectives.tex [13]
 LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 9
 .
 
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 )
-[12]
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10.95> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 32.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <8> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 32.
- [13]) (sections/1.3-project-risk.tex
-ignored error: Infinite glue shrinkage found in box being split [14]
-ignored error: Infinite glue shrinkage found in box being split [15]
-ignored error: Infinite glue shrinkage found in box being split [16])
-(sections/2-management-approach.tex [17]
+
+[14]) (sections/1.3-project-risk.tex [15]
+ignored error: Infinite glue shrinkage found in box being split [16]
+ignored error: Infinite glue shrinkage found in box being split [17]
+ignored error: Infinite glue shrinkage found in box being split [18])
+(sections/2-management-approach.tex [19]
 Underfull \hbox (badness 1342) in paragraph at lines 5--6
 []\T1/ptm/m/n/12 Every sprint runs on a fixed two-week ca-dence (with Sprint 5 
 con-clud-ing on
  []
 
-[18]) (sections/2.1-project-process.tex [19] [20])
-(sections/2.2-quality-management.tex [21] [22] [23])
-(sections/2.3-training-plan.tex
-ignored error: Infinite glue shrinkage found in box being split [24]
-ignored error: Infinite glue shrinkage found in box being split [25])
+[20]) (sections/2.1-project-process.tex [21] [22])
+(sections/2.2-quality-management.tex [23] [24] [25])
+(sections/2.3-training-plan.tex [26]
+ignored error: Infinite glue shrinkage found in box being split [27])
 (sections/3-project-deliverables.tex
-ignored error: Infinite glue shrinkage found in box being split [26]) [27]
+ignored error: Infinite glue shrinkage found in box being split [28]
+ignored error: Infinite glue shrinkage found in box being split [29])
 (sections/4-responsibility-assignments.tex) (sections/4.1-team-structures.tex
-<./image/team-structure.png, id=295, 3613.5pt x 1758.57pt>
+[30]
+<./image/team-structure.png, id=308, 3613.5pt x 1758.57pt>
 File: ./image/team-structure.png Graphic file (type png)
 <use ./image/team-structure.png>
 Package pdftex.def Info: ./image/team-structure.png  used on input line 9.
 (pdftex.def)             Requested size: 452.96826pt x 220.43788pt.
-)
-[28] (sections/4.2-role-responsibilities.tex
-ignored error: Infinite glue shrinkage found in box being split [29 <./image/te
-am-structure.png (PNG copy)>]) (sections/4.3-responsibility-matrix.tex [30]
-ignored error: Infinite glue shrinkage found in box being split [31]
-ignored error: Infinite glue shrinkage found in box being split [32]
+) (sections/4.2-role-responsibilities.tex
+ignored error: Infinite glue shrinkage found in box being split [31 <./image/te
+am-structure.png (PNG copy)>]) (sections/4.3-responsibility-matrix.tex [32]
 ignored error: Infinite glue shrinkage found in box being split [33]
-ignored error: Infinite glue shrinkage found in box being split [34])
-(sections/5-project-communications.tex [35] [36])
-(sections/6.1-document-management.tex [37])
-(sections/6.2-source-code-management.tex [38])
+ignored error: Infinite glue shrinkage found in box being split [34]
+ignored error: Infinite glue shrinkage found in box being split [35]
+ignored error: Infinite glue shrinkage found in box being split [36])
+(sections/5-project-communications.tex [37] [38])
+(sections/6.1-document-management.tex [39])
+(sections/6.2-source-code-management.tex [40])
 Underfull \hbox (badness 1237) in paragraph at lines 20--305
 \T1/cmtt/m/n/12 packages/shared-type \T1/ptm/m/n/12 con-tains the Zod schemas a
 nd the types de-rived from them,
  []
 
 (sections/6.3-tools-infrastructures.tex
-ignored error: Infinite glue shrinkage found in box being split [39]
-ignored error: Infinite glue shrinkage found in box being split [40])
-(sections/references.tex [41]) [42] (Report2_Project Management Plan.aux)
+ignored error: Infinite glue shrinkage found in box being split [41]
+ignored error: Infinite glue shrinkage found in box being split [42])
+(sections/references.tex [43]) [44] (Report2_Project Management Plan.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
@@ -1040,26 +1041,27 @@ ot changed.
 (rerunfilecheck)             Checksum: B492BA61A23732BAB7A6B4BB8787C670;3858.
  ) 
 Here is how much of TeX's memory you used:
- 16604 strings out of 467871
- 267243 string characters out of 5418860
- 933892 words of memory out of 5000000
+ 16609 strings out of 467871
+ 267273 string characters out of 5418860
+ 981332 words of memory out of 5000000
  45033 multiletter control sequences out of 15000+600000
- 711527 words of font info for 161 fonts, out of 8000000 for 9000
+ 712555 words of font info for 164 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,17n,83p,1556b,684s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,17n,83p,1668b,942s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1
 095.pk> <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\
 ectt1200.pk> <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dp
 i600\ectt0900.pk><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/publi
-c/amsfonts/cm/cmsy10.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/typ
-e1/urw/times/utmb8a.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type
-1/urw/times/utmbi8a.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type
-1/urw/times/utmr8a.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1
-/urw/times/utmri8a.pfb>
-Output written on "Report2_Project Management Plan.pdf" (48 pages, 507553 bytes
+c/amsfonts/cm/cmmi10.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/typ
+e1/public/amsfonts/cm/cmsy10.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/f
+onts/type1/urw/times/utmb8a.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fo
+nts/type1/urw/times/utmbi8a.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fo
+nts/type1/urw/times/utmr8a.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fon
+ts/type1/urw/times/utmri8a.pfb>
+Output written on "Report2_Project Management Plan.pdf" (50 pages, 547444 bytes
 ).
 PDF statistics:
- 508 PDF objects out of 1000 (max. 8388607)
- 91 named destinations out of 1000 (max. 500000)
+ 543 PDF objects out of 1000 (max. 8388607)
+ 93 named destinations out of 1000 (max. 500000)
  203 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -115,7 +115,7 @@
   {\fontsize{27}{32}\selectfont\bfseries\color{fptred} CAPSTONE PROJECT REPORT}\\[1cm]
   {\fontsize{19}{23}\selectfont\bfseries\color{fptred} Report 5 -- Software Test Documentation}
   \vfill
-  {\fontsize{14}{17}\selectfont -- Can Tho, November 2026 --}\\[1cm]
+  {\fontsize{14}{17}\selectfont \revtext{-- Can Tho, December 2026 --}}\\[1cm]
 \end{titlepage}
 
 %================ TOC =================
@@ -182,10 +182,10 @@ UTCID & Unit Test Case Identifier \\ \hline
 \addcontentsline{toc}{section}{I. Record of Changes}
 
 \begin{center}
-\begingroup\small
-\renewcommand{\arraystretch}{1.12}
-\setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\textwidth}{|L{2.2cm}|C{1.4cm}|L{3.0cm}|Y|}
+\begingroup\singlespacing\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{|L{2.0cm}|C{1.2cm}|L{2.7cm}|Y|}
 \hline
 \rowcolor{headerbg}
 \hd{Date} & \hd{\makecell{A*\\M, D}} & \hd{In charge} & \hd{Change Description} \\ \hline
@@ -197,7 +197,7 @@ UTCID & Unit Test Case Identifier \\ \hline
 23/11/2026 & M & Nguyen Tien Thuan & Added Sprint 5 test specifications (Job Category Management, Freelancer CV Management) and completed unit test sheets \texttt{UF-01} to \texttt{UF-84} alongside Tran Phat Tai (\texttt{UF-85}--\texttt{UF-121}). \\ \hline
 24/11/2026 & M & Vo Nhut Tin & Aligned unit and system test workbooks (\texttt{Report5\_Unit Test.xls} v2.4 covering \texttt{UF-01}--\texttt{UF-246}; \texttt{Report5\_Test Report.xlsx} v2.1 across 44 modules), integrating Nguyen Lu Nhat Huy (\texttt{UF-122}--\texttt{UF-197}) and Vo Nhut Tin (\texttt{UF-198}--\texttt{UF-246}). \\ \hline
 27/11/2026 & M & Pham Kha Vy & Consolidated final test execution summary (2,005 unit test cases and 935 system test cases across 44 modules), synchronized workbook metadata/environment versions, defect metrics, test analysis, and final conclusion. \\ \hline
-06/12/2026 & M & Tran Phat Tai & Updated AI Matching (\texttt{UC-44.01}--\texttt{UC-44.07}), AI Matching Management (\texttt{UC-51.01}--\texttt{UC-51.02}), and AI CV Parsing (\texttt{UC-07.07}) across both workbooks (\texttt{Report5\_Unit Test.xls} v2.5: 258 functions / 2,033 unit TCs; \texttt{Report5\_Test Report.xlsx} v2.2: 45 modules / 972 system TCs; 3,131 total TCs), and added bidirectional CV--Job Matching (\texttt{Precision@k}, \texttt{NDCG@k}) and CV parser evaluation results. \\ \hline
+06/12/2026 & M & Tran Phat Tai & Updated AI Matching (\texttt{UC-44.01}--\texttt{UC-44.07}), AI Matching Management (\texttt{UC-51.01}--\texttt{UC-51.02}), and AI CV Parsing (\texttt{UC-07.07}) across both workbooks (\texttt{Report5\_Unit Test.xls} v2.5: 258 functions / 2,033 unit TCs; \texttt{Report5\_Test Report.xlsx} v2.2: 45 modules / 972 system TCs; 3,131 total TCs), and aligned CV--Job Matching (\texttt{Precision@k}, \texttt{NDCG@k}) and CV parser evaluation results on \texttt{cnamuangtoun/resume-job-description-fit}. \\ \hline
 08/12/2026 & A & Pham Kha Vy & Expanded Section~4.4 (AI Model Accuracy Evaluation) per Defense Committee feedback: added ArcFace threshold selection rationale ($\tau_{\mathrm{cos}} = 0.30$ floor vs.\ $\ge 0.55$ auto-approval and $30\%$--$54\%$ Admin review), ISO/IEC 30107-3 PAI breakdown \& robustness tests, per-field CCCD OCR/QR verification matrix, ranking sensitivity analysis, replaced ``explainable AI'' with transparent multi-factor score breakdown, and verified caching/background worker fault-tolerance behavior. \\ \hline
 \end{tabularx}
 \endgroup
@@ -238,7 +238,7 @@ Testing for the \textbf{\revtext{Frevia: Intelligent Freelance Marketplace Platf
   \end{itemize}
   \item \textbf{Job Marketplace, Proposals, Contracts, and Milestones (FE-09 to FE-14):}
   \begin{itemize}
-    \item Fixed-price job creation, editing, soft deletion, status lifecycle, stable slug generation, multi-criteria public job search, job bookmarks, saved searches, job alerts (configuration CRUD and API matching preview), two-stage \texttt{pgvector} hybrid job--freelancer recommendations with transparent multi-factor score breakdown (\texttt{UC-44.01}--\texttt{UC-44.07}: Best Matches Top~5, Recommended Freelancers Top~10, 30-second cooldown refresh, evidence-grounded match explanation, real-time SSE progress tracking with cancel/retry, and confirmed dismissal persistence), and administrative AI feature kill switches with transactional outbox auto-indexing (\texttt{UC-51.01}--\texttt{UC-51.02}).
+    \item Fixed-price job creation, editing, soft deletion, status lifecycle, stable slug generation, multi-criteria public job search, job bookmarks, saved searches, and job alerts (configuration CRUD and API matching preview).
     \item Proposal drafting, submission, editing, withdrawal, and expiry; client proposal evaluation and hiring decision; dual-signature contract execution; platform fee tracking; and milestone creation, funding state transitions, work submission, change requests, and approval.
   \end{itemize}
   \item \textbf{Stripe Escrow Payments, Disputes, and Reviews (FE-15 to FE-17):}
@@ -252,6 +252,10 @@ Testing for the \textbf{\revtext{Frevia: Intelligent Freelance Marketplace Platf
     \item Community forum browsing, rich-text post creation (Tiptap), comments, likes, reporting, AI moderation scoring, and administrative moderation/trash management.
     \item Administrative management of users, roles, permissions, sessions, job categories, master skill catalogue (soft-delete and restore), and advertisement banners across five placement zones, together with bilingual localization (\texttt{en}/\texttt{vi}) and responsive light/dark themes.
   \end{itemize}
+  \item \textbf{\revtext{AI Matching \& AI Operations (FE-22):}}
+  \begin{itemize}
+    \item \revtext{Two-stage PostgreSQL \texttt{pgvector} hybrid job--freelancer recommendations with transparent multi-factor score breakdown (\texttt{UC-44.01}--\texttt{UC-44.07}: Best Matches Top~5, Recommended Freelancers Top~10, 30-second cooldown refresh, evidence-grounded match explanation via Google Gemini API primary / optional local Ollama \texttt{qwen3:4b} fallback, real-time SSE progress tracking with cancel/retry, and confirmed dismissal persistence), and administrative AI feature kill switches with transactional outbox auto-indexing (\texttt{UC-51.01}--\texttt{UC-51.02}).}
+  \end{itemize}
 \end{itemize}
 
 \subsubsection{Out-of-Scope Testing}
@@ -261,7 +265,7 @@ In accordance with the project scope limitations defined in Report 1, the follow
 \begin{itemize}
   \item \textbf{Third-Party Core Infrastructure Internals:} Internal uptime, cryptographic engines, and settlement clearing networks of external service providers (Stripe live banking rails, Google OAuth identity servers, Cloudinary CDN infrastructure, and external SMTP servers).
   \item \textbf{Hourly Contracts and Multi-Currency Settlement (LI-01 to LI-04):} Hourly billing, automated time-tracking diaries, non-USD currency conversion, domestic e-wallets, direct bank wire transfers, and cryptocurrency settlement.
-  \item \textbf{Machine Learning Model Training and Foreign ID Documents (LI-05 to LI-07):} Training or fine-tuning underlying neural network weights for OCR, liveness, or CV parsing, as well as identity verification for non-Vietnamese passports or driver's licences.
+  \item \textbf{\revtext{Autonomous AI Decisions, Upstream LLM Internals, and Foreign ID OCR Scope (LI-05 to LI-07):}} \revtext{Autonomous AI hiring, contract execution, or dispute adjudication (LI-05); retraining underlying neural weights or internal cloud infrastructure of Google Gemini API (LI-06); and structured OCR/QR field parsing for non-Vietnamese passports or driver's licences (LI-07---while international tamper/face checks are benchmarked on FantasyID and non-CCCD uploads enter manual Admin \texttt{PENDING} review under \texttt{AI\_QR\_REQUIRE=false}).}
   \item \textbf{Native Mobile Clients and Multi-Replica Clustering (LI-09, LI-13):} Native iOS/Android mobile applications, multi-node horizontal load balancing, sticky session clustering, and distributed Redis WebSocket adapters.
   \item \textbf{Unexposed Database Entities (LI-11):} Schema tables reserved for future releases that are not exposed through the current API or UI (\texttt{totp\_secrets}, \texttt{invoices}, \texttt{certificates}, \texttt{contract\_terms\_templates}, \texttt{banned\_keywords}, and \texttt{system\_settings}).
 \end{itemize}
@@ -286,7 +290,7 @@ In accordance with the project scope limitations defined in Report 1, the follow
   \item \textbf{Tools:} Jest \texttt{30.0.0}, \texttt{@nestjs/testing} \texttt{11.0.1}, \texttt{ts-jest} \texttt{29.2.5}, TypeScript \texttt{5.9.2}, ESLint \texttt{9.18.0}.
   \item \textbf{Acceptance Criteria:}
   \begin{itemize}
-    \item All 2,033 documented unit test cases across 258 service/schema functions (\texttt{UF-01} to \texttt{UF-258}) achieve zero failures (2,000 passed, 33 untested/pending, 98.38\% execution coverage), supplemented by the live backend Jest run (\texttt{Report5\_\allowbreak{}Unit\_\allowbreak{}Test\_\allowbreak{}Backend.html}: 39 suites, 1,536/1,536 passed assertions, plus 66/66 AI Matching \& CV Parsing assertions across 6 suites).
+    \item {\sloppy All 2,033 documented unit test cases across 258 service/schema functions (\texttt{UF-01} to \texttt{UF-258}) achieve zero failures (2,000 passed, 33 untested/pending, 98.38\% execution coverage), supplemented by the live backend Jest run (\texttt{Report5\_\allowbreak{}Unit\_\allowbreak{}Test\_\allowbreak{}Backend.html}: 39 suites, 1,536/1,536 passed assertions, plus 66/66 AI Matching \& CV Parsing assertions across 6 suites).\par}
     \item At least 80\% statement and branch coverage on critical domain services and guards.
     \item \texttt{pnpm lint}, \texttt{pnpm check-types}, and \texttt{pnpm --filter api test} pass without errors.
   \end{itemize}
@@ -332,7 +336,7 @@ In accordance with the project scope limitations defined in Report 1, the follow
 \begin{itemize}
   \item Third-party sandbox services (Stripe Test Mode API, Google OAuth 2.0 test credentials, Cloudinary media storage, and SMTP test relay) remain available and behave consistently with their documented contracts during test execution.
   \item {\sloppy The PostgreSQL test database is initialized from Prisma migrations and seeded deterministically using repository scripts (\texttt{seed}, \texttt{seed:permissions}, \texttt{seed:job-\allowbreak{}categories}, \texttt{seed:jobs-\allowbreak{}dataset}, and \texttt{seed:freelancers-\allowbreak{}dataset}) prior to system/regression runs.\par}
-  \item \revtext{Internal AI microservices} for eKYC verification and CV skill extraction are reachable over \revtext{internal HTTP} (\texttt{FREVIA\_AI\_URL}) or simulated with deterministic test fixtures so that both automated scoring and administrative manual review fallbacks can be verified.
+  \item \revtext{Internal AI microservices for eKYC verification (\texttt{AI\_SERVICE\_URL}, port 8001), CV matching/parsing (\texttt{FREVIA\_AI\_MATCHING\_URL}, port 8003, backed by Google Gemini API via API key as primary with optional local Ollama \texttt{qwen3:4b} fallback), and content moderation (\texttt{AI\_MODERATION\_URL}, port 8000)} are reachable over internal HTTP or simulated with deterministic test fixtures so that both automated scoring and administrative manual review fallbacks can be verified.
   \item Evaluators and UAT participants use modern desktop/mobile browsers (Google Chrome or Microsoft Edge) with camera permissions enabled when testing the eKYC selfie and liveness capture steps.
 \end{itemize}
 
@@ -500,7 +504,8 @@ Sprint 1 Test Execution & 20/09/2026 & 03/10/2026 & Unit \& system tests for Aut
 Sprint 2 Test Execution & 04/10/2026 & 17/10/2026 & Unit \& system tests for Permissions, Sessions, Identity Upload, Milestones, and Conversations (UC-17--UC-29). \\ \hline
 Sprint 3 Test Execution & 18/10/2026 & 31/10/2026 & Unit \& system tests for User Mgmt, Proposals, Disputes, Moderation, and ID Review (UC-30--UC-38). \\ \hline
 Sprint 4 Test Execution & 01/11/2026 & 14/11/2026 & Integration \& system tests for Banners, Skills, Reviews, Stripe Escrow, and AI Pipelines (UC-39--UC-47). \\ \hline
-Sprint 5 Regression \& UAT & 15/11/2026 & 06/12/2026 & Job Category, AI Matching (\texttt{UC-44}), AI Matching Management (\texttt{UC-51}) \& CV Parsing (\texttt{UC-07.07}) updates, full regression run (2,033 Unit TCs across UF-01--UF-258; 972 System TCs across 45 modules), and final UAT sign-off. \\ \hline
+\rowcolor{revBg}Sprint 5 Regression \& UAT & 15/11/2026 & 27/11/2026 & Job Category management (\texttt{UC-48}--\texttt{UC-50}), baseline CV management (\texttt{UC-07.03}--\texttt{UC-07.06}), baseline regression, and UAT sign-off. \\ \hline
+\rowcolor{revBg}Post-Review Refinement \& AI Verification & 01/12/2026 & 09/12/2026 & Expanded AI Matching (\texttt{UC-44.01}--\texttt{UC-44.07}), AI Matching Management (\texttt{UC-51.01}--\texttt{UC-51.02}) \& async CV Parsing (\texttt{UC-07.07}), full regression re-run (06/12/2026: 2,033 Unit TCs across UF-01--UF-258; 972 System TCs across 45 modules), AI benchmark evaluation (08/12/2026), and Reports 1--7 sync (09/12/2026). \\ \hline
 \end{tabularx}
 \end{table}
 
@@ -565,6 +570,7 @@ Minor & 0 open \newline (9 resolved) & Nine earlier UI/i18n/pagination minor def
 \end{itemize}
 
 \begin{yellowhl}
+\sloppy
 \subsection{AI Model Accuracy Evaluation}
 
 To complement functional system testing (including the 49 offline AI test cases tracked in the system test workbook), this subsection reports the measured experimental evaluation results, threshold selection rationale, ranking weight justification, and fault-tolerance verification for all three internal AI microservices deployed in Frevia: \texttt{id-verification} (eKYC), \texttt{cv-matching} (CV--Job Matching \& CV Parsing), and \texttt{ai-moderation} (Multilingual Content Moderation). In alignment with Frevia's current focus on the Vietnamese domestic freelance market, eKYC OCR/QR validation targets Vietnamese Citizen Identity Cards (CCCD), while biometric and tamper models are benchmarked on public international datasets (LFW, CASIA-FASD, FantasyID) and non-QR submissions are routed to manual Administrator review.
@@ -579,7 +585,7 @@ Face verification extracts L2-normalized 512-dimensional ArcFace embeddings (\te
 \begin{center}
 \captionof{table}{Face matching evaluation metrics on LFW View 1 (ArcFace 512-d, $\tau_{\mathrm{cos}} = 0.30$)}
 \small\setlength{\tabcolsep}{3.5pt}
-\begin{tabularx}{\textwidth}{|Y|L{3.5cm}|c|c|c|c|}
+\begin{tabularx}{\linewidth}{|Y|L{3.5cm}|c|c|c|c|}
 \hline
 \rowcolor{headerbg}\hd{Evaluation Dataset} & \hd{Split / Composition} & \hd{FAR} & \hd{FRR} & \hd{EER} & \hd{AUC} \\ \hline
 LFW View 1 (deep-funneled) & DevTrain Val (2,200 pairs: 1,100G / 1,100I) & 0.00\% & 2.82\% & 1.45\% & 0.9933 \\ \hline
@@ -592,7 +598,7 @@ Because printed ID card portraits are often photographed years earlier under lam
 \begin{center}
 \captionof{table}{Production three-tier eKYC face-match decision policy}
 \small\setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\textwidth}{|L{3.1cm}|C{2.4cm}|L{2.8cm}|Y|}
+\begin{tabularx}{\linewidth}{|L{3.1cm}|C{2.4cm}|L{2.8cm}|Y|}
 \hline
 \rowcolor{headerbg}\hd{Decision Tier} & \hd{ArcFace Score $s$} & \hd{System Action} & \hd{Security \& Empirical Rationale} \\ \hline
 Tier 1: Auto-Approve & $s \ge 0.55$ ($\ge 55\%$) & Immediate \texttt{APPROVED} + Gmail email & Exceeds $2.3\times$ the LFW max impostor score ($0.2362$) and approaches genuine median ($0.606$), ensuring negligible impersonation risk without Admin bottleneck. \\ \hline
@@ -609,7 +615,7 @@ Presentation Attack Detection (PAD) combines 4-step real-time active liveness (M
 \begin{center}
 \captionof{table}{Liveness and anti-spoofing evaluation per ISO/IEC 30107-3 (CASIA-FASD crops, print/cut/replay PAIs)}
 \small\setlength{\tabcolsep}{3.5pt}
-\begin{tabularx}{\textwidth}{|Y|L{3.8cm}|c|c|c|c|}
+\begin{tabularx}{\linewidth}{|Y|L{3.8cm}|c|c|c|c|}
 \hline
 \rowcolor{headerbg}\hd{Evaluation Unit} & \hd{Configuration} & \hd{APCER} & \hd{BPCER} & \hd{ACER} & \hd{EER} \\ \hline
 Frame-level (Aggregate PAIs) & TTA enabled (2,660 frames) & 1.36\% & 12.31\% & 6.84\% & 6.39\% \\ \hline
@@ -622,15 +628,15 @@ Video-level (Aggregate PAIs) & TTA disabled (\texttt{AI\_FAS\_TTA=false}) & 0.00
 
 \subsubsection{Document Tampering \& Per-Field CCCD OCR Verification}
 \begin{itemize}
-  \item \textbf{Document Tampering (\texttt{TamperNet\allowbreak{}TriStreamCNN}):} Evaluated on the official \textbf{FantasyID} split (284 validation images: Best F1 = \textbf{0.8113} at threshold $0.570$, P = $0.7701$, R = $0.8571$; 1,385 held-out test images: F1 = $0.4481$ at threshold $0.550$, AP = \textbf{0.7429}, face-attack recall = \textbf{79.33\%}, text-attack recall = $26.31\%$, median latency $252.4$\,ms). Because held-out test analysis revealed cross-device domain shift (unseen \texttt{iphone15} capture devices), the model is deliberately deployed in \textbf{advisory mode} (\texttt{AI\_TAMPER\_ADVISORY=true}) so tamper indicators inform Admin review without causing false automated rejections.
-  \item \textbf{Per-Field CCCD OCR \& QR Cross-Validation (\texttt{RapidOcrEngine} + \texttt{WeChat\allowbreak{}QRDetector}):} Table~\ref{tab:r5-ocr-fields} details the validation rules and automated test coverage across all seven structured Vietnamese CCCD fields (44/44 \texttt{pytest} regression tests passing; end-to-end sequential eKYC median latency = \textbf{2.89\,s}). Because collecting a large-scale annotated corpus of real citizens' CCCDs is restricted under Vietnam's Personal Data Protection Decree~13/2023/ND-CP, deterministic per-field verification is enforced via regex normalization, QR-to-OCR cross-checking, and fixture regression suites (\texttt{test\_ocr\_service.py}, \texttt{test\_qr\_service.py}, \texttt{cccd\_back\_qr.png}), while large-scale consented field-level Exact Match (EM) / Character Error Rate (CER) benchmarking is deferred to regulated production auditing.
+  \item \textbf{Document Tampering (\texttt{TamperNet\allowbreak{}TriStreamCNN}):} Evaluated on the official \textbf{FantasyID} split (284 validation images: Best F1 = \textbf{0.8113} at threshold $0.570$, P = $0.7701$, R = $0.8571$; 1,385 held-out test images: F1 = $0.4481$ at threshold $0.550$, AP = \textbf{0.7429}, face-attack recall = \textbf{79.33\%}, text-attack recall = $26.31\%$, median latency $252.4$\,ms). Because held-out test analysis revealed cross-device domain shift (unseen \texttt{iphone15} capture devices), the model is deliberately deployed in \textbf{advisory mode} (\texttt{AI\_TAMPER\_\allowbreak{}ADVISORY=true}) so tamper indicators inform Admin review without causing false automated rejections.
+  \item \textbf{Per-Field CCCD OCR \& QR Cross-Validation (\texttt{RapidOcrEngine} + \texttt{WeChat\allowbreak{}QRDetector}):} Table~\ref{tab:r5-ocr-fields} details the validation rules and automated test coverage across all seven structured Vietnamese CCCD fields (44/44 \texttt{pytest} regression tests passing; end-to-end sequential eKYC median latency = \textbf{2.89\,s}). Because collecting a large-scale annotated corpus of real citizens' CCCDs is restricted under Vietnam's Personal Data Protection Decree~13/2023/ND-CP, deterministic per-field verification is enforced via regex normalization, QR-to-OCR cross-checking, and fixture regression suites (\texttt{test\_ocr\_\allowbreak{}service.py}, \texttt{test\_qr\_\allowbreak{}service.py}, \texttt{cccd\_back\_\allowbreak{}qr.png}), while large-scale consented field-level Exact Match (EM) / Character Error Rate (CER) benchmarking is deferred to regulated production auditing.
 \end{itemize}
 
 \begin{center}
 \captionof{table}{Structured Vietnamese CCCD field extraction, validation rules, and verification status}
 \label{tab:r5-ocr-fields}
 \small\setlength{\tabcolsep}{3.5pt}
-\begin{tabularx}{\textwidth}{|L{2.8cm}|L{3.4cm}|Y|C{2.4cm}|}
+\begin{tabularx}{\linewidth}{|L{3.2cm}|L{3.0cm}|Y|C{2.4cm}|}
 \hline
 \rowcolor{headerbg}\hd{CCCD Field} & \hd{Extraction Source} & \hd{Format \& Cross-Validation Rule} & \hd{Automated Suite} \\ \hline
 \texttt{document\_number} & Front OCR + Front QR & Strict 12-digit numeric pattern; exact match between OCR and QR; unique check against approved DB records & Pass (unit + QR) \\ \hline
@@ -644,58 +650,45 @@ Video-level (Aggregate PAIs) & TTA disabled (\texttt{AI\_FAS\_TTA=false}) & 0.00
 \end{center}
 
 \subsubsection{CV--Job Matching \& CV Parser Evaluation, \texttt{finalScore} Formula \& Weight Basis}
-Frevia's two-stage \texttt{cv-matching} service retrieves up to 100 eligible candidates via PostgreSQL \texttt{pgvector} HNSW cosine search over 1,024-dimensional \texttt{BAAI/bge-m3} embeddings and ranks matches using a \textbf{transparent multi-factor score breakdown} paired with an evidence-grounded explanation layer (\texttt{UC-44.05}). Every criterion normalized to $[0, 1]$ is combined into the composite score (with automatic weight renormalization whenever optional fields are omitted and a $0.25$ relevance floor):
+Frevia's two-stage \texttt{cv-matching} service retrieves up to 100 eligible candidates via PostgreSQL \texttt{pgvector} HNSW cosine search over 1,024-dimensional \texttt{BAAI/bge-m3} embeddings and ranks matches using a \textbf{transparent multi-factor score breakdown} paired with an evidence-grounded explanation layer (\texttt{UC-44.05}, powered by Google Gemini API via API key as primary with optional local Ollama \texttt{qwen3:4b} fallback). Every criterion normalized to $[0, 1]$ is combined into the composite score (with automatic weight renormalization whenever optional fields are omitted and a $0.25$ relevance floor):
 \[
 \text{finalScore} = 0.40\,S_{\mathrm{semantic}} + 0.35\,S_{\mathrm{skills}} + 0.15\,S_{\mathrm{experience}} + 0.05\,S_{\mathrm{budget}} + 0.05\,S_{\mathrm{preferences}}
 \]
-where $S_{\mathrm{semantic}}$ blends full-document cosine similarity (40\%) with four weighted profile sections (60\%: 40\% skills, 30\% experience and projects, 25\% role and domain, 5\% credentials). Offline evaluation spans both recommendation directions and the structured CV parser:
+where $S_{\mathrm{semantic}}$ blends full-document cosine similarity (40\%) with four weighted freelance sections (60\%: 40\% skills, 30\% experience and projects, 25\% role and domain, 5\% credentials), and $S_{\mathrm{skills}}$ computes direct alias-normalized skill coverage (80\% required / 20\% optional with production must-have shortfall gating, \texttt{must\_have\_penalty=True}). Offline evaluation is conducted on the held-out test split of \texttt{cnamuangtoun/\allowbreak{}resume-job-\allowbreak{}description-fit}: structured skill and experience tokens are extracted from raw CSV text via \texttt{hybrid.py} to simulate Frevia's Prisma/CV-parser inputs, while marketplace-only \texttt{budget} ($0.05$) and \texttt{preferences} ($0.05$) fields are automatically dropped by \texttt{renormalize\_missing=True}:
 \begin{itemize}
-  \item {\sloppy \textbf{Candidate Recommendation (JD $\to$ CV, \texttt{UC-44.03}):} Evaluated on \texttt{cnamuangtoun/\allowbreak{}resume-job-\allowbreak{}description-fit} (61 positive queries across 477 unique resumes; 71 total queries), Table~\ref{tab:r5-match-jd2cv}.\par}
-  \item \textbf{Job Recommendation (CV $\to$ JD, \texttt{UC-44.01}):} Evaluated in the reverse direction on \texttt{med2425/\allowbreak{}resume-job-fit-\allowbreak{}merged-v1} (272 valid CV queries across 41 candidate jobs), Table~\ref{tab:r5-match-cv2jd}.
-  \item \textbf{Structured CV / JD Section Parser (\texttt{UC-07.07}):} Evaluated on 50 human-annotated documents (\texttt{ground\_truth\_\allowbreak{}eval\_50.json}), achieving \textbf{93.55\% Precision} (116 TP, 8 FP), \textbf{84.06\% Recall} (22 FN), \textbf{88.55\% F1}, and a \textbf{6.45\% False Positive Rate}.
+  \item {\sloppy \textbf{Per-Query Candidate Reranking (\texttt{UC-44.01}/\texttt{UC-44.03}):} Evaluated over the judged pair pool of the held-out test split (1,759 judged pairs across 71 JD queries, averaging $\approx 25$ judged resumes per query drawn from 477 unique CVs; all models are asserted on the exact same 61 positive queries), Table~\ref{tab:r5-match-jd2cv}. Among the 61 positive test JDs, 54/61 yield extracted skills (the 7 zero-skill JDs remain in the 61-query pool via uniform tie-breaking rather than being dropped) and 1/61 yields explicit years of experience (467/477 CVs with skills, 21/477 with experience). Labels map to graded relevance (\texttt{No Fit} $= 0$, \texttt{Potential Fit} $= 1$, \texttt{Good Fit} $= 2$) for \texttt{NDCG@k}, with $\mathrm{rel} \ge 1$ for \texttt{P@k}, \texttt{MRR}, and \texttt{MAP} (averaged across 50 random tie-breaking shuffles).\par}
+  \item \textbf{Section-Level CV / JD Parser (\texttt{UC-07.07}):} Evaluated on 50 human-annotated documents (25 CVs and 25 JDs sampled from the same dataset) using micro-averaged \textbf{section-block detection} (identifying canonical section headings/blocks against ground truth, rather than token-level entity spans), achieving \textbf{93.55\% Precision}, \textbf{84.06\% Recall}, and \textbf{88.55\% F1} (CV-only: \textbf{97.87\%} Skills F1, \textbf{100.0\%} Experience F1 across the 25 CVs, and \textbf{95.92\%} overall CV F1).
 \end{itemize}
 
-\begin{center}
-\captionof{table}{Candidate recommendation (JD $\to$ CV) ranking benchmarks on \texttt{resume-job-\allowbreak{}description-\allowbreak{}fit} (61 positive queries, 477 CVs)}
+\noindent\begin{minipage}{\linewidth}
+\centering
+\captionof{table}{Held-out test split per-query reranking progression on \texttt{cnamuangtoun/\allowbreak{}resume-job-\allowbreak{}description-\allowbreak{}fit} judged pool (exact same 61 positive queries, $\approx 25$ judged CVs/query from 477 unique CVs)}
 \label{tab:r5-match-jd2cv}
-\small\setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\textwidth}{|Y|c|c|c|c|c|c|}
+\small\setlength{\tabcolsep}{2.8pt}
+\begin{tabularx}{\linewidth}{|Y|c|c|c|c|c|c|c|}
 \hline
-\rowcolor{headerbg}\hd{Model / Configuration} & \hd{NDCG@5} & \hd{NDCG@10} & \hd{P@5} & \hd{P@10} & \hd{MRR} & \hd{Latency} \\ \hline
-Random Ranking (Floor) & 0.5280 & 0.5743 & 0.4877 & 0.4685 & 0.6639 & -- \\ \hline
-BM25 / TF-IDF (Lexical) & 0.6439 & 0.6720 & 0.5344 & 0.4984 & 0.7441 & 3.33\,ms \\ \hline
-BGE-M3 Single-Vector (Flat) & 0.6620 & 0.6910 & 0.5574 & 0.5180 & 0.7630 & 0.02\,ms \\ \hline
-BGE-M3 Section-Aware & 0.6907 & 0.7084 & \textbf{0.5705} & \textbf{0.5197} & \textbf{0.8294} & 0.08\,ms \\ \hline
-Calibrated Hybrid (Deployed) & \textbf{0.7014} & \textbf{0.7212} & 0.5574 & 0.5180 & 0.8087 & 2.51\,ms \\ \hline
-Full Cross-Encoder (MiniLM) & 0.6160 & 0.6437 & 0.5344 & 0.4918 & 0.7473 & 1,081.89\,ms \\ \hline
+\rowcolor{headerbg}\hd{Model / Pipeline Stage} & \hd{NDCG@5} & \hd{NDCG@10} & \hd{P@5} & \hd{P@10} & \hd{MRR} & \hd{MAP} & \hd{Score Lat.*} \\ \hline
+Random Ranking (Floor) & 0.5249 & 0.5695 & 0.4787 & 0.4574 & 0.6895 & 0.5709 & -- \\ \hline
+Skills Only (Direct/Alias) & 0.6457 & 0.6735 & 0.5307 & 0.4903 & 0.7613 & 0.6841 & 6.94\,ms \\ \hline
+BM25 / TF-IDF (Lexical) & 0.6436 & 0.6805 & 0.5279 & 0.5098 & 0.7647 & 0.6883 & 7.81\,ms \\ \hline
+BGE-M3 Single-Vector (Flat) & 0.6548 & 0.6949 & \textbf{0.5541} & \textbf{0.5262} & 0.7735 & 0.7171 & 0.03\,ms \\ \hline
+BGE-M3 Section-Aware ($S_{\mathrm{semantic}}$) & 0.6654 & 0.7005 & \textbf{0.5541} & 0.5180 & 0.7980 & 0.7381 & 0.28\,ms \\ \hline
+\textbf{Frevia \texttt{finalScore} (Deployed)**} & \textbf{0.6901} & \textbf{0.7176} & 0.5508 & 0.5148 & \textbf{0.8211} & \textbf{0.7400} & 13.49\,ms \\ \hline
 \end{tabularx}
-\end{center}
+\par\vspace{2pt}{\footnotesize\textit{*Score Lat. measures in-memory per-query scoring latency over precomputed embeddings and extracted skill lists (excluding BGE-M3 encoding and PostgreSQL \texttt{pgvector} network/DB I/O); BM25 includes query-time lexical tokenization. **Production config: $0.40/0.35/0.15/0.05/0.05$ with \texttt{renormalize\_missing=True} and \texttt{must\_have\_penalty=True} (54/61 positive JDs with skills, 1/61 with experience; budget/preferences dropped automatically).}}
+\end{minipage}\par\vspace{6pt}
 
-\begin{center}
-\captionof{table}{Job recommendation (CV $\to$ JD) ranking benchmarks on \texttt{resume-job-\allowbreak{}fit-merged-v1} (272 valid CV queries, 41 JDs)}
-\label{tab:r5-match-cv2jd}
-\small\setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\textwidth}{|Y|c|c|c|c|c|}
-\hline
-\rowcolor{headerbg}\hd{Model / Configuration} & \hd{NDCG@5} & \hd{NDCG@10} & \hd{P@5} & \hd{MRR} & \hd{MAP} \\ \hline
-Random Ranking (Floor) & 0.2776 & 0.3304 & 0.4088 & 0.5880 & 0.4650 \\ \hline
-BM25 / TF-IDF (Lexical) & 0.5208 & 0.5728 & 0.6471 & 0.8162 & 0.6467 \\ \hline
-Single-Vector Dense (Flat) & 0.5303 & 0.5540 & 0.6596 & \textbf{0.8324} & 0.6285 \\ \hline
-Section-Aware Dense & 0.5453 & 0.5725 & 0.6743 & 0.8211 & 0.6400 \\ \hline
-Calibrated Hybrid (Deployed) & \textbf{0.5880} & \textbf{0.6401} & \textbf{0.7000} & 0.8202 & \textbf{0.6853} \\ \hline
-\end{tabularx}
-\end{center}
-
-\noindent\textbf{Weight Basis \& Sensitivity Verification:} Semantic context ($0.40$) and explicit skill coverage ($0.35$) account for $75\%$ of the score because technical alignment is the primary hiring requirement, experience ($0.15$) separates seniority levels, and negotiable budget ($0.05$) and preferences ($0.05$) act as light tie-breakers. Grid sensitivity sweeps on the 50-query / 1,627-pair training split confirmed low hyperparameter brittleness across section weight presets (\texttt{NDCG@10} varying by $< 0.004$) and peak dense--lexical fusion at $\alpha \in [0.5, 0.6]$. On JD $\to$ CV, Calibrated Hybrid reaches \texttt{NDCG@10 = 0.7212} (\texttt{MAP = 0.7392}) at $2.51$\,ms/query (over $430\times$ faster than Cross-Encoder reranking); on CV $\to$ JD, it achieves \texttt{P@5 = 0.7000} and improves \texttt{NDCG@10} by $+0.0860$ over Single-Vector Dense ($t = 8.753$, $p = 2.28 \times 10^{-16}$).
+\noindent\textbf{Weight Basis \& Layer Progression:} The composite weights ($0.40/0.35/0.15/0.05/0.05$) are domain-initialized priors tailored to short-term fixed-price freelance hiring: semantic context ($0.40$) and explicit skill coverage ($0.35$) together carry $75\%$ of the score because technical competence is the primary prerequisite, experience ($0.15$) differentiates seniority, and budget ($0.05$) and work preferences ($0.05$) act as light tie-breakers because fixed-price rates are typically negotiated during proposal submission. All weights are externalized in \texttt{configs/base.yaml} so they can be recalibrated without code changes once live user-interaction telemetry accumulates. Empirically (Table~\ref{tab:r5-match-jd2cv}), each layer improves top-rank quality on the held-out test set: BGE-M3 Section-Aware lifts \texttt{MRR} ($+0.0245$) and \texttt{MAP} ($+0.0210$) over Single-Vector Flat, and full production \texttt{finalScore} (\texttt{must\_have\_penalty=True}) reaches \texttt{NDCG@5} $= 0.6901$ ($+0.0247$), \texttt{NDCG@10} $= 0.7176$ ($+0.0171$ over $S_{\mathrm{semantic}}$ only; $+0.0441$ over $S_{\mathrm{skills}}$ only), \texttt{MRR} $= 0.8211$, and \texttt{MAP} $= 0.7400$ (disabling \texttt{must\_have\_penalty} yields nearly identical \texttt{NDCG@10} $= 0.7178$, confirming stability while preserving the core-skill safeguard).
 
 \subsubsection{AI Content Moderation Evaluation (Full Multilingual System)}
 The deployed multilingual \texttt{AIModeration\allowbreak{}Content} pipeline routes incoming text through a language detector (\texttt{FastText} / \texttt{langid}), applies language-specific Lexicon/Rule engines alongside Vietnamese (\texttt{sensitiveai-\allowbreak{}vi-custom}, \texttt{mDeBERTa-v3-base}) and English (\texttt{sensitiveai-\allowbreak{}en-stage2}, \texttt{Davidson et al.}) transformer classifiers, and fuses scores via per-channel thresholds ($< 0.30$ \texttt{ALLOW}; $0.30$--$0.50$ \texttt{REVIEW}; $\ge 0.50$ \texttt{BLOCK}). Tables~\ref{tab:r5-mod-components} and~\ref{tab:r5-mod-e2e} summarize the measured component-level and full multilingual system results across all evaluated datasets.
 
-\begin{center}
+\noindent\begin{minipage}{\linewidth}
+\centering
 \captionof{table}{Component-level benchmarks: Language Detection, Rule Engines, and Monolingual Classifiers}
 \label{tab:r5-mod-components}
 \small\setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\textwidth}{|Y|L{3.5cm}|c|c|c|c|c|}
+\begin{tabularx}{\linewidth}{|Y|L{3.5cm}|c|c|c|c|c|}
 \hline
 \rowcolor{headerbg}\hd{Component} & \hd{Test Dataset (Size)} & \hd{Acc / Spec.} & \hd{M-F1} & \hd{HATE} & \hd{OFF.} & \hd{CLEAN} \\ \hline
 Language Detection (VI) & ViNLI (29,934 sents) & 99.97\% & -- & -- & -- & -- \\ \hline
@@ -707,13 +700,13 @@ AI Classifier Only (VI) & UIT-ViHSD Test (6,680) & 87.11\% & 66.08\% & 61.97\% &
 AI Classifier Only (EN) & Davidson Hate Speech EN (2,478) & 90.84\% & 76.76\% & 45.05\% & 94.39\% & 90.83\% \\ \hline
 Clean EN News False-Positive Check & Wortschatz News (9,879) & 99.89\% & -- & -- & -- & -- \\ \hline
 \end{tabularx}
-\end{center}
+\end{minipage}\par\vspace{6pt}
 
 \begin{center}
 \captionof{table}{Full multilingual hybrid and end-to-end (E2E) moderation performance}
 \label{tab:r5-mod-e2e}
 \small\setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\textwidth}{|Y|L{3.6cm}|c|c|c|c|c|}
+\begin{tabularx}{\linewidth}{|Y|L{3.6cm}|c|c|c|c|c|}
 \hline
 \rowcolor{headerbg}\hd{System / Scope} & \hd{Test Dataset (Size)} & \hd{Acc (\%)} & \hd{M-F1} & \hd{HATE} & \hd{OFF.} & \hd{CLEAN} \\ \hline
 VI Hybrid (Fusion + Thresholds) & UIT-ViHSD Test (6,680) & 87.74\% & 66.02\% & 59.06\% & 44.94\% & 94.07\% \\ \hline
@@ -728,8 +721,8 @@ Bilingual Mixed (VI+EN) & Mixed Bilingual (1,000) & 87.20\% & 78.29\% & -- & -- 
 
 \subsubsection{Background AI Processing Resilience \& Caching Architecture Verification}
 \begin{itemize}
-  \item \textbf{Caching Strategy (No Redis in Single-Node Release):} The current single-host release does \textbf{not} deploy Redis (reserved for multi-replica horizontal scaling with \texttt{@socket.io/\allowbreak{}redis-adapter} under LI-13). Instead, caching is verified across three deterministic layers: (i)~\textbf{Client Server-State Cache} via TanStack Query with automatic mutation invalidation (\texttt{invalidate\allowbreak{}Queries}); (ii)~\textbf{24-Hour PostgreSQL Recommendation Cache} in \texttt{public."Recommendation"} with live post-filtering of closed/\allowbreak{}applied/\allowbreak{}dismissed records and cached verified explanations in \texttt{ai.match\_explanations}; and (iii)~\textbf{Persistent \texttt{pgvector} Embedding \& Content-Hash Deduplication} (\texttt{skip\_reembed=True}), preventing redundant LLM extraction and BGE-M3 re-embedding whenever CV/Job content is unchanged.
-  \item \textbf{Asynchronous CV/Job Processing, Timeout, Retry \& Resume Flow:} Entity updates write to the transactional \texttt{Embedding\allowbreak{}OutboxEvent} table (drained every $30$\,s in batches of 25, up to 5 attempts, with startup stuck-row recovery). Asynchronous CV parsing (\texttt{UC-07.07}) and manual refresh jobs (\texttt{UC-44.02}/\allowbreak{}\texttt{UC-44.04}) run in PostgreSQL \texttt{ai.processing\_jobs} (\texttt{PENDING} $\rightarrow$ \texttt{PROCESSING} $\rightarrow$ \texttt{READY}/\allowbreak{}\texttt{FAILED}/\allowbreak{}\texttt{CANCELLED}) across five tracked stages (\texttt{RECEIVED} $\rightarrow$ \texttt{EXTRACTING} $\rightarrow$ \texttt{PARSING} $\rightarrow$ \texttt{EMBEDDING} $\rightarrow$ \texttt{FINALIZING}) on a sequential background worker (\texttt{concurrency=1}, $1.0$\,s poll) streamed to clients via SSE with polling fallback. Permanent errors (encrypted/non-CV PDF) fail fast; transient errors retry with exponential backoff ($1.0 \times 2^{\text{attempt}-1}$\,s, up to 3 attempts); service restarts reclaim stale \texttt{PROCESSING} jobs exceeding $300$\,s, and active-job lookup (\texttt{GET /cv/\allowbreak{}analyze/\allowbreak{}active}) seamlessly resumes progress across browser reloads.
+  \item \textbf{Caching Strategy (No Redis in Single-Node Release):} The current single-host release does \textbf{not} deploy Redis (reserved for multi-replica horizontal scaling with \texttt{@socket.io/\allowbreak{}redis-adapter} under LI-13). Instead, caching is verified across three deterministic layers: (i)~\textbf{Client Server-State Cache} via TanStack Query with automatic mutation invalidation (\texttt{invalidate\allowbreak{}Queries}); (ii)~\textbf{24-Hour PostgreSQL Recommendation Cache} in \texttt{public.\allowbreak{}"Recommendation"} with live post-filtering of closed/\allowbreak{}applied/\allowbreak{}dismissed records and cached verified explanations in \texttt{ai.match\_\allowbreak{}explanations}; and (iii)~\textbf{Persistent \texttt{pgvector} Embedding \& Content-Hash Deduplication} (\texttt{skip\_\allowbreak{}reembed=True}), preventing redundant LLM extraction (Google Gemini API via API key primary / optional local Ollama \texttt{qwen3:4b} fallback) and BGE-M3 re-embedding whenever CV/Job content is unchanged.
+  \item \textbf{Asynchronous CV/Job Processing, Timeout, Retry \& Resume Flow:} Entity updates write to the transactional \texttt{Embedding\allowbreak{}OutboxEvent} table (drained every $30$\,s in batches of 25, up to 5 attempts, with startup stuck-row recovery). Asynchronous CV parsing (\texttt{UC-07.07}) and manual refresh jobs (\texttt{UC-44.02}/\allowbreak{}\texttt{UC-44.04}) run in PostgreSQL \texttt{ai.\allowbreak{}processing\_jobs} (\texttt{PENDING} $\rightarrow$ \texttt{PROCESSING} $\rightarrow$ \texttt{READY}/\allowbreak{}\texttt{FAILED}/\allowbreak{}\texttt{CANCELLED}) across five tracked stages (\texttt{RECEIVED} $\rightarrow$ \texttt{EXTRACTING} $\rightarrow$ \texttt{PARSING} $\rightarrow$ \texttt{EMBEDDING} $\rightarrow$ \texttt{FINALIZING}) on a sequential background worker (\texttt{concurrency=1}, $1.0$\,s poll) streamed to clients via SSE with polling fallback. Permanent errors (encrypted/non-CV PDF) fail fast; transient errors retry with exponential backoff ($1.0 \times 2^{\text{attempt}-1}$\,s, up to 3 attempts); service restarts reclaim stale \texttt{PROCESSING} jobs exceeding $150$\,s, and active-job lookup (\texttt{GET /cv/\allowbreak{}analyze/\allowbreak{}active}) seamlessly resumes progress across browser reloads.
 \end{itemize}
 \end{yellowhl}
 

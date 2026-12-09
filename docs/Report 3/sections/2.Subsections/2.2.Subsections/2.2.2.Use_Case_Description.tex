@@ -33,7 +33,7 @@ UC-03 & Logout &  & Client,\newline Freelancer,\newline Expert,\newline Admin & 
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-04 & Register &  & Guest & Allows users to create new accounts using email and password. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-05 & Forgot Password &  & Client,\newline Freelancer,\newline Expert & Allows users to request password reset via email verification link. \\
+UC-05 & Forgot Password &  & Client,\newline Freelancer,\newline Expert & \cellcolor{revBg}Allows users to reset passwords via 6-digit email OTP verification code. \\
 \hline
 UC-06.01 & View Roles List & \multirow{15.0}{2.75cm}{\centering\arraybackslash Role Management} & Admin & Retrieve list of all roles along with their assigned permissions. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
@@ -69,11 +69,11 @@ UC-08.03 & Delete Freelancer Skill &  & Freelancer & Remove a skill from the fre
 \hline
 UC-09.01 & View Portfolios List & \multirow{12.5}{2.75cm}{\centering\arraybackslash Portfolio Management} & Freelancer & Retrieve the list of portfolios created by the freelancer. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-09.02 & Add Portfolio &  & Freelancer & Create a new portfolio entry, with optional media file uploads. \\*
+UC-09.02 & Add Portfolio &  & Freelancer & \cellcolor{revBg}Create a new portfolio entry (title, description, technologies, and optional project URL). \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-09.03 & View Portfolio Details &  & Freelancer & View detailed information of a specific portfolio. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-09.04 & Update Portfolio &  & Freelancer & Update an existing portfolio's information and/or media. \\*
+UC-09.04 & Update Portfolio &  & Freelancer & \cellcolor{revBg}Update an existing portfolio's title, description, technologies, or project URL. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-09.05 & Delete Portfolio &  & Freelancer & Remove a portfolio from the freelancer's profile (soft delete). \\
 \hline
@@ -83,13 +83,13 @@ UC-10.02 & View Job Details &  & Guest,\newline Client,\newline Freelancer & Get
 \hline
 UC-11.01 & View My Jobs & \multirow{21.4}{2.75cm}{\centering\arraybackslash Job Management} & Client & Retrieve the client's own jobs with pagination, filtering by status, keywords, and sorting. Includes job status, budget, proposals count, and creation date. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-11.02 & Create Job &  & Client & Create and publish a new job. Required: title, description, budget, category, skills. Client/admin only. \\*
+UC-11.02 & Create Job &  & Client & \cellcolor{revBg}Create a new draft job (\texttt{DRAFT} status). Required: title, description, budget, category, skills. Client only. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-11.03 & Publish Job &  & Client & Publish a draft job and make it available for freelancers to view and submit proposals. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-11.04 & Update Job &  & Client & Edit job fields (title, description, budget, skills, status). Owner/admin only; restricted if active contract exists. \\*
+UC-11.04 & Update Job &  & Client & \cellcolor{revBg}Edit job fields (title, description, budget, skills, status). Owning Client only; restricted if active contract exists. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-11.05 & Delete Job &  & Client & Delete a job after checking active proposals/contracts. Owner/admin only. May use soft delete. \\*
+UC-11.05 & Delete Job &  & Client & \cellcolor{revBg}Soft-delete a job after checking active proposals/contracts. Owning Client only. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-11.06 & Close Job &  & Client & Allows clients to close an open job posting that has no active contracts so it no longer receives new proposals. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
@@ -97,19 +97,19 @@ UC-11.07 & Reopen Job &  & Client & Allows clients to reopen a closed or expired
 \hline
 UC-12.01 & View Bookmarked Jobs List & \multirow{7.5}{2.75cm}{\centering\arraybackslash Bookmarked Jobs Management} & Freelancer & List all jobs bookmarked by user, including job title, budget, client name, bookmark date. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-12.02 & Bookmark Job &  & Freelancer & Add job to bookmarks. Idempotent; duplicate requests ignored. \\*
+UC-12.02 & Bookmark Job &  & Freelancer & \cellcolor{revBg}Add job to bookmarks; duplicate requests return HTTP 400 (\texttt{JobAlreadyBookmarkedException}). \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-12.03 & Remove Bookmark &  & Freelancer & Remove bookmark from a job. Returns 404 if not bookmarked. \\
 \hline
-UC-13.01 & Create Contract & \multirow{16.7}{2.75cm}{\centering\arraybackslash Contract Management (Part 1)} & Client & Insert into contracts (job\_id, client\_id, freelancer\_id, terms, total\_amount, deposit\_percent). \\*
+UC-13.01 & Create Contract & \multirow{16.7}{2.75cm}{\centering\arraybackslash Contract Management (Part 1)} & Client & \cellcolor{revBg}Insert into contracts (proposal\_id, job\_id, client\_id, freelancer\_id, terms, total\_amount, expires\_at) and initial milestones. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-13.02 & Update Contract &  & Client & Update terms, total\_amount, deposit\_percent of a contract before signing. \\*
+UC-13.02 & Update Contract &  & Client & \cellcolor{revBg}Update terms, total\_amount, and expires\_at of a contract before activation. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-13.03 & Complete Contract &  & Client & Mark contract COMPLETED after all milestones done. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-13.04 & View Contracts List &  & Client,\newline Freelancer,\newline Admin & Get all contracts where user is client or freelancer (contracts table). \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-13.05 & View Contract Details &  & Client,\newline Freelancer,\newline Admin & Get contract details: terms, total\_amount, deposit\_percent, status, signatures, milestones. \\*
+UC-13.05 & View Contract Details &  & Client,\newline Freelancer,\newline Admin & \cellcolor{revBg}Get contract details: terms, total\_amount, platform fees, status, signatures, milestones. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-13.06 & Sign Contract &  & Client,\newline Freelancer & Set signed\_by\_client or signed\_by\_freelancer = true. \\
 \hline
@@ -123,7 +123,7 @@ UC-13.10 & Upload Contract File &  & Client,\newline Freelancer & Insert into sh
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-13.11 & Delete Contract File &  & Client,\newline Freelancer & Soft-delete file (set deleted\_at). \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-13.12 & Reject Contract Offer &  & Freelancer & Freelancer rejects contract proposal with mandatory reason \\
+UC-13.12 & Reject Contract Offer &  & Freelancer & \cellcolor{revBg}Freelancer rejects contract proposal with an optional decline reason. \\
 \hline
 UC-14.01 & View Forum Categories List & \multirow{7.0}{2.75cm}{\centering\arraybackslash Forum Browsing} & Guest,\newline Client,\newline Freelancer & Retrieve all forum categories (forum\_categories: name, description). \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
@@ -167,7 +167,7 @@ UC-18.01 & View Sessions List & \multirow{12.1}{2.75cm}{\centering\arraybackslas
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-18.02 & View Session Details &  & Client,\newline Freelancer,\newline Expert,\newline Admin & View login session information (device, IP address, login time, approximate location, etc.) \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-18.03 & Revoke Session &  & Client,\newline Freelancer,\newline Expert & Log out of a specific device remotely. \\
+UC-18.03 & Revoke Session &  & \cellcolor{revBg}Client,\newline Freelancer,\newline Expert,\newline Admin & Log out of a specific device remotely. \\
 \hline
 UC-19.01 & Create Forum Category & \multirow{15.0}{2.75cm}{\centering\arraybackslash Forum Category Management} & Admin & Allows admins to create a new forum category. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
@@ -211,9 +211,9 @@ UC-24.04 & Delete Saved Search &  & Freelancer & Permanently delete a saved sear
 \hline
 UC-25.01 & View Job Alerts List & \multirow{13.1}{2.75cm}{\centering\arraybackslash Job Alert Management} & Freelancer & List all job alerts with criteria, frequency (daily/weekly/instant), and notification channel. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-25.02 & View Job Alert Details &  & Freelancer & View alert configuration: filters, frequency, active status, last triggered time. \\*
+UC-25.02 & View Job Alert Details &  & Freelancer & \cellcolor{revBg}View alert configuration (filters, frequency, active status) and query matching open jobs on demand. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-25.03 & Create Job Alert &  & Freelancer & Create alert with criteria, frequency, and delivery channel. System auto-sends matching job notifications. \\*
+UC-25.03 & Create Job Alert &  & Freelancer & \cellcolor{revBg}Create a saved job alert rule with criteria, frequency, and delivery channel for on-demand matching job queries. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-25.04 & Update Job Alert &  & Freelancer & Update alert: criteria, frequency, channels, on/off. Only owner. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
@@ -299,17 +299,17 @@ UC-33.01 & Switch Role & \multirow{10.4}{2.75cm}{\centering\arraybackslash Accou
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-33.02 & Join New Role &  & Client,\newline Freelancer & Allows users with a primary role to add the missing complementary role. The new role becomes the primary role, a new JWT is issued immediately, and role switching is enabled without requiring re-login. \\
 \hline
-UC-34.01 & View My Proposals List & \multirow{16.8}{2.75cm}{\centering\arraybackslash Proposal Management (Part 1)} & Freelancer & Freelancer retrieves list of all proposals they have submitted across jobs, with status (pending, accepted, rejected, withdrawn). \\*
+UC-34.01 & View My Proposals List & \multirow{16.8}{2.75cm}{\centering\arraybackslash Proposal Management (Part 1)} & Freelancer & \cellcolor{revBg}Freelancer retrieves list of all proposals across jobs, with status (\texttt{DRAFT}, \texttt{SUBMITTED}, \texttt{HIRED}, \texttt{REJECTED}, \texttt{WITHDRAWN}, \texttt{EXPIRED}). \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-34.02 & View My Proposal Details &  & Freelancer & Freelancer views the full details of their submitted proposal, including cover letter, bid amount, estimated duration, attachments, job information, and current status. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-34.03 & Submit Proposal &  & Freelancer & Freelancer submits a proposal for a job: cover letter, bid amount, estimated duration, optional attachments. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-34.04 & Update Proposal &  & Freelancer & Freelancer updates proposal details (cover letter, bid, duration) only when status is PENDING. \\*
+UC-34.04 & Update Proposal &  & Freelancer & \cellcolor{revBg}Freelancer updates proposal details (cover letter, bid, duration) only when status is \texttt{DRAFT} or \texttt{SUBMITTED}. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-34.05 & Withdraw Proposal &  & Freelancer & Freelancer withdraws a submitted proposal (status becomes WITHDRAWN). Cannot withdraw if already accepted. \\
+UC-34.05 & Withdraw Proposal &  & Freelancer & Freelancer withdraws a submitted proposal (status becomes WITHDRAWN). Cannot withdraw if already hired. \\
 \hline
-UC-34.06 & Accept Proposal & \multirow{12.9}{2.75cm}{\centering\arraybackslash Proposal Management (Part 2)} & Client & Client accepts a freelancer's proposal, changing status to ACCEPTED. May trigger contract creation. \\*
+UC-34.06 & Accept Proposal & \multirow{12.9}{2.75cm}{\centering\arraybackslash Proposal Management (Part 2)} & Client & \cellcolor{revBg}Client accepts a freelancer's proposal, changing status to \texttt{HIRED} and enabling contract creation. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-34.07 & Reject Proposal &  & Client & Client rejects a proposal, status becomes REJECTED. Optionally provide a reason. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
@@ -441,7 +441,7 @@ UC-45.10 & View Payment Transactions History &  & Client,\newline Freelancer & V
 \hline
 \rowcolor{revBg}UC-46.01 & Moderate Content by AI & AI Content Moderation & Client,\newline Freelancer & Automatically score forum post content via AI before publishing: \texttt{BLOCK} $\rightarrow$ \texttt{REJECTED} (visible in admin trash for restore); \texttt{REVIEW} $\rightarrow$ \texttt{PENDING} for manual admin review; \texttt{ALLOW} (or fail-open when \texttt{ai-moderation} is unavailable) $\rightarrow$ \texttt{APPROVED} and visible immediately. \\
 \hline
-UC-47.01 & Scan Face and Detect Duplicate Identity & AI Face Scan \& Identity Check & Client,\newline Freelancer & Scan the face from the uploaded image using AI, extract identity info (full name, DOB, ID number, document type, file\_url) and store it in the database; then compare against existing verification records to detect duplicates (same ID number / same face) and flag repeated registrations. \\
+\rowcolor{revBg}UC-47.01 & Scan Face and Detect Duplicate Identity & AI Face Scan \& Identity Check & Client,\newline Freelancer & Scan the face and CCCD via \texttt{id-verification} AI, extract identity fields (full name, DOB, ID number, document type), check duplicates by approved \texttt{identityNumber}, and apply threshold-gated approval ($\ge 0.55$ auto-approved, $0.30$--$0.54$ routed to \texttt{PENDING} admin review, $< 0.30$ or duplicate rejected immediately without persisting a row). \\
 \hline
 UC-48.01 & View Job Categories List & \multirow{15.0}{2.75cm}{\centering\arraybackslash Job Category Management (Admin)} & Admin & Retrieve and manage the list of job categories in the system. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
@@ -465,7 +465,7 @@ UC-49.04 & Reject Profile Update Request &  & Admin & Admin rejects a request an
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-49.05 & View Profile Update Request History &  & Admin & Admin views the history of previously processed profile update requests (approved/rejected). \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-49.06 & Update Profile Expert &  & Expert & Edit the expert profile on the homepage. \\
+UC-49.06 & Update Profile Expert &  & Expert & \cellcolor{revBg}Edit the expert profile via \texttt{/admin/profile} (submitted as a pending revision for administrator approval). \\
 \hline
 UC-50.01 & View Job Categories List & \multirow{5.0}{2.75cm}{\centering\arraybackslash Job Category (Freelancer)} & Freelancer & Retrieve the list of available job categories for browsing and job creation. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}

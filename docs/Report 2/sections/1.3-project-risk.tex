@@ -28,10 +28,10 @@ The following risks have been identified from the project backlog and from the t
     & High & Medium &
     Detect onboarding completion from the account status instead of assuming success after the redirect [3]. Block payout-dependent actions until the account is verified, show the reason to the user, and document the supported countries in the limitation section of Report 1. \\
 \hline
-3 & \textbf{\revtext{Internal AI microservice unavailability}}
-(curriculum vitae analysis and identity verification both call \revtext{containerized FastAPI services outside the TypeScript monorepo})
+\rowcolor{revBg}3 & \textbf{AI microservice unavailability \& external Gemini API dependency}
+(\texttt{id-verification}, \texttt{cv-matching} using \texttt{BAAI/bge-m3} + \texttt{pgvector} and Google Gemini API via API key as primary with optional local Ollama \texttt{qwen3:4b} fallback, and \texttt{ai-moderation} on port 8000 face timeouts, quota/rate limits, or resource contention)
     & High & High &
-    Keep both integrations behind a single service class with an explicit timeout. Return a clear error instead of a silent failure, allow the user to retry, and keep administrative manual review as the fallback for identity verification. Develop the frontend against a stub response so that UI work is never blocked by the AI service. \\
+    Wrap every AI integration in a dedicated backend service with explicit timeouts and exponential-backoff retries. For \texttt{cv-matching}, deterministic vector retrieval and multi-factor \texttt{finalScore} ranking remain operational even when Gemini API is throttled, 24-hour recommendation and explanation caches absorb outages, and local Ollama (\texttt{qwen3:4b}) provides an offline fallback. Keep Administrator manual review as the fallback for eKYC and fail-open \texttt{APPROVED} (\texttt{SERVICE\_UNAVAILABLE}) for \texttt{ai-moderation}. \\
 \hline
 4 & \textbf{Identity document accuracy and privacy}
 (sensitive personal documents are uploaded, stored, and reviewed by administrators)
