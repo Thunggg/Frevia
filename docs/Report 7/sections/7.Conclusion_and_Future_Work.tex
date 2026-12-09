@@ -25,6 +25,6 @@ Building upon the decoupled monorepo and provider abstractions established in Fr
     \item \textbf{Multi-Currency \& Regional Payment Rails:} Extend the \texttt{PaymentService} abstraction to support domestic Vietnamese e-wallets (VNPay, MoMo) and localized multi-currency settlement alongside Stripe Connect.
     \item \textbf{Hourly Billing \& Timesheet Tracking:} Activate hourly engagement contracts with verifiable work logs feeding directly into the existing weekly/milestone Stripe transfer ledger.
     \item \textbf{Native Mobile Clients (iOS / Android):} Build companion mobile apps using React Native or Flutter consuming the existing OpenAPI/Swagger REST endpoints and JWT session layer.
-    \item \textbf{Distributed WebSocket \& Real-Time Push:} Plug Redis Pub/Sub (\texttt{@socket.io/redis-adapter}) into the Socket.IO gateway to support horizontal container autoscaling and push real-time notifications without polling.
+    \item \textbf{Distributed WebSocket \& Real-Time Push:} Plug Redis Pub/Sub (\texttt{@socket.io/redis-adapter}) into the Socket.IO gateway to distribute messaging and notification events across horizontally scaled API replicas.
     \item \textbf{Multilingual OCR \& Two-Factor Hardware TOTP:} Expand eKYC extraction to international passports/visas and expose the schema-ready TOTP 2FA, invoice PDF generation, and completion certificate modules directly in the web UI.
 \end{enumerate}
