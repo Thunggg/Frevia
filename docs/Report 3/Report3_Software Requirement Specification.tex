@@ -319,6 +319,16 @@
   \fnhead{Screen Layout (Mock-up Description)}%
   \screenfigure[#1]{#2}{#3}}
 
+\newcommand{\screenfieldyellow}[3][0.88]{%
+  \fnhead{Screen Layout (Mock-up Description)}%
+  \begin{figure}[H]
+    \centering
+    \setlength{\fboxrule}{1.2pt}\setlength{\fboxsep}{5pt}%
+    \fcolorbox{yellow!80!orange}{yellow!30}{\includegraphics[width=#1\linewidth,height=0.70\textheight,keepaspectratio]{#2}}%
+    \setlength{\fboxrule}{\ringwidth}%
+    \caption{#3}
+  \end{figure}}
+
 \newcommand{\screenfieldpair}[3]{%
   \fnhead{Screen Layout (Mock-up Description)}%
   \screenfigurepair{#1}{#2}{#3}}

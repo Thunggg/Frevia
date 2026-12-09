@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  9 DEC 2026 10:20
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  9 DEC 2026 10:26
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1184,7 +1184,7 @@ png)
 <use images/freelancer/m5_01_upload_identity_documents.png>
 Package pdftex.def Info: images/freelancer/m5_01_upload_identity_documents.png 
  used on input line 17.
-(pdftex.def)             Requested size: 418.82375pt x 314.11833pt.
+(pdftex.def)             Requested size: 409.71692pt x 307.28679pt.
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <12> not available
 (Font)              Font shape `T1/cmtt/m/n' tried instead on input line 28.
  [50 <./images/freelancer/m5_01_upload_identity_documents.png (PNG copy)>] [51]
@@ -1195,17 +1195,11 @@ ng)
 <use images/freelancer/m5_02_view_verification_status.png>
 Package pdftex.def Info: images/freelancer/m5_02_view_verification_status.png  
 used on input line 50.
-(pdftex.def)             Requested size: 418.82375pt x 314.11833pt.
-
-
-Package mdframed Warning: You got a bad break
-(mdframed)                because the last box will be empty
-(mdframed)                you have to change it manually
-(mdframed)                by changing the text, the space
-(mdframed)                or something else on input line 61.
-
-[52 <./images/freelancer/m5_02_view_verification_status.png (PNG copy)>]
-[53]
+(pdftex.def)             Requested size: 409.71692pt x 307.28679pt.
+Package mdframed Info: Box was splittet wrong
+ starting loop to iterate the splitting point
+(mdframed)              on input line 61.
+ [52 <./images/freelancer/m5_02_view_verification_status.png (PNG copy)>] [53]
 <images/expert/m13_01_expert_user_management.png, id=1136, 925.056pt x 491.436p
 t>
 File: images/expert/m13_01_expert_user_management.png Graphic file (type png)
@@ -1236,8 +1230,9 @@ File: images/expert/m13_03_expert_credentials_status.png Graphic file (type png
 Package pdftex.def Info: images/expert/m13_03_expert_credentials_status.png  us
 ed on input line 174.
 (pdftex.def)             Requested size: 450.0pt x 213.16423pt.
-) (sections/sec3_m10_job_browsing_management.tex [56 <./images/expert/m13_03_ex
-pert_credentials_status.png>]
+)
+(sections/sec3_m10_job_browsing_management.tex [56 <./images/expert/m13_03_expe
+rt_credentials_status.png>]
 <images/jobs_proposals/m10_01_view_job_list_freelancer_guide.png, id=1184, 1445
 .4pt x 903.375pt>
 File: images/jobs_proposals/m10_01_view_job_list_freelancer_guide.png Graphic f
@@ -1337,7 +1332,8 @@ File: images/jobs_proposals/m11_07_reopen_job_guide.png Graphic file (type png)
 Package pdftex.def Info: images/jobs_proposals/m11_07_reopen_job_guide.png  use
 d on input line 240.
 (pdftex.def)             Requested size: 409.71692pt x 256.07233pt.
- [68 <./images/jobs_proposals/m11_07_reopen_job_guide.png (PNG copy)>]
+
+[68 <./images/jobs_proposals/m11_07_reopen_job_guide.png (PNG copy)>]
 <images/jobs_proposals/m12_01_view_bookmarked_jobs_guide.png, id=1299, 1445.4pt
  x 903.375pt>
 File: images/jobs_proposals/m12_01_view_bookmarked_jobs_guide.png Graphic file 
@@ -1346,8 +1342,8 @@ File: images/jobs_proposals/m12_01_view_bookmarked_jobs_guide.png Graphic file
 Package pdftex.def Info: images/jobs_proposals/m12_01_view_bookmarked_jobs_guid
 e.png  used on input line 265.
 (pdftex.def)             Requested size: 409.71692pt x 256.07233pt.
-
-[69 <./images/jobs_proposals/m12_01_view_bookmarked_jobs_guide.png (PNG copy)>]
+ [69 <./images/jobs_proposals/m12_01_view_bookmarked_jobs_guide.png (PNG copy)>
+]
 <images/jobs_proposals/m12_02_bookmark_job_guide.png, id=1310, 1445.4pt x 903.3
 75pt>
 File: images/jobs_proposals/m12_02_bookmark_job_guide.png Graphic file (type pn
@@ -1356,7 +1352,7 @@ g)
 Package pdftex.def Info: images/jobs_proposals/m12_02_bookmark_job_guide.png  u
 sed on input line 291.
 (pdftex.def)             Requested size: 409.71692pt x 256.07233pt.
-[70 <./images/jobs_proposals/m12_02_bookmark_job_guide.png (PNG copy)>]
+ [70 <./images/jobs_proposals/m12_02_bookmark_job_guide.png (PNG copy)>]
 <images/jobs_proposals/m12_03_remove_bookmark_guide.png, id=1320, 1445.4pt x 90
 3.375pt>
 File: images/jobs_proposals/m12_03_remove_bookmark_guide.png Graphic file (type
@@ -2131,7 +2127,7 @@ File: images/admin/identity/m35_01_guide.png Graphic file (type png)
 <use images/admin/identity/m35_01_guide.png>
 Package pdftex.def Info: images/admin/identity/m35_01_guide.png  used on input 
 line 79.
-(pdftex.def)             Requested size: 418.82375pt x 261.76527pt.
+(pdftex.def)             Requested size: 409.71692pt x 256.07233pt.
  [154 <./images/admin/moderation/m34_03_guide.png (PNG copy)>]
 Overfull \hbox (5.32852pt too wide) in paragraph at lines 98--99
 []\T1/ptm/b/n/12 Screen Name & Route Path: \T1/ptm/m/n/12 ID Ver-i-fi-ca-tion M
@@ -2145,13 +2141,13 @@ File: images/admin/identity/m35_02_id_review_guide.png Graphic file (type png)
 <use images/admin/identity/m35_02_id_review_guide.png>
 Package pdftex.def Info: images/admin/identity/m35_02_id_review_guide.png  used
  on input line 103.
-(pdftex.def)             Requested size: 418.82375pt x 383.92241pt.
+(pdftex.def)             Requested size: 409.71692pt x 375.57275pt.
 <images/admin/identity/m35_compare_faces.png, id=2234, 1445.4pt x 923.45pt>
 File: images/admin/identity/m35_compare_faces.png Graphic file (type png)
 <use images/admin/identity/m35_compare_faces.png>
 Package pdftex.def Info: images/admin/identity/m35_compare_faces.png  used on i
 nput line 107.
-(pdftex.def)             Requested size: 418.82375pt x 267.58228pt.
+(pdftex.def)             Requested size: 409.71692pt x 261.76282pt.
  [156 <./images/admin/identity/m35_02_id_review_guide.png (PNG copy)>]
 Overfull \hbox (5.32852pt too wide) in paragraph at lines 127--128
 []\T1/ptm/b/n/12 Screen Name & Route Path: \T1/ptm/m/n/12 ID Ver-i-fi-ca-tion M
@@ -2164,7 +2160,7 @@ File: images/admin/identity/m35_03_guide.png Graphic file (type png)
 <use images/admin/identity/m35_03_guide.png>
 Package pdftex.def Info: images/admin/identity/m35_03_guide.png  used on input 
 line 132.
-(pdftex.def)             Requested size: 418.82375pt x 383.92241pt.
+(pdftex.def)             Requested size: 409.71692pt x 375.57275pt.
  [158 <./images/admin/identity/m35_03_guide.png (PNG copy)>]
 Overfull \hbox (5.32852pt too wide) in paragraph at lines 151--152
 []\T1/ptm/b/n/12 Screen Name & Route Path: \T1/ptm/m/n/12 ID Ver-i-fi-ca-tion M
@@ -2176,7 +2172,7 @@ File: images/admin/identity/m35_04_guide.png Graphic file (type png)
 <use images/admin/identity/m35_04_guide.png>
 Package pdftex.def Info: images/admin/identity/m35_04_guide.png  used on input 
 line 156.
-(pdftex.def)             Requested size: 418.82375pt x 383.92241pt.
+(pdftex.def)             Requested size: 409.71692pt x 375.57275pt.
 Package mdframed Info: You first box width is to small
  mdframed fixed it
 (mdframed)              on input line 166.
@@ -2208,14 +2204,14 @@ File: images/ai/ai_moderate_guide.png Graphic file (type png)
 <use images/ai/ai_moderate_guide.png>
 Package pdftex.def Info: images/ai/ai_moderate_guide.png  used on input line 16
 .
-(pdftex.def)             Requested size: 418.82375pt x 279.2163pt.
+(pdftex.def)             Requested size: 409.71692pt x 273.14381pt.
  [163 <./images/ai/ai_moderate_guide.png (PNG copy)>]
 <images/ai/ai_face_scan_guide.png, id=2315, 1445.4pt x 963.6pt>
 File: images/ai/ai_face_scan_guide.png Graphic file (type png)
 <use images/ai/ai_face_scan_guide.png>
 Package pdftex.def Info: images/ai/ai_face_scan_guide.png  used on input line 4
 3.
-(pdftex.def)             Requested size: 418.82375pt x 279.2163pt.
+(pdftex.def)             Requested size: 409.71692pt x 273.14381pt.
  [164 <./images/ai/ai_face_scan_guide.png (PNG copy)>])
 (sections/sec3_m13_contract_management.tex [165]
 <images/contracts/m13_01_create_contract_guide.png, id=2333, 1445.4pt x 903.375
@@ -2694,10 +2690,10 @@ anged.
 (rerunfilecheck)             Checksum: DA8E7D339F85FC10703B47B3360D167A;8646.
  ) 
 Here is how much of TeX's memory you used:
- 19529 strings out of 467871
- 359743 string characters out of 5418860
+ 19532 strings out of 467871
+ 359800 string characters out of 5418860
  1187126 words of memory out of 5000000
- 46551 multiletter control sequences out of 15000+600000
+ 46554 multiletter control sequences out of 15000+600000
  683885 words of font info for 103 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  76i,14n,83p,1145b,1242s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -2713,7 +2709,7 @@ ams/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/ASUS/AppData/Local/Progra
 ms/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/Users/ASUS/AppData/Local/Progra
 ms/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/ASUS/AppData/Local/Program
 s/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on Report6_Software_User_Guides.pdf (218 pages, 29080849 bytes).
+Output written on Report6_Software_User_Guides.pdf (218 pages, 29081786 bytes).
 
 PDF statistics:
  3444 PDF objects out of 3580 (max. 8388607)
