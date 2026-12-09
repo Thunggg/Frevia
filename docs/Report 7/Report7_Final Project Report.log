@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  9 DEC 2026 02:59
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  9 DEC 2026 10:04
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -717,100 +717,131 @@ Package: setspace 2022/12/04 v6.7b set line spacing
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/tools\indentfirst.sty
 Package: indentfirst 2023/07/02 v1.03 Indent first paragraph (DPC)
 )
-(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/titlesec\titlesec.sty
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/soul\soul.sty
+Package: soul 2026-03-06 v3.2 Permit use of UTF-8 characters in soul (HO)
+
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/soul\soul-ori.sty
+Package: soul-ori 2026-03-06 v3.2 letterspacing/underlining (mf)
+\SOUL@word=\toks34
+\SOUL@lasttoken=\toks35
+\SOUL@syllable=\toks36
+\SOUL@cmds=\toks37
+\SOUL@buffer=\toks38
+\SOUL@token=\toks39
+\SOUL@syllgoal=\dimen257
+\SOUL@syllwidth=\dimen258
+\SOUL@charkern=\dimen259
+\SOUL@hyphkern=\dimen260
+\SOUL@dimen=\dimen261
+\SOUL@dimeni=\dimen262
+\SOUL@minus=\count318
+\SOUL@comma=\count319
+\SOUL@apo=\count320
+\SOUL@grave=\count321
+\SOUL@spaceskip=\skip64
+\SOUL@ttwidth=\dimen263
+\SOUL@uldp=\dimen264
+\SOUL@ulht=\dimen265
+)
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarerr.st
+y
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/etexcmds\etexcmds.sty
+Package: etexcmds 2019/12/15 v1.7 Avoid name clashes with e-TeX commands (HO)
+)) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/titlesec\titlesec.sty
 Package: titlesec 2025/01/04 v2.17 Sectioning titles
 \ttl@box=\box65
-\beforetitleunit=\skip64
-\aftertitleunit=\skip65
-\ttl@plus=\dimen257
-\ttl@minus=\dimen258
-\ttl@toksa=\toks34
-\titlewidth=\dimen259
-\titlewidthlast=\dimen260
-\titlewidthfirst=\dimen261
-)
-(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/fancyhdr\fancyhdr.sty
+\beforetitleunit=\skip65
+\aftertitleunit=\skip66
+\ttl@plus=\dimen266
+\ttl@minus=\dimen267
+\ttl@toksa=\toks40
+\titlewidth=\dimen268
+\titlewidthlast=\dimen269
+\titlewidthfirst=\dimen270
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/fancyhdr\fancyhdr.sty
 Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
 
-\f@nch@headwidth=\skip66
-\f@nch@offset@elh=\skip67
-\f@nch@offset@erh=\skip68
-\f@nch@offset@olh=\skip69
-\f@nch@offset@orh=\skip70
-\f@nch@offset@elf=\skip71
-\f@nch@offset@erf=\skip72
-\f@nch@offset@olf=\skip73
-\f@nch@offset@orf=\skip74
-\f@nch@height=\skip75
-\f@nch@footalignment=\skip76
-\f@nch@widthL=\skip77
-\f@nch@widthC=\skip78
-\f@nch@widthR=\skip79
-\@temptokenb=\toks35
+\f@nch@headwidth=\skip67
+\f@nch@offset@elh=\skip68
+\f@nch@offset@erh=\skip69
+\f@nch@offset@olh=\skip70
+\f@nch@offset@orh=\skip71
+\f@nch@offset@elf=\skip72
+\f@nch@offset@erf=\skip73
+\f@nch@offset@olf=\skip74
+\f@nch@offset@orf=\skip75
+\f@nch@height=\skip76
+\f@nch@footalignment=\skip77
+\f@nch@widthL=\skip78
+\f@nch@widthC=\skip79
+\f@nch@widthR=\skip80
+\@temptokenb=\toks41
 )
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/tocloft\tocloft.sty
 Package: tocloft 2026-09-12 v3.0c parameterised ToC, etc., typesetting
 
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty
 Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
-\etb@tempcnta=\count318
+\etb@tempcnta=\count322
 )
 Package tocloft Info: The document has section divisions on input line 64.
-\cftparskip=\skip80
-\cftbeforetoctitleskip=\skip81
-\cftaftertoctitleskip=\skip82
-\cftbeforepartskip=\skip83
-\cftpartnumwidth=\skip84
-\cftpartindent=\skip85
-\cftbeforesecskip=\skip86
-\cftsecindent=\skip87
-\cftsecnumwidth=\skip88
-\cftbeforesubsecskip=\skip89
-\cftsubsecindent=\skip90
-\cftsubsecnumwidth=\skip91
-\cftbeforesubsubsecskip=\skip92
-\cftsubsubsecindent=\skip93
-\cftsubsubsecnumwidth=\skip94
-\cftbeforeparaskip=\skip95
-\cftparaindent=\skip96
-\cftparanumwidth=\skip97
-\cftbeforesubparaskip=\skip98
-\cftsubparaindent=\skip99
-\cftsubparanumwidth=\skip100
-\cftbeforeloftitleskip=\skip101
-\cftafterloftitleskip=\skip102
-\cftbeforefigskip=\skip103
-\cftfigindent=\skip104
-\cftfignumwidth=\skip105
-\c@lofdepth=\count319
-\c@lotdepth=\count320
-\cftbeforelottitleskip=\skip106
-\cftafterlottitleskip=\skip107
-\cftbeforetabskip=\skip108
-\cfttabindent=\skip109
-\cfttabnumwidth=\skip110
+\cftparskip=\skip81
+\cftbeforetoctitleskip=\skip82
+\cftaftertoctitleskip=\skip83
+\cftbeforepartskip=\skip84
+\cftpartnumwidth=\skip85
+\cftpartindent=\skip86
+\cftbeforesecskip=\skip87
+\cftsecindent=\skip88
+\cftsecnumwidth=\skip89
+\cftbeforesubsecskip=\skip90
+\cftsubsecindent=\skip91
+\cftsubsecnumwidth=\skip92
+\cftbeforesubsubsecskip=\skip93
+\cftsubsubsecindent=\skip94
+\cftsubsubsecnumwidth=\skip95
+\cftbeforeparaskip=\skip96
+\cftparaindent=\skip97
+\cftparanumwidth=\skip98
+\cftbeforesubparaskip=\skip99
+\cftsubparaindent=\skip100
+\cftsubparanumwidth=\skip101
+\cftbeforeloftitleskip=\skip102
+\cftafterloftitleskip=\skip103
+\cftbeforefigskip=\skip104
+\cftfigindent=\skip105
+\cftfignumwidth=\skip106
+\c@lofdepth=\count323
+\c@lotdepth=\count324
+\cftbeforelottitleskip=\skip107
+\cftafterlottitleskip=\skip108
+\cftbeforetabskip=\skip109
+\cfttabindent=\skip110
+\cfttabnumwidth=\skip111
 )
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.sty
-\lst@mode=\count321
+\lst@mode=\count325
 \lst@gtempboxa=\box66
-\lst@token=\toks36
-\lst@length=\count322
-\lst@currlwidth=\dimen262
-\lst@column=\count323
-\lst@pos=\count324
-\lst@lostspace=\dimen263
-\lst@width=\dimen264
-\lst@newlines=\count325
-\lst@lineno=\count326
-\lst@maxwidth=\dimen265
+\lst@token=\toks42
+\lst@length=\count326
+\lst@currlwidth=\dimen271
+\lst@column=\count327
+\lst@pos=\count328
+\lst@lostspace=\dimen272
+\lst@width=\dimen273
+\lst@newlines=\count329
+\lst@lineno=\count330
+\lst@maxwidth=\dimen274
 
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstpatch.sty
 File: lstpatch.sty 2025/11/14 1.11b (Carsten Heinz)
 )
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstmisc.sty
 File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
-\c@lstnumber=\count327
-\lst@skipnumbers=\count328
+\c@lstnumber=\count331
+\lst@skipnumbers=\count332
 \lst@framebox=\box67
 )
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.cfg
@@ -844,17 +875,14 @@ Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
 sty
 Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
 )
-
-(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarerr.st
-y
-Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
-)
 Package pdftexcmds Info: \pdf@primitive is available.
 Package pdftexcmds Info: \pdf@ifprimitive is available.
 Package pdftexcmds Info: \pdfdraftmode found.
-)) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty
+))
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty
 Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
-) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
+)
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
 Package: nameref 2025-06-21 v2.57 Cross-referencing by name of section
 
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcount.sty
@@ -867,16 +895,16 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty
 Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
 ))
-\c@section@level=\count329
+\c@section@level=\count333
 )
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\stringenc.st
 y
 Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
 )
 )
-\@linkdim=\dimen266
-\Hy@linkcounter=\count330
-\Hy@pagecounter=\count331
+\@linkdim=\dimen275
+\Hy@linkcounter=\count334
+\Hy@pagecounter=\count335
  (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def
 File: pd1enc.def 2025-07-12 v7.01o Hyperref: PDFDocEncoding definition (HO)
 Now handling font encoding PD1 ...
@@ -885,7 +913,7 @@ Now handling font encoding PD1 ...
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
-\Hy@SavedSpaceFactor=\count332
+\Hy@SavedSpaceFactor=\count336
 
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def
 File: puenc.def 2025-07-12 v7.01o Hyperref: PDF Unicode definition (HO)
@@ -900,14 +928,14 @@ Package hyperref Info: Plain pages OFF on input line 4210.
 Package hyperref Info: Backreferencing OFF on input line 4215.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4462.
-\c@Hy@tempcnt=\count333
+\c@Hy@tempcnt=\count337
 
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
 \Urlmuskip=\muskip18
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
 LaTeX Info: Redefining \url on input line 4801.
-\XeTeXLinkMargin=\dimen267
+\XeTeXLinkMargin=\dimen276
 
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
@@ -917,9 +945,9 @@ sty
 Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
 )
 ))
-\Fld@menulength=\count334
-\Field@Width=\dimen268
-\Fld@charsize=\dimen269
+\Fld@menulength=\count338
+\Field@Width=\dimen277
+\Fld@charsize=\dimen278
 Package hyperref Info: Hyper figures OFF on input line 6078.
 Package hyperref Info: Link nesting OFF on input line 6083.
 Package hyperref Info: Hyper index ON on input line 6086.
@@ -927,16 +955,16 @@ Package hyperref Info: backreferencing OFF on input line 6093.
 Package hyperref Info: Link coloring OFF on input line 6098.
 Package hyperref Info: Link coloring with OCG OFF on input line 6103.
 Package hyperref Info: PDF/A mode OFF on input line 6108.
-\Hy@abspage=\count335
-\c@Item=\count336
-\c@Hfootnote=\count337
+\Hy@abspage=\count339
+\c@Item=\count340
+\c@Hfootnote=\count341
 )
 Package hyperref Info: Driver (autodetected): hpdftex.
 
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
 File: hpdftex.def 2025-07-12 v7.01o Hyperref driver for pdfTeX
-\Fld@listcount=\count338
-\c@bookmark@seq@number=\count339
+\Fld@listcount=\count342
+\c@bookmark@seq@number=\count343
 
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunfile
 check.sty
@@ -949,68 +977,68 @@ Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
 Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 84.
 )
-\Hy@SectionHShift=\skip111
+\Hy@SectionHShift=\skip112
 )
-Package hyperref Info: Option `colorlinks' set `true' on input line 248.
+Package hyperref Info: Option `colorlinks' set `true' on input line 260.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 248.
+(hyperref)                removing `subscript' on input line 260.
 
-\ringwidth=\skip112
-LaTeX Font Info:    Trying to load font information for T1+ptm on input line 38
-4.
+\ringwidth=\skip113
+LaTeX Font Info:    Trying to load font information for T1+ptm on input line 39
+6.
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1ptm.fd
 File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
 )
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdft
 ex.def
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count340
+\l__color_backend_stack_int=\count344
 ) (Report7_Final Project Report.aux)
 \openout1 = `"Report7_Final Project Report.aux"'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 384.
-LaTeX Font Info:    ... okay on input line 384.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 384.
-LaTeX Font Info:    ... okay on input line 384.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 384.
-LaTeX Font Info:    ... okay on input line 384.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 384.
-LaTeX Font Info:    ... okay on input line 384.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 384.
-LaTeX Font Info:    ... okay on input line 384.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 384.
-LaTeX Font Info:    ... okay on input line 384.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 384.
-LaTeX Font Info:    ... okay on input line 384.
-LaTeX Font Info:    Checking defaults for T5/cmr/m/n on input line 384.
-LaTeX Font Info:    Trying to load font information for T5+cmr on input line 38
-4.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 396.
+LaTeX Font Info:    ... okay on input line 396.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 396.
+LaTeX Font Info:    ... okay on input line 396.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 396.
+LaTeX Font Info:    ... okay on input line 396.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 396.
+LaTeX Font Info:    ... okay on input line 396.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 396.
+LaTeX Font Info:    ... okay on input line 396.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 396.
+LaTeX Font Info:    ... okay on input line 396.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 396.
+LaTeX Font Info:    ... okay on input line 396.
+LaTeX Font Info:    Checking defaults for T5/cmr/m/n on input line 396.
+LaTeX Font Info:    Trying to load font information for T5+cmr on input line 39
+6.
 
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/vntex\t5cmr.fd
 File: t5cmr.fd 1999/05/25 v2.5h Standard LaTeX font definitions
 )
-LaTeX Font Info:    ... okay on input line 384.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 384.
-LaTeX Font Info:    ... okay on input line 384.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 384.
-LaTeX Font Info:    ... okay on input line 384.
+LaTeX Font Info:    ... okay on input line 396.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 396.
+LaTeX Font Info:    ... okay on input line 396.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 396.
+LaTeX Font Info:    ... okay on input line 396.
 
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mki
 i
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count341
-\scratchdimen=\dimen270
+\scratchcounter=\count345
+\scratchdimen=\dimen279
 \scratchbox=\box68
-\nofMPsegments=\count342
-\nofMParguments=\count343
-\everyMPshowfont=\toks37
-\MPscratchCnt=\count344
-\MPscratchDim=\dimen271
-\MPnumerator=\count345
-\makeMPintoPDFobject=\count346
-\everyMPtoPDFconversion=\toks38
+\nofMPsegments=\count346
+\nofMParguments=\count347
+\everyMPshowfont=\toks43
+\MPscratchCnt=\count348
+\MPscratchDim=\dimen280
+\MPnumerator=\count349
+\makeMPintoPDFobject=\count350
+\everyMPtoPDFconversion=\toks44
 )
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-ba
 se.sty
@@ -1061,8 +1089,8 @@ Package caption Info: End \AtBeginDocument code.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-\c@lstlisting=\count347
-Package hyperref Info: Link coloring ON on input line 384.
+\c@lstlisting=\count351
+Package hyperref Info: Link coloring ON on input line 396.
 (Report7_Final Project Report.out) (Report7_Final Project Report.out)
 \@outlinefile=\write3
 \openout3 = `"Report7_Final Project Report.out"'.
@@ -1864,72 +1892,43 @@ rted \T1/cmtt/m/n/12 Up
  []
 
 
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 112.
-
-
 Overfull \hbox (36.88203pt too wide) in paragraph at lines 129--129
 []|\T1/cmtt/m/n/10 resume-job-description-fit|  
  []
 
 [121]
-Underfull \hbox (badness 1424) in paragraph at lines 136--137
-[][]\T1/ptm/b/n/12 CV--Job Match-ing \T1/cmtt/m/n/12 finalScore \T1/ptm/b/n/12 
-For-mula & Weight Ba-sis (Trans-par-ent Score
+Overfull \hbox (242.22652pt too wide) in paragraph at lines 136--137
+[][][]\T1/ptm/b/n/12 trans[]-[]par[]-[]ent[] [][][]multi[]-[]fac[]-[]tor[] [][]
+[]score[] [][][]break[]-[]down[] [][][]\T1/ptm/m/n/12 com[]-[]puted[] [][][]as[
+] [][][][][]
  []
 
 
-Underfull \hbox (badness 2050) in paragraph at lines 136--137
-\T1/ptm/b/n/12 Break-down):[] []\T1/ptm/m/n/12 Rather than claim-ing post-hoc `
-`ex-plain-able AI'' at-tri-bu-tion, Fre-
+Underfull \hbox (badness 1484) in paragraph at lines 137--138
+[][][]\T1/ptm/b/n/12 Caching[] [][][]Strat[]-[]egy[] [][][](No[] [][][]Re[]-[]d
+is[] [][][]in[] [][][]Sin[]-[]gle[]-[]Node[] [][][]v1)[] [][][]&[] [][][]Back[]
+-[]ground[] [][][]AI[] [][][]Pro[]-[]cess[]-
  []
 
 
-Underfull \hbox (badness 1237) in paragraph at lines 136--137
-\T1/ptm/m/n/12 via dis-plays a \T1/ptm/b/n/12 trans-par-ent multi-factor score 
-break-down \T1/ptm/m/n/12 com-puted as $\OML/ztmcm/m/it/12 S[] \OT1/ztmcm/m/n/1
-2 =
- []
-
-
-Underfull \hbox (badness 1259) in paragraph at lines 136--137
-\T1/ptm/m/n/12 with section-aware \T1/cmtt/m/n/12 BAAI/bge-m3 \T1/ptm/m/n/12 su
-b-weights $\OT1/ztmcm/m/n/12 0\OML/ztmcm/m/it/12 :\OT1/ztmcm/m/n/12 40$ \T1/ptm
-/m/n/12 Skills, $\OT1/ztmcm/m/n/12 0\OML/ztmcm/m/it/12 :\OT1/ztmcm/m/n/12 35$ \
-T1/ptm/m/n/12 Ex-pe-ri-ence, $\OT1/ztmcm/m/n/12 0\OML/ztmcm/m/it/12 :\OT1/ztmcm
-/m/n/12 15$
- []
-
-
-Underfull \hbox (badness 1902) in paragraph at lines 136--137
-\T1/ptm/m/n/12 dense--lexical fu-sion peak-ing at $\OML/ztmcm/m/it/12  \OMS/zt
-mcm/m/n/12 2 \OT1/ztmcm/m/n/12 [0\OML/ztmcm/m/it/12 :\OT1/ztmcm/m/n/12 5\OML/zt
-mcm/m/it/12 ; \OT1/ztmcm/m/n/12 0\OML/ztmcm/m/it/12 :\OT1/ztmcm/m/n/12 6]$ \T1/
-ptm/m/n/12 with \T1/cmtt/m/n/12 NDCG@10 = 0.6951--0.6994\T1/ptm/m/n/12 ;
- []
-
-
-Underfull \hbox (badness 1490) in paragraph at lines 137--138
-[][]\T1/ptm/b/n/12 Caching Strat-egy (No Re-dis in Single-Node v1) & Back-groun
-d AI Pro-cess-
- []
-
-
-Underfull \hbox (badness 1132) in paragraph at lines 137--138
-\T1/ptm/b/n/12 ing Re-silience:[] []\T1/ptm/m/n/12 The v1 single-host re-lease 
-in-ten-tion-ally omits Re-dis (scoped to
+Underfull \hbox (badness 1584) in paragraph at lines 137--138
+[]\T1/ptm/b/n/12 ing[] [][][]Re[]-[]silience:[] [][]\T1/ptm/m/n/12 The[] [][][]
+v1[] [][][]sin[]-[]gle[]-[]host[] [][][]re[]-[]lease[] [][][]in[]-[]ten[]-[]tio
+n[]-[]ally[] [][][]omits[] [][][]Re[]-[]dis[] [][][](scoped[] [][][]to[]
  []
 
 
 Underfull \hbox (badness 1024) in paragraph at lines 137--138
-\T1/ptm/m/n/12 multi-replica hor-i-zon-tal scal-ing un-der LI-13) and uses TanS
-tack Query mutation-
+[][][]\T1/ptm/m/n/12 multi[]-[]replica[] [][][]hor[]-[]i[]-[]zon[]-[]tal[] [][]
+[]scal[]-[]ing[] [][][]un[]-[]der[] [][][]LI[]-[]13)[] [][][]and[] [][][]uses[]
+ [][][]TanStack[] [][][]Query[] [][][]mu[]-[]ta[]-[]tion[]-
  []
 
 
 Underfull \hbox (badness 1412) in paragraph at lines 137--138
-\T1/ptm/m/n/12 invalidated client caching paired with Chro-maDB vec-tor per-sis
--tence and SQLite
+[]\T1/ptm/m/n/12 in[]-[]val[]-[]i[]-[]dated[] [][][]client[] [][][]caching[] []
+[][]paired[] [][][]with[] [][][]Chro[]-[]maDB[] [][][]vec[]-[]tor[] [][][]per[]
+-[]sis[]-[]tence[] [][][]and[] [][][]SQLite[]
  []
 
 ) [122] (sections/6.Release_Package_and_User_Guides.tex
@@ -2380,26 +2379,35 @@ Underfull \hbox (badness 1515) in paragraph at lines 45--46
 
 
 Underfull \hbox (badness 1642) in paragraph at lines 45--46
-\T1/ptm/m/n/12 tion, com-mu-nity fo-rum mod-er-a-tion scor-ing, and []trans-par
--ent multi-factor
+\T1/ptm/m/n/12 tion, com-mu-nity fo-rum mod-er-a-tion scor-ing, and [][]trans[]
+-[]par[]-[]ent[] [][][]multi[]-[]fac[]-[]tor[]
  []
 
 [154]
-Underfull \hbox (badness 1389) in paragraph at lines 53--54
-\T1/ptm/m/n/12 mi-croser-vices (\T1/cmtt/m/n/12 id-verification\T1/ptm/m/n/12 ,
- \T1/cmtt/m/n/12 cv-matching \T1/ptm/m/n/12 backed by Ol-lama, and
+Underfull \hbox (badness 1769) in paragraph at lines 53--54
+[][][]\T1/ptm/m/n/12 mi[]-[]croser[]-[]vices[] [][][]([]\T1/cmtt/m/n/12 id-veri
+fication[]\T1/ptm/m/n/12 ,[] [][][]\T1/cmtt/m/n/12 cv-matching[] [][][]\T1/ptm/
+m/n/12 backed[] [][][]by[] [][][]Ol[]-[]lama,[] [][][]and[]
  []
 
 
-Overfull \hbox (10.41649pt too wide) in paragraph at lines 55--56
-\T1/ptm/m/n/12 cep-tion han-dling and re-quest time-outs. When \T1/cmtt/m/n/12 
-cv-matching \T1/ptm/m/n/12 or \T1/cmtt/m/n/12 id-verification
+Underfull \hbox (badness 3482) in paragraph at lines 55--56
+[]\T1/ptm/b/n/12 Resolution / Mit-i-ga-tion Method: [][]\T1/ptm/m/n/12 The[] []
+[][]back[]-[]end[] [][][]im[]-[]ple[]-[]ments[] [][][]fault[]-[]tol[]-
  []
 
 
-Underfull \hbox (badness 3668) in paragraph at lines 55--56
-\T1/ptm/m/n/12 Ad-min-is-tra-tors re-tain post-hoc mod-er-a-tion queue and soft
--delete/restore
+Underfull \hbox (badness 2564) in paragraph at lines 55--56
+[]\T1/ptm/m/n/12 er[]-[]ant[] [][][]ex[]-[]cep[]-[]tion[] [][][]han[]-[]dling[]
+ [][][]and[] [][][]re[]-[]quest[] [][][]time[]-[]outs.[] [][][]When[] [][][]\T1
+/cmtt/m/n/12 cv-matching[] [][][]\T1/ptm/m/n/12 or[]
+ []
+
+
+Underfull \hbox (badness 1371) in paragraph at lines 55--56
+[][][]\T1/ptm/m/n/12 er[]-[]ror[] [][][]codes[] [][][]rather[] [][][]than[] [][
+][]cor[]-[]rupted[] [][][]states,[] [][][]and[] [][][]for[] [][][]iden[]-[]tity
+[] [][][]ver[]-[]i[]-[]fi[]-[]ca[]-[]tion[] [][][]an[]
  []
 
 LaTeX Font Info:    Trying to load font information for T5+ptm on input line 61
@@ -2438,6 +2446,20 @@ Underfull \hbox (badness 3780) in paragraph at lines 26--27
  [][]$\T1/cmtt/m/n/12 https :
  []
 
+
+Underfull \hbox (badness 6641) in paragraph at lines 30--31
+[][]\T1/ptm/m/n/12 Fiverr[] [][][]In[]-[]ter[]-[]na[]-[]tional[] [][][]Ltd.,[] 
+[][][]``Pay[]-[]ment[] [][][]Terms,[] [][][]Seller[] [][][]Com[]-[]mis[]-[]sion
+s[] [][][](20%),[] [][][]and[]
+ []
+
+
+Underfull \hbox (badness 4556) in paragraph at lines 30--31
+[][][]\T1/ptm/m/n/12 Buyer[] [][][]Ser[]-[]vice[] [][][]Fees[] [][][](5.5%),''[
+] [][][]Fiverr[] [][][]Help[] [][][]Cen[]-[]ter,[] [][][]2026.[] [][][][On[]-[]
+line].[] [][][]Avail[]-[]able:[]
+ []
+
 [160]) [161] (Report7_Final Project Report.aux)
  ***********
 LaTeX2e <2025-11-01>
@@ -2445,16 +2467,16 @@ L3 programming layer <2025-12-24>
  ***********
 Package rerunfilecheck Info: File `"Report7_Final Project Report".out' has not 
 changed.
-(rerunfilecheck)             Checksum: 33C2A212D16B67A43B6413E3973CF868;12375.
+(rerunfilecheck)             Checksum: 2FDA27A2F217959022EC9EE08E8C1ABF;12310.
  ) 
 Here is how much of TeX's memory you used:
- 19334 strings out of 467871
- 352517 string characters out of 5418860
- 1092682 words of memory out of 5000000
- 47432 multiletter control sequences out of 15000+600000
+ 19593 strings out of 467871
+ 356784 string characters out of 5418860
+ 1102526 words of memory out of 5000000
+ 47681 multiletter control sequences out of 15000+600000
  737431 words of font info for 202 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,18n,83p,1616b,724s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,18n,83p,1603b,998s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1
 000.pk> <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\
 ecit1000.pk> <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dp
@@ -2470,10 +2492,10 @@ grams/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/Users/ASUS/AppData/Local/Pro
 grams/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/ASUS/AppData/Local/Prog
 rams/MiKTeX/fonts/type1/vntex/urwvn/utmr8v.pfb><C:/Users/ASUS/AppData/Local/Pro
 grams/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on "Report7_Final Project Report.pdf" (162 pages, 13967736 bytes
+Output written on "Report7_Final Project Report.pdf" (162 pages, 14023887 bytes
 ).
 PDF statistics:
- 2689 PDF objects out of 2984 (max. 8388607)
+ 2688 PDF objects out of 2984 (max. 8388607)
  386 named destinations out of 1000 (max. 500000)
  1087 words of extra memory for PDF output out of 10000 (max. 10000000)
 
