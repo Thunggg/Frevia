@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  9 DEC 2026 11:28
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  9 DEC 2026 11:47
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -2143,13 +2143,12 @@ Package pdftex.def Info: ../Report 6/images/install/a10_verify_api_swagger.png
 (pdftex.def)             Requested size: 389.55746pt x 243.4734pt.
  [136 <../Report 6/images/install/a09_verify_web_running.png (PNG copy)> <../Re
 port 6/images/install/a10_verify_api_swagger.png (PNG copy)>]
-<../Report 6/images/auth/m02_01_register.png, id=2251, 1324.95pt x 1195.46625pt
->
+<../Report 6/images/auth/m02_01_register.png, id=2251, 1445.4pt x 983.675pt>
 File: ../Report 6/images/auth/m02_01_register.png Graphic file (type png)
 <use ../Report 6/images/auth/m02_01_register.png>
 Package pdftex.def Info: ../Report 6/images/auth/m02_01_register.png  used on i
 nput line 81.
-(pdftex.def)             Requested size: 385.01413pt x 347.38774pt.
+(pdftex.def)             Requested size: 385.01413pt x 262.0235pt.
 <../Report 6/images/auth/m02_02_login.png, id=2254, 1445.4pt x 903.375pt>
 File: ../Report 6/images/auth/m02_02_login.png Graphic file (type png)
 <use ../Report 6/images/auth/m02_02_login.png>
@@ -2656,7 +2655,7 @@ changed.
 Here is how much of TeX's memory you used:
  20662 strings out of 467871
  384148 string characters out of 5418860
- 1140940 words of memory out of 5000000
+ 1140936 words of memory out of 5000000
  48691 multiletter control sequences out of 15000+600000
  741375 words of font info for 203 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
@@ -2676,7 +2675,7 @@ grams/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/Users/ASUS/AppData/Local/Pro
 grams/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/ASUS/AppData/Local/Prog
 rams/MiKTeX/fonts/type1/vntex/urwvn/utmr8v.pfb><C:/Users/ASUS/AppData/Local/Pro
 grams/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on "Report7_Final Project Report.pdf" (175 pages, 15481387 bytes
+Output written on "Report7_Final Project Report.pdf" (175 pages, 16146088 bytes
 ).
 PDF statistics:
  2915 PDF objects out of 2984 (max. 8388607)

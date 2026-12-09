@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  9 DEC 2026 10:36
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  9 DEC 2026 11:47
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -994,12 +994,12 @@ Underfull \hbox (badness 1308) in paragraph at lines 13--14
  []
 
 [25]
-<images/auth/m02_01_register.png, id=843, 1324.95pt x 1195.46625pt>
+<images/auth/m02_01_register.png, id=843, 1445.4pt x 983.675pt>
 File: images/auth/m02_01_register.png Graphic file (type png)
 <use images/auth/m02_01_register.png>
 Package pdftex.def Info: images/auth/m02_01_register.png  used on input line 37
 .
-(pdftex.def)             Requested size: 327.7763pt x 295.72832pt.
+(pdftex.def)             Requested size: 327.7763pt x 223.05844pt.
  [26 <./images/auth/m02_01_register.png (PNG copy)>] [27]
 <images/auth/m02_02_login.png, id=864, 1445.4pt x 903.375pt>
 File: images/auth/m02_02_login.png Graphic file (type png)
@@ -2654,7 +2654,7 @@ ams/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/ASUS/AppData/Local/Progra
 ms/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/Users/ASUS/AppData/Local/Progra
 ms/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/ASUS/AppData/Local/Program
 s/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on Report6_Software_User_Guides.pdf (218 pages, 29081991 bytes).
+Output written on Report6_Software_User_Guides.pdf (218 pages, 29841073 bytes).
 
 PDF statistics:
  3444 PDF objects out of 3580 (max. 8388607)
