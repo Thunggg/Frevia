@@ -28,7 +28,7 @@ Oversees user account lifecycles and device sessions, where registered users (Cl
 
 \Needspace{5\baselineskip}
 \item \textbf{FE-04: Manage Profiles} \\*
-Administers personal presentation and professional credentials, where Guest can view public profiles; Client, Freelancer, and Expert can view and update display names, biographies, avatars, cover images, and availability statuses; Freelancer can manage educational backgrounds, professional certifications, and employment history; and Administrator can review and approve or reject profile revision requests and expert applications.
+Administers personal presentation and professional credentials, where Guest can view public profiles; Client, Freelancer, and Expert can view and update display names, biographies, avatars, cover images, and availability statuses; Freelancer can manage educational backgrounds, professional certifications, and employment history; and Administrator can review and approve or reject profile revision requests and \revtext{expert profile revisions}.
 
 \Needspace{5\baselineskip}
 \item \textbf{FE-05: Manage Skills Catalogue} \\*
@@ -50,7 +50,7 @@ Administers resume documents and automated competency extraction, where Freelanc
 
 \Needspace{5\baselineskip}
 \item \textbf{FE-08: Manage Identity Verification (KYC)} \\*
-Ensures platform trust and account integrity, \revtext{where Client and Freelancer can submit national identity documents} (front and back images of CCCD/Passport) and record facial liveness video frames; \revtext{internal AI services} perform automated OCR data parsing, facial liveness comparison, and duplicate identity detection; and Administrator inspects verification requests and approves or rejects verified identity badges.
+Ensures platform trust and account integrity, \revtext{where Client and Freelancer can submit national identity documents} (front and back images of CCCD/Passport) and record facial liveness video frames; \revtext{internal AI services perform automated OCR data parsing, facial liveness comparison, and duplicate identity detection with threshold-gated approval ($\ge 0.55$ auto-approved, $0.30$--$0.54$ routed to mandatory Administrator review, $< 0.30$ auto-rejected); and Administrator inspects pending verification requests and approves or rejects verified identity badges.}
 
 \end{itemize}
 
@@ -60,7 +60,7 @@ Ensures platform trust and account integrity, \revtext{where Client and Freelanc
 
 \Needspace{5\baselineskip}
 \item \textbf{FE-09: Manage Job Postings} \\*
-Administers fixed-price project listings, where Guest and Freelancer can search and browse published jobs, filter by category, required skills, and budget range, and view job details; while Client can create, view, update, close, and manage their job postings.
+Administers fixed-price project listings, where Guest and Freelancer can search and browse published jobs, filter by category, required skills, and budget range, and view job details; while Client can create, \revtext{publish}, view, update, close, \revtext{reopen}, and manage their job postings.
 
 \Needspace{5\baselineskip}
 \item \textbf{FE-10: Manage Job Categories} \\*
@@ -88,7 +88,7 @@ Handles project bidding and talent acquisition, where Freelancer can draft, subm
 
 \Needspace{5\baselineskip}
 \item \textbf{FE-13: Manage Contracts} \\*
-Oversees legally binding agreements, where Client and Freelancer can view contract lists and details, negotiate contract term templates, execute dual digital signatures, upload and download shared workspace files, and track contract completion or mutual cancellation.
+Oversees legally binding agreements, where Client and Freelancer can view contract lists and details, \revtext{customize inline contract terms}, execute dual digital signatures, upload and download shared workspace files, \revtext{export contract PDFs}, and track contract completion or mutual cancellation.
 
 \Needspace{5\baselineskip}
 \item \textbf{FE-14: Manage Milestones \& Deliverables} \\*
@@ -134,7 +134,7 @@ Encourages professional knowledge sharing, where Guest can view public categorie
 
 \Needspace{5\baselineskip}
 \item \textbf{FE-20: Manage Content Moderation} \\*
-Safeguards platform content standards, where automated AI filters submissions for profanity and banned keywords; and Administrator inspects moderation queues, evaluates user reports, and resolves tickets or removes inappropriate content.
+Safeguards platform content standards, where \revtext{automated multilingual AI classifiers and rule engines score submissions for hate speech and offensive content}; and Administrator inspects moderation queues, evaluates user reports, and resolves tickets or removes inappropriate content.
 
 \end{itemize}
 
@@ -144,7 +144,7 @@ Safeguards platform content standards, where automated AI filters submissions fo
 
 \Needspace{5\baselineskip}
 \item \textbf{FE-21: Manage Banners \& Platform Settings} \\*
-Administers platform marketing banners and system configurations, where Guest, Client, and Freelancer view active promotional and announcement banners; while Administrator creates, updates, schedules, and deletes display banners, and manages global platform settings.
+Administers platform marketing banners and display configurations, where Guest, Client, and Freelancer view active promotional and announcement banners; while Administrator creates, updates, schedules, and \revtext{deletes display banners}.
 
 \Needspace{5\baselineskip}
 \item \colorbox{revBg}{\textbf{FE-22: AI Matching \& AI Operations}} \\*
@@ -187,133 +187,133 @@ Table~\ref{tab:feature-traceability} establishes the end-to-end consistency acro
 \endlastfoot
 
 \textbf{FE-01: Manage Authentication} & 
-Module 1: Authentication (\#1.1--1.6) & 
-Section 3.2: User Authentication (\#3.2.1--3.2.5) & 
+Authentication (\#1.1--1.6) & 
+Section 3.2: User Authentication & 
 \textbf{Guest:} Sign up (Register)\par
 \textbf{External:} Client, Freelancer, Expert (Login, Logout, Reset PW)\par
 \textbf{Internal:} Administrator (Login, Logout) \\ \hline
 
-\textbf{FE-02: Manage Roles \& Permissions} & 
-Module 2: Authorization (\#1.9--1.12), Module 20 (\#3.22--3.24) & 
-Section 3.3: Role Management (\#3.3.1--3.3.6), Section 3.24 (\#3.24.1--3.24.2) & 
+\rowcolor{revBg}\textbf{FE-02: Manage Roles \& Permissions} & 
+Authorization \& Role Foundation (\#1.7, \#1.9--1.11), Permission Admin (\#2.1--2.3) & 
+Section 3.3: Role Management, Section 3.12: Permission Management, Section 3.26: Role Switching \& Enrollment & 
 \textbf{External:} Client, Freelancer, Expert (Switch/Join Role)\par
 \textbf{Internal:} Administrator (CRUD Roles, Permissions) \\ \hline
 
-\textbf{FE-03: Manage User Accounts \& Sessions} & 
-Module 2: (\#1.13--1.15), Module 19 (\#3.19--3.21), Module 21 (\#3.25--3.32) & 
-Section 3.21: User Management (\#3.21.1--3.21.9) & 
+\rowcolor{revBg}\textbf{FE-03: Manage User Accounts \& Sessions} & 
+Session Management (\#2.4--2.6), User Administration (\#3.1--3.8) & 
+Section 3.13: Session Management, Section 3.23: User Management & 
 \textbf{External/Internal:} All users (Revoke own sessions)\par
 \textbf{Internal:} Administrator (Search, update, ban/unban users) \\ \hline
 
-\textbf{FE-04: Manage Profiles} & 
-Module 3: Profile (\#1.16--1.18, 1.21--1.23), Module 22 (\#3.33--3.35), Module 32 (\#5.5--5.8) & 
-Section 3.4: Freelancer Profile (\#3.4.1--3.4.2), Section 3.34 (\#3.34.1--3.34.4), Section 3.40 (\#3.40.1--3.40.6) & 
+\rowcolor{revBg}\textbf{FE-04: Manage Profiles} & 
+Account/Freelancer Profile (\#1.8, \#1.12--1.13, \#1.16), Client \& Social (\#2.10--2.11), Revisions (\#3.14--3.17), Expert \& Social (\#5.13--5.22) & 
+Section 3.4: Freelancer Profile, Section 3.16: Client Profile, Section 3.17: Social Links, Section 3.18/3.24: Favorites/Following, Section 3.36: Account Profile, Section 3.43: Revisions \& Expert & 
 \textbf{Guest:} View public profiles\par
 \textbf{External:} Client, Freelancer, Expert (Update profile/avatar)\par
 \textbf{Internal:} Administrator (Approve revisions/experts) \\ \hline
 
-\textbf{FE-05: Manage Skills Catalogue} & 
-Module 3: (\#1.19), Module 29: Skill Catalogue (\#4.19--4.23) & 
-Section 3.5: Freelancer Skills (\#3.5.1--3.5.3), Section 3.31 (\#3.31.1--3.31.6) & 
+\rowcolor{revBg}\textbf{FE-05: Manage Skills Catalogue} & 
+Freelancer Skills (\#1.14), Skill Catalogue Admin (\#4.6--4.10) & 
+Section 3.5: Freelancer Skills Management, Section 3.33: Skill Management & 
 \textbf{External:} Freelancer (Select skills, set proficiency)\par
 \textbf{Internal:} Administrator (CRUD, restore skills) \\ \hline
 
 \textbf{FE-06: Manage Portfolios} & 
-Module 3: Portfolio (\#1.20) & 
-Section 3.6: Portfolio Management (\#3.6.1--3.6.5) & 
+Portfolio Items (\#1.15) & 
+Section 3.6: Portfolio Management & 
 \textbf{Guest, Client:} View portfolio items\par
 \textbf{External:} Freelancer (CRUD portfolio projects) \\ \hline
 
 \rowcolor{revBg}\textbf{FE-07: Manage CV \& AI Skill Extraction} & 
-Module 4: CV Handling (\#5.7--5.9), Module 31: AI CV Analysis (\#5.10--5.13) & 
-Section 3.44: Freelancer CV Management (\#3.44.1--3.44.4), Section 3.46: AI CV Parsing (\#3.46.1) & 
+CV Handling \& AI Extraction (\#5.6--5.12), Post-Review (\#PR.3) & 
+Section 3.44: Freelancer CV Management, Section 3.46: AI CV Parsing \& Profile Application & 
 \textbf{External:} Freelancer (Upload, view, replace, delete CV, run async AI parsing \& selectively apply draft) \\ \hline
 
 \rowcolor{revBg}\textbf{FE-08: Manage Identity Verification (KYC)} & 
-Module 8: (\#1.45--1.48), Module 23: Review (\#3.36--3.38) & 
-Section 3.26: ID Verification (\#3.26.1--3.26.3), Section 3.38 (\#3.38.1) & 
+ID Capture (\#2.7--2.9), Admin Review (\#3.45--3.47), AI Face Scan (\#4.35), Trust Indicators (\#4.36--4.39) & 
+Section 3.15: Identity Verification, Section 3.28: ID Verification (Admin), Section 3.41: AI Face Scan \& Duplicate Detection & 
 \textbf{External:} Client, Freelancer (Submit CCCD/selfie)\par
-\textbf{Internal:} Administrator (Inspect, approve/reject badge) \\ \hline
+\textbf{Internal:} Administrator (Inspect borderline requests, approve/reject badge) \\ \hline
 
-\textbf{FE-09: Manage Job Postings} & 
-Module 5: Job Marketplace (\#1.27--1.35) & 
-Section 3.9: Job Browsing (\#3.9.1--3.9.2) & 
+\rowcolor{revBg}\textbf{FE-09: Manage Job Postings} & 
+Job Marketplace (\#1.17--1.23, \#1.25) & 
+Section 3.9: Job Browsing, Section 3.10: Job Management & 
 \textbf{Guest, Freelancer:} Search, filter, view jobs\par
-\textbf{External:} Client (Create, edit, close jobs) \\ \hline
+\textbf{External:} Client (Create, publish, edit, close, reopen jobs) \\ \hline
 
-\textbf{FE-10: Manage Job Categories} & 
-Module 30: Job Categories (\#4.24--4.28) & 
-Section 3.39: Job Category (\#3.39.1--3.39.6), Section 3.42 (\#3.42.1--3.42.2) & 
+\rowcolor{revBg}\textbf{FE-10: Manage Job Categories} & 
+Category Browsing (\#1.24), Job Categories Admin (\#5.1--5.5) & 
+Section 3.42: Job Category Management, Section 3.45: Job Category Browsing & 
 \textbf{Guest, External:} Browse job categories\par
 \textbf{Internal:} Administrator (CRUD, restore categories) \\ \hline
 
-\textbf{FE-11: Manage Bookmarks \& Saved Searches} & 
-Module 6: Bookmarks (\#1.36--1.39), Module 18: Saved Search (\#3.15--3.18) & 
-Supporting browse functions & 
-\textbf{External:} Freelancer (Bookmark jobs, manage saved searches) \\ \hline
+\rowcolor{revBg}\textbf{FE-11: Manage Bookmarks \& Saved Searches} & 
+Bookmarks (\#1.26--1.27), Saved Searches \& Job Alerts (\#2.12--2.17) & 
+Section 3.11: Bookmarked Jobs, Section 3.21: Saved Search Management, Section 3.22: Job Alert Management & 
+\textbf{External:} Freelancer (Bookmark jobs, manage saved searches \& job alerts) \\ \hline
 
 \rowcolor{revBg}\textbf{FE-12: Manage Proposals \& Hiring} & 
-Module 10: Proposal (\#2.1--2.9), Module 11: Hiring (\#2.10--2.12) & 
-Section 3.31: Proposal Management (\#3.31.1--3.31.9) & 
+Proposal Management \& Hiring (\#3.18--3.29) & 
+Section 3.31: Proposal Management (Freelancer \& Client) & 
 \textbf{External:} Freelancer (Draft, submit, update, withdraw proposal)\par
 \textbf{External:} Client (Review proposals, accept to hire, reject) \\ \hline
 
-\textbf{FE-13: Manage Contracts} & 
-Contract Management (\#1.33--1.44) & 
-Contract Management (UC-13.01--UC-13.12) &  
-\textbf{External:} Client, Freelancer (Negotiate terms, sign, upload files, complete/cancel) \\ \hline
+\rowcolor{revBg}\textbf{FE-13: Manage Contracts} & 
+Contract Management (\#1.28--1.39) & 
+Section 3.8: Contract Management (UC-13.01--UC-13.12) &  
+\textbf{External:} Client, Freelancer (Customize terms, sign, upload files, export PDF, complete/cancel) \\ \hline
 
-\textbf{FE-14: Manage Milestones \& Deliverables} & 
-Milestone Management, Files \& Submissions (\#2.35--2.48) & 
-Milestone Management, Files \& Submissions (UC-26.01--UC-28.05) & 
+\rowcolor{revBg}\textbf{FE-14: Manage Milestones \& Deliverables} & 
+Milestone Management, Files \& Submissions (\#2.18--2.31) & 
+Section 3.20: Milestone Management (UC-26.01--UC-28.05) & 
 \textbf{External:} Freelancer (Submit deliverable, update progress)\par
 \textbf{External:} Client (Approve milestone, request changes) \\ \hline
 
-\textbf{FE-15: Manage Payments \& Escrow} & 
-Payment Management (\#4.1--4.13) & 
-Payment Management (UC-45.01--UC-45.10) & 
+\rowcolor{revBg}\textbf{FE-15: Manage Payments \& Escrow} & 
+Payment Management \& Stripe Escrow (\#4.17--4.29) & 
+Section 3.37: Payment Management (UC-45.01--UC-45.10) & 
 \textbf{External:} Freelancer (Stripe Connect, payouts)\par
 \textbf{External:} Client (Manage cards, hold deposit, fund escrow, release funds) \\ \hline
 
-\textbf{FE-16: Manage Disputes \& Arbitration} & 
-Dispute Management (\#3.35--3.45) & 
-Dispute Management (UC-35.01--UC-35.11) & 
+\rowcolor{revBg}\textbf{FE-16: Manage Disputes \& Arbitration} & 
+Dispute Management \& Expert Arbitration (\#3.30--3.40) & 
+Section 3.30: Dispute Management (UC-35.01--UC-35.11) & 
 \textbf{External:} Client, Freelancer (Open, respond, withdraw, escalate dispute, upload evidence)\par
 \textbf{External:} Expert (Evaluate claims, split escrow) \\ \hline
 
-\textbf{FE-17: Manage Contract Reviews \& Reputation} & 
-Module 15: Review and Rating (\#2.27--2.31) & 
-Section 3.32: Contract Review (\#3.32.1--3.32.5), Section 3.33 (\#3.33.1--3.33.3) & 
+\rowcolor{revBg}\textbf{FE-17: Manage Contract Reviews \& Reputation} & 
+Review and Rating (\#4.11--4.16) & 
+Section 3.34: Contract Review Management, Section 3.35: Review Response Management & 
 \textbf{External:} Client, Freelancer (Write review, star rating)\par
 \textbf{External:} Evaluated party (Submit single response) \\ \hline
 
-\textbf{FE-18: Manage Direct Messaging \& Notifications} & 
-Module 16: Messaging (\#3.1--3.9), Module 17: Notifications (\#3.10--3.14) & 
-Section 3.23: Notification Management (\#3.23.1--3.23.4) & 
+\rowcolor{revBg}\textbf{FE-18: Manage Direct Messaging \& Notifications} & 
+Real-time Messaging (\#2.32--2.40), Notification Centre (\#3.9--3.13) & 
+Section 3.19: Manage Conversation, Section 3.25: Notification Management & 
 \textbf{External:} Client, Freelancer, Expert (Direct chat, attachments)\par
-\textbf{External/Internal:} All users (Receive/read notification alerts) \\ \hline
+\textbf{External/Internal:} All users (Real-time Socket.IO \& in-app notifications) \\ \hline
 
-\textbf{FE-19: Manage Community Forum} & 
-Module 7: Forum (\#1.40--1.44), Module 24: Categories (\#3.39--3.42) & 
-Section 3.7: Manage Forum (\#3.7.1--3.7.13), Section 3.27 (\#3.27.1--3.27.6) & 
+\rowcolor{revBg}\textbf{FE-19: Manage Community Forum} & 
+Community Forum Foundation (\#1.40--1.48), Forum Trash (\#3.44) & 
+Section 3.7: Manage Forum, Section 3.14: Forum Category Management, Section 3.29: Trash & 
 \textbf{Guest:} View categories, view public posts\par
 \textbf{External:} Client, Freelancer, Expert (Create post, comment, like)\par
 \textbf{Internal:} Administrator (Manage categories, restore trash) \\ \hline
 
-\textbf{FE-20: Manage Content Moderation} & 
-Module 25: Forum Moderation (\#3.43--3.47) & 
-Section 3.25: Moderation (\#3.25.1--3.25.3), Section 3.37 (\#3.37.1) & 
-\textbf{Internal:} Administrator (Inspect moderation queue, resolve tickets) \\ \hline
+\rowcolor{revBg}\textbf{FE-20: Manage Content Moderation} & 
+Forum Moderation (\#3.41--3.43), AI Moderation (\#4.34), Moderation Dashboard (\#5.30--5.31) & 
+Section 3.27: Moderation, Section 3.40: AI Content Moderation & 
+\textbf{Internal:} Administrator (Inspect moderation queue, resolve tickets); AI Service (Multilingual toxicity scoring) \\ \hline
 
-\textbf{FE-21: Manage Banners \& Platform Settings} & 
-Module 28: Advertisement Banners (\#4.14--4.18) & 
-Section 3.30: Banner Management (\#3.30.1--3.30.5) & 
+\rowcolor{revBg}\textbf{FE-21: Manage Banners \& Display Settings} & 
+Advertisement Banners (\#4.1--4.5), Public Banner Placement (\#5.27) & 
+Section 3.32: Banner Management & 
 \textbf{Guest, External:} View active display banners\par
-\textbf{Internal:} Administrator (Create, update, delete banners, system settings) \\ \hline
+\textbf{Internal:} Administrator (Create, update, schedule, delete banners) \\ \hline
 
 \rowcolor{revBg}\textbf{FE-22: AI Matching \& AI Operations} & 
-Module 31: AI Service \& Matching (\#5.10--5.13), Module 33: Admin AI Ops (\#5.29--5.32) & 
-Section 3.38: AI Matching (\#3.38.1--3.38.7), Section 3.39: AI Matching Management (\#3.39.1--3.39.2) & 
+Baseline AI Matching (\#4.30--4.33), Post-Review AI Matching \& Ops (\#PR.1--PR.2) & 
+Section 3.38: AI Matching, Section 3.39: AI Matching Management & 
 \textbf{External:} Freelancer, Client (Best Matches, Recommended Freelancers, SSE refresh, explanations, dismiss)\par
 \textbf{Internal:} Administrator (Toggle AI kill switches); System/AI (Auto-index embeddings) \\ \hline
 
@@ -350,31 +350,31 @@ Each limitation below details the concrete operational boundary, its resolution 
 \begin{itemize}[leftmargin=0.5cm, label=--]
 \item \textbf{Problem Statement:} The platform supports only fixed-price milestone contracts. Hourly contracts, automated time-tracking desktop applications, activity screenshot logging, and automated hourly billing are excluded from the current scope.
 \item \textbf{Current Status:} Solved by Scope Design (Controlled Scope).
-\item \textbf{Resolution / Mitigation Method:} Fixed-price milestone contracts provide the strongest legal and financial protection for a new marketplace, as funds are guaranteed in escrow before work begins. To accommodate hourly billing in subsequent versions, the data model includes a contract type discriminator, allowing an independent hourly timesheet module to be introduced that plugs into the existing milestone release pipeline.
+\item \textbf{Resolution / Mitigation Method:} Fixed-price milestone contracts provide the strongest legal and financial protection for a new marketplace, as funds are guaranteed in escrow before work begins. To accommodate hourly billing in subsequent versions, \revtext{the contract schema can be extended with a billing-type discriminator}, allowing an independent hourly timesheet module to be introduced that plugs into the existing milestone release pipeline.
 \end{itemize}
 
 \Needspace{6\baselineskip}
 \item[LI-04] \textbf{Single Currency Handling (USD Only)}
 \begin{itemize}[leftmargin=0.5cm, label=--]
-\item \textbf{Problem Statement:} Monetary transactions, contract pricing, platform fees, and dispute deposits are calculated and denominated exclusively in United States Dollars (USD). Real-time multi-currency display, automatic forex conversion, and jurisdiction-specific tax invoicing are excluded.
+\item \textbf{Problem Statement:} Monetary transactions, contract pricing, platform fees, and \revtext{escrow settlements} are calculated and denominated exclusively in United States Dollars (USD). Real-time multi-currency display, automatic forex conversion, and jurisdiction-specific tax invoicing are excluded.
 \item \textbf{Current Status:} Partially Mitigated.
-\item \textbf{Resolution / Mitigation Method:} Stripe automatically handles foreign exchange conversion at checkout and payout based on the user's local card or bank currency. Contracts store explicit currency ISO codes (\texttt{USD}), allowing multi-currency pricing and localized display rates to be activated in future versions when multi-currency bank accounts are configured.
+\item \textbf{Resolution / Mitigation Method:} Stripe automatically handles foreign exchange conversion at checkout and payout based on the user's local card or bank currency. \revtext{Transactions store explicit currency ISO codes (\texttt{usd})}, allowing multi-currency pricing and localized display rates to be activated in future versions when multi-currency bank accounts are configured.
 \end{itemize}
 
 \Needspace{6\baselineskip}
 \item[LI-05] \textbf{Artificial Intelligence Scope and Autonomous Decision-Making}
 \begin{itemize}[leftmargin=0.5cm, label=--]
-\item \textbf{Problem Statement:} AI integration is scoped strictly to four advisory workflows: CV skill extraction, identity document OCR/liveness verification, community forum moderation scoring, and explainable job--freelancer recommendation ranking. Autonomous AI hiring, automated contract formation, and autonomous dispute adjudication are excluded.
+\item \textbf{Problem Statement:} AI integration is scoped strictly to \revtext{four bounded workflows: advisory CV skill extraction, threshold-gated identity document OCR/liveness verification,} community forum moderation scoring, and explainable job--freelancer recommendation ranking. Autonomous AI hiring, automated contract formation, and autonomous dispute adjudication are excluded.
 \item \textbf{Current Status:} Solved by Architectural Design (Human-in-the-Loop Governance).
-\item \textbf{Resolution / Mitigation Method:} Keeping AI in an advisory role is a deliberate design decision to prevent algorithmic bias, hallucination, and legal liability. All legally binding decisions (hiring candidates, verifying identity badges, banning accounts, and settling financial disputes) strictly require explicit human authorization (Client, Expert, or Administrator).
+\item \textbf{Resolution / Mitigation Method:} \revtext{Keeping AI within conservative governance boundaries prevents algorithmic bias, hallucination, and legal liability. All legally binding marketplace and financial decisions (hiring candidates, banning accounts, and settling financial disputes) strictly require explicit human authorization (Client, Expert, or Administrator), while eKYC identity verification permits automatic approval only for high-confidence matches (biometric similarity $\ge 0.55$ after passing liveness, anti-occlusion, age $\ge 18$, QR/OCR, and duplicate-ID checks), routes borderline cases ($0.30$--$0.54$) to mandatory Administrator review, and automatically rejects scores $< 0.30$.}
 \end{itemize}
 
 \Needspace{6\baselineskip}
-\item[LI-06] \textbf{\revtext{Internal AI Microservice Availability and Resource Tolerance}}
+\item[LI-06] \textbf{\revtext{AI Microservice Availability, External LLM API Dependency, and Resource Tolerance}}
 \begin{itemize}[leftmargin=0.5cm, label=--]
-\item \textbf{Problem Statement:} \revtext{AI functions rely on containerized internal FastAPI microservices (\texttt{id-verification}, \texttt{cv-matching} backed by Ollama, and \texttt{ai-moderation}) invoked over internal HTTP within the Frevia deployment stack. Container downtime, request timeouts, or local CPU/GPU resource contention during model inference can delay or disrupt automated CV parsing, document verification, or forum moderation.}
+\item \textbf{Problem Statement:} \revtext{AI functions rely on containerized internal FastAPI microservices (\texttt{id-verification}, \texttt{cv-matching}, and \texttt{ai-moderation}) invoked over internal HTTP within the Frevia deployment stack, while \texttt{cv-matching} calls the external Google Gemini API (via API key, primary) with optional local Ollama (\texttt{qwen3:4b}) fallback for LLM-assisted CV parsing and match explanations. Container downtime, local CPU/GPU resource contention during embedding/vision inference, or external LLM API key quota limits, rate limits, and network timeouts can delay or disrupt automated CV parsing, explanation generation, document verification, or forum moderation.}
 \item \textbf{Current Status:} Solved and Mitigated.
-\item \textbf{Resolution / Mitigation Method:} \revtext{The backend implements fault-tolerant exception handling and request timeouts. When \texttt{cv-matching} or \texttt{id-verification} is unreachable, requests fail gracefully with descriptive error codes rather than corrupted states, and for identity verification an Administrator fallback workflow allows manual inspection and approval of uploaded documents from the admin KYC dashboard. For \texttt{ai-moderation}, \texttt{AIModerationService} intentionally applies a fail-open \texttt{APPROVED} fallback (tagged \texttt{SERVICE\_UNAVAILABLE}) so community posting is not blocked, while users can still report content and Administrators retain post-hoc moderation queue and soft-delete/restore controls.}
+\item \textbf{Resolution / Mitigation Method:} \revtext{The backend and AI services implement fault-tolerant exception handling, request timeouts, and exponential-backoff retries. For \texttt{cv-matching}, core deterministic vector retrieval and multi-factor \texttt{finalScore} ranking (\texttt{BAAI/bge-m3} + \texttt{pgvector}) remain fully operational even if the external Gemini API is throttled or unavailable, cached explanations and 24-hour recommendation caches absorb transient outages, and the optional local Ollama (\texttt{qwen3:4b}) fallback can be enabled without code changes. When \texttt{cv-matching} or \texttt{id-verification} is unreachable, requests fail gracefully with descriptive error codes rather than corrupted states, and for identity verification an Administrator fallback workflow allows manual inspection and approval of uploaded documents from the admin KYC dashboard. For \texttt{ai-moderation}, \texttt{AIModerationService} intentionally applies a fail-open \texttt{APPROVED} fallback (tagged \texttt{SERVICE\_UNAVAILABLE}) so community posting is not blocked, while users can still report content and Administrators retain post-hoc moderation queue and soft-delete/restore controls.}
 \end{itemize}
 
 \Needspace{6\baselineskip}
@@ -406,7 +406,7 @@ Each limitation below details the concrete operational boundary, its resolution 
 \begin{itemize}[leftmargin=0.5cm, label=--]
 \item \textbf{Problem Statement:} Account OTP codes, password resets, and notifications are delivered via SMTP email. SMS delivery, WhatsApp messaging, and hardware authenticator (TOTP) apps are excluded.
 \item \textbf{Current Status:} Partially Mitigated.
-\item \textbf{Resolution / Mitigation Method:} Email delivery uses a reliable SMTP provider with retry queues and clear delivery logging. The notification and verification service is architected behind an interface (\texttt{NotificationProvider}), enabling SMS gateways (e.g. Twilio) or push notification adapters (Firebase Cloud Messaging) to be plugged in seamlessly in future releases.
+\item \textbf{Resolution / Mitigation Method:} \revtext{Email delivery uses a reliable SMTP provider with clear delivery logging. Notification and verification delivery is isolated in dedicated backend services, so SMS gateways (e.g. Twilio) or push notification adapters (Firebase Cloud Messaging) can be added in future releases.}
 \end{itemize}
 
 \Needspace{6\baselineskip}
@@ -418,11 +418,11 @@ Each limitation below details the concrete operational boundary, its resolution 
 \end{itemize}
 
 \Needspace{6\baselineskip}
-\item[LI-12] \textbf{Notification Delivery Model (Polling vs. Real-Time WebSocket Push)}
+\item[LI-12] \textbf{\revtext{Notification Delivery Model (Real-Time WebSocket Push)}}
 \begin{itemize}[leftmargin=0.5cm, label=--]
-\item \textbf{Problem Statement:} While messaging uses real-time WebSockets, system notifications are persisted in the database and fetched via REST endpoints upon page load or client polling rather than pushed over WebSockets.
-\item \textbf{Current Status:} Resolved for Core Use Cases (Future Enhancement for Real-Time).
-\item \textbf{Resolution / Mitigation Method:} Polling on route change and window focus provides high reliability, zero WebSocket connection overhead for background events, and complete offline persistence. A real-time notification push event can be hooked directly into the existing Socket.IO gateway by broadcasting on user-specific socket rooms in the next phase.
+\item \textbf{Problem Statement:} \revtext{Notifications are persisted in the database and pushed in real time through the Socket.IO gateway; however, cross-replica fan-out relies on the single in-memory gateway instance, so horizontal multi-node delivery is not yet available.}
+\item \textbf{Current Status:} \revtext{Resolved for Real-Time Core Use Cases (Scaling Enhancement Planned).}
+\item \textbf{Resolution / Mitigation Method:} \revtext{\texttt{NotificationRealtimeService} emits every new notification to the gateway, which broadcasts the \texttt{notification:new} event to the user-specific socket room, and the web client updates its notification cache immediately while REST endpoints provide history and offline resynchronization. A Redis Pub/Sub adapter can distribute these events across scaled API replicas in the next phase.}
 \end{itemize}
 
 \Needspace{6\baselineskip}
@@ -444,6 +444,6 @@ The following capabilities are explicitly excluded from the current FREVIA capst
 \item \textbf{Hourly Billing \& Automated Activity Monitoring:} Hourly contracts, time-tracking desktop daemons, and periodic screenshot surveillance are out of scope in favour of fixed-price milestone escrow.
 \item \textbf{Domestic E-Wallets, Direct Bank Rails, and Cryptocurrency Settlement:} Payments and payouts operate exclusively through Stripe Connect in USD; MoMo, VNPay, ZaloPay, local bank transfers, and crypto assets are excluded.
 \item \textbf{Multi-Currency Conversion Display \& Jurisdiction Tax Invoicing:} All ledger figures remain denominated in USD without VAT/tax-authority e-invoice generation.
-\item \textbf{Autonomous AI Hiring or Dispute Decisions:} AI outputs are strictly advisory; hiring, eKYC approval, content removal, and escrow dispute splits always require explicit human authorization.
+\item \textbf{Autonomous AI Hiring or Dispute Decisions:} \revtext{Autonomous hiring, account bans, and escrow dispute splits are excluded and strictly require explicit human authorization; eKYC automatic approval is restricted to high-confidence verified matches (biometric similarity $\ge 0.55$), with mandatory Administrator review for all borderline cases ($0.30$--$0.54$).}
 \item \textbf{SMS OTP, Messaging-App Delivery, and Hardware TOTP 2FA:} Verification codes and notifications are sent exclusively via email and in-app channels.
 \end{itemize}

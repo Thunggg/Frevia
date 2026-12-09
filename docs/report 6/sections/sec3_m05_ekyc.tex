@@ -30,7 +30,7 @@
 \end{yellowhl}
 \paragraph{Expected Output \& Exception Handling:}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-  \item \textbf{Expected result:} AI-verified submissions with face match $\ge 55\%$ become \texttt{APPROVED} immediately (activating \texttt{idVerified} and sending a Gmail confirmation); scores between $30\%$ and $54\%$ enter \texttt{PENDING} for Administrator review; scores below $30\%$, AI failures, or duplicate CCCD numbers are \texttt{REJECTED} with an actionable reason.
+  \item \textbf{Expected result:} AI-verified submissions with face match $\ge 55\%$ become \texttt{APPROVED} immediately (activating \texttt{idVerified} and sending a Gmail confirmation); scores between $30\%$ and $54\%$ enter \texttt{PENDING} for Administrator review; \revtext{scores below $30\%$, AI failures, or duplicate CCCD numbers are rejected immediately (\texttt{IdentityAiRejectedException}) with an actionable reason without persisting a \texttt{REJECTED} row in the database so the user can retake cleanly.}
   \item \textbf{Troubleshooting:} A front CCCD photo and completed 4-step liveness scan are required (back photo is optional). Remove masks, glasses, or hair covering facial features, keep a neutral (non-smiling) expression, and ensure camera permission is granted.
   \item \textbf{Troubleshooting:} If the AI service or network fails, retry after it is restored. Already approved identity records cannot be resubmitted.
 \end{itemize}

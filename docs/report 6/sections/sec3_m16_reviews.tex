@@ -159,7 +159,7 @@
 \paragraph{Expected Output \& Exception Handling:}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{Expected result:} The stored verification status and review notes reflect the reviewer's successful decision.
-  \item \textbf{Troubleshooting:} Decision controls require their own permissions and a Pending record. If another reviewer has already acted, refresh before making another decision. Do not infer identity approval from an AI pass alone.
+  \item \textbf{Troubleshooting:} Decision controls require their own permissions and a Pending record. If another reviewer has already acted, refresh before making another decision. \revtext{High-confidence AI-verified submissions ($\ge 55\%$) are approved automatically; manual Administrator review in this queue applies to borderline \texttt{PENDING} submissions ($30\%$--$54\%$) or manual-review triggers.}
 \end{itemize}
 
 \newpage

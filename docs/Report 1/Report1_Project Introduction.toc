@@ -10,16 +10,16 @@
 \contentsline {subsection}{\numberline {2.1}Identity Data Handling and Security}{9}{subsection.2.1}%
 \contentsline {section}{\numberline {3.}Existing Systems}{11}{section.3}%
 \contentsline {subsection}{\numberline {3.1}Upwork}{12}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}Fiverr}{13}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.2}Fiverr}{14}{subsection.3.2}%
 \contentsline {subsection}{\numberline {3.3}Freelancer}{15}{subsection.3.3}%
 \contentsline {subsection}{\numberline {3.4}Toptal}{16}{subsection.3.4}%
 \contentsline {subsection}{\numberline {3.5}FREVIA (Proposed System)}{17}{subsection.3.5}%
 \contentsline {subsection}{\numberline {3.6}Comparative Analysis Matrix}{18}{subsection.3.6}%
 \contentsline {section}{\numberline {4.}Business Opportunity}{19}{section.4}%
 \contentsline {section}{\numberline {5.}Software Product Vision}{21}{section.5}%
-\contentsline {section}{\numberline {6.}Project Scope \& Limitations}{22}{section.6}%
+\contentsline {section}{\numberline {6.}Project Scope \& Limitations}{23}{section.6}%
 \contentsline {subsection}{\numberline {6.1}Major Features}{23}{subsection.6.1}%
-\contentsline {subsection}{\numberline {6.2}Limitations \& Exclusions}{31}{subsection.6.2}%
-\contentsline {subsubsection}{\numberline {6.2.1}Limitations}{31}{subsubsection.6.2.1}%
-\contentsline {subsubsection}{\numberline {6.2.2}Exclusions}{36}{subsubsection.6.2.2}%
-\contentsline {section}{\numberline {7.}References}{37}{section.7}%
+\contentsline {subsection}{\numberline {6.2}Limitations \& Exclusions}{32}{subsection.6.2}%
+\contentsline {subsubsection}{\numberline {6.2.1}Limitations}{32}{subsubsection.6.2.1}%
+\contentsline {subsubsection}{\numberline {6.2.2}Exclusions}{37}{subsubsection.6.2.2}%
+\contentsline {section}{\numberline {7.}References}{38}{section.7}%

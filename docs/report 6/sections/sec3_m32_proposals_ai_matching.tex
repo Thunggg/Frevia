@@ -283,7 +283,7 @@ The Proposal Management module orchestrates competitive bidding between identity
 \subsubsection{M42.02 -- Refresh Best Matches \& Track Real-Time Progress (UC-44.02 \& UC-44.06)}
 
 \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
-  \item \textbf{Screen Name \& Route Path:} Best Matches Live Refresh Progress -- \texttt{/freelancer/\allowbreak{}find-work/\allowbreak{}best-matches} (backed by \texttt{POST /api/\allowbreak{}recommendations/\allowbreak{}jobs/\allowbreak{}refresh} and SSE \texttt{GET /api/\allowbreak{}recommendations/\allowbreak{}jobs/\allowbreak{}stream}).
+  \item \textbf{Screen Name \& Route Path:} Best Matches Live Refresh Progress -- \texttt{/freelancer/\allowbreak{}find-work/\allowbreak{}best-matches} (backed by \texttt{POST /api/\allowbreak{}recommendations/\allowbreak{}jobs/\allowbreak{}refresh} and SSE \texttt{GET /api/\allowbreak{}recommendations/\allowbreak{}progress/\allowbreak{}:jobId/\allowbreak{}stream}).
   \item \textbf{Target Actor:} Freelancer (Authenticated).
   \item \textbf{Before You Begin:} Open the \textbf{Best Matches} tab; ensure at least 30 seconds have elapsed since your previous manual refresh request.
 \end{itemize}
@@ -410,7 +410,7 @@ The Proposal Management module orchestrates competitive bidding between identity
 
 \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
   \item \textbf{Screen Name \& Route Path:} AI Matching Operations Console -- \texttt{/admin/\allowbreak{}ai-ops} (with background transactional outbox worker for \texttt{UC-51.02}).
-  \item \textbf{Target Actor:} Administrator (with \texttt{ai\_ops.manage} RBAC permission) and System Background Worker.
+  \item \textbf{Target Actor:} Administrator (\texttt{ADMIN} role, guarded by \texttt{POST /api/\allowbreak{}recommendations/\allowbreak{}reindex} and \texttt{POST /api/\allowbreak{}recommendations/\allowbreak{}outbox/\allowbreak{}process} permissions) and System Background Worker.
   \item \textbf{Before You Begin:} Sign in to the Admin portal using an Administrator account authorized to manage AI operations.
 \end{itemize}
 \end{yellowhl}
@@ -432,7 +432,7 @@ The Proposal Management module orchestrates competitive bidding between identity
 \paragraph{After You Submit (Result \& Troubleshooting):}
 \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
   \item \textbf{What Happens Next (UC-51.01 \& UC-51.02):} Each toggle persists the actor ID, timestamp, and audit reason, and disabled endpoints immediately return HTTP 503 with graceful UI notices. In the background (\textbf{UC-51.02 Auto-Index Entity Embedding}), profile/skill/CV edits and job publish/update/close events write a transactional \texttt{EmbeddingOutboxEvent} to asynchronously synchronize PostgreSQL \texttt{pgvector} embeddings with content-hash deduplication and exponential-backoff retries.
-  \item \textbf{Troubleshooting \& Common Messages:} Non-admin users or accounts lacking \texttt{ai\_ops.manage} receive HTTP 403 \textit{Forbidden}; disabling one feature isolates that route while keeping other AI features and core marketplace operations unaffected.
+  \item \textbf{Troubleshooting \& Common Messages:} Non-admin users lacking the \texttt{ADMIN} role or required recommendation-operations permissions receive HTTP 403 \textit{Forbidden}; disabling one feature isolates that route while keeping other AI features and core marketplace operations unaffected.
 \end{itemize}
 
 % -----------------------------------------------------------------------------

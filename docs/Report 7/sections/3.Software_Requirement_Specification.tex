@@ -37,14 +37,14 @@ The \textbf{Frevia} platform operates as a multi-role ecosystem involving five p
 \rowcolor{revBg}4 & Expert & Verified senior specialist featured in the public expert showcase who manages expert credentials and adjudicates escalated milestone disputes to issue binding escrow split rulings. \\ \hline
 \rowcolor{revBg}5 & Administrator & Internal platform operator overseeing RBAC roles and route permissions, active user accounts, eKYC identity verification audits, forum content moderation, system catalogs, and banners. \\ \hline
 6 & Automated System & Background scheduler and state engine handling proposal/contract expirations, dispute response deadlines, automated notification dispatches, and ledger reconciliation. \\ \hline
-\rowcolor{revBg}7 & Internal AI Services & Containerized FastAPI AI microservices operating inside the Frevia system (\texttt{cv-matching} with Ollama, \texttt{id-verification}, and \texttt{ai-moderation}). \\ \hline
-\rowcolor{revBg}8 & External Integrations & Third-party external systems: \textbf{Stripe} (Checkout \& Connect Express), \textbf{Cloudinary} CDN, \textbf{Google OAuth 2.0}, \textbf{SMTP}, and \textbf{Infisical}. \\ \hline
+\rowcolor{revBg}7 & Internal AI Services & FastAPI AI microservices operating inside the Frevia stack (\texttt{cv-matching} using Google Gemini API via API key as primary with optional local Ollama \texttt{qwen3:4b} fallback, \texttt{id-verification}, and \texttt{ai-moderation}). \\ \hline
+\rowcolor{revBg}8 & External Integrations & Third-party external systems: \textbf{Google Gemini API} (LLM parsing \& explanations via API key), \textbf{Stripe} (Checkout \& Connect Express), \textbf{Cloudinary} CDN, \textbf{Google OAuth 2.0}, \textbf{SMTP}, and \textbf{Infisical}. \\ \hline
 \end{longtable}
 \endgroup
 
 \section{Use Case Diagram}
 
-Figures~\ref{fig:uc_guest_1} through \ref{fig:uc_admin_4} organize all functional use cases across every stakeholder role (\textbf{Guest}, \textbf{Client}, \textbf{Freelancer}, \textbf{Expert}, and \textbf{Administrator}), illustrating clear permission separation and workflow groupings.
+\revtext{Figures~\ref{fig:uc_guest_1} through \ref{fig:uc_expert_1}} organize all functional use cases across every stakeholder role (\textbf{Guest}, \textbf{Client}, \textbf{Freelancer}, \textbf{Expert}, and \textbf{Administrator}), illustrating clear permission separation and workflow groupings.
 
 \input{../Report 3/sections/2.Subsections/2.2.Subsections/2.2.1.Diagram}
 

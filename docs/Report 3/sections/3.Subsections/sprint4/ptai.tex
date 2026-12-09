@@ -392,7 +392,7 @@ A freelancer or client clicks the match score badge or ``Details'' button on a r
 \sublabel{Actors / Roles}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
     \item \textbf{Primary Actor:} Freelancer or Client (authorized requester of the recommendation).
-    \item \textbf{Supporting Systems:} Frevia Web Application, Frevia Backend API, Configurable Large Language Model Service (local Ollama or Google Gemini API), Decoupled Background Explanation Task Runner, and Versioned Explanation Cache.
+    \item \textbf{Supporting Systems:} Frevia Web Application, Frevia Backend API, Configurable Large Language Model Service (Google Gemini API via API key as primary, with optional local Ollama \texttt{qwen3:4b} fallback), Decoupled Background Explanation Task Runner, and Versioned Explanation Cache.
 \end{itemize}
 
 \sublabel{Purpose}
@@ -407,7 +407,7 @@ A freelancer or client clicks the match score badge or ``Details'' button on a r
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
     \item The backend verifies that the authenticated user owns the requested recommendation, enforces per-user rate limiting (10 requests per minute), and immediately derives deterministic matched and missing skills.
     \item The system checks the versioned explanation cache keyed by the job identifier, freelancer profile identifier, content versions of both sides, and viewer role. Cached explanations are returned immediately while unchanged and invalidated automatically whenever either side is updated.
-    \item On a cache miss, the service masks sensitive personal identifiers (email addresses, phone numbers, citizen ID numbers, physical addresses, and account identifiers), isolates user content from system instructions to guard against prompt injection, dispatches a decoupled background explanation task (allowing seamless resume if the dialog is closed and reopened) to the configured LLM provider (local Ollama or Google Gemini API), verifies every claim against the original text (downgrading unsupported claims to undetermined without fabricated evidence), caches the verified output, and streams or returns it to the interface.
+    \item On a cache miss, the service masks sensitive personal identifiers (email addresses, phone numbers, citizen ID numbers, physical addresses, and account identifiers), isolates user content from system instructions to guard against prompt injection, dispatches a decoupled background explanation task (allowing seamless resume if the dialog is closed and reopened) to the configured LLM provider (Google Gemini API via API key as primary, with optional local Ollama \texttt{qwen3:4b} fallback), verifies every claim against the original text (downgrading unsupported claims to undetermined without fabricated evidence), caches the verified output, and streams or returns it to the interface.
 \end{itemize}
 
 \fnhead{Function Details}
