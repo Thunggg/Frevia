@@ -34,7 +34,7 @@
 \contentsline {section}{\numberline {2.}Testing Summary}{119}{section.105}%
 \contentsline {subsection}{\numberline {2.1}Test Case Statistics}{119}{subsection.106}%
 \contentsline {subsection}{\numberline {2.2}Test Results}{120}{subsection.109}%
-\contentsline {subsection}{\numberline {2.3}{\color {blue!75!black}AI Model Evaluation, Threshold Rationale \& System Resilience}}{121}{subsection.111}%
+\contentsline {subsection}{\numberline {2.3}AI Model Evaluation, Threshold Rationale \& System Resilience}{121}{subsection.111}%
 \contentsline {part}{VI.\hspace {1em}Release Package \& User Guides}{123}{part.113}%
 \contentsline {section}{\numberline {1.}Release Package}{123}{section.114}%
 \contentsline {section}{\numberline {2.}Representative User Workflows}{125}{section.119}%

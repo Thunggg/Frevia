@@ -179,7 +179,7 @@ UTCID & Unit Test Case Identifier \\ \hline
 23/11/2026 & M & Nguyen Tien Thuan & Added Sprint 5 test specifications (Job Category Management, Freelancer CV Management) and completed unit test sheets \texttt{UF-01} to \texttt{UF-84} alongside Tran Phat Tai (\texttt{UF-85}--\texttt{UF-121}). \\ \hline
 24/11/2026 & M & Vo Nhut Tin & Aligned unit and system test workbooks (\texttt{Report5\_Unit Test.xls} v2.4 covering \texttt{UF-01}--\texttt{UF-246}; \texttt{Report5\_Test Report.xlsx} v2.1 across 44 modules), integrating Nguyen Lu Nhat Huy (\texttt{UF-122}--\texttt{UF-197}) and Vo Nhut Tin (\texttt{UF-198}--\texttt{UF-246}). \\ \hline
 27/11/2026 & M & Pham Kha Vy & Consolidated final test execution summary (2,005 unit test cases and 935 system test cases across 44 modules), synchronized workbook metadata/environment versions, defect metrics, test analysis, and final conclusion. \\ \hline
-08/12/2026 & A & Pham Kha Vy & Expanded Section~5.4 (AI Model Accuracy Evaluation) per Defense Committee feedback: added ArcFace threshold selection rationale ($\tau_{\mathrm{cos}} = 0.30$ floor vs.\ $\ge 0.55$ auto-approval and $30\%$--$54\%$ Admin review), ISO/IEC 30107-3 PAI breakdown \& robustness tests, per-field CCCD OCR/QR verification matrix, CV--Job Matching ranking metrics (Precision@k, NDCG@k, MRR) with \texttt{finalScore} formula \& sensitivity weight justification, replaced ``explainable AI'' with transparent multi-factor score breakdown, and verified caching/background worker fault-tolerance behavior. \\ \hline
+\rowcolor{revBg}08/12/2026 & A & Pham Kha Vy & Expanded Section~5.4 (AI Model Accuracy Evaluation) per Defense Committee feedback: added ArcFace threshold selection rationale ($\tau_{\mathrm{cos}} = 0.30$ floor vs.\ $\ge 0.55$ auto-approval and $30\%$--$54\%$ Admin review), ISO/IEC 30107-3 PAI breakdown \& robustness tests, per-field CCCD OCR/QR verification matrix, CV--Job Matching ranking metrics (Precision@k, NDCG@k, MRR) with \texttt{finalScore} formula \& sensitivity weight justification, and verified caching/background worker fault-tolerance behavior. \\ \hline
 \end{tabularx}
 \endgroup
 \end{center}
@@ -219,7 +219,7 @@ Testing for the \textbf{\revtext{Frevia: Intelligent Freelance Marketplace Platf
   \end{itemize}
   \item \textbf{Job Marketplace, Proposals, Contracts, and Milestones (FE-09 to FE-14):}
   \begin{itemize}
-    \item Fixed-price job creation, editing, soft deletion, status lifecycle, stable slug generation, multi-criteria public job search, job bookmarks, saved searches, job alerts (configuration CRUD and API matching preview), and \revtext{transparent multi-factor score-breakdown} job--freelancer recommendation ranking.
+    \item Fixed-price job creation, editing, soft deletion, status lifecycle, stable slug generation, multi-criteria public job search, job bookmarks, saved searches, job alerts (configuration CRUD and API matching preview), and explainable AI job--freelancer recommendation scoring.
     \item Proposal drafting, submission, editing, withdrawal, and expiry; client proposal evaluation and hiring decision; dual-signature contract execution; platform fee tracking; and milestone creation, funding state transitions, work submission, change requests, and approval.
   \end{itemize}
   \item \textbf{Stripe Escrow Payments, Disputes, and Reviews (FE-15 to FE-17):}

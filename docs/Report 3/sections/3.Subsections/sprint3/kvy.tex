@@ -203,7 +203,7 @@
 
 \functionfield{Function Description} This function allows an administrator to see all the identity verification requests that users have submitted. Every row shows the identifier, the user, the type of document, the status and the submission date. The administrator can filter the requests by status and search by email or display name.
 
-\screenfield[0.95]{image/screenshot/sprint3/kvy/ViewVerificationRequestList.png}{ID verification request list screen}
+\screenfieldyellow[0.95]{image/screenshot/sprint3/kvy/ViewVerificationRequestList.png}{ID verification request list screen}
 
 \functionfield{Function Details}
 \begin{itemize}[leftmargin=1.6em,topsep=4pt,itemsep=3pt,parsep=0pt,label=$\bullet$]
@@ -222,9 +222,8 @@
                     \item \textbf{ID}: The identifier of the request, shown as a small badge.
                     \item \textbf{Name}: The avatar, the display name and the email of the user who submitted the document.
                     \item \textbf{Document Type}: The kind of document, shown as National ID card, Passport, Driver license, Residence permit or Other document.
-                    \item \textbf{ID Number}: The citizen identity number extracted automatically via OCR/QR, or ``---'' when unavailable.
-                    \item \textbf{AI Check}: The AI verdict badge (\texttt{VERIFIED} in green) paired with the facial match percentage (colored green for scores $\ge 30\%$ and red below $30\%$).
-                    \item \textbf{Status}: The current status, shown as a badge with the labels Pending, Approved or Rejected (records with AI score $\ge 55\%$ appear directly as Approved via auto-approval).
+                    \item \colorbox{yellow!30}{\textbf{ID Number}}: \begin{yellowhl}The citizen identity number extracted automatically via OCR/QR, or ``---'' when unavailable.\end{yellowhl}
+                    \item \colorbox{yellow!30}{\textbf{AI Check}}: \begin{yellowhl}The AI verdict badge (\texttt{VERIFIED} in green) paired with the facial match percentage (colored green for scores $\ge 30\%$ and red below $30\%$). \textbf{Status}: Pending, Approved, or Rejected (records with AI score $\ge 55\%$ appear directly as Approved via auto-approval).\end{yellowhl}
                     \item \textbf{Submitted}: The date on which the document was submitted.
                 \end{itemize}
             \item \textbf{Read the Status Colour}: A pending request is shown in amber, an approved request in green and a rejected request in red.
@@ -262,10 +261,12 @@
 
 \functionfield{Function Trigger} The logged-in administrator clicks the view button (the eye icon) at the end of a row in the ID verification request list.
 
+\begin{yellowhl}
 \functionfield{Function Description} This function allows an administrator to examine an identity verification request in a two-column inspection dialog. The left column displays the front CCCD image, the frontal liveness face capture (with face-count badge), the optional back image (omitted cleanly when not uploaded), and a \textbf{Compare Faces} action that opens a cropped Side-by-Side Face Comparison modal isolating the CCCD portrait corner beside the user's selfie face. The right column displays \textbf{Extracted Identity Info} (ID Number, Legacy ID, Full Name, Date of Birth and age, Gender, Issue Date, Doc Sharpness, Address/Native Place) and the \textbf{AI Verification Scorecard} (Face Match bar colored green for $\ge 30\%$, Passive Liveness, Active Liveness, QR Consistency, advisory Tamper Check in green, Faces in Selfie, and \textit{View Raw AI Logs}), followed by review notes and decision controls for pending requests.
+\end{yellowhl}
 
-\screenfield[0.95]{image/screenshot/sprint3/kvy/ViewIDVerificationRequestDetail.png}{Two-column ID verification request detail modal with extracted OCR/QR info and AI Verification Scorecard}
-\screenfield[0.95]{image/screenshot/sprint3/kvy/AdminCompareFaces.png}{Side-by-Side Face Comparison modal cropping the CCCD portrait corner beside the live frontal selfie}
+\screenfieldyellow[0.95]{image/screenshot/sprint3/kvy/ViewIDVerificationRequestDetail.png}{Two-column ID verification request detail modal with extracted OCR/QR info and AI Verification Scorecard}
+\screenfieldyellow[0.95]{image/screenshot/sprint3/kvy/AdminCompareFaces.png}{Side-by-Side Face Comparison modal cropping the CCCD portrait corner beside the live frontal selfie}
 
 \functionfield{Function Details}
 \begin{itemize}[leftmargin=1.6em,topsep=4pt,itemsep=3pt,parsep=0pt,label=$\bullet$]
@@ -322,7 +323,7 @@
 
 \functionfield{Function Description} This function allows an administrator to close an identity verification request by approving or rejecting the document that the user submitted. The administrator can write an optional review note that is stored with the decision. Approving a request marks the user as verified, while rejecting a request leaves the user unverified.
 
-\screenfield[0.8]{image/screenshot/sprint3/kvy/ApprovedOrRejectedIDVerification.png}{Approving or rejecting an ID verification request}
+\screenfieldyellow[0.85]{image/screenshot/sprint3/kvy/ApprovedOrRejectedIDVerification.png}{Approving or rejecting an ID verification request}
 
 \functionfield{Function Details}
 \begin{itemize}[leftmargin=1.6em,topsep=4pt,itemsep=3pt,parsep=0pt,label=$\bullet$]

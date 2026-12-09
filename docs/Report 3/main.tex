@@ -89,6 +89,8 @@
 \definecolor{revFg}{HTML}{9A3412}
 \newcommand{\revtag}[1][UPDATED]{\colorbox{revBg}{\textbf{\scriptsize\textcolor{revFg}{#1}}}}
 \newcommand{\revtext}[1]{{\color{blue!75!black}#1}}
+\usepackage{mdframed}
+\newmdenv[backgroundcolor=yellow!30,hidealllines=true,innerleftmargin=6pt,innerrightmargin=6pt,innertopmargin=4pt,innerbottommargin=4pt,skipabove=4pt,skipbelow=4pt]{yellowhl}
 
 %====================================================
 % SECTION FORMAT
@@ -304,6 +306,16 @@
 \newcommand{\screenfield}[3][0.88]{%
   \fnhead{Screen Layout (Mock-up Description)}%
   \screenfigure[#1]{#2}{#3}}
+
+\newcommand{\screenfieldyellow}[3][0.88]{%
+  \fnhead{Screen Layout (Mock-up Description)}%
+  \begin{figure}[H]
+    \centering
+    \setlength{\fboxrule}{1.2pt}\setlength{\fboxsep}{5pt}%
+    \fcolorbox{yellow!80!orange}{yellow!30}{\includegraphics[width=#1\linewidth,height=0.70\textheight,keepaspectratio]{#2}}%
+    \setlength{\fboxrule}{\ringwidth}%
+    \caption{#3}
+  \end{figure}}
 
 \newcommand{\screenfieldpair}[3]{%
   \fnhead{Screen Layout (Mock-up Description)}%
