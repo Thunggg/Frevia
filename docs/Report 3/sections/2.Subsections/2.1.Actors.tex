@@ -68,8 +68,8 @@ The third-party financial processor (Stripe Checkout and Stripe Connect) powerin
 \\
 \hline
 
-9 & Email Service (Gmail / SMTP) &
-The external transactional email delivery provider (SMTP / Nodemailer). It delivers transactional and security communications to users, including email verification links, multi-factor authentication one-time passwords (OTP), password reset instructions, contract status updates, and dispute notifications.
+\rowcolor{revBg}9 & Email Service (Gmail / SMTP) &
+The external transactional email delivery provider (SMTP / Nodemailer). It delivers 6-digit email OTP codes (account registration and password reset) and eKYC identity verification status notifications.
 \\
 \hline
 
@@ -79,7 +79,17 @@ Third-party federated identity provider. Enables seamless and secure single sign
 \hline
 
 11 & Cloud Storage (Cloudinary) &
-Third-party media storage and content delivery network (CDN) service. Securely stores, optimizes, and delivers user-uploaded digital assets, including user avatars, portfolio media, project deliverable files, and identity verification documents.
+Third-party media storage and content delivery network (CDN) service. Securely stores, optimizes, and delivers user-uploaded digital assets, including user avatars, project deliverable files, and identity verification documents.
+\\
+\hline
+
+\rowcolor{revBg}12 & Google Gemini API &
+External Large Language Model service (configured via API key, primary LLM provider for \texttt{cv-matching}, with optional local Ollama \texttt{qwen3:4b} fallback) powering structured CV parsing (\texttt{UC-07.07}) and evidence-grounded match explanations (\texttt{UC-44.05}).
+\\
+\hline
+
+\rowcolor{revBg}13 & Infisical &
+External secret management platform that injects runtime environment variables, API keys, and credentials into application services without committing secrets to source control.
 \\
 \hline
 

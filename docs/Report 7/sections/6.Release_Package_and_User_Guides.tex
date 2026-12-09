@@ -27,11 +27,11 @@ The official \textbf{Frevia v1.0} release package (\url{https://github.com/Thung
 \hline\endfoot
 \hline\endlastfoot
 1 & Source Code (Monorepo) & Next.js 16 web portal (\texttt{apps/web}), NestJS 11 API + WebSocket server (\texttt{apps/api}), and shared workspace libraries (\texttt{packages/shared-type}, \texttt{packages/ui}). & Git / TS \\ \hline
-2 & AI Microservices & Independent FastAPI services for CCCD OCR \& liveness (\texttt{ai-services/id-verification}) and semantic CV--job matching (\texttt{ai-services/cv-matching} + Ollama). & Python / FastAPI \\ \hline
+\rowcolor{revBg}2 & AI Microservices & Independent FastAPI services for CCCD OCR \& liveness (\texttt{ai-services/id-verification}) and semantic CV--job matching (\texttt{ai-services/cv-matching} with Google Gemini API via API key primary and optional local Ollama \texttt{qwen3:4b} fallback). & Python / FastAPI \\ \hline
 3 & Database Schema \& Seeds & PostgreSQL schema containing \revtext{71 models} (\texttt{apps/api/prisma/schema.prisma}), 73 SQL migrations, and RBAC/demo seeders (\texttt{apps/api/src/seed-datas/}). & Prisma / SQL \\ \hline
 4 & Container Orchestration & Unified \texttt{docker-compose.yml}, multi-stage service \texttt{Dockerfile}s, and \texttt{.env.example} templates. & Docker YAML \\ \hline
 5 & QA \& Verification Suite & Unit, Integration, System, and UAT test specifications, execution logs, and Jest coverage reports (\texttt{docs/Report 5/}). & \texttt{.xls/\allowbreak{}.xlsx/\allowbreak{}.html} \\ \hline
-6 & Technical Documentation & Formal Reports 1--7 conforming to FPT University Capstone standards (\texttt{docs/Report 1..7/}). & \texttt{.tex/.pdf} \\ \hline
+\rowcolor{revBg}6 & Technical Documentation & Formal Reports 1--7 conforming to FPT University Capstone standards (\texttt{docs/Report 1..5/}, \texttt{docs/report 6/}, \texttt{docs/Report 7/}). & \texttt{.tex/.pdf} \\ \hline
 \end{longtable}
 \endgroup
 
@@ -47,9 +47,9 @@ The official \textbf{Frevia v1.0} release package (\url{https://github.com/Thung
 \textbf{Service Name} & \textbf{Container Name} & \textbf{Port} & \textbf{Endpoint URL \& Role} \\ \hline
 Frontend Web App & \texttt{frevia-frontend} & \texttt{3003} & \url{http://localhost:3003} (Next.js 16 Client \& Admin UI) \\ \hline
 Backend REST/WS API & \texttt{frevia-backend} & \texttt{3002} & \url{http://localhost:3002} (NestJS 11 \texttt{/api} \& Socket.IO) \\ \hline
-\rowcolor{revBg}CV Matching AI & \texttt{frevia-cv-matching} & \texttt{8003} & \url{http://localhost:8003} (BGE-M3 + PostgreSQL \texttt{pgvector} CV Matching) \\ \hline
+\rowcolor{revBg}CV Matching AI & \texttt{frevia-cv-matching} & \texttt{8003} & \url{http://localhost:8003} (BGE-M3 + PostgreSQL \texttt{pgvector} + Gemini API primary / optional Ollama) \\ \hline
 ID Verification AI & \texttt{frevia-id-\allowbreak{}verification} & \texttt{8001} & \url{http://localhost:8001} (RapidOCR, UltraFace, MediaPipe) \\ \hline
-Ollama LLM Runtime & \texttt{frevia-ollama} & \texttt{11434} & \url{http://localhost:11434} (Local \texttt{qwen3:4b} inference) \\ \hline
+\rowcolor{revBg}Ollama LLM Runtime & \texttt{frevia-ollama} & \texttt{11434} & \url{http://localhost:11434} (Optional local \texttt{qwen3:4b} fallback) \\ \hline
 PostgreSQL DB & Host / External & \texttt{5432} & \texttt{localhost:5432} (Configured via \texttt{DATABASE\_URL}) \\ \hline
 \end{tabular}
 \end{table}
@@ -64,7 +64,7 @@ PostgreSQL DB & Host / External & \texttt{5432} & \texttt{localhost:5432} (Confi
 
 \section{Representative User Workflows}
 
-Detailed operation guides covering \revtext{every screen across all 44 user-guide screen modules (mapping UI workflows backed by the 33 backend API route modules)} are maintained in Report 6 (Software User Guides). The subsections below present the seven representative end-to-end user journeys of \textbf{Frevia}, spanning onboarding, contract governance, milestone execution, Stripe escrow settlement, dispute arbitration, and AI-assisted community operations.
+Detailed operation guides covering \revtext{every screen across all 44 user-guide screen modules (mapping UI workflows backed by the 33 backend API route modules)} are maintained in Report 6 (Software User Guides). The subsections below present the \revtext{eight} representative end-to-end user journeys of \textbf{Frevia}, spanning onboarding, contract governance, milestone execution, Stripe escrow settlement, dispute arbitration, and AI-assisted community operations.
 
 % -------------------------------------------------------------------------
 \subsection{Authentication \& Role-Based Administration}
@@ -103,7 +103,7 @@ Administrators access \texttt{/admin} (Figure~\ref{fig:wf_admin_dash}), configur
 \noindent\textit{Workflow Path: Profile Management $\rightarrow$ Upload Identity Card (CCCD) $\rightarrow$ AI Face Liveness Scan $\rightarrow$ Admin Verification Audit}
 
 \subsubsection{Purpose}
-Establishes credible participant profiles and verifiable freelancer identities by pairing national identity document upload and AI facial liveness verification with mandatory administrator inspection.
+Establishes credible participant profiles and \revtext{verifiable user identities by pairing national identity document upload and AI facial liveness verification with threshold-gated approval: submissions passing liveness, anti-occlusion, age ($\ge 18$), QR/OCR, and duplicate-ID checks with biometric similarity $\ge 0.55$ are approved automatically, borderline scores ($0.30$--$0.54$) are routed to mandatory administrator inspection, and scores $< 0.30$ are rejected automatically.}
 
 \subsubsection{Step-by-Step User Guide}
 
@@ -122,7 +122,7 @@ Users maintain biography, company details, and social credentials from their wor
 \wffig[0.85]{images/ai/ai_face_scan_guide.png}{AI facial liveness detection and identity matching workflow}{fig:wf_kyc_face}
 
 \wfstep{Step 3: Audit Verification Requests (Administrator)}
-Administrators inspect AI match scores alongside uploaded card scans and approve or reject verified freelancer badges (Figures~\ref{fig:wf_kyc_review} and \ref{fig:wf_kyc_approve}).
+\revtext{For borderline submissions routed to \texttt{PENDING} (face similarity $0.30$--$0.54$ or manual-review triggers), Administrators inspect AI match scores and side-by-side face comparisons alongside uploaded card scans to approve or reject verified identity badges (Figures~\ref{fig:wf_kyc_review} and \ref{fig:wf_kyc_approve}).}
 
 \wffig[0.85]{images/admin/identity/m35_02_id_review_guide.png}{Administrator eKYC request inspection queue}{fig:wf_kyc_review}
 

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.10.8)  9 DEC 2026 14:56
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.10.8)  9 DEC 2026 17:53
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1170,52 +1170,52 @@ ontract
  []
 
 
-Underfull \hbox (badness 4429) in paragraph at lines 265--266
+Underfull \hbox (badness 4429) in paragraph at lines 269--270
 []\T1/ptm/b/n/12 Native Mo-bile Clients and Multi-Replica Clus-ter-ing (LI-09, 
 LI-13): \T1/ptm/m/n/12 Na-tive
  []
 
 
-Underfull \hbox (badness 1540) in paragraph at lines 265--266
+Underfull \hbox (badness 1540) in paragraph at lines 269--270
 \T1/ptm/m/n/12 iOS/Android mo-bile ap-pli-ca-tions, multi-node hor-i-zon-tal lo
 ad bal-anc-ing, sticky ses-
  []
 
 [6]
-Underfull \hbox (badness 2050) in paragraph at lines 277--278
+Underfull \hbox (badness 2050) in paragraph at lines 281--282
 []\T1/ptm/b/n/12 In-charge: \T1/ptm/m/n/12 All De-vel-op-ers (\T1/cmtt/m/n/12 N
 guyen Tien Thuan\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 Vo Nhut Tin\T1/ptm/m/n/12 , \T
 1/cmtt/m/n/12 Tran Phat Tai\T1/ptm/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 281--281
+Underfull \hbox (badness 10000) in paragraph at lines 285--285
 \T1/cmtt/m/n/12 ForumPostsService\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 IdentityVerif
 icationsAdminService\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 AuthService\T1/ptm/m/n/12 
 ,
  []
 
 
-Underfull \hbox (badness 1675) in paragraph at lines 281--281
+Underfull \hbox (badness 1675) in paragraph at lines 285--285
 \T1/cmtt/m/n/12 UsersService\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 ExpertProfileServi
 ce\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 BannersAdminService\T1/ptm/m/n/12 , \T1/cmtt
 /m/n/12 SkillsAdmin
  []
 
 [7]
-Underfull \hbox (badness 1924) in paragraph at lines 302--302
+Underfull \hbox (badness 1924) in paragraph at lines 306--306
 \T1/ptm/m/n/12 unique con-straints, soft-delete fil-ter-ing (\T1/cmtt/m/n/12 de
 letedAt\T1/ptm/m/n/12 ), and trans-ac-tional roll-back
  []
 
 [8] [9] [10]
-Underfull \hbox (badness 7468) in paragraph at lines 417--418
+Underfull \hbox (badness 7468) in paragraph at lines 421--422
 []\T1/ptm/b/n/12 Localization & Cross-Browser Test-ing: \T1/ptm/m/n/12 Run-ning
  au-to-mated i18n checks
  []
 
 
-Underfull \hbox (badness 2922) in paragraph at lines 421--422
+Underfull \hbox (badness 2922) in paragraph at lines 425--426
 []\T1/ptm/m/n/12 100% of unau-tho-rized re-quests are blocked with \T1/cmtt/m/n
 /12 401 Unauthorized \T1/ptm/m/n/12 or \T1/cmtt/m/n/12 403
  []
@@ -1225,49 +1225,49 @@ Overfull \vbox (38.8406pt too high) has occurred while \output is active []
 
 
 [17]
-Underfull \hbox (badness 4108) in paragraph at lines 543--544
+Underfull \hbox (badness 4108) in paragraph at lines 548--549
 \T1/ptm/m/it/12 Note: Unit and Sys-tem Test-ing to-tals match \T1/cmtt/m/it/12 
 Report5_Unit Test.xls \T1/ptm/m/it/12 (v2.5) and
  []
 
 [18]
-Underfull \hbox (badness 1173) in paragraph at lines 574--576
+Underfull \hbox (badness 1173) in paragraph at lines 579--581
 []\T1/ptm/m/n/12 Face ver-i-fi-ca-tion ex-tracts L2-normalized 512-dimensional 
 Ar-c-Face em-bed-dings
  []
 
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 581.
+(caption)                particular \caption on input line 586.
 See the caption package documentation for explanation.
 
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 594.
+(caption)                particular \caption on input line 599.
 See the caption package documentation for explanation.
 
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 611.
+(caption)                particular \caption on input line 616.
 See the caption package documentation for explanation.
 
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <12> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 626.
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 631.
 
-Underfull \hbox (badness 2913) in paragraph at lines 627--628
+Underfull \hbox (badness 2913) in paragraph at lines 632--633
 []\T1/ptm/b/n/12 Per-Field CCCD OCR & QR Cross-Validation (\T1/cmtt/m/n/12 Rapi
 dOcrEngine \T1/ptm/b/n/12 + \T1/cmtt/m/n/12 WeChat
  []
 
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 631.
+(caption)                particular \caption on input line 636.
 See the caption package documentation for explanation.
 
 LaTeX Font Info:    Font shape `T1/cmtt/bx/it' in size <12> not available
-(Font)              Font shape `T1/cmtt/m/it' tried instead on input line 647.
+(Font)              Font shape `T1/cmtt/m/it' tried instead on input line 652.
 
-Underfull \hbox (badness 2644) in paragraph at lines 651--654
+Underfull \hbox (badness 2644) in paragraph at lines 656--659
 \T1/ptm/m/n/12 only \T1/cmtt/m/n/12 budget \T1/ptm/m/n/12 ($\OT1/ztmcm/m/n/12 0
 \OML/ztmcm/m/it/12 :\OT1/ztmcm/m/n/12 05$\T1/ptm/m/n/12 ) and \T1/cmtt/m/n/12 p
 references \T1/ptm/m/n/12 ($\OT1/ztmcm/m/n/12 0\OML/ztmcm/m/it/12 :\OT1/ztmcm/m
@@ -1276,23 +1276,23 @@ references \T1/ptm/m/n/12 ($\OT1/ztmcm/m/n/12 0\OML/ztmcm/m/it/12 :\OT1/ztmcm/m
 
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 660.
+(caption)                particular \caption on input line 665.
 See the caption package documentation for explanation.
 
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 683.
+(caption)                particular \caption on input line 688.
 See the caption package documentation for explanation.
 
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 701.
+(caption)                particular \caption on input line 706.
 See the caption package documentation for explanation.
 
 [19] [20] [21] [22]
 Package mdframed Info: Box was splittet wrong
  starting loop to iterate the splitting point
-(mdframed)              on input line 722.
+(mdframed)              on input line 727.
  [23] [24] [25] [26] [27] (Report5_Test_Documentation.aux)
  ***********
 LaTeX2e <2026-06-01>
@@ -1305,7 +1305,7 @@ ged.
 Here is how much of TeX's memory you used:
  17420 strings out of 467392
  283426 string characters out of 5415751
- 875501 words of memory out of 5000000
+ 875993 words of memory out of 5000000
  46373 multiletter control sequences out of 15000+600000
  723490 words of font info for 178 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
@@ -1324,7 +1324,7 @@ Files/MiKTeX/fonts/type1/urw/symbol/usyr.pfb><C:/Program Files/MiKTeX/fonts/typ
 e1/urw/times/utmb8a.pfb><C:/Program Files/MiKTeX/fonts/type1/urw/times/utmbi8a.
 pfb><C:/Program Files/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Program Files
 /MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on Report5_Test_Documentation.pdf (28 pages, 351434 bytes).
+Output written on Report5_Test_Documentation.pdf (28 pages, 359572 bytes).
 PDF statistics:
  617 PDF objects out of 1000 (max. 8388607)
  78 named destinations out of 1000 (max. 500000)

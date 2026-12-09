@@ -21,11 +21,11 @@
 1 & Project Schedule \& Tracking & Comprehensive project roadmap, milestone tracking, resource allocations, and sprint burndown schedules. & \texttt{v1.0 (.xlsx)} \\ \hline
 2 & Product Backlog & Prioritized list of User Stories, Use Cases, acceptance criteria, and story point estimations across all modules. & \texttt{v1.0 (.xlsx)} \\ \hline
 3 & Source Codes (Monorepo) & Full application source code managed via \textbf{Turborepo} and \textbf{pnpm workspaces}: Backend REST/WebSocket API (\texttt{apps/api} -- NestJS 11, Prisma 7), Frontend Web App (\texttt{apps/web} -- Next.js 16, React 19, Tailwind CSS v4), and shared packages (\texttt{packages/shared-type}, \texttt{packages/ui}). & \texttt{v1.0.0 (Git)} \\ \hline
-4 & Database Scripts \& Seed Data & PostgreSQL relational schema containing \revtext{71 entity models} (\texttt{apps/api/prisma/schema.prisma}), 72 sequential migration folders, and automated database seeders (\texttt{apps/api/src/seed-datas/}). & \texttt{v1.0 (.prisma/.ts)} \\ \hline
+\rowcolor{revBg}4 & Database Scripts \& Seed Data & PostgreSQL relational schema containing 71 entity models (\texttt{apps/api/prisma/schema.prisma}), 73 sequential migration folders, and automated database seeders (\texttt{apps/api/src/seed-datas/}). & \texttt{v1.0 (.prisma/.ts)} \\ \hline
 5 & Technical Reports (R1--R7) & Complete formal documentation suite complying with FPT University Capstone Project standards: Report 1 (Introduction), Report 2 (Project Management Plan), Report 3 (SRS), Report 4 (SDS), Report 5 (Testing Document), Report 6 (User Guides), and Report 7 (Final Report). & \texttt{v1.0 (.pdf/.tex)} \\ \hline
-6 & Unit \& Integration Test Cases & Comprehensive unit test specification covering 246 API and service functions (\texttt{UF-01} to \texttt{UF-246} in \texttt{Report5\_Unit Test.xls}) and automated Jest test suites (\texttt{apps/api/src/**/*.spec.ts}). & \texttt{v1.0 (.xls/.ts)} \\ \hline
+\rowcolor{revBg}6 & Unit \& Integration Test Cases & Comprehensive unit test specification covering 258 API and service functions (\texttt{UF-01} to \texttt{UF-258} in \texttt{Report5\_Unit Test.xls}) and automated Jest test suites (\texttt{apps/api/src/**/*.spec.ts}). & \texttt{v1.0 (.xls/.ts)} \\ \hline
 7 & Defects \& Issues Log & Defect tracking ledger logging bug discoveries, severity categorizations, reproduction steps, root cause analyses, and resolution statuses. & \texttt{v1.0 (.xlsx)} \\ \hline
-8 & Docker \& Orchestration Configs & Multi-service container orchestration scripts: \texttt{docker-compose.yml}, multi-stage container build specifications (\texttt{apps/api/Dockerfile}, \texttt{apps/web/Dockerfile}), and environment templates (\texttt{.env.example}). & \texttt{v1.0 (.yml)} \\ \hline
+\rowcolor{revBg}8 & Docker \& Orchestration Configs & Multi-service container orchestration scripts: \texttt{docker-compose.yml}, multi-stage container build specifications (\texttt{apps/api/Dockerfile}, \texttt{apps/web/Dockerfile}), and Infisical / local \texttt{.env} configuration. & \texttt{v1.0 (.yml)} \\ \hline
 9 & Presentation Slides \& Demo & Formal thesis defense slide deck and live demonstration script showcasing key system workflows. & \texttt{v1.0 (.pptx)} \\ \hline
 \end{longtable}
 
@@ -37,7 +37,7 @@ The system is architected as an enterprise-grade \textbf{Turborepo Monorepo}, gu
 Frevia/
 |-- apps/
 |   |-- api/                  # Backend RESTful API & WebSocket (NestJS 11 + Prisma 7)
-|   |   |-- prisma/           # schema.prisma (71 entity models) & 72 SQL migrations
+|   |   |-- prisma/           # schema.prisma (71 entity models) & 73 SQL migrations
 |   |   |-- src/routes/       # 33+ business domain modules (auth, users, roles, jobs...)
 |   |   |-- src/seed-datas/   # Seeders for RBAC permissions, roles, and test users
 |   |   `-- Dockerfile        # Multi-stage production container build for NestJS API
@@ -186,7 +186,7 @@ The \textbf{Frevia} platform integrates \revtext{several external cloud services
 \textbf{Gmail SMTP} & \texttt{EMAIL\_USERNAME} \newline \texttt{EMAIL\_PASSWORD} & Gmail account credentials (\texttt{smtp.gmail.com}) for 6-digit email OTPs and transactional notifications. \\ \hline
 \textbf{Cloudinary CDN} & \texttt{CLOUDINARY\_\allowbreak{}CLOUD\_NAME} \newline \texttt{CLOUDINARY\_\allowbreak{}API\_KEY} \newline \texttt{CLOUDINARY\_\allowbreak{}API\_SECRET} & High-performance cloud hosting and image optimization for avatars, portfolios, and job attachments. \\ \hline
 \textbf{Stripe Connect} & \texttt{STRIPE\_\allowbreak{}SECRET\_KEY} \newline \texttt{STRIPE\_\allowbreak{}WEBHOOK\_SECRET} & Milestone escrow payment processing, customer checkouts, and automated freelancer payouts. \\ \hline
-\rowcolor{revBg}\textbf{Containerized AI \& Moderation} & \texttt{AI\_SERVICE\_URL}, \texttt{FREVIA\_\allowbreak{}AI\_MATCHING\_URL} \newline \texttt{AI\_MODERATION\_URL} (optional) & Internal FastAPI services (\texttt{id-verification} on \texttt{8001} and \texttt{cv-matching} on \texttt{8003} backed by \texttt{OLLAMA\_URL} inside \texttt{cv-matching}), plus \revtext{configurable internal/host text moderation} (\texttt{8002}). \\ \hline
+\rowcolor{revBg}\textbf{Containerized AI \& Moderation} & \texttt{AI\_SERVICE\_URL}, \texttt{FREVIA\_\allowbreak{}AI\_MATCHING\_URL} \newline \texttt{GEMINI\_API\_KEY} (primary LLM), \texttt{AI\_MODERATION\_URL} (optional) & Internal FastAPI services (\texttt{id-verification} on \texttt{8001} and \texttt{cv-matching} on \texttt{8003} using Google Gemini API via API key as primary with optional local Ollama \texttt{qwen3:4b} fallback via \texttt{OLLAMA\_URL}), plus configurable internal/host text moderation (\texttt{8000}). \\ \hline
 \end{longtable}
 
 \subsection{Monorepo Setup, Dependencies \& Database Initialization}
@@ -220,7 +220,7 @@ ACCESS_TOKEN_SECRET="frevia_dev_access_token_secret_change_me"
 REFRESH_TOKEN_SECRET="frevia_dev_refresh_token_secret_change_me"
 AI_SERVICE_URL="http://127.0.0.1:8001"
 FREVIA_AI_MATCHING_URL="http://127.0.0.1:8003"
-AI_MODERATION_URL="http://127.0.0.1:8002"
+AI_MODERATION_URL="http://127.0.0.1:8000/api/v1"
 PORT=3000
 \end{lstlisting}
   \item \rbadge{2} Navigate to \texttt{apps/web} and configure \texttt{.env}. Configure public and server-side endpoints:
@@ -242,6 +242,6 @@ NEXT_PUBLIC_SOCKET_URL="http://localhost:3002"
 Open the terminal in \texttt{apps/api} (or pass workspace filter \texttt{--filter api} from the monorepo root) and execute the database lifecycle commands:
 \begin{itemize}[leftmargin=1.5em,itemsep=3pt]
   \item \rbadge{1} Execute \texttt{pnpm --filter api prisma generate} to compile the Prisma TypeScript Client.
-  \item \rbadge{2} Execute \texttt{pnpm --filter api prisma migrate deploy} to apply all 72 database migrations to the PostgreSQL instance.
+  \item \rbadge{2} Execute \texttt{pnpm --filter api prisma migrate deploy} to apply all \revtext{73} database migrations to the PostgreSQL instance.
   \item {\sloppy \rbadge{3} Execute \texttt{pnpm --filter api seed} (via Infisical or configured \texttt{SEED\_*\_EMAIL} / \texttt{SEED\_*\_PASSWORD} variables) and \texttt{pnpm --filter api seed:permissions} to populate default RBAC roles, granular permissions, seeded accounts, and catalogs.\par}
 \end{itemize}
