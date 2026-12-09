@@ -70,7 +70,7 @@ The Shared Library Layer provides shared definitions and cross-cutting utilities
     \item \textbf{\revtext{Internal AI Microservices (FastAPI \& Python, inside \texttt{Frevia System}):}} \revtext{Deployed as containerized internal services within the Frevia deployment stack, communicating with the NestJS backend over internal server-to-server HTTP calls:}
     \begin{itemize}[leftmargin=*]
         \item \textit{eKYC ID Verification (\texttt{id-verification}, port 8001):} Employs RapidOCR for card text extraction, UltraFace and ArcFace (ONNX Runtime) for facial detection and biometric embeddings, and MediaPipe for liveness detection to detect fraudulent identity documents.
-        \item \textit{Section-Aware CV and Job Matching (\texttt{cv-matching}, port 8000):} BGE-M3 embeddings, ChromaDB vector indexing, and local Ollama LLM inference to parse candidate CVs and compute semantic candidate-to-job matching scores.
+        \item \colorbox{revBg}{\textit{Section-Aware CV and Job Matching (\texttt{cv-matching}, port 8003):}} \revtext{Computes 1024-dimensional dense semantic embeddings via \texttt{BAAI/bge-m3} stored in PostgreSQL \texttt{pgvector} (HNSW cosine index under the \texttt{ai} schema), executes two-stage hybrid retrieval and scoring (\texttt{hybrid-2.0.0-pgvector}) with a 25\% minimum match threshold and 24-hour cache-first lookups, applies PII masking and SHA-256 content hashing for monotonic outbox indexing, validates CV structure (\texttt{CV\_NOT\_VALID}), runs decoupled background CV-parse and explanation tasks with active-job recovery and SSE heartbeats, and invokes a configurable LLM provider---Google Gemini API (\texttt{gemini-3.5-flash-lite}, primary) or local Ollama (\texttt{qwen3:4b}, offline option)---for structured CV parsing and grounded match explanations.}
         \item \textit{AI Content Moderation (\texttt{ai-moderation}, port 8002):} \revtext{FastAPI moderation service invoked when \texttt{AI\_\allowbreak{}MODERATION\_\allowbreak{}URL} is set to score forum posts and comments, falling back to \texttt{APPROVED} when unavailable.}
     \end{itemize}
 \end{itemize}
@@ -164,7 +164,7 @@ Tables~\ref{tab:pkg:frontend}, \ref{tab:pkg:backend}, \ref{tab:pkg:shared}, and 
 19 & \texttt{src/routes/}\newline\texttt{notifications} & User notification feed generation, unread status tracking, and push alerts. \\ \hline
 20 & \texttt{src/routes/}\newline\texttt{forums}, \newline\texttt{src/routes/}\newline\texttt{forums-admin} & Public discussion forums, posts, comments, likes, reports, AI moderation queues, and soft-delete trash recovery. \\ \hline
 21 & \texttt{src/routes/}\newline\texttt{saved-search}, \newline\texttt{src/routes/}\newline\texttt{job-alert} & Saved job filter criteria and user-configured job alert criteria with matching-job queries. \\ \hline
-22 & \texttt{src/routes/}\newline\texttt{recommendations} & AI-assisted candidate and job recommendations based on semantic CV matching. \\ \hline
+\rowcolor{revBg}22 & \texttt{src/routes/}\newline\texttt{recommendations} & AI job and freelancer recommendations, real-time SSE progress and explanation streaming, recommendation dismissal, administrative AI feature kill switches, and transactional outbox vector indexing. \\ \hline
 23 & \texttt{src/routes/}\newline\texttt{banners}, \newline\texttt{src/routes/}\newline\texttt{banners-admin} & Promotional banner delivery, placement targeting, and administrative banner management. \\ \hline
 24 & \texttt{src/shared/}\newline\texttt{guards} & JWT authentication (\texttt{AccessTokenGuard}) and route permission (\texttt{PermissionGuard}) guards. \\ \hline
 25 & \texttt{src/shared/}\newline\texttt{filters} & Global exception filter converting internal exceptions into standard JSON error bodies. \\ \hline
@@ -209,7 +209,7 @@ Tables~\ref{tab:pkg:frontend}, \ref{tab:pkg:backend}, \ref{tab:pkg:shared}, and 
 \hline\endfoot
 \hline\endlastfoot
 01 & \texttt{id-verification} & FastAPI microservice (port 8001) performing Vietnamese citizen identity card (CCCD) OCR via RapidOCR, facial detection and biometric embedding via UltraFace and ArcFace (ONNX Runtime), and anti-spoofing liveness verification via MediaPipe. \\ \hline
-02 & \texttt{cv-matching} & FastAPI microservice (port 8000) performing section-aware candidate CV parsing, dense semantic vector embedding with BGE-M3, ChromaDB vector indexing, and candidate-job matching supported by Ollama LLM. \\ \hline
+\rowcolor{revBg}02 & \texttt{cv-matching} & FastAPI microservice (port 8003) performing section-aware candidate CV parsing with structure validation (\texttt{CV\_NOT\_VALID}), PII masking, dense 1024-dim vector embedding with \texttt{BAAI/bge-m3}, PostgreSQL \texttt{pgvector} HNSW indexing, two-stage hybrid matching (\texttt{hybrid-2.0.0-pgvector}), transactional auto-indexing and background task queue (\texttt{ai.processing\_jobs}) with active-job recovery and SSE heartbeats, feature kill switches, and grounded LLM explanations/extraction via Google Gemini API (\texttt{gemini-3.5-flash-lite}, primary) or local Ollama (\texttt{qwen3:4b}). \\ \hline
 03 & \texttt{ollama} & Containerized local Large Language Model runtime (port 11434) running instruction-tuned models (e.g., Qwen) for structured CV extraction and semantic matching. \\ \hline
 04 & \texttt{ai-moderation} & \revtext{Configurable internal/host-mounted} FastAPI microservice (port 8002 via \texttt{AI\_MODERATION\_URL}) providing automated toxic content classification and moderation scoring with fail-open \texttt{APPROVED} fallback in \texttt{AIModerationService}. \\ \hline
 \end{longtable}
@@ -518,7 +518,7 @@ The \textbf{Frevia} backend (\texttt{apps/api/src/routes/}) and frontend (\textt
 06 & Payments \& Escrow & \texttt{payments} & Stripe Connect Express onboarding, hold deposits, milestone Checkout/saved-card funding, payouts, webhooks. \\ \hline
 07 & Disputes & \texttt{disputes} & 2-tier milestone dispute filing, locked evidence attachments, expert escalation, and binding split rulings. \\ \hline
 08 & Communication \& Forum & \texttt{conversations}, \texttt{notifications}, \texttt{forums}, \texttt{forums-admin}, \texttt{reviews} & Socket.IO real-time messaging, notification center, moderated forum discussions, post-contract reviews. \\ \hline
-09 & AI Microservices & \texttt{id-verification}, \texttt{cv-matching}, \texttt{ai-moderation} & FastAPI OCR/liveness detection, BGE-M3 + ChromaDB + Ollama CV semantic matching, content scoring. \\ \hline
+\rowcolor{revBg}09 & AI Microservices & \texttt{id-verification}, \texttt{cv-matching}, \texttt{ai-moderation} & FastAPI OCR/liveness detection, BGE-M3 + PostgreSQL \texttt{pgvector} + Ollama/Gemini CV semantic matching, content scoring. \\ \hline
 \end{longtable}
 \endgroup
 
@@ -632,8 +632,10 @@ Supports moderated community discussions, WebSocket direct messaging, and contai
 \kfig{0.85\textwidth}{images/sprint4/kvy/sequences/AI_Content_Moderation_Pipeline}{Sequence diagram of AI Content Moderation Pipeline}{fig:sdd:seq_ai_mod}
 \kfig{0.85\textwidth}{images/sprint4/kvy/sequences/AI_eKYC_Verification_Pipeline}{Sequence diagram of AI eKYC Verification Pipeline}{fig:sdd:seq_ai_ekyc}
 
+\begin{yellowhl}
 \subsection{AI Matching, Evidence-Grounded Explanation \& CV Parsing}
 Provides two-stage \texttt{pgvector} semantic CV--job recommendations (\texttt{UC-44.01}--\texttt{UC-44.07}), runtime AI feature kill switches and transactional outbox auto-indexing (\texttt{UC-51.01}--\texttt{UC-51.02}), and asynchronous PDF/OCR CV parsing into staged profile drafts (\texttt{UC-07.07}).
+\end{yellowhl}
 
 \wfstep{4.9.1. Class diagram -- AI Matching, Management \& CV Parsing}
 \kfig{0.94\textwidth}{images/sprint4/ptai/class-diagrams/UC-44_AI_Matching_Class_Diagram}{Class diagram of AI Matching (UC-44.01--UC-44.07)}{fig:sdd:cls_ai_match}
@@ -646,6 +648,7 @@ Provides two-stage \texttt{pgvector} semantic CV--job recommendations (\texttt{U
 \kfig{0.85\textwidth}{images/sprint4/ptai/UC-51.02_-_Auto-Index_Entity_Embedding}{Sequence diagram of UC-51.02 Auto-Index Entity Embedding}{fig:sdd:seq_uc51_02}
 \kfig{0.85\textwidth}{images/sprint5/ptai/UC-07.07_-_Parse_and_Apply_CV_to_Profile}{Sequence diagram of UC-07.07 Parse and Apply CV to Profile}{fig:sdd:seq_uc07_07}
 
+\begin{yellowhl}
 \wfstep{4.9.3. Multi-Criteria Hybrid Scoring, Weight Basis \& 25\% Threshold}
 As illustrated in Figure~\ref{fig:sdd:seq_uc44_01}, the recommendation service applies a 24-hour cache-first policy before invoking the AI matching engine. Candidate ranking runs in two stages. In Stage~1, PostgreSQL \texttt{pgvector} performs an HNSW cosine similarity search over 1024-dimensional \texttt{BAAI/bge-m3} embeddings to retrieve up to 100 eligible candidates. In Stage~2, the ranker computes a composite score across five criteria normalized to $[0, 1]$:
 \begin{equation*}
@@ -654,6 +657,7 @@ As illustrated in Figure~\ref{fig:sdd:seq_uc44_01}, the recommendation service a
 Here, $S_{\text{semantic}}$ blends full-document cosine similarity (40\%) with a weighted combination of four profile sections (60\%): skills (40\%), experience and projects (30\%), role and domain (25\%), and credentials (5\%). When optional criteria (experience, budget, or preferences) are unspecified on either side, their weights are excluded and the remaining weights are renormalized to sum to 1.00. This renormalization prevents missing optional fields from either penalizing or inflating a candidate's score. A mandatory-skill penalty further attenuates candidates who match fewer than half of the job's required skills.
 
 \textbf{Basis for the Weight Configuration and 25\% Relevance Floor:} Table~\ref{tab:sdd:hybrid_weights} summarizes the active weights and their marketplace roles. Semantic context ($0.40$) and explicit skill coverage ($0.35$) together account for $75\%$ of the total score because technical alignment is the primary hiring requirement. Experience ($0.15$) separates seniority levels among technically matched candidates. Budget ($0.05$) and preferences ($0.05$) receive minimal weight because fixed-price milestone rates on freelance platforms are commonly negotiated during proposal review, whereas core technical stack gaps are rarely negotiable. All weights are externalized in configuration so they can be calibrated empirically as platform interaction data grows. Finally, the $0.25$ (25\%) score floor filters out cross-domain noise after penalties and renormalization; returning fewer than Top~5 jobs (\texttt{UC-44.01}) or Top~10 candidates (\texttt{UC-44.03})---or an empty state---is preferable to padding the feed with irrelevant recommendations.
+\end{yellowhl}
 
 \begin{table}[H]
 \centering
@@ -665,15 +669,16 @@ Here, $S_{\text{semantic}}$ blends full-document cosine similarity (40\%) with a
 \hline
 \rowcolor{fptHeader}
 \textbf{Criterion} & \textbf{Weight} & \textbf{Computation and Marketplace Role} \\ \hline
-Semantic ($S_{\text{semantic}}$) & \textbf{0.40} & Cross-lingual contextual fit combining four weighted profile sections (60\%) with full-document cosine similarity (40\%). \\ \hline
-Skills ($S_{\text{skills}}$) & \textbf{0.35} & Explicit technical match weighting required skills (80\%) over optional skills (20\%), with attenuation when fewer than 50\% of required skills match. \\ \hline
-Experience ($S_{\text{experience}}$) & \textbf{0.15} & Seniority comparison between declared years of experience and the job minimum. \\ \hline
-Budget ($S_{\text{budget}}$) & \textbf{0.05} & Rate/budget overlap tie-breaker; kept low because milestone pricing is negotiable. \\ \hline
-Preferences ($S_{\text{preferences}}$) & \textbf{0.05} & Work-mode and location compatibility tie-breaker; excluded via renormalization when unspecified. \\ \hline
-\textbf{Total} & \textbf{1.00} & Renormalized automatically over the subset of criteria populated on both sides. \\ \hline
+\rowcolor{revBg}Semantic ($S_{\text{semantic}}$) & \textbf{0.40} & Cross-lingual contextual fit combining four weighted profile sections (60\%) with full-document cosine similarity (40\%). \\ \hline
+\rowcolor{revBg}Skills ($S_{\text{skills}}$) & \textbf{0.35} & Explicit technical match weighting required skills (80\%) over optional skills (20\%), with attenuation when fewer than 50\% of required skills match. \\ \hline
+\rowcolor{revBg}Experience ($S_{\text{experience}}$) & \textbf{0.15} & Seniority comparison between declared years of experience and the job minimum. \\ \hline
+\rowcolor{revBg}Budget ($S_{\text{budget}}$) & \textbf{0.05} & Rate/budget overlap tie-breaker; kept low because milestone pricing is negotiable. \\ \hline
+\rowcolor{revBg}Preferences ($S_{\text{preferences}}$) & \textbf{0.05} & Work-mode and location compatibility tie-breaker; excluded via renormalization when unspecified. \\ \hline
+\rowcolor{revBg}\textbf{Total} & \textbf{1.00} & Renormalized automatically over the subset of criteria populated on both sides. \\ \hline
 \end{tabular}
 \end{table}
 
+\begin{yellowhl}
 \wfstep{4.9.4. Two-Layer Transparent Scoring \& Evidence-Grounded Explanation}
 Rather than referring to raw sub-score displays as ``Explainable AI,'' Frevia implements a two-layer transparency and explanation design:
 \begin{enumerate}[leftmargin=1.2cm,itemsep=3pt]
@@ -683,3 +688,4 @@ Rather than referring to raw sub-score displays as ``Explainable AI,'' Frevia im
 
 \wfstep{4.9.5. Background Processing Flow, Timeout, Retry \& Resume Architecture}
 Asynchronous AI indexing, match refresh, and CV parsing run on a persistent two-tier PostgreSQL pipeline. At the API tier, domain mutations record pending events in a transactional outbox without blocking user requests; a background worker drains up to 25 events every 30 seconds in batched indexing calls, retries failed dispatches up to 5 times, and reclaims stuck processing records on startup. At the AI service tier, indexing, refresh, and CV-parsing jobs persist in a PostgreSQL job queue claimed atomically via row-level locking (\texttt{FOR UPDATE SKIP LOCKED}) by a single-concurrency worker polling every 1 second. Timeouts are bounded at 180 seconds for recommendation and indexing calls, 300 seconds for CV parsing, and 180 seconds for language-model inference, while jobs stalled beyond 150 seconds (or orphaned by a worker crash) are automatically requeued on startup recovery. Permanent input errors (such as encrypted PDFs or non-CV documents) fail immediately with user guidance, whereas transient operational failures automatically retry up to 3 attempts with exponential backoff ($1\text{\,s}, 2\text{\,s}$). Canonical SHA-256 content hashing with monotonic version guards prevents redundant re-embedding on retries, active-job deduplication reuses in-flight tasks on duplicate triggers, real-time progress streams emit periodic heartbeats with automatic 500\,ms polling fallback, and users can cancel pending tasks or retry failed tasks cleanly.
+\end{yellowhl}

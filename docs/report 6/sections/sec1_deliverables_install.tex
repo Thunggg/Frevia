@@ -186,7 +186,7 @@ The \textbf{Frevia} platform integrates \revtext{several external cloud services
 \textbf{Gmail SMTP} & \texttt{EMAIL\_USERNAME} \newline \texttt{EMAIL\_PASSWORD} & Gmail account credentials (\texttt{smtp.gmail.com}) for 6-digit email OTPs and transactional notifications. \\ \hline
 \textbf{Cloudinary CDN} & \texttt{CLOUDINARY\_\allowbreak{}CLOUD\_NAME} \newline \texttt{CLOUDINARY\_\allowbreak{}API\_KEY} \newline \texttt{CLOUDINARY\_\allowbreak{}API\_SECRET} & High-performance cloud hosting and image optimization for avatars, portfolios, and job attachments. \\ \hline
 \textbf{Stripe Connect} & \texttt{STRIPE\_\allowbreak{}SECRET\_KEY} \newline \texttt{STRIPE\_\allowbreak{}WEBHOOK\_SECRET} & Milestone escrow payment processing, customer checkouts, and automated freelancer payouts. \\ \hline
-\textbf{Containerized AI \& Moderation} & \texttt{AI\_SERVICE\_URL}, \texttt{FREVIA\_AI\_URL} \newline \texttt{AI\_MODERATION\_URL} (optional) & Internal FastAPI services (\texttt{id-verification} on \texttt{8001} and \texttt{cv-matching} on \texttt{8000} backed by \texttt{OLLAMA\_URL} inside \texttt{cv-matching}), plus \revtext{configurable internal/host text moderation} (\texttt{8002}). \\ \hline
+\rowcolor{revBg}\textbf{Containerized AI \& Moderation} & \texttt{AI\_SERVICE\_URL}, \texttt{FREVIA\_AI\_MATCHING\_URL} \newline \texttt{AI\_MODERATION\_URL} (optional) & Internal FastAPI services (\texttt{id-verification} on \texttt{8001} and \texttt{cv-matching} on \texttt{8003} backed by \texttt{OLLAMA\_URL} inside \texttt{cv-matching}), plus \revtext{configurable internal/host text moderation} (\texttt{8002}). \\ \hline
 \end{longtable}
 
 \subsection{Monorepo Setup, Dependencies \& Database Initialization}
@@ -218,8 +218,8 @@ The \textbf{Frevia} platform integrates \revtext{several external cloud services
 DIRECT_URL="postgresql://frevia_user:frevia_password@localhost:5432/frevia?schema=public"
 ACCESS_TOKEN_SECRET="frevia_dev_access_token_secret_change_me"
 REFRESH_TOKEN_SECRET="frevia_dev_refresh_token_secret_change_me"
-AI_SERVICE_URL="http://127.0.0.1:8000"
-FREVIA_AI_URL="http://127.0.0.1:8001"
+AI_SERVICE_URL="http://127.0.0.1:8001"
+FREVIA_AI_MATCHING_URL="http://127.0.0.1:8003"
 AI_MODERATION_URL="http://127.0.0.1:8002"
 PORT=3000
 \end{lstlisting}

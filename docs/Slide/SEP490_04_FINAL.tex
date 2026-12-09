@@ -417,7 +417,7 @@
     \begin{column}{0.32\textwidth}
       \cardbox{4.2cm}{AI \& Infrastructure}{%
         \bul{\textbf{eKYC (8001):} RapidOCR, UltraFace, ArcFace (ONNX), MediaPipe}\\[2pt]
-        \bul{\textbf{CV Match (8000):} BGE-M3, ChromaDB, Ollama (\texttt{qwen3:4b})}\\[2pt]
+        \bul{\textbf{CV Match (8003):} BGE-M3, PostgreSQL \texttt{pgvector}, Ollama (\texttt{qwen3:4b})}\\[2pt]
         \bul{\textbf{Moderation (8002):} Optional HTTP service w/ safe fallback}\\[2pt]
         \bul{pnpm 9, Turborepo, Infisical, Docker}
       }
@@ -548,7 +548,7 @@
         \midrule
         \texttt{frevia-frontend} & \texttt{3003:3000} & Next.js 16 Web \\
         \texttt{frevia-backend} & \texttt{3002:3000} & NestJS 11 API \\
-        \texttt{frevia-cv-matching} & \texttt{8000:8000} & BGE-M3 + Chroma \\
+        \texttt{frevia-cv-matching} & \texttt{8003:8003} & BGE-M3 + pgvector \\
         \texttt{frevia-id-verification} & \texttt{8001:8001} & eKYC OCR + Face \\
         \texttt{frevia-ollama} & \texttt{11434:11434} & Local \texttt{qwen3:4b} \\
         \bottomrule

@@ -59,7 +59,7 @@ UC-07.05 & Replace CV &  & Freelancer & Freelancer replaces the existing CV with
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-07.06 & Delete CV &  & Freelancer & Freelancer removes their uploaded CV from the profile. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-07.07 & Parse \& Apply CV to Profile &  & Freelancer & Asynchronously parse an uploaded CV (PDF, up to 10 MB, with text-layer/OCR extraction and CV-structure validation) via AI into a structured draft (skills, experience, education, projects, summary) with active-job resume and completion notifications, so the freelancer can review, edit, and selectively apply entries to their profile (excluding KYC identity fields) before triggering vector re-indexing. \\
+\cellcolor{revBg}UC-07.07 & \cellcolor{revBg}Parse \& Apply CV to Profile &  & \cellcolor{revBg}Freelancer & \cellcolor{revBg}Asynchronously parse an uploaded CV (PDF, up to 10 MB, with text-layer/OCR extraction and CV-structure validation) via AI into a structured draft (skills, experience, education, projects, summary) with active-job resume and completion notifications, so the freelancer can review, edit, and selectively apply entries to their profile (excluding KYC identity fields) before triggering vector re-indexing. \\
 \hline
 UC-08.01 & View Freelancer Skills List & \multirow{7.5}{2.75cm}{\centering\arraybackslash Freelancer Skill Management} & Freelancer & Retrieve the list of skills added by the freelancer. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
@@ -405,19 +405,19 @@ UC-43.03 & Change Password &  & Client,\newline Freelancer,\newline Expert & All
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-43.04 & Upload Avatar &  & Client,\newline Freelancer,\newline Expert & Allows users to upload and update avatar images. \\
 \hline
-UC-44.01 & View Best Matches & \multirow{7.5}{2.75cm}{\centering\arraybackslash AI Matching (Part 1)} & Freelancer & Display up to five best-matching open jobs via 24-hour cache-first retrieval and two-stage hybrid reranking (25\% minimum floor), excluding ineligible, applied, or dismissed jobs. \\*
+\rowcolor{revBg}UC-44.01 & View Best Matches &  & Freelancer & Display up to five best-matching open jobs via 24-hour cache-first retrieval and two-stage hybrid reranking (25\% minimum floor), excluding ineligible, applied, or dismissed jobs. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-44.02 & Refresh Best Matches &  & Freelancer & Manually trigger fresh job recommendation recalculation with a 30-second cooldown, single active-task deduplication, background completion, and real-time progress tracking. \\
+\rowcolor{revBg}UC-44.02 & Refresh Best Matches & \multirow{-7.5}{2.75cm}{\centering\arraybackslash AI Matching (Part 1)} & Freelancer & Manually trigger fresh job recommendation recalculation with a 30-second cooldown, single active-task deduplication, background completion, and real-time progress tracking. \\
 \hline
-UC-44.03 & View Recommended Freelancers & \multirow{18.5}{2.75cm}{\centering\arraybackslash AI Matching (Part 2)} & Client & Display up to ten KYC-verified, available freelancer candidates for an open job via cache-first two-stage hybrid reranking (25\% floor), excluding busy, applied, or dismissed candidates. \\*
+\rowcolor{revBg}UC-44.03 & View Recommended Freelancers &  & Client & Display up to ten KYC-verified, available freelancer candidates for an open job via cache-first two-stage hybrid reranking (25\% floor), excluding busy, applied, or dismissed candidates. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-44.04 & Refresh Recommended Freelancers &  & Client & Re-rank recommended freelancers for an open job after edits, enforcing a 30-second per-job cooldown, active-task deduplication, background completion, and progress tracking. \\*
+\rowcolor{revBg}UC-44.04 & Refresh Recommended Freelancers &  & Client & Re-rank recommended freelancers for an open job after edits, enforcing a 30-second per-job cooldown, active-task deduplication, background completion, and progress tracking. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-44.05 & View AI Match Explanation &  & Client,\newline Freelancer & Generate an on-demand, evidence-grounded explanation with matched/missing skills, actionable advice, and verbatim job/CV quotes using rate-limited, version-cached background tasks. \\*
+\rowcolor{revBg}UC-44.05 & View AI Match Explanation &  & Client,\newline Freelancer & Generate an on-demand, evidence-grounded explanation with matched/missing skills, actionable advice, and verbatim job/CV quotes using rate-limited, version-cached background tasks. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-44.06 & Track Real-time Matching Progress &  & Client,\newline Freelancer & Monitor live stage-by-stage progress for async AI matching refreshes and CV parsing via SSE (with polling fallback), active-job resume, notifications, cancel, and retry. \\*
+\rowcolor{revBg}UC-44.06 & Track Real-time Matching Progress &  & Client,\newline Freelancer & Monitor live stage-by-stage progress for async AI matching refreshes and CV parsing via SSE (with polling fallback), active-job resume, notifications, cancel, and retry. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-44.07 & Dismiss Match Recommendation &  & Client,\newline Freelancer & Permanently hide an irrelevant job or candidate suggestion from the user's AI recommendation feed (with optional reason), taking effect immediately across cached and live lists. \\
+\rowcolor{revBg}UC-44.07 & Dismiss Match Recommendation & \multirow{-18.5}{2.75cm}{\centering\arraybackslash AI Matching (Part 2)} & Client,\newline Freelancer & Permanently hide an irrelevant job or candidate suggestion from the user's AI recommendation feed (with optional reason), taking effect immediately across cached and live lists. \\
 \hline
 UC-45.01 & Connect Stripe Account & \multirow{12.5}{2.75cm}{\centering\arraybackslash Payment Management (Part 1)} & Freelancer & Generate Stripe Express onboarding link for freelancer payout setup \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
@@ -471,9 +471,9 @@ UC-50.01 & View Job Categories List & \multirow{5.0}{2.75cm}{\centering\arraybac
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-50.02 & View Job Category Details &  & Freelancer & View category details and associated jobs. \\
 \hline
-UC-51.01 & Toggle AI Feature Kill Switch & \multirow{8}{2.75cm}{\centering\arraybackslash AI Matching Management} & Admin & Enable or disable individual AI features (Parse CV, Best Matches, Recommended Freelancers, AI Match Explanation) immediately during outages or maintenance with audit reasons. \\*
+\rowcolor{revBg}UC-51.01 & Toggle AI Feature Kill Switch &  & Admin & Enable or disable individual AI features (Parse CV, Best Matches, Recommended Freelancers, AI Match Explanation) immediately during outages or maintenance with audit reasons. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-51.02 & Auto-Index Entity Embedding &  & System / AI & Automatically normalize, mask sensitive personal data, check document versions, skip unchanged content, and update semantic vector embeddings whenever an open job or active freelancer profile is created, updated, or closed. \\
+\rowcolor{revBg}UC-51.02 & Auto-Index Entity Embedding & \multirow{-8}{2.75cm}{\centering\arraybackslash AI Matching Management} & System / AI & Automatically normalize, mask sensitive personal data, check document versions, skip unchanged content, and update semantic vector embeddings whenever an open job or active freelancer profile is created, updated, or closed. \\
 \hline
 \end{longtable}
 \endgroup

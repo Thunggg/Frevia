@@ -116,14 +116,14 @@ Endpoints: \texttt{[POST] /api/\allowbreak{}payments/\allowbreak{}webhook} (\tex
 Verifies Stripe \texttt{stripe-signature} headers against raw request bodies (\texttt{rawBody: true}) and idempotently reconciles \texttt{checkout.session.completed}, \texttt{payment\_intent.*}, and \texttt{account.updated} events via asynchronous webhooks or explicit return-URL sync calls to update contract holds, escrow balances, ledger rows, and Connect readiness.
 \\ \hline
 
-13 &
+\rowcolor{revBg}13 &
 \textbf{Auto-Index Entity Embedding \& Outbox Worker (UC-51.02)} &
 \texttt{EmbeddingOutboxService.\allowbreak{}tick()}, \texttt{RecommendationIndexService}, \texttt{ProcessingWorker} \newline
 Trigger: Outbox poll every \texttt{30s} + PostgreSQL \texttt{ai.processing\_jobs} queue (\texttt{FOR UPDATE SKIP LOCKED}) &
-Monitors job and freelancer profile/CV lifecycle events, masks sensitive PII, skips unchanged payloads via canonical SHA-256 \texttt{content\_hash}, guards against stale version overwrites, and upserts 1024-dimensional \texttt{BAAI/bge-m3} document and 4-section vectors into Supabase PostgreSQL (\texttt{ai.document\_embeddings}, pgvector HNSW), deleting vectors when jobs close or are soft-deleted.
+Monitors job and freelancer profile/CV lifecycle events, masks sensitive PII, skips unchanged payloads via canonical SHA-256 \texttt{content\_hash}, guards against stale version overwrites, and upserts 1024-dimensional \texttt{BAAI/bge-m3} document and 4-section vectors into PostgreSQL (\texttt{ai.document\_embeddings}, pgvector HNSW), deleting vectors when jobs close or are soft-deleted.
 \\ \hline
 
-14 &
+\rowcolor{revBg}14 &
 \textbf{AI Job \& Freelancer Recommendation Engine} &
 \texttt{AiRecommendationService}, \texttt{PgVectorStore} \newline
 Trigger: Recommendation query / refresh (\texttt{hybrid-2.0.0-pgvector}) &
@@ -144,7 +144,7 @@ Trigger: Identity verification submission (\texttt{ai-check} / \texttt{liveness-
 Extracts citizen identity fields via RapidOCR, computes facial embeddings and matches selfies via UltraFace/ArcFace (ONNX Runtime), validates active liveness poses with MediaPipe, and detects duplicate \texttt{identityNumber} collisions across accounts before administrative review.
 \\ \hline
 
-17 &
+\rowcolor{revBg}17 &
 \textbf{AI CV Parsing \& Profile Extraction Pipeline (UC-07.07)} &
 \texttt{AiCvAnalyzerService}, \texttt{ProfileService.\allowbreak{}analyzeCv()}, \texttt{ProfileService.\allowbreak{}enqueueAnalyzeCv()} \newline
 Trigger: Freelancer CV upload / analyze action (\texttt{[POST] /api/\allowbreak{}profiles/\allowbreak{}:id/\allowbreak{}cv/\allowbreak{}analyze}, \texttt{[GET] /api/\allowbreak{}profiles/\allowbreak{}:id/\allowbreak{}cv/\allowbreak{}analyze/\allowbreak{}active}) &

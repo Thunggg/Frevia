@@ -246,6 +246,7 @@ The Proposal Management module orchestrates competitive bidding between identity
 
 % -----------------------------------------------------------------------------
 \newpage
+\begin{yellowhl}
 \subsubsection{M42.01 -- View Best Matches (UC-44.01)}
 
 \begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=2pt,parsep=0pt]
@@ -253,6 +254,7 @@ The Proposal Management module orchestrates competitive bidding between identity
   \item \textbf{Target Actor:} Freelancer (Authenticated).
   \item \textbf{Before You Begin:} Sign in as a Freelancer and populate your profile title, skills, portfolio, or PDF CV so the AI matching engine can compute semantic and skill compatibility.
 \end{itemize}
+\end{yellowhl}
 \begin{figure}[H]\centering
   \vspace{-4pt}
   \includegraphics[width=0.76\textwidth]{images/jobs_proposals/m44_01_view_best_matches_guide.png}
@@ -260,6 +262,7 @@ The Proposal Management module orchestrates competitive bidding between identity
   \caption{Freelancer Best Matches feed displaying Top 5 AI-ranked open jobs, cache freshness, match percentage, and dismissal controls}
   \label{fig:m44_01_view_best_matches}
 \end{figure}
+\begin{yellowhl}
 \vspace{-6pt}\paragraph{Step-by-Step User Guide:}
 \begin{enumerate}[leftmargin=1.8em,itemsep=1pt,topsep=2pt,parsep=0pt]
   \item \rbadge{1} \textbf{Select Best Matches Tab (Top 5):} Open \textbf{Find Work} $\rightarrow$ \textbf{Best Matches} to load up to five open jobs matching your profile, skills, portfolio, and CV (24-hour cache-first strategy, 25\% minimum compatibility floor).
@@ -274,7 +277,9 @@ The Proposal Management module orchestrates competitive bidding between identity
 \end{itemize}
 
 % -----------------------------------------------------------------------------
+\end{yellowhl}
 \newpage
+\begin{yellowhl}
 \subsubsection{M42.02 -- Refresh Best Matches \& Track Real-Time Progress (UC-44.02 \& UC-44.06)}
 
 \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
@@ -282,11 +287,13 @@ The Proposal Management module orchestrates competitive bidding between identity
   \item \textbf{Target Actor:} Freelancer (Authenticated).
   \item \textbf{Before You Begin:} Open the \textbf{Best Matches} tab; ensure at least 30 seconds have elapsed since your previous manual refresh request.
 \end{itemize}
+\end{yellowhl}
 \begin{figure}[H]\centering
-  \includegraphics[width=0.77\textwidth]{images/jobs_proposals/m44_02_refresh_progress_guide.png}
+  \includegraphics[width=0.67\textwidth]{images/jobs_proposals/m44_02_refresh_progress_guide.png}
   \caption{Real-time SSE refresh progress bar on Best Matches keeping cached recommendations visible during re-scoring}
   \label{fig:m44_02_refresh_progress}
 \end{figure}
+\begin{yellowhl}
 \paragraph{Step-by-Step User Guide:}
 \begin{enumerate}[leftmargin=1.8em,itemsep=1.5pt]
   \item \rbadge{1} \textbf{Click Refresh (30s Cooldown):} Click the \textbf{Refresh} button to synchronize your latest profile embedding into PostgreSQL \texttt{pgvector} and run a fresh two-stage retrieval and hybrid reranking pass.
@@ -300,7 +307,9 @@ The Proposal Management module orchestrates competitive bidding between identity
 \end{itemize}
 
 % -----------------------------------------------------------------------------
+\end{yellowhl}
 \newpage
+\begin{yellowhl}
 \subsubsection{M42.03 -- View \& Refresh Recommended Freelancers (UC-44.03 \& UC-44.04)}
 
 \begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=2pt,parsep=0pt]
@@ -308,6 +317,7 @@ The Proposal Management module orchestrates competitive bidding between identity
   \item \textbf{Target Actor:} Client (Job Owner).
   \item \textbf{Before You Begin:} Sign in as a Client and open one of your \texttt{OPEN} job postings from \textbf{My Jobs} (\texttt{/client/\allowbreak{}jobs}).
 \end{itemize}
+\end{yellowhl}
 \begin{figure}[H]\centering
   \vspace{-4pt}
   \includegraphics[width=0.76\textwidth]{images/jobs_proposals/m44_03_recommended_freelancers_guide.png}
@@ -315,6 +325,7 @@ The Proposal Management module orchestrates competitive bidding between identity
   \caption{Client AI Recommended Candidates panel displaying Top 10 eKYC-verified available freelancers, sub-scores, and Refresh control}
   \label{fig:m44_03_recommended_freelancers}
 \end{figure}
+\begin{yellowhl}
 \vspace{-6pt}\paragraph{Step-by-Step User Guide:}
 \begin{enumerate}[leftmargin=1.8em,itemsep=1pt,topsep=2pt,parsep=0pt]
   \item \rbadge{1} \textbf{Inspect AI Recommended Candidates (Top 10):} View up to ten eKYC-verified, available Freelancers ranked for this job (24-hour cache-first strategy, 25\% minimum compatibility floor).
@@ -329,7 +340,9 @@ The Proposal Management module orchestrates competitive bidding between identity
 \end{itemize}
 
 % -----------------------------------------------------------------------------
+\end{yellowhl}
 \newpage
+\begin{yellowhl}
 \subsubsection{M42.04 -- View AI Match Explanation (UC-44.05)}
 
 \begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=2pt,parsep=0pt]
@@ -337,6 +350,7 @@ The Proposal Management module orchestrates competitive bidding between identity
   \item \textbf{Target Actor:} Freelancer (own recommended job) or Client (own job's recommended candidate).
   \item \textbf{Before You Begin:} Click \textbf{DETAILS} on any AI recommendation card in \textbf{Best Matches} or \textbf{AI Recommended Candidates}.
 \end{itemize}
+\end{yellowhl}
 \begin{figure}[H]\centering
   \vspace{-4pt}
   \includegraphics[width=0.76\textwidth]{images/jobs_proposals/m44_05_ai_match_explanation_guide.png}
@@ -344,6 +358,7 @@ The Proposal Management module orchestrates competitive bidding between identity
   \caption{Profile Match Details dialog displaying Layer 1 deterministic breakdown, matched skills, actionable tip, and Layer 2 evidence claims}
   \label{fig:m44_05_ai_match_explanation}
 \end{figure}
+\begin{yellowhl}
 \vspace{-6pt}\paragraph{Step-by-Step User Guide:}
 \begin{enumerate}[leftmargin=1.8em,itemsep=1pt,topsep=2pt,parsep=0pt]
   \item \rbadge{1} \textbf{Review Multi-Factor Score Breakdown (Layer 1):} Inspect the overall score (e.g., \textit{89\% Match}) alongside the four deterministic component bars: \textbf{Skills}, \textbf{Experience}, \textbf{Budget}, and \textbf{Relevance}.
@@ -358,7 +373,9 @@ The Proposal Management module orchestrates competitive bidding between identity
 \end{itemize}
 
 % -----------------------------------------------------------------------------
+\end{yellowhl}
 \newpage
+\begin{yellowhl}
 \subsubsection{M42.05 -- Dismiss Match Recommendation (UC-44.07)}
 
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
@@ -366,11 +383,13 @@ The Proposal Management module orchestrates competitive bidding between identity
   \item \textbf{Target Actor:} Freelancer or Client (Job Owner).
   \item \textbf{Before You Begin:} Click \textbf{Not interested $\bullet$ Hide} on a recommended job card (Freelancer) or \textbf{Hide} on a recommended candidate card (Client).
 \end{itemize}
+\end{yellowhl}
 \begin{figure}[H]\centering
-  \includegraphics[width=0.86\textwidth]{images/jobs_proposals/m44_07_dismiss_match_guide.png}
+  \includegraphics[width=0.78\textwidth]{images/jobs_proposals/m44_07_dismiss_match_guide.png}
   \caption{Hide job recommendation confirmation modal preventing accidental permanent dismissal from the AI feed}
   \label{fig:m44_07_dismiss_match}
 \end{figure}
+\begin{yellowhl}
 \paragraph{Step-by-Step User Guide:}
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
   \item \rbadge{1} \textbf{Confirm Permanent Feed Dismissal:} Read the confirmation prompt verifying the exact job (or candidate) that will be hidden from your AI recommendations while remaining discoverable through manual search.
@@ -384,7 +403,9 @@ The Proposal Management module orchestrates competitive bidding between identity
 \end{itemize}
 
 % -----------------------------------------------------------------------------
+\end{yellowhl}
 \newpage
+\begin{yellowhl}
 \subsubsection{M51.01 -- AI Feature Kill Switches \& Auto-Index Embedding (UC-51.01 \& UC-51.02)}
 
 \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
@@ -392,13 +413,15 @@ The Proposal Management module orchestrates competitive bidding between identity
   \item \textbf{Target Actor:} Administrator (with \texttt{ai\_ops.manage} RBAC permission) and System Background Worker.
   \item \textbf{Before You Begin:} Sign in to the Admin portal using an Administrator account authorized to manage AI operations.
 \end{itemize}
+\end{yellowhl}
 \begin{figure}[H]\centering
   \vspace{-4pt}
-  \includegraphics[width=0.90\textwidth]{images/admin/m51_01_admin_ai_ops_guide.png}
+  \includegraphics[width=0.72\textwidth]{images/admin/m51_01_admin_ai_ops_guide.png}
   \vspace{-4pt}
   \caption{Admin AI Matching Operations console with per-feature kill switches, optional audit reason input, and immediate Disable/Enable toggles}
   \label{fig:m51_01_admin_ai_ops}
 \end{figure}
+\begin{yellowhl}
 \vspace{-4pt}\paragraph{Step-by-Step User Guide:}
 \begin{enumerate}[leftmargin=1.8em,itemsep=1pt,topsep=2pt,parsep=0pt]
   \item \rbadge{1} \textbf{Open AI Ops \& Indexing:} Select \textbf{AI Ops \& Indexing} from the left Admin navigation menu to inspect live runtime flags for every AI matching and CV parsing capability.
@@ -413,7 +436,9 @@ The Proposal Management module orchestrates competitive bidding between identity
 \end{itemize}
 
 % -----------------------------------------------------------------------------
+\end{yellowhl}
 \newpage
+\begin{yellowhl}
 \subsubsection{M07.07 -- Parse \& Apply CV to Profile (UC-07.07)}
 
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
@@ -421,11 +446,13 @@ The Proposal Management module orchestrates competitive bidding between identity
   \item \textbf{Target Actor:} Freelancer (Authenticated).
   \item \Needspace{6\baselineskip}\textbf{Before You Begin:} Sign in as a Freelancer, open \textbf{Profile} (\texttt{/freelancer/\allowbreak{}profile}), and prepare a readable PDF resume (up to 10 MB).
 \end{itemize}
+\end{yellowhl}
 \begin{figure}[H]\centering
   \includegraphics[width=0.90\textwidth]{images/freelancer/m07_07_cv_panel_guide.png}
   \caption{Freelancer Resume / CV panel displaying AI Draft Ready badge, Review AI CV Draft action, asynchronous re-analysis, and PDF file controls}
   \label{fig:m07_07_cv_panel}
 \end{figure}
+\begin{yellowhl}
 \Needspace{6\baselineskip}\paragraph{Step-by-Step User Guide -- Part 1 (Upload \& Trigger Asynchronous CV Parsing):}
 \begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
   \item \rbadge{1} \textbf{Check AI Draft Ready Indicator:} Upload a PDF CV in the \textbf{Resume / CV File} card to launch asynchronous extraction (with automatic active-job recovery across page reloads); once complete, the green \textbf{AI Draft Ready} badge appears.
@@ -434,11 +461,13 @@ The Proposal Management module orchestrates competitive bidding between identity
   \item \rbadge{4} \textbf{Manage Stored CV File:} Use \textbf{View CV}, \textbf{Download CV}, \textbf{Replace CV}, or the red delete icon to preview, download, update, or remove your PDF resume.
 \end{enumerate}
 
+\end{yellowhl}
 \begin{figure}[H]\centering
   \includegraphics[width=0.90\textwidth]{images/freelancer/m07_07_cv_analysis_dialog_guide.png}
   \caption{AI CV Analysis Results modal showing extraction statistics, editable Candidate Summary, skill selection with proficiency dropdowns, and verbatim CV evidence}
   \label{fig:m07_07_cv_analysis_dialog}
 \end{figure}
+\begin{yellowhl}
 \Needspace{6\baselineskip}\paragraph{Step-by-Step User Guide -- Part 2 (Review Evidence \& Selectively Apply to Profile):}
 \begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
   \item \rbadge{1} \textbf{Verify Extraction Coverage:} Check the page count and extracted character metrics (e.g., \textit{Analyzed 2 pages (4378 characters)}) at the top of the \textbf{AI CV ANALYSIS RESULTS} modal.
@@ -451,3 +480,4 @@ The Proposal Management module orchestrates competitive bidding between identity
   \item \textbf{What Happens Next:} Only the selected non-KYC profile fields (bio, skills, work experience, education, certifications, and languages) are saved transactionally; identity-verified eKYC attributes (legal name, CCCD number, date of birth) are strictly excluded from AI overwrite. Saving automatically enqueues an \texttt{EmbeddingOutboxEvent} (UC-51.02) so your updated profile is reflected in future AI job matches.
   \item \textbf{Troubleshooting \& Common Messages:} Non-PDF files, files exceeding 10 MB, or image-only/corrupted PDFs with no extractable text return descriptive validation errors; if \textbf{Parse \& Apply CV} is disabled via Admin AI Ops (UC-51.01), PDF upload and download still work while AI extraction shows a maintenance notice.
 \end{itemize}
+\end{yellowhl}

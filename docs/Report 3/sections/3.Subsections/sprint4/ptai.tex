@@ -5,6 +5,7 @@
 % =================================================================
 
 \Needspace{12\baselineskip}
+\begin{yellowhl}
 \subsection{AI Matching}
 
 % -----------------------------------------------------------------
@@ -42,7 +43,9 @@ Triggered when an authenticated freelancer opens the Best Matches feed inside th
 \end{itemize}
 
 \fnhead{Screen Layout (Mock-up Description)}
+\end{yellowhl}
 \screenfigure[0.95]{image/screenshot/sprint4/ptai/JobFreelancerRecommend.png}{Freelancer Best Matches AI recommendation interface}
+\begin{yellowhl}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
     \item Workspace tab bar showing the active \textbf{Best Matches} count, relative last-updated indicator, and Refresh control.
     \item Top five job cards displaying job status, posting age, proposal count, composite match score badge, budget range, summary excerpt, required skills, and dismissal action.
@@ -51,11 +54,13 @@ Triggered when an authenticated freelancer opens the Best Matches feed inside th
 \fnhead{Function Details}
 
 \sublabel{Input Data}
+\end{yellowhl}
 \begin{specdatatable}{Data Name}{Description}
-\texttt{limit} & Optional positive integer between 1 and 50 specifying the maximum number of jobs to return (default 5 on the Best Matches view).\\ \hline
-\texttt{fresh} & Optional boolean flag specifying whether to bypass the 24-hour cache and trigger live scoring (default \texttt{false}).\\ \hline
+\rowcolor{revBg}\texttt{limit} & Optional positive integer between 1 and 50 specifying the maximum number of jobs to return (default 5 on the Best Matches view).\\ \hline
+\rowcolor{revBg}\texttt{fresh} & Optional boolean flag specifying whether to bypass the 24-hour cache and trigger live scoring (default \texttt{false}).\\ \hline
 \end{specdatatable}
 
+\begin{yellowhl}
 \sublabel{Validation Rules}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
     \item The caller must hold an authenticated Freelancer session with an initialized freelancer profile.
@@ -80,21 +85,25 @@ Triggered when an authenticated freelancer opens the Best Matches feed inside th
 \end{enumerate}
 
 \sublabel{Abnormal Flow / Exception Handling}
+\end{yellowhl}
 \begin{flowtable}{Abnormal Case}{Handling \& System Response}
-Unauthenticated user & Access is denied and the user is redirected to the login screen.\\ \hline
-Caller does not hold the Freelancer role & The system rejects the request with an authorization error.\\ \hline
-Freelancer profile is missing or incomplete & The system returns a safe empty or onboarding state prompting the user to complete their profile.\\ \hline
-AI service is offline or disabled via Kill Switch & The system gracefully serves the latest valid cached matches accompanied by a localized maintenance or unavailability notice.\\ \hline
-No open jobs meet the 25\% compatibility threshold & The system returns an empty list and displays guidance suggesting profile enrichment or manual job browsing.\\ \hline
+\rowcolor{revBg}Unauthenticated user & Access is denied and the user is redirected to the login screen.\\ \hline
+\rowcolor{revBg}Caller does not hold the Freelancer role & The system rejects the request with an authorization error.\\ \hline
+\rowcolor{revBg}Freelancer profile is missing or incomplete & The system returns a safe empty or onboarding state prompting the user to complete their profile.\\ \hline
+\rowcolor{revBg}AI service is offline or disabled via Kill Switch & The system gracefully serves the latest valid cached matches accompanied by a localized maintenance or unavailability notice.\\ \hline
+\rowcolor{revBg}No open jobs meet the 25\% compatibility threshold & The system returns an empty list and displays guidance suggesting profile enrichment or manual job browsing.\\ \hline
 \end{flowtable}
 
+\begin{yellowhl}
 \sublabel{Output Data}
+\end{yellowhl}
 \begin{specdatatable}{Data Name}{Description}
-\texttt{data} & Array of up to five ranked open job items, each containing \texttt{recommendationId}, \texttt{score}, \texttt{components} (\texttt{semantic}, \texttt{skills}, \texttt{experience}, \texttt{budget}, \texttt{preferences}, \texttt{keyword}), and \texttt{job} summary.\\ \hline
-\texttt{updatedAt} & ISO timestamp of the latest recommendation computation (nullable).\\ \hline
-\texttt{fromCache}, \texttt{notice} & Boolean indicating whether results were served from the 24-hour cache, paired with an optional localized degradation notice.\\ \hline
+\rowcolor{revBg}\texttt{data} & Array of up to five ranked open job items, each containing \texttt{recommendationId}, \texttt{score}, \texttt{components} (\texttt{semantic}, \texttt{skills}, \texttt{experience}, \texttt{budget}, \texttt{preferences}, \texttt{keyword}), and \texttt{job} summary.\\ \hline
+\rowcolor{revBg}\texttt{updatedAt} & ISO timestamp of the latest recommendation computation (nullable).\\ \hline
+\rowcolor{revBg}\texttt{fromCache}, \texttt{notice} & Boolean indicating whether results were served from the 24-hour cache, paired with an optional localized degradation notice.\\ \hline
 \end{specdatatable}
 
+\begin{yellowhl}
 \sublabel{Post-Conditions}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
     \item Relevant open jobs meeting the 25\% compatibility floor are presented to the freelancer alongside their last-updated timestamp.
@@ -137,10 +146,12 @@ A freelancer clicks the ``Refresh'' button on the Best Matches tab after updatin
 \fnhead{Function Details}
 
 \sublabel{Input Data}
+\end{yellowhl}
 \begin{specdatatable}{Data Name}{Description}
-\texttt{userId}, \texttt{roleName} & Authenticated freelancer identity and active role resolved from the current JWT session.\\ \hline
+\rowcolor{revBg}\texttt{userId}, \texttt{roleName} & Authenticated freelancer identity and active role resolved from the current JWT session.\\ \hline
 \end{specdatatable}
 
+\begin{yellowhl}
 \sublabel{Validation Rules}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
     \item The caller must hold the Freelancer role and have an initialized freelancer profile.
@@ -165,19 +176,23 @@ A freelancer clicks the ``Refresh'' button on the Best Matches tab after updatin
 \end{enumerate}
 
 \sublabel{Abnormal Flow / Exception Handling}
+\end{yellowhl}
 \begin{flowtable}{Abnormal Case}{Handling \& System Response}
-Refresh requested within the 30-second cooldown & The system rejects the request as rate-limited and displays a localized cooldown notice without clearing existing cards.\\ \hline
-AI job recommendation feature disabled by administrator & The refresh action is disabled and a localized maintenance message is shown.\\ \hline
-AI service temporarily unreachable & The system displays a localized warning banner and preserves the existing recommended jobs list.\\ \hline
+\rowcolor{revBg}Refresh requested within the 30-second cooldown & The system rejects the request as rate-limited and displays a localized cooldown notice without clearing existing cards.\\ \hline
+\rowcolor{revBg}AI job recommendation feature disabled by administrator & The refresh action is disabled and a localized maintenance message is shown.\\ \hline
+\rowcolor{revBg}AI service temporarily unreachable & The system displays a localized warning banner and preserves the existing recommended jobs list.\\ \hline
 \end{flowtable}
 
+\begin{yellowhl}
 \sublabel{Output Data}
+\end{yellowhl}
 \begin{specdatatable}{Data Name}{Description}
-\texttt{jobId}, \texttt{status} & Unique async task identifier and initial processing status (\texttt{PENDING} or \texttt{PROCESSING}) used to stream live progress.\\ \hline
-\texttt{documentId}, \texttt{version} & Target freelancer document key (\texttt{cv\_\{profileId\}}) and monotonic version number.\\ \hline
-\texttt{cooldown\allowbreak{}Seconds}, \texttt{resumed} & Configured cooldown duration (30 seconds) and optional flag indicating whether an existing in-flight task was resumed.\\ \hline
+\rowcolor{revBg}\texttt{jobId}, \texttt{status} & Unique async task identifier and initial processing status (\texttt{PENDING} or \texttt{PROCESSING}) used to stream live progress.\\ \hline
+\rowcolor{revBg}\texttt{documentId}, \texttt{version} & Target freelancer document key (\texttt{cv\_\{profileId\}}) and monotonic version number.\\ \hline
+\rowcolor{revBg}\texttt{cooldown\allowbreak{}Seconds}, \texttt{resumed} & Configured cooldown duration (30 seconds) and optional flag indicating whether an existing in-flight task was resumed.\\ \hline
 \end{specdatatable}
 
+\begin{yellowhl}
 \sublabel{Post-Conditions}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
     \item The freelancer receives refreshed Best Matches reflecting the latest profile state, or retains previous matches safely if a service disruption occurs.
@@ -220,12 +235,14 @@ Triggered when a client opens the detail page of one of their job postings.\newl
 \fnhead{Function Details}
 
 \sublabel{Input Data}
+\end{yellowhl}
 \begin{specdatatable}{Data Name}{Description}
-\texttt{jobId} & Required positive integer identifying the client's job posting.\\ \hline
-\texttt{limit} & Optional positive integer between 1 and 50 (default 10 on the candidate panel).\\ \hline
-\texttt{fresh} & Optional boolean flag specifying whether to bypass the 24-hour cache (default \texttt{false}).\\ \hline
+\rowcolor{revBg}\texttt{jobId} & Required positive integer identifying the client's job posting.\\ \hline
+\rowcolor{revBg}\texttt{limit} & Optional positive integer between 1 and 50 (default 10 on the candidate panel).\\ \hline
+\rowcolor{revBg}\texttt{fresh} & Optional boolean flag specifying whether to bypass the 24-hour cache (default \texttt{false}).\\ \hline
 \end{specdatatable}
 
+\begin{yellowhl}
 \sublabel{Validation Rules}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
     \item The caller must hold the Client role and be the owner of the specified job posting.
@@ -249,20 +266,24 @@ Triggered when a client opens the detail page of one of their job postings.\newl
 \end{enumerate}
 
 \sublabel{Abnormal Flow / Exception Handling}
+\end{yellowhl}
 \begin{flowtable}{Abnormal Case}{Handling \& System Response}
-Caller is not a Client or does not own the job & The system denies access with an authorization error.\\ \hline
-Target job does not exist & The system responds with a not-found error.\\ \hline
-No candidates meet eligibility and 25\% threshold & The system returns an empty list and displays guidance suggesting clearer job descriptions or required skills.\\ \hline
-AI service unavailable or disabled via Kill Switch & The system serves the most recent valid cached candidates with a localized maintenance notice.\\ \hline
+\rowcolor{revBg}Caller is not a Client or does not own the job & The system denies access with an authorization error.\\ \hline
+\rowcolor{revBg}Target job does not exist & The system responds with a not-found error.\\ \hline
+\rowcolor{revBg}No candidates meet eligibility and 25\% threshold & The system returns an empty list and displays guidance suggesting clearer job descriptions or required skills.\\ \hline
+\rowcolor{revBg}AI service unavailable or disabled via Kill Switch & The system serves the most recent valid cached candidates with a localized maintenance notice.\\ \hline
 \end{flowtable}
 
+\begin{yellowhl}
 \sublabel{Output Data}
+\end{yellowhl}
 \begin{specdatatable}{Data Name}{Description}
-\texttt{data} & Array of up to ten ranked freelancer items containing \texttt{recommendationId}, \texttt{score}, \texttt{components}, \texttt{profileId}, \texttt{userId}, \texttt{displayName}, \texttt{avatarUrl}, \texttt{title}, and \texttt{skills}.\\ \hline
-\texttt{updatedAt} & ISO timestamp of the latest candidate scan (nullable).\\ \hline
-\texttt{fromCache}, \texttt{notice} & Cache indicator and optional localized maintenance/degradation notice.\\ \hline
+\rowcolor{revBg}\texttt{data} & Array of up to ten ranked freelancer items containing \texttt{recommendationId}, \texttt{score}, \texttt{components}, \texttt{profileId}, \texttt{userId}, \texttt{displayName}, \texttt{avatarUrl}, \texttt{title}, and \texttt{skills}.\\ \hline
+\rowcolor{revBg}\texttt{updatedAt} & ISO timestamp of the latest candidate scan (nullable).\\ \hline
+\rowcolor{revBg}\texttt{fromCache}, \texttt{notice} & Cache indicator and optional localized maintenance/degradation notice.\\ \hline
 \end{specdatatable}
 
+\begin{yellowhl}
 \sublabel{Post-Conditions}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
     \item Qualified, identity-verified candidates are presented to the job owner for further review or outreach.
@@ -304,10 +325,12 @@ A client clicks the ``Refresh'' button inside the AI Recommended Candidates sect
 \fnhead{Function Details}
 
 \sublabel{Input Data}
+\end{yellowhl}
 \begin{specdatatable}{Data Name}{Description}
-\texttt{jobId} & Positive integer identifying the client's open job posting to re-scan.\\ \hline
+\rowcolor{revBg}\texttt{jobId} & Positive integer identifying the client's open job posting to re-scan.\\ \hline
 \end{specdatatable}
 
+\begin{yellowhl}
 \sublabel{Validation Rules}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
     \item The caller must hold the Client role and own the specified job posting.
@@ -332,19 +355,23 @@ A client clicks the ``Refresh'' button inside the AI Recommended Candidates sect
 \end{enumerate}
 
 \sublabel{Abnormal Flow / Exception Handling}
+\end{yellowhl}
 \begin{flowtable}{Abnormal Case}{Handling \& System Response}
-Job is not in open status or not owned by caller & The system rejects the request with a validation or authorization error.\\ \hline
-Repeated click within the 30-second per-job cooldown & The system rejects the request as rate-limited and displays a localized cooldown message.\\ \hline
-AI service offline or feature disabled & The system displays a localized warning banner while retaining the current candidate cards.\\ \hline
+\rowcolor{revBg}Job is not in open status or not owned by caller & The system rejects the request with a validation or authorization error.\\ \hline
+\rowcolor{revBg}Repeated click within the 30-second per-job cooldown & The system rejects the request as rate-limited and displays a localized cooldown message.\\ \hline
+\rowcolor{revBg}AI service offline or feature disabled & The system displays a localized warning banner while retaining the current candidate cards.\\ \hline
 \end{flowtable}
 
+\begin{yellowhl}
 \sublabel{Output Data}
+\end{yellowhl}
 \begin{specdatatable}{Data Name}{Description}
-\texttt{jobId}, \texttt{status} & Unique task tracking identifier and initial queue state (\texttt{PENDING} or \texttt{PROCESSING}) for monitoring the candidate re-scan.\\ \hline
-\texttt{documentId}, \texttt{version} & Target job document key (\texttt{jd\_\{jobId\}}) and monotonic version number.\\ \hline
-\texttt{cooldown\allowbreak{}Seconds}, \texttt{resumed} & Configured per-job cooldown duration (30 seconds) and optional flag indicating whether an active scan task was resumed.\\ \hline
+\rowcolor{revBg}\texttt{jobId}, \texttt{status} & Unique task tracking identifier and initial queue state (\texttt{PENDING} or \texttt{PROCESSING}) for monitoring the candidate re-scan.\\ \hline
+\rowcolor{revBg}\texttt{documentId}, \texttt{version} & Target job document key (\texttt{jd\_\{jobId\}}) and monotonic version number.\\ \hline
+\rowcolor{revBg}\texttt{cooldown\allowbreak{}Seconds}, \texttt{resumed} & Configured per-job cooldown duration (30 seconds) and optional flag indicating whether an active scan task was resumed.\\ \hline
 \end{specdatatable}
 
+\begin{yellowhl}
 \sublabel{Post-Conditions}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
     \item Updated candidate recommendations are persisted and rendered for the open job posting, or existing results remain safely preserved on error.
@@ -386,10 +413,12 @@ A freelancer or client clicks the match score badge or ``Details'' button on a r
 \fnhead{Function Details}
 
 \sublabel{Input Data}
+\end{yellowhl}
 \begin{specdatatable}{Data Name}{Description}
-\texttt{id} & Positive integer uniquely identifying the job--profile recommendation record to explain.\\ \hline
+\rowcolor{revBg}\texttt{id} & Positive integer uniquely identifying the job--profile recommendation record to explain.\\ \hline
 \end{specdatatable}
 
+\begin{yellowhl}
 \sublabel{Validation Rules}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
     \item The authenticated user must be the authorized requester of the target recommendation.
@@ -412,20 +441,24 @@ A freelancer or client clicks the match score badge or ``Details'' button on a r
 \end{enumerate}
 
 \sublabel{Abnormal Flow / Exception Handling}
+\end{yellowhl}
 \begin{flowtable}{Abnormal Case}{Handling \& System Response}
-Recommendation not found or not owned by caller & The system rejects the request with a not-found or access-denied error.\\ \hline
-Explanation Kill Switch disabled or language model offline & The system returns deterministic matched and missing skills together with score tiles and a localized fallback notice instead of failing the dialog.\\ \hline
+\rowcolor{revBg}Recommendation not found or not owned by caller & The system rejects the request with a not-found or access-denied error.\\ \hline
+\rowcolor{revBg}Explanation Kill Switch disabled or language model offline & The system returns deterministic matched and missing skills together with score tiles and a localized fallback notice instead of failing the dialog.\\ \hline
 \end{flowtable}
 
+\begin{yellowhl}
 \sublabel{Output Data}
+\end{yellowhl}
 \begin{specdatatable}{Data Name}{Description}
-\texttt{ready}, \texttt{cacheHit} & Flags indicating whether the AI explanation succeeded and whether it was served from the versioned cache.\\ \hline
-\texttt{summary}, \texttt{actionableTip} & Natural-language match summary and role-specific actionable advice (nullable on fallback).\\ \hline
-\texttt{matchedSkills}, \texttt{missingSkills} & Deterministic arrays of matched and missing skill names.\\ \hline
-\texttt{claims} & Array of evidence-verified claims (\texttt{statement}, \texttt{verdict}, \texttt{evidence}, \texttt{source}, \texttt{confidence}).\\ \hline
-\texttt{fallbackReason}, \texttt{model}, \texttt{durationMs} & Optional fallback code, active LLM model name, and generation duration in milliseconds.\\ \hline
+\rowcolor{revBg}\texttt{ready}, \texttt{cacheHit} & Flags indicating whether the AI explanation succeeded and whether it was served from the versioned cache.\\ \hline
+\rowcolor{revBg}\texttt{summary}, \texttt{actionableTip} & Natural-language match summary and role-specific actionable advice (nullable on fallback).\\ \hline
+\rowcolor{revBg}\texttt{matchedSkills}, \texttt{missingSkills} & Deterministic arrays of matched and missing skill names.\\ \hline
+\rowcolor{revBg}\texttt{claims} & Array of evidence-verified claims (\texttt{statement}, \texttt{verdict}, \texttt{evidence}, \texttt{source}, \texttt{confidence}).\\ \hline
+\rowcolor{revBg}\texttt{fallbackReason}, \texttt{model}, \texttt{durationMs} & Optional fallback code, active LLM model name, and generation duration in milliseconds.\\ \hline
 \end{specdatatable}
 
+\begin{yellowhl}
 \sublabel{Post-Conditions}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
     \item An evidence-verified match explanation is presented to the user and cached for future views while both source records remain unchanged.
@@ -467,10 +500,12 @@ Triggered automatically whenever a user initiates an asynchronous AI matching re
 \fnhead{Function Details}
 
 \sublabel{Input Data}
+\end{yellowhl}
 \begin{specdatatable}{Data Name}{Description}
-\texttt{jobId} & Unique string identifier returned when an asynchronous matching refresh or CV parsing job is created.\\ \hline
+\rowcolor{revBg}\texttt{jobId} & Unique string identifier returned when an asynchronous matching refresh or CV parsing job is created.\\ \hline
 \end{specdatatable}
 
+\begin{yellowhl}
 \sublabel{Validation Rules}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
     \item Only the authenticated user who created the task may view its progress, cancel it, or trigger a retry.
@@ -492,20 +527,24 @@ Triggered automatically whenever a user initiates an asynchronous AI matching re
 \end{enumerate}
 
 \sublabel{Abnormal Flow / Exception Handling}
+\end{yellowhl}
 \begin{flowtable}{Abnormal Case}{Handling \& System Response}
-Real-time stream disconnects & The interface automatically switches to short-interval status polling until completion or timeout.\\ \hline
-Task fails or polling times out & The system displays a localized warning banner with an optional Retry button while preserving all previously displayed data.\\ \hline
-User cancels a pending task & The system marks the task as cancelled, closes the progress bar, and leaves existing displayed data untouched.\\ \hline
-Unauthorized user queries another user's task & The system rejects the request with an access-denied error.\\ \hline
+\rowcolor{revBg}Real-time stream disconnects & The interface automatically switches to short-interval status polling until completion or timeout.\\ \hline
+\rowcolor{revBg}Task fails or polling times out & The system displays a localized warning banner with an optional Retry button while preserving all previously displayed data.\\ \hline
+\rowcolor{revBg}User cancels a pending task & The system marks the task as cancelled, closes the progress bar, and leaves existing displayed data untouched.\\ \hline
+\rowcolor{revBg}Unauthorized user queries another user's task & The system rejects the request with an access-denied error.\\ \hline
 \end{flowtable}
 
+\begin{yellowhl}
 \sublabel{Output Data}
+\end{yellowhl}
 \begin{specdatatable}{Data Name}{Description}
-\texttt{job\_id}, \texttt{status} & Task tracking identifier and current lifecycle state (\texttt{PENDING}, \texttt{PROCESSING}, \texttt{READY}, \texttt{FAILED}, or \texttt{CANCELLED}).\\ \hline
-\texttt{step}, \texttt{progress} & Current pipeline stage label and completion percentage integer from 0 to 100.\\ \hline
-\texttt{last\_error} & Optional concise error message when the task fails.\\ \hline
+\rowcolor{revBg}\texttt{job\_id}, \texttt{status} & Task tracking identifier and current lifecycle state (\texttt{PENDING}, \texttt{PROCESSING}, \texttt{READY}, \texttt{FAILED}, or \texttt{CANCELLED}).\\ \hline
+\rowcolor{revBg}\texttt{step}, \texttt{progress} & Current pipeline stage label and completion percentage integer from 0 to 100.\\ \hline
+\rowcolor{revBg}\texttt{last\_error} & Optional concise error message when the task fails.\\ \hline
 \end{specdatatable}
 
+\begin{yellowhl}
 \sublabel{Post-Conditions}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
     \item The initiating user receives continuous, accurate feedback throughout the task lifecycle until successful completion, cancellation, or handled error.
@@ -546,12 +585,14 @@ A freelancer clicks ``Not interested $\bullet$ Hide'' on a recommended job card,
 \fnhead{Function Details}
 
 \sublabel{Input Data}
+\end{yellowhl}
 \begin{specdatatable}{Data Name}{Description}
-\texttt{targetType} & Enum string specifying whether the dismissed item is a job posting (\texttt{"jd"}) or a freelancer profile (\texttt{"cv"}).\\ \hline
-\texttt{targetId} & Positive integer identifying the specific job or freelancer profile to hide.\\ \hline
-\texttt{reason} & Optional brief feedback string explaining why the suggestion is not relevant.\\ \hline
+\rowcolor{revBg}\texttt{targetType} & Enum string specifying whether the dismissed item is a job posting (\texttt{"jd"}) or a freelancer profile (\texttt{"cv"}).\\ \hline
+\rowcolor{revBg}\texttt{targetId} & Positive integer identifying the specific job or freelancer profile to hide.\\ \hline
+\rowcolor{revBg}\texttt{reason} & Optional brief feedback string explaining why the suggestion is not relevant.\\ \hline
 \end{specdatatable}
 
+\begin{yellowhl}
 \sublabel{Validation Rules}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
     \item The target type must specify either a job or a freelancer profile, and the target identifier must be a positive integer.
@@ -573,16 +614,20 @@ A freelancer clicks ``Not interested $\bullet$ Hide'' on a recommended job card,
 \end{enumerate}
 
 \sublabel{Abnormal Flow / Exception Handling}
+\end{yellowhl}
 \begin{flowtable}{Abnormal Case}{Handling \& System Response}
-Invalid target type or identifier & The backend rejects the request with a validation error.\\ \hline
-Database write failure & The interface retains the card and displays a localized error toast prompting the user to retry.\\ \hline
+\rowcolor{revBg}Invalid target type or identifier & The backend rejects the request with a validation error.\\ \hline
+\rowcolor{revBg}Database write failure & The interface retains the card and displays a localized error toast prompting the user to retry.\\ \hline
 \end{flowtable}
 
+\begin{yellowhl}
 \sublabel{Output Data}
+\end{yellowhl}
 \begin{specdatatable}{Data Name}{Description}
-\texttt{dismissed} & Boolean confirmation (\texttt{true}) verifying that the target item has been hidden from future AI recommendations.\\ \hline
+\rowcolor{revBg}\texttt{dismissed} & Boolean confirmation (\texttt{true}) verifying that the target item has been hidden from future AI recommendations.\\ \hline
 \end{specdatatable}
 
+\begin{yellowhl}
 \sublabel{Post-Conditions}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
     \item The dismissed job or candidate is permanently excluded from the user's AI recommendation feed while remaining accessible through manual search.
@@ -628,11 +673,13 @@ An administrator opens the Feature Controls view inside the AI Operations consol
 \fnhead{Function Details}
 
 \sublabel{Input Data}
+\end{yellowhl}
 \begin{specdatatable}{Data Name}{Description}
-\texttt{featureKey} & Identifier of the target AI capability (\texttt{parse\_cv}, \texttt{best\_matches}, \texttt{recommended\_freelancers}, or \texttt{match\_explanation}).\\ \hline
-\texttt{isEnabled}, \texttt{reason} & Required boolean toggle value and optional maintenance or incident audit reason.\\ \hline
+\rowcolor{revBg}\texttt{featureKey} & Identifier of the target AI capability (\texttt{parse\_cv}, \texttt{best\_matches}, \texttt{recommended\_freelancers}, or \texttt{match\_explanation}).\\ \hline
+\rowcolor{revBg}\texttt{isEnabled}, \texttt{reason} & Required boolean toggle value and optional maintenance or incident audit reason.\\ \hline
 \end{specdatatable}
 
+\begin{yellowhl}
 \sublabel{Validation Rules}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
     \item Strictly restricted to authenticated Administrator accounts.
@@ -654,17 +701,21 @@ An administrator opens the Feature Controls view inside the AI Operations consol
 \end{enumerate}
 
 \sublabel{Abnormal Flow / Exception Handling}
+\end{yellowhl}
 \begin{flowtable}{Abnormal Case}{Handling \& System Response}
-Non-administrator caller & The system rejects the request with an access-denied error.\\ \hline
-Invalid toggle value & The system rejects the request with a validation error.\\ \hline
-AI service unreachable & The system preserves the previous flag state on screen and displays a localized offline warning.\\ \hline
+\rowcolor{revBg}Non-administrator caller & The system rejects the request with an access-denied error.\\ \hline
+\rowcolor{revBg}Invalid toggle value & The system rejects the request with a validation error.\\ \hline
+\rowcolor{revBg}AI service unreachable & The system preserves the previous flag state on screen and displays a localized offline warning.\\ \hline
 \end{flowtable}
 
+\begin{yellowhl}
 \sublabel{Output Data}
+\end{yellowhl}
 \begin{specdatatable}{Data Name}{Description}
-\texttt{featureKey}, \texttt{isEnabled}, \texttt{reason} & Updated feature state and recorded audit reason, paired with \texttt{updatedBy} and \texttt{updatedAt} metadata.\\ \hline
+\rowcolor{revBg}\texttt{featureKey}, \texttt{isEnabled}, \texttt{reason} & Updated feature state and recorded audit reason, paired with \texttt{updatedBy} and \texttt{updatedAt} metadata.\\ \hline
 \end{specdatatable}
 
+\begin{yellowhl}
 \sublabel{Post-Conditions}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
     \item The updated feature availability state takes effect across the platform immediately with an audit trail preserved.
@@ -707,12 +758,14 @@ Non-screen background system trigger fired automatically whenever a job posting 
 \fnhead{Function Details}
 
 \sublabel{Input Data}
+\end{yellowhl}
 \begin{specdatatable}{Data Name}{Description}
-\texttt{documentType}, \texttt{documentId} & Entity type (\texttt{JOB} or \texttt{CV}) and numeric identifier of the mutated record.\\ \hline
-\texttt{eventType} & Outbox action enum (\texttt{UPSERT} or \texttt{DELETE}).\\ \hline
-\texttt{version}, \texttt{attemptCount}, \texttt{status} & Monotonic document version, retry counter, and current outbox processing state.\\ \hline
+\rowcolor{revBg}\texttt{documentType}, \texttt{documentId} & Entity type (\texttt{JOB} or \texttt{CV}) and numeric identifier of the mutated record.\\ \hline
+\rowcolor{revBg}\texttt{eventType} & Outbox action enum (\texttt{UPSERT} or \texttt{DELETE}).\\ \hline
+\rowcolor{revBg}\texttt{version}, \texttt{attemptCount}, \texttt{status} & Monotonic document version, retry counter, and current outbox processing state.\\ \hline
 \end{specdatatable}
 
+\begin{yellowhl}
 \sublabel{Validation Rules}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
     \item Generated vectors must match the configured 1024-dimensional embedding model format.
@@ -736,21 +789,26 @@ Non-screen background system trigger fired automatically whenever a job posting 
 \end{enumerate}
 
 \sublabel{Abnormal Flow / Exception Handling}
+\end{yellowhl}
 \begin{flowtable}{Abnormal Case}{Handling \& System Response}
-AI indexing service temporarily unreachable & The outbox increments the retry counter and schedules exponential backoff retries (up to 5 attempts) without disrupting the user's primary save action.\\ \hline
-Out-of-order stale version arrives late & The version guard rejects the downgrade and preserves the newer stored vector.\\ \hline
-Persistent extraction or indexing failure & After exhausting maximum retry attempts, the task is marked as failed with a concise diagnostic message so the worker moves on cleanly.\\ \hline
-Worker interrupted mid-processing & Stalled in-progress tasks are automatically detected and returned to pending status for safe recovery.\\ \hline
+\rowcolor{revBg}AI indexing service temporarily unreachable & The outbox increments the retry counter and schedules exponential backoff retries (up to 5 attempts) without disrupting the user's primary save action.\\ \hline
+\rowcolor{revBg}Out-of-order stale version arrives late & The version guard rejects the downgrade and preserves the newer stored vector.\\ \hline
+\rowcolor{revBg}Persistent extraction or indexing failure & After exhausting maximum retry attempts, the task is marked as failed with a concise diagnostic message so the worker moves on cleanly.\\ \hline
+\rowcolor{revBg}Worker interrupted mid-processing & Stalled in-progress tasks are automatically detected and returned to pending status for safe recovery.\\ \hline
 \end{flowtable}
 
+\begin{yellowhl}
 \sublabel{Output Data}
+\end{yellowhl}
 \begin{specdatatable}{Data Name}{Description}
-\texttt{embedding}, \texttt{section\_\allowbreak{}embeddings} & Persisted 1024-dimensional combined vector and 4-section semantic vectors (or confirmed deletion of inactive vectors).\\ \hline
-\texttt{content\_hash}, \texttt{version} & Canonical SHA-256 content fingerprint and stored monotonic document version.\\ \hline
-\texttt{processed}, \texttt{failed} & Batch counters returned when outbox processing runs manually or on schedule.\\ \hline
+\rowcolor{revBg}\texttt{embedding}, \texttt{section\_\allowbreak{}embeddings} & Persisted 1024-dimensional combined vector and 4-section semantic vectors (or confirmed deletion of inactive vectors).\\ \hline
+\rowcolor{revBg}\texttt{content\_hash}, \texttt{version} & Canonical SHA-256 content fingerprint and stored monotonic document version.\\ \hline
+\rowcolor{revBg}\texttt{processed}, \texttt{failed} & Batch counters returned when outbox processing runs manually or on schedule.\\ \hline
 \end{specdatatable}
 
+\begin{yellowhl}
 \sublabel{Post-Conditions}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
     \item The platform's semantic vector index stays accurately synchronized with all active open jobs and freelancer profiles while protecting user privacy.
 \end{itemize}
+\end{yellowhl}
