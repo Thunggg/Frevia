@@ -333,11 +333,13 @@ export class ManageJobService {
     try {
       const job = await this.manageJobRepository.createJob(userId, body);
       this.invalidateJobCategoryCache();
-      await this.embeddingOutbox.enqueueAndProcess({
-        eventType: 'UPSERT',
-        documentType: 'JOB',
-        documentId: job.id,
-      });
+      if (job.status === 'OPEN') {
+        await this.embeddingOutbox.enqueueAndProcess({
+          eventType: 'UPSERT',
+          documentType: 'JOB',
+          documentId: job.id,
+        });
+      }
       return job;
     } catch (error) {
       if (error instanceof PrismaClientKnownRequestError) {
@@ -360,11 +362,13 @@ export class ManageJobService {
     try {
       const job = await this.manageJobRepository.updateJob(userId, jobId, body);
       this.invalidateJobCategoryCache();
-      await this.embeddingOutbox.enqueueAndProcess({
-        eventType: 'UPSERT',
-        documentType: 'JOB',
-        documentId: job.id,
-      });
+      if (job.status === 'OPEN') {
+        await this.embeddingOutbox.enqueueAndProcess({
+          eventType: 'UPSERT',
+          documentType: 'JOB',
+          documentId: job.id,
+        });
+      }
       await this.notifyApplicantsOnJobUpdate(job);
       return job;
     } catch (error) {

@@ -133,7 +133,7 @@ primary key and its foreign keys.
 \newline \textbullet~\textbf{Primary keys:} \texttt{id}
 \newline \textbullet~\textbf{Foreign keys:} \texttt{freelancerProfileId} $\rightarrow$ \texttt{FreelancerProfile} \\
 \hline
-\texttt{16} & \texttt{CvAnalysis} & AI analysis of a freelancer CV: upload metadata, extraction statistics, the structured JSON result (skills, experience, education, projects, summary) and the confirmation state. Generating a new analysis discards any prior \texttt{PENDING} draft for the profile.
+\rowcolor{revBg}\texttt{16} & \texttt{CvAnalysis} & AI analysis of a freelancer CV: upload metadata, extraction statistics, the structured JSON result (skills, experience, education, projects, summary) and the confirmation state. Generating a new analysis discards any prior \texttt{PENDING} draft for the profile.
 \newline \textbullet~\textbf{Primary keys:} \texttt{id}
 \newline \textbullet~\textbf{Foreign keys:} \texttt{freelancerProfileId} $\rightarrow$ \texttt{FreelancerProfile} \\
 \hline
@@ -145,11 +145,11 @@ primary key and its foreign keys.
 \newline \textbullet~\textbf{Primary keys:} \texttt{id}
 \newline \textbullet~\textbf{Foreign keys:} \texttt{freelancerProfileId} $\rightarrow$ \texttt{FreelancerProfile} \\
 \hline
-\texttt{19} & \texttt{Recommendation} & Job--CV recommendation result: requester, source and target document references, score breakdown (semantic, skill, experience, budget, preference), ranking version and embedding model.
+\rowcolor{revBg}\texttt{19} & \texttt{Recommendation} & Cached two-stage hybrid job--CV recommendation result (\texttt{hybrid-2.0.0-pgvector}, 24h TTL, minimum 25\% relevance threshold): requester, source and target document references, score breakdown (semantic, skill, experience, budget, preference, finalScore), ranking version and embedding model (\texttt{BAAI/bge-m3}).
 \newline \textbullet~\textbf{Primary keys:} \texttt{id}
 \newline \textbullet~\textbf{Foreign keys:} \texttt{requesterId} $\rightarrow$ \texttt{User} \\
 \hline
-\texttt{20} & \texttt{EmbeddingOutboxEvent} & Outbox event that triggers embedding or re-indexing of a document, with event type, document reference, status, attempt counter and processing timestamp.
+\rowcolor{revBg}\texttt{20} & \texttt{EmbeddingOutboxEvent} & Transactional outbox event that triggers asynchronous \texttt{pgvector} embedding upsert or deletion of a job/CV document (\texttt{UC-51.02}), with event type, document reference, version, status, attempt counter (max 5 retries) and processing timestamp.
 \newline \textbullet~\textbf{Primary keys:} \texttt{id}
 \newline \textbullet~\textbf{Foreign keys:} --- \\
 \hline
@@ -300,6 +300,36 @@ primary key and its foreign keys.
 % Source: database_design/ERD-ERD<n>.drawio
 %         -> images/database/erd-<nn>.svg -> erd-<nn>.pdf (tools/svg2pdf.js)
 % ========================================================
+\subsubsection*{AI Vector \& Operations Schema (\texttt{ai.*})}
+
+In addition to the 55 active Prisma domain tables in the \texttt{public} schema, the \texttt{cv-matching} microservice shares the same PostgreSQL instance through a dedicated \texttt{ai} schema powered by the \texttt{pgvector} extension for unified vector and queue storage. Table~\ref{tab:db:ai-tables} summarizes the five active tables supporting \texttt{UC-07.07}, \texttt{UC-44.01}--\texttt{UC-44.07}, and \texttt{UC-51.01}--\texttt{UC-51.02}.
+
+{\small
+\begin{longtable}{|C{0.9cm}|L{5.0cm}|L{8.8cm}|}
+\caption{AI Matching and Operations tables in the PostgreSQL \texttt{ai} schema}
+\label{tab:db:ai-tables}
+\\
+\hline
+\rowcolor{headerbg}\textbf{No} & \textbf{Table} & \textbf{Description} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headerbg}\textbf{No} & \textbf{Table} & \textbf{Description} \\ \hline
+\endhead
+\hline\endfoot
+\hline\endlastfoot
+\rowcolor{revBg}\texttt{01} & \texttt{ai.document\_embeddings} & Stores 1024-dimensional \texttt{BAAI/bge-m3} dense vectors (\texttt{vector(1024)}) with an HNSW cosine index (\texttt{m=16, ef\_construction=64}), section embeddings JSONB, PII-masked structured payload, SHA-256 \texttt{content\_hash}, and monotonic \texttt{version} guard for both \texttt{cv} and \texttt{jd} documents.
+\newline \textbullet~\textbf{Primary keys:} \texttt{doc\_type}, \texttt{doc\_id} \\ \hline
+\rowcolor{revBg}\texttt{02} & \texttt{ai.processing\_jobs} & Durable async processing queue backing background CV parsing and active-job recovery (\texttt{parse\_cv}, \texttt{UC-07.07}), automatic entity indexing (\texttt{index\_doc}, \texttt{UC-51.02}), and on-demand matching refreshes (\texttt{refresh\_match}, \texttt{UC-44.02}, \texttt{UC-44.04}, \texttt{UC-44.06}) with statuses \texttt{PENDING}, \texttt{PROCESSING}, \texttt{READY}, \texttt{FAILED}, and \texttt{CANCELLED}.
+\newline \textbullet~\textbf{Primary keys:} \texttt{id} (unique index on \texttt{document\_type}, \texttt{document\_id}, \texttt{version}) \\ \hline
+\rowcolor{revBg}\texttt{03} & \texttt{ai.match\_explanations} & Versioned cache of evidence-grounded LLM match explanations (local Ollama \texttt{qwen3:4b} or configured Google Gemini provider; storing \texttt{summary}, evidence \texttt{claims}, \texttt{actionable\_tip}, and \texttt{fallback\_reason}) keyed by source/target IDs, versions, and viewer role (\texttt{UC-44.05}).
+\newline \textbullet~\textbf{Primary keys:} \texttt{id} \\ \hline
+\rowcolor{revBg}\texttt{04} & \texttt{ai.match\_dismissals} & Stores user-dismissed recommendations (\texttt{user\_id}, \texttt{target\_type}, \texttt{target\_id}, \texttt{reason}) so dismissed jobs or freelancers are excluded from future recommendation lists (\texttt{UC-44.07}).
+\newline \textbullet~\textbf{Primary keys:} \texttt{id} (unique on \texttt{user\_id}, \texttt{target\_type}, \texttt{target\_id}) \\ \hline
+\rowcolor{revBg}\texttt{05} & \texttt{ai.feature\_flags} & Runtime kill-switch registry (\texttt{parse\_cv}, \texttt{best\_matches}, \texttt{recommended\_freelancers}, \texttt{match\_explanation}) storing \texttt{is\_enabled}, audit \texttt{reason}, \texttt{updated\_by}, and \texttt{updated\_at} (\texttt{UC-51.01}).
+\newline \textbullet~\textbf{Primary keys:} \texttt{feature\_key} \\ \hline
+\end{longtable}
+}
+
 \subsection{Module Entity--Relationship Diagrams}
 \label{sec:db:module-erds}
 

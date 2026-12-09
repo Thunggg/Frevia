@@ -627,19 +627,9 @@ export function AccountProfileClient({
               <TabsContent className="mt-0" value="general">
                 <GeneralSettings
                   hideFreelancerFields
+                  hideBio={headerRole === "FREELANCER"}
                   showAppearance={false}
                   accent="blue"
-                  freelancerOverview={
-                    headerRole === "FREELANCER" && profileId
-                      ? {
-                          profileId,
-                          socialLinks,
-                          onEditProfessional: () =>
-                            changeProfileTab("professional"),
-                          onEditSocial: () => changeProfileTab("social"),
-                        }
-                      : undefined
-                  }
                 />
               </TabsContent>
 

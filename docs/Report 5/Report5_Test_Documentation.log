@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  9 DEC 2026 10:00
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  9 DEC 2026 10:20
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1160,13 +1160,21 @@ been already used, duplicate ignored
                    \relax 
 l.121 \newpage
                [1] (Report5_Test_Documentation.lot
-Overfull \hbox (73.4162pt too wide) in paragraph at lines 14--14
- [][] [][][]\T1/ptm/m/n/12 CV--Job match-ing rank-ing bench-marks on \T1/cmtt/m
-/n/12 cnamuangtoun/resume-job-description-fit 
+Overfull \hbox (96.50246pt too wide) in paragraph at lines 14--14
+ [][] [][][]\T1/ptm/m/n/12 Candidate rec-om-men-da-tion (JD $\OMS/ztmcm/m/n/12 
+!$ \T1/ptm/m/n/12 CV) rank-ing bench-marks on \T1/cmtt/m/n/12 resume-job-descri
+ption-fit 
  []
 
 
-Overfull \hbox (4.59644pt too wide) in paragraph at lines 15--15
+Overfull \hbox (52.16391pt too wide) in paragraph at lines 15--15
+ [][] [][][]\T1/ptm/m/n/12 Job rec-om-men-da-tion (CV $\OMS/ztmcm/m/n/12 !$ \T1
+/ptm/m/n/12 JD) rank-ing bench-marks on \T1/cmtt/m/n/12 resume-job-fit-merged-v
+1 
+ []
+
+
+Overfull \hbox (4.59644pt too wide) in paragraph at lines 16--16
  [][] [][][]\T1/ptm/m/n/12 Component-level bench-marks: Lan-guage De-tec-tion, 
 Rule En-gines, and Mono- 
  []
@@ -1176,116 +1184,120 @@ Rule En-gines, and Mono-
 \openout5 = `Report5_Test_Documentation.lot'.
 
  [2] [3] [4]
-Overfull \vbox (78.7001pt too high) has occurred while \output is active []
+Overfull \vbox (182.39067pt too high) has occurred while \output is active []
 
 
-[5] [6] [7]
-Overfull \hbox (3.64307pt too wide) in paragraph at lines 240--241
+[5] [6]
+Overfull \hbox (4.3152pt too wide) in paragraph at lines 239--240
+\T1/ptm/m/n/12 evidence-grounded match ex-pla-na-tion, real-time SSE progress t
+rack-ing with can-cel/retry,
+ []
+
+[7]
+Overfull \hbox (3.64307pt too wide) in paragraph at lines 245--246
 \T1/ptm/m/n/12 re-view es-ca-la-tion, [][]ex[]-[]pert[] [][][]ar[]-[]bi[]-[]tra
 []-[]tion[] [][][]with[] [][][]split[] [][][]pay[]-[]outs[], and post-contract 
 re-views/ratings. 
  []
 
 
-Overfull \hbox (6.40157pt too wide) in paragraph at lines 246--247
+Overfull \hbox (6.40157pt too wide) in paragraph at lines 251--252
 \T1/ptm/m/n/12 ment zones, to-gether with bilin-gual lo-cal-iza-tion (\T1/cmtt/
 m/n/12 en\T1/ptm/m/n/12 /\T1/cmtt/m/n/12 vi\T1/ptm/m/n/12 ) and re-spon-sive li
 ght/dark themes. 
  []
 
-
-Overfull \hbox (4.46881pt too wide) in paragraph at lines 270--271
+[8]
+Overfull \hbox (4.46881pt too wide) in paragraph at lines 275--276
 []\T1/ptm/b/n/12 In-charge: \T1/ptm/m/n/12 All De-vel-op-ers (\T1/cmtt/m/n/12 N
 guyen Tien Thuan\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 Vo Nhut Tin\T1/ptm/m/n/12 , \T
 1/cmtt/m/n/12 Tran Phat Tai\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 Nguyen
  []
 
-[8]
-Underfull \hbox (badness 10000) in paragraph at lines 274--274
+
+Underfull \hbox (badness 10000) in paragraph at lines 279--279
 \T1/cmtt/m/n/12 ForumPostsService\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 IdentityVerif
 icationsAdminService\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 AuthService\T1/ptm/m/n/12 
 ,
  []
 
 
-Underfull \hbox (badness 1675) in paragraph at lines 274--274
+Underfull \hbox (badness 1675) in paragraph at lines 279--279
 \T1/cmtt/m/n/12 UsersService\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 ExpertProfileServi
 ce\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 BannersAdminService\T1/ptm/m/n/12 , \T1/cmtt
 /m/n/12 SkillsAdmin
  []
 
 
-Overfull \hbox (27.52284pt too wide) in paragraph at lines 282--283
+Overfull \hbox (27.52284pt too wide) in paragraph at lines 287--288
 \T1/ptm/m/n/12 cov-er-age), sup-ple-mented by the live back-end Jest run (\T1/c
 mtt/m/n/12 Report5_Unit_Test_Backend.html\T1/ptm/m/n/12 :
  []
 
 
-Overfull \hbox (1.02023pt too wide) in paragraph at lines 292--293
+Overfull \hbox (1.02023pt too wide) in paragraph at lines 297--298
 []\T1/ptm/b/n/12 Infrastructure: \T1/ptm/m/n/12 Docker Com-pose stack run-ning 
 NestJS 11 API (\T1/cmtt/m/n/12 localhost:3002\T1/ptm/m/n/12 ), Next.js
  []
 
-
-Underfull \hbox (badness 1924) in paragraph at lines 295--295
+[9]
+Underfull \hbox (badness 1924) in paragraph at lines 300--300
 \T1/ptm/m/n/12 unique con-straints, soft-delete fil-ter-ing (\T1/cmtt/m/n/12 de
 letedAt\T1/ptm/m/n/12 ), and trans-ac-tional roll-back
  []
 
-[9] [10] [11] [12]
-Overfull \hbox (2.64377pt too wide) in paragraph at lines 410--411
+[10] [11] [12]
+Overfull \hbox (2.64377pt too wide) in paragraph at lines 415--416
 []\T1/ptm/b/n/12 Localization & Cross-Browser Test-ing: \T1/ptm/m/n/12 Run-ning
  au-to-mated i18n checks (\T1/cmtt/m/n/12 check-i18n
  []
 
 
-Overfull \hbox (8.32957pt too wide) in paragraph at lines 414--415
+Overfull \hbox (8.32957pt too wide) in paragraph at lines 419--420
 []\T1/ptm/m/n/12 100% of unau-tho-rized re-quests are blocked with \T1/cmtt/m/n
 /12 401 Unauthorized \T1/ptm/m/n/12 or \T1/cmtt/m/n/12 403 Forbidden\T1/ptm/m/n
 /12 . 
  []
 
 [13] [14] [15] [16] [17] [18]
-Overfull \hbox (8.06311pt too wide) in paragraph at lines 536--537
-\T1/ptm/m/it/12 Note: Unit and Sys-tem Test-ing to-tals match \T1/cmtt/m/it/12 
-Report5_Unit Test.xls \T1/ptm/m/it/12 (v2.4) and \T1/cmtt/m/it/12 Report5_Test
- []
+Overfull \vbox (38.8406pt too high) has occurred while \output is active []
+
 
 [19]
-Overfull \hbox (2.81792pt too wide) in paragraph at lines 563--564
+Overfull \hbox (8.06311pt too wide) in paragraph at lines 541--542
+\T1/ptm/m/it/12 Note: Unit and Sys-tem Test-ing to-tals match \T1/cmtt/m/it/12 
+Report5_Unit Test.xls \T1/ptm/m/it/12 (v2.5) and \T1/cmtt/m/it/12 Report5_Test
+ []
+
+[20]
+Overfull \hbox (2.81792pt too wide) in paragraph at lines 568--569
 []\T1/ptm/m/n/12 To com-ple-ment func-tional sys-tem test-ing (in-clud-ing the 
 49 of-fline AI test cases tracked
  []
 
 
-Overfull \hbox (0.81303pt too wide) in paragraph at lines 563--564
-\T1/cmtt/m/n/12 cv-matching \T1/ptm/m/n/12 (CV--Job Rec-om-men-da-tion), and \T
-1/cmtt/m/n/12 ai-moderation \T1/ptm/m/n/12 (Mul-ti-lin-gual Con-tent Mod-
- []
-
-
-Overfull \hbox (79.15538pt too wide) in paragraph at lines 566--568
+Overfull \hbox (79.15538pt too wide) in paragraph at lines 571--573
 []\T1/ptm/m/n/12 Face ver-i-fi-ca-tion ex-tracts L2-normalized 512-dimensional 
 Ar-c-Face em-bed-dings (\T1/cmtt/m/n/12 recognition.onnx\T1/ptm/m/n/12 ,
  []
 
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 573.
+(caption)                particular \caption on input line 578.
 See the caption package documentation for explanation.
 
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 586.
+(caption)                particular \caption on input line 591.
 See the caption package documentation for explanation.
 
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 603.
+(caption)                particular \caption on input line 608.
 See the caption package documentation for explanation.
 
 
-Overfull \hbox (1.5302pt too wide) in paragraph at lines 614--615
+Overfull \hbox (1.5302pt too wide) in paragraph at lines 619--620
 \OT1/ztmcm/m/n/12 0\OML/ztmcm/m/it/12 :\OT1/ztmcm/m/n/12 74%$\T1/ptm/m/n/12 , B
 PCER $\OT1/ztmcm/m/n/12 11\OML/ztmcm/m/it/12 :\OT1/ztmcm/m/n/12 11%$\T1/ptm/m/n
 /12 , EER $\OT1/ztmcm/m/n/12 4\OML/ztmcm/m/it/12 :\OT1/ztmcm/m/n/12 44%$\T1/ptm
@@ -1296,71 +1308,48 @@ tmcm/m/it/12 :\OT1/ztmcm/m/n/12 74%$\T1/ptm/m/n/12 , BPCER $\OT1/ztmcm/m/n/12 7
  []
 
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <12> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 618.
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 623.
 
-Overfull \hbox (11.58339pt too wide) in paragraph at lines 618--619
+Overfull \hbox (11.58339pt too wide) in paragraph at lines 623--624
 \T1/ptm/m/n/12 vices), the model is de-lib-er-ately de-ployed in \T1/ptm/b/n/12
  ad-vi-sory mode \T1/ptm/m/n/12 (\T1/cmtt/m/n/12 AI_TAMPER_ADVISORY=true\T1/ptm
 /m/n/12 )
  []
 
 
-Overfull \hbox (19.66052pt too wide) in paragraph at lines 619--620
+Overfull \hbox (19.66052pt too wide) in paragraph at lines 624--625
 []\T1/ptm/b/n/12 Per-Field CCCD OCR & QR Cross-Validation (\T1/cmtt/m/n/12 Rapi
 dOcrEngine \T1/ptm/b/n/12 + \T1/cmtt/m/n/12 WeChatQRDetector\T1/ptm/b/n/12 ):
  []
 
 
-Overfull \hbox (0.53252pt too wide) in paragraph at lines 619--620
+Overfull \hbox (0.53252pt too wide) in paragraph at lines 624--625
 \T1/cmtt/m/n/12 test_qr_service.py\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 cccd_back_qr
 .png\T1/ptm/m/n/12 ), while large-scale con-sented field-level Ex-
  []
 
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 623.
+(caption)                particular \caption on input line 628.
 See the caption package documentation for explanation.
 
 
-Overfull \hbox (5.20776pt too wide) in paragraph at lines 636--636
+Overfull \hbox (5.20776pt too wide) in paragraph at lines 641--641
 []|\T1/cmtt/m/n/10.95 document_number|  
  []
 
 LaTeX Font Info:    Font shape `T1/cmtt/bx/it' in size <12> not available
-(Font)              Font shape `T1/cmtt/m/it' tried instead on input line 639.
+(Font)              Font shape `T1/cmtt/m/it' tried instead on input line 644.
+
+Overfull \hbox (2.53696pt too wide) in paragraph at lines 652--653
+\T1/cmtt/m/n/12 med2425/resume-job-fit-merged-v1 \T1/ptm/m/n/12 (272 valid CV q
+ueries across 41 can-di-date jobs),
+ []
+
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 647.
+(caption)                particular \caption on input line 657.
 See the caption package documentation for explanation.
-
-
-Overfull \hbox (12.89226pt too wide) in paragraph at lines 666--667
-\T1/ptm/m/n/12 (\T1/cmtt/m/n/12 NDCG@10 = 0.6951--0.6994 \T1/ptm/m/n/12 vs. $\O
-T1/ztmcm/m/n/12 0\OML/ztmcm/m/it/12 :\OT1/ztmcm/m/n/12 6601$ \T1/ptm/m/n/12 den
-se-only and $\OT1/ztmcm/m/n/12 0\OML/ztmcm/m/it/12 :\OT1/ztmcm/m/n/12 6626$ \T1
-/ptm/m/n/12 lexical-only), while adding
- []
-
-
-Overfull \hbox (5.11794pt too wide) in paragraph at lines 666--667
-\T1/ptm/m/n/12 struc-tured skill-taxonomy over-lap peaked at $\OML/ztmcm/m/it/1
-2 ^^L \OT1/ztmcm/m/n/12 = 0\OML/ztmcm/m/it/12 :\OT1/ztmcm/m/n/12 6$ \T1/ptm/m/n
-/12 (\T1/cmtt/m/n/12 NDCG@10 = 0.7078\T1/ptm/m/n/12 ). \T1/cmtt/m/n/12 BAAI/bge
--m3
- []
-
-
-Overfull \hbox (18.11662pt too wide) in paragraph at lines 670--671
-[]\T1/ptm/m/n/12 The de-ployed mul-ti-lin-gual \T1/cmtt/m/n/12 AIModerationCont
-ent \T1/ptm/m/n/12 pipeline routes in-com-ing text through
- []
-
-
-Overfull \hbox (102.5567pt too wide) in paragraph at lines 670--671
-\T1/ptm/m/n/12 along-side Viet-namese (\T1/cmtt/m/n/12 sensitiveai-vi-custom\T1
-/ptm/m/n/12 , \T1/cmtt/m/n/12 mDeBERTa-v3-base\T1/ptm/m/n/12 ) and En-glish (\T
-1/cmtt/m/n/12 sensitiveai-en-stage2\T1/ptm/m/n/12 ,
- []
 
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
@@ -1368,60 +1357,89 @@ Package caption Warning: The option `hypcap=true' will be ignored for this
 See the caption package documentation for explanation.
 
 
+Overfull \hbox (18.11662pt too wide) in paragraph at lines 690--691
+[]\T1/ptm/m/n/12 The de-ployed mul-ti-lin-gual \T1/cmtt/m/n/12 AIModerationCont
+ent \T1/ptm/m/n/12 pipeline routes in-com-ing text through
+ []
+
+
+Overfull \hbox (102.5567pt too wide) in paragraph at lines 690--691
+\T1/ptm/m/n/12 along-side Viet-namese (\T1/cmtt/m/n/12 sensitiveai-vi-custom\T1
+/ptm/m/n/12 , \T1/cmtt/m/n/12 mDeBERTa-v3-base\T1/ptm/m/n/12 ) and En-glish (\T
+1/cmtt/m/n/12 sensitiveai-en-stage2\T1/ptm/m/n/12 ,
+ []
+
+
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 691.
+(caption)                particular \caption on input line 693.
 See the caption package documentation for explanation.
 
 
-Overfull \hbox (68.69623pt too wide) in paragraph at lines 709--710
+Package caption Warning: The option `hypcap=true' will be ignored for this
+(caption)                particular \caption on input line 711.
+See the caption package documentation for explanation.
+
+
+Overfull \hbox (68.69623pt too wide) in paragraph at lines 729--730
 \T1/ptm/m/n/12 does \T1/ptm/b/n/12 not \T1/ptm/m/n/12 de-ploy Re-dis (re-served
  for multi-replica hor-i-zon-tal scal-ing with \T1/cmtt/m/n/12 @socket.io/redis
 -adapter
  []
 
 
-Overfull \hbox (63.4016pt too wide) in paragraph at lines 709--710
+Overfull \hbox (63.73747pt too wide) in paragraph at lines 729--730
 \T1/ptm/b/n/12 Server-State Cache \T1/ptm/m/n/12 via TanStack Query with au-to-
 matic mu-ta-tion in-val-i-da-tion (\T1/cmtt/m/n/12 invalidateQueries\T1/ptm/m/n
-/12 ),
+/12 );
  []
 
 
-Overfull \hbox (24.7481pt too wide) in paragraph at lines 710--711
-\T1/ptm/m/n/12 and job de-scrip-tions are queued in a durable SQLite state ma-c
-hine (\T1/cmtt/m/n/12 DocumentProcessingJob\T1/ptm/m/n/12 :
+Overfull \hbox (5.55911pt too wide) in paragraph at lines 729--730
+\T1/ptm/m/n/12 (ii) \T1/ptm/b/n/12 24-Hour Post-greSQL Rec-om-men-da-tion Cache
+ \T1/ptm/m/n/12 in \T1/cmtt/m/n/12 public."Recommendation" \T1/ptm/m/n/12 with
  []
 
 
-Overfull \hbox (5.3408pt too wide) in paragraph at lines 710--711
-\T1/ptm/m/n/12 matic exponential-backoff re-tries ($[] \OT1/ztmcm/m/n/12 = 1\OM
-L/ztmcm/m/it/12 :\OT1/ztmcm/m/n/12 0 \OMS/ztmcm/m/n/12 ^^B \OT1/ztmcm/m/n/12 2[
-]$\T1/ptm/m/n/12 s, up to \T1/cmtt/m/n/12 job_max_attempts=3\T1/ptm/m/n/12 ).
+Overfull \hbox (45.33148pt too wide) in paragraph at lines 730--731
+\T1/ptm/m/n/12 (\T1/cmtt/m/n/12 UC-07.07\T1/ptm/m/n/12 ) and man-ual re-fresh j
+obs (\T1/cmtt/m/n/12 UC-44.02\T1/ptm/m/n/12 /\T1/cmtt/m/n/12 44.04\T1/ptm/m/n/1
+2 ) run in Post-greSQL \T1/cmtt/m/n/12 ai.processing_jobs
  []
 
-[20] [21] [22]
+
+Overfull \hbox (27.77142pt too wide) in paragraph at lines 730--731
+\T1/ptm/m/n/12 (\T1/cmtt/m/n/12 PENDING $\OMS/ztmcm/m/n/12 !$ \T1/cmtt/m/n/12 P
+ROCESSING $\OMS/ztmcm/m/n/12 !$ \T1/cmtt/m/n/12 READY\T1/ptm/m/n/12 /\T1/cmtt/m
+/n/12 FAILED\T1/ptm/m/n/12 /\T1/cmtt/m/n/12 CANCELLED\T1/ptm/m/n/12 ) across fi
+ve tracked stages (\T1/cmtt/m/n/12 RECEIVED
+ []
+
+
+Overfull \hbox (0.77939pt too wide) in paragraph at lines 730--731
+\T1/ptm/m/n/12 tial back-off ($\OT1/ztmcm/m/n/12 1\OML/ztmcm/m/it/12 :\OT1/ztmc
+m/m/n/12 0 \OMS/ztmcm/m/n/12 ^^B \OT1/ztmcm/m/n/12 2[]$\T1/ptm/m/n/12 s, up to 
+3 at-tempts); ser-vice restarts re-claim stale \T1/cmtt/m/n/12 PROCESSING
+ []
+
+[21] [22] [23]
 Package mdframed Info: Box was splittet wrong
  starting loop to iterate the splitting point
-(mdframed)              on input line 712.
- [23]
-Package mdframed Info: Box was splittet wrong
- starting loop to iterate the splitting point
-(mdframed)              on input line 712.
+(mdframed)              on input line 732.
  [24]
 Package mdframed Info: Box was splittet wrong
  starting loop to iterate the splitting point
-(mdframed)              on input line 712.
+(mdframed)              on input line 732.
  [25]
 Package mdframed Info: Box was splittet wrong
  starting loop to iterate the splitting point
-(mdframed)              on input line 712.
- [26]
-Overfull \hbox (1.5469pt too wide) in paragraph at lines 716--717
-[]\T1/ptm/m/n/12 Based on the recorded test re-sults across 2,005 unit test cas
-es (1,972 passed, 33 untested),
+(mdframed)              on input line 732.
+ [26] [27]
+Overfull \hbox (1.5469pt too wide) in paragraph at lines 736--737
+[]\T1/ptm/m/n/12 Based on the recorded test re-sults across 2,033 unit test cas
+es (2,000 passed, 33 untested),
  []
 
-[27] (Report5_Test_Documentation.aux)
+[28] [29] (Report5_Test_Documentation.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
@@ -1431,13 +1449,13 @@ ged.
 (rerunfilecheck)             Checksum: FEE1A248B209DF9F591A0C66C0665401;3091.
  ) 
 Here is how much of TeX's memory you used:
- 17156 strings out of 467871
- 277287 string characters out of 5418860
- 846509 words of memory out of 5000000
- 45641 multiletter control sequences out of 15000+600000
- 718851 words of font info for 172 fonts, out of 8000000 for 9000
+ 17157 strings out of 467871
+ 277314 string characters out of 5418860
+ 861091 words of memory out of 5000000
+ 45642 multiletter control sequences out of 15000+600000
+ 716987 words of font info for 169 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 76i,17n,83p,1321b,710s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 76i,17n,83p,1243b,713s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecit1
 200.pk> <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\
 ectt0800.pk> <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dp
@@ -1453,9 +1471,9 @@ Data/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/ASUS/AppD
 ata/Local/Programs/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/Users/ASUS/AppD
 ata/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/ASUS/AppDa
 ta/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on Report5_Test_Documentation.pdf (28 pages, 334233 bytes).
+Output written on Report5_Test_Documentation.pdf (30 pages, 339432 bytes).
 PDF statistics:
- 567 PDF objects out of 1000 (max. 8388607)
- 78 named destinations out of 1000 (max. 500000)
+ 586 PDF objects out of 1000 (max. 8388607)
+ 81 named destinations out of 1000 (max. 500000)
  182 words of extra memory for PDF output out of 10000 (max. 10000000)
 

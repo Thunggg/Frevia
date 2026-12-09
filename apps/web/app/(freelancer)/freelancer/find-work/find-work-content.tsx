@@ -14,7 +14,6 @@ import {
 } from "react";
 import { motion } from "motion/react";
 import {
-  ArrowUpRight,
   Bookmark,
   Loader2,
   RefreshCw,
@@ -28,7 +27,11 @@ import recommendationApiRequest from "@/apiRequests/recommendation";
 import savedSearchApiRequest from "@/apiRequests/saved-search";
 import { Footer } from "@/components/footer";
 import { Header, type UserRole } from "@/components/header";
-import { MatchingProgressBar } from "@/components/matching-progress-bar";
+import {
+  MatchingProgressBar,
+  readPersistedActiveJobId,
+  writePersistedActiveJobId,
+} from "@/components/matching-progress-bar";
 import { Button } from "@repo/ui/components/shadcn/button";
 import {
   Dialog,
@@ -62,7 +65,6 @@ import { ProjectHeroBanner } from "../../_components/project-hero-banner";
 import { JobPagination } from "../../_components/job-pagination";
 import { SavedSearchDetailDialog } from "../saved-searches/saved-search-detail-dialog";
 import { ClientDirectory } from "./client-directory";
-import "@/app/components/home-landing.css";
 
 export type HomeTab =
   | "best-matches"
@@ -153,7 +155,6 @@ export function FindWorkContent({
   const tRec = useTranslations("recommendation");
   const tBookmark = useTranslations("bookmark");
   const tSaved = useTranslations("savedSearches");
-  const tSidebar = useTranslations("homeProfileSidebar");
   const [isPending, startTransition] = useTransition();
 
   const [searchInput, setSearchInput] = useState(initialKeyword);
@@ -466,7 +467,21 @@ export function FindWorkContent({
     }
   }, [activeTab, canViewRecommendedJobs, hasFetchedRecs, role]);
 
-  const [refreshJobId, setRefreshJobId] = useState<string | null>(null);
+  const REFRESH_JOBS_STORAGE_KEY = "frevia_refresh_jobs_job_id";
+  const [refreshJobId, setRefreshJobIdState] = useState<string | null>(null);
+
+  useEffect(() => {
+    const restored = readPersistedActiveJobId(REFRESH_JOBS_STORAGE_KEY);
+    if (restored) {
+      setRefreshJobIdState(restored);
+    }
+  }, []);
+
+  const setRefreshJobId = useCallback((next: string | null) => {
+    setRefreshJobIdState(next);
+    writePersistedActiveJobId(REFRESH_JOBS_STORAGE_KEY, next);
+  }, []);
+  const [isStartingRefresh, setIsStartingRefresh] = useState(false);
   const [isRefreshingRecs, setIsRefreshingRecs] = useState(false);
   const [refreshPercent, setRefreshPercent] = useState<number | null>(null);
   const [refreshError, setRefreshError] = useState<string | null>(null);
@@ -475,6 +490,10 @@ export function FindWorkContent({
     () => initialRecommendedJobsUpdatedAt ?? null,
   );
   const [dismissingJobId, setDismissingJobId] = useState<number | null>(null);
+  const [confirmDismissJob, setConfirmDismissJob] = useState<{
+    id: number;
+    title: string;
+  } | null>(null);
 
   const reloadRecommendedJobs = useCallback(async (fresh = true) => {
     setIsRefreshingRecs(true);
@@ -495,15 +514,21 @@ export function FindWorkContent({
             ? tRec("refreshMaintenance")
             : tRec("refreshUnavailable");
         setRefreshError(msg);
+        setRefreshJobId(null);
+        setIsRefreshingRecs(false);
         toastError({ message: msg });
       } else {
         setRefreshError(null);
+        setRefreshJobId(null);
+        setIsRefreshingRecs(false);
         setRefreshCompletedToken((n) => n + 1);
         toastSuccess({ message: tRec("refreshJobsSuccess") });
       }
     } catch {
       const msg = tRec("refreshJobsFailed");
       setRefreshError(msg);
+      setRefreshJobId(null);
+      setIsRefreshingRecs(false);
       toastError({ message: msg });
     } finally {
       setIsRefreshingRecs(false);
@@ -511,29 +536,32 @@ export function FindWorkContent({
   }, [tRec]);
 
   const refreshRecommendations = async () => {
-    if (isRefreshingRecs || refreshJobId) return;
+    if (isStartingRefresh || isRefreshingRecs || refreshJobId) return;
     setRefreshError(null);
-    setIsRefreshingRecs(true);
+    setIsStartingRefresh(true);
     try {
       const res = await recommendationApiRequest.refreshJobs();
       setRefreshJobId(res.data.jobId);
-      setIsRefreshingRecs(false);
+      setIsStartingRefresh(false);
     } catch (err: unknown) {
+      setIsStartingRefresh(false);
       const status = (err as { status?: number })?.status;
       if (status === 429) {
-        setIsRefreshingRecs(false);
         toastError({ message: tRec("refreshCooldown") });
         return;
       }
       if (status !== 403 && status !== 404) {
-        const code = (err as { code?: string; response?: { code?: string } })?.code ??
-          (err as { response?: { code?: string } })?.response?.code;
+        const errObj = err as {
+          code?: string;
+          response?: { code?: string; error?: { code?: string } };
+        };
+        const code =
+          errObj?.response?.error?.code ?? errObj?.response?.code ?? errObj?.code;
         const msg =
-          code === "AI_FEATURE_DISABLED"
+          code === "AI_FEATURE_DISABLED" || code === "AI_WORKER_PAUSED"
             ? tRec("refreshMaintenance")
             : tRec("refreshUnavailable");
         setRefreshError(msg);
-        setIsRefreshingRecs(false);
         toastError({ message: msg });
         return;
       }
@@ -546,6 +574,7 @@ export function FindWorkContent({
     try {
       await recommendationApiRequest.dismiss("jd", jobId, "not_relevant");
       setRecommendedJobs((prev) => prev.filter((item) => item.job.id !== jobId));
+      setConfirmDismissJob(null);
       toastSuccess({ message: tRec("dismissJobSuccess") });
     } catch {
       toastError({ message: tRec("dismissJobFailed") });
@@ -757,256 +786,312 @@ export function FindWorkContent({
 
   return (
     <div
-      className={`frevia-landing flex flex-col bg-[var(--lp-bg)] font-sans text-[var(--lp-fg)] ${
+      className={`flex flex-col bg-background font-sans ${
         embedded ? "min-h-0 flex-1" : "min-h-dvh"
       }`}
     >
-      {!embedded && <Header role={role} variant="landing" />}
+      {!embedded && <Header role={role} />}
 
       <main className="flex-1">
-        <div className="mx-auto max-w-[1440px] space-y-5 px-4 py-6 sm:px-8 lg:px-10">
-          <div className="space-y-5">
+        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8 space-y-4">
+          <div className="space-y-4">
             {/* 1. Project Hero Banner (from Schema / Project Assets) */}
             <ProjectHeroBanner />
 
-            {/* 3. Search Bar Input */}
-            {activeTab !== "find-clients" && (
-              <form
-                onSubmit={handleSearchSubmit}
-                className="flex flex-col gap-2 border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-2.5 sm:flex-row sm:items-center sm:p-3"
-              >
-                <div className="relative flex-1">
-                  <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-[var(--lp-fg-muted)]" />
-                  <input
-                    type="text"
-                    value={searchInput}
-                    onChange={(e) => setSearchInput(e.target.value)}
-                    placeholder={t("searchPlaceholder")}
-                    className="h-10 w-full rounded-none border border-[var(--lp-ring)] bg-[var(--lp-bg)] pr-4 pl-10 text-xs text-[var(--lp-fg)] placeholder:text-[var(--lp-fg-muted)] focus:border-[var(--lp-accent)] focus:outline-none sm:text-sm"
-                  />
-                </div>
+              {/* 3. Search Bar Input */}
+              {activeTab !== "find-clients" && <form onSubmit={handleSearchSubmit} className="relative pt-1">
+                <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                <input
+                  type="text"
+                  value={searchInput}
+                  onChange={(e) => setSearchInput(e.target.value)}
+                  placeholder={t("searchPlaceholder")}
+                  className="h-10 w-full rounded-xl border border-border bg-card pl-10 pr-24 text-sm text-foreground placeholder:text-muted-foreground outline-none focus:border-foreground/40"
+                />
                 <button
                   type="submit"
-                  className="inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-none border border-[var(--lp-accent)] bg-[var(--lp-accent)] px-5 font-mono text-xs uppercase tracking-[0.08em] text-white transition-colors hover:bg-[var(--lp-hero-cta-hover)]"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-lg bg-[#0069D3] hover:bg-[#005bb8] text-white px-4 py-1.5 text-xs font-medium cursor-pointer"
                 >
-                  <span>{t("searchPage.search")}</span>
-                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  {t("searchPage.search")}
                 </button>
-              </form>
-            )}
+              </form>}
 
-            {/* 4. Unified Tabs Row */}
-            <div className="flex items-center justify-between border-b border-[var(--lp-ring)]">
-              <div className="flex flex-wrap items-center gap-1">
-                {/* Best matches */}
-                {canViewRecommendedJobs && (
-                  <button
-                    type="button"
-                    onClick={() => handleTabSelect("best-matches")}
-                    className={`cursor-pointer border-b-2 px-4 py-3 font-mono text-xs uppercase tracking-[0.08em] whitespace-nowrap transition-colors ${
-                      activeTab === "best-matches"
-                        ? "border-[var(--lp-accent)] font-semibold text-[var(--lp-fg)]"
-                        : "border-transparent text-[var(--lp-fg-muted)] hover:text-[var(--lp-fg)]"
-                    }`}
-                  >
-                    <span>{t("bestMatches")}</span>
-                    {filteredRecommendedJobs.length > 0 && (
-                      <span className="ml-2 inline-flex items-center border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-1.5 py-0.5 font-mono text-[10px] font-normal tabular-nums text-[var(--lp-fg-muted)]">
-                        {filteredRecommendedJobs.length}
-                      </span>
-                    )}
-                  </button>
-                )}
-
-                {/* Most recent */}
-                <button
-                  type="button"
-                  onClick={() => handleTabSelect("most-recent")}
-                  className={`cursor-pointer border-b-2 px-4 py-3 font-mono text-xs uppercase tracking-[0.08em] whitespace-nowrap transition-colors ${
-                    activeTab === "most-recent"
-                      ? "border-[var(--lp-accent)] font-semibold text-[var(--lp-fg)]"
-                      : "border-transparent text-[var(--lp-fg-muted)] hover:text-[var(--lp-fg)]"
-                  }`}
-                >
-                  <span>{t("mostRecent")}</span>
-                  <span className="ml-2 inline-flex items-center border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-1.5 py-0.5 font-mono text-[10px] font-normal tabular-nums text-[var(--lp-fg-muted)]">
-                    {pagination.total}
-                  </span>
-                </button>
-
-                {/* Saved searches */}
-                {canViewSavedSearches && (
-                  <button
-                    type="button"
-                    onClick={() => handleTabSelect("saved-searches")}
-                    className={`cursor-pointer border-b-2 px-4 py-3 font-mono text-xs uppercase tracking-[0.08em] whitespace-nowrap transition-colors ${
-                      activeTab === "saved-searches"
-                        ? "border-[var(--lp-accent)] font-semibold text-[var(--lp-fg)]"
-                        : "border-transparent text-[var(--lp-fg-muted)] hover:text-[var(--lp-fg)]"
-                    }`}
-                  >
-                    <span>{t("savedSearches")}</span>
-                    {savedSearches.length > 0 && (
-                      <span className="ml-2 inline-flex items-center border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-1.5 py-0.5 font-mono text-[10px] font-normal tabular-nums text-[var(--lp-fg-muted)]">
-                        {savedSearches.length}
-                      </span>
-                    )}
-                  </button>
-                )}
-
-                {/* Saved jobs */}
-                <button
-                  type="button"
-                  onClick={() => handleTabSelect("saved-jobs")}
-                  className={`cursor-pointer border-b-2 px-4 py-3 font-mono text-xs uppercase tracking-[0.08em] whitespace-nowrap transition-colors ${
-                    activeTab === "saved-jobs"
-                      ? "border-[var(--lp-accent)] font-semibold text-[var(--lp-fg)]"
-                      : "border-transparent text-[var(--lp-fg-muted)] hover:text-[var(--lp-fg)]"
-                  }`}
-                >
-                  <span>{t("savedJobs")}</span>
-                  {bookmarkedSlugs.size > 0 && (
-                    <span className="ml-2 inline-flex items-center border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-1.5 py-0.5 font-mono text-[10px] font-normal tabular-nums text-[var(--lp-fg-muted)]">
-                      {bookmarkedSlugs.size}
-                    </span>
+              {/* 4. Unified Tabs Row */}
+              <div className="flex items-center justify-between border-b border-border pt-2 pb-px">
+                <div className="flex items-center gap-6 overflow-x-auto no-scrollbar">
+                  {/* Best matches */}
+                  {canViewRecommendedJobs && (
+                    <button
+                      type="button"
+                      onClick={() => handleTabSelect("best-matches")}
+                      className={`pb-3 text-sm font-medium border-b-2 cursor-pointer whitespace-nowrap ${
+                        activeTab === "best-matches"
+                          ? "border-foreground text-foreground font-semibold"
+                          : "border-transparent text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      <span>{t("bestMatches")}</span>
+                      {filteredRecommendedJobs.length > 0 && (
+                        <span className="ml-1.5 rounded-md bg-muted text-muted-foreground px-1.5 py-0.5 text-xs font-normal tabular-nums">
+                          {filteredRecommendedJobs.length}
+                        </span>
+                      )}
+                    </button>
                   )}
-                </button>
 
-                <button
-                  type="button"
-                  onClick={() => handleTabSelect("find-clients")}
-                  className={`cursor-pointer border-b-2 px-4 py-3 font-mono text-xs uppercase tracking-[0.08em] whitespace-nowrap transition-colors ${
-                    activeTab === "find-clients"
-                      ? "border-[var(--lp-accent)] font-semibold text-[var(--lp-fg)]"
-                      : "border-transparent text-[var(--lp-fg-muted)] hover:text-[var(--lp-fg)]"
-                  }`}
-                >
-                  {t("findClients")}
-                </button>
-              </div>
-            </div>
+                  {/* Most recent */}
+                  <button
+                    type="button"
+                    onClick={() => handleTabSelect("most-recent")}
+                    className={`pb-3 text-sm font-medium border-b-2 cursor-pointer whitespace-nowrap ${
+                      activeTab === "most-recent"
+                        ? "border-foreground text-foreground font-semibold"
+                        : "border-transparent text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    <span>{t("mostRecent")}</span>
+                    <span className="ml-1.5 rounded-md bg-muted text-muted-foreground px-1.5 py-0.5 text-xs font-normal tabular-nums">
+                      {pagination.total}
+                    </span>
+                  </button>
 
-            {/* Compact Mobile Profile / KYC Strip (so new freelancers see KYC & profile completion without scrolling past jobs) */}
-            <div className="flex items-center justify-between gap-3 border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-4 py-3 lg:hidden">
-              <Link
-                href="/freelancer/profile"
-                className="min-w-0 flex-1 text-xs font-medium text-[var(--lp-fg)] hover:text-[var(--lp-accent)]"
-              >
-                <span className="truncate font-semibold">
-                  {user?.profile?.displayName || tSidebar("defaultName")}
-                </span>
-                <span className="ml-2 font-mono text-[11px] tabular-nums text-[var(--lp-accent)]">
-                  · {tSidebar("completeProfile")} 40%
-                </span>
-              </Link>
-              <Link
-                href="/freelancer/profile?tab=identity"
-                className="inline-flex shrink-0 items-center gap-1 border border-[var(--lp-ring)] bg-[var(--lp-bg)] px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--lp-accent)] hover:border-[var(--lp-accent)]"
-              >
-                {tSidebar("getIdvBadge")}
-              </Link>
-            </div>
+                  {/* Saved searches */}
+                  {canViewSavedSearches && (
+                    <button
+                      type="button"
+                      onClick={() => handleTabSelect("saved-searches")}
+                      className={`pb-3 text-sm font-medium border-b-2 cursor-pointer whitespace-nowrap ${
+                        activeTab === "saved-searches"
+                          ? "border-foreground text-foreground font-semibold"
+                          : "border-transparent text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      <span>{t("savedSearches")}</span>
+                      {savedSearches.length > 0 && (
+                        <span className="ml-1.5 rounded-md bg-muted text-muted-foreground px-1.5 py-0.5 text-xs font-normal tabular-nums">
+                          {savedSearches.length}
+                        </span>
+                      )}
+                    </button>
+                  )}
 
-            {/* 5. Two-Column Home Content */}
-            <div className="flex flex-col items-start gap-8 pt-1 lg:flex-row">
-              {/* Left / Main Column: Tab content */}
-              <div className="w-full min-w-0 flex-1 space-y-4">
-                {/* TAB: FIND CLIENTS */}
-                {activeTab === "find-clients" && <ClientDirectory />}
-
-                {/* TAB 1: BEST MATCHES */}
-                {activeTab === "best-matches" && canViewRecommendedJobs && (
-                  <div>
-                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--lp-ring)] pb-3">
-                      <span className="text-xs text-[var(--lp-fg-muted)]">
-                        {t("recsSubtitle")}
+                  {/* Saved jobs */}
+                  <button
+                    type="button"
+                    onClick={() => handleTabSelect("saved-jobs")}
+                    className={`pb-3 text-sm font-medium border-b-2 cursor-pointer whitespace-nowrap ${
+                      activeTab === "saved-jobs"
+                        ? "border-foreground text-foreground font-semibold"
+                        : "border-transparent text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    <span>{t("savedJobs")}</span>
+                    {bookmarkedSlugs.size > 0 && (
+                      <span className="ml-1.5 rounded-md bg-muted text-muted-foreground px-1.5 py-0.5 text-xs font-normal tabular-nums">
+                        {bookmarkedSlugs.size}
                       </span>
-                      <div className="flex items-center gap-3">
-                        {recsUpdatedAt && (
-                          <span className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
-                            {formatRelativeUpdatedAt(recsUpdatedAt, tRec)}
-                          </span>
-                        )}
-                        <button
-                          type="button"
-                          disabled={
-                            isLoadingRecs ||
-                            isRefreshingRecs ||
-                            Boolean(refreshJobId)
-                          }
-                          onClick={refreshRecommendations}
-                          className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] px-3 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-sub)] transition-colors hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)] disabled:opacity-60"
-                        >
-                          <RefreshCw
-                            className={`size-3 ${
-                              isRefreshingRecs || refreshJobId
-                                ? "animate-spin text-[var(--lp-accent)]"
-                                : ""
-                            }`}
-                          />
-                          <span>
-                            {refreshPercent !== null
-                              ? `${t("refresh")} (${refreshPercent}%)`
-                              : t("refresh")}
-                          </span>
-                        </button>
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleTabSelect("find-clients")}
+                    className={`pb-3 text-sm font-medium border-b-2 cursor-pointer whitespace-nowrap ${activeTab === "find-clients" ? "border-foreground text-foreground font-semibold" : "border-transparent text-muted-foreground hover:text-foreground"}`}
+                  >
+                    {t("findClients")}
+                  </button>
+                </div>
+              </div>
+
+              {/* 5. Two-Column Home Content */}
+              <div className="flex flex-col lg:flex-row gap-6 items-start pt-2">
+                {/* Left / Main Column: Tab content */}
+                <div className="flex-1 min-w-0 w-full space-y-3">
+                  {/* TAB: FIND CLIENTS */}
+                  {activeTab === "find-clients" && <ClientDirectory />}
+                  {/* TAB 1: BEST MATCHES */}
+                  {activeTab === "best-matches" && canViewRecommendedJobs && (
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-2">
+                        <span className="text-xs text-muted-foreground">
+                          {t("recsSubtitle")}
+                        </span>
+                        <div className="flex items-center gap-2">
+                          {recsUpdatedAt && (
+                            <span className="text-[11px] text-muted-foreground">
+                              {formatRelativeUpdatedAt(recsUpdatedAt, tRec)}
+                            </span>
+                          )}
+                          <button
+                            type="button"
+                            disabled={isLoadingRecs || isStartingRefresh || isRefreshingRecs || Boolean(refreshJobId)}
+                            onClick={refreshRecommendations}
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground hover:text-foreground cursor-pointer disabled:opacity-60"
+                          >
+                            <RefreshCw
+                              className={`size-3 ${isStartingRefresh || isRefreshingRecs || refreshJobId ? "animate-spin text-primary" : ""}`}
+                            />
+                            <span>
+                              {refreshPercent !== null
+                                ? `${t("refresh")} (${refreshPercent}%)`
+                                : t("refresh")}
+                            </span>
+                          </button>
+                        </div>
                       </div>
-                    </div>
 
-                    <MatchingProgressBar
-                      jobId={refreshJobId}
-                      isRefreshing={isRefreshingRecs}
-                      refreshError={refreshError}
-                      completedToken={refreshCompletedToken}
-                      onJobReady={() => {
-                        void reloadRecommendedJobs(true).finally(() => {
+                      <MatchingProgressBar
+                        jobId={refreshJobId}
+                        isSubmitting={isStartingRefresh}
+                        isRefreshing={isRefreshingRecs}
+                        refreshError={refreshError}
+                        completedToken={refreshCompletedToken}
+                        onJobReady={() => {
+                          void reloadRecommendedJobs(true).finally(() => {
+                            setRefreshJobId(null);
+                          });
+                        }}
+                        onPollError={(msg) => {
+                          setRefreshError(msg);
                           setRefreshJobId(null);
-                        });
-                      }}
-                      onProgressChange={setRefreshPercent}
-                      onClose={() => {
-                        setRefreshJobId(null);
-                        setRefreshError(null);
-                      }}
-                    />
+                          toastError({ message: msg });
+                        }}
+                        onProgressChange={setRefreshPercent}
+                        onClose={() => {
+                          setRefreshJobId(null);
+                          setRefreshError(null);
+                        }}
+                      />
 
-                    {!hasFetchedRecs ||
-                    (isLoadingRecs && recommendedJobs.length === 0) ? (
-                      <JobListSkeleton />
-                    ) : filteredRecommendedJobs.length === 0 ? (
-                      <div className="flex flex-col items-center justify-center rounded-none border border-dashed border-[var(--lp-ring)] bg-[var(--lp-surface)] px-6 py-14 text-center font-sans">
-                        <p className="text-base font-medium tracking-[-0.01em] text-[var(--lp-fg)]">
-                          {recommendedJobs.length === 0
-                            ? tRec("emptyRecommendationsTitle")
-                            : t("emptyTitle")}
-                        </p>
-                        <p className="mx-auto mt-1.5 max-w-md text-xs leading-relaxed text-[var(--lp-fg-muted)]">
-                          {recommendedJobs.length === 0
-                            ? tRec("emptyRecommendationsDesc")
-                            : t("emptyDescription")}
-                        </p>
-                        <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
-                          {recommendedJobs.length === 0 ? (
-                            <>
-                              <Link
-                                href="/freelancer/profile"
-                                className="inline-flex h-9 items-center rounded-none border border-[var(--lp-inv-bg)] bg-[var(--lp-inv-bg)] px-4 text-xs font-medium text-[var(--lp-inv-fg)] transition-colors hover:border-[var(--lp-accent)] hover:bg-[var(--lp-accent)] hover:text-white"
+                      {!hasFetchedRecs || (isLoadingRecs && recommendedJobs.length === 0) ? (
+                        <JobListSkeleton />
+                      ) : filteredRecommendedJobs.length === 0 ? (
+                        <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-card px-6 py-14 text-center font-sans">
+                          <p className="text-base font-semibold text-foreground">
+                            {recommendedJobs.length === 0
+                              ? tRec("emptyRecommendationsTitle")
+                              : t("emptyTitle")}
+                          </p>
+                          <p className="mx-auto mt-1 max-w-md text-xs text-muted-foreground leading-relaxed">
+                            {recommendedJobs.length === 0
+                              ? tRec("emptyRecommendationsDesc")
+                              : t("emptyDescription")}
+                          </p>
+                          <div className="mt-5 flex items-center gap-2.5">
+                            {recommendedJobs.length === 0 ? (
+                              <>
+                                <Link
+                                  href="/freelancer/profile"
+                                  className="inline-flex items-center rounded-lg bg-[#0069D3] text-white hover:bg-[#005bb8] px-4 py-2 text-xs font-medium"
+                                >
+                                  {tRec("updateProfile")}
+                                </Link>
+                                <button
+                                  type="button"
+                                  onClick={() => handleTabSelect("most-recent")}
+                                  className="inline-flex items-center rounded-lg border border-border bg-card hover:bg-muted/50 px-4 py-2 text-xs font-medium text-foreground cursor-pointer"
+                                >
+                                  {tRec("browseRecentJobs")}
+                                </button>
+                              </>
+                            ) : (
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                className="rounded-full text-xs font-semibold"
+                                onClick={() => {
+                                  updateParams({
+                                    category: null,
+                                    budget: null,
+                                    proposals: null,
+                                    hiringType: null,
+                                    time: null,
+                                    page: "1",
+                                  });
+                                }}
                               >
-                                {tRec("updateProfile")}
-                              </Link>
-                              <button
-                                type="button"
-                                onClick={() => handleTabSelect("most-recent")}
-                                className="inline-flex h-9 cursor-pointer items-center rounded-none border border-[var(--lp-ring)] bg-[var(--lp-bg)] px-4 text-xs font-medium text-[var(--lp-fg)] transition-colors hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
-                              >
-                                {tRec("browseRecentJobs")}
-                              </button>
-                            </>
-                          ) : (
+                                {t("clearFilters")}
+                              </Button>
+                            )}
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="space-y-3">
+                          {filteredRecommendedJobs.map((rec, index) => (
+                            <div key={`rec-${rec.job.id}`} className="space-y-1">
+                              <JobCard
+                                job={rec.job}
+                                index={index}
+                                jobBaseUrl={jobBaseUrl}
+                                filterBasePath={effectiveBasePath}
+                                canBookmark={canBookmark}
+                                isBookmarked={bookmarkedSlugs.has(rec.job.slug)}
+                                isBookmarkPending={
+                                  pendingBookmarkSlug === rec.job.slug
+                                }
+                                onToggleBookmark={toggleBookmark}
+                                matchScore={rec.score}
+                                components={rec.components}
+                                recommendationId={rec.recommendationId}
+                                onViewExplanation={
+                                  canViewRecommendationExplanation
+                                    ? (id, jobTitle) =>
+                                        handleViewExplanation(
+                                          id,
+                                          jobTitle,
+                                          rec.components,
+                                          rec.score,
+                                        )
+                                    : undefined
+                                }
+                              />
+                              <div className="flex justify-end pr-2">
+                                <button
+                                  type="button"
+                                  disabled={dismissingJobId === rec.job.id}
+                                  onClick={() =>
+                                    setConfirmDismissJob({
+                                      id: rec.job.id,
+                                      title: rec.job.title,
+                                    })
+                                  }
+                                  className="text-[11px] text-muted-foreground hover:text-foreground cursor-pointer disabled:opacity-50"
+                                >
+                                  {dismissingJobId === rec.job.id
+                                    ? tRec("dismissing")
+                                    : tRec("dismissJob")}
+                                </button>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {/* TAB 2: MOST RECENT */}
+                  {activeTab === "most-recent" && (
+                    <div>
+                      {isPending ? (
+                        <JobListSkeleton />
+                      ) : jobs.length === 0 ? (
+                        <motion.div
+                          initial={{ opacity: 0, y: 12 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card/40 px-6 py-16 text-center font-sans"
+                        >
+                          <SearchX className="size-10 text-muted-foreground mb-3" />
+                          <p className="text-base font-semibold text-foreground">
+                            {t("emptyTitle")}
+                          </p>
+                          <p className="mt-1 text-xs text-muted-foreground">
+                            {t("emptyDescription")}
+                          </p>
+                          {activeFiltersCount > 0 && (
                             <Button
                               variant="outline"
                               size="sm"
-                              className="h-9 cursor-pointer rounded-none border-[var(--lp-ring)] bg-[var(--lp-bg)] px-4 font-mono text-[11px] uppercase tracking-[0.06em] shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
+                              className="mt-4 rounded-full text-xs font-semibold"
                               onClick={() => {
                                 updateParams({
                                   category: null,
@@ -1021,284 +1106,187 @@ export function FindWorkContent({
                               {t("clearFilters")}
                             </Button>
                           )}
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="space-y-4">
-                        {filteredRecommendedJobs.map((rec, index) => (
-                          <div key={`rec-${rec.job.id}`} className="space-y-1.5">
+                        </motion.div>
+                      ) : (
+                        <div className="space-y-3">
+                          {jobs.map((job, index) => (
                             <JobCard
-                              job={rec.job}
+                              key={job.id}
+                              job={job}
                               index={index}
                               jobBaseUrl={jobBaseUrl}
                               filterBasePath={effectiveBasePath}
                               canBookmark={canBookmark}
-                              isBookmarked={bookmarkedSlugs.has(rec.job.slug)}
+                              isBookmarked={bookmarkedSlugs.has(job.slug)}
                               isBookmarkPending={
-                                pendingBookmarkSlug === rec.job.slug
+                                pendingBookmarkSlug === job.slug
                               }
                               onToggleBookmark={toggleBookmark}
-                              matchScore={rec.score}
-                              components={rec.components}
-                              recommendationId={rec.recommendationId}
-                              variant="editorial"
-                              onViewExplanation={
-                                canViewRecommendationExplanation
-                                  ? (id, jobTitle) =>
-                                      handleViewExplanation(
-                                        id,
-                                        jobTitle,
-                                        rec.components,
-                                        rec.score,
-                                      )
-                                  : undefined
-                              }
                             />
-                            <div className="flex justify-end pr-1">
-                              <button
-                                type="button"
-                                disabled={dismissingJobId === rec.job.id}
-                                onClick={() => void handleDismissJob(rec.job.id)}
-                                className="cursor-pointer font-mono text-[10.5px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)] transition-colors hover:text-[var(--lp-error)] disabled:opacity-50"
-                              >
-                                {dismissingJobId === rec.job.id
-                                  ? tRec("dismissing")
-                                  : tRec("dismissJob")}
-                              </button>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* TAB 2: MOST RECENT */}
-                {activeTab === "most-recent" && (
-                  <div>
-                    {isPending ? (
-                      <JobListSkeleton />
-                    ) : jobs.length === 0 ? (
-                      <motion.div
-                        initial={{ opacity: 0, y: 12 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="flex flex-col items-center justify-center rounded-none border border-dashed border-[var(--lp-ring)] bg-[var(--lp-surface)] px-6 py-16 text-center font-sans"
-                      >
-                        <div className="mb-3 flex size-11 items-center justify-center border border-[var(--lp-ring)] bg-[var(--lp-bg)] text-[var(--lp-fg-muted)]">
-                          <SearchX className="size-5" />
+                          ))}
                         </div>
-                        <p className="text-base font-medium text-[var(--lp-fg)]">
-                          {t("emptyTitle")}
-                        </p>
-                        <p className="mt-1.5 text-xs text-[var(--lp-fg-muted)]">
-                          {t("emptyDescription")}
-                        </p>
-                        {activeFiltersCount > 0 && (
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            className="mt-5 h-9 cursor-pointer rounded-none border-[var(--lp-ring)] bg-[var(--lp-bg)] px-4 font-mono text-[11px] uppercase tracking-[0.06em] shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
-                            onClick={() => {
-                              updateParams({
-                                category: null,
-                                budget: null,
-                                proposals: null,
-                                hiringType: null,
-                                time: null,
-                                page: "1",
-                              });
-                            }}
-                          >
-                            {t("clearFilters")}
-                          </Button>
-                        )}
-                      </motion.div>
-                    ) : (
-                      <div className="space-y-4">
-                        {jobs.map((job, index) => (
+                      )}
+
+                      {/* Pagination */}    
+                      {pagination.totalPages > 1 && (
+                        <JobPagination
+                          currentPage={pagination.page}
+                          totalPages={pagination.totalPages}
+                          totalResults={pagination.total}
+                          pageSize={pagination.limit}
+                          onPageChange={goToPage}
+                          onPageSizeChange={handlePageSizeChange}
+                          isLoading={isPending}
+                        />
+                      )}
+                    </div>
+                  )}
+
+                  {/* TAB 3: SAVED SEARCHES */}
+                  {activeTab === "saved-searches" && canViewSavedSearches && (
+                    <div className="space-y-3">
+                      {isLoadingSavedSearches && savedSearches.length === 0 ? (
+                        <SavedSearchesListSkeleton />
+                      ) : savedSearches.length === 0 ? (
+                        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card/40 px-6 py-14 text-center font-sans">
+                          <Bookmark className="size-10 text-muted-foreground mb-3" />
+                          <p className="text-base font-semibold text-foreground">
+                            {t("noSavedSearches")}
+                          </p>
+                          <p className="mx-auto mt-1 max-w-sm text-xs text-muted-foreground">
+                            {t("noSavedSearchesDesc")}
+                          </p>
+                        </div>
+                      ) : (
+                        savedSearches.map((item) => {
+                          const sp = (item.searchParams ?? {}) as Record<
+                            string,
+                            unknown
+                          >;
+                          return (
+                            <div
+                              key={item.id}
+                              className="flex items-center justify-between rounded-2xl border border-border bg-card p-5 hover:border-black/20 dark:hover:border-white/20 transition-all font-sans"
+                            >
+                              <div className="space-y-1 min-w-0 flex-1 pr-4">
+                                <h3
+                                  onClick={() => applySavedSearch(item)}
+                                  className="text-sm font-bold text-foreground truncate hover:text-[#0069D3] hover:underline cursor-pointer transition-colors"
+                                >
+                                  {item.name}
+                                </h3>
+                                <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+                                  {Boolean(sp.q || sp.keyword) && (
+                                    <span className="rounded-full bg-muted px-2.5 py-0.5">
+                                      Keyword: {String(sp.q || sp.keyword)}
+                                    </span>
+                                  )}
+                                  {Boolean(sp.category) && (
+                                    <span className="rounded-full bg-muted px-2.5 py-0.5">
+                                      Category: {String(sp.category)}
+                                    </span>
+                                  )}
+                                  {Boolean(sp.budget) && (
+                                    <span className="rounded-full bg-muted px-2.5 py-0.5">
+                                      Budget: {String(sp.budget)}
+                                    </span>
+                                  )}
+                                  {Boolean(sp.time) && (
+                                    <span className="rounded-full bg-muted px-2.5 py-0.5">
+                                      Time: {String(sp.time)}
+                                    </span>
+                                  )}
+                                </div>
+                              </div>
+                              <div className="flex items-center gap-2 shrink-0">
+                                {canViewSavedSearchDetail && (
+                                  <Button
+                                    type="button"
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() => setViewingSavedSearch(item)}
+                                    className="rounded-full text-xs font-semibold h-8 px-3.5 cursor-pointer"
+                                  >
+                                    {tSaved("viewDetails")}
+                                  </Button>
+                                )}
+                                <Button
+                                  size="sm"
+                                  onClick={() => applySavedSearch(item)}
+                                  className="rounded-full bg-[#0069D3] hover:bg-[#005bb8] text-white text-xs font-semibold h-8 px-4 cursor-pointer"
+                                >
+                                  {t("searchPage.search")}
+                                </Button>
+                                {canDeleteSavedSearch && (
+                                  <Button
+                                    type="button"
+                                    variant="ghost"
+                                    size="icon"
+                                    onClick={() => setDeletingSavedSearch(item)}
+                                    className="size-8 rounded-full text-muted-foreground hover:text-destructive cursor-pointer"
+                                    title={tSaved("delete")}
+                                    aria-label={tSaved("deleteAria", {
+                                      name: item.name,
+                                    })}
+                                  >
+                                    <Trash2 className="size-3.5" />
+                                  </Button>
+                                )}
+                              </div>
+                            </div>
+                          );
+                        })
+                      )}
+                    </div>
+                  )}
+
+                  {/* TAB 4: SAVED JOBS */}
+                  {activeTab === "saved-jobs" && (
+                    <div className="space-y-3">
+                      {!canViewBookmarks ? (
+                        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card/40 px-6 py-14 text-center font-sans">
+                          <Bookmark className="size-10 text-muted-foreground mb-3" />
+                          <p className="text-base font-semibold text-foreground">
+                            {tBookmark("viewListAccessDenied")}
+                          </p>
+                        </div>
+                      ) : bookmarkedJobs.length === 0 ? (
+                        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card/40 px-6 py-14 text-center font-sans">
+                          <Bookmark className="size-10 text-muted-foreground mb-3" />
+                          <p className="text-base font-semibold text-foreground">
+                            {t("noSavedJobs")}
+                          </p>
+                          <p className="mx-auto mt-1 max-w-sm text-xs text-muted-foreground">
+                            {t("noSavedJobsDesc")}
+                          </p>
+                        </div>
+                      ) : (
+                        bookmarkedJobs.map((job, index) => (
                           <JobCard
-                            key={job.id}
+                            key={`saved-${job.id}`}
                             job={job}
                             index={index}
                             jobBaseUrl={jobBaseUrl}
                             filterBasePath={effectiveBasePath}
-                            canBookmark={canBookmark}
-                            isBookmarked={bookmarkedSlugs.has(job.slug)}
+                            canBookmark={canRemoveBookmark}
+                            isBookmarked={true}
                             isBookmarkPending={pendingBookmarkSlug === job.slug}
                             onToggleBookmark={toggleBookmark}
-                            variant="editorial"
                           />
-                        ))}
-                      </div>
-                    )}
+                        ))
+                      )}
+                    </div>
+                  )}
+                </div>
 
-                    {/* Pagination */}
-                    {pagination.totalPages > 1 && (
-                      <JobPagination
-                        currentPage={pagination.page}
-                        totalPages={pagination.totalPages}
-                        totalResults={pagination.total}
-                        pageSize={pagination.limit}
-                        onPageChange={goToPage}
-                        onPageSizeChange={handlePageSizeChange}
-                        isLoading={isPending}
-                      />
-                    )}
-                  </div>
-                )}
-
-                {/* TAB 3: SAVED SEARCHES */}
-                {activeTab === "saved-searches" && canViewSavedSearches && (
-                  <div className="space-y-3">
-                    {isLoadingSavedSearches && savedSearches.length === 0 ? (
-                      <SavedSearchesListSkeleton />
-                    ) : savedSearches.length === 0 ? (
-                      <div className="flex flex-col items-center justify-center rounded-none border border-dashed border-[var(--lp-ring)] bg-[var(--lp-surface)] px-6 py-14 text-center font-sans">
-                        <div className="mb-3 flex size-11 items-center justify-center border border-[var(--lp-ring)] bg-[var(--lp-bg)] text-[var(--lp-fg-muted)]">
-                          <Bookmark className="size-5" />
-                        </div>
-                        <p className="text-base font-medium text-[var(--lp-fg)]">
-                          {t("noSavedSearches")}
-                        </p>
-                        <p className="mx-auto mt-1.5 max-w-sm text-xs text-[var(--lp-fg-muted)]">
-                          {t("noSavedSearchesDesc")}
-                        </p>
-                      </div>
-                    ) : (
-                      savedSearches.map((item) => {
-                        const sp = (item.searchParams ?? {}) as Record<
-                          string,
-                          unknown
-                        >;
-                        return (
-                          <div
-                            key={item.id}
-                            className="flex flex-col justify-between gap-4 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-5 font-sans transition-colors hover:border-[var(--lp-accent)] sm:flex-row sm:items-center"
-                          >
-                            <div className="min-w-0 flex-1 space-y-2">
-                              <h3
-                                onClick={() => applySavedSearch(item)}
-                                className="cursor-pointer truncate text-sm font-semibold text-[var(--lp-fg)] transition-colors hover:text-[var(--lp-accent)]"
-                              >
-                                {item.name}
-                              </h3>
-                              <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                                {Boolean(sp.q || sp.keyword) && (
-                                  <span className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--lp-fg-sub)]">
-                                    Keyword: {String(sp.q || sp.keyword)}
-                                  </span>
-                                )}
-                                {Boolean(sp.category) && (
-                                  <span className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--lp-fg-sub)]">
-                                    Category: {String(sp.category)}
-                                  </span>
-                                )}
-                                {Boolean(sp.budget) && (
-                                  <span className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--lp-fg-sub)]">
-                                    Budget: {String(sp.budget)}
-                                  </span>
-                                )}
-                                {Boolean(sp.time) && (
-                                  <span className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--lp-fg-sub)]">
-                                    Time: {String(sp.time)}
-                                  </span>
-                                )}
-                              </div>
-                            </div>
-                            <div className="flex shrink-0 items-center gap-2">
-                              {canViewSavedSearchDetail && (
-                                <Button
-                                  type="button"
-                                  variant="outline"
-                                  size="sm"
-                                  onClick={() => setViewingSavedSearch(item)}
-                                  className="h-8 cursor-pointer rounded-none border-[var(--lp-ring)] bg-transparent px-3.5 text-xs font-medium shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
-                                >
-                                  {tSaved("viewDetails")}
-                                </Button>
-                              )}
-                              <Button
-                                size="sm"
-                                onClick={() => applySavedSearch(item)}
-                                className="h-8 cursor-pointer rounded-none border border-[var(--lp-inv-bg)] bg-[var(--lp-inv-bg)] px-4 text-xs font-medium text-[var(--lp-inv-fg)] shadow-none hover:border-[var(--lp-accent)] hover:bg-[var(--lp-accent)] hover:text-white"
-                              >
-                                {t("searchPage.search")}
-                              </Button>
-                              {canDeleteSavedSearch && (
-                                <Button
-                                  type="button"
-                                  variant="ghost"
-                                  size="icon"
-                                  onClick={() => setDeletingSavedSearch(item)}
-                                  className="size-8 cursor-pointer rounded-none border border-transparent text-[var(--lp-fg-muted)] hover:border-[var(--lp-error)]/30 hover:bg-[var(--lp-error)]/8 hover:text-[var(--lp-error)]"
-                                  title={tSaved("delete")}
-                                  aria-label={tSaved("deleteAria", {
-                                    name: item.name,
-                                  })}
-                                >
-                                  <Trash2 className="size-3.5" />
-                                </Button>
-                              )}
-                            </div>
-                          </div>
-                        );
-                      })
-                    )}
-                  </div>
-                )}
-
-                {/* TAB 4: SAVED JOBS */}
-                {activeTab === "saved-jobs" && (
-                  <div className="space-y-4">
-                    {!canViewBookmarks ? (
-                      <div className="flex flex-col items-center justify-center rounded-none border border-dashed border-[var(--lp-ring)] bg-[var(--lp-surface)] px-6 py-14 text-center font-sans">
-                        <div className="mb-3 flex size-11 items-center justify-center border border-[var(--lp-ring)] bg-[var(--lp-bg)] text-[var(--lp-fg-muted)]">
-                          <Bookmark className="size-5" />
-                        </div>
-                        <p className="text-base font-medium text-[var(--lp-fg)]">
-                          {tBookmark("viewListAccessDenied")}
-                        </p>
-                      </div>
-                    ) : bookmarkedJobs.length === 0 ? (
-                      <div className="flex flex-col items-center justify-center rounded-none border border-dashed border-[var(--lp-ring)] bg-[var(--lp-surface)] px-6 py-14 text-center font-sans">
-                        <div className="mb-3 flex size-11 items-center justify-center border border-[var(--lp-ring)] bg-[var(--lp-bg)] text-[var(--lp-fg-muted)]">
-                          <Bookmark className="size-5" />
-                        </div>
-                        <p className="text-base font-medium text-[var(--lp-fg)]">
-                          {t("noSavedJobs")}
-                        </p>
-                        <p className="mx-auto mt-1.5 max-w-sm text-xs text-[var(--lp-fg-muted)]">
-                          {t("noSavedJobsDesc")}
-                        </p>
-                      </div>
-                    ) : (
-                      bookmarkedJobs.map((job, index) => (
-                        <JobCard
-                          key={`saved-${job.id}`}
-                          job={job}
-                          index={index}
-                          jobBaseUrl={jobBaseUrl}
-                          filterBasePath={effectiveBasePath}
-                          canBookmark={canRemoveBookmark}
-                          isBookmarked={true}
-                          isBookmarkPending={pendingBookmarkSlug === job.slug}
-                          onToggleBookmark={toggleBookmark}
-                          variant="editorial"
-                        />
-                      ))
-                    )}
-                  </div>
-                )}
+                {/* Right Column: Profile & KYC Sidebar */}
+                <HomeProfileSidebar user={user ?? null} />
               </div>
-
-              {/* Right Column: Profile & KYC Sidebar */}
-              <HomeProfileSidebar user={user ?? null} />
             </div>
-          </div>
         </div>
       </main>
 
-      {!embedded && <Footer variant="landing" />}
+      {!embedded && <Footer />}
 
       {/* Recommendation Explanation Modal */}
       <RecommendationExplanationDialog
@@ -1321,6 +1309,60 @@ export function FindWorkContent({
         onApply={applySavedSearch}
       />
 
+      {/* Dismiss Job Recommendation Confirmation Dialog */}
+      {confirmDismissJob && (
+        <Dialog
+          open
+          onOpenChange={(nextOpen) => {
+            if (!nextOpen && dismissingJobId === null) {
+              setConfirmDismissJob(null);
+            }
+          }}
+        >
+          <DialogContent className="sm:max-w-sm rounded-2xl border border-border bg-card p-6 shadow-2xl font-sans">
+            <DialogHeader>
+              <DialogTitle className="text-base font-bold text-foreground">
+                {tRec("dismissJobConfirmTitle")}
+              </DialogTitle>
+              <DialogDescription className="text-xs text-muted-foreground">
+                {tRec("dismissJobConfirmDesc", {
+                  title: confirmDismissJob.title,
+                })}
+              </DialogDescription>
+            </DialogHeader>
+            <DialogFooter className="mt-3 flex gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="rounded-full text-xs"
+                disabled={dismissingJobId === confirmDismissJob.id}
+                onClick={() => setConfirmDismissJob(null)}
+              >
+                {tRec("dismissCancelBtn")}
+              </Button>
+              <Button
+                type="button"
+                variant="destructive"
+                size="sm"
+                className="rounded-full text-xs font-semibold"
+                disabled={dismissingJobId === confirmDismissJob.id}
+                onClick={() => void handleDismissJob(confirmDismissJob.id)}
+              >
+                {dismissingJobId === confirmDismissJob.id ? (
+                  <>
+                    <Loader2 className="size-3.5 mr-1.5 animate-spin" />
+                    {tRec("dismissing")}
+                  </>
+                ) : (
+                  tRec("dismissJobConfirmBtn")
+                )}
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      )}
+
       {/* Delete Saved Search Confirmation Dialog */}
       {deletingSavedSearch && (
         <Dialog
@@ -1331,12 +1373,12 @@ export function FindWorkContent({
             }
           }}
         >
-          <DialogContent className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-bg)] p-6 font-sans shadow-2xl sm:max-w-sm">
+          <DialogContent className="sm:max-w-sm rounded-2xl border border-border bg-card p-6 shadow-2xl font-sans">
             <DialogHeader>
-              <DialogTitle className="text-base font-medium tracking-[-0.02em] text-[var(--lp-fg)]">
+              <DialogTitle className="text-base font-bold text-foreground">
                 {tSaved("deleteTitle")}
               </DialogTitle>
-              <DialogDescription className="text-xs text-[var(--lp-fg-muted)]">
+              <DialogDescription className="text-xs text-muted-foreground">
                 {tSaved("deleteHint", { name: deletingSavedSearch.name })}
               </DialogDescription>
             </DialogHeader>
@@ -1345,7 +1387,7 @@ export function FindWorkContent({
                 type="button"
                 variant="outline"
                 size="sm"
-                className="h-9 cursor-pointer rounded-none border-[var(--lp-ring)] text-xs shadow-none"
+                className="rounded-full text-xs"
                 disabled={isDeletingSavedSearch}
                 onClick={() => setDeletingSavedSearch(null)}
               >
@@ -1355,13 +1397,13 @@ export function FindWorkContent({
                 type="button"
                 variant="destructive"
                 size="sm"
-                className="h-9 cursor-pointer rounded-none bg-[#e7000b] text-xs font-medium text-white shadow-none hover:bg-[#c80009]"
+                className="rounded-full text-xs font-semibold"
                 disabled={isDeletingSavedSearch}
                 onClick={() => void handleConfirmDeleteSavedSearch()}
               >
                 {isDeletingSavedSearch ? (
                   <>
-                    <Loader2 className="mr-1.5 size-3.5 animate-spin" />
+                    <Loader2 className="size-3.5 mr-1.5 animate-spin" />
                     {tSaved("deleting")}
                   </>
                 ) : (

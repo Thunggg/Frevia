@@ -2,7 +2,7 @@
 
 \subsection{Major Features}
 
-The functional capabilities delivered in FREVIA are structured into \revtext{ten coherent functional feature groups comprising 21 major features (\texttt{FE-01} through \texttt{FE-21}, realized in code by 33 backend API route modules)}. Each feature adheres to the administrative management format, detailing its concrete business operations and explicitly distinguishing between \textbf{unauthenticated visitors} (Guest), \textbf{external authenticated users} (Client, Freelancer, and Expert), and \textbf{internal platform operators} (Administrator). Crucially, unauthenticated Guests do not possess login privileges; only registered account holders authenticate into the system.
+The functional capabilities delivered in FREVIA are structured into \revtext{ten coherent functional feature groups comprising 22 major features (\texttt{FE-01} through \texttt{FE-22}), realized in code by 33 backend API route modules}. Each feature adheres to the administrative management format, detailing its concrete business operations and explicitly distinguishing between \textbf{unauthenticated visitors} (Guest), \textbf{external authenticated users} (Client, Freelancer, and Expert), and \textbf{internal platform operators} (Administrator). Crucially, unauthenticated Guests do not possess login privileges; only registered account holders authenticate into the system.
 
 \Needspace{7\baselineskip}
 \paragraph*{Module 1: Authentication \& Authorization}
@@ -39,8 +39,8 @@ Handles professional competencies, where Freelancer can browse standardized skil
 Showcases delivered creative and technical projects, where Guest and Client can view portfolio showcases and case-study details; while Freelancer can create, view details, update, reorder, and delete portfolio items with demo links, technology tags, and project cover images.
 
 \Needspace{5\baselineskip}
-\item \textbf{FE-07: Manage Curriculum Vitae \& AI Skill Extraction} \\*
-Administers resume documents and automated competency extraction, where Freelancer can upload, view, preview in-browser, replace, and delete curriculum vitae documents (PDF format up to 10MB); and trigger an \revtext{internal AI parsing pipeline} to extract technical skills and experience levels for interactive review and inclusion into their profile.
+\item \colorbox{revBg}{\textbf{FE-07: Manage Curriculum Vitae \& AI Skill Extraction}} \\*
+Administers resume documents and automated competency extraction, where Freelancer can upload, view, preview in-browser, replace, and delete curriculum vitae documents (PDF format up to 10~MB); and trigger an \revtext{asynchronous internal AI parsing pipeline (with text-layer/OCR extraction and CV-structure validation) to produce a structured draft of summary, technical skills with proficiency levels, work experience, education, and projects backed by verbatim CV evidence for interactive review and selective profile application (excluding KYC identity fields) before triggering vector re-indexing.}
 
 \end{itemize}
 
@@ -77,8 +77,8 @@ Assists job opportunity tracking, where Freelancer can bookmark jobs, view bookm
 \begin{itemize}[leftmargin=1.0cm, label=--]
 
 \Needspace{5\baselineskip}
-\item \textbf{FE-12: Manage Proposals \& Hiring} \\*
-Handles project bidding and talent acquisition, where Freelancer can draft, submit, view, update, and withdraw proposals containing bid prices, duration estimates, cover letters, and attachments; while Client can view received proposals, evaluate AI match scores, interview candidates via direct messaging, accept winning proposals to initiate contracts, or reject proposals.
+\item \colorbox{revBg}{\textbf{FE-12: Manage Proposals \& Hiring}} \\*
+Handles project bidding and talent acquisition, where Freelancer can draft, submit, view, update, and withdraw proposals containing bid prices, duration estimates, cover letters, and attachments; while Client can view received proposals, \revtext{review candidate qualifications}, interview candidates via direct messaging, accept winning proposals to initiate contracts, or reject proposals.
 
 \end{itemize}
 
@@ -145,6 +145,10 @@ Safeguards platform content standards, where automated AI filters submissions fo
 \Needspace{5\baselineskip}
 \item \textbf{FE-21: Manage Banners \& Platform Settings} \\*
 Administers platform marketing banners and system configurations, where Guest, Client, and Freelancer view active promotional and announcement banners; while Administrator creates, updates, schedules, and deletes display banners, and manages global platform settings.
+
+\Needspace{5\baselineskip}
+\item \colorbox{revBg}{\textbf{FE-22: AI Matching \& AI Operations}} \\*
+\revtext{Delivers two-stage PostgreSQL \texttt{pgvector} semantic retrieval and hybrid reranking for Freelancer Best Matches (Top~5 open jobs) and Client Recommended Freelancers (Top~10 eKYC-verified available candidates) with 24-hour cache-first delivery and a 25\% minimum compatibility floor; supports manual refresh with 30-second cooldown, single active-task deduplication, and real-time SSE/polling progress tracking; generates on-demand two-layer match explanations with deterministic score breakdowns and source-verified verbatim evidence claims; enables permanent recommendation dismissal; and provides Administrator runtime per-feature AI kill switches with audit reasons alongside transactional outbox background embedding auto-indexing.}
 
 \end{itemize}
 
@@ -220,10 +224,10 @@ Section 3.6: Portfolio Management (\#3.6.1--3.6.5) &
 \textbf{Guest, Client:} View portfolio items\par
 \textbf{External:} Freelancer (CRUD portfolio projects) \\ \hline
 
-\textbf{FE-07: Manage CV \& AI Skill Extraction} & 
-Module 4: CV Handling (\#1.24--1.26), Module 31: AI CV (\#5.1--5.4) & 
-Section 3.41: Freelancer CV Management (\#3.41.1--3.41.4) & 
-\textbf{External:} Freelancer (Upload, view, replace, delete CV, run AI extraction) \\ \hline
+\rowcolor{revBg}\textbf{FE-07: Manage CV \& AI Skill Extraction} & 
+Module 4: CV Handling (\#5.7--5.9), Module 31: AI CV Analysis (\#5.10--5.13) & 
+Section 3.44: Freelancer CV Management (\#3.44.1--3.44.4), Section 3.46: AI CV Parsing (\#3.46.1) & 
+\textbf{External:} Freelancer (Upload, view, replace, delete CV, run async AI parsing \& selectively apply draft) \\ \hline
 
 \rowcolor{revBg}\textbf{FE-08: Manage Identity Verification (KYC)} & 
 Module 8: (\#1.45--1.48), Module 23: Review (\#3.36--3.38) & 
@@ -248,11 +252,11 @@ Module 6: Bookmarks (\#1.36--1.39), Module 18: Saved Search (\#3.15--3.18) &
 Supporting browse functions & 
 \textbf{External:} Freelancer (Bookmark jobs, manage saved searches) \\ \hline
 
-\textbf{FE-12: Manage Proposals \& Hiring} & 
+\rowcolor{revBg}\textbf{FE-12: Manage Proposals \& Hiring} & 
 Module 10: Proposal (\#2.1--2.9), Module 11: Hiring (\#2.10--2.12) & 
-Section 3.29: Proposal Management (\#3.29.1--3.29.9) & 
-\textbf{External:} Freelancer (Draft, submit, withdraw proposal)\par
-\textbf{External:} Client (Evaluate AI score, accept/reject proposal) \\ \hline
+Section 3.31: Proposal Management (\#3.31.1--3.31.9) & 
+\textbf{External:} Freelancer (Draft, submit, update, withdraw proposal)\par
+\textbf{External:} Client (Review proposals, accept to hire, reject) \\ \hline
 
 \textbf{FE-13: Manage Contracts} & 
 Contract Management (\#1.33--1.44) & 
@@ -306,6 +310,12 @@ Module 28: Advertisement Banners (\#4.14--4.18) &
 Section 3.30: Banner Management (\#3.30.1--3.30.5) & 
 \textbf{Guest, External:} View active display banners\par
 \textbf{Internal:} Administrator (Create, update, delete banners, system settings) \\ \hline
+
+\rowcolor{revBg}\textbf{FE-22: AI Matching \& AI Operations} & 
+Module 31: AI Service \& Matching (\#5.10--5.13), Module 33: Admin AI Ops (\#5.29--5.32) & 
+Section 3.38: AI Matching (\#3.38.1--3.38.7), Section 3.39: AI Matching Management (\#3.39.1--3.39.2) & 
+\textbf{External:} Freelancer, Client (Best Matches, Recommended Freelancers, SSE refresh, explanations, dismiss)\par
+\textbf{Internal:} Administrator (Toggle AI kill switches); System/AI (Auto-index embeddings) \\ \hline
 
 \end{longtable}
 \endgroup

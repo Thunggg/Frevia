@@ -49,7 +49,8 @@ export function getBrowserSocketUrl(): string {
 
   const internalApi = (envConfig?.NESTJS_API_URL ?? "")
     .trim()
-    .replace(/\/$/, "");
+    .replace(/\/$/, "")
+    .replace(/\/api$/, "");
   if (!internalApi) return "";
 
   try {

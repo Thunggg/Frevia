@@ -1,114 +1,814 @@
 % =================================================================
-% Sprint 4 - AI Recommendation & Matching (ptai, tthuan)
+% Sprint 4 - AI Matching & AI Matching Management (ptai)
 % Following the detailed form of the report template:
 % Function Trigger, Function Description, Screen Layout and Function Details.
 % =================================================================
 
 \Needspace{12\baselineskip}
-\subsection{Job and Talent Recommendation}
+\begin{yellowhl}
+\subsection{AI Matching}
 
 % -----------------------------------------------------------------
-% UC-44.01: Recommend Jobs / Freelancers
+% UC-44.01: View Best Matches
 % -----------------------------------------------------------------
 \Needspace{12\baselineskip}
-\subsubsection{Recommend Jobs and Freelancers}
+\subsubsection{View Best Matches}
 
 \fnhead{Function Trigger}
-Triggered automatically when an authenticated freelancer opens the Best Matches recommendation feed on the Find Work workspace or when an authenticated client queries candidate matches for a specific owned job posting.\newline
-\textbf{Navigation path:} Freelancer Workspace $\rightarrow$ Find Work $\rightarrow$ Best Matches (\texttt{/\allowbreak{}freelancer/\allowbreak{}find-\allowbreak{}work/\allowbreak{}best-\allowbreak{}matches}) and Client API endpoint (\texttt{GET /\allowbreak{}api/\allowbreak{}recommendations/\allowbreak{}freelancers?\allowbreak{}jobId=\allowbreak{}:id}).
+Triggered when an authenticated freelancer opens the Best Matches feed inside the Find Work workspace.\newline
+\textbf{Navigation path:} Freelancer Workspace $\rightarrow$ Find Work $\rightarrow$ Best Matches.
 
 \fnhead{Function Description}
 
 \sublabel{Actors / Roles}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
-    \item \textbf{Primary Actor:} AI Recommendation Engine / System, Freelancer (receiving recommended open jobs), and Client (receiving recommended freelancers).
-    \item \textbf{Supporting Systems:} Frevia Web application (Next.js), Frevia REST API (\texttt{RecommendationController}), AI Ranking Service (\texttt{AiRecommendationService}), Prisma ORM, and PostgreSQL database.
+    \item \textbf{Primary Actor:} Freelancer.
+    \item \textbf{Supporting Systems:} Frevia Web Application, Frevia Backend API, AI Matching Service (multilingual dense embedding model), and Relational Vector Database.
 \end{itemize}
 
 \sublabel{Purpose}
-\noindent Automatically ranks and delivers personalized job recommendations for freelancers (matching freelancer profile/CV against active \texttt{OPEN} jobs via \texttt{cv2jd}) and qualified freelancer recommendations for clients' jobs (\texttt{jd2cv}), complete with composite match score and component breakdown (semantic, skills, experience, budget, preferences, and optional keyword signal), plus on-demand natural-language match explanations.
+\noindent Displays up to five open job postings that best align with the freelancer's professional profile, declared skills, portfolio projects, credentials, and uploaded CV. The feature prioritizes fast, cache-first delivery backed by two-stage semantic retrieval and hybrid compatibility reranking.
 
 \sublabel{Interface}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
-    \item ``Best Matches'' tab on the Freelancer Find Work workspace (\texttt{/\allowbreak{}freelancer/\allowbreak{}find-\allowbreak{}work/\allowbreak{}best-\allowbreak{}matches}).
-    \item Match percentage badge (derived from composite \texttt{score}) and explanation trigger dialog (\texttt{Recommendation\allowbreak{}Explanation\allowbreak{}Dialog}) per recommended card.
-    \item Client recommendation API interface (\texttt{GET /api/recommendations/freelancers}) returning ranked freelancer candidates for an owned job.
+    \item ``Best Matches'' tab on the Freelancer Find Work workspace displaying the total match count, a relative last-updated timestamp, and a manual Refresh button.
+    \item Ranked job cards presenting a compatibility percentage badge, required skill tags, budget range, a ``Details'' button to inspect the AI match explanation, and a ``Not interested $\bullet$ Hide'' option to dismiss irrelevant suggestions.
 \end{itemize}
 
 \sublabel{Data Processing Overview}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
-    \item \textbf{Freelancer Job Recommendation (\texttt{GET /\allowbreak{}api/\allowbreak{}recommendations/\allowbreak{}jobs}):} Verifies \texttt{FREELANCER} role, loads freelancer profile and skill set (\texttt{repository.\allowbreak{}find\allowbreak{}Freelancer\allowbreak{}By\allowbreak{}User\allowbreak{}Id}), and fetches up to 35 active \texttt{OPEN} non-deleted jobs (excluding caller's own postings and banned/deleted clients).
-    \item \textbf{Client Candidate Recommendation (\texttt{GET /\allowbreak{}api/\allowbreak{}recommendations/\allowbreak{}freelancers}):} Verifies \texttt{CLIENT} role and job ownership (\texttt{job.\allowbreak{}clientId =\allowbreak{}=\allowbreak{}= userId}), then fetches up to 35 active freelancer candidates excluding caller.
-    \item Invokes \texttt{Ai\allowbreak{}Recommendation\allowbreak{}Service} with ranking version \texttt{hybrid-1.\allowbreak{}0.\allowbreak{}0} to score and select top \texttt{limit} items.
-    \item Persists recommendation score breakdowns (\texttt{semanticScore}, \texttt{skillScore}, \texttt{experience\allowbreak{}Score}, \texttt{budgetScore}, \texttt{preference\allowbreak{}Score}, \texttt{finalScore}, \texttt{embeddingModel}) to PostgreSQL for traceability and match explanation (\texttt{GET /\allowbreak{}api/\allowbreak{}recommendations/\allowbreak{}:\allowbreak{}id/\allowbreak{}explanation}).
-    \item If the AI ranking engine fails or is unavailable, gracefully falls back to returning up to \texttt{limit} unranked eligible records with \texttt{score = 0}.
+    \item \textbf{Cache-First Retrieval:} When the page loads, the system reads previously computed recommendations stored within a 24-hour validity window and dynamically filters out jobs that are no longer open, have expired, were deleted, were posted by the same user, have already received a proposal from the user, were dismissed by the user, or fall below the 25\% minimum compatibility threshold.
+    \item \textbf{Two-Stage Semantic Retrieval and Hybrid Reranking:} Executed only when no valid cached recommendations remain or when an explicit refresh is requested. In the first stage, the system applies hard eligibility filters and searches the vector index to shortlist up to 100 semantically relevant open jobs. In the second stage, the ranking engine computes a weighted hybrid compatibility score across four structured sections (skills at 40\%, experience and projects at 30\%, role and domain at 25\%, and credentials at 5\%), removes candidates below 25\%, and returns at most the top five jobs.
+    \item \textbf{Graceful Degradation:} If the AI service is temporarily unreachable or disabled by an administrator, the system continues serving the most recent valid cached matches alongside a non-blocking localized status notice.
 \end{itemize}
 
 \fnhead{Screen Layout (Mock-up Description)}
+\end{yellowhl}
 \screenfigure[0.95]{image/screenshot/sprint4/ptai/JobFreelancerRecommend.png}{Freelancer Best Matches AI recommendation interface}
+\begin{yellowhl}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
-    \item Find Work header banner with search bar and workspace navigation tabs showing active \textbf{Best Matches} count.
-    \item Refresh action button to re-evaluate personalized job matches.
-    \item Job cards displaying status badge, posting age, proposal count, match score badge, budget range, description excerpt, and required skills.
-    \item Right profile sidebar displaying profile visibility, completion progress bar, identity verification card, and availability status.
+    \item Workspace tab bar showing the active \textbf{Best Matches} count, relative last-updated indicator, and Refresh control.
+    \item Top five job cards displaying job status, posting age, proposal count, composite match score badge, budget range, summary excerpt, required skills, and dismissal action.
 \end{itemize}
 
 \fnhead{Function Details}
 
 \sublabel{Input Data}
+\end{yellowhl}
 \begin{specdatatable}{Data Name}{Description}
-\texttt{limit} & Optional integer between 1 and 50 (default 10) controlling maximum returned recommendations.\\ \hline
-\texttt{jobId} & Positive integer ID of target job (required only when client calls \texttt{GET /api/recommendations/freelancers}).\\ \hline
-\texttt{id} & Positive integer recommendation ID when requesting explanation via \texttt{GET /api/recommendations/:id/explanation}.\\ \hline
+\rowcolor{revBg}\texttt{limit} & Optional positive integer between 1 and 50 specifying the maximum number of jobs to return (default 5 on the Best Matches view).\\ \hline
+\rowcolor{revBg}\texttt{fresh} & Optional boolean flag specifying whether to bypass the 24-hour cache and trigger live scoring (default \texttt{false}).\\ \hline
 \end{specdatatable}
 
+\begin{yellowhl}
 \sublabel{Validation Rules}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
-    \item \texttt{limit} must be an integer between 1 and 50 (default 10).
-    \item \texttt{jobId} and recommendation \texttt{id} must be positive integers.
-    \item Endpoints require an authenticated session and matching directional role (\texttt{FREELANCER} for jobs, \texttt{CLIENT} for candidates).
+    \item The caller must hold an authenticated Freelancer session with an initialized freelancer profile.
+    \item The requested result limit must fall within the permitted range of 1 to 50.
 \end{itemize}
 
 \sublabel{Business Rules}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]\brrulelist
-    \item BR-REC-01: Role-Specific Recommendation Direction: Job recommendations (\texttt{cv2jd}) are strictly restricted to active \texttt{FREELANCER} callers with an existing freelancer profile, while candidate recommendations (\texttt{jd2cv}) are strictly restricted to the owning \texttt{CLIENT} of the target job.
-    \item BR-REC-02: Candidate Pool Pre-Filtering and Skill Prioritization: Up to 35 candidates are pre-filtered per request, prioritizing skill overlap; recommended jobs include only non-deleted, unexpired, unfilled \texttt{OPEN} jobs from active non-banned clients (excluding self-posted jobs), and recommended candidates include only active non-banned freelancer profiles with skills (excluding the caller).
-    \item BR-REC-03: Hybrid Multi-Signal Scoring: Match candidates are ranked using hybrid weighted scoring (\texttt{hybrid-1.0.0}), producing an overall composite score alongside individual semantic, skill, experience, budget, preference, and optional keyword signal components.
-    \item BR-REC-04: Graceful Fallback on AI Service Degradation: When the AI ranking engine fails or times out, recommendation views fall back to returning eligible unranked items with zeroed scores instead of failing page load, while explanation queries return an unready fallback state.
-    \item BR-REC-05: Recommendation Traceability and Index Synchronization: Ranked recommendation records are persisted asynchronously so explanation requests can verify requester ownership against historical match factors, while outbox and reindexing workflows keep vector embeddings synchronized.
+    \item BR-REC-01: Cache-First Display: When a freelancer opens Best Matches, the system prioritizes displaying precomputed recommendations cached within a 24-hour validity window (together with the last-updated timestamp) without triggering live AI recomputation on every page load.
+    \item BR-REC-02: Real-Time Eligibility Filtering: The system dynamically excludes jobs that are no longer open for hiring, have expired, have been deleted, were posted by the same user, have already received a proposal from the user, or were previously dismissed by the user.
+    \item BR-REC-03: Quality Threshold and Display Cap: The system ranks jobs using the hybrid compatibility model (combining semantic similarity and structured criteria), excludes any job scoring below 25\%, and displays at most the top five highest-scoring jobs.
+    \item BR-REC-04: Initialization Handling and Graceful Degradation: When the freelancer's profile lacks sufficient information, the filtered list is empty, or the AI service is temporarily unavailable or disabled, the system renders a safe fallback state instead of surfacing a system error.
 \end{itemize}
 
 \sublabel{Normal Flow}
 \begin{enumerate}[leftmargin=1.8em,topsep=3pt,itemsep=2pt,parsep=0pt]
-    \item Freelancer navigates to \texttt{/freelancer/find-work/best-matches} (or client requests candidate matches for an owned \texttt{jobId}).
-    \item Frontend dispatches \texttt{GET /api/recommendations/jobs?limit=10} (or \texttt{/api/recommendations/freelancers}).
-    \item Backend validates authentication token, role permission, and target profile or job existence.
-    \item Backend retrieves candidate pool (up to 35 entries) and invokes \texttt{Ai\allowbreak{}Recommendation\allowbreak{}Service.\allowbreak{}rank()}.
-    \item Ranked recommendations are stored in PostgreSQL and returned with score breakdowns and entity metadata.
-    \item UI renders recommended cards with match badges and optional explanation modal.
+    \item The freelancer navigates to the Best Matches tab in the Find Work workspace.
+    \item The web application requests the freelancer's top five recommended jobs from the backend.
+    \item The backend verifies the freelancer's role and profile, checks cached recommendations within the 24-hour window after applying real-time eligibility filters, and invokes two-stage retrieval and hybrid reranking only if no valid cached results exist.
+    \item Newly computed recommendations are persisted and returned along with the last-updated timestamp, cache indicator, and any optional status notice.
+    \item The interface displays up to five ranked job cards with compatibility badges.
 \end{enumerate}
 
 \sublabel{Abnormal Flow / Exception Handling}
+\end{yellowhl}
 \begin{flowtable}{Abnormal Case}{Handling \& System Response}
-Missing or invalid authentication token & Global \texttt{AuthGuard} rejects the request with HTTP 401 Unauthorized. Frontend redirects to \texttt{/login}.\\ \hline
-Cross-role access attempt & Freelancer calling \texttt{/freelancers} or Client calling \texttt{/jobs} throws \texttt{RecommendationRoleNotAllowedException} (HTTP 403 Forbidden).\\ \hline
-Freelancer profile missing & If the authenticated freelancer has no profile record, backend throws \texttt{FreelancerProfileNotFoundException} (HTTP 404 Not Found).\\ \hline
-Target job missing for client match & If \texttt{jobId} does not exist, backend throws \texttt{JobForRecommendationNotFoundException} (HTTP 404 Not Found).\\ \hline
-Non-owner client requests job candidates & Calling client does not own \texttt{jobId}; backend throws \texttt{RecommendationForbiddenException} (HTTP 403 Forbidden).\\ \hline
-Non-owner or missing explanation record & Calling \texttt{GET /api/recommendations/:id/explanation} throws HTTP 404 if absent or HTTP 403 if \texttt{requesterId !== userId}.\\ \hline
-Invalid \texttt{limit} or \texttt{jobId} query parameter & Zod DTO rejects non-positive integers or \texttt{limit > 50} with HTTP 400 Bad Request.\\ \hline
-AI ranking service unavailable or timeout & Listing endpoints catch the AI error and return fallback unranked items with \texttt{score = 0}; explanation endpoint returns \texttt{ready = false} with \texttt{fallbackReason}.\\ \hline
-No eligible open jobs or freelancers exist & Repository returns an empty candidate pool; service returns \texttt{\{ data: [] \}} and UI renders empty state.\\ \hline
-Reindex or outbox processing failure & Protected endpoints throw \texttt{FailedToReindexException} (HTTP 503) or \texttt{FailedToProcessOutboxException} (HTTP 500).\\ \hline
+\rowcolor{revBg}Unauthenticated user & Access is denied and the user is redirected to the login screen.\\ \hline
+\rowcolor{revBg}Caller does not hold the Freelancer role & The system rejects the request with an authorization error.\\ \hline
+\rowcolor{revBg}Freelancer profile is missing or incomplete & The system returns a safe empty or onboarding state prompting the user to complete their profile.\\ \hline
+\rowcolor{revBg}AI service is offline or disabled via Kill Switch & The system gracefully serves the latest valid cached matches accompanied by a localized maintenance or unavailability notice.\\ \hline
+\rowcolor{revBg}No open jobs meet the 25\% compatibility threshold & The system returns an empty list and displays guidance suggesting profile enrichment or manual job browsing.\\ \hline
 \end{flowtable}
 
+\begin{yellowhl}
 \sublabel{Output Data}
+\end{yellowhl}
 \begin{specdatatable}{Data Name}{Description}
-\texttt{data} & Array of recommendation objects containing \texttt{recommendationId}, composite \texttt{score}, \texttt{components} breakdown, and embedded \texttt{job} or freelancer profile summary.\\ \hline
+\rowcolor{revBg}\texttt{data} & Array of up to five ranked open job items, each containing \texttt{recommendationId}, \texttt{score}, \texttt{components} (\texttt{semantic}, \texttt{skills}, \texttt{experience}, \texttt{budget}, \texttt{preferences}, \texttt{keyword}), and \texttt{job} summary.\\ \hline
+\rowcolor{revBg}\texttt{updatedAt} & ISO timestamp of the latest recommendation computation (nullable).\\ \hline
+\rowcolor{revBg}\texttt{fromCache}, \texttt{notice} & Boolean indicating whether results were served from the 24-hour cache, paired with an optional localized degradation notice.\\ \hline
 \end{specdatatable}
 
+\begin{yellowhl}
 \sublabel{Post-Conditions}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
-    \item Ranked personalized job or freelancer recommendations are displayed with score transparency.
-    \item Recommendation audit rows are stored when AI ranking succeeds.
+    \item Relevant open jobs meeting the 25\% compatibility floor are presented to the freelancer alongside their last-updated timestamp.
 \end{itemize}
+
+% -----------------------------------------------------------------
+% UC-44.02: Refresh Best Matches
+% -----------------------------------------------------------------
+\Needspace{12\baselineskip}
+\subsubsection{Refresh Best Matches}
+
+\fnhead{Function Trigger}
+A freelancer clicks the ``Refresh'' button on the Best Matches tab after updating their profile, skills, portfolio, or CV.\newline
+\textbf{Navigation path:} Freelancer Workspace $\rightarrow$ Find Work $\rightarrow$ Best Matches $\rightarrow$ Click ``Refresh''.
+
+\fnhead{Function Description}
+
+\sublabel{Actors / Roles}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item \textbf{Primary Actor:} Freelancer.
+    \item \textbf{Supporting Systems:} Frevia Web Application, Frevia Backend API, Asynchronous AI Processing Queue, and Semantic Embedding Engine.
+\end{itemize}
+
+\sublabel{Purpose}
+\noindent Allows freelancers to manually initiate a fresh profile vector synchronization and job compatibility re-ranking with rate-limit protection, real-time stage progress tracking, and preservation of currently visible matches until updated results are ready.
+
+\sublabel{Interface}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item ``Refresh'' button displaying a live completion percentage and disabled state while a refresh task is active, or locked when the feature is disabled by an administrator.
+    \item Inline progress bar displaying stage-by-stage status directly above the existing job cards.
+\end{itemize}
+
+\sublabel{Data Processing Overview}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item The system verifies that the AI job recommendation feature is enabled and checks that at least 30 seconds have elapsed since the freelancer's previous refresh request.
+    \item The backend submits the freelancer's latest normalized profile and CV content to the asynchronous processing queue. If an active refresh task already exists for the same profile, it is reused (resumed seamlessly) rather than duplicated; if the normalized content fingerprint has not changed, vector regeneration is skipped.
+    \item A detached background completion watcher persists freshly ranked recommendations into the cache as soon as indexing reaches ready status even if the freelancer navigates away or closes the browser tab; when the view remains open, the interface atomically replaces the displayed job cards.
+\end{itemize}
+
+\fnhead{Function Details}
+
+\sublabel{Input Data}
+\end{yellowhl}
+\begin{specdatatable}{Data Name}{Description}
+\rowcolor{revBg}\texttt{userId}, \texttt{roleName} & Authenticated freelancer identity and active role resolved from the current JWT session.\\ \hline
+\end{specdatatable}
+
+\begin{yellowhl}
+\sublabel{Validation Rules}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item The caller must hold the Freelancer role and have an initialized freelancer profile.
+    \item At least 30 seconds must elapse between consecutive refresh requests for the same freelancer.
+    \item The AI job recommendation feature must be active in system feature controls.
+\end{itemize}
+
+\sublabel{Business Rules}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]\brrulelist
+    \item BR-REC-05: Rate Limiting and Active Deduplication: The system locks the refresh control while processing, enforces a minimum 30-second cooldown between consecutive refresh triggers per freelancer, and permits at most one active refresh request per freelancer at any given time.
+    \item BR-REC-06: Two-Step Synchronization and Data Preservation: The system executes fresh compatibility scoring only after profile index synchronization finishes (skipping vector regeneration when profile content is unchanged). If the AI service is temporarily disrupted, previously displayed matches remain intact and no false success confirmation is shown.
+    \item BR-REC-07: System-State Action Lock: The manual refresh control is automatically disabled whenever an administrator turns off the AI job recommendation feature.
+\end{itemize}
+
+\sublabel{Normal Flow}
+\begin{enumerate}[leftmargin=1.8em,topsep=3pt,itemsep=2pt,parsep=0pt]
+    \item The freelancer clicks the ``Refresh'' button on the Best Matches tab.
+    \item The interface locks the button and submits a refresh request to the backend.
+    \item The backend verifies cooldown eligibility and enqueues (or deduplicates) the profile synchronization task, returning a tracking identifier.
+    \item The interface monitors real-time progress through the unified progress tracker while keeping existing job cards visible.
+    \item Upon completion, the interface loads fresh matches, updates the job cards and last-updated timestamp, and presents a completion confirmation.
+\end{enumerate}
+
+\sublabel{Abnormal Flow / Exception Handling}
+\end{yellowhl}
+\begin{flowtable}{Abnormal Case}{Handling \& System Response}
+\rowcolor{revBg}Refresh requested within the 30-second cooldown & The system rejects the request as rate-limited and displays a localized cooldown notice without clearing existing cards.\\ \hline
+\rowcolor{revBg}AI job recommendation feature disabled by administrator & The refresh action is disabled and a localized maintenance message is shown.\\ \hline
+\rowcolor{revBg}AI service temporarily unreachable & The system displays a localized warning banner and preserves the existing recommended jobs list.\\ \hline
+\end{flowtable}
+
+\begin{yellowhl}
+\sublabel{Output Data}
+\end{yellowhl}
+\begin{specdatatable}{Data Name}{Description}
+\rowcolor{revBg}\texttt{jobId}, \texttt{status} & Unique async task identifier and initial processing status (\texttt{PENDING} or \texttt{PROCESSING}) used to stream live progress.\\ \hline
+\rowcolor{revBg}\texttt{documentId}, \texttt{version} & Target freelancer document key (\texttt{cv\_\{profileId\}}) and monotonic version number.\\ \hline
+\rowcolor{revBg}\texttt{cooldown\allowbreak{}Seconds}, \texttt{resumed} & Configured cooldown duration (30 seconds) and optional flag indicating whether an existing in-flight task was resumed.\\ \hline
+\end{specdatatable}
+
+\begin{yellowhl}
+\sublabel{Post-Conditions}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item The freelancer receives refreshed Best Matches reflecting the latest profile state, or retains previous matches safely if a service disruption occurs.
+\end{itemize}
+
+% -----------------------------------------------------------------
+% UC-44.03: View Recommended Freelancers
+% -----------------------------------------------------------------
+\Needspace{12\baselineskip}
+\subsubsection{View Recommended Freelancers}
+
+\fnhead{Function Trigger}
+Triggered when a client opens the detail page of one of their job postings.\newline
+\textbf{Navigation path:} Client Workspace $\rightarrow$ My Jobs $\rightarrow$ Job Detail $\rightarrow$ AI Recommended Candidates section.
+
+\fnhead{Function Description}
+
+\sublabel{Actors / Roles}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item \textbf{Primary Actor:} Client (owner of the job posting).
+    \item \textbf{Supporting Systems:} Frevia Web Application, Frevia Backend API, AI Matching Service, and Relational Vector Database.
+\end{itemize}
+
+\sublabel{Purpose}
+\noindent Surfaces up to ten qualified freelancer candidates for a client's job posting using cache-first delivery, two-stage vector retrieval, and hybrid reranking, while strictly enforcing identity verification, availability, non-application, non-invitation, dismissal, and minimum compatibility filters.
+
+\sublabel{Interface}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item ``AI Recommended Candidates'' section embedded within the client's job detail view, displaying the candidate count, relative last-updated timestamp, and Refresh button.
+    \item Candidate cards presenting avatar, display name, professional headline, compatibility badge, skill and relevance sub-scores, skill tags, and actions to view profile, send a direct message, inspect match details, or hide the candidate.
+\end{itemize}
+
+\sublabel{Data Processing Overview}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item The system verifies that the caller holds the Client role and owns the target job posting; the recommendation panel is omitted for completed or cancelled jobs.
+    \item Previously cached recommendations within the 24-hour validity window are evaluated first while re-checking live candidate eligibility: active account, verified identity (KYC), available status (not busy), minimum skill information, no existing proposal or invitation on the job, not dismissed by the client, and compatibility score of at least 25\%.
+    \item When no valid cached candidates exist or a fresh scan is requested, the system runs two-stage retrieval from the job representation against freelancer vectors, ranks candidates with the hybrid compatibility model, discards candidates below 25\%, stores the results, and returns at most ten candidates.
+\end{itemize}
+
+\fnhead{Function Details}
+
+\sublabel{Input Data}
+\end{yellowhl}
+\begin{specdatatable}{Data Name}{Description}
+\rowcolor{revBg}\texttt{jobId} & Required positive integer identifying the client's job posting.\\ \hline
+\rowcolor{revBg}\texttt{limit} & Optional positive integer between 1 and 50 (default 10 on the candidate panel).\\ \hline
+\rowcolor{revBg}\texttt{fresh} & Optional boolean flag specifying whether to bypass the 24-hour cache (default \texttt{false}).\\ \hline
+\end{specdatatable}
+
+\begin{yellowhl}
+\sublabel{Validation Rules}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item The caller must hold the Client role and be the owner of the specified job posting.
+    \item The job identifier must reference an existing job posting.
+\end{itemize}
+
+\sublabel{Business Rules}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]\brrulelist
+    \item BR-REC-08: Job-Owner Access Control: Only the client who published the job posting is authorized to view the recommended freelancers list for that job.
+    \item BR-REC-09: Cache-First Display with Live Eligibility Re-Check: The system prioritizes displaying candidate recommendations cached within a 24-hour validity window (together with the last-updated timestamp) while re-verifying real-time candidate eligibility.
+    \item BR-REC-10: Candidate Eligibility Filtering: The system recommends only active freelancers who have completed identity verification (KYC), are currently available for work (not busy), provide minimum skill information, have not submitted a proposal or received an invitation for that job, and have not been dismissed by the client.
+    \item BR-REC-11: Quality Threshold, Result Cap, and Safe Fallback: The system excludes candidates with compatibility below 25\%, limits output to at most the top ten highest-scoring candidates without padding the list with poorly matched profiles, and presents a safe fallback state when the AI service is temporarily paused or disabled.
+\end{itemize}
+
+\sublabel{Normal Flow}
+\begin{enumerate}[leftmargin=1.8em,topsep=3pt,itemsep=2pt,parsep=0pt]
+    \item The client opens the detail page of one of their active job postings.
+    \item The web application requests up to ten recommended candidates for that job.
+    \item The backend validates client ownership, checks valid 24-hour cached candidates with live eligibility re-verification, or invokes two-stage retrieval and hybrid reranking on cache miss.
+    \item The interface displays eligible candidate cards with quick actions to view profiles, message candidates, inspect explanations, or hide candidates.
+\end{enumerate}
+
+\sublabel{Abnormal Flow / Exception Handling}
+\end{yellowhl}
+\begin{flowtable}{Abnormal Case}{Handling \& System Response}
+\rowcolor{revBg}Caller is not a Client or does not own the job & The system denies access with an authorization error.\\ \hline
+\rowcolor{revBg}Target job does not exist & The system responds with a not-found error.\\ \hline
+\rowcolor{revBg}No candidates meet eligibility and 25\% threshold & The system returns an empty list and displays guidance suggesting clearer job descriptions or required skills.\\ \hline
+\rowcolor{revBg}AI service unavailable or disabled via Kill Switch & The system serves the most recent valid cached candidates with a localized maintenance notice.\\ \hline
+\end{flowtable}
+
+\begin{yellowhl}
+\sublabel{Output Data}
+\end{yellowhl}
+\begin{specdatatable}{Data Name}{Description}
+\rowcolor{revBg}\texttt{data} & Array of up to ten ranked freelancer items containing \texttt{recommendationId}, \texttt{score}, \texttt{components}, \texttt{profileId}, \texttt{userId}, \texttt{displayName}, \texttt{avatarUrl}, \texttt{title}, and \texttt{skills}.\\ \hline
+\rowcolor{revBg}\texttt{updatedAt} & ISO timestamp of the latest candidate scan (nullable).\\ \hline
+\rowcolor{revBg}\texttt{fromCache}, \texttt{notice} & Cache indicator and optional localized maintenance/degradation notice.\\ \hline
+\end{specdatatable}
+
+\begin{yellowhl}
+\sublabel{Post-Conditions}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item Qualified, identity-verified candidates are presented to the job owner for further review or outreach.
+\end{itemize}
+
+% -----------------------------------------------------------------
+% UC-44.04: Refresh Recommended Freelancers
+% -----------------------------------------------------------------
+\Needspace{12\baselineskip}
+\subsubsection{Refresh Recommended Freelancers}
+
+\fnhead{Function Trigger}
+A client clicks the ``Refresh'' button inside the AI Recommended Candidates section after updating job requirements, skills, or budget.\newline
+\textbf{Navigation path:} Client Job Detail $\rightarrow$ AI Recommended Candidates $\rightarrow$ Click ``Refresh''.
+
+\fnhead{Function Description}
+
+\sublabel{Actors / Roles}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item \textbf{Primary Actor:} Client (owner of the open job posting).
+    \item \textbf{Supporting Systems:} Frevia Web Application, Frevia Backend API, Asynchronous AI Processing Queue, and Semantic Embedding Engine.
+\end{itemize}
+
+\sublabel{Purpose}
+\noindent Re-synchronizes the client's updated job description and skill requirements in the vector index (skipping re-indexing when content has not changed) and re-ranks matching freelancer candidates with per-job rate-limit protection, real-time progress tracking, and non-destructive error handling.
+
+\sublabel{Interface}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item ``Refresh'' button with live progress percentage and locked state during scanning, paired with an inline progress bar displayed above the existing candidate cards.
+\end{itemize}
+
+\sublabel{Data Processing Overview}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item The backend validates Client role, job ownership, open job status, active feature availability, and an independent 30-second cooldown for the specific job.
+    \item The backend submits the updated job content to the asynchronous processing queue (reusing and seamlessly resuming any currently running task for that job, and skipping vector regeneration if content is unchanged).
+    \item A detached background watcher persists freshly ranked candidates into the cache once indexing completes even if the client leaves the page; while open, the interface updates the candidate grid only when the new scan succeeds.
+\end{itemize}
+
+\fnhead{Function Details}
+
+\sublabel{Input Data}
+\end{yellowhl}
+\begin{specdatatable}{Data Name}{Description}
+\rowcolor{revBg}\texttt{jobId} & Positive integer identifying the client's open job posting to re-scan.\\ \hline
+\end{specdatatable}
+
+\begin{yellowhl}
+\sublabel{Validation Rules}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item The caller must hold the Client role and own the specified job posting.
+    \item The job posting must currently be in open hiring status.
+    \item At least 30 seconds must have elapsed since the previous refresh on the same job.
+\end{itemize}
+
+\sublabel{Business Rules}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]\brrulelist
+    \item BR-REC-12: Job Status Precondition: Only the owner of a job currently open for hiring may trigger candidate re-scanning; requests for draft, closed, in-progress, completed, or cancelled jobs are rejected.
+    \item BR-REC-13: Per-Job Rate Limiting and Deduplication: The system locks the refresh control while scanning, enforces an independent 30-second cooldown between consecutive re-scans for each job, and maintains at most one active scan task per job at a time.
+    \item BR-REC-14: Two-Step Synchronization and Non-Destructive Error Handling: The system re-scans candidates only after job index synchronization finishes (regenerating embeddings only when job content has changed); the currently displayed candidate list remains intact throughout scanning and on any error or outage, and is replaced only when fresh results succeed.
+\end{itemize}
+
+\sublabel{Normal Flow}
+\begin{enumerate}[leftmargin=1.8em,topsep=3pt,itemsep=2pt,parsep=0pt]
+    \item The client clicks ``Refresh'' in the AI Recommended Candidates section.
+    \item The interface locks the button and sends a candidate refresh request for the selected job.
+    \item The backend validates ownership, open status, and cooldown, then enqueues or deduplicates the job synchronization task and returns a tracking identifier.
+    \item The interface tracks progress in real time while preserving the current candidate cards.
+    \item Once ready, the interface fetches the updated candidate list and replaces the grid upon success.
+\end{enumerate}
+
+\sublabel{Abnormal Flow / Exception Handling}
+\end{yellowhl}
+\begin{flowtable}{Abnormal Case}{Handling \& System Response}
+\rowcolor{revBg}Job is not in open status or not owned by caller & The system rejects the request with a validation or authorization error.\\ \hline
+\rowcolor{revBg}Repeated click within the 30-second per-job cooldown & The system rejects the request as rate-limited and displays a localized cooldown message.\\ \hline
+\rowcolor{revBg}AI service offline or feature disabled & The system displays a localized warning banner while retaining the current candidate cards.\\ \hline
+\end{flowtable}
+
+\begin{yellowhl}
+\sublabel{Output Data}
+\end{yellowhl}
+\begin{specdatatable}{Data Name}{Description}
+\rowcolor{revBg}\texttt{jobId}, \texttt{status} & Unique task tracking identifier and initial queue state (\texttt{PENDING} or \texttt{PROCESSING}) for monitoring the candidate re-scan.\\ \hline
+\rowcolor{revBg}\texttt{documentId}, \texttt{version} & Target job document key (\texttt{jd\_\{jobId\}}) and monotonic version number.\\ \hline
+\rowcolor{revBg}\texttt{cooldown\allowbreak{}Seconds}, \texttt{resumed} & Configured per-job cooldown duration (30 seconds) and optional flag indicating whether an active scan task was resumed.\\ \hline
+\end{specdatatable}
+
+\begin{yellowhl}
+\sublabel{Post-Conditions}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item Updated candidate recommendations are persisted and rendered for the open job posting, or existing results remain safely preserved on error.
+\end{itemize}
+
+% -----------------------------------------------------------------
+% UC-44.05: View AI Match Explanation
+% -----------------------------------------------------------------
+\Needspace{12\baselineskip}
+\subsubsection{View AI Match Explanation}
+
+\fnhead{Function Trigger}
+A freelancer or client clicks the match score badge or ``Details'' button on a recommended job or candidate card.\newline
+\textbf{Navigation path:} Best Matches or AI Recommended Candidates $\rightarrow$ Click ``Details''.
+
+\fnhead{Function Description}
+
+\sublabel{Actors / Roles}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item \textbf{Primary Actor:} Freelancer or Client (authorized requester of the recommendation).
+    \item \textbf{Supporting Systems:} Frevia Web Application, Frevia Backend API, Configurable Large Language Model Service (local Ollama or Google Gemini API), Decoupled Background Explanation Task Runner, and Versioned Explanation Cache.
+\end{itemize}
+
+\sublabel{Purpose}
+\noindent Delivers transparent, evidence-grounded justification explaining why a job and freelancer profile match—combining compatibility score breakdowns, deterministic matched and missing skill tags, role-specific actionable advice, and direct quotes verified against source documents.
+
+\sublabel{Interface}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item Explanation modal displaying the overall compatibility badge, four score tiles (Skills, Experience, Budget, Relevance), matched and missing skill tags, a role-tailored recommendation box, a natural-language summary (streamed progressively when newly generated), and criterion-by-criterion verdicts (matched, missing, or undetermined) accompanied by quoted source evidence.
+\end{itemize}
+
+\sublabel{Data Processing Overview}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item The backend verifies that the authenticated user owns the requested recommendation, enforces per-user rate limiting (10 requests per minute), and immediately derives deterministic matched and missing skills.
+    \item The system checks the versioned explanation cache keyed by the job identifier, freelancer profile identifier, content versions of both sides, and viewer role. Cached explanations are returned immediately while unchanged and invalidated automatically whenever either side is updated.
+    \item On a cache miss, the service masks sensitive personal identifiers (email addresses, phone numbers, citizen ID numbers, physical addresses, and account identifiers), isolates user content from system instructions to guard against prompt injection, dispatches a decoupled background explanation task (allowing seamless resume if the dialog is closed and reopened) to the configured LLM provider (local Ollama or Google Gemini API), verifies every claim against the original text (downgrading unsupported claims to undetermined without fabricated evidence), caches the verified output, and streams or returns it to the interface.
+\end{itemize}
+
+\fnhead{Function Details}
+
+\sublabel{Input Data}
+\end{yellowhl}
+\begin{specdatatable}{Data Name}{Description}
+\rowcolor{revBg}\texttt{id} & Positive integer uniquely identifying the job--profile recommendation record to explain.\\ \hline
+\end{specdatatable}
+
+\begin{yellowhl}
+\sublabel{Validation Rules}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item The authenticated user must be the authorized requester of the target recommendation.
+\end{itemize}
+
+\sublabel{Business Rules}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]\brrulelist
+    \item BR-REC-15: On-Demand Generation and Versioned Caching: AI explanations are generated only when explicitly requested for a job--profile pair the user is authorized to view. Results are cached according to the versions of both sides for immediate reuse when data is unchanged and automatically invalidated whenever either side is updated.
+    \item BR-REC-16: PII Protection and Prompt-Injection Defense: The system strictly masks personally identifiable information (email, phone number, citizen ID, address, and account identifiers) before transmitting data to the AI model, and separates user content from system instructions to prevent prompt-injection attacks.
+    \item BR-REC-17: Grounded Evidence Verification: Explanations must clearly distinguish satisfied criteria from missing criteria alongside direct quotes from the profile and job description; any claim lacking supporting evidence in the source data must be recorded as undetermined rather than inferred.
+    \item BR-REC-18: Role-Tailored Guidance and Graceful Fallback: The system offers proposal-writing tips for freelancers and interview or outreach tips for clients (with progressive real-time display during new generation). If the AI service fails or is disabled, score breakdowns and deterministic matched/missing skills remain visible with an appropriate notice.
+\end{itemize}
+
+\sublabel{Normal Flow}
+\begin{enumerate}[leftmargin=1.8em,topsep=3pt,itemsep=2pt,parsep=0pt]
+    \item The user clicks ``Details'' on a recommended job or candidate card.
+    \item The modal immediately displays the score breakdown and requests the explanation from the backend.
+    \item The backend verifies ownership and checks the versioned explanation cache; if not cached, the AI service masks sensitive personal data, generates the explanation via the language model, verifies evidence grounding, and stores the result in cache.
+    \item The modal displays matched and missing skills, role-specific actionable advice, summary text, and evidence-backed criteria.
+\end{enumerate}
+
+\sublabel{Abnormal Flow / Exception Handling}
+\end{yellowhl}
+\begin{flowtable}{Abnormal Case}{Handling \& System Response}
+\rowcolor{revBg}Recommendation not found or not owned by caller & The system rejects the request with a not-found or access-denied error.\\ \hline
+\rowcolor{revBg}Explanation Kill Switch disabled or language model offline & The system returns deterministic matched and missing skills together with score tiles and a localized fallback notice instead of failing the dialog.\\ \hline
+\end{flowtable}
+
+\begin{yellowhl}
+\sublabel{Output Data}
+\end{yellowhl}
+\begin{specdatatable}{Data Name}{Description}
+\rowcolor{revBg}\texttt{ready}, \texttt{cacheHit} & Flags indicating whether the AI explanation succeeded and whether it was served from the versioned cache.\\ \hline
+\rowcolor{revBg}\texttt{summary}, \texttt{actionableTip} & Natural-language match summary and role-specific actionable advice (nullable on fallback).\\ \hline
+\rowcolor{revBg}\texttt{matchedSkills}, \texttt{missingSkills} & Deterministic arrays of matched and missing skill names.\\ \hline
+\rowcolor{revBg}\texttt{claims} & Array of evidence-verified claims (\texttt{statement}, \texttt{verdict}, \texttt{evidence}, \texttt{source}, \texttt{confidence}).\\ \hline
+\rowcolor{revBg}\texttt{fallbackReason}, \texttt{model}, \texttt{durationMs} & Optional fallback code, active LLM model name, and generation duration in milliseconds.\\ \hline
+\end{specdatatable}
+
+\begin{yellowhl}
+\sublabel{Post-Conditions}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item An evidence-verified match explanation is presented to the user and cached for future views while both source records remain unchanged.
+\end{itemize}
+
+% -----------------------------------------------------------------
+% UC-44.06: Track Real-time Matching Progress
+% -----------------------------------------------------------------
+\Needspace{12\baselineskip}
+\subsubsection{Track Real-time Matching Progress}
+
+\fnhead{Function Trigger}
+Triggered automatically whenever a user initiates an asynchronous AI matching refresh or CV analysis task.\newline
+\textbf{Navigation path:} Inline progress indicator displayed within the Best Matches, AI Recommended Candidates, or Profile CV Analysis view.
+
+\fnhead{Function Description}
+
+\sublabel{Actors / Roles}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item \textbf{Primary Actor:} Freelancer or Client (initiator of the background task).
+    \item \textbf{Supporting Systems:} Frevia Web Application, Server-Sent Events Streaming Proxy, Frevia Backend API, and Asynchronous AI Processing Queue.
+\end{itemize}
+
+\sublabel{Purpose}
+\noindent Provides a unified, real-time progress channel reporting stage-by-stage completion percentages (received, extracting, parsing, embedding, finalizing, ready) for asynchronous AI jobs, while allowing the task owner to cancel pending tasks or retry failed ones safely.
+
+\sublabel{Interface}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item Compact inline progress bar showing the localized current stage label, completion percentage from 0\% to 100\%, a slim progress track, a ``Cancel'' button while waiting in queue, a ``Retry'' button upon failure, and a dismiss button.
+\end{itemize}
+
+\sublabel{Data Processing Overview}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item The interface opens a real-time Server-Sent Events connection (kept alive by periodic heartbeat frames) to receive incremental stage updates without page reload; if the streaming connection drops, the client transparently falls back to periodic status polling every 500 milliseconds.
+    \item Ownership is enforced on every status, cancellation, and retry operation so only the initiating user can interact with their task. Active tasks can be recovered seamlessly if the user reloads or navigates across pages, and background CV parsing completions or failures also emit cross-page in-app notifications.
+    \item Reaching the ready state triggers the parent screen to fetch updated recommendations (or hydrate the staged CV analysis draft); the progress bar switches to its 100\% completed confirmation only after the fresh result loads successfully.
+\end{itemize}
+
+\fnhead{Function Details}
+
+\sublabel{Input Data}
+\end{yellowhl}
+\begin{specdatatable}{Data Name}{Description}
+\rowcolor{revBg}\texttt{jobId} & Unique string identifier returned when an asynchronous matching refresh or CV parsing job is created.\\ \hline
+\end{specdatatable}
+
+\begin{yellowhl}
+\sublabel{Validation Rules}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item Only the authenticated user who created the task may view its progress, cancel it, or trigger a retry.
+    \item Cancellation is permitted only while the task is waiting in queue; retry is permitted only after a task has failed.
+\end{itemize}
+
+\sublabel{Business Rules}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]\brrulelist
+    \item BR-REC-19: Unified Progress Channel and Ownership Control: Stage-by-stage completion tracking is shared uniformly across both CV analysis and recommendation refresh tasks; only the user who initiated a task is permitted to monitor, cancel, or retry it.
+    \item BR-REC-20: Safe Cancel/Timeout and Honest Completion Signaling: Cancelling a task or experiencing a timeout must never erase or corrupt the user's existing data. The progress bar displays 100\% completion only after the refreshed recommendation data has been loaded successfully, preventing false success notifications when errors occur.
+\end{itemize}
+
+\sublabel{Normal Flow}
+\begin{enumerate}[leftmargin=1.8em,topsep=3pt,itemsep=2pt,parsep=0pt]
+    \item The parent view activates the progress indicator using the task identifier returned by the refresh or CV analysis action.
+    \item The client subscribes to the live event stream and continuously updates the stage label and percentage bar.
+    \item When the task finishes, the parent view retrieves the newly computed recommendations and signals completion.
+    \item The progress bar displays a localized completion confirmation at 100\% and automatically closes after a brief pause.
+\end{enumerate}
+
+\sublabel{Abnormal Flow / Exception Handling}
+\end{yellowhl}
+\begin{flowtable}{Abnormal Case}{Handling \& System Response}
+\rowcolor{revBg}Real-time stream disconnects & The interface automatically switches to short-interval status polling until completion or timeout.\\ \hline
+\rowcolor{revBg}Task fails or polling times out & The system displays a localized warning banner with an optional Retry button while preserving all previously displayed data.\\ \hline
+\rowcolor{revBg}User cancels a pending task & The system marks the task as cancelled, closes the progress bar, and leaves existing displayed data untouched.\\ \hline
+\rowcolor{revBg}Unauthorized user queries another user's task & The system rejects the request with an access-denied error.\\ \hline
+\end{flowtable}
+
+\begin{yellowhl}
+\sublabel{Output Data}
+\end{yellowhl}
+\begin{specdatatable}{Data Name}{Description}
+\rowcolor{revBg}\texttt{job\_id}, \texttt{status} & Task tracking identifier and current lifecycle state (\texttt{PENDING}, \texttt{PROCESSING}, \texttt{READY}, \texttt{FAILED}, or \texttt{CANCELLED}).\\ \hline
+\rowcolor{revBg}\texttt{step}, \texttt{progress} & Current pipeline stage label and completion percentage integer from 0 to 100.\\ \hline
+\rowcolor{revBg}\texttt{last\_error} & Optional concise error message when the task fails.\\ \hline
+\end{specdatatable}
+
+\begin{yellowhl}
+\sublabel{Post-Conditions}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item The initiating user receives continuous, accurate feedback throughout the task lifecycle until successful completion, cancellation, or handled error.
+\end{itemize}
+
+% -----------------------------------------------------------------
+% UC-44.07: Dismiss Match Recommendation
+% -----------------------------------------------------------------
+\Needspace{12\baselineskip}
+\subsubsection{Dismiss Match Recommendation}
+
+\fnhead{Function Trigger}
+A freelancer clicks ``Not interested $\bullet$ Hide'' on a recommended job card, or a client clicks ``Hide'' on a recommended candidate card.\newline
+\textbf{Navigation path:} Best Matches or AI Recommended Candidates $\rightarrow$ Click ``Hide''.
+
+\fnhead{Function Description}
+
+\sublabel{Actors / Roles}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item \textbf{Primary Actor:} Freelancer or Client.
+    \item \textbf{Supporting Systems:} Frevia Web Application, Frevia Backend API, and Relational Database.
+\end{itemize}
+
+\sublabel{Purpose}
+\noindent Permanently removes an irrelevant job or candidate suggestion from the acting user's AI recommendation feed and optionally records a quick feedback reason, without interfering with manual search or direct proposal submission.
+
+\sublabel{Interface}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item Subtle ``Not interested $\bullet$ Hide'' action on each Best Matches job card and ``Hide'' action on each Recommended Candidate card, opening a confirmation dialog asking the user to confirm hiding the recommendation before submitting, followed by a localized confirmation toast.
+\end{itemize}
+
+\sublabel{Data Processing Overview}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item The backend writes the user's dismissal record directly to the main database using an idempotent update-or-insert operation so dismissal remains reliable even when the AI microservice is temporarily offline and repeated clicks never produce duplicate entries.
+    \item Both cached recommendation lookups and live semantic retrieval automatically exclude all targets previously dismissed by the acting user, while manual job browsing and proposal workflows remain completely unaffected.
+\end{itemize}
+
+\fnhead{Function Details}
+
+\sublabel{Input Data}
+\end{yellowhl}
+\begin{specdatatable}{Data Name}{Description}
+\rowcolor{revBg}\texttt{targetType} & Enum string specifying whether the dismissed item is a job posting (\texttt{"jd"}) or a freelancer profile (\texttt{"cv"}).\\ \hline
+\rowcolor{revBg}\texttt{targetId} & Positive integer identifying the specific job or freelancer profile to hide.\\ \hline
+\rowcolor{revBg}\texttt{reason} & Optional brief feedback string explaining why the suggestion is not relevant.\\ \hline
+\end{specdatatable}
+
+\begin{yellowhl}
+\sublabel{Validation Rules}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item The target type must specify either a job or a freelancer profile, and the target identifier must be a positive integer.
+\end{itemize}
+
+\sublabel{Business Rules}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]\brrulelist
+    \item BR-REC-21: Persistent, Idempotent, Offline-Resilient Dismissal: Hiding a recommendation takes effect immediately across both cached and newly computed recommendation lists, persists safely even when the AI service is temporarily unavailable, avoids duplicate entries on repeated clicks, and supports an optional quick feedback reason.
+    \item BR-REC-22: Unidirectional Recommendation Scope: Dismissing an item only removes it from the acting user's AI recommendation feed; it does not alter manual search results and does not prevent a freelancer from manually submitting a proposal to that job.
+\end{itemize}
+
+\sublabel{Normal Flow}
+\begin{enumerate}[leftmargin=1.8em,topsep=3pt,itemsep=2pt,parsep=0pt]
+    \item The user clicks ``Not interested $\bullet$ Hide'' (or ``Hide'') on an irrelevant recommendation card.
+    \item The interface opens a confirmation dialog asking whether the user wants to hide the recommendation from their AI feed.
+    \item After the user confirms, the interface submits the dismissal request to the backend.
+    \item The backend records the dismissal idempotently in the database and returns confirmation.
+    \item The interface closes the dialog, removes the dismissed card immediately, and displays a localized confirmation toast.
+\end{enumerate}
+
+\sublabel{Abnormal Flow / Exception Handling}
+\end{yellowhl}
+\begin{flowtable}{Abnormal Case}{Handling \& System Response}
+\rowcolor{revBg}Invalid target type or identifier & The backend rejects the request with a validation error.\\ \hline
+\rowcolor{revBg}Database write failure & The interface retains the card and displays a localized error toast prompting the user to retry.\\ \hline
+\end{flowtable}
+
+\begin{yellowhl}
+\sublabel{Output Data}
+\end{yellowhl}
+\begin{specdatatable}{Data Name}{Description}
+\rowcolor{revBg}\texttt{dismissed} & Boolean confirmation (\texttt{true}) verifying that the target item has been hidden from future AI recommendations.\\ \hline
+\end{specdatatable}
+
+\begin{yellowhl}
+\sublabel{Post-Conditions}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item The dismissed job or candidate is permanently excluded from the user's AI recommendation feed while remaining accessible through manual search.
+\end{itemize}
+
+% =================================================================
+% AI Matching Management (Admin & Background Auto-Indexing)
+% =================================================================
+\Needspace{12\baselineskip}
+\subsection{AI Matching Management}
+
+% -----------------------------------------------------------------
+% UC-51.01: Toggle AI Feature Kill Switch
+% -----------------------------------------------------------------
+\Needspace{12\baselineskip}
+\subsubsection{Toggle AI Feature Kill Switch}
+
+\fnhead{Function Trigger}
+An administrator opens the Feature Controls view inside the AI Operations console to enable or disable individual AI capabilities.\newline
+\textbf{Navigation path:} Admin Portal $\rightarrow$ AI Operations $\rightarrow$ Feature Controls.
+
+\fnhead{Function Description}
+
+\sublabel{Actors / Roles}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item \textbf{Primary Actor:} Administrator.
+    \item \textbf{Supporting Systems:} Frevia Admin Portal, Frevia Backend API, and AI Feature Flag Registry (with short-lived in-memory caching).
+\end{itemize}
+
+\sublabel{Purpose}
+\noindent Provides administrators with instant per-feature emergency shutoff controls (Kill Switches) for four independent AI capabilities---CV Parsing, Job Recommendations, Freelancer Recommendations, and AI Match Explanations---along with full audit logging without restarting services.
+
+\sublabel{Interface}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item Feature control list showing an active/disabled status indicator, feature display name, last-updated timestamp, optional audit reason field, and Enable/Disable toggle button for each AI capability.
+\end{itemize}
+
+\sublabel{Data Processing Overview}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item \textbf{Feature Flag Toggle:} Upon verifying Administrator authorization, the system updates the target feature's enabled state together with the acting administrator's identity, timestamp, and optional maintenance reason, immediately invalidating in-memory flag caches so the change takes effect within seconds across all live requests.
+\end{itemize}
+
+\fnhead{Function Details}
+
+\sublabel{Input Data}
+\end{yellowhl}
+\begin{specdatatable}{Data Name}{Description}
+\rowcolor{revBg}\texttt{featureKey} & Identifier of the target AI capability (\texttt{parse\_cv}, \texttt{best\_matches}, \texttt{recommended\_freelancers}, or \texttt{match\_explanation}).\\ \hline
+\rowcolor{revBg}\texttt{isEnabled}, \texttt{reason} & Required boolean toggle value and optional maintenance or incident audit reason.\\ \hline
+\end{specdatatable}
+
+\begin{yellowhl}
+\sublabel{Validation Rules}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item Strictly restricted to authenticated Administrator accounts.
+    \item The target enabled state must be a valid boolean.
+\end{itemize}
+
+\sublabel{Business Rules}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]\brrulelist
+    \item BR-AIM-01: Administrative Authorization and Audit Logging: Only administrators are permitted to independently enable or disable individual AI features (CV Parsing, Best Matches, Recommended Freelancers, and Match Explanation); every change must record the acting administrator, timestamp, and optional reason.
+    \item BR-AIM-02: Immediate Fault Isolation and Graceful Degradation: Feature toggle changes take effect almost immediately without restarting the system. Disabling one feature blocks direct live AI calls exclusively for that feature without disrupting other features while preserving baseline user workflows (viewing cached data, reviewing matched skills, and manual profile editing).
+\end{itemize}
+
+\sublabel{Normal Flow}
+\begin{enumerate}[leftmargin=1.8em,topsep=3pt,itemsep=2pt,parsep=0pt]
+    \item The administrator opens the Feature Controls view in the Admin AI Operations portal.
+    \item The administrator optionally enters a maintenance reason and clicks Disable or Enable on a specific AI feature.
+    \item The backend validates admin privileges, updates the feature flag registry with audit metadata, and returns the updated state.
+    \item The interface updates the status indicator and displays a localized confirmation toast.
+\end{enumerate}
+
+\sublabel{Abnormal Flow / Exception Handling}
+\end{yellowhl}
+\begin{flowtable}{Abnormal Case}{Handling \& System Response}
+\rowcolor{revBg}Non-administrator caller & The system rejects the request with an access-denied error.\\ \hline
+\rowcolor{revBg}Invalid toggle value & The system rejects the request with a validation error.\\ \hline
+\rowcolor{revBg}AI service unreachable & The system preserves the previous flag state on screen and displays a localized offline warning.\\ \hline
+\end{flowtable}
+
+\begin{yellowhl}
+\sublabel{Output Data}
+\end{yellowhl}
+\begin{specdatatable}{Data Name}{Description}
+\rowcolor{revBg}\texttt{featureKey}, \texttt{isEnabled}, \texttt{reason} & Updated feature state and recorded audit reason, paired with \texttt{updatedBy} and \texttt{updatedAt} metadata.\\ \hline
+\end{specdatatable}
+
+\begin{yellowhl}
+\sublabel{Post-Conditions}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item The updated feature availability state takes effect across the platform immediately with an audit trail preserved.
+\end{itemize}
+
+% -----------------------------------------------------------------
+% UC-51.02: Auto-Index Entity Embedding
+% -----------------------------------------------------------------
+\Needspace{12\baselineskip}
+\subsubsection{Auto-Index Entity Embedding}
+
+\fnhead{Function Trigger}
+Non-screen background system trigger fired automatically whenever a job posting is created, updated, published, closed, reopened, or deleted, or whenever a freelancer's profile, skills, portfolio, or confirmed CV data changes.\newline
+\textbf{System path:} Domain Data Mutation $\rightarrow$ Transactional Outbox Queue $\rightarrow$ Background Indexing Worker $\rightarrow$ Vector Index Storage.
+
+\fnhead{Function Description}
+
+\sublabel{Actors / Roles}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item \textbf{Primary Actor:} System / Automated Background Indexing Worker (Non-Screen Function).
+    \item \textbf{Supporting Systems:} Transactional Outbox Scheduler, AI Indexing Service, Multilingual Dense Embedding Engine, and Relational Vector Database.
+\end{itemize}
+
+\sublabel{Purpose}
+\noindent Automatically keeps semantic search vectors synchronized with live marketplace jobs and freelancer profiles asynchronously so primary user interactions remain fast, while protecting personal privacy, avoiding redundant computation, preventing stale overwrites, and cleaning up inactive entries.
+
+\sublabel{Interface}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item Automated non-screen background pipeline; live progress for user-initiated re-indexing is surfaced via the unified real-time progress tracker.
+\end{itemize}
+
+\sublabel{Data Processing Overview}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item \textbf{Asynchronous Outbox Capture:} Whenever a job or freelancer profile changes, the domain service records an upsert or deletion event in the transactional outbox so business saves succeed immediately regardless of AI service latency.
+    \item \textbf{Eligibility Filtering and Privacy Masking:} Draft jobs, closed or deleted jobs, and suspended or deleted accounts are excluded from indexing (and any existing vectors for them are removed). Before generating vectors, sensitive personal identifiers are masked from the normalized document text.
+    \item \textbf{Deduplication and Version Protection:} The indexing service computes a canonical content fingerprint to skip re-embedding when text has not changed, and compares document versions monotonically so delayed older tasks can never overwrite newer vectors.
+    \item \textbf{Concurrency-Safe Execution and Storage:} Background workers claim queued tasks exclusively to prevent duplicate execution, compute 1024-dimensional combined and section-level embeddings (covering skills, experience and projects, role and domain, and credentials), store them in the vector index, retry transient errors with exponential backoff, and automatically recover stalled tasks.
+\end{itemize}
+
+\fnhead{Function Details}
+
+\sublabel{Input Data}
+\end{yellowhl}
+\begin{specdatatable}{Data Name}{Description}
+\rowcolor{revBg}\texttt{documentType}, \texttt{documentId} & Entity type (\texttt{JOB} or \texttt{CV}) and numeric identifier of the mutated record.\\ \hline
+\rowcolor{revBg}\texttt{eventType} & Outbox action enum (\texttt{UPSERT} or \texttt{DELETE}).\\ \hline
+\rowcolor{revBg}\texttt{version}, \texttt{attemptCount}, \texttt{status} & Monotonic document version, retry counter, and current outbox processing state.\\ \hline
+\end{specdatatable}
+
+\begin{yellowhl}
+\sublabel{Validation Rules}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item Generated vectors must match the configured 1024-dimensional embedding model format.
+    \item Only open, active job postings and active freelancer profiles are indexed; draft, closed, suspended, or deleted entities are excluded or removed from the vector index.
+\end{itemize}
+
+\sublabel{Business Rules}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]\brrulelist
+    \item BR-AIM-03: Asynchronous Background Indexing and PII Masking: Semantic embedding creation and updates execute asynchronously so primary user operations are never slowed down; only open jobs and active profiles are indexed (drafts are excluded), and personally identifiable information must be masked before vector processing.
+    \item BR-AIM-04: Redundancy Avoidance and Monotonic Version Guard: The system skips embedding regeneration whenever normalized document content is unchanged, and rejects updates from delayed tasks whose version is older than the currently stored vector to prevent reverse overwrites.
+    \item BR-AIM-05: Concurrency Safety, Automatic Retry, and Index Cleanup: The processing queue guarantees that no task is executed simultaneously by multiple workers, automatically retries transient failures with progressive backoff (up to 3--5 attempts), recovers stalled tasks automatically, and deletes or invalidates vectors whenever a job stops hiring or an account is suspended or deleted.
+\end{itemize}
+
+\sublabel{Normal Flow}
+\begin{enumerate}[leftmargin=1.8em,topsep=3pt,itemsep=2pt,parsep=0pt]
+    \item A client updates or publishes a job, or a freelancer updates their profile, skills, portfolio, or CV.
+    \item The system records a synchronization event in the transactional outbox without blocking the user's save action.
+    \item The background worker claims pending events exclusively and dispatches normalized, privacy-masked payloads (or deletion commands) to the AI indexing service.
+    \item For active entities whose content fingerprint has changed and whose version is current, the embedding engine computes main and section-level vectors and persists them to the vector index; for inactive entities, existing vectors are removed.
+    \item The synchronization event is marked as processed.
+\end{enumerate}
+
+\sublabel{Abnormal Flow / Exception Handling}
+\end{yellowhl}
+\begin{flowtable}{Abnormal Case}{Handling \& System Response}
+\rowcolor{revBg}AI indexing service temporarily unreachable & The outbox increments the retry counter and schedules exponential backoff retries (up to 5 attempts) without disrupting the user's primary save action.\\ \hline
+\rowcolor{revBg}Out-of-order stale version arrives late & The version guard rejects the downgrade and preserves the newer stored vector.\\ \hline
+\rowcolor{revBg}Persistent extraction or indexing failure & After exhausting maximum retry attempts, the task is marked as failed with a concise diagnostic message so the worker moves on cleanly.\\ \hline
+\rowcolor{revBg}Worker interrupted mid-processing & Stalled in-progress tasks are automatically detected and returned to pending status for safe recovery.\\ \hline
+\end{flowtable}
+
+\begin{yellowhl}
+\sublabel{Output Data}
+\end{yellowhl}
+\begin{specdatatable}{Data Name}{Description}
+\rowcolor{revBg}\texttt{embedding}, \texttt{section\_\allowbreak{}embeddings} & Persisted 1024-dimensional combined vector and 4-section semantic vectors (or confirmed deletion of inactive vectors).\\ \hline
+\rowcolor{revBg}\texttt{content\_hash}, \texttt{version} & Canonical SHA-256 content fingerprint and stored monotonic document version.\\ \hline
+\rowcolor{revBg}\texttt{processed}, \texttt{failed} & Batch counters returned when outbox processing runs manually or on schedule.\\ \hline
+\end{specdatatable}
+
+\begin{yellowhl}
+\sublabel{Post-Conditions}
+\begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
+    \item The platform's semantic vector index stays accurately synchronized with all active open jobs and freelancer profiles while protecting user privacy.
+\end{itemize}
+\end{yellowhl}

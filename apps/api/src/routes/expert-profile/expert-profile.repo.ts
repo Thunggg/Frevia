@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Optional } from '@nestjs/common';
 import {
   NotificationType,
   Prisma,
@@ -11,6 +11,7 @@ import {
   type PublicExpertQueryType,
 } from '@shared/types';
 import { PrismaService } from '../../shared/services/prisma.service';
+import { NotificationRealtimeService } from '../../shared/services/notification-realtime.service';
 
 const publicExpertSelect = {
   id: true,
@@ -34,7 +35,10 @@ const publicExpertSelect = {
 
 @Injectable()
 export class ExpertProfileRepository {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    @Optional() private readonly realtime?: NotificationRealtimeService,
+  ) {}
 
   findByUserId(userId: number) {
     return this.prisma.user.findFirst({
@@ -67,8 +71,18 @@ export class ExpertProfileRepository {
           reviewedAt: new Date(),
         },
       });
+      let notification: {
+        id: number;
+        userId: number;
+        type: NotificationType;
+        title: string | null;
+        message: string | null;
+        data: Prisma.JsonValue;
+        isRead: boolean;
+        createdAt: Date;
+      } | null = null;
       if (superseded.count > 0) {
-        await transaction.notification.create({
+        notification = await transaction.notification.create({
           data: {
             userId,
             type: NotificationType.SYSTEM_ANNOUNCEMENT,
@@ -113,6 +127,21 @@ export class ExpertProfileRepository {
           isActive: input.isActive,
         },
       });
+
+      return notification;
+    }).then((notification) => {
+      if (notification) {
+        this.realtime?.emit(notification.userId, {
+          id: notification.id,
+          userId: notification.userId,
+          type: notification.type,
+          title: notification.title,
+          message: notification.message,
+          data: notification.data,
+          isRead: notification.isRead,
+          createdAt: notification.createdAt,
+        });
+      }
     });
   }
 

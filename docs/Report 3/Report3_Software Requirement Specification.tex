@@ -101,6 +101,8 @@
 \sethlcolor{revBg}
 \DeclareRobustCommand{\revtext}[1]{{\color{black}\hl{#1}}}
 \AtBeginDocument{\pdfstringdefDisableCommands{\def\revtext#1{#1}}}
+\usepackage{mdframed}
+\newmdenv[backgroundcolor=revBg,hidealllines=true,innerleftmargin=6pt,innerrightmargin=6pt,innertopmargin=4pt,innerbottommargin=4pt,skipabove=4pt,skipbelow=4pt]{yellowhl}
 
 %====================================================
 % SECTION FORMAT

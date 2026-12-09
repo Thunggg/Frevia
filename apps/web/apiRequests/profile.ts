@@ -33,8 +33,23 @@ export const profileApiRequest = {
       method: "POST",
       body: formData,
     });
-    const payload = await response.json();
-    if (!response.ok) throw new ApiFail(payload as ApiError, response.status);
+    const payload = await response.json().catch(() => null);
+    if (!response.ok) {
+      const fallbackError: ApiError = payload && typeof payload === "object"
+        ? (payload as ApiError)
+        : {
+            success: false,
+            timestamp: new Date().toISOString(),
+            error: {
+              code: `HTTP_${response.status}`,
+              message:
+                response.status === 413
+                  ? "The CV must be 10 MB or smaller."
+                  : `Upload failed (HTTP ${response.status}).`,
+            },
+          };
+      throw new ApiFail(fallbackError, response.status);
+    }
     return payload as { success: true; data: CvUploadResponseType };
   },
 
@@ -44,8 +59,26 @@ export const profileApiRequest = {
   analyzeCv: (id: number) =>
     http.post<CvAnalyzeResponseType>(`/profiles/${id}/cv/analyze`, {}),
 
-  getCvAnalysis: (id: number) =>
-    http.get<CvAnalysisDraftType>(`/profiles/${id}/cv/analysis`),
+  analyzeCvAsync: (id: number) =>
+    http.post<{
+      jobId: string;
+      status: string;
+      deduplicated?: boolean;
+      resumed?: boolean;
+    }>(`/profiles/${id}/cv/analyze?mode=async`, {}),
+
+  getActiveCvAnalysisJob: (id: number) =>
+    http.get<{
+      jobId: string | null;
+      status?: string;
+      step?: string;
+      progress?: number;
+    }>(`/profiles/${id}/cv/analyze/active`),
+
+  getCvAnalysis: (id: number, jobId?: string | null) =>
+    http.get<CvAnalysisDraftType>(
+      `/profiles/${id}/cv/analysis${jobId ? `?jobId=${encodeURIComponent(jobId)}` : ""}`,
+    ),
 
   confirmCvAnalysis: (
     id: number,

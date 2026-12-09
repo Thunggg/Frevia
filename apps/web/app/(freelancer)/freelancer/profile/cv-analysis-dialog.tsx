@@ -84,6 +84,7 @@ type Props = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onConfirmed: (percent: number) => void;
+  onDiscarded?: () => void;
 };
 
 function messageFrom(error: unknown, fallback: string) {
@@ -99,6 +100,7 @@ export function CvAnalysisDialog({
   open,
   onOpenChange,
   onConfirmed,
+  onDiscarded,
 }: Props) {
   const t = useTranslations("cvAnalysis");
   const tCommon = useTranslations("common");
@@ -275,6 +277,7 @@ export function CvAnalysisDialog({
     try {
       await profileApiRequest.discardCvAnalysis(profileId, draft.id);
       toastSuccess({ message: t("discardedToast") });
+      onDiscarded?.();
       onOpenChange(false);
     } catch (error) {
       toastError({
@@ -317,19 +320,29 @@ export function CvAnalysisDialog({
                 <AlertTriangle className="mt-0.5 size-4 shrink-0" />
                 <div className="space-y-1">
                   {hasOcrNote && <p>{t("ocrNote")}</p>}
-                  {draft.meta.truncated && <p>{t("warningTruncated")}</p>}
-                  {draft.meta.warnings.map((w, i) => {
-                    const key = w.startsWith("EMPTY_SECTION:")
-                      ? "warningEmptySection"
-                      : w.includes("OCR")
-                        ? "warningOcrLowQuality"
-                        : w.includes("FIELD")
-                          ? "warningUnknownFieldDropped"
-                          : w.includes("DATE")
-                            ? "warningDateUnparsed"
-                            : "warningGeneric";
-                    return <p key={i}>{t(key)}</p>;
-                  })}
+                  {(draft.meta.truncated ||
+                    draft.meta.warnings.includes("TRUNCATED")) && (
+                    <p>{t("warningTruncated")}</p>
+                  )}
+                  {Array.from(
+                    new Set(
+                      draft.meta.warnings
+                        .filter((w) => w !== "TRUNCATED")
+                        .map((w) =>
+                          w.startsWith("EMPTY_SECTION:")
+                            ? "warningEmptySection"
+                            : w.includes("OCR")
+                              ? "warningOcrLowQuality"
+                              : w.includes("FIELD")
+                                ? "warningUnknownFieldDropped"
+                                : w.includes("DATE")
+                                  ? "warningDateUnparsed"
+                                  : "warningGeneric",
+                        ),
+                    ),
+                  ).map((key) => (
+                    <p key={key}>{t(key)}</p>
+                  ))}
                 </div>
               </div>
             )}

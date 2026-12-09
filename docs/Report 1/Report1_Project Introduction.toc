@@ -19,7 +19,7 @@
 \contentsline {section}{\numberline {5.}Software Product Vision}{21}{section.5}%
 \contentsline {section}{\numberline {6.}Project Scope \& Limitations}{22}{section.6}%
 \contentsline {subsection}{\numberline {6.1}Major Features}{23}{subsection.6.1}%
-\contentsline {subsection}{\numberline {6.2}Limitations \& Exclusions}{30}{subsection.6.2}%
-\contentsline {subsubsection}{\numberline {6.2.1}Limitations}{30}{subsubsection.6.2.1}%
-\contentsline {subsubsection}{\numberline {6.2.2}Exclusions}{35}{subsubsection.6.2.2}%
-\contentsline {section}{\numberline {7.}References}{36}{section.7}%
+\contentsline {subsection}{\numberline {6.2}Limitations \& Exclusions}{31}{subsection.6.2}%
+\contentsline {subsubsection}{\numberline {6.2.1}Limitations}{31}{subsubsection.6.2.1}%
+\contentsline {subsubsection}{\numberline {6.2.2}Exclusions}{36}{subsubsection.6.2.2}%
+\contentsline {section}{\numberline {7.}References}{37}{section.7}%

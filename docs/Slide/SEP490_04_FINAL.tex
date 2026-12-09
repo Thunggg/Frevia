@@ -382,7 +382,7 @@
 
 \ucframe{UC Diagram -- Admin (3/4): Governance \& eKYC}{User Mgmt (UC-30), Content Moderation (UC-36), ID Verification Review (UC-37) \& Forum Trash (UC-38)}{../Report 3/image/UC_diagram/Admin_3.pdf}
 
-\ucframe{UC Diagram -- Admin (4/4): Catalogs \& Review}{Banner Mgmt (UC-39), Skill Catalog (UC-40), Job Category Mgmt (UC-48) \& Profile Update Review (UC-49)}{../Report 3/image/UC_diagram/Admin_4.pdf}
+\ucframe{UC Diagram -- Admin (4/4): Catalogs, Review \& AI Ops}{Banner Mgmt (UC-39), Skill Catalog (UC-40), Job Category Mgmt (UC-48), Profile Update Review (UC-49) \& AI Matching Mgmt (UC-51)}{../Report 3/image/UC_diagram/Admin_4.pdf}
 
 \ucframe{UC Diagram -- Expert Arbitrator}{Verified Expert Profile (UC-49), Sessions (UC-18), Client Profile (UC-21) \& Dispute Rulings (UC-35)}{../Report 3/image/UC_diagram/Expert.pdf}
 
@@ -417,7 +417,7 @@
     \begin{column}{0.32\textwidth}
       \cardbox{4.2cm}{AI \& Infrastructure}{%
         \bul{\textbf{eKYC (8001):} RapidOCR, UltraFace, ArcFace (ONNX), MediaPipe}\\[2pt]
-        \bul{\textbf{CV Match (8000):} BGE-M3, ChromaDB, Ollama (\texttt{qwen3:4b})}\\[2pt]
+        \bul{\textbf{CV Match (8003):} BGE-M3, PostgreSQL \texttt{pgvector}, Ollama (\texttt{qwen3:4b})}\\[2pt]
         \bul{\textbf{Moderation (8002):} Optional HTTP service w/ safe fallback}\\[2pt]
         \bul{pnpm 9, Turborepo, Infisical, Docker}
       }
@@ -548,7 +548,7 @@
         \midrule
         \texttt{frevia-frontend} & \texttt{3003:3000} & Next.js 16 Web \\
         \texttt{frevia-backend} & \texttt{3002:3000} & NestJS 11 API \\
-        \texttt{frevia-cv-matching} & \texttt{8000:8000} & BGE-M3 + Chroma \\
+        \texttt{frevia-cv-matching} & \texttt{8003:8003} & BGE-M3 + pgvector \\
         \texttt{frevia-id-verification} & \texttt{8001:8001} & eKYC OCR + Face \\
         \texttt{frevia-ollama} & \texttt{11434:11434} & Local \texttt{qwen3:4b} \\
         \bottomrule

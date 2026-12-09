@@ -6,7 +6,7 @@
 
 \section{Overview}
 
-\textbf{\revtext{Frevia: Intelligent Freelance Marketplace Platform}} (Project Code: \texttt{SEP490\_04}) is a full-stack bilingual (English and Vietnamese) freelance marketplace and professional community platform developed by five FPT University students over 15 weeks (September to December 2026). Rather than relying solely on open unverified bidding, Frevia combines structured contract governance, milestone-scoped \textbf{Stripe Connect} escrow payments, transparent bilateral dispute arbitration, real-time messaging, and \textbf{\revtext{transparent multi-factor AI services}} for electronic identity verification (eKYC) and CV-to-job matching.
+\textbf{\revtext{Frevia: Intelligent Freelance Marketplace Platform}} (Project Code: \texttt{SEP490\_04}) is a full-stack bilingual (English and Vietnamese) freelance marketplace and professional community platform developed by five FPT University students over 15 weeks (September to December 2026). Rather than relying solely on open unverified bidding, Frevia combines structured contract governance, milestone-scoped \textbf{Stripe Connect} escrow payments, transparent bilateral dispute arbitration, real-time messaging, and \textbf{\revtext{transparent, evidence-grounded AI services}} for electronic identity verification (eKYC) and CV-to-job matching.
 
 \colorbox{revBg}{\revtext{Table~\ref{tab:intro_summary}}} summarizes the high-level project profile and core engineering boundaries.
 
@@ -25,7 +25,7 @@
 \textbf{Architecture} & Turborepo Monorepo: Next.js 16 (React 19) Web App, NestJS 11 API + Socket.IO, PostgreSQL 16 (Prisma 7 ORM), FastAPI Python AI Microservices \\ \hline
 \textbf{User Roles} & Guest, Client, Freelancer, Expert, and Platform Administrator \\ \hline
 \rowcolor{revBg}\textbf{Monetization Model} & 3\% client platform fee (of total contract value) collected on initial contract escrow hold; 5\% freelancer platform fee deducted upon milestone payout (95\% net via Stripe Connect) \\ \hline
-\rowcolor{revBg}\textbf{Scope Summary} & Product level: 10 Functional Feature Groups / 21 Major Features (\texttt{FE-01}--\texttt{FE-21}); Code level: 33 Backend API Route Modules + 3 AI services; Data level: 71 Prisma models; QA level: 44 System-Test Modules \\ \hline
+\rowcolor{revBg}\textbf{Scope Summary} & Product level: 10 Functional Feature Groups / 22 Major Features (\texttt{FE-01}--\texttt{FE-22}); Code level: 33 Backend API Route Modules + 3 AI services; Data level: 71 Prisma models; QA level: 45 System-Test Modules \\ \hline
 \end{tabular}
 \end{table}
 
@@ -57,15 +57,15 @@ Contemporary freelance marketplaces have solved initial job discovery, yet criti
 \end{tabular}
 \end{table}
 
-Frevia addresses these problems through four concrete mechanisms: (i) \textbf{multi-step eKYC verification} \revtext{combining CCCD OCR/QR validation, facial liveness (also evaluated on FantasyID~[14]), and administrator review}; (ii) \textbf{milestone-scoped escrow} using Stripe Checkout, hold deposits (\revtext{3\% client fee on total contract value}), and Connect Express transfers (\revtext{5\% freelancer payout fee}); (iii) \textbf{rule-bound 2-tier dispute arbitration} (48-hour counterparty proposal followed by Frevia Expert ruling) with locked evidence tracking and automated split settlement; and (iv) \textbf{\revtext{transparent score-breakdown AI assistance}} that parses uploaded CVs and pre-scores forum content while leaving every final hiring and moderation decision under explicit human control.
+Frevia addresses these problems through four concrete mechanisms: (i) \textbf{multi-step eKYC verification} \revtext{combining CCCD OCR/QR validation, facial liveness (also evaluated on FantasyID~[14]), and administrator review}; (ii) \textbf{milestone-scoped escrow} using Stripe Checkout, hold deposits (\revtext{3\% client fee on total contract value}), and Connect Express transfers (\revtext{5\% freelancer payout fee}); (iii) \textbf{rule-bound 2-tier dispute arbitration} (48-hour counterparty proposal followed by Frevia Expert ruling) with locked evidence tracking and automated split settlement; and (iv) \textbf{\revtext{transparent scoring and evidence-grounded AI assistance}} that parses uploaded CVs, explains CV--job matches with verbatim source-verified claims, and pre-scores forum content while leaving every final hiring and moderation decision under explicit human control.
 
 \section{Report 1 -- Feature List}
 
 \revtext{The functional scope delivered in Frevia is organized across three consistent levels of granularity throughout the report suite:}
 \begin{itemize}[leftmargin=1.0cm, itemsep=2pt]
-    \item \revtext{\textbf{Product Feature Taxonomy (10 Feature Groups / 21 Major Features):} High-level domain capabilities (\texttt{FE-01} to \texttt{FE-21}), summarized in Table~\ref{tab:intro_features}.}
+    \item \revtext{\textbf{Product Feature Taxonomy (10 Feature Groups / 22 Major Features):} High-level domain capabilities (\texttt{FE-01} to \texttt{FE-22}), summarized in Table~\ref{tab:intro_features}.}
     \item \revtext{\textbf{Backend Architecture Modules (33 API Route Modules):} Physical NestJS domain packages in \texttt{apps/api/src/routes/} (grouped into 9 subsystems alongside AI microservices in Part~IV).}
-    \item \revtext{\textbf{QA \& User-Guide Modules (44 System-Test Modules):} Fine-grained UI workflow suites tracked in Report~5 (\texttt{Report5\_Test Report.xlsx}) and documented per screen in Report~6 (Parts~V--VI).}
+    \item \revtext{\textbf{QA \& User-Guide Modules (45 System-Test Modules):} Fine-grained UI workflow suites tracked in Report~5 (\texttt{Report5\_Test Report.xlsx}) and documented per screen in Report~6 (Parts~V--VI).}
 \end{itemize}
 
 \begingroup
@@ -73,7 +73,7 @@ Frevia addresses these problems through four concrete mechanisms: (i) \textbf{mu
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.28}
 \begin{longtable}{|C{1.4cm}|L{3.9cm}|L{2.8cm}|L{6.5cm}|}
-\caption{Summary of Frevia Major Features (FE-01 to FE-21)}\label{tab:intro_features} \\
+\caption{Summary of Frevia Major Features (FE-01 to FE-22)}\label{tab:intro_features} \\
 \hline
 \rowcolor{fptHeader}
 \textbf{ID} & \textbf{Feature Name} & \textbf{Primary Actors} & \textbf{Core Capabilities} \\ \hline
@@ -90,12 +90,12 @@ FE-03 & Manage Accounts \& Sessions & Admin, All Auth Users & Active device sess
 FE-04 & Manage Profiles & Guest, Client, Freelancer, Expert, Admin & Public/role profiles, education, work history, profile revisions, expert directory. \\ \hline
 FE-05 & Manage Skills Catalogue & Freelancer, Admin & Freelancer skill proficiency (1--10), Admin skill catalogue CRUD \& restore. \\ \hline
 FE-06 & Manage Portfolios & Guest, Client, Freelancer & Portfolio project showcase CRUD, media cover, tech tags, demo URLs. \\ \hline
-FE-07 & Manage CV \& AI Extraction & Freelancer & PDF CV upload (max 10~MB), browser preview, AI skill/experience parsing. \\ \hline
+\rowcolor{revBg}FE-07 & Manage CV \& AI Extraction & Freelancer & PDF CV upload (max 10~MB), preview, async AI CV parsing with verbatim evidence \& selective profile apply. \\ \hline
 \rowcolor{revBg}FE-08 & Manage Identity Verification & Client, Freelancer, Admin & CCCD/Passport OCR, webcam liveness capture, Admin KYC audit approve/reject. \\ \hline
 FE-09 & Manage Job Postings & Guest, Client, Freelancer & Fixed-price job CRUD, publish/close/reopen, multi-filter search \& view. \\ \hline
 FE-10 & Manage Job Categories & Guest, Client, Freelancer, Admin & Hierarchical job classification browsing and Admin CRUD/soft-delete restore. \\ \hline
 FE-11 & Manage Bookmarks \& Alerts & Freelancer & Job bookmarks, saved search filter presets, personalized job alert rules. \\ \hline
-FE-12 & Manage Proposals \& Hiring & Client, Freelancer & Draft/submit/withdraw proposals, AI match scoring, hire to initiate contract. \\ \hline
+\rowcolor{revBg}FE-12 & Manage Proposals \& Hiring & Client, Freelancer & Draft/submit/update/withdraw proposals, client review, reject, hire to initiate contract. \\ \hline
 FE-13 & Manage Contracts & Client, Freelancer & Contract editing, bilateral signing, shared files, PDF export, cancel/complete. \\ \hline
 FE-14 & Manage Milestones & Client, Freelancer & Milestone scheduling, file upload, deliverable submission, request changes, approve. \\ \hline
 FE-15 & Manage Payments \& Escrow & Client, Freelancer & Stripe Express onboarding, saved cards, hold deposit, escrow fund/release, ledger. \\ \hline
@@ -105,5 +105,6 @@ FE-18 & Direct Messaging \& Alerts & Client, Freelancer, Expert & Real-time Sock
 FE-19 & Manage Community Forum & Guest, All Auth, Admin & Category/post/comment browsing, authoring, likes, reporting, Admin trash restore. \\ \hline
 FE-20 & Manage Content Moderation & Admin, AI Service & Automated AI toxicity risk scoring, moderation queue triage, approve/remove. \\ \hline
 FE-21 & Banners \& Platform Settings & Guest, Admin & Active announcement/promotional banners across 5 zones, Admin banner CRUD. \\ \hline
+\rowcolor{revBg}FE-22 & AI Matching \& AI Operations & Client, Freelancer, Admin & Two-stage \texttt{pgvector} Best Matches \& Recommended Freelancers, SSE refresh, 2-layer match explanations, dismiss, Admin AI kill switches \& auto-indexing. \\ \hline
 \end{longtable}
 \endgroup

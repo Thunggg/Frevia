@@ -1,7 +1,8 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Optional } from '@nestjs/common';
 import { NotificationType, Prisma } from '@prisma/client';
 import type { CreateReviewType, UpdateReviewType } from '@shared/types';
 import { PrismaService } from '../../shared/services/prisma.service';
+import { NotificationRealtimeService } from '../../shared/services/notification-realtime.service';
 
 const reviewSelect = {
   id: true,
@@ -47,7 +48,10 @@ const reviewSelect = {
 
 @Injectable()
 export class ReviewRepository {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    @Optional() private readonly realtime?: NotificationRealtimeService,
+  ) {}
 
   listForFreelancer(userId: number, page: number, limit: number) {
     // Reviews are bidirectional: only feedback received as the freelancer belongs here.
@@ -158,7 +162,7 @@ export class ReviewRepository {
           })
         : await transaction.review.create({ data, select: reviewSelect });
 
-      await transaction.notification.create({
+      const notification = await transaction.notification.create({
         data: {
           userId: revieweeId,
           type: NotificationType.REVIEW_RECEIVED,
@@ -174,6 +178,20 @@ export class ReviewRepository {
         },
       });
 
+      return { review, notification };
+    }).then(({ review, notification }) => {
+      if (notification) {
+        this.realtime?.emit(notification.userId, {
+          id: notification.id,
+          userId: notification.userId,
+          type: notification.type,
+          title: notification.title,
+          message: notification.message,
+          data: notification.data,
+          isRead: notification.isRead,
+          createdAt: notification.createdAt,
+        });
+      }
       return review;
     });
   }
@@ -244,7 +262,7 @@ export class ReviewRepository {
             include,
           });
 
-      await transaction.notification.create({
+      const notification = await transaction.notification.create({
         data: {
           userId: reviewerId,
           type: NotificationType.REVIEW_RESPONSE_RECEIVED,
@@ -261,6 +279,20 @@ export class ReviewRepository {
         },
       });
 
+      return { response, notification };
+    }).then(({ response, notification }) => {
+      if (notification) {
+        this.realtime?.emit(notification.userId, {
+          id: notification.id,
+          userId: notification.userId,
+          type: notification.type,
+          title: notification.title,
+          message: notification.message,
+          data: notification.data,
+          isRead: notification.isRead,
+          createdAt: notification.createdAt,
+        });
+      }
       return response;
     });
   }
