@@ -20,7 +20,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@repo/ui/components/shadcn/select";
-import { Skeleton } from "@repo/ui/components/shadcn/skeleton";
 import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
 import type {
   GetMeResType,
@@ -32,9 +31,11 @@ import type {
 } from "@shared/types";
 import { getBookmarkErrorMessage } from "@/lib/utils";
 import { useActionPermission } from "@/hooks/use-action-permission";
+import { JobCardListSkeleton } from "../../../_components/freelancer-browse-skeletons";
 import { JobCard } from "../../../_components/job-card";
 import { JobPagination } from "../../../_components/job-pagination";
 import { SearchFiltersSidebar } from "../../../_components/search-filters-sidebar";
+import "@/app/components/home-landing.css";
 import {
   SaveSearchModal,
   SavedSearchesDialog,
@@ -274,19 +275,20 @@ export function SearchJobsContent({
     : [];
 
   return (
-    <div className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 font-sans space-y-6">
-      {/* 1. Header with Breadcrumb & Search Input (Image 2 style) */}
-      <div className="space-y-3">
-        <div className="flex items-center gap-2 text-xs text-muted-foreground">
+    <div className="frevia-landing min-h-full bg-[var(--lp-bg)] text-[var(--lp-fg)]">
+      <div className="mx-auto w-full max-w-[1440px] space-y-6 px-4 py-6 sm:px-8 lg:px-10">
+      {/* 1. Header with Breadcrumb & Search Input */}
+      <div className="space-y-4">
+        <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
           <Link
             href="/freelancer/find-work/best-matches"
-            className="hover:text-foreground transition-colors inline-flex items-center gap-1"
+            className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--lp-fg)]"
           >
             <ArrowLeft className="size-3.5" />
             <span>{t("searchPage.breadcrumbHome")}</span>
           </Link>
           <span>/</span>
-          <span className="text-foreground font-medium">
+          <span className="font-semibold text-[var(--lp-fg)]">
             {t("searchPage.breadcrumbSearch")}
           </span>
         </div>
@@ -294,19 +296,19 @@ export function SearchJobsContent({
         {/* Big Search Form */}
         <form onSubmit={handleSearchSubmit} className="relative w-full">
           <div className="relative flex items-center">
-            <Search className="absolute left-4 size-5 text-muted-foreground pointer-events-none" />
+            <Search className="pointer-events-none absolute left-4 size-4 text-[var(--lp-fg-muted)]" />
             <input
               type="text"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder={t("searchPage.searchPlaceholder")}
-              className="h-12 w-full rounded-full border border-border bg-card pl-12 pr-32 text-sm sm:text-base font-medium text-foreground placeholder:text-muted-foreground shadow-xs outline-none focus:border-[#0069D3] focus:ring-2 focus:ring-[#0069D3]/20 transition-all"
+              className="h-12 w-full rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] pl-11 pr-32 text-sm font-medium text-[var(--lp-fg)] placeholder:text-[var(--lp-fg-muted)] outline-none transition-colors focus:border-[var(--lp-accent)] sm:text-base"
             />
             {searchInput && (
               <button
                 type="button"
                 onClick={handleClearSearch}
-                className="absolute right-24 p-1 rounded-full text-muted-foreground hover:text-foreground cursor-pointer"
+                className="absolute right-24 cursor-pointer p-1 text-[var(--lp-fg-muted)] transition-colors hover:text-[var(--lp-fg)]"
                 title={t("searchPage.clearSearch")}
               >
                 <X className="size-4" />
@@ -314,7 +316,7 @@ export function SearchJobsContent({
             )}
             <button
               type="submit"
-              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-[#0069D3] hover:bg-[#005bb8] text-white px-5 py-2 text-xs sm:text-sm font-semibold shadow-xs transition-colors cursor-pointer"
+              className="btn-primary-themed absolute right-1.5 top-1/2 -translate-y-1/2 cursor-pointer rounded-none px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.06em] transition-colors"
             >
               {t("searchPage.search")}
             </button>
@@ -323,7 +325,7 @@ export function SearchJobsContent({
       </div>
 
       {/* 2. Top Toolbar Bar (Save Search & Sort by) */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 pb-3 border-b border-border">
+      <div className="flex flex-col justify-between gap-3 border-b border-[var(--lp-ring)] pb-4 pt-1 sm:flex-row sm:items-center">
         {/* Left: Save search and saved searches (Upwork style) */}
         <div className="flex items-center gap-2.5 flex-wrap sm:flex-nowrap shrink-0">
           {canCreateSavedSearch && (
@@ -385,24 +387,24 @@ export function SearchJobsContent({
 
         {/* Right: Results count & Sort by */}
         <div className="flex items-center gap-3">
-          <span className="text-xs text-muted-foreground whitespace-nowrap">
+          <span className="whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.06em] tabular-nums text-[var(--lp-fg-muted)]">
             {t("searchPage.totalJobs", { count: initialPagination.total })}
           </span>
 
-          <div className="flex items-center gap-1.5">
-            <span className="text-xs text-muted-foreground hidden md:inline">
+          <div className="flex items-center gap-2">
+            <span className="hidden font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)] md:inline">
               {t("searchPage.sortBy")}
             </span>
             <Select value={initialSort} onValueChange={handleSortChange}>
-              <SelectTrigger className="h-9 w-44 rounded-xl border border-border bg-card text-xs font-medium">
+              <SelectTrigger className="h-9 w-44 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] font-mono text-xs uppercase tracking-[0.04em] text-[var(--lp-fg)]">
                 <SelectValue placeholder={t("searchPage.sortBy")} />
               </SelectTrigger>
-              <SelectContent className="rounded-xl border border-border bg-card p-1 shadow-xl">
+              <SelectContent className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-1 text-[var(--lp-fg)] shadow-none">
                 {SORT_OPTIONS.map((opt) => (
                   <SelectItem
                     key={opt.value}
                     value={opt.value}
-                    className="rounded-lg text-xs cursor-pointer"
+                    className="cursor-pointer rounded-none font-mono text-xs uppercase tracking-[0.04em]"
                   >
                     {opt.label}
                   </SelectItem>
@@ -442,16 +444,16 @@ export function SearchJobsContent({
             (initialHiringType && initialHiringType !== "all") ||
             selectedSkills.length > 0) && (
             <div className="flex flex-wrap items-center gap-1.5 pb-2">
-              <span className="text-xs text-muted-foreground mr-1">
+              <span className="mr-1 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
                 {t("filters")}:
               </span>
               {initialQ && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 text-blue-800 dark:bg-blue-950 dark:text-blue-200 border border-blue-200 dark:border-blue-800 px-2.5 py-0.5 text-xs font-medium">
+                <span className="inline-flex items-center gap-1.5 rounded-none border border-[var(--lp-accent)] bg-[var(--lp-accent-soft)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--lp-accent)]">
                   {t("chip.search", { value: initialQ })}
                   <button
                     type="button"
                     onClick={() => updateFilters({ q: null, keyword: null })}
-                    className="hover:opacity-70 cursor-pointer"
+                    className="cursor-pointer transition-opacity hover:opacity-70"
                   >
                     <X className="size-3" />
                   </button>
@@ -462,7 +464,7 @@ export function SearchJobsContent({
                 return (
                   <span
                     key={slug}
-                    className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-foreground"
+                    className="inline-flex items-center gap-1.5 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--lp-fg)]"
                   >
                     {t("chip.category", { value: cat?.name ?? slug })}
                     <button
@@ -475,7 +477,7 @@ export function SearchJobsContent({
                           category: next.length > 0 ? next.join(",") : null,
                         });
                       }}
-                      className="hover:opacity-70 cursor-pointer"
+                      className="cursor-pointer transition-opacity hover:opacity-70"
                     >
                       <X className="size-3" />
                     </button>
@@ -483,7 +485,7 @@ export function SearchJobsContent({
                 );
               })}
               {initialBudget && initialBudget !== "all" && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-foreground">
+                <span className="inline-flex items-center gap-1.5 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--lp-fg)]">
                   {initialBudget === "under-500"
                     ? t("modal.under500")
                     : initialBudget === "500-1000"
@@ -496,28 +498,28 @@ export function SearchJobsContent({
                   <button
                     type="button"
                     onClick={() => updateFilters({ budget: null })}
-                    className="hover:opacity-70 cursor-pointer"
+                    className="cursor-pointer transition-opacity hover:opacity-70"
                   >
                     <X className="size-3" />
                   </button>
                 </span>
               )}
               {(initialBudgetMin || initialBudgetMax) && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-foreground">
+                <span className="inline-flex items-center gap-1.5 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-2.5 py-1 font-mono text-[11px] font-medium tabular-nums text-[var(--lp-fg)]">
                   ${initialBudgetMin || 0} – ${initialBudgetMax || "∞"}
                   <button
                     type="button"
                     onClick={() =>
                       updateFilters({ budgetMin: null, budgetMax: null })
                     }
-                    className="hover:opacity-70 cursor-pointer"
+                    className="cursor-pointer transition-opacity hover:opacity-70"
                   >
                     <X className="size-3" />
                   </button>
                 </span>
               )}
               {initialTime && initialTime !== "all" && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-foreground">
+                <span className="inline-flex items-center gap-1.5 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--lp-fg)]">
                   {initialTime === "today"
                     ? t("modal.today")
                     : initialTime === "last-3-days"
@@ -530,21 +532,21 @@ export function SearchJobsContent({
                   <button
                     type="button"
                     onClick={() => updateFilters({ time: null })}
-                    className="hover:opacity-70 cursor-pointer"
+                    className="cursor-pointer transition-opacity hover:opacity-70"
                   >
                     <X className="size-3" />
                   </button>
                 </span>
               )}
               {initialHiringType && initialHiringType !== "all" && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-foreground">
+                <span className="inline-flex items-center gap-1.5 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--lp-fg)]">
                   {initialHiringType === "SINGLE"
                     ? t("modal.hiringTypeSingle")
                     : t("modal.hiringTypeMultiple")}
                   <button
                     type="button"
                     onClick={() => updateFilters({ hiringType: null })}
-                    className="hover:opacity-70 cursor-pointer"
+                    className="cursor-pointer transition-opacity hover:opacity-70"
                   >
                     <X className="size-3" />
                   </button>
@@ -553,7 +555,7 @@ export function SearchJobsContent({
               {selectedSkills.map((sk) => (
                 <span
                   key={sk}
-                  className="inline-flex items-center gap-1 rounded-full bg-blue-50 text-blue-800 dark:bg-blue-950 dark:text-blue-200 border border-blue-200 dark:border-blue-800 px-2.5 py-0.5 text-xs font-medium"
+                  className="inline-flex items-center gap-1.5 rounded-none border border-[var(--lp-accent)] bg-[var(--lp-accent-soft)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--lp-accent)]"
                 >
                   {t("chip.search", { value: sk })}
                   <button
@@ -564,7 +566,7 @@ export function SearchJobsContent({
                         skill: next.length > 0 ? next.join(",") : null,
                       });
                     }}
-                    className="hover:opacity-70 cursor-pointer"
+                    className="cursor-pointer transition-opacity hover:opacity-70"
                   >
                     <X className="size-3" />
                   </button>
@@ -575,37 +577,21 @@ export function SearchJobsContent({
 
           {/* Job List / Loading / Empty */}
           {isPending ? (
-            <div className="space-y-3">
-              {Array.from({ length: 4 }).map((_, index) => (
-                <div
-                  key={index}
-                  className="rounded-2xl border border-border bg-card p-5 space-y-3"
-                >
-                  <Skeleton className="h-4 w-32 rounded-full" />
-                  <Skeleton className="h-6 w-3/4 rounded-md" />
-                  <Skeleton className="h-4 w-1/3 rounded-md" />
-                  <Skeleton className="h-4 w-full rounded-md" />
-                  <div className="flex items-center gap-2 pt-2">
-                    <Skeleton className="h-6 w-16 rounded-full" />
-                    <Skeleton className="h-6 w-20 rounded-full" />
-                  </div>
-                </div>
-              ))}
-            </div>
+            <JobCardListSkeleton />
           ) : initialJobs.length === 0 ? (
-            <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card/40 px-6 py-16 text-center">
-              <SearchX className="size-12 text-muted-foreground mb-3" />
-              <h3 className="text-base font-semibold text-foreground">
+            <div className="flex flex-col items-center justify-center rounded-none border border-dashed border-[var(--lp-ring)] bg-[var(--lp-surface)] px-6 py-16 text-center">
+              <SearchX className="mb-3 size-11 text-[var(--lp-fg-muted)]" />
+              <h3 className="text-base font-semibold tracking-tight text-[var(--lp-fg)]">
                 {t("searchPage.noJobsTitle")}
               </h3>
-              <p className="mt-1 max-w-md text-xs text-muted-foreground leading-relaxed">
+              <p className="mt-1.5 max-w-md text-xs leading-relaxed text-[var(--lp-fg-sub)]">
                 {t("searchPage.noJobsDesc")}
               </p>
               <Button
                 variant="outline"
                 size="sm"
                 onClick={handleClearAllFilters}
-                className="mt-4 rounded-full text-xs font-semibold"
+                className="mt-5 h-9 rounded-none border-[var(--lp-ring)] bg-transparent px-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg)] hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
               >
                 {t("searchPage.clearAll")}
               </Button>
@@ -617,6 +603,7 @@ export function SearchJobsContent({
                   key={job.id}
                   job={job}
                   index={index}
+                  variant="editorial"
                   jobBaseUrl="/freelancer/jobs"
                   filterBasePath="/freelancer/search/jobs"
                   canBookmark={canBookmark}
@@ -641,6 +628,7 @@ export function SearchJobsContent({
             />
           )}
         </main>
+      </div>
       </div>
     </div>
   );

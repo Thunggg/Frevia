@@ -98,6 +98,7 @@ type JobCardProps = {
   recommendationId?: number | null;
   onViewExplanation?: (recommendationId: number, jobTitle: string) => void;
   showApplyButton?: boolean;
+  variant?: "default" | "editorial";
 };
 
 function stripHtml(value: string) {
@@ -120,7 +121,9 @@ export function JobCard({
   recommendationId,
   onViewExplanation,
   showApplyButton = false,
+  variant = "default",
 }: JobCardProps) {
+  const isEditorial = variant === "editorial";
   const t = useTranslations("findWork");
   const tRec = useTranslations("recommendation");
   const tBudgetType = useTranslations("jobBudgetType");
@@ -179,9 +182,58 @@ export function JobCard({
 
   // Trạng thái hiển thị chi tiết của job
   const renderJobStatusBadge = () => {
+    if (isEditorial) {
+      if (job.status === "CLOSED") {
+        return (
+          <span className="v-chip">
+            <span className="v-chip__dot" />
+            {t("statusClosed")}
+          </span>
+        );
+      }
+      if (job.status === "IN_PROGRESS") {
+        return (
+          <span className="v-chip v-chip--active">
+            <span className="v-chip__dot" />
+            {t("statusInProgress")}
+          </span>
+        );
+      }
+      if (job.status === "COMPLETED") {
+        return (
+          <span className="v-chip v-chip--pass">
+            <span className="v-chip__dot" />
+            {t("statusCompleted")}
+          </span>
+        );
+      }
+      if (job.status === "CANCELLED") {
+        return (
+          <span className="v-chip">
+            <span className="v-chip__dot bg-[var(--lp-error)]!" />
+            {t("statusCancelled")}
+          </span>
+        );
+      }
+      if (isExpired) {
+        return (
+          <span className="v-chip">
+            <span className="v-chip__dot" />
+            {t("statusExpired")}
+          </span>
+        );
+      }
+      return (
+        <span className="v-chip v-chip--pass">
+          <span className="v-chip__dot" />
+          {t("statusOpen")}
+        </span>
+      );
+    }
+
     if (job.status === "CLOSED") {
       return (
-        <span className="inline-flex items-center rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-700 px-2.5 py-0.5 text-xs font-semibold">
+        <span className="inline-flex items-center rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#686c72] dark:border-white/15 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
           {t("statusClosed")}
         </span>
       );
@@ -189,7 +241,7 @@ export function JobCard({
 
     if (job.status === "IN_PROGRESS") {
       return (
-        <span className="inline-flex items-center rounded-md border border-border bg-muted/40 px-2 py-0.5 text-xs font-medium text-foreground">
+        <span className="inline-flex items-center rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:border-white/15 dark:bg-[#1a1d21] dark:text-[#f0f2f5]">
           {t("statusInProgress")}
         </span>
       );
@@ -197,7 +249,7 @@ export function JobCard({
 
     if (job.status === "COMPLETED") {
       return (
-        <span className="inline-flex items-center rounded-md border border-border bg-muted/40 px-2 py-0.5 text-xs font-medium text-foreground">
+        <span className="inline-flex items-center rounded-none border border-[#0069d3]/30 bg-[#0069d3]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#0069d3] dark:border-[#388efa]/30 dark:bg-[#388efa]/15 dark:text-[#388efa]">
           {t("statusCompleted")}
         </span>
       );
@@ -205,7 +257,7 @@ export function JobCard({
 
     if (job.status === "CANCELLED") {
       return (
-        <span className="inline-flex items-center rounded-md border border-border bg-muted/40 px-2 py-0.5 text-xs font-medium text-destructive">
+        <span className="inline-flex items-center rounded-none border border-red-500/30 bg-red-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-red-600 dark:text-red-400">
           {t("statusCancelled")}
         </span>
       );
@@ -213,14 +265,14 @@ export function JobCard({
 
     if (isExpired) {
       return (
-        <span className="inline-flex items-center rounded-md border border-border bg-muted/40 px-2 py-0.5 text-xs font-medium text-muted-foreground">
+        <span className="inline-flex items-center rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#686c72] dark:border-white/15 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
           {t("statusExpired")}
         </span>
       );
     }
 
     return (
-      <span className="inline-flex items-center rounded-md border border-border bg-muted/40 px-2 py-0.5 text-xs font-medium text-foreground">
+      <span className="inline-flex items-center rounded-none border border-[#0069d3]/30 bg-[#0069d3]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#0069d3] dark:border-[#388efa]/30 dark:bg-[#388efa]/15 dark:text-[#388efa]">
         {t("statusOpen")}
       </span>
     );
@@ -228,7 +280,11 @@ export function JobCard({
 
   return (
     <div
-      className="group relative flex flex-col justify-between rounded-xl border border-border bg-card p-5 font-sans space-y-3"
+      className={
+        isEditorial
+          ? "group relative flex flex-col justify-between space-y-4 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-6 font-sans transition-colors duration-150 hover:bg-[var(--lp-bg)] hover:outline-1 hover:-outline-offset-1 hover:outline-[var(--lp-accent)]"
+          : "group relative flex flex-col justify-between space-y-4 rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 font-sans transition-colors duration-150 hover:border-[#0069d3] dark:border-white/10 dark:bg-[#121416] dark:hover:border-[#388efa]"
+      }
     >
       {/* Hàng 1: Thời gian đăng + Trạng thái + Đề xuất thực tế + Bookmark */}
       <div className="flex items-center justify-between gap-3 text-xs text-muted-foreground">
@@ -261,17 +317,25 @@ export function JobCard({
                   onViewExplanation(recommendationId, job.title);
                 }
               }}
-              className={`inline-flex items-center gap-1 rounded-md border border-border bg-muted/40 px-2 py-0.5 text-xs font-medium text-foreground ${
-                recommendationId && onViewExplanation
-                  ? "hover:bg-muted cursor-pointer"
-                  : ""
-              }`}
+              className={
+                isEditorial
+                  ? `inline-flex items-center gap-1.5 rounded-none border border-[var(--lp-accent)]/30 bg-[var(--lp-accent-glow)] px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.04em] text-[var(--lp-accent)] ${
+                      recommendationId && onViewExplanation
+                        ? "cursor-pointer hover:border-[var(--lp-accent)]"
+                        : ""
+                    }`
+                  : `inline-flex items-center gap-1 rounded-none border border-[#0069d3]/30 bg-[#0069d3]/10 px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.04em] text-[#0069d3] dark:border-[#388efa]/30 dark:bg-[#388efa]/15 dark:text-[#388efa] ${
+                      recommendationId && onViewExplanation
+                        ? "hover:border-[#0069d3] cursor-pointer"
+                        : ""
+                    }`
+              }
             >
               <span>
                 {tRec("matchScore", { score: Math.round(matchScore * 100) })}
               </span>
               {recommendationId && onViewExplanation ? (
-                <span className="text-[11px] text-muted-foreground underline">
+                <span className="text-[10.5px] underline opacity-80">
                   {tRec("details")}
                 </span>
               ) : null}
@@ -279,7 +343,13 @@ export function JobCard({
           )}
 
           {job.hiringType === "MULTIPLE" && (
-            <span className="inline-flex items-center rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
+            <span
+              className={
+                isEditorial
+                  ? "inline-flex items-center rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--lp-fg-muted)]"
+                  : "inline-flex items-center rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.04em] text-[#686c72] dark:border-white/15 dark:bg-[#1a1d21] dark:text-[#9a9fa5]"
+              }
+            >
               {t("positionsFilledLabel", {
                 filled: job.positionsFilled ?? 0,
                 required: job.positionsRequired ?? 1,
@@ -295,7 +365,11 @@ export function JobCard({
             disabled={isBookmarkPending}
             aria-label={isBookmarked ? tBookmark("remove") : tBookmark("save")}
             onClick={(event) => onToggleBookmark?.(job.slug, event)}
-            className="flex size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer"
+            className={
+              isEditorial
+                ? "flex size-9 shrink-0 items-center justify-center rounded-none border border-[var(--lp-ring)] p-2 text-[var(--lp-fg-muted)] transition-colors hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)] cursor-pointer"
+                : "flex size-9 shrink-0 items-center justify-center rounded-none border border-[#090a0c]/15 text-[#686c72] transition-colors hover:border-[#0069d3] hover:text-[#0069d3] dark:border-white/12 dark:text-[#9a9fa5] dark:hover:border-[#388efa] dark:hover:text-[#388efa] cursor-pointer"
+            }
             title={
               isBookmarked ? tBookmark("removeTitle") : tBookmark("saveTitle")
             }
@@ -316,7 +390,11 @@ export function JobCard({
         <Link
           href={`${jobBaseUrl}/${job.slug}`}
           prefetch={false}
-          className="text-base sm:text-lg font-bold text-foreground hover:text-[#0069D3] dark:hover:text-blue-400 transition-colors leading-snug line-clamp-2 hover:underline"
+          className={
+            isEditorial
+              ? "text-lg sm:text-xl font-medium tracking-[-0.02em] text-[var(--lp-fg)] hover:text-[var(--lp-accent)] transition-colors leading-snug line-clamp-2"
+              : "text-base sm:text-lg font-bold text-foreground hover:text-[#0069D3] dark:hover:text-blue-400 transition-colors leading-snug line-clamp-2 hover:underline"
+          }
         >
           {job.title}
         </Link>
@@ -325,7 +403,11 @@ export function JobCard({
           <Link
             href={`${jobBaseUrl}/${job.slug}`}
             prefetch={false}
-            className="rounded-full bg-[#0069D3] hover:bg-[#005bb8] text-white px-4 py-1.5 text-xs font-semibold shadow-xs transition-colors shrink-0 self-start sm:self-auto"
+            className={
+              isEditorial
+                ? "inline-flex shrink-0 items-center gap-1.5 self-start sm:self-auto rounded-none border border-[var(--lp-accent)] bg-[var(--lp-accent)] px-4 py-2 font-mono text-xs uppercase tracking-[0.06em] text-white transition-colors hover:bg-[var(--lp-hero-cta-hover)]"
+                : "inline-flex shrink-0 items-center gap-1.5 self-start sm:self-auto rounded-none border border-[#0069d3] bg-[#0069d3] px-4 py-1.5 font-mono text-xs uppercase tracking-[0.06em] text-white transition-colors hover:bg-[#005bb8] dark:border-[#388efa] dark:bg-[#388efa] dark:hover:bg-[#1a7ae0]"
+            }
           >
             {t("applyNow")}
           </Link>
@@ -410,14 +492,24 @@ export function JobCard({
             key={`${job.id}-${skill.id}`}
             href={`${filterBasePath}?keyword=${encodeURIComponent(skill.name)}`}
             prefetch={false}
-            className="rounded-full bg-[#F3F3F7] dark:bg-zinc-800 hover:bg-[#EAE9F0] dark:hover:bg-zinc-700 px-3 py-1 text-xs font-medium text-foreground transition-colors cursor-pointer"
+            className={
+              isEditorial
+                ? "rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--lp-fg-sub)] transition-colors hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)] cursor-pointer"
+                : "rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.04em] text-[#4b5563] transition-colors hover:border-[#0069d3] hover:text-[#0069d3] dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#c7ccd2] dark:hover:border-[#388efa] dark:hover:text-[#388efa] cursor-pointer"
+            }
           >
             {skill.name}
           </Link>
         ))}
 
         {normalizedSkills.length > 6 && (
-          <span className="rounded-full bg-[#F3F3F7] dark:bg-zinc-800 px-2 py-1 text-xs text-muted-foreground font-medium">
+          <span
+            className={
+              isEditorial
+                ? "rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-2.5 py-1.5 font-mono text-[11px] text-[var(--lp-fg-muted)]"
+                : "rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-2 py-1 font-mono text-[11px] text-[#686c72] dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#9a9fa5]"
+            }
+          >
             +{normalizedSkills.length - 6}
           </span>
         )}
@@ -427,7 +519,11 @@ export function JobCard({
             key={`${job.id}-cat-${cat.id}`}
             href={`${filterBasePath}?category=${encodeURIComponent(cat.slug)}`}
             prefetch={false}
-            className="inline-flex items-center gap-1 rounded-md bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground hover:text-foreground"
+            className={
+              isEditorial
+                ? "inline-flex items-center gap-1.5 rounded-none border border-[var(--lp-ring)] bg-transparent px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--lp-fg-muted)] transition-colors hover:border-[var(--lp-accent)] hover:text-[var(--lp-fg)]"
+                : "inline-flex items-center gap-1 rounded-none border border-[#090a0c]/15 bg-transparent px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.04em] text-[#686c72] hover:border-[#0069d3] hover:text-[#090a0c] dark:border-white/12 dark:text-[#9a9fa5] dark:hover:border-[#388efa] dark:hover:text-[#f0f2f5]"
+            }
           >
             <Tag className="size-3" />
             {cat.name}

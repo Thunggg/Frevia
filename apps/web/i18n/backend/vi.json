@@ -35,6 +35,7 @@
   "Error.CannotBookmarkUnavailableJob": "Công việc này đã đóng hoặc không còn khả dụng để lưu",
   "Error.CannotModifySystemRole": "Không thể thay đổi vai trò hệ thống",
   "Error.CannotProposeOwnJob": "Bạn không thể gửi đề xuất cho công việc của chính mình",
+  "Error.CannotRevokeCurrentSession": "Không thể thu hồi phiên đang đăng nhập hiện tại. Vui lòng sử dụng chức năng đăng xuất",
   "Error.ClientMustSignFirst": "Khách hàng cần ký hợp đồng trước khi freelancer ký xác nhận",
   "Error.CompanyDescriptionTooLong": "Mô tả công ty quá dài",
   "Error.CompanyNameRequired": "Vui lòng nhập tên công ty",

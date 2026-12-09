@@ -49,6 +49,7 @@ import {
 } from "@shared/types";
 import { ProposalDialog } from "./proposal-dialog";
 import { ClientProfileSheet } from "../../../_components/client-profile-sheet";
+import "@/app/components/home-landing.css";
 
 type JobDetailContentProps = {
   job: ViewJobDetailResType;
@@ -445,289 +446,403 @@ export function JobDetailContent({
       ? t("applyNow")
       : null;
 
+  const jobSpecs = [
+    {
+      key: "budgetType",
+      icon: Clock,
+      label: t("summary.budgetType"),
+      value: tBudgetType(job.budgetType),
+    },
+    {
+      key: "deadline",
+      icon: CalendarDays,
+      label: t("summary.deadline"),
+      value: formatDate(job.deadline),
+    },
+    {
+      key: "hiringCapacity",
+      icon: ShieldCheck,
+      label: t("hiringCapacity"),
+      value:
+        job.hiringType === "MULTIPLE"
+          ? t("positionsBadge", {
+              filled: job.positionsFilled,
+              required: job.positionsRequired,
+            })
+          : tHiringType("SINGLE"),
+    },
+    ...(job.expiryDate
+      ? [
+          {
+            key: "expires",
+            icon: CalendarDays,
+            label: t("summary.expires"),
+            value: formatDate(job.expiryDate),
+          },
+        ]
+      : []),
+    {
+      key: "status",
+      icon: Briefcase,
+      label: t("summary.status"),
+      value: tStatus(job.status),
+    },
+    {
+      key: "proposals",
+      icon: Users,
+      label: t("activityOnThisJob"),
+      value: String(realProposalsCount),
+    },
+  ];
+
+  const renderPrimaryActions = (compact = false) => {
+    if (isClientRole) {
+      return (
+        <Button
+          asChild
+          size={compact ? "sm" : "default"}
+          className={
+            compact
+              ? "btn-primary-themed cursor-pointer rounded-none px-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em]"
+              : "btn-primary-themed h-10 w-full cursor-pointer rounded-none px-5 font-mono text-[11px] font-medium uppercase tracking-[0.06em]"
+          }
+        >
+          <Link href={`/client/jobs/${job.id}/proposals`}>
+            <Users className="mr-2 size-4" />
+            {t("checkProposalsBtn")} ({realProposalsCount})
+          </Link>
+        </Button>
+      );
+    }
+
+    return (
+      <>
+        {proposalActionLabel ? (
+          <Button
+            size={compact ? "sm" : "default"}
+            className={
+              compact
+                ? "btn-primary-themed cursor-pointer rounded-none px-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em]"
+                : "btn-primary-themed h-11 w-full cursor-pointer rounded-none px-5 font-mono text-[11px] font-medium uppercase tracking-[0.06em]"
+            }
+            disabled={canBookmark && activeProposalQuery.isFetching}
+            onClick={openProposalAction}
+          >
+            {canBookmark && activeProposalQuery.isFetching
+              ? t("checkingProposal")
+              : proposalActionLabel}
+          </Button>
+        ) : null}
+
+        {canBookmark || role === "GUEST" ? (
+          <Button
+            size={compact ? "icon" : "default"}
+            variant="outline"
+            className={
+              compact
+                ? "size-10 cursor-pointer rounded-none border-[var(--lp-ring)] bg-transparent text-[var(--lp-fg)] hover:border-[var(--lp-accent)] hover:bg-[var(--lp-surface)] hover:text-[var(--lp-fg)]"
+                : "h-11 w-full cursor-pointer gap-2 rounded-none border-[var(--lp-ring)] bg-transparent px-5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg)] hover:border-[var(--lp-accent)] hover:bg-[var(--lp-surface)] hover:text-[var(--lp-fg)]"
+            }
+            onClick={toggleBookmark}
+            disabled={isBookmarkLoading}
+            aria-label={compact ? (isBookmarked ? tBookmark("remove") : tBookmark("save")) : undefined}
+          >
+            {isBookmarkLoading ? (
+              <Loader2 className={compact ? "size-4 animate-spin" : "mr-1.5 size-4 animate-spin"} />
+            ) : (
+              <Bookmark
+                className={`${compact ? "size-4" : "mr-1.5 size-4"} ${
+                  isBookmarked ? "fill-current text-[var(--lp-accent)]" : ""
+                }`}
+              />
+            )}
+            {compact ? null : isBookmarked ? tBookmark("remove") : tBookmark("save")}
+          </Button>
+        ) : null}
+      </>
+    );
+  };
+
   return (
-    <div className="flex min-h-screen flex-col bg-background font-sans">
-      {!embedded ? <Header role={role} /> : null}
+    <div className="frevia-landing flex min-h-screen flex-col bg-[var(--lp-bg)] font-sans text-[var(--lp-fg)]">
+      {!embedded ? <Header role={role} variant="landing" /> : null}
 
       <main className="flex-1 pb-24 lg:pb-16">
-        <div className="mx-auto max-w-6xl px-4 pt-6 sm:px-6">
+        <div
+          className={
+            !embedded
+              ? "mx-auto max-w-[1440px] px-4 pt-6 sm:px-8 lg:px-[var(--lp-gutter)]"
+              : "mx-auto max-w-[1440px] px-4 pt-6 sm:px-8 lg:px-10"
+          }
+        >
           {/* Top Breadcrumb & Back Link */}
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-muted-foreground">
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--lp-ring)] pb-4 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
             <nav className="flex min-w-0 items-center gap-2">
-              <Link href="/" className="hover:text-[#0069D3] transition-colors">
+              <Link href="/" className="transition-colors hover:text-[var(--lp-accent)]">
                 {tCommon("home")}
               </Link>
-              <span className="text-muted-foreground/40">/</span>
-              <Link href={basePath} className="hover:text-[#0069D3] transition-colors">
+              <span className="text-[var(--lp-fg-muted)]/50">/</span>
+              <Link href={basePath} className="transition-colors hover:text-[var(--lp-accent)]">
                 {isClientRole ? tCommon("jobs") || "Jobs" : t("findWork")}
               </Link>
-              <span className="text-muted-foreground/40">/</span>
-              <span className="truncate font-medium text-foreground">
+              <span className="text-[var(--lp-fg-muted)]/50">/</span>
+              <span className="truncate font-semibold text-[var(--lp-fg)]">
                 {job.title}
               </span>
             </nav>
 
             <Link
               href={basePath}
-              className="inline-flex items-center gap-1.5 font-medium text-[#0069D3] hover:text-[#005bb8] transition-colors"
+              className="inline-flex shrink-0 items-center gap-1.5 font-medium text-[var(--lp-accent)] transition-colors hover:underline"
             >
-              <ArrowLeft className="size-4" />
+              <ArrowLeft className="size-3.5" />
               {t("backToJobs")}
             </Link>
           </div>
 
-          {/* Main Single-Column Content matching Image 1 */}
-          <div className="space-y-8">
-            {/* 1. Header: Job Title, Meta & Primary Action Buttons */}
-            <div className="space-y-4">
-              <div className="flex flex-wrap items-center gap-2">
-                {deadlineUrgencyLabel && (
-                  <Badge
-                    variant="outline"
-                    className="border-zinc-300 bg-zinc-100 text-zinc-800 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
-                  >
-                    {deadlineUrgencyLabel}
-                  </Badge>
-                )}
-                {job.status !== "OPEN" && (
-                  <Badge variant="secondary" className="text-xs font-semibold">
-                    {tStatus(job.status)}
-                  </Badge>
-                )}
-              </div>
-
-              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-                <div className="space-y-2">
-                  <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground leading-tight">
-                    {job.title}
-                  </h1>
-                  <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-muted-foreground pt-1">
-                    <span>{t("postedAt", { time: formatPostedTime(job.createdAt) })}</span>
+          {/* 2-Column Editorial Layout: Main Content (left) + Sticky Action & Specs Sidebar (right) */}
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
+            {/* ── Left Column: Header, Notices, Description, Skills, Related Jobs ── */}
+            <div className="min-w-0 space-y-8">
+              {/* 1. Header: Status/Urgency Badges, Title & Quick Meta */}
+              <header className="space-y-3">
+                {(deadlineUrgencyLabel || job.status !== "OPEN" || (job.jobCategories?.length ?? 0) > 0) && (
+                  <div className="flex flex-wrap items-center gap-2">
+                    {job.status !== "OPEN" && (
+                      <Badge
+                        variant="secondary"
+                        className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg)]"
+                      >
+                        {tStatus(job.status)}
+                      </Badge>
+                    )}
+                    {deadlineUrgencyLabel && (
+                      <Badge
+                        variant="outline"
+                        className="rounded-none border-amber-500/40 bg-amber-500/10 font-mono text-[11px] uppercase tracking-[0.05em] text-amber-700 dark:text-amber-300"
+                      >
+                        {deadlineUrgencyLabel}
+                      </Badge>
+                    )}
+                    {job.jobCategories?.map((cat) => (
+                      <span
+                        key={cat.id}
+                        className="v-chip"
+                      >
+                        <Tag className="size-3" />
+                        {cat.name}
+                      </span>
+                    ))}
                   </div>
+                )}
+
+                <h1 className="display-head text-2xl leading-tight sm:text-4xl lg:text-5xl">
+                  {job.title}
+                </h1>
+
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 font-mono text-xs text-[var(--lp-fg-muted)]">
+                  <span>{t("postedAt", { time: formatPostedTime(job.createdAt) })}</span>
+                  <span className="text-[var(--lp-ring)]">•</span>
+                  <span>
+                    {t("proposalsActivity")} <strong className="font-semibold tabular-nums text-[var(--lp-fg)]">{realProposalsCount}</strong>
+                  </span>
                 </div>
 
-              </div>
-
-              {/* Proposal status card if applied */}
-              {activeProposal && proposalPresentation && (
-                <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900 space-y-1.5">
-                  <div className="flex items-center gap-2">
-                    <Badge
-                      variant="secondary"
-                      className={proposalPresentation.badgeClassName}
-                    >
-                      {tProposalStatus(activeProposal.status)}
-                    </Badge>
+                {/* Proposal status card if applied */}
+                {activeProposal && proposalPresentation && (
+                  <div className="mt-3 space-y-1.5 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] p-4">
+                    <div className="flex items-center gap-2">
+                      <Badge
+                        variant="secondary"
+                        className={`rounded-none font-mono text-[11px] uppercase tracking-[0.05em] ${proposalPresentation.badgeClassName}`}
+                      >
+                        {tProposalStatus(activeProposal.status)}
+                      </Badge>
+                    </div>
+                    <p className="text-xs leading-relaxed text-[var(--lp-fg-sub)]">
+                      {proposalPresentation.message}
+                    </p>
                   </div>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    {proposalPresentation.message}
-                  </p>
+                )}
+
+                {/* Closed job alert if any */}
+                {!canReceiveProposals && !activeProposal ? (
+                  <div className="mt-3 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] p-3.5 text-xs font-medium text-[var(--lp-fg-sub)]">
+                    {isPositionsFilled
+                      ? t("positionsFilledClosed", {
+                          filled: job.positionsFilled,
+                          required: job.positionsRequired,
+                        })
+                      : isExpired
+                        ? t("expiredClosed")
+                        : isDeadlinePassed
+                          ? t("deadlinePassedClosed")
+                          : t("notAccepting")}
+                  </div>
+                ) : null}
+              </header>
+
+              {/* 2. Description / Scope Section */}
+              <section className="border-t border-[var(--lp-ring)] pt-6">
+                <h2 className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[var(--lp-fg)]">
+                  {t("summaryHeading")}
+                </h2>
+                <JobDescription description={job.description} />
+              </section>
+
+              {/* 3. Skills and Expertise */}
+              <section className="border-t border-[var(--lp-ring)] pt-6">
+                <h2 className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[var(--lp-fg)]">
+                  {t("skillsAndExpertise")}
+                </h2>
+                <div className="flex flex-wrap gap-2">
+                  {job.skills.length > 0 ? (
+                    job.skills.map((skill) => (
+                      <span
+                        key={skill.skillId}
+                        className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-3 py-1.5 font-mono text-xs uppercase tracking-[0.04em] text-[var(--lp-fg-sub)]"
+                      >
+                        {skill.skill.name}
+                      </span>
+                    ))
+                  ) : (
+                    <p className="text-xs text-[var(--lp-fg-muted)]">
+                      {t("noSkills")}
+                    </p>
+                  )}
                 </div>
+              </section>
+
+              {/* 4. Similar Projects */}
+              {relatedJobs.length > 0 && (
+                <section className="border-t border-[var(--lp-ring)] pt-6">
+                  <div className="flex items-center justify-between pb-3">
+                    <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[var(--lp-fg)]">
+                      {t("similarProjects")}
+                    </h2>
+                    {relatedSkill && (
+                      <Link
+                        href={`${basePath}?keyword=${encodeURIComponent(relatedSkill)}`}
+                        className="inline-flex items-center gap-1 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-accent)] hover:underline"
+                      >
+                        {t("viewMore")}
+                        <ArrowRight className="size-3.5" />
+                      </Link>
+                    )}
+                  </div>
+                  <ul className="divide-y divide-[var(--lp-ring)] rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)]">
+                    {relatedJobs.map((item) => (
+                      <li key={item.id}>
+                        <Link
+                          href={
+                            role === "FREELANCER"
+                              ? `/freelancer/jobs/${item.slug}`
+                              : `/job/${item.slug}`
+                          }
+                          className="group flex flex-col gap-1 px-4 py-3.5 transition-colors hover:bg-[var(--lp-surface)] sm:flex-row sm:items-center sm:justify-between"
+                        >
+                          <span className="text-sm font-medium text-[var(--lp-fg)] transition-colors group-hover:text-[var(--lp-accent)]">
+                            {item.title}
+                          </span>
+                          <span className="shrink-0 font-mono text-xs font-semibold tabular-nums text-[var(--lp-fg-muted)]">
+                            {formatBudget(item)}
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
               )}
-
-              {/* Closed job alert if any */}
-              {!canReceiveProposals && !activeProposal ? (
-                <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-3 text-center text-xs font-medium text-muted-foreground dark:border-zinc-800 dark:bg-zinc-900">
-                  {isPositionsFilled
-                    ? t("positionsFilledClosed", {
-                      filled: job.positionsFilled,
-                      required: job.positionsRequired,
-                    })
-                    : isExpired
-                      ? t("expiredClosed")
-                      : isDeadlinePassed
-                        ? t("deadlinePassedClosed")
-                        : t("notAccepting")}
-                </div>
-              ) : null}
             </div>
 
-            {/* 2. Summary Section */}
-            <section className="pt-2">
-              <h2 className="text-sm sm:text-base font-semibold text-foreground mb-3">
-                {t("summaryHeading")}
-              </h2>
-              <JobDescription description={job.description} />
-            </section>
-
-            {/* 3. Key Attributes 2x3 Grid matching Image 1 (Monochrome, minimal borders) */}
-            <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-6 gap-x-8 py-6">
-              {/* 1. Work type / Hours */}
-              <div className="flex items-start gap-3">
-                <Clock className="size-5 text-muted-foreground mt-0.5 shrink-0" />
-                <div>
-                  <p className="text-sm font-bold text-foreground">
-                    {tBudgetType(job.budgetType)}
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    {t("projectType")}
-                  </p>
-                </div>
-              </div>
-
-              {/* 2. Duration / Deadline */}
-              <div className="flex items-start gap-3">
-                <CalendarDays className="size-5 text-muted-foreground mt-0.5 shrink-0" />
-                <div>
-                  <p className="text-sm font-bold text-foreground">
-                    {formatDate(job.deadline)}
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    {t("duration")}
-                  </p>
-                </div>
-              </div>
-
-              {/* 3. Hiring Capacity */}
-              <div className="flex items-start gap-3">
-                <ShieldCheck className="size-5 text-muted-foreground mt-0.5 shrink-0" />
-                <div>
-                  <p className="text-sm font-bold text-foreground">
-                    {job.hiringType === "MULTIPLE"
-                      ? t("positionsBadge", {
-                        filled: job.positionsFilled,
-                        required: job.positionsRequired,
-                      })
-                      : tHiringType("SINGLE")}
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    {t("hiringCapacity")}
-                  </p>
-                </div>
-              </div>
-
-              {/* 4. Budget Range */}
-              <div className="flex items-start gap-3">
-                <DollarSign className="size-5 text-muted-foreground mt-0.5 shrink-0" />
-                <div>
-                  <p className="text-sm font-bold text-foreground">
+            {/* ── Right Column: Sticky Budget, Primary Actions, Key Specs & Client Card ── */}
+            <aside className="space-y-5 lg:sticky lg:top-20">
+              {/* Primary Action & Job Specifications Card */}
+              <div className="space-y-5 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-6">
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
+                      <DollarSign className="size-3.5" />
+                      {t("summary.budget")}
+                    </span>
+                    <Badge
+                      variant="outline"
+                      className="rounded-none border-[var(--lp-ring)] font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg-sub)]"
+                    >
+                      {tBudgetType(job.budgetType)}
+                    </Badge>
+                  </div>
+                  <p className="text-2xl font-bold tracking-tight tabular-nums text-[var(--lp-fg)]">
                     {formatBudget(job)}
                   </p>
-                  <p className="text-xs text-muted-foreground">
-                    {tBudgetType(job.budgetType)}
-                  </p>
                 </div>
-              </div>
 
-              {/* 5. Expiry Date */}
-              {job.expiryDate && (
-                <div className="flex items-start gap-3">
-                  <CalendarDays className="size-5 text-muted-foreground mt-0.5 shrink-0" />
-                  <div>
-                    <p className="text-sm font-bold text-foreground">
-                      {formatDate(job.expiryDate)}
-                    </p>
-                    <p className="text-xs text-muted-foreground">
-                      {t("summary.expires")}
-                    </p>
-                  </div>
+                <div className="hidden flex-col gap-2.5 lg:flex">
+                  {renderPrimaryActions(false)}
                 </div>
-              )}
 
-              {/* 6. Project Status */}
-              <div className="flex items-start gap-3">
-                <Briefcase className="size-5 text-muted-foreground mt-0.5 shrink-0" />
-                <div>
-                  <p className="text-sm font-bold text-foreground">
-                    {tStatus(job.status)}
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    {t("summary.status")}
-                  </p>
-                </div>
-              </div>
-            </section>
-
-            {/* 4. Skills and Expertise */}
-            <section className="pt-2">
-              <h3 className="text-lg font-bold text-foreground mb-4">
-                {t("skillsAndExpertise")}
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {job.skills.length > 0 ? (
-                  job.skills.map((skill) => (
-                    <span
-                      key={skill.skillId}
-                      className="rounded-full bg-zinc-100 px-3.5 py-1.5 text-xs font-medium text-zinc-900 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700 transition-colors"
+                <dl className="divide-y divide-[var(--lp-ring)] border-t border-[var(--lp-ring)] pt-1">
+                  {jobSpecs.map(({ key, icon: Icon, label, value }) => (
+                    <div
+                      key={key}
+                      className="flex items-center justify-between gap-3 py-2.5 text-xs"
                     >
-                      {skill.skill.name}
-                    </span>
-                  ))
-                ) : (
-                  <p className="text-xs text-muted-foreground">
-                    {t("noSkills")}
-                  </p>
-                )}
-
-                {job.jobCategories?.map((cat) => (
-                  <span
-                    key={cat.id}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-zinc-300 bg-transparent px-3.5 py-1.5 text-xs font-medium text-foreground dark:border-zinc-700"
-                  >
-                    <Tag className="size-3 text-muted-foreground" />
-                    {cat.name}
-                  </span>
-                ))}
+                      <dt className="flex items-center gap-2 text-[var(--lp-fg-muted)]">
+                        <Icon className="size-3.5 shrink-0" />
+                        <span>{label}</span>
+                      </dt>
+                      <dd className="text-right font-mono font-semibold tabular-nums text-[var(--lp-fg)]">
+                        {value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
-            </section>
 
-            {/* 6. Activity on this job (Strictly database data only) */}
-            <section className="border-t border-border/60 pt-6">
-              <h3 className="text-lg font-bold text-foreground mb-4">
-                {t("activityOnThisJob")}
-              </h3>
-              <div className="flex flex-wrap items-center gap-y-3 gap-x-8 text-xs sm:text-sm text-muted-foreground">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-foreground">
-                    {t("proposalsActivity")}
-                  </span>
-                  <span className="font-bold text-foreground ml-1">
-                    {realProposalsCount}
+              {/* About the Client Card */}
+              <div className="space-y-4 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-6">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[var(--lp-fg)]">
+                    {t("aboutTheClient")}
+                  </h2>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.04em] text-[var(--lp-fg-muted)]">
+                    {t("memberSince", {
+                      date: clientData?.createdAt
+                        ? formatDate(clientData.createdAt)
+                        : "2024",
+                    })}
                   </span>
                 </div>
-              </div>
-            </section>
 
-            {/* 7. About the client (At the bottom, strictly database data) */}
-            <section className="border-t border-border/60 pt-6">
-              <h3 className="text-lg font-bold text-foreground mb-4">
-                {t("aboutTheClient")}
-              </h3>
-              <div className="space-y-4">
-                <p className="text-xs text-muted-foreground">
-                  {t("memberSince", {
-                    date: clientData?.createdAt
-                      ? formatDate(clientData.createdAt)
-                      : "2024",
-                  })}
-                </p>
-
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
-                  <div className="flex items-center gap-3">
-                    {clientAvatar ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={clientAvatar}
-                        alt={clientName ?? t("client")}
-                        onError={() => setClientAvatar(null)}
-                        className="size-11 rounded-full object-cover border border-border"
-                      />
-                    ) : (
-                      <div className="flex size-11 items-center justify-center rounded-full bg-zinc-100 text-sm font-semibold text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100">
-                        {clientLoading ? "…" : clientInitial}
-                      </div>
-                    )}
-                    <div>
-                      <p className="font-semibold text-foreground text-sm">
-                        {clientLoading ? t("loading") : clientName}
-                      </p>
+                <div className="flex items-center gap-3">
+                  {clientAvatar ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={clientAvatar}
+                      alt={clientName ?? t("client")}
+                      onError={() => setClientAvatar(null)}
+                      className="size-11 shrink-0 rounded-none border border-[var(--lp-ring)] object-cover"
+                    />
+                  ) : (
+                    <div className="flex size-11 shrink-0 items-center justify-center rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] font-mono text-sm font-semibold text-[var(--lp-fg)]">
+                      {clientLoading ? "…" : clientInitial}
                     </div>
+                  )}
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-[var(--lp-fg)]">
+                      {clientLoading ? t("loading") : clientName}
+                    </p>
+                    <p className="text-xs text-[var(--lp-fg-muted)]">
+                      {t("clientOnFrevia")}
+                    </p>
                   </div>
+                </div>
 
+                <div className="flex flex-col gap-2.5 pt-1">
                   <Button
                     variant="outline"
                     size="sm"
-                    className="rounded-xl text-xs font-semibold border-zinc-300 dark:border-zinc-700 cursor-pointer self-start sm:self-auto"
+                    className="h-10 w-full cursor-pointer rounded-none border-[var(--lp-ring)] bg-transparent px-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg)] hover:border-[var(--lp-accent)] hover:bg-[var(--lp-surface)] hover:text-[var(--lp-fg)]"
                     onClick={() => setIsClientProfileOpen(true)}
                   >
                     {t("viewClientProfile")}
@@ -737,7 +852,7 @@ export function JobDetailContent({
                     <Button
                       variant="outline"
                       size="sm"
-                      className="rounded-xl text-xs font-semibold border-zinc-300 dark:border-zinc-700 cursor-pointer self-start sm:self-auto"
+                      className="h-10 w-full cursor-pointer gap-2 rounded-none border-[var(--lp-ring)] bg-transparent px-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg)] hover:border-[var(--lp-accent)] hover:bg-[var(--lp-surface)] hover:text-[var(--lp-fg)]"
                       onClick={() => {
                         requireFreelancer(() => {
                           router.push(
@@ -746,170 +861,59 @@ export function JobDetailContent({
                         });
                       }}
                     >
-                      <MessageSquare className="mr-1.5 size-3.5" />
+                      <MessageSquare className="size-3.5 shrink-0" />
                       {t("connectWithClient")}
                     </Button>
                   )}
                 </div>
               </div>
-            </section>
 
-            {/* Bottom Action Row (for convenience when scrolled down) */}
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border/60 pt-6">
-              <div>
-                <p className="text-xs text-muted-foreground">{t("summary.budget")}</p>
-                <p className="text-xl font-bold text-foreground">{formatBudget(job)}</p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2.5">
-                {isClientRole ? (
-                  <Button
-                    asChild
-                    className="h-10 rounded-xl bg-black px-5 text-xs font-semibold text-white hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200 cursor-pointer shadow-xs"
-                  >
-                    <Link href={`/client/jobs/${job.id}/proposals`}>
-                      <Users className="mr-2 size-4" />
-                      {t("checkProposalsBtn")} ({realProposalsCount})
-                    </Link>
-                  </Button>
-                ) : (
-                  <>
-                    {proposalActionLabel && (
-                      <Button
-                        className="h-10 rounded-xl bg-black px-6 text-xs font-semibold text-white hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200 cursor-pointer shadow-xs"
-                        disabled={canBookmark && activeProposalQuery.isFetching}
-                        onClick={openProposalAction}
-                      >
-                        {canBookmark && activeProposalQuery.isFetching
-                          ? t("checkingProposal")
-                          : proposalActionLabel}
-                      </Button>
-                    )}
-
-                    {canBookmark || role === "GUEST" ? (
-                      <Button
-                        variant="outline"
-                        className="h-10 rounded-xl border-zinc-300 px-4 text-xs font-semibold hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800 cursor-pointer"
-                        onClick={toggleBookmark}
-                        disabled={isBookmarkLoading}
-                      >
-                        {isBookmarkLoading ? (
-                          <Loader2 className="mr-1.5 size-4 animate-spin" />
-                        ) : (
-                          <Bookmark
-                            className={`mr-1.5 size-4 ${isBookmarked ? "fill-foreground text-foreground" : ""
-                              }`}
-                          />
-                        )}
-                        {isBookmarked ? tBookmark("remove") : tBookmark("save")}
-                      </Button>
-                    ) : null}
-                  </>
-                )}
-              </div>
-            </div>
-
-            {/* Similar projects if any */}
-            {relatedJobs.length > 0 && (
-              <section className="border-t border-border/60 pt-6">
-                <div className="flex items-center justify-between pb-3">
-                  <h3 className="text-lg font-bold text-foreground">
-                    {t("similarProjects")}
-                  </h3>
-                  {relatedSkill && (
-                    <Link
-                      href={`${basePath}?keyword=${encodeURIComponent(relatedSkill)}`}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-foreground underline hover:text-muted-foreground"
-                    >
-                      {t("viewMore")}
-                      <ArrowRight className="size-3.5" />
-                    </Link>
-                  )}
+              {/* Escrow Protection Trust Notice */}
+              <div className="flex items-start gap-3 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] p-5">
+                <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[var(--lp-accent)]" />
+                <div className="space-y-1">
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--lp-fg)]">
+                    {t("escrowProtectionTitle")}
+                  </p>
+                  <p className="text-[11px] leading-relaxed text-[var(--lp-fg-sub)]">
+                    {t("escrowProtectionDesc")}
+                  </p>
                 </div>
-                <ul className="divide-y divide-border border-y border-border">
-                  {relatedJobs.map((item) => (
-                    <li key={item.id}>
-                      <Link
-                        href={
-                          role === "FREELANCER"
-                            ? `/freelancer/jobs/${item.slug}`
-                            : `/job/${item.slug}`
-                        }
-                        className="group flex flex-col sm:flex-row sm:items-center sm:justify-between py-3 transition-colors hover:bg-muted/30 px-2 rounded-lg"
-                      >
-                        <span className="text-sm font-medium text-foreground group-hover:underline transition-colors">
-                          {item.title}
-                        </span>
-                        <span className="text-xs font-semibold text-muted-foreground">
-                          {formatBudget(item)}
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
+              </div>
+            </aside>
           </div>
         </div>
       </main>
 
       {/* Floating Action Bar on Mobile */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 p-3 backdrop-blur lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--lp-ring)] bg-[var(--lp-bg)]/95 p-3 backdrop-blur lg:hidden">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-3">
           <div>
-            <p className="text-[11px] text-muted-foreground">{t("summary.budget")}</p>
-            <p className="text-sm font-bold text-foreground">{formatBudget(job)}</p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">{t("summary.budget")}</p>
+            <p className="font-mono text-sm font-bold tabular-nums text-[var(--lp-fg)]">{formatBudget(job)}</p>
           </div>
           <div className="flex items-center gap-2">
-            {isClientRole ? (
-              <Button asChild size="sm" className="bg-black text-white hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200">
-                <Link href={`/client/jobs/${job.id}/proposals`}>
-                  {t("checkProposalsBtn")} ({realProposalsCount})
-                </Link>
-              </Button>
-            ) : (
-              <>
-                {canBookmark || role === "GUEST" ? (
-                  <Button
-                    size="icon"
-                    variant="outline"
-                    className="size-9 border-zinc-300 dark:border-zinc-700"
-                    onClick={toggleBookmark}
-                  >
-                    <Bookmark
-                      className={`size-4 ${isBookmarked ? "fill-foreground text-foreground" : ""
-                        }`}
-                    />
-                  </Button>
-                ) : null}
-                {proposalActionLabel && (
-                  <Button
-                    size="sm"
-                    className="bg-black text-white hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200 font-semibold"
-                    onClick={openProposalAction}
-                  >
-                    {proposalActionLabel}
-                  </Button>
-                )}
-              </>
-            )}
+            {renderPrimaryActions(true)}
           </div>
         </div>
       </div>
 
       {/* Dialogs */}
       <AlertDialog open={isRemoveDialogOpen} onOpenChange={setIsRemoveDialogOpen}>
-        <AlertDialogContent>
+        <AlertDialogContent className="rounded-none border-[#090a0c]/15 bg-[#ffffff] dark:border-white/12 dark:bg-[#121416]">
           <AlertDialogHeader>
-            <AlertDialogTitle>{t("removeDialog.title")}</AlertDialogTitle>
-            <AlertDialogDescription>
+            <AlertDialogTitle className="text-[#090a0c] dark:text-[#f0f2f5]">{t("removeDialog.title")}</AlertDialogTitle>
+            <AlertDialogDescription className="text-[#4b5563] dark:text-[#9a9fa5]">
               {t("removeDialog.description")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>{t("removeDialog.cancel")}</AlertDialogCancel>
+            <AlertDialogCancel className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12">
+              {t("removeDialog.cancel")}
+            </AlertDialogCancel>
             <Button
               variant="destructive"
+              className="rounded-none font-mono text-[11px] uppercase tracking-[0.06em]"
               disabled={isBookmarkLoading}
               onClick={removeBookmark}
             >
@@ -922,17 +926,19 @@ export function JobDetailContent({
       </AlertDialog>
 
       <AlertDialog open={isKYCDialogOpen} onOpenChange={setIsKYCDialogOpen}>
-        <AlertDialogContent>
+        <AlertDialogContent className="rounded-none border-[#090a0c]/15 bg-[#ffffff] dark:border-white/12 dark:bg-[#121416]">
           <AlertDialogHeader>
-            <AlertDialogTitle>{t("kycDialog.title")}</AlertDialogTitle>
-            <AlertDialogDescription>
+            <AlertDialogTitle className="text-[#090a0c] dark:text-[#f0f2f5]">{t("kycDialog.title")}</AlertDialogTitle>
+            <AlertDialogDescription className="text-[#4b5563] dark:text-[#9a9fa5]">
               {t("kycDialog.description")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>{t("kycDialog.cancel")}</AlertDialogCancel>
+            <AlertDialogCancel className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12">
+              {t("kycDialog.cancel")}
+            </AlertDialogCancel>
             <Button
-              className="bg-[#0069D3] text-white hover:bg-[#005bb8]"
+              className="rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
               onClick={() => {
                 setIsKYCDialogOpen(false);
                 router.push("/freelancer/profile?tab=identity");
@@ -960,7 +966,7 @@ export function JobDetailContent({
         onOpenChange={setIsProposalDialogOpen}
       />
 
-      {!embedded ? <Footer /> : null}
+      {!embedded ? <Footer variant="landing" /> : null}
     </div>
   );
 }

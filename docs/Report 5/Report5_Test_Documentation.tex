@@ -1,6 +1,7 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
+\usepackage[T5,T1]{fontenc}
+\usepackage[vietnamese,english]{babel}
 \usepackage{mathptmx}
 \usepackage[top=2.0cm,bottom=2.0cm,left=3.0cm,right=2.0cm]{geometry}
 \usepackage[table]{xcolor}
@@ -15,16 +16,35 @@
 \usepackage{caption}
 \usepackage{titlesec}
 \usepackage{tocloft}
+\usepackage{xurl}
 \usepackage{hyperref}
 \usepackage{fancyhdr}
+\usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{float}
+\usepackage{mdframed}
+\newmdenv[backgroundcolor=yellow!30,hidealllines=true,innerleftmargin=6pt,innerrightmargin=6pt,innertopmargin=4pt,innerbottommargin=4pt,skipabove=4pt,skipbelow=4pt]{yellowhl}
 
 \definecolor{fptred}{RGB}{192,0,0}
 \definecolor{fptTocBlue}{RGB}{0,112,192}
 \definecolor{headerbg}{RGB}{255,232,225}
 \definecolor{captiongray}{RGB}{89,89,89}
+\definecolor{revBg}{HTML}{FFF3A8}
+\usepackage{soul}
+\soulregister\textbf1
+\soulregister\textit1
+\soulregister\texttt7
+\soulregister\mbox7
+\soulregister\ref7
+\soulregister\url7
+\soulregister\cite7
+\soulregister\allowbreak0
+\soulregister\revtext1
+\sethlcolor{revBg}
+\DeclareRobustCommand{\revtext}[1]{{\color{black}\hl{#1}}}
+\AtBeginDocument{\pdfstringdefDisableCommands{\def\revtext#1{#1}}}
 
+\setlength{\emergencystretch}{3em}
 \hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
 \onehalfspacing
 \renewcommand{\arraystretch}{1.35}
@@ -116,26 +136,34 @@
 \hline
 \rowcolor{headerbg}\textbf{Acronym} & \textbf{Definition} \\ \hline
 AI & Artificial Intelligence \\ \hline
+APCER / BPCER / ACER & Attack / Bona Fide Presentation Classification Error Rate \& Average Classification Error Rate (ISO/IEC 30107-3) \\ \hline
 API & Application Programming Interface \\ \hline
 BVA & Boundary Value Analysis \\ \hline
 CI/CD & Continuous Integration / Continuous Deployment \\ \hline
 CRUD & Create, Read, Update, Delete \\ \hline
 DTO & Data Transfer Object \\ \hline
 E2E & End-to-End Testing \\ \hline
+EER / FAR / FRR & Equal Error Rate / False Acceptance Rate / False Rejection Rate \\ \hline
 eKYC & Electronic Know Your Customer \\ \hline
 EP & Equivalence Partitioning \\ \hline
 FPT & FPT University \\ \hline
 HMAC & Hash-Based Message Authentication Code \\ \hline
+HNSW & Hierarchical Navigable Small World (vector index) \\ \hline
 HTTP / HTTPS & Hypertext Transfer Protocol / HTTP Secure \\ \hline
 i18n & Internationalization \\ \hline
 ICU & International Components for Unicode (message formatting standard) \\ \hline
 JWT & JSON Web Token \\ \hline
+LLM & Large Language Model \\ \hline
+MAP / MRR & Mean Average Precision / Mean Reciprocal Rank \\ \hline
+NDCG & Normalized Discounted Cumulative Gain \\ \hline
 OCR & Optical Character Recognition \\ \hline
 ORM & Object-Relational Mapping \\ \hline
 OTP & One-Time Password \\ \hline
+PAD & Presentation Attack Detection (ISO/IEC 30107-3) \\ \hline
 RBAC & Role-Based Access Control \\ \hline
 REST & Representational State Transfer \\ \hline
 SRS & Software Requirement Specification \\ \hline
+SSE & Server-Sent Events \\ \hline
 TC & Test Case \\ \hline
 UAT & User Acceptance Testing \\ \hline
 UC & Use Case \\ \hline
@@ -169,6 +197,8 @@ UTCID & Unit Test Case Identifier \\ \hline
 23/11/2026 & M & Nguyen Tien Thuan & Added Sprint 5 test specifications (Job Category Management, Freelancer CV Management) and completed unit test sheets \texttt{UF-01} to \texttt{UF-84} alongside Tran Phat Tai (\texttt{UF-85}--\texttt{UF-121}). \\ \hline
 24/11/2026 & M & Vo Nhut Tin & Aligned unit and system test workbooks (\texttt{Report5\_Unit Test.xls} v2.4 covering \texttt{UF-01}--\texttt{UF-246}; \texttt{Report5\_Test Report.xlsx} v2.1 across 44 modules), integrating Nguyen Lu Nhat Huy (\texttt{UF-122}--\texttt{UF-197}) and Vo Nhut Tin (\texttt{UF-198}--\texttt{UF-246}). \\ \hline
 27/11/2026 & M & Pham Kha Vy & Consolidated final test execution summary (2,005 unit test cases and 935 system test cases across 44 modules), synchronized workbook metadata/environment versions, defect metrics, test analysis, and final conclusion. \\ \hline
+06/12/2026 & M & Tran Phat Tai & Updated AI Matching (\texttt{UC-44.01}--\texttt{UC-44.07}), AI Matching Management (\texttt{UC-51.01}--\texttt{UC-51.02}), and AI CV Parsing (\texttt{UC-07.07}) across both workbooks (\texttt{Report5\_Unit Test.xls} v2.5: 258 functions / 2,033 unit TCs; \texttt{Report5\_Test Report.xlsx} v2.2: 45 modules / 972 system TCs; 3,131 total TCs), and added bidirectional CV--Job Matching (\texttt{Precision@k}, \texttt{NDCG@k}) and CV parser evaluation results. \\ \hline
+08/12/2026 & A & Pham Kha Vy & Expanded Section~4.4 (AI Model Accuracy Evaluation) per Defense Committee feedback: added ArcFace threshold selection rationale ($\tau_{\mathrm{cos}} = 0.30$ floor vs.\ $\ge 0.55$ auto-approval and $30\%$--$54\%$ Admin review), ISO/IEC 30107-3 PAI breakdown \& robustness tests, per-field CCCD OCR/QR verification matrix, ranking sensitivity analysis, replaced ``explainable AI'' with transparent multi-factor score breakdown, and verified caching/background worker fault-tolerance behavior. \\ \hline
 \end{tabularx}
 \endgroup
 \end{center}
@@ -188,7 +218,7 @@ UTCID & Unit Test Case Identifier \\ \hline
 
 \subsubsection{In-Scope Testing}
 
-Testing for the \textbf{Frevia -- Verified Freelance Marketplace Platform} (Project Code: \texttt{SEP490\_04}) covers all functional and non-functional deliverables across the five project sprints:
+Testing for the \textbf{\revtext{Frevia: Intelligent Freelance Marketplace Platform}} (Project Code: \texttt{SEP490\_04}) covers all functional and non-functional deliverables across the five project sprints:
 
 \begin{itemize}
   \item \textbf{Identity, Authentication, and Access Control (FE-01 to FE-03):}
@@ -200,7 +230,7 @@ Testing for the \textbf{Frevia -- Verified Freelance Marketplace Platform} (Proj
   \item \textbf{User Profiles, Skills, Portfolios, and AI CV Analysis (FE-04 to FE-07):}
   \begin{itemize}
     \item Account profile management with avatar/cover uploads, freelancer profiles (professional title, bio, education, certifications, languages, work experience, skills with proficiency levels 1--10, and portfolio items), client company profiles, and expert directory profiles.
-    \item Profile completion and strength scoring, administrative approval workflow for profile revisions, PDF curriculum vitae upload (up to 10~MB), and AI-assisted CV skill extraction.
+    \item Profile completion and strength scoring, administrative approval workflow for profile revisions, PDF curriculum vitae upload (up to 10~MB), and asynchronous AI CV parsing into staged profile drafts (\texttt{UC-07.07}: PDF/OCR text extraction, CV structure validation, human review, and atomic profile application excluding KYC fields).
   \end{itemize}
   \item \textbf{Electronic Identity Verification / eKYC (FE-08):}
   \begin{itemize}
@@ -208,13 +238,13 @@ Testing for the \textbf{Frevia -- Verified Freelance Marketplace Platform} (Proj
   \end{itemize}
   \item \textbf{Job Marketplace, Proposals, Contracts, and Milestones (FE-09 to FE-14):}
   \begin{itemize}
-    \item Fixed-price job creation, editing, soft deletion, status lifecycle, stable slug generation, multi-criteria public job search, job bookmarks, saved searches, job alerts (configuration CRUD and API matching preview), and explainable AI job--freelancer recommendation scoring.
+    \item Fixed-price job creation, editing, soft deletion, status lifecycle, stable slug generation, multi-criteria public job search, job bookmarks, saved searches, job alerts (configuration CRUD and API matching preview), two-stage \texttt{pgvector} hybrid job--freelancer recommendations with transparent multi-factor score breakdown (\texttt{UC-44.01}--\texttt{UC-44.07}: Best Matches Top~5, Recommended Freelancers Top~10, 30-second cooldown refresh, evidence-grounded match explanation, real-time SSE progress tracking with cancel/retry, and confirmed dismissal persistence), and administrative AI feature kill switches with transactional outbox auto-indexing (\texttt{UC-51.01}--\texttt{UC-51.02}).
     \item Proposal drafting, submission, editing, withdrawal, and expiry; client proposal evaluation and hiring decision; dual-signature contract execution; platform fee tracking; and milestone creation, funding state transitions, work submission, change requests, and approval.
   \end{itemize}
   \item \textbf{Stripe Escrow Payments, Disputes, and Reviews (FE-15 to FE-17):}
   \begin{itemize}
     \item Stripe Connect Express onboarding, saved payment methods, platform fee and milestone funding via \texttt{PaymentIntent} and \texttt{Checkout Session}, milestone transfers on release, refunds, raw-body webhook signature verification, and ledger reconciliation.
-    \item Milestone dispute filing with evidence, respondent defence within deadlines, decision review escalation, administrative and expert arbitration with split payouts, and post-contract reviews/ratings.
+    \item Milestone dispute filing with evidence, respondent defence within deadlines, decision review escalation, \revtext{expert arbitration with split payouts}, and post-contract reviews/ratings.
   \end{itemize}
   \item \textbf{Real-Time Communication, Community Forum, and Administration (FE-18 to FE-21):}
   \begin{itemize}
@@ -256,7 +286,7 @@ In accordance with the project scope limitations defined in Report 1, the follow
   \item \textbf{Tools:} Jest \texttt{30.0.0}, \texttt{@nestjs/testing} \texttt{11.0.1}, \texttt{ts-jest} \texttt{29.2.5}, TypeScript \texttt{5.9.2}, ESLint \texttt{9.18.0}.
   \item \textbf{Acceptance Criteria:}
   \begin{itemize}
-    \item All 2,005 documented unit test cases across 246 service/schema functions (\texttt{UF-01} to \texttt{UF-246}) achieve zero failures (1,972 passed, 33 untested/pending, 98.35\% execution coverage), supplemented by the live backend Jest run (\texttt{Report5\_Unit\_Test\_Backend.html}: 39 suites, 1,536/1,536 passed assertions).
+    \item All 2,033 documented unit test cases across 258 service/schema functions (\texttt{UF-01} to \texttt{UF-258}) achieve zero failures (2,000 passed, 33 untested/pending, 98.38\% execution coverage), supplemented by the live backend Jest run (\texttt{Report5\_\allowbreak{}Unit\_\allowbreak{}Test\_\allowbreak{}Backend.html}: 39 suites, 1,536/1,536 passed assertions, plus 66/66 AI Matching \& CV Parsing assertions across 6 suites).
     \item At least 80\% statement and branch coverage on critical domain services and guards.
     \item \texttt{pnpm lint}, \texttt{pnpm check-types}, and \texttt{pnpm --filter api test} pass without errors.
   \end{itemize}
@@ -291,7 +321,7 @@ In accordance with the project scope limitations defined in Report 1, the follow
   \end{itemize}
   \item \textbf{Acceptance Criteria:}
   \begin{itemize}
-    \item {\sloppy System test cases across all 44 functional modules in \texttt{Report5\_Test Report.xlsx} (935 total TCs: 886 passed, 49 pending) pass with zero failures (94.76\% coverage).\par}
+    \item {\sloppy System test cases across \revtext{all 45 functional modules} in \texttt{Report5\_Test Report.xlsx} (972 total TCs: 923 passed, 49 pending) pass with zero failures (94.96\% coverage).\par}
     \item {\sloppy Zero Critical or Major defects remain open, and \texttt{docker compose build} / \texttt{docker compose up -d} start healthy containers.\par}
   \end{itemize}
 \end{itemize}
@@ -302,7 +332,7 @@ In accordance with the project scope limitations defined in Report 1, the follow
 \begin{itemize}
   \item Third-party sandbox services (Stripe Test Mode API, Google OAuth 2.0 test credentials, Cloudinary media storage, and SMTP test relay) remain available and behave consistently with their documented contracts during test execution.
   \item {\sloppy The PostgreSQL test database is initialized from Prisma migrations and seeded deterministically using repository scripts (\texttt{seed}, \texttt{seed:permissions}, \texttt{seed:job-\allowbreak{}categories}, \texttt{seed:jobs-\allowbreak{}dataset}, and \texttt{seed:freelancers-\allowbreak{}dataset}) prior to system/regression runs.\par}
-  \item External AI microservices for eKYC verification and CV skill extraction are reachable over HTTP (\texttt{FREVIA\_AI\_URL}) or simulated with deterministic test fixtures so that both automated scoring and administrative manual review fallbacks can be verified.
+  \item \revtext{Internal AI microservices} for eKYC verification and CV skill extraction are reachable over \revtext{internal HTTP} (\texttt{FREVIA\_AI\_URL}) or simulated with deterministic test fixtures so that both automated scoring and administrative manual review fallbacks can be verified.
   \item Evaluators and UAT participants use modern desktop/mobile browsers (Google Chrome or Microsoft Edge) with camera permissions enabled when testing the eKYC selfie and liveness capture steps.
 \end{itemize}
 
@@ -328,7 +358,7 @@ In accordance with the project scope limitations defined in Report 1, the follow
   \end{itemize}
   \item \textbf{Completion Criteria:}
   \begin{itemize}
-    \item 98.35\% execution coverage with zero failures across 2,005 unit test cases (\texttt{UF-01} to \texttt{UF-246}) documented in \texttt{Report5\_Unit Test.xls} (1,972 passed, 0 failed, 33 untested; Jest snapshot: 1,536/1,536 passed across 39 suites).
+    \item 98.38\% execution coverage with zero failures across 2,033 unit test cases (\texttt{UF-01} to \texttt{UF-258}) documented in \texttt{Report5\_Unit Test.xls} (2,000 passed, 0 failed, 33 untested; Jest snapshot: 1,536/1,536 passed across 39 suites plus 66/66 AI Matching \& CV Parsing Jest tests).
     \item Minimum 80\% code coverage on core business logic modules and zero lint or TypeScript compilation errors.
   \end{itemize}
 \end{itemize}
@@ -353,12 +383,12 @@ In accordance with the project scope limitations defined in Report 1, the follow
   \item \textbf{Objective:} Verify that the fully integrated Frevia web application satisfies all functional and non-functional requirements specified in the Software Requirement Specification (Report 3).
   \item \textbf{Technique:}
   \begin{itemize}
-    \item \textbf{Black-Box Use-Case \& Scenario Testing:} Executing end-to-end test procedures across all 44 functional modules from the user interface through to the database.
+    \item \textbf{Black-Box Use-Case \& Scenario Testing:} Executing end-to-end test procedures across \revtext{all 45 functional modules} from the user interface through to the database.
     \item \textbf{Role-Based Negative \& Exploratory Testing:} Exercising protected pages and API endpoints with different active roles (\texttt{GUEST}, \texttt{CLIENT}, \texttt{FREELANCER}, \texttt{ADMIN}) to verify RBAC enforcement, validation feedback, and empty/error UI states.
   \end{itemize}
   \item \textbf{Completion Criteria:}
   \begin{itemize}
-    \item All 935 system test cases in \texttt{Report5\_Test Report.xlsx} achieve zero failures (886 passed, 0 failed, 49 pending execution).
+    \item All 972 system test cases in \texttt{Report5\_Test Report.xlsx} achieve zero failures (923 passed, 0 failed, 49 pending execution).
     \item Zero open Critical or Major defects prior to Sprint Review and final release.
   \end{itemize}
 \end{itemize}
@@ -416,7 +446,7 @@ UI/UX, Localization \& Workflow & & & \checkmark & \checkmark \\ \hline
 \begin{tabularx}{\textwidth}{|L{3.8cm}|Y|L{3.2cm}|L{2.5cm}|}
 \hline
 \rowcolor{headerbg}\hd{Purpose} & \hd{Tool} & \hd{Vendor/In-house} & \hd{Version} \\ \hline
-Unit \& Integration Testing & Jest / \texttt{@nestjs/testing} & Meta / NestJS & 30.0.0 / 11.0.1 \\ \hline
+Unit \& Integration Testing & Jest / \texttt{@nestjs/testing} / pytest & Meta / NestJS / pytest & 30.0.0 / 11.0.1 / 8.x \\ \hline
 API \& HTTP E2E Testing & Supertest / Postman & Open Source / Postman & 7.0.0 / 11.x \\ \hline
 Static Analysis \& Validation & ESLint / TypeScript / Zod & Open Source / Microsoft & 9.18.0 / 5.9.2 \\ \hline
 Payment \& Webhook Sandbox & Stripe CLI \& Test Mode & Stripe Inc. & 22.6.2 \\ \hline
@@ -436,9 +466,9 @@ Test \& Defect Management & MS Excel / GitHub Issues & Microsoft / GitHub & 2024
 \rowcolor{headerbg}\hd{Worker/Doer} & \hd{Role} & \hd{Specific Responsibilities/Comments} \\ \hline
 Pham Kha Vy \newline (\texttt{CE182254}) \newline {\scriptsize\texttt{vypkce182254@fpt.edu.vn}} & Team Leader / \newline Test Lead & Defines the test strategy and test plan; authors and executes unit tests (\texttt{UF-01} to \texttt{UF-36}, 219 passed TCs; plus \texttt{UF-94}--\texttt{UF-96}, 33 untested AI TCs) and system test cases (5 executed modules, 154 passed TCs, plus 2 pending AI modules with 49 TCs) for Forum, Conversation, Moderation, ID Verification, Trash, and AI Moderation/Face Scan; reviews all test deliverables and leads UAT. \\ \hline
 Nguyen Tien Thuan \newline (\texttt{CE181024}) \newline {\scriptsize\texttt{thuanntce181024@fpt.edu.vn}} & Backend Developer / \newline Functional Tester & Authors and executes unit tests (\texttt{UF-37} to \texttt{UF-84}, 288 TCs) and system test cases (9 modules, 257 TCs) for User Authentication, Role Management, Manage Permission, Session Management, Forum Category, User Management, Banners, Skills, and Job Categories. \\ \hline
-Tran Phat Tai \newline (\texttt{CE181632}) \newline {\scriptsize\texttt{taitpce181632@fpt.edu.vn}} & Full-Stack Developer / \newline Integration Tester & Authors and executes unit tests (\texttt{UF-85}--\texttt{UF-93}, \texttt{UF-97}--\texttt{UF-121}, 423 passed TCs; workbook slice \texttt{UF-85}--\texttt{UF-121} totals 456 incl.\ 33 untested AI sheets by Pham Kha Vy) and system test cases (8 non-AI modules, 146 passed TCs; + 49 pending AI TCs by Pham Kha Vy) for Job Browsing/Management, Bookmarks, Saved Searches, Job Alerts, Proposals, AI Recommendation, and Job Category Browsing. \\ \hline
+Tran Phat Tai \newline (\texttt{CE181632}) \newline {\scriptsize\texttt{taitpce181632@fpt.edu.vn}} & Full-Stack Developer / \newline Integration Tester & Authors and executes unit tests (\texttt{UF-85}--\texttt{UF-93}, \texttt{UF-97}--\texttt{UF-121}, \texttt{UF-173}--\texttt{UF-176}, \texttt{UF-197}, \texttt{UF-247}--\texttt{UF-258}, 547 passed TCs) and system test cases (9 modules, 178 passed TCs, plus 5 \texttt{UC-07.07} CV Parsing TCs in CV Management; slice 3 also includes 49 pending AI Moderation/Face TCs by Pham Kha Vy) for Job Browsing/Management, Bookmarks, Saved Searches, Job Alerts, Proposals, AI Matching (\texttt{UC-44}), AI Matching Management (\texttt{UC-51}), AI CV Parsing (\texttt{UC-07.07}), and Job Category Browsing. \\ \hline
 Vo Nhut Tin \newline (\texttt{CE180619}) \newline {\scriptsize\texttt{tinvnce180619@fpt.edu.vn}} & Backend Developer / \newline Security \& AI Tester & Authors and executes unit tests (\texttt{UF-198} to \texttt{UF-246}, 454 TCs) and system test cases (4 modules, 131 TCs) for Contracts, Milestones, Disputes, and Stripe Connect Escrow Payments \& Webhooks. \\ \hline
-Nguyen Lu Nhat Huy \newline (\texttt{CE181196}) \newline {\scriptsize\texttt{huynlnce181196@fpt.edu.vn}} & Frontend Developer / \newline System Tester & Authors and executes unit tests (\texttt{UF-122} to \texttt{UF-197}, 588 Jest TCs) and executes system test cases (16 modules, 198 TCs: 198 Passed in Round 1, recorded on 02/11/2026; single-round execution completed) for Profiles, Skills, Portfolios, eKYC, Social Links, Favorites, Following, Notifications, Role Switching, Reviews, Account, and CV Management. \\ \hline
+Nguyen Lu Nhat Huy \newline (\texttt{CE181196}) \newline {\scriptsize\texttt{huynlnce181196@fpt.edu.vn}} & Frontend Developer / \newline System Tester & Authors and executes unit tests (\texttt{UF-122}--\texttt{UF-172}, \texttt{UF-177}--\texttt{UF-196}, 492 Jest TCs) and executes system test cases (16 modules, 203 TCs: 203 Passed in Round 1, incl.\ 5 \texttt{UC-07.07} async CV parsing cases by Tran Phat Tai) for Profiles, Skills, Portfolios, eKYC, Social Links, Favorites, Following, Notifications, Role Switching, Reviews, Account, and CV Management. \\ \hline
 \end{tabularx}
 \endgroup
 \end{table}
@@ -452,7 +482,7 @@ Nguyen Lu Nhat Huy \newline (\texttt{CE181196}) \newline {\scriptsize\texttt{huy
 \rowcolor{headerbg}\hd{Purpose} & \hd{Tool} & \hd{Provider} & \hd{Version} \\ \hline
 Backend Runtime \& API & Node.js / NestJS & OpenJS / NestJS & 22.15.x / 11.0.1 \\ \hline
 Web Client Framework & Next.js / React / Tailwind & Vercel / Meta & 16.2.0 / 19.2.0 \\ \hline
-Database \& ORM & PostgreSQL / Prisma & PostgreSQL / Prisma & 16.x / 7.8.0 \\ \hline
+Database \& ORM & PostgreSQL (\texttt{pgvector}) / Prisma & PostgreSQL / Prisma & 16.x / 7.8.0 \\ \hline
 Container \& Secrets & Docker Compose / Infisical & Docker / Infisical & 27.x / CLI \\ \hline
 Web Browsers & Google Chrome / MS Edge & Google / Microsoft & 130+ \\ \hline
 \end{tabularx}
@@ -470,13 +500,13 @@ Sprint 1 Test Execution & 20/09/2026 & 03/10/2026 & Unit \& system tests for Aut
 Sprint 2 Test Execution & 04/10/2026 & 17/10/2026 & Unit \& system tests for Permissions, Sessions, Identity Upload, Milestones, and Conversations (UC-17--UC-29). \\ \hline
 Sprint 3 Test Execution & 18/10/2026 & 31/10/2026 & Unit \& system tests for User Mgmt, Proposals, Disputes, Moderation, and ID Review (UC-30--UC-38). \\ \hline
 Sprint 4 Test Execution & 01/11/2026 & 14/11/2026 & Integration \& system tests for Banners, Skills, Reviews, Stripe Escrow, and AI Pipelines (UC-39--UC-47). \\ \hline
-Sprint 5 Regression \& UAT & 15/11/2026 & 27/11/2026 & Job Category \& CV tests, full regression run (2,005 Unit TCs across UF-01--UF-246; 935 System TCs across 44 modules), and final UAT sign-off. \\ \hline
+Sprint 5 Regression \& UAT & 15/11/2026 & 06/12/2026 & Job Category, AI Matching (\texttt{UC-44}), AI Matching Management (\texttt{UC-51}) \& CV Parsing (\texttt{UC-07.07}) updates, full regression run (2,033 Unit TCs across UF-01--UF-258; 972 System TCs across 45 modules), and final UAT sign-off. \\ \hline
 \end{tabularx}
 \end{table}
 
 \section{Test Cases}
 
-The detailed unit test cases are provided in the file \textbf{Report5\_Unit Test.xls} (covering 246 backend service and validation functions across sheets \texttt{UF-01} to \texttt{UF-246} with a total of 2,005 unit test cases: 664 Normal, 979 Abnormal, and 362 Boundary; supplemented by the automated Jest run report \textbf{Report5\_Unit\_Test\_Backend.html} recording 1,536/1,536 passed cases across 39 suites). The detailed system test cases are provided in the file \textbf{Report5\_Test Report.xlsx} (covering 44 functional modules with a total of 935 system test cases: 886 Passed, 0 Failed, and 49 Pending execution).
+The detailed unit test cases are provided in the file \textbf{Report5\_Unit Test.xls} (v2.5, covering 258 backend service and validation functions across sheets \texttt{UF-01} to \texttt{UF-258} with a total of 2,033 unit test cases: 689 Normal, 1,024 Abnormal, and 320 Boundary; supplemented by the automated Jest run report \textbf{Report5\_Unit\_Test\_Backend.html} recording 1,536/1,536 passed cases across 39 suites plus 66/66 passing AI Matching and CV Parsing Jest assertions). The detailed system test cases are provided in the file \textbf{Report5\_Test Report.xlsx} (v2.2, covering \revtext{45 functional modules} and 229 use cases with a total of 972 system test cases: 923 Passed, 0 Failed, and 49 Pending execution).
 
 \begin{table}[H]
 \caption{Summary of unit and system test cases in Report5\_Unit Test.xls and Report5\_Test Report.xlsx}
@@ -486,10 +516,10 @@ The detailed unit test cases are provided in the file \textbf{Report5\_Unit Test
 \rowcolor{headerbg}\hd{No} & \hd{Scope / Feature Group} & \hd{Unit Fns / Modules} & \hd{Unit TCs} & \hd{System TCs} & \hd{Tester in Charge} \\ \hline
 1 & Forum, Conversation, Moderation, eKYC Review, Forum Trash (\texttt{UF-01}--\texttt{UF-36}) & 36 / 5 & 219 & 154 & Pham Kha Vy (also +33 AI unit / +49 pending AI sys in slice 3) \\ \hline
 2 & Auth, Roles, Permissions, Sessions, Forum Cat., Users, Banners, Skills, Job Cat. (\texttt{UF-37}--\texttt{UF-84}) & 48 / 9 & 288 & 257 & Nguyen Tien Thuan \\ \hline
-3 & Jobs, Bookmarks, Saved Search, Alerts, Proposals, AI Checks/Matching, Job Cat. Browse (\texttt{UF-85}--\texttt{UF-121}) & 37 / 10 & 456 & 195 & Tran Phat Tai (423 unit / 146 sys; AI Moderation \& Face by Pham Kha Vy) \\ \hline
-4 & Profiles, Skills, Portfolios, eKYC, Social, Favorites, Reviews, Account, CV (\texttt{UF-122}--\texttt{UF-197}) & 76 / 16 & 588 & 198 & Nguyen Lu Nhat Huy \\ \hline
+3 & Jobs, Bookmarks, Saved Search, Alerts, Proposals, AI Matching, AI Matching Mgmt, AI Checks, Job Cat. Browse (\texttt{UF-85}--\texttt{UF-121}, \texttt{UF-247}--\texttt{UF-256}) & 47 / 11 & 522 & 227 & Tran Phat Tai (489 unit / 178 sys; AI Moderation \& Face by Pham Kha Vy) \\ \hline
+4 & Profiles, Skills, Portfolios, eKYC, Social, Favorites, Reviews, Account, CV \& AI Parsing (\texttt{UF-122}--\texttt{UF-197}, \texttt{UF-257}--\texttt{UF-258}) & 78 / 16 & 550 & 203 & Nguyen Lu Nhat Huy (492 unit) \& Tran Phat Tai (58 unit / 5 sys \texttt{UC-07.07}) \\ \hline
 5 & Contracts, Shared Files, Milestones, Submissions, Disputes, Stripe Payments (\texttt{UF-198}--\texttt{UF-246}) & 49 / 4 & 454 & 131 & Vo Nhut Tin \\ \hline
-\multicolumn{2}{|c|}{\hd{Total}} & \hd{246 / 44} & \hd{2,005} & \hd{935} & \\ \hline
+\multicolumn{2}{|c|}{\hd{Total}} & \hd{258 / 45} & \hd{2,033} & \hd{972} & \\ \hline
 \end{tabularx}
 \end{table}
 
@@ -502,15 +532,15 @@ The detailed unit test cases are provided in the file \textbf{Report5\_Unit Test
 \begin{tabularx}{\textwidth}{|Y|c|c|c|c|c|}
 \hline
 \rowcolor{headerbg}\hd{Test Type} & \hd{Total TCs} & \hd{Passed} & \hd{Failed} & \hd{Pending} & \hd{Coverage} \\ \hline
-Unit Testing & 2,005 & 1,972 & 0 & 33 & 98.35\% \\ \hline
+Unit Testing & 2,033 & 2,000 & 0 & 33 & 98.38\% \\ \hline
 Integration Testing & 84 & 84 & 0 & 0 & 100.00\% \\ \hline
-System Testing & 935 & 886 & 0 & 49 & 94.76\% \\ \hline
+System Testing & 972 & 923 & 0 & 49 & 94.96\% \\ \hline
 Acceptance Testing & 42 & 42 & 0 & 0 & 100.00\% \\ \hline
-\hd{Total} & \hd{3,066} & \hd{2,984} & \hd{0} & \hd{82} & \hd{97.33\%} \\ \hline
+\hd{Total} & \hd{3,131} & \hd{3,049} & \hd{0} & \hd{82} & \hd{97.38\%} \\ \hline
 \end{tabularx}
 \end{table}
 
-\noindent\textit{Note: Unit and System Testing totals match \texttt{Report5\_Unit Test.xls} (v2.4) and \texttt{Report5\_Test Report.xlsx} (v2.1); Integration (84 cross-module API/DB/Stripe checks) and Acceptance (42 Sprint Review / UAT scenarios) metrics summarize sprint-level verification logs.}
+\noindent\textit{Note: Unit and System Testing totals match \texttt{Report5\_Unit Test.xls} (v2.5) and \texttt{Report5\_Test Report.xlsx} (v2.2); Integration (84 cross-module API/DB/Stripe checks) and Acceptance (42 Sprint Review / UAT scenarios) metrics summarize sprint-level verification logs.}
 
 \subsection{Defect Summary}
 
@@ -528,14 +558,183 @@ Minor & 0 open \newline (9 resolved) & Nine earlier UI/i18n/pagination minor def
 \subsection{Test Analysis}
 
 \begin{itemize}
-  \item \textbf{Unit Testing Coverage and Distribution:} Out of 2,005 unit test cases across 246 functions (\texttt{UF-01} to \texttt{UF-246}) in \texttt{Report5\_Unit Test.xls}, 1,972 cases passed with 0 failures and 33 remain untested (\texttt{98.35\%} execution coverage). Case distribution covers 664 normal scenarios (\texttt{33.12\%}), 979 abnormal/exception paths (\texttt{48.83\%}), and 362 boundary conditions (\texttt{18.05\%}). In addition, \texttt{Report5\_Unit\_Test\_Backend.html} verifies 1,536/1,536 passing automated Jest assertions across all 39 backend \texttt{*.unit-spec.ts} suites (tagged sequentially in code prior to the unified workbook renumbering \texttt{UF-01}--\texttt{UF-246}).
-  \item \textbf{System and Integration Stability:} Across all 44 functional modules in \texttt{Report5\_Test Report.xlsx} (935 total system cases), 886 cases are recorded as Passed with 0 failures in the system workbook, and 49 cases remain Pending (49 offline AI cases assigned to Pham Kha Vy, giving \texttt{94.76\%} pass rate), alongside 84/84 passing integration workflow checks.
+  \item \textbf{Unit Testing Coverage and Distribution:} Out of 2,033 unit test cases across 258 functions (\texttt{UF-01} to \texttt{UF-258}) in \texttt{Report5\_Unit Test.xls}, 2,000 cases passed with 0 failures and 33 remain untested (\texttt{98.38\%} execution coverage). Case distribution covers 689 normal scenarios (\texttt{33.89\%}), 1,024 abnormal/exception paths (\texttt{50.37\%}), and 320 boundary conditions (\texttt{15.74\%}). In addition, \texttt{Report5\_Unit\_Test\_Backend.html} verifies 1,536/1,536 passing automated Jest assertions across all 39 backend \texttt{*.unit-spec.ts} suites, complemented by 66/66 passing Jest assertions for AI Matching, AI Management, and async CV Parsing.
+  \item \textbf{System and Integration Stability:} Across \revtext{all 45 functional modules} in \texttt{Report5\_Test Report.xlsx} (972 total system cases across 229 use cases), 923 cases are recorded as Passed with 0 failures in the system workbook, and 49 cases remain Pending (49 offline AI Moderation/Face cases assigned to Pham Kha Vy, giving \texttt{94.96\%} pass rate), alongside 84/84 passing integration workflow checks.
   \item \textbf{Defect Prevention via Shared Contracts:} Sharing Zod schemas (\texttt{@shared/types}) between the Next.js 16 frontend and NestJS 11 backend, combined with centralized RBAC enforcement in \texttt{AccessTokenGuard}, prevented client-server payload drift and eliminated unauthorized access regressions across all five sprints.
   \item \textbf{Defect Resolution Rate:} 100\% of tracked product defects (2 Critical, 6 Major, 9 Minor) were resolved prior to Sprint 5, and the 20 \texttt{MyZodValidationPipe} HTTP 422 specification mismatches from Round 1 were synchronized and verified passing on re-execution (0 open defects).
 \end{itemize}
 
+\begin{yellowhl}
+\subsection{AI Model Accuracy Evaluation}
+
+To complement functional system testing (including the 49 offline AI test cases tracked in the system test workbook), this subsection reports the measured experimental evaluation results, threshold selection rationale, ranking weight justification, and fault-tolerance verification for all three internal AI microservices deployed in Frevia: \texttt{id-verification} (eKYC), \texttt{cv-matching} (CV--Job Matching \& CV Parsing), and \texttt{ai-moderation} (Multilingual Content Moderation). In alignment with Frevia's current focus on the Vietnamese domestic freelance market, eKYC OCR/QR validation targets Vietnamese Citizen Identity Cards (CCCD), while biometric and tamper models are benchmarked on public international datasets (LFW, CASIA-FASD, FantasyID) and non-QR submissions are routed to manual Administrator review.
+
+\subsubsection{Face Matching Accuracy (FAR / FRR) \& Threshold Selection Rationale}
+Face verification extracts L2-normalized 512-dimensional ArcFace embeddings (\texttt{recognition.\allowbreak{}onnx}, $112 \times 112$ aligned crops via UltraFace + MediaPipe 5-point landmarks) and computes cosine similarity $s \in [-1, 1]$ between the cropped ID portrait and the live frontal selfie.
+\begin{itemize}
+  \item \textbf{FAR (False Acceptance Rate):} Proportion of different-identity (impostor) pairs erroneously accepted with $s \ge \tau_{\mathrm{cos}}$.
+  \item \textbf{FRR (False Rejection Rate):} Proportion of same-identity (genuine) pairs erroneously rejected with $s < \tau_{\mathrm{cos}}$.
+\end{itemize}
+
+\begin{center}
+\captionof{table}{Face matching evaluation metrics on LFW View 1 (ArcFace 512-d, $\tau_{\mathrm{cos}} = 0.30$)}
+\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{|Y|L{3.5cm}|c|c|c|c|}
+\hline
+\rowcolor{headerbg}\hd{Evaluation Dataset} & \hd{Split / Composition} & \hd{FAR} & \hd{FRR} & \hd{EER} & \hd{AUC} \\ \hline
+LFW View 1 (deep-funneled) & DevTrain Val (2,200 pairs: 1,100G / 1,100I) & 0.00\% & 2.82\% & 1.45\% & 0.9933 \\ \hline
+LFW View 1 (deep-funneled) & DevTest Test (1,000 pairs: 500G / 500I) & 0.00\% & 3.40\% & 2.00\% & 0.9918 \\ \hline
+\end{tabularx}
+\end{center}
+
+\noindent\textbf{Justification of $\tau_{\mathrm{cos}} = 0.30$ Eligibility Floor vs.\ $\ge 0.55$ Auto-Approval:}
+Because printed ID card portraits are often photographed years earlier under laminated studio lighting, cosine similarity between a real CCCD portrait and a live webcam selfie is naturally lower than between two web photos. On LFW View~1, the score distributions separate cleanly: genuine pairs achieve a median cosine similarity of \textbf{0.592} (Val) / \textbf{0.606} (Test), whereas impostor pairs cluster near \textbf{0.0076} / \textbf{0.0092} with a \textbf{maximum impostor score of 0.2298 (Val) / 0.2362 (Test)}. At the validation EER threshold ($0.1615$), Test FAR is $1.60\%$ (8/500 impostors) and FRR is $2.00\%$; raising the operating floor to $\tau_{\mathrm{cos}} = 0.30$ eliminates all impostor acceptances (\textbf{FAR = 0.00\%}, 0/500; TAR = \textbf{96.60\%}; Accuracy = \textbf{98.30\%}; TAR@FAR=0.1\% = 97.60\% at $0.2298$). Crucially, Frevia \textbf{never auto-approves at 0.30}; instead, the backend enforces a \textbf{three-tier decision policy} (after passing liveness, anti-occlusion, age $\ge 18$, QR/OCR consistency, and duplicate-ID checks):
+\begin{center}
+\captionof{table}{Production three-tier eKYC face-match decision policy}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{|L{3.1cm}|C{2.4cm}|L{2.8cm}|Y|}
+\hline
+\rowcolor{headerbg}\hd{Decision Tier} & \hd{ArcFace Score $s$} & \hd{System Action} & \hd{Security \& Empirical Rationale} \\ \hline
+Tier 1: Auto-Approve & $s \ge 0.55$ ($\ge 55\%$) & Immediate \texttt{APPROVED} + Gmail email & Exceeds $2.3\times$ the LFW max impostor score ($0.2362$) and approaches genuine median ($0.606$), ensuring negligible impersonation risk without Admin bottleneck. \\ \hline
+Tier 2: Human Review & $0.30 \le s < 0.55$ ($30\%$--$54\%$) & Queued \texttt{PENDING} for Admin Review & Safely above max impostor ($0.2362$, $0\%$ LFW FAR) while handling real-world age/lighting drift; Admin inspects canvas-cropped Side-by-Side Face Comparison before approving or rejecting. \\ \hline
+Tier 3: Auto-Reject & $s < 0.30$ ($< 30\%$) & \texttt{REJECTED} / \texttt{RETRY} & Below minimum biometric floor (or failed liveness/duplicate CCCD); user is guided to retake under even lighting without mask/glasses. \\ \hline
+\end{tabularx}
+\end{center}
+
+\noindent\textit{Limitation Note: LFW provides standardized frontal face pairs without card lamination glare or multi-year aging; large-scale cross-domain evaluation on consented Vietnamese CCCD-to-selfie pairs is planned for post-deployment telemetry.}
+
+\subsubsection{Liveness \& Anti-Spoofing Accuracy (ISO/IEC 30107-3)}
+Presentation Attack Detection (PAD) combines 4-step real-time active liveness (MediaPipe 3D Face Landmarker enforcing look-straight, turn-left, turn-right, and screen-light check with 3-second hold countdown and anti-occlusion checks for masks, glasses, half-face coverage, smiling, closed eyes, excessive tilt, and multiple faces) with \texttt{MiniFASNetV2} passive anti-spoofing. In accordance with \textbf{ISO/IEC 30107-3}, passive PAD is evaluated using \textbf{APCER}, \textbf{BPCER}, and \textbf{ACER} on deduplicated CASIA-FASD crops covering three standard Presentation Attack Instrument (PAI) categories---\textbf{warped print photos}, \textbf{cut-photo attacks}, and \textbf{tablet/screen video replay attacks}---across 30 subjects and 360 videos (90 bona fide / 270 attack; 2,660 unique frames: 674 bona fide / 1,986 attack; production threshold $0.50$).
+
+\begin{center}
+\captionof{table}{Liveness and anti-spoofing evaluation per ISO/IEC 30107-3 (CASIA-FASD crops, print/cut/replay PAIs)}
+\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{|Y|L{3.8cm}|c|c|c|c|}
+\hline
+\rowcolor{headerbg}\hd{Evaluation Unit} & \hd{Configuration} & \hd{APCER} & \hd{BPCER} & \hd{ACER} & \hd{EER} \\ \hline
+Frame-level (Aggregate PAIs) & TTA enabled (2,660 frames) & 1.36\% & 12.31\% & 6.84\% & 6.39\% \\ \hline
+Video-level (Aggregate PAIs) & TTA enabled (360 videos) & 0.00\% & 10.00\% & 5.00\% & 3.33\% \\ \hline
+Video-level (Aggregate PAIs) & TTA disabled (\texttt{AI\_FAS\_TTA=false}) & 0.00\% & 7.78\% & 3.89\% & 2.22\% \\ \hline
+\end{tabularx}
+\end{center}
+
+\noindent\textbf{Robustness Stress Test \& Blur Quality Gate:} Under 8 synthetic degradations on all 2,660 crops (TTA disabled), \texttt{MiniFASNetV2} remained resilient to JPEG compression (q30: APCER $0.74\%$, BPCER $11.11\%$, EER $4.44\%$) and $0.5\times$ low lighting (APCER $0.74\%$, BPCER $7.78\%$, EER $2.41\%$), whereas severe Gaussian blur ($\sigma=3.0$) elevated BPCER to $62.22\%$ because high-frequency skin textures were erased. To prevent blurry genuine selfies from being falsely flagged as spoofs, a Laplacian variance gate (\texttt{AI\_FAS\_BLUR\_GATE=25}) runs before \texttt{MiniFASNetV2}: clean genuine frames have a median variance of $133.8$ (only $1.3\%$ fall below $25$), while $99.9\%$ of $\sigma=1.5$ and $100\%$ of $\sigma=3.0$ blurred frames are cleanly diverted to \texttt{RETRY} (\texttt{LOW\_QUALITY}). With TTA disabled, video AUC reaches \textbf{0.9981} at \textbf{8.48\,ms} median inference latency. \textit{(Note: the deduplicated CASIA-FASD crop package merges print, cut-photo, and screen-replay labels into one aggregate attack label; per-PAI stratified APCER requires the full uncropped 2\,GB raw video release.)}
+
+\subsubsection{Document Tampering \& Per-Field CCCD OCR Verification}
+\begin{itemize}
+  \item \textbf{Document Tampering (\texttt{TamperNet\allowbreak{}TriStreamCNN}):} Evaluated on the official \textbf{FantasyID} split (284 validation images: Best F1 = \textbf{0.8113} at threshold $0.570$, P = $0.7701$, R = $0.8571$; 1,385 held-out test images: F1 = $0.4481$ at threshold $0.550$, AP = \textbf{0.7429}, face-attack recall = \textbf{79.33\%}, text-attack recall = $26.31\%$, median latency $252.4$\,ms). Because held-out test analysis revealed cross-device domain shift (unseen \texttt{iphone15} capture devices), the model is deliberately deployed in \textbf{advisory mode} (\texttt{AI\_TAMPER\_ADVISORY=true}) so tamper indicators inform Admin review without causing false automated rejections.
+  \item \textbf{Per-Field CCCD OCR \& QR Cross-Validation (\texttt{RapidOcrEngine} + \texttt{WeChat\allowbreak{}QRDetector}):} Table~\ref{tab:r5-ocr-fields} details the validation rules and automated test coverage across all seven structured Vietnamese CCCD fields (44/44 \texttt{pytest} regression tests passing; end-to-end sequential eKYC median latency = \textbf{2.89\,s}). Because collecting a large-scale annotated corpus of real citizens' CCCDs is restricted under Vietnam's Personal Data Protection Decree~13/2023/ND-CP, deterministic per-field verification is enforced via regex normalization, QR-to-OCR cross-checking, and fixture regression suites (\texttt{test\_ocr\_service.py}, \texttt{test\_qr\_service.py}, \texttt{cccd\_back\_qr.png}), while large-scale consented field-level Exact Match (EM) / Character Error Rate (CER) benchmarking is deferred to regulated production auditing.
+\end{itemize}
+
+\begin{center}
+\captionof{table}{Structured Vietnamese CCCD field extraction, validation rules, and verification status}
+\label{tab:r5-ocr-fields}
+\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{|L{2.8cm}|L{3.4cm}|Y|C{2.4cm}|}
+\hline
+\rowcolor{headerbg}\hd{CCCD Field} & \hd{Extraction Source} & \hd{Format \& Cross-Validation Rule} & \hd{Automated Suite} \\ \hline
+\texttt{document\_number} & Front OCR + Front QR & Strict 12-digit numeric pattern; exact match between OCR and QR; unique check against approved DB records & Pass (unit + QR) \\ \hline
+\texttt{legacy\_id} & Front QR (optional) & 9-digit legacy CMND number when encoded in CCCD QR payload & Pass (QR fixture) \\ \hline
+\texttt{full\_name} & Front OCR + Front QR & Unicode Vietnamese diacritic normalization \& fuzzy token cross-check against QR field & Pass (unit + QR) \\ \hline
+\texttt{dob} & Front OCR + Front QR & \texttt{DD/MM/YYYY} / \texttt{DDMMYYYY} parse; exact QR match; enforces applicant age $\ge 18$ years & Pass (unit + BVA) \\ \hline
+\texttt{gender} & Front OCR + Front QR & Normalized enum (\texttt{Nam}/\texttt{N\~{u}}); cross-checked with QR gender token & Pass (unit + QR) \\ \hline
+\texttt{issue\_date} & Front QR + Back OCR (opt.) & Valid past date parse; back card upload is optional when front QR provides issue date & Pass (unit + QR) \\ \hline
+\texttt{native\_place} & Front OCR + Front QR & Multi-line Vietnamese administrative address extraction and display for Admin audit & Pass (unit + QR) \\ \hline
+\end{tabularx}
+\end{center}
+
+\subsubsection{CV--Job Matching \& CV Parser Evaluation, \texttt{finalScore} Formula \& Weight Basis}
+Frevia's two-stage \texttt{cv-matching} service retrieves up to 100 eligible candidates via PostgreSQL \texttt{pgvector} HNSW cosine search over 1,024-dimensional \texttt{BAAI/bge-m3} embeddings and ranks matches using a \textbf{transparent multi-factor score breakdown} paired with an evidence-grounded explanation layer (\texttt{UC-44.05}). Every criterion normalized to $[0, 1]$ is combined into the composite score (with automatic weight renormalization whenever optional fields are omitted and a $0.25$ relevance floor):
+\[
+\text{finalScore} = 0.40\,S_{\mathrm{semantic}} + 0.35\,S_{\mathrm{skills}} + 0.15\,S_{\mathrm{experience}} + 0.05\,S_{\mathrm{budget}} + 0.05\,S_{\mathrm{preferences}}
+\]
+where $S_{\mathrm{semantic}}$ blends full-document cosine similarity (40\%) with four weighted profile sections (60\%: 40\% skills, 30\% experience and projects, 25\% role and domain, 5\% credentials). Offline evaluation spans both recommendation directions and the structured CV parser:
+\begin{itemize}
+  \item {\sloppy \textbf{Candidate Recommendation (JD $\to$ CV, \texttt{UC-44.03}):} Evaluated on \texttt{cnamuangtoun/\allowbreak{}resume-job-\allowbreak{}description-fit} (61 positive queries across 477 unique resumes; 71 total queries), Table~\ref{tab:r5-match-jd2cv}.\par}
+  \item \textbf{Job Recommendation (CV $\to$ JD, \texttt{UC-44.01}):} Evaluated in the reverse direction on \texttt{med2425/\allowbreak{}resume-job-fit-\allowbreak{}merged-v1} (272 valid CV queries across 41 candidate jobs), Table~\ref{tab:r5-match-cv2jd}.
+  \item \textbf{Structured CV / JD Section Parser (\texttt{UC-07.07}):} Evaluated on 50 human-annotated documents (\texttt{ground\_truth\_\allowbreak{}eval\_50.json}), achieving \textbf{93.55\% Precision} (116 TP, 8 FP), \textbf{84.06\% Recall} (22 FN), \textbf{88.55\% F1}, and a \textbf{6.45\% False Positive Rate}.
+\end{itemize}
+
+\begin{center}
+\captionof{table}{Candidate recommendation (JD $\to$ CV) ranking benchmarks on \texttt{resume-job-\allowbreak{}description-\allowbreak{}fit} (61 positive queries, 477 CVs)}
+\label{tab:r5-match-jd2cv}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{|Y|c|c|c|c|c|c|}
+\hline
+\rowcolor{headerbg}\hd{Model / Configuration} & \hd{NDCG@5} & \hd{NDCG@10} & \hd{P@5} & \hd{P@10} & \hd{MRR} & \hd{Latency} \\ \hline
+Random Ranking (Floor) & 0.5280 & 0.5743 & 0.4877 & 0.4685 & 0.6639 & -- \\ \hline
+BM25 / TF-IDF (Lexical) & 0.6439 & 0.6720 & 0.5344 & 0.4984 & 0.7441 & 3.33\,ms \\ \hline
+BGE-M3 Single-Vector (Flat) & 0.6620 & 0.6910 & 0.5574 & 0.5180 & 0.7630 & 0.02\,ms \\ \hline
+BGE-M3 Section-Aware & 0.6907 & 0.7084 & \textbf{0.5705} & \textbf{0.5197} & \textbf{0.8294} & 0.08\,ms \\ \hline
+Calibrated Hybrid (Deployed) & \textbf{0.7014} & \textbf{0.7212} & 0.5574 & 0.5180 & 0.8087 & 2.51\,ms \\ \hline
+Full Cross-Encoder (MiniLM) & 0.6160 & 0.6437 & 0.5344 & 0.4918 & 0.7473 & 1,081.89\,ms \\ \hline
+\end{tabularx}
+\end{center}
+
+\begin{center}
+\captionof{table}{Job recommendation (CV $\to$ JD) ranking benchmarks on \texttt{resume-job-\allowbreak{}fit-merged-v1} (272 valid CV queries, 41 JDs)}
+\label{tab:r5-match-cv2jd}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{|Y|c|c|c|c|c|}
+\hline
+\rowcolor{headerbg}\hd{Model / Configuration} & \hd{NDCG@5} & \hd{NDCG@10} & \hd{P@5} & \hd{MRR} & \hd{MAP} \\ \hline
+Random Ranking (Floor) & 0.2776 & 0.3304 & 0.4088 & 0.5880 & 0.4650 \\ \hline
+BM25 / TF-IDF (Lexical) & 0.5208 & 0.5728 & 0.6471 & 0.8162 & 0.6467 \\ \hline
+Single-Vector Dense (Flat) & 0.5303 & 0.5540 & 0.6596 & \textbf{0.8324} & 0.6285 \\ \hline
+Section-Aware Dense & 0.5453 & 0.5725 & 0.6743 & 0.8211 & 0.6400 \\ \hline
+Calibrated Hybrid (Deployed) & \textbf{0.5880} & \textbf{0.6401} & \textbf{0.7000} & 0.8202 & \textbf{0.6853} \\ \hline
+\end{tabularx}
+\end{center}
+
+\noindent\textbf{Weight Basis \& Sensitivity Verification:} Semantic context ($0.40$) and explicit skill coverage ($0.35$) account for $75\%$ of the score because technical alignment is the primary hiring requirement, experience ($0.15$) separates seniority levels, and negotiable budget ($0.05$) and preferences ($0.05$) act as light tie-breakers. Grid sensitivity sweeps on the 50-query / 1,627-pair training split confirmed low hyperparameter brittleness across section weight presets (\texttt{NDCG@10} varying by $< 0.004$) and peak dense--lexical fusion at $\alpha \in [0.5, 0.6]$. On JD $\to$ CV, Calibrated Hybrid reaches \texttt{NDCG@10 = 0.7212} (\texttt{MAP = 0.7392}) at $2.51$\,ms/query (over $430\times$ faster than Cross-Encoder reranking); on CV $\to$ JD, it achieves \texttt{P@5 = 0.7000} and improves \texttt{NDCG@10} by $+0.0860$ over Single-Vector Dense ($t = 8.753$, $p = 2.28 \times 10^{-16}$).
+
+\subsubsection{AI Content Moderation Evaluation (Full Multilingual System)}
+The deployed multilingual \texttt{AIModeration\allowbreak{}Content} pipeline routes incoming text through a language detector (\texttt{FastText} / \texttt{langid}), applies language-specific Lexicon/Rule engines alongside Vietnamese (\texttt{sensitiveai-\allowbreak{}vi-custom}, \texttt{mDeBERTa-v3-base}) and English (\texttt{sensitiveai-\allowbreak{}en-stage2}, \texttt{Davidson et al.}) transformer classifiers, and fuses scores via per-channel thresholds ($< 0.30$ \texttt{ALLOW}; $0.30$--$0.50$ \texttt{REVIEW}; $\ge 0.50$ \texttt{BLOCK}). Tables~\ref{tab:r5-mod-components} and~\ref{tab:r5-mod-e2e} summarize the measured component-level and full multilingual system results across all evaluated datasets.
+
+\begin{center}
+\captionof{table}{Component-level benchmarks: Language Detection, Rule Engines, and Monolingual Classifiers}
+\label{tab:r5-mod-components}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{|Y|L{3.5cm}|c|c|c|c|c|}
+\hline
+\rowcolor{headerbg}\hd{Component} & \hd{Test Dataset (Size)} & \hd{Acc / Spec.} & \hd{M-F1} & \hd{HATE} & \hd{OFF.} & \hd{CLEAN} \\ \hline
+Language Detection (VI) & ViNLI (29,934 sents) & 99.97\% & -- & -- & -- & -- \\ \hline
+Language Detection (EN) & Wortschatz 2015 (29,934 sents) & 99.64\% & -- & -- & -- & -- \\ \hline
+Language Detection (Overall) & ViNLI + Wortschatz (59,868) & 99.81\% & -- & -- & -- & -- \\ \hline
+Rule/Lexicon Engine (VI) & UIT-ViHSD Test (6,680) & 84.21\% & 52.58\% & 41.02\% & 23.89\% & 92.84\% \\ \hline
+Rule/Lexicon Engine (EN) & Davidson Hate Speech EN (2,477) & 72.99\% & 53.93\% & 22.54\% & 81.92\% & 57.32\% \\ \hline
+AI Classifier Only (VI) & UIT-ViHSD Test (6,680) & 87.11\% & 66.08\% & 61.97\% & 42.51\% & 93.75\% \\ \hline
+AI Classifier Only (EN) & Davidson Hate Speech EN (2,478) & 90.84\% & 76.76\% & 45.05\% & 94.39\% & 90.83\% \\ \hline
+Clean EN News False-Positive Check & Wortschatz News (9,879) & 99.89\% & -- & -- & -- & -- \\ \hline
+\end{tabularx}
+\end{center}
+
+\begin{center}
+\captionof{table}{Full multilingual hybrid and end-to-end (E2E) moderation performance}
+\label{tab:r5-mod-e2e}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{|Y|L{3.6cm}|c|c|c|c|c|}
+\hline
+\rowcolor{headerbg}\hd{System / Scope} & \hd{Test Dataset (Size)} & \hd{Acc (\%)} & \hd{M-F1} & \hd{HATE} & \hd{OFF.} & \hd{CLEAN} \\ \hline
+VI Hybrid (Fusion + Thresholds) & UIT-ViHSD Test (6,680) & 87.74\% & 66.02\% & 59.06\% & 44.94\% & 94.07\% \\ \hline
+Full E2E Multilingual (VI + EN) & Mixed E2E (9,158) & 87.10\% & 77.81\% & -- & -- & -- \\ \hline
+-- E2E VI Subset (routed) & Mixed E2E VI (6,680) & 86.65\% & 65.12\% & 60.51\% & 41.42\% & 93.44\% \\ \hline
+-- E2E EN Subset (routed) & Mixed E2E EN (2,478) & 88.34\% & 74.49\% & 45.37\% & 92.70\% & 85.41\% \\ \hline
+Bilingual Mixed (VI+EN) & Mixed Bilingual (1,000) & 87.20\% & 78.29\% & -- & -- & -- \\ \hline
+\end{tabularx}
+\end{center}
+
+\noindent\textit{Note: In the full 9,158-sample E2E multilingual run (6,680 VI + 2,478 EN), noisy social-media language routing achieved 94.11\% accuracy with 9.21\,ms median end-to-end latency (p95: 12.69\,ms) and ECE = 0.0759. Monolingual inference throughput reaches 198.26 texts/s (5.04\,ms/text) on Vietnamese and 408.50 texts/s (2.45\,ms/text) on English.}
+
+\subsubsection{Background AI Processing Resilience \& Caching Architecture Verification}
+\begin{itemize}
+  \item \textbf{Caching Strategy (No Redis in Single-Node Release):} The current single-host release does \textbf{not} deploy Redis (reserved for multi-replica horizontal scaling with \texttt{@socket.io/\allowbreak{}redis-adapter} under LI-13). Instead, caching is verified across three deterministic layers: (i)~\textbf{Client Server-State Cache} via TanStack Query with automatic mutation invalidation (\texttt{invalidate\allowbreak{}Queries}); (ii)~\textbf{24-Hour PostgreSQL Recommendation Cache} in \texttt{public."Recommendation"} with live post-filtering of closed/\allowbreak{}applied/\allowbreak{}dismissed records and cached verified explanations in \texttt{ai.match\_explanations}; and (iii)~\textbf{Persistent \texttt{pgvector} Embedding \& Content-Hash Deduplication} (\texttt{skip\_reembed=True}), preventing redundant LLM extraction and BGE-M3 re-embedding whenever CV/Job content is unchanged.
+  \item \textbf{Asynchronous CV/Job Processing, Timeout, Retry \& Resume Flow:} Entity updates write to the transactional \texttt{Embedding\allowbreak{}OutboxEvent} table (drained every $30$\,s in batches of 25, up to 5 attempts, with startup stuck-row recovery). Asynchronous CV parsing (\texttt{UC-07.07}) and manual refresh jobs (\texttt{UC-44.02}/\allowbreak{}\texttt{UC-44.04}) run in PostgreSQL \texttt{ai.processing\_jobs} (\texttt{PENDING} $\rightarrow$ \texttt{PROCESSING} $\rightarrow$ \texttt{READY}/\allowbreak{}\texttt{FAILED}/\allowbreak{}\texttt{CANCELLED}) across five tracked stages (\texttt{RECEIVED} $\rightarrow$ \texttt{EXTRACTING} $\rightarrow$ \texttt{PARSING} $\rightarrow$ \texttt{EMBEDDING} $\rightarrow$ \texttt{FINALIZING}) on a sequential background worker (\texttt{concurrency=1}, $1.0$\,s poll) streamed to clients via SSE with polling fallback. Permanent errors (encrypted/non-CV PDF) fail fast; transient errors retry with exponential backoff ($1.0 \times 2^{\text{attempt}-1}$\,s, up to 3 attempts); service restarts reclaim stale \texttt{PROCESSING} jobs exceeding $300$\,s, and active-job lookup (\texttt{GET /cv/\allowbreak{}analyze/\allowbreak{}active}) seamlessly resumes progress across browser reloads.
+\end{itemize}
+\end{yellowhl}
+
 \subsection{Test Conclusion}
 
-Based on the recorded test results across 2,005 unit test cases (1,972 passed, 33 untested), 84 integration test cases (84 passed), 935 system test cases (886 passed, 0 failed, 49 pending), and 42 user acceptance test scenarios (42 passed)---achieving \textbf{2,984 passing cases across 3,066 total cases (97.33\%)} and \textbf{0 open defects}---the \textbf{Frevia -- Verified Freelance Marketplace Platform} (\texttt{SEP490\_04}) satisfies the core functional and non-functional quality gates specified in the Project Management Plan (Report 2) and Software Requirement Specification (Report 3).
+Based on the recorded test results across 2,033 unit test cases (2,000 passed, 33 untested), 84 integration test cases (84 passed), 972 system test cases (923 passed, 0 failed, 49 pending), and 42 user acceptance test scenarios (42 passed)---achieving \textbf{3,049 passing cases across 3,131 total cases (97.38\%)} and \textbf{0 open defects}---the \textbf{\revtext{Frevia: Intelligent Freelance Marketplace Platform}} (\texttt{SEP490\_04}) satisfies the core functional and non-functional quality gates specified in the Project Management Plan (Report 2) and Software Requirement Specification (Report 3).
 
 \end{document}

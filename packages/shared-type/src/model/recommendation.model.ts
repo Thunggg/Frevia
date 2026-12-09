@@ -35,10 +35,16 @@ export const RecommendedFreelancerSchema = z.object({
 export const ViewRecommendedFreelancersQuerySchema = z.object({
   jobId: z.coerce.number().int().positive(),
   limit: z.coerce.number().int().min(1).max(50).default(10),
+  fresh: z
+    .preprocess((val) => val === "true" || val === true, z.boolean())
+    .optional(),
 });
 
 export const RecommendedFreelancerResponseSchema = z.object({
   data: z.array(RecommendedFreelancerSchema),
+  updatedAt: z.string().nullable().optional(),
+  fromCache: z.boolean().optional(),
+  notice: z.string().nullable().optional(),
 });
 
 // ----- Job freelancer nhận được -----
@@ -62,11 +68,17 @@ export const RecommendedJobSchema = z.object({
 });
 
 export const ViewRecommendedJobsQuerySchema = z.object({
-  limit: z.coerce.number().int().min(1).max(50).default(10),
+  limit: z.coerce.number().int().min(1).max(50).default(5),
+  fresh: z
+    .preprocess((val) => val === "true" || val === true, z.boolean())
+    .optional(),
 });
 
 export const RecommendedJobResponseSchema = z.object({
   data: z.array(RecommendedJobSchema),
+  updatedAt: z.string().nullable().optional(),
+  fromCache: z.boolean().optional(),
+  notice: z.string().nullable().optional(),
 });
 
 // ----- Explanation (§8) -----
@@ -82,10 +94,14 @@ export const RecommendationExplainClaimSchema = z.object({
 export const RecommendationExplanationSchema = z.object({
   ready: z.boolean(),
   summary: z.string().nullable(),
+  actionableTip: z.string().nullable().optional(),
+  matchedSkills: z.array(z.string()).optional(),
+  missingSkills: z.array(z.string()).optional(),
   claims: z.array(RecommendationExplainClaimSchema),
   fallbackReason: z.string().nullable(),
   model: z.string(),
   durationMs: z.number(),
+  cacheHit: z.boolean().optional(),
 });
 
 // ----- Reindex (§16 vận hành): nạp lại toàn bộ CV/job đang mở vào Chroma -----

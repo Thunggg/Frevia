@@ -8,6 +8,7 @@ import {
   ParseIntPipe,
   Post,
   Res,
+  StreamableFile,
   UploadedFile,
   Put,
   Query,
@@ -47,8 +48,14 @@ export class ProfileController {
   @Get(':id')
   @IsPublic()
   @ZodSerializerDto(FreelancerProfileDetailDto)
-  async viewProfile(@Param('id', ParseIntPipe) id: number) {
-    return this.profileService.viewProfile(id);
+  async viewProfile(
+    @Param('id', ParseIntPipe) id: number,
+    @Query('by') by?: string,
+  ) {
+    return this.profileService.viewProfile(
+      id,
+      by === 'user' ? 'user' : undefined,
+    );
   }
 
   @Put(':id')
@@ -83,29 +90,68 @@ export class ProfileController {
     @Param('id', ParseIntPipe) id: number,
     @UserActive('userId') currentUserId: number,
     @Res({ passthrough: true }) response: Response,
+    @Query('format') format?: string,
+    @Query('disposition') disposition?: string,
   ) {
     const file = await this.profileService.getCvFile(id, currentUserId);
+    const safeFileName = file.fileName.replace(/["\r\n]/g, '') || 'cv.pdf';
+    const asciiFileName =
+      safeFileName.replace(/[^\x20-\x7E]/g, '_') || 'cv.pdf';
+    const dispositionType = disposition === 'inline' ? 'inline' : 'attachment';
+    const contentDisposition = `${dispositionType}; filename="${asciiFileName}"; filename*=UTF-8''${encodeURIComponent(safeFileName)}`;
+
+    response.setHeader('Cache-Control', 'no-store, private');
+    if (format === 'json') {
+      return {
+        url: file.remoteUrl ?? `/api/backend/profiles/${id}/cv/file`,
+        fileName: file.fileName,
+        expiresAt: file.expiresAt ?? null,
+        expiresInSeconds: file.expiresInSeconds ?? null,
+      };
+    }
     if (file.remoteUrl) {
-      return response.redirect(file.remoteUrl);
+      // Stream through backend for inline viewing (forces Content-Type: application/pdf
+      // and Content-Disposition: inline so browsers open the PDF viewer instead of forcing download)
+      if (disposition === 'inline') {
+        const upstream = await fetch(file.remoteUrl);
+        if (!upstream.ok) {
+          throw CvNotFoundException();
+        }
+        const buffer = Buffer.from(await upstream.arrayBuffer());
+        response.setHeader('Content-Type', 'application/pdf');
+        response.setHeader('Content-Disposition', contentDisposition);
+        response.setHeader('Content-Length', buffer.length.toString());
+        return new StreamableFile(buffer);
+      }
+      response.redirect(file.remoteUrl);
+      return;
     }
     if (!file.absolutePath || !existsSync(file.absolutePath)) {
       throw CvNotFoundException();
     }
-    response.setHeader(
-      'Content-Disposition',
-      `attachment; filename="${file.fileName.replace(/"/g, '')}"`,
-    );
+    response.setHeader('Content-Disposition', contentDisposition);
     response.setHeader('Content-Type', 'application/pdf');
     return streamStoredFile(file.absolutePath);
   }
 
   @Post(':id/cv/analyze')
-  @ZodSerializerDto(CvAnalyzeResponseDto)
   analyzeCv(
     @Param('id', ParseIntPipe) id: number,
     @UserActive('userId') currentUserId: number,
+    @Query('mode') mode?: string,
   ) {
+    if (mode === 'async') {
+      return this.profileService.enqueueAnalyzeCv(id, currentUserId);
+    }
     return this.profileService.analyzeCv(id, currentUserId);
+  }
+
+  @Get(':id/cv/analyze/active')
+  getActiveCvParseJob(
+    @Param('id', ParseIntPipe) id: number,
+    @UserActive('userId') currentUserId: number,
+  ) {
+    return this.profileService.getActiveCvParseJob(id, currentUserId);
   }
 
   @Get(':id/cv/analysis')
@@ -113,8 +159,9 @@ export class ProfileController {
   getCvAnalysis(
     @Param('id', ParseIntPipe) id: number,
     @UserActive('userId') currentUserId: number,
+    @Query('jobId') jobId?: string,
   ) {
-    return this.profileService.getCvAnalysis(id, currentUserId);
+    return this.profileService.getCvAnalysis(id, currentUserId, jobId);
   }
 
   @Post(':id/cv/analysis/:analysisId/confirm')

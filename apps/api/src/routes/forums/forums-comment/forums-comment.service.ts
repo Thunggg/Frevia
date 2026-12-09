@@ -53,6 +53,29 @@ export class ForumCommentService {
         });
       }
 
+      // Nếu comment bị từ chối hoặc nghi ngờ có từ ngữ nhạy cảm -> không lưu vào DB
+      if (moderation?.status === 'REJECTED' || moderation?.status === 'PENDING') {
+        return {
+          id: -1,
+          postId,
+          userId,
+          content: body.content,
+          moderationStatus: moderation.status,
+          moderationScore: moderation.score ?? null,
+          moderationCategories: moderation.categories ?? [],
+          moderationMessage: moderation.message ?? null,
+          moderationLanguage: moderation.language ?? null,
+          createdAt: new Date(),
+          updatedAt: new Date(),
+          user: {
+            id: userId,
+            profile: null,
+          },
+          likeCount: 0,
+          isLiked: false,
+        } as unknown as ForumCommentType;
+      }
+
       const createdComment =
         await this.forumCommentRepository.createForumComment(
           postId,
@@ -126,6 +149,18 @@ export class ForumCommentService {
           text: body.content,
           context: 'forum-comment',
         });
+      }
+
+      // Nếu comment sửa bị từ chối hoặc nghi ngờ có từ ngữ nhạy cảm -> không ghi đè DB
+      if (moderation?.status === 'REJECTED' || moderation?.status === 'PENDING') {
+        return {
+          ...existingComment,
+          moderationStatus: moderation.status,
+          moderationScore: moderation.score ?? null,
+          moderationCategories: moderation.categories ?? [],
+          moderationMessage: moderation.message ?? null,
+          moderationLanguage: moderation.language ?? null,
+        } as ForumCommentType;
       }
 
       return this.forumCommentRepository.updateForumComment(

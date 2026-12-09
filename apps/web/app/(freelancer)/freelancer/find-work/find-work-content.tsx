@@ -27,6 +27,11 @@ import recommendationApiRequest from "@/apiRequests/recommendation";
 import savedSearchApiRequest from "@/apiRequests/saved-search";
 import { Footer } from "@/components/footer";
 import { Header, type UserRole } from "@/components/header";
+import {
+  MatchingProgressBar,
+  readPersistedActiveJobId,
+  writePersistedActiveJobId,
+} from "@/components/matching-progress-bar";
 import { Button } from "@repo/ui/components/shadcn/button";
 import {
   Dialog,
@@ -36,7 +41,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@repo/ui/components/shadcn/dialog";
-import { Skeleton } from "@repo/ui/components/shadcn/skeleton";
 import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
 import type {
   GetMeResType,
@@ -50,6 +54,10 @@ import type {
 } from "@shared/types";
 import { getBookmarkErrorMessage } from "@/lib/utils";
 import { useActionPermission } from "@/hooks/use-action-permission";
+import {
+  JobCardListSkeleton,
+  SavedSearchesListSkeleton,
+} from "../../_components/freelancer-browse-skeletons";
 import { JobCard } from "../../_components/job-card";
 import { RecommendationExplanationDialog } from "../../_components/recommendation-explanation-dialog";
 import { HomeProfileSidebar } from "../../_components/home-profile-sidebar";
@@ -86,6 +94,7 @@ type FindWorkContentProps = {
   initialJobAlerts?: JobAlertType[];
   initialCategories?: JobCategoryBrowseItemType[];
   initialRecommendedJobs?: RecommendedJobType[];
+  initialRecommendedJobsUpdatedAt?: string | null;
   embedded?: boolean;
   basePath?: string;
   initialTab?: HomeTab;
@@ -100,41 +109,27 @@ const EMPTY_CATEGORIES: JobCategoryBrowseItemType[] = [];
 const EMPTY_RECOMMENDATIONS: RecommendedJobType[] = [];
 
 function JobListSkeleton() {
-  return (
-    <div className="space-y-4 font-sans" aria-hidden>
-      {Array.from({ length: 4 }).map((_, index) => (
-        <div
-          key={index}
-          className="rounded-2xl border border-border bg-card p-5 sm:p-6 space-y-3.5"
-        >
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Skeleton className="h-4 w-28 rounded-full" />
-              <Skeleton className="h-4 w-20 rounded-full" />
-            </div>
-            <div className="flex gap-2">
-              <Skeleton className="size-8 rounded-full" />
-              <Skeleton className="size-8 rounded-full" />
-            </div>
-          </div>
-          <Skeleton className="h-6 w-3/4 rounded-md" />
-          <Skeleton className="h-4 w-1/2 rounded-md" />
-          <Skeleton className="h-4 w-full rounded-md" />
-          <div className="flex items-center gap-2 pt-2">
-            <Skeleton className="h-6 w-16 rounded-full" />
-            <Skeleton className="h-6 w-20 rounded-full" />
-            <Skeleton className="h-6 w-14 rounded-full" />
-          </div>
-        </div>
-      ))}
-    </div>
-  );
+  return <JobCardListSkeleton />;
 }
 
 interface RecommendedJobFilterableExtra {
   category?: { slug?: string };
   hiringType?: string;
   proposalsCount?: number;
+}
+
+function formatRelativeUpdatedAt(
+  iso: string | null | undefined,
+  tRec: ReturnType<typeof useTranslations<"recommendation">>,
+): string {
+  if (!iso) return "";
+  const diffMs = Math.max(0, Date.now() - new Date(iso).getTime());
+  const mins = Math.floor(diffMs / 60_000);
+  if (mins < 1) return tRec("updatedJustNow");
+  if (mins < 60) return tRec("updatedMinutesAgo", { count: mins });
+  const hours = Math.floor(mins / 60);
+  if (hours < 24) return tRec("updatedHoursAgo", { count: hours });
+  return tRec("updatedDaysAgo", { count: Math.floor(hours / 24) });
 }
 
 export function FindWorkContent({
@@ -148,6 +143,7 @@ export function FindWorkContent({
   initialSavedSearches = EMPTY_SEARCHES,
   initialCategories = EMPTY_CATEGORIES,
   initialRecommendedJobs = EMPTY_RECOMMENDATIONS,
+  initialRecommendedJobsUpdatedAt = null,
   embedded = false,
   basePath,
   initialTab,
@@ -455,9 +451,10 @@ export function FindWorkContent({
     ) {
       setIsLoadingRecs(true);
       recommendationApiRequest
-        .getRecommendedJobs(15)
+        .getRecommendedJobs(5, false)
         .then((res) => {
           setRecommendedJobs(res.data.data ?? []);
+          setRecsUpdatedAt(res.data.updatedAt ?? null);
           setHasFetchedRecs(true);
         })
         .catch(() => {
@@ -470,17 +467,119 @@ export function FindWorkContent({
     }
   }, [activeTab, canViewRecommendedJobs, hasFetchedRecs, role]);
 
-  const refreshRecommendations = async () => {
-    setIsLoadingRecs(true);
+  const REFRESH_JOBS_STORAGE_KEY = "frevia_refresh_jobs_job_id";
+  const [refreshJobId, setRefreshJobIdState] = useState<string | null>(null);
+
+  useEffect(() => {
+    const restored = readPersistedActiveJobId(REFRESH_JOBS_STORAGE_KEY);
+    if (restored) {
+      setRefreshJobIdState(restored);
+    }
+  }, []);
+
+  const setRefreshJobId = useCallback((next: string | null) => {
+    setRefreshJobIdState(next);
+    writePersistedActiveJobId(REFRESH_JOBS_STORAGE_KEY, next);
+  }, []);
+  const [isStartingRefresh, setIsStartingRefresh] = useState(false);
+  const [isRefreshingRecs, setIsRefreshingRecs] = useState(false);
+  const [refreshPercent, setRefreshPercent] = useState<number | null>(null);
+  const [refreshError, setRefreshError] = useState<string | null>(null);
+  const [refreshCompletedToken, setRefreshCompletedToken] = useState(0);
+  const [recsUpdatedAt, setRecsUpdatedAt] = useState<string | null>(
+    () => initialRecommendedJobsUpdatedAt ?? null,
+  );
+  const [dismissingJobId, setDismissingJobId] = useState<number | null>(null);
+  const [confirmDismissJob, setConfirmDismissJob] = useState<{
+    id: number;
+    title: string;
+  } | null>(null);
+
+  const reloadRecommendedJobs = useCallback(async (fresh = true) => {
+    setIsRefreshingRecs(true);
     try {
-      const res = await recommendationApiRequest.getRecommendedJobs(15);
-      setRecommendedJobs(res.data.data ?? []);
+      const res = await recommendationApiRequest.getRecommendedJobs(5, fresh);
+      const isFallback = Boolean(res.data.notice || (fresh && res.data.fromCache));
+      const nextItems = res.data.data ?? [];
+      if (!isFallback || nextItems.length > 0) {
+        setRecommendedJobs(nextItems);
+      }
+      if (res.data.updatedAt !== undefined) {
+        setRecsUpdatedAt(res.data.updatedAt ?? null);
+      }
       setHasFetchedRecs(true);
-      toastSuccess({ message: tRec("refreshRecommendations") });
+      if (isFallback) {
+        const msg =
+          res.data.notice === "AI_FEATURE_DISABLED"
+            ? tRec("refreshMaintenance")
+            : tRec("refreshUnavailable");
+        setRefreshError(msg);
+        setRefreshJobId(null);
+        setIsRefreshingRecs(false);
+        toastError({ message: msg });
+      } else {
+        setRefreshError(null);
+        setRefreshJobId(null);
+        setIsRefreshingRecs(false);
+        setRefreshCompletedToken((n) => n + 1);
+        toastSuccess({ message: tRec("refreshJobsSuccess") });
+      }
     } catch {
-      toastError({ message: t("refreshRecommendationsFailed") });
+      const msg = tRec("refreshJobsFailed");
+      setRefreshError(msg);
+      setRefreshJobId(null);
+      setIsRefreshingRecs(false);
+      toastError({ message: msg });
     } finally {
-      setIsLoadingRecs(false);
+      setIsRefreshingRecs(false);
+    }
+  }, [tRec]);
+
+  const refreshRecommendations = async () => {
+    if (isStartingRefresh || isRefreshingRecs || refreshJobId) return;
+    setRefreshError(null);
+    setIsStartingRefresh(true);
+    try {
+      const res = await recommendationApiRequest.refreshJobs();
+      setRefreshJobId(res.data.jobId);
+      setIsStartingRefresh(false);
+    } catch (err: unknown) {
+      setIsStartingRefresh(false);
+      const status = (err as { status?: number })?.status;
+      if (status === 429) {
+        toastError({ message: tRec("refreshCooldown") });
+        return;
+      }
+      if (status !== 403 && status !== 404) {
+        const errObj = err as {
+          code?: string;
+          response?: { code?: string; error?: { code?: string } };
+        };
+        const code =
+          errObj?.response?.error?.code ?? errObj?.response?.code ?? errObj?.code;
+        const msg =
+          code === "AI_FEATURE_DISABLED" || code === "AI_WORKER_PAUSED"
+            ? tRec("refreshMaintenance")
+            : tRec("refreshUnavailable");
+        setRefreshError(msg);
+        toastError({ message: msg });
+        return;
+      }
+      await reloadRecommendedJobs(true);
+    }
+  };
+
+  const handleDismissJob = async (jobId: number) => {
+    setDismissingJobId(jobId);
+    try {
+      await recommendationApiRequest.dismiss("jd", jobId, "not_relevant");
+      setRecommendedJobs((prev) => prev.filter((item) => item.job.id !== jobId));
+      setConfirmDismissJob(null);
+      toastSuccess({ message: tRec("dismissJobSuccess") });
+    } catch {
+      toastError({ message: tRec("dismissJobFailed") });
+    } finally {
+      setDismissingJobId(null);
     }
   };
 
@@ -813,22 +912,58 @@ export function FindWorkContent({
                   {/* TAB 1: BEST MATCHES */}
                   {activeTab === "best-matches" && canViewRecommendedJobs && (
                     <div>
-                      <div className="flex items-center justify-between pb-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-2">
                         <span className="text-xs text-muted-foreground">
                           {t("recsSubtitle")}
                         </span>
-                        <button
-                          type="button"
-                          disabled={isLoadingRecs}
-                          onClick={refreshRecommendations}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground hover:text-foreground cursor-pointer disabled:opacity-50"
-                        >
-                          <RefreshCw className="size-3" />
-                          <span>{t("refresh")}</span>
-                        </button>
+                        <div className="flex items-center gap-2">
+                          {recsUpdatedAt && (
+                            <span className="text-[11px] text-muted-foreground">
+                              {formatRelativeUpdatedAt(recsUpdatedAt, tRec)}
+                            </span>
+                          )}
+                          <button
+                            type="button"
+                            disabled={isLoadingRecs || isStartingRefresh || isRefreshingRecs || Boolean(refreshJobId)}
+                            onClick={refreshRecommendations}
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground hover:text-foreground cursor-pointer disabled:opacity-60"
+                          >
+                            <RefreshCw
+                              className={`size-3 ${isStartingRefresh || isRefreshingRecs || refreshJobId ? "animate-spin text-primary" : ""}`}
+                            />
+                            <span>
+                              {refreshPercent !== null
+                                ? `${t("refresh")} (${refreshPercent}%)`
+                                : t("refresh")}
+                            </span>
+                          </button>
+                        </div>
                       </div>
 
-                      {!hasFetchedRecs || isLoadingRecs ? (
+                      <MatchingProgressBar
+                        jobId={refreshJobId}
+                        isSubmitting={isStartingRefresh}
+                        isRefreshing={isRefreshingRecs}
+                        refreshError={refreshError}
+                        completedToken={refreshCompletedToken}
+                        onJobReady={() => {
+                          void reloadRecommendedJobs(true).finally(() => {
+                            setRefreshJobId(null);
+                          });
+                        }}
+                        onPollError={(msg) => {
+                          setRefreshError(msg);
+                          setRefreshJobId(null);
+                          toastError({ message: msg });
+                        }}
+                        onProgressChange={setRefreshPercent}
+                        onClose={() => {
+                          setRefreshJobId(null);
+                          setRefreshError(null);
+                        }}
+                      />
+
+                      {!hasFetchedRecs || (isLoadingRecs && recommendedJobs.length === 0) ? (
                         <JobListSkeleton />
                       ) : filteredRecommendedJobs.length === 0 ? (
                         <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-card px-6 py-14 text-center font-sans">
@@ -849,14 +984,14 @@ export function FindWorkContent({
                                   href="/freelancer/profile"
                                   className="inline-flex items-center rounded-lg bg-[#0069D3] text-white hover:bg-[#005bb8] px-4 py-2 text-xs font-medium"
                                 >
-                                  Update profile
+                                  {tRec("updateProfile")}
                                 </Link>
                                 <button
                                   type="button"
                                   onClick={() => handleTabSelect("most-recent")}
                                   className="inline-flex items-center rounded-lg border border-border bg-card hover:bg-muted/50 px-4 py-2 text-xs font-medium text-foreground cursor-pointer"
                                 >
-                                  Browse recent jobs
+                                  {tRec("browseRecentJobs")}
                                 </button>
                               </>
                             ) : (
@@ -883,33 +1018,51 @@ export function FindWorkContent({
                       ) : (
                         <div className="space-y-3">
                           {filteredRecommendedJobs.map((rec, index) => (
-                            <JobCard
-                              key={`rec-${rec.job.id}`}
-                              job={rec.job}
-                              index={index}
-                              jobBaseUrl={jobBaseUrl}
-                              filterBasePath={effectiveBasePath}
-                              canBookmark={canBookmark}
-                              isBookmarked={bookmarkedSlugs.has(rec.job.slug)}
-                              isBookmarkPending={
-                                pendingBookmarkSlug === rec.job.slug
-                              }
-                              onToggleBookmark={toggleBookmark}
-                              matchScore={rec.score}
-                              components={rec.components}
-                              recommendationId={rec.recommendationId}
-                              onViewExplanation={
-                                canViewRecommendationExplanation
-                                  ? (id, jobTitle) =>
-                                      handleViewExplanation(
-                                        id,
-                                        jobTitle,
-                                        rec.components,
-                                        rec.score,
-                                      )
-                                  : undefined
-                              }
-                            />
+                            <div key={`rec-${rec.job.id}`} className="space-y-1">
+                              <JobCard
+                                job={rec.job}
+                                index={index}
+                                jobBaseUrl={jobBaseUrl}
+                                filterBasePath={effectiveBasePath}
+                                canBookmark={canBookmark}
+                                isBookmarked={bookmarkedSlugs.has(rec.job.slug)}
+                                isBookmarkPending={
+                                  pendingBookmarkSlug === rec.job.slug
+                                }
+                                onToggleBookmark={toggleBookmark}
+                                matchScore={rec.score}
+                                components={rec.components}
+                                recommendationId={rec.recommendationId}
+                                onViewExplanation={
+                                  canViewRecommendationExplanation
+                                    ? (id, jobTitle) =>
+                                        handleViewExplanation(
+                                          id,
+                                          jobTitle,
+                                          rec.components,
+                                          rec.score,
+                                        )
+                                    : undefined
+                                }
+                              />
+                              <div className="flex justify-end pr-2">
+                                <button
+                                  type="button"
+                                  disabled={dismissingJobId === rec.job.id}
+                                  onClick={() =>
+                                    setConfirmDismissJob({
+                                      id: rec.job.id,
+                                      title: rec.job.title,
+                                    })
+                                  }
+                                  className="text-[11px] text-muted-foreground hover:text-foreground cursor-pointer disabled:opacity-50"
+                                >
+                                  {dismissingJobId === rec.job.id
+                                    ? tRec("dismissing")
+                                    : tRec("dismissJob")}
+                                </button>
+                              </div>
+                            </div>
                           ))}
                         </div>
                       )}
@@ -993,9 +1146,7 @@ export function FindWorkContent({
                   {activeTab === "saved-searches" && canViewSavedSearches && (
                     <div className="space-y-3">
                       {isLoadingSavedSearches && savedSearches.length === 0 ? (
-                        <div className="flex items-center justify-center rounded-2xl border border-border bg-card/40 py-14">
-                          <Loader2 className="size-6 animate-spin text-muted-foreground" />
-                        </div>
+                        <SavedSearchesListSkeleton />
                       ) : savedSearches.length === 0 ? (
                         <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card/40 px-6 py-14 text-center font-sans">
                           <Bookmark className="size-10 text-muted-foreground mb-3" />
@@ -1157,6 +1308,60 @@ export function FindWorkContent({
         categories={initialCategories}
         onApply={applySavedSearch}
       />
+
+      {/* Dismiss Job Recommendation Confirmation Dialog */}
+      {confirmDismissJob && (
+        <Dialog
+          open
+          onOpenChange={(nextOpen) => {
+            if (!nextOpen && dismissingJobId === null) {
+              setConfirmDismissJob(null);
+            }
+          }}
+        >
+          <DialogContent className="sm:max-w-sm rounded-2xl border border-border bg-card p-6 shadow-2xl font-sans">
+            <DialogHeader>
+              <DialogTitle className="text-base font-bold text-foreground">
+                {tRec("dismissJobConfirmTitle")}
+              </DialogTitle>
+              <DialogDescription className="text-xs text-muted-foreground">
+                {tRec("dismissJobConfirmDesc", {
+                  title: confirmDismissJob.title,
+                })}
+              </DialogDescription>
+            </DialogHeader>
+            <DialogFooter className="mt-3 flex gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="rounded-full text-xs"
+                disabled={dismissingJobId === confirmDismissJob.id}
+                onClick={() => setConfirmDismissJob(null)}
+              >
+                {tRec("dismissCancelBtn")}
+              </Button>
+              <Button
+                type="button"
+                variant="destructive"
+                size="sm"
+                className="rounded-full text-xs font-semibold"
+                disabled={dismissingJobId === confirmDismissJob.id}
+                onClick={() => void handleDismissJob(confirmDismissJob.id)}
+              >
+                {dismissingJobId === confirmDismissJob.id ? (
+                  <>
+                    <Loader2 className="size-3.5 mr-1.5 animate-spin" />
+                    {tRec("dismissing")}
+                  </>
+                ) : (
+                  tRec("dismissJobConfirmBtn")
+                )}
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      )}
 
       {/* Delete Saved Search Confirmation Dialog */}
       {deletingSavedSearch && (

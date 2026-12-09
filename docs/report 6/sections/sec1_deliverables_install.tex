@@ -1,12 +1,12 @@
 % =============================================================================
 % PART A: DELIVERABLE PACKAGE & INSTALLATION GUIDES (A1, A2.1 - A2.4)
-% Project: Frevia - AI-Powered Freelance Marketplace & Community Platform
+% Project: Frevia: Intelligent Freelance Marketplace Platform
 % In Charge: Nguyen Tien Thuan (CE181024)
 % =============================================================================
 
 \section{Deliverable Package}
 
-The official release package (\textit{Release Package v1.0}) of the \textbf{Frevia -- AI-Powered Freelance Marketplace \& Community Platform} project encompasses the complete monorepo source codebase, database migration schemas, automated seed scripts, containerization specifications, and the comprehensive suite of engineering reports from Report 1 through Report 7. Table~\ref{tab:deliverable_package} outlines the deliverable inventory:
+{\sloppy The official release package (\textit{Release Package v1.0}) of the \hlname{Frevia: Intelligent Freelance \mbox{Marketplace} Platform} project encompasses the complete monorepo source codebase, database migration schemas, automated seed scripts, containerization specifications, and the comprehensive suite of engineering reports from Report 1 through Report 7. Table~\ref{tab:deliverable_package} outlines the deliverable inventory:\par}
 
 \renewcommand{\arraystretch}{1.45}
 \setlength{\tabcolsep}{5pt}
@@ -21,7 +21,7 @@ The official release package (\textit{Release Package v1.0}) of the \textbf{Frev
 1 & Project Schedule \& Tracking & Comprehensive project roadmap, milestone tracking, resource allocations, and sprint burndown schedules. & \texttt{v1.0 (.xlsx)} \\ \hline
 2 & Product Backlog & Prioritized list of User Stories, Use Cases, acceptance criteria, and story point estimations across all modules. & \texttt{v1.0 (.xlsx)} \\ \hline
 3 & Source Codes (Monorepo) & Full application source code managed via \textbf{Turborepo} and \textbf{pnpm workspaces}: Backend REST/WebSocket API (\texttt{apps/api} -- NestJS 11, Prisma 7), Frontend Web App (\texttt{apps/web} -- Next.js 16, React 19, Tailwind CSS v4), and shared packages (\texttt{packages/shared-type}, \texttt{packages/ui}). & \texttt{v1.0.0 (Git)} \\ \hline
-4 & Database Scripts \& Seed Data & PostgreSQL relational schema containing 71 entity models (\texttt{apps/api/prisma/schema.prisma}), 72 sequential migration folders, and automated database seeders (\texttt{apps/api/src/seed-datas/}). & \texttt{v1.0 (.prisma/.ts)} \\ \hline
+4 & Database Scripts \& Seed Data & PostgreSQL relational schema containing \revtext{71 entity models} (\texttt{apps/api/prisma/schema.prisma}), 72 sequential migration folders, and automated database seeders (\texttt{apps/api/src/seed-datas/}). & \texttt{v1.0 (.prisma/.ts)} \\ \hline
 5 & Technical Reports (R1--R7) & Complete formal documentation suite complying with FPT University Capstone Project standards: Report 1 (Introduction), Report 2 (Project Management Plan), Report 3 (SRS), Report 4 (SDS), Report 5 (Testing Document), Report 6 (User Guides), and Report 7 (Final Report). & \texttt{v1.0 (.pdf/.tex)} \\ \hline
 6 & Unit \& Integration Test Cases & Comprehensive unit test specification covering 246 API and service functions (\texttt{UF-01} to \texttt{UF-246} in \texttt{Report5\_Unit Test.xls}) and automated Jest test suites (\texttt{apps/api/src/**/*.spec.ts}). & \texttt{v1.0 (.xls/.ts)} \\ \hline
 7 & Defects \& Issues Log & Defect tracking ledger logging bug discoveries, severity categorizations, reproduction steps, root cause analyses, and resolution statuses. & \texttt{v1.0 (.xlsx)} \\ \hline
@@ -162,7 +162,7 @@ corepack prepare pnpm@latest --activate
 
 Open Windows PowerShell or a Unix terminal and execute the verification commands shown above:
 \begin{itemize}[leftmargin=1.5em,itemsep=3pt]
-  \item \rbadge{1} Execute \texttt{git --version} $\rightarrow$ confirms Git version (e.g., \texttt{git version 2.47.1.windows.1}).
+  \item \rbadge{1} Execute \texttt{git --version} $\rightarrow$ confirms Git version (e.g., \texttt{git version 2.47.1.\allowbreak{}windows.1}).
   \item \rbadge{2} Execute \texttt{node -v} $\rightarrow$ confirms Node.js LTS version (e.g., \texttt{v22.12.0}).
   \item \rbadge{3} Execute \texttt{pnpm -v} $\rightarrow$ confirms pnpm version (e.g., \texttt{9.15.0}).
   \item \rbadge{4} Execute \texttt{docker -v} and \texttt{docker compose version} $\rightarrow$ confirms Docker Desktop engine (e.g., \texttt{Docker version 27.4.0, build bde2b89}) and Docker Compose plugin (e.g., \texttt{Docker Compose version v2.31.0}).
@@ -170,7 +170,7 @@ Open Windows PowerShell or a Unix terminal and execute the verification commands
 
 \subsection{Third-Party Services Configuration \& Environment Variables}
 
-The \textbf{Frevia} platform integrates several external cloud APIs to support authentication, asset storage, real-time communications, secure escrow payments, and AI capabilities:
+The \textbf{Frevia} platform integrates \revtext{several external cloud services (for authentication, asset storage, email notifications, and escrow payments) alongside containerized internal AI microservices}:
 
 \renewcommand{\arraystretch}{1.45}
 \setlength{\tabcolsep}{5pt}
@@ -186,7 +186,7 @@ The \textbf{Frevia} platform integrates several external cloud APIs to support a
 \textbf{Gmail SMTP} & \texttt{EMAIL\_USERNAME} \newline \texttt{EMAIL\_PASSWORD} & Gmail account credentials (\texttt{smtp.gmail.com}) for 6-digit email OTPs and transactional notifications. \\ \hline
 \textbf{Cloudinary CDN} & \texttt{CLOUDINARY\_\allowbreak{}CLOUD\_NAME} \newline \texttt{CLOUDINARY\_\allowbreak{}API\_KEY} \newline \texttt{CLOUDINARY\_\allowbreak{}API\_SECRET} & High-performance cloud hosting and image optimization for avatars, portfolios, and job attachments. \\ \hline
 \textbf{Stripe Connect} & \texttt{STRIPE\_\allowbreak{}SECRET\_KEY} \newline \texttt{STRIPE\_\allowbreak{}WEBHOOK\_SECRET} & Milestone escrow payment processing, customer checkouts, and automated freelancer payouts. \\ \hline
-\textbf{Containerized AI \& Moderation} & \texttt{AI\_SERVICE\_URL}, \texttt{FREVIA\_AI\_URL} \newline \texttt{AI\_MODERATION\_URL} (optional) & Internal FastAPI services (\texttt{id-verification} on \texttt{8001} and \texttt{cv-matching} on \texttt{8000} backed by \texttt{OLLAMA\_URL} inside \texttt{cv-matching}), plus optional external text moderation (\texttt{8002}). \\ \hline
+\rowcolor{revBg}\textbf{Containerized AI \& Moderation} & \texttt{AI\_SERVICE\_URL}, \texttt{FREVIA\_\allowbreak{}AI\_MATCHING\_URL} \newline \texttt{AI\_MODERATION\_URL} (optional) & Internal FastAPI services (\texttt{id-verification} on \texttt{8001} and \texttt{cv-matching} on \texttt{8003} backed by \texttt{OLLAMA\_URL} inside \texttt{cv-matching}), plus \revtext{configurable internal/host text moderation} (\texttt{8002}). \\ \hline
 \end{longtable}
 
 \subsection{Monorepo Setup, Dependencies \& Database Initialization}
@@ -218,8 +218,8 @@ The \textbf{Frevia} platform integrates several external cloud APIs to support a
 DIRECT_URL="postgresql://frevia_user:frevia_password@localhost:5432/frevia?schema=public"
 ACCESS_TOKEN_SECRET="frevia_dev_access_token_secret_change_me"
 REFRESH_TOKEN_SECRET="frevia_dev_refresh_token_secret_change_me"
-AI_SERVICE_URL="http://127.0.0.1:8000"
-FREVIA_AI_URL="http://127.0.0.1:8001"
+AI_SERVICE_URL="http://127.0.0.1:8001"
+FREVIA_AI_MATCHING_URL="http://127.0.0.1:8003"
 AI_MODERATION_URL="http://127.0.0.1:8002"
 PORT=3000
 \end{lstlisting}

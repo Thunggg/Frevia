@@ -1,13 +1,14 @@
 % =============================================================================
-% PART B - MODULES 32 & 42: PROPOSAL MANAGEMENT & AI RECOMMENDATION
-% (UC-34.01 - UC-34.09, UC-44.01)
+% PART B - MODULES 32, 44, 51 & CV PARSING: PROPOSAL MANAGEMENT, AI MATCHING,
+% AI OPERATIONS & AI CV PARSING
+% (UC-34.01 - UC-34.09, UC-44.01 - UC-44.07, UC-51.01 - UC-51.02, UC-07.07)
 % In Charge: Tran Phat Tai (CE181632)
 % =============================================================================
 
 \newpage
-\subsection{Modules 32 \& 42: Proposal Management \& AI Job--Freelancer Recommendation}
+\subsection{Modules 32, 42, 51 \& CV Parsing: Proposal Management, AI Matching, AI Operations \& CV Parsing}
 
-The Proposal Management module orchestrates competitive bidding between identity-verified Freelancers and Clients---covering draft authoring, submission with budget/deadline safeguards, editing, withdrawal, client pipeline review, rejection, and one-click contract creation upon hiring. Complementing this flow, the AI Recommendation engine ranks open jobs for Freelancers (\texttt{cv2jd}) and qualified candidates for Clients (\texttt{jd2cv}) using hybrid semantic, skill, experience, and budget scoring.
+The Proposal Management module orchestrates competitive bidding between identity-verified Freelancers and Clients---covering draft authoring, submission with budget/deadline safeguards, editing, withdrawal, client pipeline review, rejection, and one-click contract creation upon hiring. Complementing this workflow, the AI Matching module (\texttt{UC-44.01}--\texttt{UC-44.07}) ranks open jobs for Freelancers and eKYC-verified available candidates for Clients via two-stage PostgreSQL \texttt{pgvector} semantic retrieval, hybrid deterministic reranking, real-time SSE refresh progress, two-layer evidence-grounded match explanations, and permanent feed dismissal. Operational governance (\texttt{UC-51.01}--\texttt{UC-51.02}) provides Administrators with immediate per-feature AI kill switches alongside transactional background embedding synchronization, while AI CV Parsing (\texttt{UC-07.07}) lets Freelancers extract structured profile drafts from PDF resumes with verbatim CV evidence before selectively applying changes.
 
 % -----------------------------------------------------------------------------
 \subsubsection{M32.01 -- View My Proposals List (UC-34.01)}
@@ -245,27 +246,238 @@ The Proposal Management module orchestrates competitive bidding between identity
 
 % -----------------------------------------------------------------------------
 \newpage
-\subsubsection{M42.01 -- AI Job \& Freelancer Recommendations (UC-44.01)}
+\begin{yellowhl}
+\subsubsection{M42.01 -- View Best Matches (UC-44.01)}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=2pt,parsep=0pt]
+  \item \textbf{Screen Name \& Route Path:} Best Matches Recommendation Feed -- \texttt{/freelancer/\allowbreak{}find-work/\allowbreak{}best-matches}.
+  \item \textbf{Target Actor:} Freelancer (Authenticated).
+  \item \textbf{Before You Begin:} Sign in as a Freelancer and populate your profile title, skills, portfolio, or PDF CV so the AI matching engine can compute semantic and skill compatibility.
+\end{itemize}
+\end{yellowhl}
+\begin{figure}[H]\centering
+  \vspace{-4pt}
+  \includegraphics[width=0.76\textwidth]{images/jobs_proposals/m44_01_view_best_matches_guide.png}
+  \vspace{-4pt}
+  \caption{Freelancer Best Matches feed displaying Top 5 AI-ranked open jobs, cache freshness, match percentage, and dismissal controls}
+  \label{fig:m44_01_view_best_matches}
+\end{figure}
+\begin{yellowhl}
+\vspace{-6pt}\paragraph{Step-by-Step User Guide:}
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt,topsep=2pt,parsep=0pt]
+  \item \rbadge{1} \textbf{Select Best Matches Tab (Top 5):} Open \textbf{Find Work} $\rightarrow$ \textbf{Best Matches} to load up to five open jobs matching your profile, skills, portfolio, and CV (24-hour cache-first strategy, 25\% minimum compatibility floor).
+  \item \rbadge{2} \textbf{Check Cache Age \& Refresh:} Review the freshness indicator (e.g., \textit{Updated 2h ago}) or click \textbf{Refresh} to trigger a live re-scoring pass after updating your skills or CV.
+  \item \rbadge{3} \textbf{Inspect Match \% \& Details:} Check each card's compatibility badge (e.g., \textit{89\% MATCH DETAILS}) and click \textbf{Details} for the multi-factor breakdown and grounded explanation (UC-44.05).
+  \item \rbadge{4} \textbf{Dismiss Irrelevant Match:} Click \textbf{Not interested $\bullet$ Hide} to permanently hide a card from your AI feed (UC-44.07), or click the job title to view details and submit a proposal.
+\end{enumerate}
+\vspace{-4pt}\paragraph{After You Submit (Result \& Troubleshooting):}
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=2pt,parsep=0pt]
+  \item \textbf{What Happens Next:} Closed, expired, deleted, self-posted, already applied, and dismissed jobs are automatically excluded before ranking so only actionable open opportunities appear.
+  \item \textbf{Troubleshooting \& Common Messages:} Incomplete profiles prompt you to add skills or a CV; if an Admin disables the feature via kill switch (UC-51.01), a maintenance notice appears without blocking \textbf{Most Recent}.
+\end{itemize}
+
+% -----------------------------------------------------------------------------
+\end{yellowhl}
+\newpage
+\begin{yellowhl}
+\subsubsection{M42.02 -- Refresh Best Matches \& Track Real-Time Progress (UC-44.02 \& UC-44.06)}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{Screen Name \& Route Path:} Best Matches Live Refresh Progress -- \texttt{/freelancer/\allowbreak{}find-work/\allowbreak{}best-matches} (backed by \texttt{POST /api/\allowbreak{}recommendations/\allowbreak{}jobs/\allowbreak{}refresh} and SSE \texttt{GET /api/\allowbreak{}recommendations/\allowbreak{}jobs/\allowbreak{}stream}).
+  \item \textbf{Target Actor:} Freelancer (Authenticated).
+  \item \textbf{Before You Begin:} Open the \textbf{Best Matches} tab; ensure at least 30 seconds have elapsed since your previous manual refresh request.
+\end{itemize}
+\end{yellowhl}
+\begin{figure}[H]\centering
+  \includegraphics[width=0.67\textwidth]{images/jobs_proposals/m44_02_refresh_progress_guide.png}
+  \caption{Real-time SSE refresh progress bar on Best Matches keeping cached recommendations visible during re-scoring}
+  \label{fig:m44_02_refresh_progress}
+\end{figure}
+\begin{yellowhl}
+\paragraph{Step-by-Step User Guide:}
+\begin{enumerate}[leftmargin=1.8em,itemsep=1.5pt]
+  \item \rbadge{1} \textbf{Click Refresh (30s Cooldown):} Click the \textbf{Refresh} button to synchronize your latest profile embedding into PostgreSQL \texttt{pgvector} and run a fresh two-stage retrieval and hybrid reranking pass.
+  \item \rbadge{2} \textbf{Monitor Live SSE Matching Progress Bar:} Track real-time phase status (e.g., \textit{Updating recommendations......}) streamed via Server-Sent Events (with automatic status polling fallback if the stream drops).
+  \item \rbadge{3} \textbf{Continue Browsing Preserved Matches:} Previously cached recommendation cards remain visible and clickable while re-scoring runs; upon completion, the Top 5 list updates in place and resets the \textit{Updated} timestamp.
+\end{enumerate}
+\paragraph{After You Submit (Result \& Troubleshooting):}
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{What Happens Next:} Concurrent refresh triggers reuse the active in-flight job (idempotent deduplication) instead of spawning duplicate AI workloads.
+  \item \textbf{Troubleshooting \& Common Messages:} Clicking \textbf{Refresh} again within 30 seconds displays a non-destructive cooldown alert (HTTP 429) while preserving existing cards; if the AI matching service times out, the progress banner displays a retry option without wiping cached matches.
+\end{itemize}
+
+% -----------------------------------------------------------------------------
+\end{yellowhl}
+\newpage
+\begin{yellowhl}
+\subsubsection{M42.03 -- View \& Refresh Recommended Freelancers (UC-44.03 \& UC-44.04)}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=2pt,parsep=0pt]
+  \item \textbf{Screen Name \& Route Path:} AI Recommended Candidates Panel -- \texttt{/client/\allowbreak{}jobs/\allowbreak{}[jobId]}.
+  \item \textbf{Target Actor:} Client (Job Owner).
+  \item \textbf{Before You Begin:} Sign in as a Client and open one of your \texttt{OPEN} job postings from \textbf{My Jobs} (\texttt{/client/\allowbreak{}jobs}).
+\end{itemize}
+\end{yellowhl}
+\begin{figure}[H]\centering
+  \vspace{-4pt}
+  \includegraphics[width=0.76\textwidth]{images/jobs_proposals/m44_03_recommended_freelancers_guide.png}
+  \vspace{-4pt}
+  \caption{Client AI Recommended Candidates panel displaying Top 10 eKYC-verified available freelancers, sub-scores, and Refresh control}
+  \label{fig:m44_03_recommended_freelancers}
+\end{figure}
+\begin{yellowhl}
+\vspace{-6pt}\paragraph{Step-by-Step User Guide:}
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt,topsep=2pt,parsep=0pt]
+  \item \rbadge{1} \textbf{Inspect AI Recommended Candidates (Top 10):} View up to ten eKYC-verified, available Freelancers ranked for this job (24-hour cache-first strategy, 25\% minimum compatibility floor).
+  \item \rbadge{2} \textbf{Refresh Candidate Ranking:} Check the freshness label (e.g., \textit{Updated 7m ago}) and click \textbf{Refresh} after editing job skills or budget to re-rank candidates (UC-44.04, 30s per-job cooldown with live progress).
+  \item \rbadge{3} \textbf{Review Match \% \& Details Breakdown:} Inspect each candidate's score (e.g., \textit{56\% Match}), inline \textit{Skills}/\textit{Relevance} percentages, and skill tags, or click \textbf{Details} for the full explanation modal.
+  \item \rbadge{4} \textbf{Act on Candidate Card:} Click \textbf{View profile}, \textbf{Message}, \textbf{Details}, or \textbf{Hide} to inspect portfolio credentials, start a chat, view match reasoning, or permanently dismiss the candidate.
+\end{enumerate}
+\vspace{-4pt}\paragraph{After You Submit (Result \& Troubleshooting):}
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=2pt,parsep=0pt]
+  \item \textbf{What Happens Next:} Unverified, unavailable, self-owned, already applied, and dismissed Freelancers are excluded automatically before ranking.
+  \item \textbf{Troubleshooting \& Common Messages:} Accessing another Client's job returns HTTP 403 \textit{Forbidden}; closed or draft jobs do not trigger candidate refresh.
+\end{itemize}
+
+% -----------------------------------------------------------------------------
+\end{yellowhl}
+\newpage
+\begin{yellowhl}
+\subsubsection{M42.04 -- View AI Match Explanation (UC-44.05)}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=2pt,parsep=0pt]
+  \item \textbf{Screen Name \& Route Path:} Profile Match Details Modal -- triggered from \texttt{/\allowbreak{}freelancer/\allowbreak{}find-\allowbreak{}work/\allowbreak{}best-\allowbreak{}matches} or \texttt{/\allowbreak{}client/\allowbreak{}jobs/\allowbreak{}[jobId]}.
+  \item \textbf{Target Actor:} Freelancer (own recommended job) or Client (own job's recommended candidate).
+  \item \textbf{Before You Begin:} Click \textbf{DETAILS} on any AI recommendation card in \textbf{Best Matches} or \textbf{AI Recommended Candidates}.
+\end{itemize}
+\end{yellowhl}
+\begin{figure}[H]\centering
+  \vspace{-4pt}
+  \includegraphics[width=0.76\textwidth]{images/jobs_proposals/m44_05_ai_match_explanation_guide.png}
+  \vspace{-4pt}
+  \caption{Profile Match Details dialog displaying Layer 1 deterministic breakdown, matched skills, actionable tip, and Layer 2 evidence claims}
+  \label{fig:m44_05_ai_match_explanation}
+\end{figure}
+\begin{yellowhl}
+\vspace{-6pt}\paragraph{Step-by-Step User Guide:}
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt,topsep=2pt,parsep=0pt]
+  \item \rbadge{1} \textbf{Review Multi-Factor Score Breakdown (Layer 1):} Inspect the overall score (e.g., \textit{89\% Match}) alongside the four deterministic component bars: \textbf{Skills}, \textbf{Experience}, \textbf{Budget}, and \textbf{Relevance}.
+  \item \rbadge{2} \textbf{Inspect Matched \& Missing Skills:} Review verified green \textbf{Matched skills} badges alongside any detected skill gaps against job requirements.
+  \item \rbadge{3} \textbf{Read Role-Specific Actionable Tip:} Review tailored guidance (\textit{Tip to strengthen your proposal} for Freelancers, or candidate screening guidance for Clients).
+  \item \rbadge{4} \textbf{Inspect Overview \& Verbatim Evidence Claims (Layer 2):} Read the \textbf{Match Overview} and source-verified \textbf{MATCHED REQUIREMENTS} evidence snippets grounded in profile/CV and job text.
+\end{enumerate}
+\vspace{-4pt}\paragraph{After You Submit (Result \& Troubleshooting):}
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=2pt,parsep=0pt]
+  \item \textbf{What Happens Next:} Generated explanations are cached by match record so reopening \textbf{Details} returns immediately without redundant LLM calls.
+  \item \textbf{Troubleshooting \& Common Messages:} Enforces ownership checks and a 10 req/min per-user rate limit (HTTP 429); if the LLM layer times out or is unavailable, the modal gracefully displays the complete Layer 1 deterministic breakdown.
+\end{itemize}
+
+% -----------------------------------------------------------------------------
+\end{yellowhl}
+\newpage
+\begin{yellowhl}
+\subsubsection{M42.05 -- Dismiss Match Recommendation (UC-44.07)}
 
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-  \item \textbf{Screen Name \& Route Path:} Best Matches Recommendation Feed -- \texttt{/freelancer/\allowbreak{}find-work/\allowbreak{}best-matches}; Client Candidate Ranking API -- \texttt{GET /api/\allowbreak{}recommendations/\allowbreak{}freelancers}.
-  \item \textbf{Target Actor:} Freelancer, Client, AI Recommendation System.
-  \item \Needspace{6\baselineskip}\textbf{Before You Begin:} Complete your Freelancer profile and skills (and optionally upload a PDF CV) for optimal AI matching accuracy.
+  \item \textbf{Screen Name \& Route Path:} Hide Recommendation Confirmation Dialog -- \texttt{/\allowbreak{}freelancer/\allowbreak{}find-\allowbreak{}work/\allowbreak{}best-\allowbreak{}matches} or \texttt{/\allowbreak{}client/\allowbreak{}jobs/\allowbreak{}[jobId]}.
+  \item \textbf{Target Actor:} Freelancer or Client (Job Owner).
+  \item \textbf{Before You Begin:} Click \textbf{Not interested $\bullet$ Hide} on a recommended job card (Freelancer) or \textbf{Hide} on a recommended candidate card (Client).
 \end{itemize}
+\end{yellowhl}
 \begin{figure}[H]\centering
-  \includegraphics[width=0.90\textwidth]{images/jobs_proposals/m42_01_ai_job_recommendations_guide.png}
-  \caption{Freelancer Best Matches feed displaying AI composite match percentages, Details links, and Refresh}
-  \label{fig:m42_01_ai_job_recommendations}
+  \includegraphics[width=0.78\textwidth]{images/jobs_proposals/m44_07_dismiss_match_guide.png}
+  \caption{Hide job recommendation confirmation modal preventing accidental permanent dismissal from the AI feed}
+  \label{fig:m44_07_dismiss_match}
 \end{figure}
-\Needspace{6\baselineskip}\paragraph{Step-by-Step User Guide:}
+\begin{yellowhl}
+\paragraph{Step-by-Step User Guide:}
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \rbadge{1} \textbf{Confirm Permanent Feed Dismissal:} Read the confirmation prompt verifying the exact job (or candidate) that will be hidden from your AI recommendations while remaining discoverable through manual search.
+  \item \rbadge{2} \textbf{Cancel to Keep Item:} Click \textbf{Cancel} (or the top-right close icon) if you want to keep the recommendation visible in your feed.
+  \item \rbadge{3} \textbf{Confirm Hide Recommendation:} Click the red \textbf{Hide recommendation} button to record the dismissal permanently.
+\end{enumerate}
+\paragraph{After You Submit (Result \& Troubleshooting):}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{What Happens Next:} The card disappears immediately from the active list, and the dismissal record is persisted idempotently in PostgreSQL so future refreshes (UC-44.02/UC-44.04) never re-surface that job--freelancer pair.
+  \item \textbf{Troubleshooting \& Common Messages:} Attempting to dismiss a recommendation belonging to another user or a job you do not own returns HTTP 403 \textit{Forbidden}.
+\end{itemize}
+
+% -----------------------------------------------------------------------------
+\end{yellowhl}
+\newpage
+\begin{yellowhl}
+\subsubsection{M51.01 -- AI Feature Kill Switches \& Auto-Index Embedding (UC-51.01 \& UC-51.02)}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{Screen Name \& Route Path:} AI Matching Operations Console -- \texttt{/admin/\allowbreak{}ai-ops} (with background transactional outbox worker for \texttt{UC-51.02}).
+  \item \textbf{Target Actor:} Administrator (with \texttt{ai\_ops.manage} RBAC permission) and System Background Worker.
+  \item \textbf{Before You Begin:} Sign in to the Admin portal using an Administrator account authorized to manage AI operations.
+\end{itemize}
+\end{yellowhl}
+\begin{figure}[H]\centering
+  \vspace{-4pt}
+  \includegraphics[width=0.72\textwidth]{images/admin/m51_01_admin_ai_ops_guide.png}
+  \vspace{-4pt}
+  \caption{Admin AI Matching Operations console with per-feature kill switches, optional audit reason input, and immediate Disable/Enable toggles}
+  \label{fig:m51_01_admin_ai_ops}
+\end{figure}
+\begin{yellowhl}
+\vspace{-4pt}\paragraph{Step-by-Step User Guide:}
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt,topsep=2pt,parsep=0pt]
+  \item \rbadge{1} \textbf{Open AI Ops \& Indexing:} Select \textbf{AI Ops \& Indexing} from the left Admin navigation menu to inspect live runtime flags for every AI matching and CV parsing capability.
+  \item \rbadge{2} \textbf{Review Per-Feature AI Kill Switches:} Check the real-time \texttt{ENABLED} / \texttt{DISABLED} state and last-updated timestamp for \textbf{Parse \& Apply CV}, \textbf{View Best Matches}, \textbf{Recommended Freelancers}, and \textbf{AI Match Explanation}.
+  \item \rbadge{3} \textbf{Enter Audit Reason (Optional):} Type an operational justification (e.g., \textit{scheduled maintenance} or \textit{upstream LLM outage}) in the feature's text box for audit traceability.
+  \item \rbadge{4} \textbf{Click Disable / Enable Immediately:} Click \textbf{Disable} (or \textbf{Enable}) to apply the toggle immediately across all backend routes without restarting containers; click \textbf{Refresh} at top-right to re-sync live states.
+\end{enumerate}
+\paragraph{After You Submit (Result \& Troubleshooting):}
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{What Happens Next (UC-51.01 \& UC-51.02):} Each toggle persists the actor ID, timestamp, and audit reason, and disabled endpoints immediately return HTTP 503 with graceful UI notices. In the background (\textbf{UC-51.02 Auto-Index Entity Embedding}), profile/skill/CV edits and job publish/update/close events write a transactional \texttt{EmbeddingOutboxEvent} to asynchronously synchronize PostgreSQL \texttt{pgvector} embeddings with content-hash deduplication and exponential-backoff retries.
+  \item \textbf{Troubleshooting \& Common Messages:} Non-admin users or accounts lacking \texttt{ai\_ops.manage} receive HTTP 403 \textit{Forbidden}; disabling one feature isolates that route while keeping other AI features and core marketplace operations unaffected.
+\end{itemize}
+
+% -----------------------------------------------------------------------------
+\end{yellowhl}
+\newpage
+\begin{yellowhl}
+\subsubsection{M07.07 -- Parse \& Apply CV to Profile (UC-07.07)}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Screen Name \& Route Path:} Freelancer Professional Profile \& AI CV Analysis Results Modal -- \texttt{/freelancer/\allowbreak{}profile}.
+  \item \textbf{Target Actor:} Freelancer (Authenticated).
+  \item \Needspace{6\baselineskip}\textbf{Before You Begin:} Sign in as a Freelancer, open \textbf{Profile} (\texttt{/freelancer/\allowbreak{}profile}), and prepare a readable PDF resume (up to 10 MB).
+\end{itemize}
+\end{yellowhl}
+\begin{figure}[H]\centering
+  \includegraphics[width=0.90\textwidth]{images/freelancer/m07_07_cv_panel_guide.png}
+  \caption{Freelancer Resume / CV panel displaying AI Draft Ready badge, Review AI CV Draft action, asynchronous re-analysis, and PDF file controls}
+  \label{fig:m07_07_cv_panel}
+\end{figure}
+\begin{yellowhl}
+\Needspace{6\baselineskip}\paragraph{Step-by-Step User Guide -- Part 1 (Upload \& Trigger Asynchronous CV Parsing):}
 \begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
-  \item \rbadge{1} \textbf{Select Best Matches Tab:} Open \textbf{Find Work} $\rightarrow$ \textbf{Best Matches} to load AI-ranked open job recommendations tailored to your profile and CV (\texttt{cv2jd}).
-  \item \rbadge{2} \textbf{Refresh Rankings:} Click \textbf{Refresh} after updating your skills or CV to re-score open jobs via the hybrid \texttt{cv-matching} AI microservice.
-  \item \rbadge{3} \textbf{Inspect AI Match Score \& Explanation:} Check the match percentage pill (e.g., \textit{87\% Match}) and click \textbf{Details} to inspect the component score breakdown (semantic, skill, experience, budget, preference) and natural-language AI explanation.
-  \item \rbadge{4} \textbf{Open Recommended Job:} Click any recommended job card to inspect full requirements and submit a proposal.
+  \item \rbadge{1} \textbf{Check AI Draft Ready Indicator:} Upload a PDF CV in the \textbf{Resume / CV File} card to launch asynchronous extraction (with automatic active-job recovery across page reloads); once complete, the green \textbf{AI Draft Ready} badge appears.
+  \item \rbadge{2} \textbf{Open Review AI CV Draft:} Click the blue \textbf{Review AI CV Draft} button to inspect all extracted fields in a review modal before modifying your saved profile.
+  \item \rbadge{3} \textbf{Re-analyze CV Asynchronously:} Click \textbf{Re-analyze with AI} at any time to run a fresh extraction pass on your uploaded PDF.
+  \item \rbadge{4} \textbf{Manage Stored CV File:} Use \textbf{View CV}, \textbf{Download CV}, \textbf{Replace CV}, or the red delete icon to preview, download, update, or remove your PDF resume.
+\end{enumerate}
+
+\end{yellowhl}
+\begin{figure}[H]\centering
+  \includegraphics[width=0.90\textwidth]{images/freelancer/m07_07_cv_analysis_dialog_guide.png}
+  \caption{AI CV Analysis Results modal showing extraction statistics, editable Candidate Summary, skill selection with proficiency dropdowns, and verbatim CV evidence}
+  \label{fig:m07_07_cv_analysis_dialog}
+\end{figure}
+\begin{yellowhl}
+\Needspace{6\baselineskip}\paragraph{Step-by-Step User Guide -- Part 2 (Review Evidence \& Selectively Apply to Profile):}
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \rbadge{1} \textbf{Verify Extraction Coverage:} Check the page count and extracted character metrics (e.g., \textit{Analyzed 2 pages (4378 characters)}) at the top of the \textbf{AI CV ANALYSIS RESULTS} modal.
+  \item \rbadge{2} \textbf{Review Candidate Summary:} Edit the suggested \textbf{CANDIDATE SUMMARY} text directly or uncheck any section you prefer not to overwrite.
+  \item \rbadge{3} \textbf{Select Skills \& Set Proficiency:} Check or uncheck individual extracted skills under \textbf{SKILLS} and choose an appropriate proficiency rating from each row's dropdown menu.
+  \item \rbadge{4} \textbf{Verify Verbatim Evidence from CV:} Confirm every extracted skill against its grounded \textit{Evidence from CV} snippet, scroll down to inspect extracted work experience and education, and confirm application (or discard the draft without changing your profile).
 \end{enumerate}
 \Needspace{6\baselineskip}\paragraph{After You Submit (Result \& Troubleshooting):}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-  \item \textbf{What Happens Next:} Ranked jobs display their live composite match score persisted in PostgreSQL for explanation traceability.
-  \item \textbf{Troubleshooting \& Common Messages:} If the AI microservice is temporarily unreachable, the system gracefully falls back to displaying eligible open jobs without blocking browsing; adding more skills to your profile improves score differentiation.
+  \item \textbf{What Happens Next:} Only the selected non-KYC profile fields (bio, skills, work experience, education, certifications, and languages) are saved transactionally; identity-verified eKYC attributes (legal name, CCCD number, date of birth) are strictly excluded from AI overwrite. Saving automatically enqueues an \texttt{EmbeddingOutboxEvent} (UC-51.02) so your updated profile is reflected in future AI job matches.
+  \item \textbf{Troubleshooting \& Common Messages:} Non-PDF files, files exceeding 10 MB, or image-only/corrupted PDFs with no extractable text return descriptive validation errors; if \textbf{Parse \& Apply CV} is disabled via Admin AI Ops (UC-51.01), PDF upload and download still work while AI extraction shows a maintenance notice.
 \end{itemize}
+\end{yellowhl}

@@ -30,6 +30,10 @@ export const AiServiceFailedException = () =>
 export type IdentityAiVerifyResult = {
   status?: string | null;
   rejection_reason?: string | null;
+  retake_reason?: string | null;
+  multiple_faces?: boolean | null;
+  selfie_face_count?: number | null;
+  face?: { face_count_selfie?: number | null; face_count_id?: number | null } | null;
   face_match?: { match_score?: number | null; status?: string | null } | null;
   ocr?: { front?: { document_number?: string | null } | null } | null;
   qr?: { fields?: { document_number?: string | null } | null } | null;
@@ -38,10 +42,15 @@ export type IdentityAiVerifyResult = {
 
 export type IdentityAiPoseResult = {
   face_found: boolean;
+  partial_face?: boolean;
+  occluded?: boolean;
+  occlusion_reason?: string | null;
   yaw: number | null;
   pitch: number | null;
   roll: number | null;
   blink?: boolean;
+  same_person?: boolean;
+  identity_score?: number | null;
 };
 
 const toBlob = (file: Express.Multer.File) =>
@@ -105,19 +114,40 @@ export class IdentityAiService {
   /**
    * POST /liveness/pose — chấm 1 khung webcam (dùng trong lúc polling thử thách).
    */
-  async livenessPose(file: Express.Multer.File): Promise<IdentityAiPoseResult> {
+  async livenessPose(
+    file: Express.Multer.File,
+    reference?: Express.Multer.File,
+  ): Promise<IdentityAiPoseResult> {
     const form = new FormData();
     form.append('file', toBlob(file), file.originalname || 'frame.jpg');
+    if (reference) {
+      form.append(
+        'reference',
+        toBlob(reference),
+        reference.originalname || 'reference.jpg',
+      );
+    }
     const result = await this.postForm<IdentityAiPoseResult>(
       '/liveness/pose',
       form,
     );
     return {
       face_found: Boolean(result?.face_found),
+      partial_face: Boolean(result?.partial_face),
+      occluded: Boolean(result?.occluded),
+      occlusion_reason:
+        typeof result?.occlusion_reason === 'string'
+          ? result.occlusion_reason
+          : null,
       yaw: typeof result?.yaw === 'number' ? result.yaw : null,
       pitch: typeof result?.pitch === 'number' ? result.pitch : null,
       roll: typeof result?.roll === 'number' ? result.roll : null,
       blink: Boolean(result?.blink),
+      same_person: result?.same_person ?? true,
+      identity_score:
+        typeof result?.identity_score === 'number'
+          ? result.identity_score
+          : null,
     };
   }
 

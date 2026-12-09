@@ -253,4 +253,49 @@ describe('RecommendationService', () => {
     expect(result.data[1].recommendationId).toBeNull();
     expect(result.data[1].score).toBe(0);
   });
+
+  it('enforces per-user rate limit (10 req/min) on getExplanation', async () => {
+    const { service, repository, ai } = buildService();
+    (repository as Record<string, jest.Mock>).findRecommendationById = jest
+      .fn()
+      .mockResolvedValue({
+        id: 77,
+        requesterId: 2,
+        sourceType: 'CV',
+        sourceDocumentId: 11,
+        targetType: 'JOB',
+        targetDocumentId: 5,
+        semanticScore: 0.8,
+        skillScore: 0.9,
+        experienceScore: 0.8,
+        budgetScore: 0.8,
+        preferenceScore: 0.8,
+        finalScore: 0.82,
+      });
+    repository.findJobById.mockResolvedValue(job);
+    (repository as Record<string, jest.Mock>).findFreelancerByProfileId = jest
+      .fn()
+      .mockResolvedValue(freelancer);
+    (ai as Record<string, jest.Mock>).explain = jest.fn().mockResolvedValue({
+      ready: true,
+      summary: 'Good fit.',
+      actionableTip: 'Highlight NestJS.',
+      matchedSkills: ['NestJS'],
+      missingSkills: [],
+      claims: [],
+      fallbackReason: null,
+      model: 'qwen3:4b',
+      durationMs: 120,
+      cacheHit: false,
+    });
+
+    for (let i = 0; i < 10; i++) {
+      const res = await service.getExplanation(2, 77);
+      expect(res.ready).toBe(true);
+    }
+
+    await expect(service.getExplanation(2, 77)).rejects.toMatchObject({
+      status: 429,
+    });
+  });
 });

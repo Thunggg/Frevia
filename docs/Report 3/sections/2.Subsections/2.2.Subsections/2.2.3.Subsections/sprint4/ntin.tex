@@ -418,7 +418,7 @@ Priority: & \multicolumn{3}{L{11.1cm}|}{High} \\ \hline
 Frequency of Use: & \multicolumn{3}{L{11.1cm}|}{Medium} \\ \hline
 
 Business Rules: & \multicolumn{3}{L{11.1cm}|}{
-BR-PAYMENT-07: Hold deposit intents must explicitly track contract ID and client ID in Stripe metadata for auditability.
+\revtext{BR-PAYMENT-07: Hold deposit intents must cover selected milestone amounts plus the 3\% client platform fee (computed on total contract value) and explicitly track contract ID and client ID in Stripe metadata for auditability.}
 } \\ \hline
 
 Other Information: & \multicolumn{3}{L{11.1cm}|}{N/A} \\ \hline
@@ -594,14 +594,14 @@ Assumptions: & \multicolumn{3}{L{11.1cm}|}{The saved card has not expired since 
 \\endlastfoot
 Created By: & Vo Nhut Tin & Date Created: & DD/MM/YYYY \\ \hline
 
-Primary Actor: & Client, Admin & Secondary Actors: & Stripe Connect \\ \hline
+\rowcolor{revBg}Primary Actor: & Client, Expert & Secondary Actors: & Stripe Connect \\ \hline
 
-Trigger: & \multicolumn{3}{L{11.1cm}|}{When a Client approves a milestone deliverable or an Admin executes dispute settlement.} \\ \hline
+Trigger: & \multicolumn{3}{L{11.1cm}|}{\revtext{When a Client approves a milestone deliverable or an Expert issues a binding dispute settlement ruling.}} \\ \hline
 
 Description: & \multicolumn{3}{p{11.1cm}|}{Automatically releases milestone escrow funds, transferring net earnings to the Freelancer's connected Stripe account via Stripe Transfer while deducting platform commission.} \\ \hline
 
 Preconditions: & \multicolumn{3}{L{11.1cm}|}{
-\textbf{PRE-1} The user is authenticated as the contract Client or Administrator. \newline
+\textbf{PRE-1} The user is authenticated as the contract Client or an active Expert arbitrator (for disputed milestones). \newline
 \textbf{PRE-2} The milestone paymentStatus is \texttt{FUNDED}. \newline
 \textbf{PRE-3} The Freelancer has an active, verified Stripe Connect account with payouts enabled.
 } \\ \hline
@@ -624,8 +624,8 @@ Normal Flow: & \multicolumn{3}{L{11.1cm}|}{
 } \\ \hline
 
 Alternative Flows: & \multicolumn{3}{L{11.1cm}|}{
-\textbf{A.1 Admin Dispute Settlement Release} \newline
-1. Following a binding dispute ruling, the Admin clicks ``Execute Disbursement''. \newline
+\textbf{A.1 Expert Dispute Settlement Release} \newline
+1. Upon issuing a binding dispute ruling, the Expert arbitrator triggers automated split disbursement. \newline
 2. The system executes split transfers (partial refund to Client, partial transfer to Freelancer). \newline
 3. Milestone transitions to \texttt{RELEASED}.
 } \\ \hline
@@ -642,8 +642,8 @@ Priority: & \multicolumn{3}{L{11.1cm}|}{High} \\ \hline
 Frequency of Use: & \multicolumn{3}{L{11.1cm}|}{High} \\ \hline
 
 Business Rules: & \multicolumn{3}{L{11.1cm}|}{
-BR-PAYMENT-10: Milestone escrow funds can only be released upon explicit client approval or administrative dispute resolution. \newline
-BR-PAYMENT-11: Platform commission is deducted automatically at the moment of escrow transfer.
+\revtext{BR-PAYMENT-10: Milestone escrow funds can only be released upon explicit client approval or expert dispute resolution.} \newline
+\revtext{BR-PAYMENT-11: Platform commission (5\% freelancer service fee) is deducted automatically at the moment of escrow transfer (95\% net payout).}
 } \\ \hline
 
 Other Information: & \multicolumn{3}{L{11.1cm}|}{N/A} \\ \hline

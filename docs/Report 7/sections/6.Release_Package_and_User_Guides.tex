@@ -28,9 +28,9 @@ The official \textbf{Frevia v1.0} release package (\url{https://github.com/Thung
 \hline\endlastfoot
 1 & Source Code (Monorepo) & Next.js 16 web portal (\texttt{apps/web}), NestJS 11 API + WebSocket server (\texttt{apps/api}), and shared workspace libraries (\texttt{packages/shared-type}, \texttt{packages/ui}). & Git / TS \\ \hline
 2 & AI Microservices & Independent FastAPI services for CCCD OCR \& liveness (\texttt{ai-services/id-verification}) and semantic CV--job matching (\texttt{ai-services/cv-matching} + Ollama). & Python / FastAPI \\ \hline
-3 & Database Schema \& Seeds & PostgreSQL schema containing 71 models (\texttt{apps/api/prisma/schema.prisma}), 72 SQL migrations, and RBAC/demo seeders (\texttt{apps/api/src/seed-datas/}). & Prisma / SQL \\ \hline
+3 & Database Schema \& Seeds & PostgreSQL schema containing \revtext{71 models} (\texttt{apps/api/prisma/schema.prisma}), 73 SQL migrations, and RBAC/demo seeders (\texttt{apps/api/src/seed-datas/}). & Prisma / SQL \\ \hline
 4 & Container Orchestration & Unified \texttt{docker-compose.yml}, multi-stage service \texttt{Dockerfile}s, and \texttt{.env.example} templates. & Docker YAML \\ \hline
-5 & QA \& Verification Suite & Unit, Integration, System, and UAT test specifications, execution logs, and Jest coverage reports (\texttt{docs/Report 5/}). & \texttt{.xls/.xlsx/.html} \\ \hline
+5 & QA \& Verification Suite & Unit, Integration, System, and UAT test specifications, execution logs, and Jest coverage reports (\texttt{docs/Report 5/}). & \texttt{.xls/\allowbreak{}.xlsx/\allowbreak{}.html} \\ \hline
 6 & Technical Documentation & Formal Reports 1--7 conforming to FPT University Capstone standards (\texttt{docs/Report 1..7/}). & \texttt{.tex/.pdf} \\ \hline
 \end{longtable}
 \endgroup
@@ -47,8 +47,8 @@ The official \textbf{Frevia v1.0} release package (\url{https://github.com/Thung
 \textbf{Service Name} & \textbf{Container Name} & \textbf{Port} & \textbf{Endpoint URL \& Role} \\ \hline
 Frontend Web App & \texttt{frevia-frontend} & \texttt{3003} & \url{http://localhost:3003} (Next.js 16 Client \& Admin UI) \\ \hline
 Backend REST/WS API & \texttt{frevia-backend} & \texttt{3002} & \url{http://localhost:3002} (NestJS 11 \texttt{/api} \& Socket.IO) \\ \hline
-CV Matching AI & \texttt{frevia-cv-matching} & \texttt{8000} & \url{http://localhost:8000} (BGE-M3 + ChromaDB CV Matching) \\ \hline
-ID Verification AI & \texttt{frevia-id-verification} & \texttt{8001} & \url{http://localhost:8001} (RapidOCR, UltraFace, MediaPipe) \\ \hline
+\rowcolor{revBg}CV Matching AI & \texttt{frevia-cv-matching} & \texttt{8003} & \url{http://localhost:8003} (BGE-M3 + PostgreSQL \texttt{pgvector} CV Matching) \\ \hline
+ID Verification AI & \texttt{frevia-id-\allowbreak{}verification} & \texttt{8001} & \url{http://localhost:8001} (RapidOCR, UltraFace, MediaPipe) \\ \hline
 Ollama LLM Runtime & \texttt{frevia-ollama} & \texttt{11434} & \url{http://localhost:11434} (Local \texttt{qwen3:4b} inference) \\ \hline
 PostgreSQL DB & Host / External & \texttt{5432} & \texttt{localhost:5432} (Configured via \texttt{DATABASE\_URL}) \\ \hline
 \end{tabular}
@@ -64,7 +64,7 @@ PostgreSQL DB & Host / External & \texttt{5432} & \texttt{localhost:5432} (Confi
 
 \section{Representative User Workflows}
 
-Detailed operation guides covering every screen across all 44 functional routes are maintained in Report 6 (Software User Guides). The subsections below present the seven representative end-to-end user journeys of \textbf{Frevia}, spanning onboarding, contract governance, milestone execution, Stripe escrow settlement, dispute arbitration, and AI-assisted community operations.
+Detailed operation guides covering \revtext{every screen across all 44 user-guide screen modules (mapping UI workflows backed by the 33 backend API route modules)} are maintained in Report 6 (Software User Guides). The subsections below present the seven representative end-to-end user journeys of \textbf{Frevia}, spanning onboarding, contract governance, milestone execution, Stripe escrow settlement, dispute arbitration, and AI-assisted community operations.
 
 % -------------------------------------------------------------------------
 \subsection{Authentication \& Role-Based Administration}
@@ -81,7 +81,7 @@ Guests open \texttt{/register}, enter credentials, choose an initial role (\text
 \wffig[0.85]{images/auth/m02_01_register.png}{Account registration screen with email OTP verification and role selection}{fig:wf_auth_register}
 
 \wfstep{Step 2: Sign In and Audit Active Device Sessions}
-Registered users authenticate at \texttt{/login} (Figure~\ref{fig:wf_auth_login}) and inspect active device sessions with IP/user-agent telemetry to remotely revoke unauthorized logins (Figure~\ref{fig:wf_auth_sessions}).
+Registered users authenticate at \texttt{/login} (Figure~\ref{fig:wf_auth_login}) and inspect active device sessions with IP/user-agent telemetry to remotely revoke single or multiple unauthorized sessions while protecting the current active session (Figure~\ref{fig:wf_auth_sessions}).
 
 \wffig[0.85]{images/auth/m02_02_login.png}{Sign-in screen supporting email/password credentials and Google OAuth 2.0}{fig:wf_auth_login}
 
@@ -115,7 +115,7 @@ Users maintain biography, company details, and social credentials from their wor
 \wffig[0.85]{images/client/m7_01_client_workspace.png}{Client company workspace and saved talent controls}{fig:wf_prof_workspace}
 
 \wfstep{Step 2: Submit eKYC Documents and AI Facial Liveness}
-Freelancers upload front and back images of their Vietnamese Citizen Identity Card (CCCD) alongside webcam liveness capture routed to the \texttt{id-verification} AI microservice (Figures~\ref{fig:wf_kyc_upload} and \ref{fig:wf_kyc_face}).
+\revtext{Clients and Freelancers upload front and back images of their Vietnamese Citizen Identity Card (CCCD) alongside webcam liveness capture routed to the \texttt{id-verification} AI microservice (Figures~\ref{fig:wf_kyc_upload} and \ref{fig:wf_kyc_face}).}
 
 \wffig[0.85]{images/freelancer/m5_01_upload_identity_documents.png}{Identity document (CCCD) upload interface}{fig:wf_kyc_upload}
 
@@ -196,7 +196,7 @@ The Client inspects submitted artifacts and either issues structured revision fe
 \noindent\textit{Workflow Path: Onboard Stripe Express $\rightarrow$ Pay Contract Hold Fee $\rightarrow$ Fund Milestone Escrow (Checkout / Saved Card) $\rightarrow$ Release Escrow Payout $\rightarrow$ Audit Ledger}
 
 \subsubsection{Purpose}
-Provides transparent financial security by holding client funds in Stripe escrow prior to work execution, charging a 3\% client platform fee on initial contract hold authorization and deducting a 5\% freelancer service fee upon milestone approval (transferring 95\% net via Stripe Connect).
+Provides transparent financial security by holding client funds in Stripe escrow prior to work execution, \revtext{charging a 3\% client platform fee on initial contract hold authorization and deducting a 5\% freelancer service fee upon milestone approval (transferring 95\% net via Stripe Connect)}.
 
 \subsubsection{Step-by-Step User Guide}
 
@@ -285,3 +285,35 @@ Administrators inspect AI-flagged or reported forum content in the moderation qu
 \wffig[0.85]{images/admin/moderation/m34_01_moderation_guide.png}{Administrator content moderation queue inspection}{fig:wf_admin_mod}
 
 \wffig[0.85]{images/admin/trash/m36_01_trash_guide.png}{Soft-deleted forum post and comment recovery interface}{fig:wf_admin_trash}
+
+% -------------------------------------------------------------------------
+\begin{yellowhl}
+\subsection{AI Matching, Evidence-Grounded Explanations, Admin AI Ops \& AI CV Parsing}
+\noindent\textit{Workflow Path: Best Matches / Recommended Freelancers $\rightarrow$ Live SSE Refresh $\rightarrow$ 2-Layer Match Explanation $\rightarrow$ Admin AI Kill Switches $\rightarrow$ Async AI CV Parsing \& Selective Apply}
+
+\subsubsection{Purpose}
+Accelerates bidirectional talent discovery and profile onboarding via two-stage PostgreSQL \texttt{pgvector} semantic retrieval, hybrid deterministic reranking, source-verified LLM explanations, runtime Admin AI kill switches, and asynchronous PDF CV parsing with human-in-the-loop review (documented in full detail in Report~6: M42.01--M42.05, M51.01, and M07.07).
+
+\subsubsection{Step-by-Step User Guide}
+
+\wfstep{Step 1: Browse Best Matches \& Inspect Evidence-Grounded Explanations}
+Freelancers open \textbf{Find Work} $\rightarrow$ \textbf{Best Matches} (Top~5 open jobs, 24-hour cache-first, 30-second refresh cooldown with live SSE progress and permanent dismissal; Figure~\ref{fig:wf_m44_best}), while Clients inspect Top~10 eKYC-verified available candidates on their job detail page. Clicking \textbf{Details} opens the two-layer \textbf{Profile Match Details} modal displaying deterministic score bars, matched/missing skills, a role-specific tip, and verbatim source-verified claims (Figure~\ref{fig:wf_m44_explain}).
+\end{yellowhl}
+
+\wffig[0.85]{images/jobs_proposals/m44_01_view_best_matches_guide.png}{Freelancer Best Matches feed displaying Top 5 AI-ranked open jobs, cache freshness, and dismissal controls}{fig:wf_m44_best}
+
+\wffig[0.85]{images/jobs_proposals/m44_05_ai_match_explanation_guide.png}{Profile Match Details modal showing deterministic breakdown, actionable tip, and verbatim evidence claims}{fig:wf_m44_explain}
+
+\begin{yellowhl}
+\wfstep{Step 2: Manage Per-Feature AI Kill Switches (Administrator)}
+Administrators navigate to \textbf{AI Ops \& Indexing} (\texttt{/admin/ai-ops}) to inspect live \texttt{ENABLED}/\texttt{DISABLED} flags for \textit{Parse \& Apply CV}, \textit{View Best Matches}, \textit{Recommended Freelancers}, and \textit{AI Match Explanation}, record an optional audit reason, and toggle individual AI features immediately without disrupting core marketplace workflows (Figure~\ref{fig:wf_m51_ops}).
+\end{yellowhl}
+
+\wffig[0.85]{images/admin/m51_01_admin_ai_ops_guide.png}{Administrator AI Matching Operations console with per-feature kill switches and audit reason input}{fig:wf_m51_ops}
+
+\begin{yellowhl}
+\wfstep{Step 3: Parse PDF CV Asynchronously \& Selectively Apply to Profile}
+Freelancers upload a PDF resume (up to 10~MB) under \textbf{Profile} $\rightarrow$ \textbf{Professional} to launch asynchronous background extraction, open \textbf{Review AI CV Draft} once \textit{AI Draft Ready} appears, inspect extraction stats, edit the candidate summary, choose skills and proficiency levels verified against verbatim \textit{Evidence from CV} snippets, and apply only selected non-KYC fields before queuing \texttt{pgvector} re-indexing (Figure~\ref{fig:wf_m07_cv}).
+\end{yellowhl}
+
+\wffig[0.85]{images/freelancer/m07_07_cv_analysis_dialog_guide.png}{AI CV Analysis Results modal showing extracted summary, skill proficiency selectors, and verbatim CV evidence}{fig:wf_m07_cv}

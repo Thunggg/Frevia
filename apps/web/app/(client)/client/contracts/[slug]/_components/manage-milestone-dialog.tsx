@@ -211,19 +211,19 @@ export function ManageMilestoneDialog({
       <SheetContent
         side="right"
         closeLabel={tCommon("close")}
-        className="w-full sm:max-w-md overflow-y-auto p-6 flex flex-col justify-between font-sans border-l border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 shadow-2xl z-50"
+        className="z-50 flex w-full flex-col justify-between overflow-y-auto border-l border-[#090a0c]/15 bg-[#ffffff] p-6 font-sans text-[#090a0c] dark:border-white/12 dark:bg-[#121416] dark:text-[#f0f2f5] sm:max-w-md"
       >
         <div>
-          <SheetHeader className="p-0 pb-4 border-b border-zinc-100 dark:border-zinc-800/80">
-            <div className="flex items-center gap-2.5 text-[#0069D3]">
-              <div className="flex size-9 items-center justify-center rounded-lg bg-[#0069D3]/10">
+          <SheetHeader className="border-b border-[#090a0c]/12 p-0 pb-4 dark:border-white/10">
+            <div className="flex items-center gap-2.5 text-[#0069D3] dark:text-[#388efa]">
+              <div className="flex size-9 items-center justify-center rounded-none bg-[#0069D3]/10 dark:bg-[#388efa]/10">
                 <Flag className="size-4" />
               </div>
               <div>
-                <SheetTitle className="text-base font-bold text-zinc-950 dark:text-zinc-50">
+                <SheetTitle className="text-base font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                   {milestoneToEdit ? t("titleEdit") : t("titleNew")}
                 </SheetTitle>
-                <SheetDescription className="text-xs text-zinc-400 mt-0.5">
+                <SheetDescription className="mt-0.5 text-xs text-[#686c72] dark:text-[#9a9fa5]">
                   {milestoneToEdit ? t("descEdit") : t("descNew")}
                 </SheetDescription>
               </div>
@@ -233,7 +233,7 @@ export function ManageMilestoneDialog({
           <form id="manage-milestone-form" onSubmit={handleSubmit} className="space-y-4 pt-4">
             {/* Milestone Title */}
             <div>
-              <label className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+              <label className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("fieldTitle")} <span className="text-rose-500">*</span>
               </label>
               <input
@@ -242,24 +242,24 @@ export function ManageMilestoneDialog({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder={t("titlePlaceholder")}
-                className="mt-1.5 w-full rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 py-2 text-xs text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:border-[#0069D3] focus:outline-hidden"
+                className="mt-1.5 w-full rounded-none border border-[#090a0c]/15 bg-[#ffffff] px-3 py-2 text-xs text-[#090a0c] placeholder:text-[#686c72]/70 focus:border-[#0069D3] focus:outline-hidden dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:focus:border-[#388efa]"
               />
             </div>
 
             {/* Amount */}
             <div>
               <div className="flex items-center justify-between">
-                <label className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                <label className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
                   {t("fieldAmount")} <span className="text-rose-500">*</span>
                 </label>
-                <span className="text-[11px] text-zinc-400 font-mono">
+                <span className="font-mono text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
                   {t("available", {
                     amount: `$${maxAvailable.toLocaleString("en-US", { minimumFractionDigits: 2 })}`,
                   })}
                 </span>
               </div>
               <div className="relative mt-1.5">
-                <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-zinc-400" />
+                <DollarSign className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[#686c72] dark:text-[#9a9fa5]" />
                 <input
                   type="text"
                   inputMode="decimal"
@@ -276,7 +276,7 @@ export function ManageMilestoneDialog({
                     setAmount(val);
                   }}
                   placeholder="0.00"
-                  className="w-full rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 py-2 pl-9 pr-3 text-xs text-zinc-900 dark:text-zinc-100 focus:border-[#0069D3] focus:outline-hidden disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="w-full rounded-none border border-[#090a0c]/15 bg-[#ffffff] py-2 pr-3 pl-9 font-mono text-xs text-[#090a0c] focus:border-[#0069D3] focus:outline-hidden disabled:cursor-not-allowed disabled:opacity-60 dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:focus:border-[#388efa]"
                 />
               </div>
               {isAmountLocked && (
@@ -289,11 +289,11 @@ export function ManageMilestoneDialog({
             {/* Due Date */}
             <div>
               <div className="flex items-center justify-between">
-                <label className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                <label className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
                   {t("fieldDueDate")} <span className="text-rose-500">*</span>
                 </label>
                 {contractEndDateStr && (
-                  <span className="text-[11px] text-zinc-400 font-mono">
+                  <span className="font-mono text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
                     {t("maxDate", { date: contractEndDateStr })}
                   </span>
                 )}
@@ -305,10 +305,10 @@ export function ManageMilestoneDialog({
                 max={contractEndDateStr || undefined}
                 value={dueDate}
                 onChange={(e) => setDueDate(e.target.value)}
-                className={`mt-1.5 w-full rounded-lg border bg-white dark:bg-zinc-900 px-3 py-2 text-xs text-zinc-900 dark:text-zinc-100 focus:border-[#0069D3] focus:outline-hidden ${
+                className={`mt-1.5 w-full rounded-none border bg-[#ffffff] px-3 py-2 font-mono text-xs text-[#090a0c] focus:border-[#0069D3] focus:outline-hidden dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:focus:border-[#388efa] ${
                   contractEndDateStr && dueDate && dueDate > contractEndDateStr
                     ? "border-rose-500 text-rose-600 dark:text-rose-400"
-                    : "border-zinc-200 dark:border-zinc-800"
+                    : "border-[#090a0c]/15 dark:border-white/12"
                 }`}
               />
               {!contractExpiresAt ? (
@@ -324,7 +324,7 @@ export function ManageMilestoneDialog({
 
             {/* Description */}
             <div>
-              <label className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+              <label className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("fieldDescription")}
               </label>
               <textarea
@@ -332,19 +332,19 @@ export function ManageMilestoneDialog({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder={t("descriptionPlaceholder")}
-                className="mt-1.5 w-full rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3 text-xs text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:border-[#0069D3] focus:outline-hidden resize-none leading-relaxed"
+                className="mt-1.5 w-full resize-none rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-3 text-xs leading-relaxed text-[#090a0c] placeholder:text-[#686c72]/70 focus:border-[#0069D3] focus:outline-hidden dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:focus:border-[#388efa]"
               />
             </div>
           </form>
         </div>
 
-        <SheetFooter className="pt-4 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-end gap-2">
+        <SheetFooter className="flex items-center justify-end gap-2 border-t border-[#090a0c]/12 pt-4 dark:border-white/10">
           <Button
             type="button"
             variant="outline"
             disabled={isSubmitting}
             onClick={() => onOpenChange(false)}
-            className="rounded-lg text-xs h-8 px-3 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 cursor-pointer"
+            className="h-8 cursor-pointer rounded-none border-[#090a0c]/15 bg-transparent px-3 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
           >
             {tCommon("cancel")}
           </Button>
@@ -353,7 +353,7 @@ export function ManageMilestoneDialog({
               type="submit"
               form="manage-milestone-form"
               disabled={isSubmitting}
-              className="rounded-lg bg-[#0069D3] hover:bg-[#005bb8] text-white text-xs font-semibold h-8 px-4 cursor-pointer"
+              className="h-8 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-4 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
             >
               {isSubmitting && <Loader2 className="mr-1.5 size-3.5 animate-spin" />}
               {milestoneToEdit ? t("updateAction") : t("addAction")}

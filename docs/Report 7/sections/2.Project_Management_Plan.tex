@@ -6,11 +6,11 @@
 
 \section{Development Approach}
 
-To deliver a multi-role marketplace spanning web frontend, RESTful/WebSocket backend, payment escrow orchestration, and external AI microservices within a 15-week capstone window, Group \texttt{SEP490\_04} adopted the \textbf{Agile Scrum} framework:
+To deliver a multi-role marketplace spanning web frontend, RESTful/WebSocket backend, payment escrow orchestration, and \revtext{internal AI microservices} within a 15-week capstone window, Group \texttt{SEP490\_04} adopted the \textbf{Agile Scrum} framework:
 
 \begin{itemize}[leftmargin=1.0cm, itemsep=4pt]
     \item \textbf{Iterative 2-Week Sprints:} Product delivery was decomposed into \textbf{five progressive increments} (Sprints 1--5). Each sprint followed a disciplined cadence of Sprint Planning, daily stand-up synchronization, bi-weekly Sprint Reviews with the Supervisor, and Sprint Retrospectives.
-    \item \textbf{Monorepo \& Feature-Branch Workflow:} All application workspaces (\texttt{apps/web}, \texttt{apps/api}, \texttt{packages/shared-type}, \texttt{packages/ui}) were coordinated through \textbf{Turborepo} and \textbf{pnpm}. Every Use Case followed the branch naming rule \texttt{uc-[id]-[action-name]} and merged only after peer code review.
+    \item \textbf{Monorepo \& Feature-Branch Workflow:} All application workspaces (\texttt{apps/web}, \texttt{apps/api}, \texttt{packages/shared-type}, \texttt{packages/ui}) were coordinated through \textbf{Turborepo} and \textbf{pnpm}. Every Use Case followed the branch naming rule \texttt{uc-[id]-\allowbreak{}[action-\allowbreak{}name]} and merged only after peer code review.
     \item \textbf{Automated Quality Gates \& Environment Parity:} Before merging or closing any task, developers ran static linting (\texttt{pnpm lint}), TypeScript type verification (\texttt{pnpm check-types}), Jest unit suites (\texttt{pnpm test}), and multi-service \texttt{docker compose build} checks.
     \item \textbf{Living Documentation:} Software Requirements (SRS), Design (SDS), Test Cases, and User Guides were updated iteratively alongside each functional sprint rather than deferred to the end of the project.
 \end{itemize}
@@ -39,8 +39,9 @@ Initiation \& Planning & 07/09 -- 19/09/2026 & Product Introduction (Report 1) a
 Sprint 1 & 20/09 -- 03/10/2026 & Initial SRS (Report 3) \& SDS (Report 4); Increment 1 (\texttt{UC-01}--\texttt{UC-16}): authentication, RBAC roles, freelancer profiles/skills/portfolios, jobs, contracts, and community forum foundation. \\ \hline
 Sprint 2 & 04/10 -- 17/10/2026 & Updated SRS/SDS (iter. 2); Increment 2 (\texttt{UC-17}--\texttt{UC-29}): fine-grained permissions, session revocation, eKYC upload, client profiles, job alerts, milestones/submissions, and real-time messaging. \\ \hline
 Sprint 3 & 18/10 -- 31/10/2026 & Updated SRS/SDS (iter. 3); Increment 3 (\texttt{UC-30}--\texttt{UC-38}): admin user management, notifications, proposals \& hiring, 2-tier dispute arbitration, content moderation, and eKYC audit review. \\ \hline
-Sprint 4 & 01/11 -- 14/11/2026 & Updated SRS/SDS (iter. 4); Increment 4 (\texttt{UC-39}--\texttt{UC-47}): banners, system skills, bilateral contract reviews, Stripe escrow checkout \& Connect transfers, AI CV recommendation, AI moderation, and AI face liveness. \\ \hline
-Sprint 5 & 15/11 -- 27/11/2026 & Increment 5 (\texttt{UC-48}--\texttt{UC-50}, \texttt{UC-07.03}--\texttt{07.06}): job categories \& CV extraction; full regression, UAT, Docker release package (Reports 5--7), and final defense. \\ \hline
+Sprint 4 & 01/11 -- 14/11/2026 & Updated SRS/SDS (iter. 4); Increment 4 (\texttt{UC-39}--\texttt{UC-47}): banners, system skills, bilateral contract reviews, Stripe escrow checkout \& Connect transfers, baseline AI recommendation, AI moderation, and AI face liveness. \\ \hline
+Sprint 5 & 15/11 -- 27/11/2026 & Increment 5 (\texttt{UC-48}--\texttt{UC-50}, \texttt{UC-07.03}--\texttt{UC-07.06}): job categories \& CV extraction; full regression, UAT, Docker release package (Reports 5--7), and baseline submission. \\ \hline
+\rowcolor{revBg}Post-Review Refinement & 01/12 -- 09/12/2026 & Pre-defense upgrade: expanded AI Matching (\texttt{UC-44.01}--\texttt{UC-44.07}), AI Matching Management (\texttt{UC-51.01}--\texttt{UC-51.02}), and async AI CV Parsing (\texttt{UC-07.07}) on PostgreSQL \texttt{pgvector}; re-testing (06/12/2026) and full Reports 1--7 synchronization. \\ \hline
 \end{longtable}
 \endgroup
 

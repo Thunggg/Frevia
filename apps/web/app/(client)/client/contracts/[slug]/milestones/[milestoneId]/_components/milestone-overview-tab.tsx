@@ -303,7 +303,7 @@ export function MilestoneOverviewTab({
                 <Button
                   size="sm"
                   onClick={onSubmitWork}
-                  className="h-7 rounded-full bg-[#0069D3] hover:bg-[#0055b3] text-white text-xs font-normal px-3 shrink-0 cursor-pointer"
+                  className="h-7 shrink-0 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-3 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                 >
                   <Upload className="mr-1 size-3" />
                   {milestone.status === "LATE"
@@ -337,7 +337,7 @@ export function MilestoneOverviewTab({
                 disabled={Boolean(startWorkBlockedReason)}
                 title={startWorkBlockedReason ?? undefined}
                 onClick={onStartWork}
-                className="h-7 rounded-full bg-[#0069D3] hover:bg-[#0055b3] text-white text-xs font-normal px-3 shrink-0 cursor-pointer disabled:opacity-50"
+                className="h-7 shrink-0 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-3 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white disabled:opacity-50 dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
               >
                 {startWorkBlockedReason ? (
                   <Lock className="mr-1 size-3" />
@@ -364,7 +364,7 @@ export function MilestoneOverviewTab({
               <Button
                 size="sm"
                 onClick={onFund}
-                className="h-7 rounded-full bg-[#0069D3] hover:bg-[#0055b3] text-white text-xs font-normal px-3 shrink-0 cursor-pointer"
+                className="h-7 shrink-0 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-3 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
               >
                 <CreditCard className="mr-1 size-3" />
                 {tCard("fundEscrow")}
@@ -407,11 +407,11 @@ export function MilestoneOverviewTab({
                   {latestSubmission.files.map((item) => (
                     <div
                       key={item.fileId}
-                      className="flex items-center justify-between gap-2 p-2 rounded-md border border-border/50 bg-transparent hover:bg-muted/10 transition-colors"
+                      className="flex items-center justify-between gap-2 rounded-none border border-[#090a0c]/12 bg-transparent p-2 transition-colors hover:bg-[#f4f5f7] dark:border-white/10 dark:hover:bg-[#1a1d21]"
                     >
                       <div className="flex items-center gap-2 min-w-0">
-                        <FileText className="size-3.5 text-[#0069D3] shrink-0" />
-                        <span className="text-xs font-normal text-foreground truncate max-w-[180px]">
+                        <FileText className="size-3.5 text-[#0069D3] dark:text-[#388efa] shrink-0" />
+                        <span className="text-xs font-normal text-[#090a0c] dark:text-[#f0f2f5] truncate max-w-[180px]">
                           {item.file?.fileName ||
                             t("deliverableFileFallback", { id: item.fileId })}
                         </span>
@@ -422,7 +422,7 @@ export function MilestoneOverviewTab({
                           target="_blank"
                           rel="noopener noreferrer"
                           download
-                          className="p-1 text-muted-foreground hover:text-foreground transition-colors shrink-0"
+                          className="p-1 text-[#686c72] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5] transition-colors shrink-0"
                           title={t("downloadFile")}
                         >
                           <Download className="size-3.5" />
@@ -437,7 +437,7 @@ export function MilestoneOverviewTab({
             {/* External Links */}
             {latestSubmission.links && latestSubmission.links.length > 0 && (
               <div className="space-y-1">
-                <span className="text-xs text-muted-foreground">
+                <span className="text-xs text-[#686c72] dark:text-[#9a9fa5]">
                   {t("projectLinks")}
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -447,7 +447,7 @@ export function MilestoneOverviewTab({
                       href={link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-md border border-border/60 px-2.5 py-1 text-xs text-[#0069D3] hover:underline"
+                      className="inline-flex items-center gap-1.5 rounded-none border border-[#090a0c]/15 px-2.5 py-1 text-xs text-[#0069D3] hover:underline dark:border-white/15 dark:text-[#388efa]"
                     >
                       <ExternalLink className="size-3" />
                       <span className="truncate max-w-[240px]">{link}</span>
@@ -482,7 +482,7 @@ export function MilestoneOverviewTab({
                 <Button
                   size="sm"
                   onClick={() => onReviewSubmission(latestSubmission)}
-                  className="h-8 rounded-full bg-[#0069D3] hover:bg-[#0055b3] text-white text-xs font-normal px-4 cursor-pointer"
+                  className="h-8 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                 >
                   <Check className="mr-1.5 size-3.5" />
                   {t("reviewApproveDelivery")}
@@ -497,7 +497,7 @@ export function MilestoneOverviewTab({
                   <Button
                     size="sm"
                     onClick={onSubmitWork}
-                    className="h-8 rounded-full bg-amber-600 hover:bg-amber-700 text-white text-xs font-normal px-4 cursor-pointer"
+                    className="h-8 cursor-pointer rounded-none bg-amber-600 px-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-white hover:bg-amber-700"
                   >
                     <RotateCcw className="mr-1.5 size-3.5" />
                     {t("resubmitUpdatedWork")}
@@ -512,7 +512,7 @@ export function MilestoneOverviewTab({
                   <Button
                     size="sm"
                     onClick={onRelease}
-                    className="h-8 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-normal px-4 cursor-pointer"
+                    className="h-8 cursor-pointer rounded-none bg-emerald-600 px-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-white hover:bg-emerald-700"
                   >
                     <Check className="mr-1.5 size-3.5" />
                     {tCard("releasePayment")}
@@ -522,12 +522,12 @@ export function MilestoneOverviewTab({
           </div>
         ) : (
           /* Empty Deliverables State */
-          <div className="py-6 text-center space-y-1.5 border-b border-border/40">
-            <Clock className="size-5 mx-auto text-muted-foreground/60" />
-            <h4 className="text-xs font-medium text-foreground">
+          <div className="space-y-1.5 border-b border-[#090a0c]/12 py-6 text-center dark:border-white/10">
+            <Clock className="mx-auto size-5 text-[#686c72]/60 dark:text-[#9a9fa5]/60" />
+            <h4 className="text-xs font-medium text-[#090a0c] dark:text-[#f0f2f5]">
               {t("noDeliverablesTitle")}
             </h4>
-            <p className="text-xs text-muted-foreground max-w-sm mx-auto">
+            <p className="mx-auto max-w-sm text-xs text-[#686c72] dark:text-[#9a9fa5]">
               {isFreelancer
                 ? t("noDeliverablesFreelancer")
                 : t("noDeliverablesClient")}
@@ -540,7 +540,7 @@ export function MilestoneOverviewTab({
                 <Button
                   size="sm"
                   onClick={onSubmitWork}
-                  className="rounded-full bg-[#0069D3] hover:bg-[#0055b3] text-white text-xs font-normal px-3.5 mt-2 cursor-pointer"
+                  className="mt-2 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                 >
                   <Upload className="mr-1.5 size-3.5" />
                   {t("deliverWorkNow")}
@@ -641,21 +641,21 @@ export function MilestoneOverviewTab({
           </span>
           <div className="space-y-2 text-xs">
             <div className="flex items-center gap-2">
-              <div className="flex size-6 items-center justify-center rounded-full border border-border text-muted-foreground">
+              <div className="flex size-6 items-center justify-center rounded-none border border-[#090a0c]/15 text-[#686c72] dark:border-white/12 dark:text-[#9a9fa5]">
                 <User className="size-3" />
               </div>
               <div className="min-w-0 flex-1">
-                <span className="text-foreground truncate block">
+                <span className="text-[#090a0c] dark:text-[#f0f2f5] truncate block">
                   {clientName}
                 </span>
-                <span className="text-[10px] text-muted-foreground block">
+                <span className="text-[10px] text-[#686c72] dark:text-[#9a9fa5] block">
                   {t("clientRole")}
                 </span>
               </div>
             </div>
 
             <div className="flex items-center gap-2">
-              <div className="flex size-6 items-center justify-center rounded-full border border-border text-muted-foreground">
+              <div className="flex size-6 items-center justify-center rounded-none border border-[#090a0c]/15 text-[#686c72] dark:border-white/12 dark:text-[#9a9fa5]">
                 <User className="size-3" />
               </div>
               <div className="min-w-0 flex-1">

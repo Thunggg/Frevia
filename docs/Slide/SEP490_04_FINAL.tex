@@ -167,9 +167,9 @@
       at ([xshift=0.35cm]frevia_logo.east) {FREVIA};
 
     \node[anchor=west, font=\fontsize{17}{22}\selectfont\bfseries, text=fptaccent]
-      at ([xshift=1.2cm,yshift=-0.25cm]current page.west) {Verified Freelance Marketplace Platform};
+      at ([xshift=1.2cm,yshift=-0.25cm]current page.west) {Intelligent Freelance Marketplace Platform};
 
-    \node[anchor=west, font=\fontsize{10.5}{14.5}\selectfont, text=lightgray, text width=10.2cm]
+    \node[anchor=west, font=\fontsize{10.5}{14.5}\selectfont, text=lightgray, text width=10.8cm]
       at ([xshift=1.2cm,yshift=-1.20cm]current page.west)
       {AI-Powered eKYC Identity Verification, Semantic CV--Job Matching, Content Moderation, and Stripe Connect Milestone Escrow};
 
@@ -230,7 +230,7 @@
     \textbf{Ch. II} & Project Management, 12-Week Scrum Timeline \& Definition of Done & Pham Kha Vy \\
     \textbf{Ch. III} & Software Requirement Specification: Actors, Context \& Full Use Cases & Tran Phat Tai \\
     \textbf{Ch. IV (a)} & System Design: Tech Stack, N-Layer \& Monorepo Architecture & Nguyen Tien Thuan \\
-    \textbf{Ch. IV (b)} & Database Design: Overall Schema (55 Models) \& Core ERDs & Pham Kha Vy \\
+    \textbf{Ch. IV (b)} & Database Design: Overall Schema (71 Models / 55 Active in ERD) \& Core ERDs & Pham Kha Vy \\
     \textbf{Ch. IV (c)} & Core Business Flow, Contract \& Escrow Payment Class/Sequence Design & Vo Nhut Tin \\
     \textbf{Ch. V--VII} & Testing \& Visual Metrics, Deployment, Future Work, Publication \& Q\&A & Nguyen Lu Nhat Huy \\
     \bottomrule
@@ -252,10 +252,10 @@
         \textcolor{successgreen}{\textbf{Frevia:}} Multi-modal AI eKYC (OCR, Face Match, Liveness) + Admin Audit.}
     \end{column}
     \begin{column}{0.32\textwidth}
-      \cardbox{4.2cm}{2. High Fees \& Payment Risk}{%
-        $\bullet$ Upwork charges 10\% freelancer + 5\% client fees on every contract.\\[3pt]
+      \cardbox{4.2cm}{2. Double-Sided Fees \& Risk}{%
+        $\bullet$ Upwork: $\approx 15\%$ combined (0\%--15\% + 5\%); Fiverr: $\ge 25.5\%$ (20\% + 5.5\%).\\[3pt]
         $\bullet$ Lack of milestone-staged escrow or enforceable dual-signed contracts.\\[3pt]
-        \textcolor{successgreen}{\textbf{Frevia:}} 5\% per milestone + Stripe Connect Milestone Escrow.}
+        \textcolor{successgreen}{\textbf{Frevia:}} 8\% total (3\% Client + 5\% Freelancer) + Stripe Milestone Escrow.}
     \end{column}
     \begin{column}{0.32\textwidth}
       \cardbox{4.2cm}{3. Manual Screening \& Disputes}{%
@@ -275,7 +275,7 @@
     \toprule
     \textcolor{fptaccent}{\textbf{Platform}} & \textcolor{fptaccent}{\textbf{Core Strength}} & \textcolor{fptaccent}{\textbf{Critical Limitation}} & \textcolor{fptteal}{\textbf{Frevia Resolution}} \\
     \midrule
-    \textbf{Upwork} & Massive global liquidity & 10\% + 5\% double-sided fees; manual CV screening & 5\% per milestone; AI CV--Job semantic scoring \\
+    \textbf{Upwork} & Massive global liquidity & $\approx 15\%$ combined fee (0--15\% + 5\%); manual CV screening & 8\% total (3\% + 5\%); AI CV--Job semantic scoring \\
     \midrule
     \textbf{Fiverr} & Fast pre-packaged gigs & Rigid gig scope; no milestone-staged escrow or NDA & Custom proposals, dual-signed contracts \& milestones \\
     \midrule
@@ -352,7 +352,7 @@
 
 \ucframe{UC Diagram -- Client (1/6): Authentication}{Login with Google (UC-01), Email Login (UC-02), Logout (UC-03) \& Forgot Password (UC-05)}{../Report 3/image/UC_diagram/Client_1.pdf}
 
-\ucframe{UC Diagram -- Client (2/6): Jobs \& Company Profile}{Jobs (UC-10--11), Sessions (UC-18), Company Profile (UC-21), Social Links (UC-22) \& Favorites (UC-23)}{../Report 3/image/UC_diagram/Client_2.pdf}
+\ucframe{UC Diagram -- Client (2/6): Jobs \& Company Profile}{Jobs (UC-10--11), Sessions (UC-18), eKYC (UC-20), Company Profile (UC-21), Social Links (UC-22) \& Favorites (UC-23)}{../Report 3/image/UC_diagram/Client_2.pdf}
 
 \ucframe{UC Diagram -- Client (3/6): Contracting \& Milestones}{Contract Mgmt (UC-13), Milestones (UC-26), Milestone Files (UC-27) \& Deliverable Approval (UC-28)}{../Report 3/image/UC_diagram/Client_3.pdf}
 
@@ -382,7 +382,7 @@
 
 \ucframe{UC Diagram -- Admin (3/4): Governance \& eKYC}{User Mgmt (UC-30), Content Moderation (UC-36), ID Verification Review (UC-37) \& Forum Trash (UC-38)}{../Report 3/image/UC_diagram/Admin_3.pdf}
 
-\ucframe{UC Diagram -- Admin (4/4): Catalogs \& Review}{Banner Mgmt (UC-39), Skill Catalog (UC-40), Job Category Mgmt (UC-48) \& Profile Update Review (UC-49)}{../Report 3/image/UC_diagram/Admin_4.pdf}
+\ucframe{UC Diagram -- Admin (4/4): Catalogs, Review \& AI Ops}{Banner Mgmt (UC-39), Skill Catalog (UC-40), Job Category Mgmt (UC-48), Profile Update Review (UC-49) \& AI Matching Mgmt (UC-51)}{../Report 3/image/UC_diagram/Admin_4.pdf}
 
 \ucframe{UC Diagram -- Expert Arbitrator}{Verified Expert Profile (UC-49), Sessions (UC-18), Client Profile (UC-21) \& Dispute Rulings (UC-35)}{../Report 3/image/UC_diagram/Expert.pdf}
 
@@ -406,9 +406,9 @@
     \end{column}
     \begin{column}{0.32\textwidth}
       \cardbox{4.2cm}{Backend (\texttt{apps/api})}{%
-        \bul{NestJS \textbf{11.0.1}} (33 modules)\\[2pt]
+        \bul{NestJS \textbf{11.0.1}} (33 API route modules)\\[2pt]
         \bul{Prisma \textbf{7.8.0}} + PostgreSQL \textbf{16}\\[2pt]
-        \bul{\textbf{55 models}, 43 enums}\\[2pt]
+        \bul{\textbf{71 models} (55 active in ERD), 43 enums}\\[2pt]
         \bul{Socket.IO \textbf{11.2.1}} (WebSockets)\\[2pt]
         \bul{JWT + Google OAuth 2.0}\\[2pt]
         \bul{Stripe, Cloudinary, Nodemailer}
@@ -417,7 +417,7 @@
     \begin{column}{0.32\textwidth}
       \cardbox{4.2cm}{AI \& Infrastructure}{%
         \bul{\textbf{eKYC (8001):} RapidOCR, UltraFace, ArcFace (ONNX), MediaPipe}\\[2pt]
-        \bul{\textbf{CV Match (8000):} BGE-M3, ChromaDB, Ollama (\texttt{qwen3:4b})}\\[2pt]
+        \bul{\textbf{CV Match (8003):} BGE-M3, PostgreSQL \texttt{pgvector}, Ollama (\texttt{qwen3:4b})}\\[2pt]
         \bul{\textbf{Moderation (8002):} Optional HTTP service w/ safe fallback}\\[2pt]
         \bul{pnpm 9, Turborepo, Infisical, Docker}
       }
@@ -425,7 +425,7 @@
   \end{columns}
 \end{frame}
 
-\diagramframe{System Architecture (N-Layer + AI Microservices)}{Client, Presentation, Business Logic (33 Modules), Data Access, Shared Libs \& AI}{../Report 4/images/architecture/frevia-overall-architecture.pdf}
+\diagramframe{System Architecture (N-Layer + AI Microservices)}{Client, Presentation, Business Logic (33 API Route Modules), Data Access, Shared Libs \& AI}{../Report 4/images/architecture/frevia-overall-architecture.pdf}
 
 \diagramframe{Monorepo Package Architecture}{pnpm Workspaces + Turborepo: Strict downward dependencies \& module isolation}{../Report 4/images/architecture/frevia-package-diagram.pdf}
 
@@ -434,7 +434,7 @@
 % ==============================================================================
 \setpresenter{Pham Kha Vy}
 
-\diagramframe{Database Design -- Overall Schema (All)}{PostgreSQL 16 + Prisma 7 ORM -- 55 Models, 43 Enums (Report 4)}{../Report 4/images/database/erd.pdf}
+\diagramframe{Database Design -- Overall Schema (All)}{PostgreSQL 16 + Prisma 7 ORM -- 71 Declared Models (55 Active in Core ERDs), 43 Enums (Report 4)}{../Report 4/images/database/erd.pdf}
 
 \diagramframe{Database Design -- Core Contract Schema (ERD11)}{Core Domain: Links Job, Proposal, Client, Freelancer, Milestones \& Dual-Signature State (Report 4)}{../Report 4/images/database/erd-11.pdf}
 
@@ -492,7 +492,7 @@
 
 \diagramframe{Core Design -- Payment \& Escrow}{Class Diagram: Stripe Connect, Escrow Hold, Release \& Webhook Handling (Report 4)}{../Report 4/images/sprint4/ntin/classDiagram/PaymentManagement.pdf}
 
-\diagramframe{Core Sequence -- Release Escrow}{UC-45.09: Milestone Approval, 5\% Platform Fee Deduction, Stripe Payout \& Ledger Update}{../Report 4/images/sprint4/ntin/sequences/UC-43.09-release-milestone-escrow-payment.pdf}
+\diagramframe{Core Sequence -- Release Escrow}{UC-45.09: Milestone Approval, 5\% Platform Fee Deduction, Stripe Payout \& Ledger Update}{../Report 4/images/sprint4/ntin/sequences/UC-45.09-release-milestone-escrow-payment.pdf}
 
 % ==============================================================================
 % CHAPTER V: SOFTWARE TESTING (Nguyen Lu Nhat Huy)
@@ -510,7 +510,7 @@
     \midrule
     Unit Testing (\texttt{UF-01}--\texttt{UF-246}) & 2,005 & 1,972 & 0 & 33 & 98.35\% \\
     Integration Testing & 84 & 84 & 0 & 0 & 100.00\% \\
-    System Testing (44 Modules) & 935 & 886 & 0 & 49 & 94.76\% \\
+    System Testing (44 QA Modules) & 935 & 886 & 0 & 49 & 94.76\% \\
     Acceptance Testing (UAT) & 42 & 42 & 0 & 0 & 100.00\% \\
     \midrule
     \textbf{Total} & \textbf{3,066} & \textbf{2,984} & \textbf{0} & \textbf{82} & \textbf{97.33\%} \\
@@ -548,7 +548,7 @@
         \midrule
         \texttt{frevia-frontend} & \texttt{3003:3000} & Next.js 16 Web \\
         \texttt{frevia-backend} & \texttt{3002:3000} & NestJS 11 API \\
-        \texttt{frevia-cv-matching} & \texttt{8000:8000} & BGE-M3 + Chroma \\
+        \texttt{frevia-cv-matching} & \texttt{8003:8003} & BGE-M3 + pgvector \\
         \texttt{frevia-id-verification} & \texttt{8001:8001} & eKYC OCR + Face \\
         \texttt{frevia-ollama} & \texttt{11434:11434} & Local \texttt{qwen3:4b} \\
         \bottomrule

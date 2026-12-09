@@ -88,7 +88,17 @@
     "detailIp": "Địa chỉ IP",
     "detailCreated": "Ngày tạo",
     "detailExpires": "Hết hạn",
-    "viewAria": "Xem phiên {id}"
+    "viewAria": "Xem phiên {id}",
+    "currentCannotRevoke": "Không thể thu hồi phiên hiện tại",
+    "selectMode": "Chọn",
+    "selectAll": "Chọn tất cả",
+    "deselectAll": "Bỏ chọn tất cả",
+    "selectedCount": "Đã chọn {count}",
+    "revokeSelected": "Thu hồi ({count})",
+    "revokeSelectedTitle": "Thu hồi các phiên đã chọn?",
+    "revokeSelectedDescription": "{count} thiết bị đã chọn sẽ bị đăng xuất ngay lập tức và phải đăng nhập lại.",
+    "revokedMany": "Đã thu hồi {count} phiên đăng nhập.",
+    "selectSessionAria": "Chọn phiên đăng nhập"
   },
   "adminNav": {
     "brand": "Frevia Admin",
@@ -570,9 +580,9 @@
   },
   "adminIdentityVerifications": {
     "metaTitle": "Yêu cầu xác minh định danh | Quản trị | Frevia",
-    "metaDescription": "Xem xét và phê duyệt giấy tờ tuổi của người dùng.",
+    "metaDescription": "Xem xét và phê duyệt giấy tờ tùy thân của người dùng.",
     "pageTitle": "Yêu cầu xác minh định danh",
-    "pageSubtitle": "Xem xét và phê duyệt giấy tờ tuổi của người dùng ({total} tổng)",
+    "pageSubtitle": "Xem xét và phê duyệt giấy tờ tùy thân của người dùng ({total} tổng)",
     "searchPlaceholder": "Tìm theo email hoặc tên hiển thị...",
     "colDocumentType": "Loại giấy tờ",
     "colSubmitted": "Đã gửi",
@@ -584,7 +594,7 @@
     "viewRequestLabel": "Xem yêu cầu xác minh #{id}",
     "submittedAt": "Đã gửi {date}",
     "documentHeading": "Giấy tờ",
-    "documentAlt": "Giấy tờ tuổi",
+    "documentAlt": "Giấy tờ tùy thân",
     "frontLabel": "Mặt trước",
     "backLabel": "Mặt sau",
     "frontAlt": "Mặt trước giấy tờ tùy thân",
@@ -600,7 +610,40 @@
     "approveAction": "Phê duyệt",
     "noFilePermissionTitle": "Giới hạn xem tài liệu",
     "noFilePermissionDesc": "Bạn không có quyền xem file tài liệu xác thực.",
-    "accessDenied": "Bạn không có quyền xem danh sách yêu cầu xác thực danh tính."
+    "accessDenied": "Bạn không có quyền xem danh sách yêu cầu xác thực danh tính.",
+    "colAiCheck": "Kiểm tra AI",
+    "colIdNumber": "Số CCCD",
+    "aiScoreLabel": "Khớp khuôn mặt",
+    "ocrInfoHeading": "Thông tin trích xuất",
+    "fullNameLabel": "Họ và tên",
+    "idNumberLabel": "Số giấy tờ",
+    "dobLabel": "Ngày sinh",
+    "aiChecksHeading": "Kết quả kiểm tra AI",
+    "passiveLivenessLabel": "Chống giả mạo ảnh",
+    "activeLivenessLabel": "Thử thách quay mặt",
+    "qrCheckLabel": "Đối chiếu mã QR",
+    "tamperCheckLabel": "Kiểm tra chỉnh sửa",
+    "viewRawLogs": "Xem log AI chi tiết",
+    "decisionHeading": "Quyết định phê duyệt",
+    "quickReasonsLabel": "Lý do từ chối nhanh:",
+    "quickReasonBlurry": "Ảnh CCCD bị mờ hoặc không đọc được thông tin",
+    "quickReasonMismatch": "Khuôn mặt không khớp với ảnh trên CCCD",
+    "quickReasonMissingBack": "Thiếu hoặc mờ ảnh mặt sau CCCD",
+    "quickReasonExpired": "Giấy tờ đã hết hạn hoặc không hợp lệ",
+    "noAiData": "Tải lên thủ công (không có dữ liệu AI)",
+    "legacyIdLabel": "Số CMND cũ",
+    "genderLabel": "Giới tính",
+    "issueDateLabel": "Ngày cấp",
+    "nativePlaceLabel": "Địa chỉ / Quê quán",
+    "ageSuffix": "{age} tuổi",
+    "docQualityLabel": "Độ nét ảnh (Trước / Sau)",
+    "selfieFacesLabel": "Số khuôn mặt Selfie",
+    "tamperScoreLabel": "Điểm nghi ngờ chỉnh sửa",
+    "selfieLabel": "Ảnh khuôn mặt chính diện (Selfie)",
+    "selfieAlt": "Ảnh chụp khuôn mặt chính diện",
+    "selfieMissing": "Không có ảnh khuôn mặt chính diện trong hồ sơ này.",
+    "compareFacesBtn": "Đối chiếu 2 khuôn mặt",
+    "compareFacesTitle": "Đối chiếu trực tiếp khuôn mặt CCCD & Selfie"
   },
   "adminAssignRole": {
     "metaTitle": "Gán vai trò | Quản trị | Frevia",
@@ -1077,7 +1120,16 @@
     "noMessagesYet": "Chưa có tin nhắn",
     "metaTitle": "Thông báo | Frevia",
     "metaTitleFreelancer": "Thông báo | Bảng điều khiển Freelancer | Frevia",
-    "metaDescription": "Xem tất cả thông báo và cập nhật hoạt động của bạn."
+    "metaDescription": "Xem tất cả thông báo và cập nhật hoạt động của bạn.",
+    "selectMode": "Chọn",
+    "selectAll": "Chọn tất cả",
+    "deselectAll": "Bỏ chọn tất cả",
+    "selectedCount": "Đã chọn {count}",
+    "deleteSelected": "Xoá ({count})",
+    "deleteSelectedTitle": "Xoá các thông báo đã chọn?",
+    "deleteSelectedDescription": "Hành động này sẽ xoá vĩnh viễn {count} thông báo đã chọn.",
+    "deletedMany": "Đã xoá {count} thông báo.",
+    "selectNotificationAria": "Chọn thông báo"
   },
   "chat": {
     "active": "Đang hoạt động",
@@ -2316,9 +2368,9 @@
     "verificationStatusTitle": "Trạng thái xác minh",
     "noDocumentsYet": "Chưa gửi giấy tờ nào.",
     "aiCheckTitle": "Xác minh danh tính bằng AI",
-    "aiCheckHint": "Tải ảnh mặt trước và mặt sau CCCD, sau đó hoàn tất bước kiểm tra người thật (selfie). AI sẽ duyệt hồ sơ của bạn ngay lập tức; hồ sơ đạt vẫn cần admin phê duyệt lần cuối.",
+    "aiCheckHint": "Tải ảnh mặt trước CCCD (mặt sau không bắt buộc), sau đó hoàn tất bước quét khuôn mặt. Nếu độ khớp đạt từ 55% trở lên, tài khoản sẽ được duyệt tự động ngay lập tức.",
     "frontImageLabel": "Mặt trước CCCD (ảnh)",
-    "backImageLabel": "Mặt sau CCCD (ảnh)",
+    "backImageLabel": "Mặt sau CCCD (không bắt buộc)",
     "fileImageHint": "Ảnh JPG, PNG hoặc WEBP, tối đa 10MB mỗi ảnh.",
     "selectFrontFirst": "Vui lòng chọn ảnh mặt trước CCCD.",
     "livenessRequired": "Vui lòng hoàn tất kiểm tra người thật trước.",
@@ -2326,6 +2378,7 @@
     "livenessHint": "Cho phép truy cập camera và làm theo hướng dẫn trên màn hình. Khung hình được AI phân tích trực tiếp và không được lưu lâu dài.",
     "startVerification": "Gửi xác minh bằng AI",
     "verifying": "Đang xác minh bằng AI...",
+    "aiAutoApproved": "Xác minh danh tính thành công! Tài khoản của bạn đã được duyệt tự động.",
     "aiSubmittedPending": "AI xác minh thành công. Hồ sơ đang chờ admin phê duyệt.",
     "aiSubmissionRejected": "AI từ chối xác minh: {reason}",
     "aiCheckFailed": "Dịch vụ AI tạm thời không khả dụng. Vui lòng thử lại sau.",
@@ -2337,15 +2390,47 @@
       "opening": "Đang mở camera...",
       "cameraError": "Không mở được camera: {message}",
       "noFace": "Không thấy khuôn mặt — hãy đưa mặt vào khung hình",
+      "partialFace": "Vui lòng đưa toàn bộ khuôn mặt vào trong khung oval, không che hoặc cắt nửa mặt",
+      "occludedFace": "Khuôn mặt bị che hoặc mờ (khẩu trang, kính, tóc...) — vui lòng bỏ che mặt và quét lại!",
+      "occludedGlasses": "Phát hiện đang đeo kính (kính cận hoặc kính râm) — vui lòng tháo kính và quét lại!",
+      "occludedMask": "Mũi hoặc miệng đang bị che (khẩu trang, tay...) — vui lòng bỏ ra để thấy rõ mặt và quét lại!",
+      "occludedHair": "Mắt hoặc chân mày đang bị tóc che — vui lòng vén tóc thấy rõ mắt, chân mày và quét lại!",
+      "occludedEars": "Chưa thấy rõ lỗ tai — vui lòng vén tóc/bỏ tai nghe để lộ rõ hai tai khi nhìn thẳng!",
+      "occludedBlurry": "Khuôn mặt bị mờ — vui lòng giữ yên camera ở nơi đủ sáng và quét lại!",
+      "occludedMultipleFaces": "Phát hiện nhiều hơn 1 khuôn mặt — chỉ được phép có duy nhất 1 người trong khung hình!",
+      "occludedTooDark": "Ánh sáng quá tối — vui lòng di chuyển đến nơi sáng hơn để quét lại!",
+      "occludedOverexposed": "Ánh sáng quá chói / ngược sáng — vui lòng tránh ánh đèn gắt và quét lại!",
+      "occludedTooFar": "Khuôn mặt ở quá xa — vui lòng đưa mặt lại gần camera hơn!",
+      "occludedTooClose": "Khuôn mặt quá sát camera — vui lòng lùi ra xa một chút!",
+      "occludedEyesClosed": "Bạn đang nhắm mắt — vui lòng mở rõ hai mắt và nhìn thẳng vào camera!",
+      "occludedSmiling": "Phát hiện đang cười hoặc mở miệng — vui lòng giữ nét mặt bình thường, không cười (kể cả cười mỉm hay cười nhe răng) và ngậm miệng lại!",
+      "headNotLevel": "Giữ thẳng đầu — không cúi mặt, ngẩng cao hoặc nghiêng đầu",
+      "sessionTimeout": "Phiên quét gương mặt đã hết thời gian (90 giây). Vui lòng bắt đầu lại.",
       "straightHint": "Hãy nhìn thẳng vào camera",
       "turnLeftHint": "Từ từ quay đầu sang trái và giữ ~1 giây",
       "turnRightHint": "Quay đầu sang phải và giữ ~1 giây",
       "done": "Hoàn tất kiểm tra người thật",
       "error": "Lỗi kiểm tra: {message}",
+      "faceChangedError": "Phát hiện đổi gương mặt! Vui lòng giữ nguyên cùng một người trong suốt quá trình quét.",
+      "holdStillCountdown": "Giữ yên khuôn mặt — bắt đầu chụp sau {seconds}s...",
       "phaseStraight": "Nhìn thẳng",
       "phaseLeft": "Quay trái",
       "phaseRight": "Quay phải",
-      "framesHint": "Khung hình đang được AI phân tích trực tiếp."
+      "framesHint": "Vui lòng giữ khuôn mặt nằm gọn trong khung.",
+      "phaseLight": "Kiểm tra ánh sáng",
+      "lightHint": "Nhìn vào màu nhấp nháy và chớp mắt",
+      "turnLeftWrong": "Sai hướng — hãy quay đầu sang TRÁI",
+      "turnRightWrong": "Sai hướng — hãy quay đầu sang PHẢI",
+      "stepOf": "Bước {current}/{total}",
+      "singleFaceHint": "Chỉ giữ khuôn mặt của bạn trong khung bầu dục",
+      "capturedReady": "Quét gương mặt hoàn tất — sẵn sàng xác minh",
+      "turnLeftBadge": "Quay đầu sang TRÁI",
+      "turnRightBadge": "Quay đầu sang PHẢI",
+      "lookStraightBadge": "Nhìn THẲNG",
+      "lightCheckBadge": "Chớp mắt & giữ yên",
+      "tipLighting": "Đủ ánh sáng, không ngược sáng",
+      "tipNoMask": "Không đeo khẩu trang / kính râm",
+      "tipOnlyYou": "Chỉ 1 khuôn mặt trong khung"
     },
     "yourLinksTitle": "Liên kết của bạn",
     "findFreelancersTitle": "Tìm freelancer",
@@ -2364,7 +2449,17 @@
     "showIdentityDetails": "Hiện thông tin",
     "identityHiddenTitle": "Giấy tờ đang được che",
     "identityHiddenHint": "Nhấn để xem thông tin và ảnh giấy tờ của bạn.",
-    "navPersonal": "Thông tin cá nhân"
+    "navPersonal": "Thông tin cá nhân",
+    "validationProgressTitle": "Đang xác minh danh tính của bạn...",
+    "validationStepUpload": "Đang gửi ảnh giấy tờ và hình ảnh khuôn mặt",
+    "validationStepOcr": "Đang kiểm tra thông tin trên CCCD",
+    "validationStepLiveness": "Đang xác nhận hình ảnh người thật",
+    "validationStepFaceMatch": "Đang đối chiếu gương mặt với ảnh trên CCCD",
+    "verificationFailedTitle": "Xác minh chưa thành công",
+    "faceNotMatchError": "Gương mặt không trùng khớp với ảnh trên CCCD. Vui lòng chụp lại ở nơi đủ sáng.",
+    "multipleFacesError": "Phát hiện nhiều hơn 1 khuôn mặt. Vui lòng chỉ để một mình bạn trong khung hình và chụp lại.",
+    "noFaceIdError": "Không nhìn rõ khuôn mặt trên ảnh CCCD. Vui lòng tải lại ảnh mặt trước rõ nét hơn.",
+    "noFaceSelfieError": "Không nhìn rõ gương mặt của bạn. Vui lòng đưa mặt vào giữa khung hình và chụp lại."
   },
   "verificationStatus": {
     "NOT_SUBMITTED": "Chưa gửi",
@@ -2480,7 +2575,7 @@
     "strengthLow": "Độ hoàn thiện hồ sơ của bạn là {percent}%. Thay đổi hồ sơ cần quản trị viên duyệt cho đến khi đạt 20%.",
     "strengthOk": "Hồ sơ của bạn đã đạt ngưỡng 20%, nên thay đổi được lưu ngay.",
     "errInvalidValue": "Giá trị này không hợp lệ.",
-    "aiAnalyzeFailed": "Không thể phân tích CV bằng AI. Vui lòng kiểm tra lại dịch vụ AI.",
+    "aiAnalyzeFailed": "Không thể phân tích CV lúc này. Vui lòng thử lại sau.",
     "analyzingCv": "Đang phân tích...",
     "analyzeCvWithAi": "Phân tích CV bằng AI",
     "deleteCvButton": "Xóa CV",
@@ -2944,9 +3039,30 @@
       "title": "Bạn có người theo dõi mới",
       "message": "{name} đã bắt đầu theo dõi bạn."
     },
+    "PROPOSAL_NEW": {
+      "title": "Bạn nhận được đề xuất mới",
+      "message": "{name} đã nộp đề xuất cho công việc \"{jobTitle}\"."
+    },
     "PROPOSAL_ACCEPTED": {
       "title": "Đề xuất của bạn đã được chấp nhận",
       "message": "Đề xuất của bạn cho {jobTitle} đã được chấp nhận. Hãy xem và ký hợp đồng để bắt đầu công việc."
+    },
+    "PROPOSAL_REJECTED": {
+      "title": "Đề xuất không được chọn",
+      "message": "Đề xuất của bạn cho công việc \"{jobTitle}\" đã bị khách hàng từ chối."
+    },
+    "PROPOSAL_WITHDRAWN": {
+      "title": "Đề xuất đã được rút lại",
+      "message": "{name} đã rút lại đề xuất cho công việc \"{jobTitle}\"."
+    },
+    "IDENTITY_APPROVED": {
+      "title": "Xác minh danh tính thành công",
+      "message": "Danh tính của bạn đã được xác minh. Bạn đã có thể đăng công việc và nộp đề xuất."
+    },
+    "IDENTITY_REJECTED": {
+      "title": "Xác minh danh tính bị từ chối",
+      "message": "Yêu cầu xác minh danh tính của bạn chưa được chấp thuận.",
+      "messageWithReason": "Yêu cầu xác minh danh tính của bạn chưa được chấp thuận. Lý do: {notes}"
     },
     "REVIEW_RECEIVED": {
       "title": "Bạn có đánh giá mới",
@@ -2968,6 +3084,31 @@
       "title": "Cập nhật hồ sơ bị từ chối",
       "message": "Các thay đổi hồ sơ của bạn chưa được duyệt.",
       "messageWithReason": "Các thay đổi hồ sơ của bạn chưa được duyệt. Lý do: {notes}"
+    },
+    "FORUM_POST_APPROVED": {
+      "title": "Bài viết diễn đàn đã được duyệt",
+      "message": "Bài viết \"{postTitle}\" của bạn đã được duyệt và hiển thị công khai."
+    },
+    "FORUM_POST_REJECTED": {
+      "title": "Bài viết diễn đàn bị từ chối",
+      "message": "Bài viết \"{postTitle}\" của bạn đã bị quản trị viên từ chối."
+    },
+    "IDENTITY_APPROVED": {
+      "title": "Xác minh CCCD đã được duyệt",
+      "message": "Hồ sơ xác minh danh tính (CCCD) của bạn đã được phê duyệt."
+    },
+    "IDENTITY_REJECTED": {
+      "title": "Xác minh CCCD bị từ chối",
+      "message": "Hồ sơ xác minh danh tính (CCCD) của bạn đã bị từ chối.",
+      "messageWithReason": "Hồ sơ xác minh danh tính (CCCD) của bạn đã bị từ chối. Lý do: {reviewNotes}"
+    },
+    "CV_ANALYSIS_READY": {
+      "title": "Phân tích CV bằng AI đã xong",
+      "message": "AI đã phân tích xong tệp \"{fileName}\". Nhấn để xem bản nháp và áp dụng vào hồ sơ."
+    },
+    "CV_ANALYSIS_FAILED": {
+      "title": "Phân tích CV thất bại",
+      "message": "Không thể phân tích tệp \"{fileName}\". Vui lòng kiểm tra lại tệp CV và thử lại."
     }
   },
   "freelancerProfile": {
@@ -3103,10 +3244,27 @@
     "cvSectionTitle": "Tệp CV / Hồ sơ năng lực",
     "uploadCvHint": "Tải lên tệp CV dạng PDF (tối đa 10 MB) để nhà tuyển dụng xem và dùng AI bóc tách thông tin tự động.",
     "cvAvailableNotice": "Tệp CV này sẽ hiển thị cho nhà tuyển dụng khi bạn gửi báo giá (proposal).",
+    "viewCv": "Xem CV",
     "downloadCv": "Tải CV về máy",
     "noCvUploaded": "Chưa có CV nào được tải lên.",
     "uploadCv": "Tải lên CV (PDF)",
     "cvUploadSuccess": "Đã tải lên tệp CV thành công!",
+    "cvUploadSuccessAnalyzing": "Đã tải lên CV! Hệ thống đang tự động phân tích bằng AI ở chế độ nền.",
+    "cvReplaceSuccess": "Đã thay thế CV bằng tệp \"{fileName}\".",
+    "cvReplaceSuccessAnalyzing": "Đã thay thế CV bằng \"{fileName}\". Hệ thống đang tự động phân tích bằng AI ở chế độ nền.",
+    "cvUploadingNotice": "Đang tải lên \"{fileName}\"...",
+    "cvReplacingNotice": "Đang thay thế CV bằng \"{fileName}\"...",
+    "cvDeletingNotice": "Đang xóa tệp CV...",
+    "cvStatusActive": "Đang dùng",
+    "cvStatusUploading": "Đang tải lên",
+    "cvStatusReplacing": "Đang thay thế",
+    "cvStatusDeleting": "Đang xóa",
+    "cvStatusAnalyzing": "Đang phân tích",
+    "cvStatusDraftReady": "Có bản nháp AI",
+    "cvStatusDraftOutdated": "Bản nháp đã cũ",
+    "cvUploadedAt": "Cập nhật {date}",
+    "cvDraftReadyHint": "AI đã phân tích xong CV của bạn. Hãy xem lại và áp dụng kỹ năng, kinh nghiệm và học vấn vào hồ sơ.",
+    "cvDraftOutdatedHint": "Tệp CV đã thay đổi sau lần phân tích trước. Hãy bấm phân tích lại để cập nhật bản nháp AI.",
     "deleteCvConfirm": "Xóa tệp CV hiện tại?",
     "deleteCvDesc": "Sau khi xóa, nhà tuyển dụng sẽ không xem được tệp CV này nữa. Bạn có thể tải lên tệp mới bất cứ lúc nào.",
     "deleteCv": "Xóa CV",
@@ -3114,6 +3272,7 @@
     "analyzeCv": "Phân tích CV bằng AI",
     "analyzingCv": "Đang phân tích CV...",
     "reAnalyzeCv": "Phân tích lại bằng AI",
+    "reviewCvDraft": "Xem lại bản nháp CV từ AI",
     "savedSuccess": "Lưu thông tin thành công!",
     "professionalInfoHint": "Cập nhật chức danh, kinh nghiệm làm việc và các kỹ năng để thu hút nhà tuyển dụng.",
     "viewPublicProfile": "Xem hồ sơ công khai",
@@ -3121,11 +3280,21 @@
     "fieldExperience": "Kinh nghiệm làm việc",
     "saveProfessionalInfo": "Lưu thông tin chuyên môn",
     "replaceCv": "Thay đổi CV",
-    "aiAnalyzeEmpty": "Không nhận được dữ liệu phân tích từ dịch vụ AI.",
-    "aiAnalyzeFailed": "Không thể phân tích CV bằng AI. Vui lòng đảm bảo dịch vụ AI đang hoạt động.",
+    "aiAnalyzeEmpty": "Không thể trích xuất thông tin từ tệp CV này. Vui lòng kiểm tra lại tệp và thử lại.",
+    "aiAnalyzeFailed": "Không thể phân tích CV lúc này. Vui lòng thử lại sau.",
+    "aiAnalyzeTextEmpty": "Không thể đọc nội dung văn bản từ tệp CV này. Vui lòng tải lên tệp PDF có thể bôi đen chữ thay vì ảnh chụp.",
+    "aiAnalyzeNotValidCv": "Tệp tải lên không có cấu trúc CV hợp lệ (ví dụ: hóa đơn, báo cáo, bài tập...). Vui lòng tải lên tệp CV thực tế của bạn.",
+    "aiAnalyzeEncrypted": "Tệp PDF này đang được đặt mật khẩu bảo vệ. Vui lòng gỡ mật khẩu rồi tải lên lại.",
+    "aiAnalyzeInvalidPdf": "Tệp này không phải định dạng PDF hợp lệ. Vui lòng xuất lại CV dưới dạng PDF chuẩn rồi tải lên.",
+    "aiAnalyzeDisabled": "Tính năng phân tích CV bằng AI hiện đang được quản trị viên tạm tắt.",
     "cvFileValidationError": "Vui lòng chọn tệp PDF có dung lượng không quá 10 MB.",
+    "cvFileEmptyError": "Tệp bạn chọn đang bị rỗng (0 byte). Vui lòng chọn tệp PDF CV hợp lệ.",
+    "cvFileTypeError": "Chỉ chấp nhận tệp định dạng PDF (.pdf) khi tải lên CV.",
+    "cvFileSizeError": "Tệp có dung lượng {sizeMb} MB, vượt quá giới hạn 10 MB. Vui lòng nén nhỏ lại hoặc chọn tệp khác.",
     "cvUploadFailed": "Không thể tải lên CV.",
+    "cvReplaceFailed": "Không thể thay thế CV.",
     "cvDeleteFailed": "Không thể xoá CV.",
+    "cvDismissNotice": "Đóng",
     "professionalInfoSubtitle": "Chức danh, giới thiệu và trạng thái hoạt động công khai.",
     "bioPlaceholder": "Giới thiệu bản thân, chuyên môn thế mạnh và mục tiêu nghề nghiệp...",
     "experiencePlaceholder": "Senior Frontend Developer - ABC Corp (2022 - Nay)\nFullstack Developer - Freelance (2020 - 2022)",
@@ -3170,7 +3339,7 @@
     "noCategoriesFoundTitle": "Không tìm thấy danh mục",
     "noCategoriesFoundDescription": "Thử từ khoá khác hoặc xoá tìm kiếm.",
     "mostActive": "Sôi nổi nhất",
-    "topContributors": "Đóng góp nhiều nhất",
+    "topContributors": "Thành viên tích cực",
     "anonymous": "Ẩn danh",
     "member": "Thành viên",
     "userFallback": "Người dùng #{id}",
@@ -3256,7 +3425,27 @@
     "noCommentsYet": "Chưa có bình luận nào",
     "noCommentsDescription": "Hãy là người đầu tiên chia sẻ mẹo, câu hỏi hoặc trải nghiệm.",
     "relatedPosts": "Bài viết liên quan",
-    "viewAllPosts": "Xem tất cả bài viết"
+    "viewAllPosts": "Xem tất cả bài viết",
+    "talksTitle": "Thảo luận",
+    "tabActive": "Hoạt động",
+    "tabRecent": "Mới nhất",
+    "tabUnanswered": "Chưa trả lời",
+    "tabPopular": "Phổ biến",
+    "topContributorsDesc": "Những thành viên tích cực khởi tạo thảo luận nhất.",
+    "unansweredTalks": "Thảo luận chưa trả lời",
+    "unansweredTalksDesc": "Các thảo luận chưa có bình luận. Hãy là người đầu tiên phản hồi.",
+    "allTalksAnswered": "Hiện tất cả thảo luận đều đã có câu trả lời!",
+    "repliesCount": "{count} phản hồi",
+    "zeroComments": "0 bình luận",
+    "postedBy": "đã đăng",
+    "categoriesTitle": "Danh mục",
+    "newTalk": "Tạo thảo luận mới",
+    "createNewTalkTitle": "Tạo thảo luận mới",
+    "createNewTalkDesc": "Chia sẻ ý kiến hoặc bắt đầu một chủ đề thảo luận với cộng đồng.",
+    "discussionCategory": "Danh mục thảo luận",
+    "aiModerationScanningBtn": "Đang quét nội dung bằng AI...",
+    "aiModerationScanningTitle": "Đang kiểm duyệt nội dung bằng AI",
+    "aiModerationScanningDesc": "Bài viết đang được kiểm tra an toàn và tuân thủ chính sách trước khi đăng."
   },
   "nav": {
     "roles": {
@@ -3270,6 +3459,7 @@
       "hireTalent": "Thuê chuyên gia",
       "viewProfileFreelancer": "Hồ sơ Freelancer",
       "policy": "Chính sách",
+      "userAgreement": "Thỏa thuận người dùng",
       "forum": "Diễn đàn",
       "myJobs": "Công việc của tôi",
       "contracts": "Hợp đồng",
@@ -3861,7 +4051,339 @@
     "metricYears": "Năm phát triển & phục vụ",
     "metricProjects": "Dự án & Cột mốc hoàn thành",
     "metricSatisfaction": "Khách hàng hài lòng tuyệt đối",
-    "backToTop": "Lên đầu trang"
+    "backToTop": "Lên đầu trang",
+    "landing": {
+      "hero": {
+        "headline": "Đúng người, đúng việc, rõ ràng từng bước",
+        "subtext": "Đăng việc, nhận đề xuất từ freelancer phù hợp và theo dõi tiến độ ở một nơi.",
+        "bottomLine": "frevia · KẾT NỐI TRỰC TIẾP · THANH TOÁN THEO CỘT MỐC",
+        "findWorkCta": "Tìm việc",
+        "postJobCta": "Đăng việc ngay",
+        "openJobsLive": "{count} việc đang mở"
+      },
+      "manifesto": {
+        "text": "Dự án tốt bắt đầu khi đúng người nhận đúng việc, với mức giá rõ ràng."
+      },
+      "rail": {
+        "title": "Mọi thứ cho một lần hợp tác",
+        "scrollHint": "CUỘN ĐỂ DUYỆT · 0{index} — 06",
+        "prevCard": "Thẻ trước",
+        "nextCard": "Thẻ tiếp theo",
+        "cards": {
+          "matching": {
+            "title": "Gợi ý phù hợp",
+            "caption": "Xếp hạng hồ sơ theo kỹ năng và kinh nghiệm thực tế.",
+            "fitChip": "PHÙ HỢP",
+            "considerChip": "CÂN NHẮC",
+            "rows": {
+              "r0": {
+                "name": "Freelancer A",
+                "role": "Frontend · React",
+                "score": "96%"
+              },
+              "r1": {
+                "name": "Freelancer B",
+                "role": "UI/UX · Figma",
+                "score": "91%"
+              },
+              "r2": {
+                "name": "Freelancer C",
+                "role": "Backend · Node",
+                "score": "82%"
+              },
+              "r3": {
+                "name": "Freelancer D",
+                "role": "QA · Kiểm thử",
+                "score": "74%"
+              }
+            }
+          },
+          "categories": {
+            "title": "Danh mục việc",
+            "caption": "Phân bổ nhu cầu theo các nhóm chuyên môn nổi bật.",
+            "jobsCountShort": "{count} việc",
+            "fallback": {
+              "r0": {
+                "name": "Lập trình",
+                "pct": "42%",
+                "width": "84"
+              },
+              "r1": {
+                "name": "Thiết kế",
+                "pct": "26%",
+                "width": "62"
+              },
+              "r2": {
+                "name": "Nội dung",
+                "pct": "18%",
+                "width": "45"
+              },
+              "r3": {
+                "name": "Marketing",
+                "pct": "14%",
+                "width": "34"
+              }
+            }
+          },
+          "scope": {
+            "title": "Phạm vi công việc",
+            "caption": "Lưu lịch sử điều chỉnh yêu cầu rõ từng dòng.",
+            "lines": {
+              "r0": {
+                "type": "base",
+                "tag": " ",
+                "text": "v1.0: Trang giới thiệu 5 khối chính"
+              },
+              "r1": {
+                "type": "mod",
+                "tag": "~",
+                "text": "Sửa: Bổ sung bản di động 360px"
+              },
+              "r2": {
+                "type": "add",
+                "tag": "+",
+                "text": "Thêm: Tài liệu bàn giao hướng dẫn"
+              },
+              "r3": {
+                "type": "add",
+                "tag": "+",
+                "text": "Thêm: 02 vòng chỉnh sửa nghiệm thu"
+              }
+            }
+          },
+          "budget": {
+            "title": "Ngân sách",
+            "caption": "Khung tham chiếu từ thấp, trung vị đến cao.",
+            "rows": {
+              "r0": {
+                "label": "Mức thấp",
+                "value": "8.000.000 đ",
+                "width": "32"
+              },
+              "r1": {
+                "label": "Trung vị",
+                "value": "15.000.000 đ",
+                "width": "58"
+              },
+              "r2": {
+                "label": "Mức cao",
+                "value": "26.000.000 đ",
+                "width": "92"
+              }
+            },
+            "suggestedLabel": "Mốc đề xuất dự án mẫu",
+            "suggestedValue": "15,0 tr"
+          },
+          "milestones": {
+            "title": "Cột mốc thanh toán",
+            "caption": "Chia từng đợt giải ngân gắn với đầu ra.",
+            "rows": {
+              "r0": {
+                "label": "01 · Chốt phạm vi",
+                "value": "3.000.000 đ"
+              },
+              "r1": {
+                "label": "02 · Bản giao diện thử",
+                "value": "4.500.000 đ"
+              },
+              "r2": {
+                "label": "03 · Hoàn thiện mã",
+                "value": "5.500.000 đ"
+              },
+              "r3": {
+                "label": "04 · Nghiệm thu cuối",
+                "value": "2.000.000 đ"
+              }
+            },
+            "totalLabel": "TỔNG DỰ ÁN",
+            "totalValue": "15.000.000 đ"
+          },
+          "alerts": {
+            "title": "Thông báo việc mới",
+            "caption": "Nhận tin theo kỹ năng và khung ngân sách đã lọc.",
+            "onChip": "BẬT",
+            "pausedChip": "TẠM DỪNG",
+            "rows": {
+              "r0": {
+                "label": "Lập trình Web trên 10 tr",
+                "sub": "Tức thời · 12 tin/tuần"
+              },
+              "r1": {
+                "label": "Thiết kế hệ thống UI",
+                "sub": "Mỗi ngày · 6 tin/tuần"
+              },
+              "r2": {
+                "label": "Nội dung kỹ thuật",
+                "sub": "Hằng tuần · 4 tin/tuần"
+              },
+              "r3": {
+                "label": "Tối ưu hiệu năng",
+                "sub": "Tức thời · 3 tin/tuần"
+              }
+            }
+          }
+        }
+      },
+      "journey": {
+        "title": "Hành trình một dự án",
+        "cardId": "DA-0427 · mẫu",
+        "cues": {
+          "p0": "Mô tả rõ ràng",
+          "p1": "Đề xuất minh bạch",
+          "p2": "Theo dõi cột mốc",
+          "p3": "Nghiệm thu rồi thanh toán"
+        },
+        "phaseLive": {
+          "p0": "Giai đoạn 1/4: Mô tả rõ ràng — dự án mẫu đang chờ lịch trình.",
+          "p1": "Giai đoạn 2/4: Đề xuất minh bạch — chốt tổng thời lượng 14 ngày.",
+          "p2": "Giai đoạn 3/4: Theo dõi cột mốc — bước Thực hiện đang triển khai từ ngày 5.",
+          "p3": "Giai đoạn 4/4: Nghiệm thu rồi thanh toán — dự án hoàn thành và sẵn sàng quyết toán."
+        },
+        "chips": {
+          "pending": "đang chờ",
+          "scheduled": "đã lập lịch",
+          "inProgress": "ĐANG LÀM",
+          "completed": "HOÀN THÀNH",
+          "totalDuration": "14 ngày",
+          "cueCompleted": "ĐÃ HOÀN THÀNH"
+        },
+        "sidebar": {
+          "r0": {
+            "id": "DA-0427",
+            "label": "14 ngày",
+            "status": "selected"
+          },
+          "r1": {
+            "id": "DA-0426",
+            "label": "9 ngày",
+            "status": "pass"
+          },
+          "r2": {
+            "id": "DA-0425",
+            "label": "21 ngày",
+            "status": "pass"
+          },
+          "r3": {
+            "id": "DA-0424",
+            "label": "7 ngày",
+            "status": "wait"
+          },
+          "r4": {
+            "id": "DA-0423",
+            "label": "12 ngày",
+            "status": "pass"
+          },
+          "r5": {
+            "id": "DA-0422",
+            "label": "tạm dừng",
+            "status": "error"
+          }
+        },
+        "columns": {
+          "stage": "GIAI ĐOẠN",
+          "start": "BẮT ĐẦU",
+          "duration": "THỜI LƯỢNG"
+        },
+        "rows": {
+          "r0": {
+            "name": "Đăng việc",
+            "day": "Ngày 0",
+            "duration": "1 ngày"
+          },
+          "r1": {
+            "name": "Nhận đề xuất",
+            "day": "Ngày 1",
+            "duration": "3 ngày"
+          },
+          "r2": {
+            "name": "Chọn freelancer",
+            "day": "Ngày 4",
+            "duration": "1 ngày"
+          },
+          "r3": {
+            "name": "Thực hiện",
+            "day": "Ngày 5",
+            "duration": "7 ngày"
+          },
+          "r4": {
+            "name": "Nghiệm thu",
+            "day": "Ngày 12",
+            "duration": "2 ngày"
+          }
+        }
+      },
+      "band": {
+        "title": "Từ ý tưởng đến bàn giao",
+        "chapters": {
+          "c0": {
+            "idx": "01 · KHỞI TẠO",
+            "title": "Đăng việc",
+            "desc": "Nêu rõ mục tiêu, ngân sách dự kiến và thời hạn để nhận đề xuất sát nhu cầu."
+          },
+          "c1": {
+            "idx": "02 · TRIỂN KHAI",
+            "title": "Hợp tác",
+            "desc": "Trao đổi trực tiếp, chốt phạm vi minh bạch và bám sát từng cột mốc."
+          },
+          "c2": {
+            "idx": "03 · BÀN GIAO",
+            "title": "Hoàn thành",
+            "desc": "Kiểm tra sản phẩm đầu ra, xác nhận nghiệm thu và chốt thanh toán rõ ràng."
+          }
+        }
+      },
+      "pricing": {
+        "title": "Phí dịch vụ minh bạch",
+        "badge": "Biểu phí Frevia",
+        "caption": "Đăng việc miễn phí · Hoàn tiền giữ thẻ 0đ nếu hợp đồng bị từ chối hoặc hết hạn",
+        "popularChip": "PHỔ BIẾN",
+        "cta": "Bắt đầu",
+        "columns": {
+          "plan": "Vai trò",
+          "forWho": "Dành cho",
+          "fee": "Phí dịch vụ",
+          "price": "Phí duy trì",
+          "action": "Hành động"
+        },
+        "rows": {
+          "p0": {
+            "plan": "Khách hàng",
+            "forWho": "người đăng việc",
+            "fee": "3% mỗi hợp đồng",
+            "price": "0đ / tháng (đăng tin miễn phí)"
+          },
+          "p1": {
+            "plan": "Freelancer",
+            "forWho": "người nhận việc",
+            "fee": "5% khi giải ngân cột mốc",
+            "price": "0đ / tháng"
+          }
+        }
+      },
+      "faq": {
+        "eyebrow": "THÔNG TIN CƠ BẢN",
+        "title": "Câu hỏi thường gặp",
+        "intro": "Tổng hợp các quy tắc cốt lõi về đăng việc, chọn freelancer, lịch nghiệm thu và cơ chế bảo vệ giao dịch trên Frevia.",
+        "principlesTitle": "BA NGUYÊN TẮC CỐT LÕI",
+        "principles": {
+          "p0": "0% phí đăng tin",
+          "p1": "Cột mốc minh bạch",
+          "p2": "Đối chiếu rõ ràng"
+        },
+        "cta": "Xem bảng phí"
+      },
+      "sectionNav": {
+        "ariaLabel": "Điều hướng các phần",
+        "hero": "Mở đầu",
+        "manifesto": "Tuyên ngôn",
+        "features": "Tính năng",
+        "journey": "Tiến độ",
+        "workflow": "Quy trình",
+        "categories": "Danh mục",
+        "fees": "Biểu phí",
+        "faq": "Hỏi đáp"
+      }
+    }
   },
   "language": {
     "switchTo": "Đổi ngôn ngữ"
@@ -3870,7 +4392,8 @@
     "shell": {
       "tagline": "Sàn giao dịch tuyển chọn, kết nối freelancer tài năng với những khách hàng có tầm nhìn.",
       "helpCenter": "Trung tâm hỗ trợ",
-      "guidelines": "Quy định cộng đồng"
+      "guidelines": "Quy định cộng đồng",
+      "authModeNav": "Chuyển chế độ xác thực"
     },
     "fields": {
       "email": "Địa chỉ email",
@@ -3974,6 +4497,13 @@
     "missingRequirements": "Yêu cầu có thể cần bổ sung",
     "evidence": "Từ hồ sơ của bạn:",
     "loadingRecommendations": "Đang tìm kiếm dự án phù hợp với hồ sơ của bạn...",
+    "loadingJobExplanation": "Đang phân tích mức độ phù hợp với dự án...",
+    "explainStageConnecting": "Đang kết nối bộ phân tích AI...",
+    "explainStageMatchingSkills": "Đang so khớp kỹ năng & yêu cầu...",
+    "explainStageCheckingCache": "Đang kiểm tra bản phân tích đã lưu...",
+    "explainStageGeneratingLlm": "AI đang phân tích chi tiết hồ sơ & công việc...",
+    "explainStageVerifyingEvidence": "Đang kiểm chứng dẫn chứng từ hồ sơ & mô tả...",
+    "explainStageFinalizing": "Đang hoàn tất bản phân tích...",
     "emptyRecommendationsTitle": "Chưa có dự án phù hợp",
     "emptyRecommendationsDesc": "Hãy cập nhật đầy đủ kỹ năng và kinh nghiệm trong hồ sơ cá nhân để nhận được các gợi ý dự án sát nhất.",
     "updateProfile": "Cập nhật hồ sơ",
@@ -3996,7 +4526,56 @@
     "messageCandidate": "Nhắn tin",
     "freelancerFallback": "Freelancer",
     "moreSkills": "+{count} kỹ năng",
-    "aiSuggestedTab": "Gợi ý AI"
+    "aiSuggestedTab": "Gợi ý AI",
+    "updatedJustNow": "Cập nhật vừa xong",
+    "updatedMinutesAgo": "Cập nhật {count} phút trước",
+    "updatedHoursAgo": "Cập nhật {count} giờ trước",
+    "updatedDaysAgo": "Cập nhật {count} ngày trước",
+    "progressReceived": "Đã nhận yêu cầu làm mới",
+    "progressExtracting": "Đang chuẩn bị thông tin hồ sơ & công việc",
+    "progressParsing": "Đang phân tích kỹ năng & yêu cầu",
+    "progressEmbedding": "Đang đánh giá mức độ phù hợp",
+    "progressFinalizing": "Đang hoàn tất xếp hạng mới",
+    "progressProcessing": "Đang cập nhật gợi ý...",
+    "progressLoadingFresh": "Đang tải danh sách gợi ý mới...",
+    "progressChecking": "Đang tìm kiếm các gợi ý mới...",
+    "progressRanking": "Đang xếp hạng theo kỹ năng & kinh nghiệm...",
+    "progressReady": "Đã cập nhật danh sách gợi ý mới!",
+    "progressFailed": "Không thể cập nhật gợi ý lúc này. Vui lòng thử lại sau.",
+    "progressCancelled": "Đã hủy yêu cầu làm mới.",
+    "progressConnectionLost": "Kết nối bị gián đoạn. Danh sách hiện tại vẫn được giữ nguyên.",
+    "progressCancelFailed": "Không thể hủy lúc này. Vui lòng thử lại.",
+    "progressRetryFailed": "Không thể thử lại lúc này. Vui lòng thử lại sau.",
+    "cancel": "Hủy",
+    "close": "Đóng",
+    "refreshJobsSuccess": "Đã cập nhật danh sách việc làm gợi ý.",
+    "refreshCandidatesSuccess": "Đã cập nhật danh sách ứng viên gợi ý.",
+    "refreshCooldown": "Vui lòng chờ 30 giây trước khi làm mới lại.",
+    "refreshUnavailable": "Tính năng gợi ý AI tạm thời không khả dụng. Đang hiển thị danh sách đã lưu gần nhất.",
+    "refreshMaintenance": "Tính năng gợi ý AI hiện đang tạm bảo trì. Đang hiển thị danh sách đã lưu gần nhất.",
+    "refreshJobsFailed": "Không thể làm mới gợi ý việc làm lúc này. Danh sách hiện tại vẫn được giữ nguyên.",
+    "refreshCandidatesFailed": "Không thể làm mới danh sách ứng viên lúc này. Danh sách hiện tại vẫn được giữ nguyên.",
+    "dismissJob": "Không phù hợp • Ẩn gợi ý",
+    "dismissing": "Đang ẩn...",
+    "dismissJobConfirmTitle": "Ẩn gợi ý công việc này?",
+    "dismissJobConfirmDesc": "Bạn có chắc muốn ẩn \"{title}\" khỏi danh sách gợi ý AI không? Bạn vẫn có thể tìm và ứng tuyển công việc này qua tìm kiếm thủ công.",
+    "dismissJobConfirmBtn": "Ẩn gợi ý",
+    "dismissJobSuccess": "Đã ẩn gợi ý công việc này.",
+    "dismissJobFailed": "Không thể ẩn gợi ý lúc này.",
+    "hideCandidate": "Ẩn",
+    "dismissCandidateConfirmTitle": "Ẩn ứng viên khỏi danh sách gợi ý?",
+    "dismissCandidateConfirmDesc": "Bạn có chắc muốn ẩn \"{name}\" khỏi danh sách ứng viên gợi ý AI cho công việc này không? Bạn vẫn có thể xem hồ sơ hoặc nhắn tin trực tiếp nếu cần.",
+    "dismissCandidateConfirmBtn": "Ẩn ứng viên",
+    "dismissCancelBtn": "Hủy",
+    "dismissCandidateSuccess": "Đã ẩn ứng viên khỏi danh sách gợi ý.",
+    "dismissCandidateFailed": "Không thể ẩn ứng viên lúc này.",
+    "browseRecentJobs": "Xem việc làm mới nhất",
+    "explanationMaintenance": "Phần phân tích chi tiết bằng AI hiện đang tạm bảo trì. Bảng điểm tương thích và kỹ năng đối chiếu bên dưới vẫn hoạt động bình thường.",
+    "explanationUnavailable": "Phần phân tích chi tiết bằng AI tạm thời không khả dụng. Bạn vẫn có thể xem bảng điểm tương thích và kỹ năng đối chiếu bên dưới.",
+    "matchedSkillsTitle": "Kỹ năng khớp ({count})",
+    "missingSkillsTitle": "Kỹ năng còn thiếu ({count})",
+    "tipForClient": "Gợi ý khi trao đổi với ứng viên",
+    "tipForFreelancer": "Gợi ý để tăng tỷ lệ trúng Proposal"
   },
   "jobAlerts": {
     "title": "Thông báo việc làm",
@@ -4109,25 +4688,21 @@
   "adminAiOps": {
     "metaTitle": "Vận hành gợi ý AI | Frevia Admin",
     "title": "Vận hành gợi ý AI",
-    "subtitle": "Đánh lại chỉ mục tìm kiếm và xử lý hàng đợi sự kiện gợi ý AI",
-    "accessDenied": "Bạn không có quyền vận hành gợi ý AI.",
-    "reindexTitle": "Đánh chỉ mục gợi ý AI",
-    "reindexDesc": "Xây dựng lại toàn bộ vector embeddings cho dữ liệu việc làm và freelancer trong hệ thống.",
-    "reindexBtn": "Đánh chỉ mục lại ngay",
-    "reindexSuccess": "Đánh lại chỉ mục gợi ý AI thành công.",
-    "reindexFailed": "Đánh chỉ mục thất bại.",
-    "outboxTitle": "Xử lý hàng đợi sự kiện AI",
-    "outboxDesc": "Quét và đồng bộ các thay đổi mới nhất từ bảng hàng đợi Outbox vào vector database.",
-    "outboxBtn": "Xử lý hàng đợi ngay",
-    "outboxSuccess": "Đã xử lý hàng đợi sự kiện thành công.",
-    "outboxFailed": "Xử lý hàng đợi thất bại.",
-    "noPermissionAction": "Bạn không có quyền thực hiện thao tác này.",
-    "reindexHint": "Khuyến nghị: Chạy khi cập nhật hệ số hoặc nạp lại embeddings",
-    "outboxHint": "Đồng bộ sự kiện việc làm & hồ sơ chưa được cập nhật vào vector store",
-    "indexedItemsLabel": "Đã đánh chỉ mục:",
-    "itemsUnit": "mục",
-    "processedLabel": "Đã xử lý:",
-    "failedLabel": "Thất bại:"
+    "subtitle": "Quản lý bật/tắt tức thì từng tính năng AI khi có sự cố hoặc bảo trì.",
+    "accessDenied": "Bạn không có quyền truy cập khu vực vận hành AI.",
+    "refresh": "Làm mới",
+    "offlineTitle": "Dịch vụ AI Matching hiện đang tạm ngưng",
+    "offlineDesc": "Không thể kết nối tới dịch vụ AI Matching lúc này. Vui lòng kiểm tra lại trạng thái dịch vụ và thử lại.",
+    "tabFlags": "Công tắc tính năng AI",
+    "flagEnabled": "ĐANG BẬT",
+    "flagDisabled": "ĐÃ TẮT",
+    "flagReasonPlaceholder": "Lý do thay đổi (vd: bảo trì định kỳ)",
+    "flagUpdatedAt": "Cập nhật: {time}",
+    "flagDefault": "Mặc định",
+    "flagDisableBtn": "Tạm tắt",
+    "flagEnableBtn": "Bật lại",
+    "flagToggleSuccess": "{name}: {state}",
+    "flagToggleFailed": "Không thể cập nhật trạng thái tính năng."
   },
   "contractWorkspace": {
     "breadcrumbContracts": "Hợp đồng",
@@ -5045,7 +5620,24 @@
       "view": "Xem",
       "pageOf": "Trang {page} / {totalPages}",
       "previous": "Trước",
-      "next": "Sau"
+      "next": "Sau",
+      "totalFunded": "Tổng đã nạp ký quỹ",
+      "activeEscrow": "Đang giữ ký quỹ",
+      "grossEarnings": "Tổng thu nhập",
+      "pendingPayouts": "Đang chờ xử lý",
+      "pendingCount": "{count} đang chờ",
+      "escrowBalanceHint": "Đã nạp trừ giải ngân & hoàn tiền",
+      "cashflowChartTitleClient": "Biểu đồ dòng tiền theo thời gian",
+      "cashflowChartTitleFreelancer": "Biểu đồ thu nhập theo thời gian",
+      "range6M": "6 tháng",
+      "range14D": "14 ngày",
+      "breakdownTitleClient": "Phân bổ ngân sách",
+      "breakdownTitleFreelancer": "Cơ cấu thu nhập",
+      "transactionsCount": "{count} giao dịch",
+      "chartEmpty": "Chưa có giao dịch hoàn tất trong khoảng thời gian này.",
+      "clickToFilter": "Nhấp vào mục để lọc lịch sử bên dưới",
+      "clearTypeFilter": "Bỏ lọc",
+      "unreleasedEscrow": "Đang giữ trong ký quỹ"
     },
     "settings": {
       "connectSubtitle": "Liên kết tài khoản ngân hàng hoặc thẻ ghi nợ bằng Stripe Express. Khi khách hàng giải ngân thanh toán, thu nhập sẽ được chuyển thẳng về tài khoản ngân hàng của bạn.",

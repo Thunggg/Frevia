@@ -153,14 +153,14 @@ export function EmojiPicker({
                 width: position.width,
                 maxHeight: position.maxHeight,
               }}
-              className="z-[100] grid grid-cols-8 gap-1 overflow-y-auto rounded-lg border bg-popover p-2 shadow-lg"
+              className="z-[100] grid grid-cols-8 gap-1 overflow-y-auto rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-2 shadow-none dark:border-white/12 dark:bg-[#121416]"
             >
               {EMOJIS.map((emoji) => (
                 <button
                   key={emoji}
                   type="button"
                   onClick={() => onSelect(emoji)}
-                  className="flex aspect-square items-center justify-center rounded-md text-lg transition-colors hover:bg-accent"
+                  className="flex aspect-square items-center justify-center rounded-none text-lg transition-colors hover:bg-[#f4f5f7] dark:hover:bg-[#1a1d21]"
                 >
                   {emoji}
                 </button>

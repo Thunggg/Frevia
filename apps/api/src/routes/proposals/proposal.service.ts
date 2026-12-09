@@ -1,4 +1,5 @@
-import { HttpException, Injectable } from '@nestjs/common';
+import { HttpException, Injectable, Optional } from '@nestjs/common';
+import { NotificationType } from '@prisma/client';
 import { PrismaClientKnownRequestError } from '@prisma/client/runtime/client';
 import {
   CreateProposalBodyType,
@@ -47,13 +48,17 @@ import {
   ProposalDeliveryExceedsDeadlineException,
 } from './proposal.error';
 import { ProposalRepository } from './proposal.repo';
+import { AppNotificationService } from '../../shared/services/app-notification.service';
 
 // Khách hàng còn có thể từ chối / tuyển trên các trạng thái này.
 const ACTIONABLE_STATUSES: ProposalStatusType[] = ['SUBMITTED'];
 
 @Injectable()
 export class ProposalService {
-  constructor(private readonly proposalRepository: ProposalRepository) {}
+  constructor(
+    private readonly proposalRepository: ProposalRepository,
+    @Optional() private readonly notificationService?: AppNotificationService,
+  ) {}
 
   async createProposal(
     userId: number,
@@ -70,7 +75,35 @@ export class ProposalService {
     );
     this.assertDeliveryDaysSafeguard(body.deliveryDays, job?.deadline);
     try {
-      return await this.proposalRepository.createSubmitted(jobId, userId, body);
+      const created = await this.proposalRepository.createSubmitted(
+        jobId,
+        userId,
+        body,
+      );
+      if (job) {
+        const freelancer =
+          await this.proposalRepository.findFreelancerStatus(userId);
+        const freelancerName =
+          freelancer?.profile?.displayName?.trim() ||
+          freelancer?.email ||
+          'A freelancer';
+        const jobTitle = job.title ?? `Job #${job.id}`;
+        await this.notificationService?.send({
+          userId: job.clientId,
+          type: NotificationType.PROPOSAL_NEW,
+          title: 'New proposal received',
+          message: `${freelancerName} submitted a proposal for "${jobTitle}".`,
+          data: {
+            href: `/client/jobs/${job.id}`,
+            jobId: job.id,
+            proposalId: created.id,
+            jobTitle,
+            freelancerId: userId,
+            freelancerName,
+          },
+        });
+      }
+      return created;
     } catch (error) {
       if (error instanceof PrismaClientKnownRequestError) {
         throw FailedToCreateProposalException();
@@ -216,7 +249,31 @@ export class ProposalService {
     this.assertDeliveryDaysSafeguard(proposal.deliveryDays, job?.deadline);
 
     try {
-      return await this.proposalRepository.submitDraft(proposal.id);
+      const submitted = await this.proposalRepository.submitDraft(proposal.id);
+      if (job) {
+        const freelancer =
+          await this.proposalRepository.findFreelancerStatus(userId);
+        const freelancerName =
+          freelancer?.profile?.displayName?.trim() ||
+          freelancer?.email ||
+          'A freelancer';
+        const jobTitle = job.title ?? `Job #${job.id}`;
+        await this.notificationService?.send({
+          userId: job.clientId,
+          type: NotificationType.PROPOSAL_NEW,
+          title: 'New proposal received',
+          message: `${freelancerName} submitted a proposal for "${jobTitle}".`,
+          data: {
+            href: `/client/jobs/${job.id}`,
+            jobId: job.id,
+            proposalId: submitted.id,
+            jobTitle,
+            freelancerId: userId,
+            freelancerName,
+          },
+        });
+      }
+      return submitted;
     } catch (error) {
       if (error instanceof PrismaClientKnownRequestError) {
         throw FailedToUpdateProposalException();
@@ -350,7 +407,36 @@ export class ProposalService {
     this.assertActionable(proposal.status);
 
     try {
-      return await this.proposalRepository.withdrawProposal(proposal.id);
+      const withdrawn = await this.proposalRepository.withdrawProposal(
+        proposal.id,
+      );
+      const [job, freelancer] = await Promise.all([
+        this.proposalRepository.findJobForProposal(proposal.jobId),
+        this.proposalRepository.findFreelancerStatus(userId),
+      ]);
+      if (job) {
+        const freelancerName =
+          freelancer?.profile?.displayName?.trim() ||
+          freelancer?.email ||
+          'A freelancer';
+        const jobTitle = job.title ?? `Job #${job.id}`;
+        await this.notificationService?.send({
+          userId: job.clientId,
+          type: NotificationType.SYSTEM_ANNOUNCEMENT,
+          title: 'Proposal withdrawn',
+          message: `${freelancerName} withdrew their proposal for "${jobTitle}".`,
+          data: {
+            href: `/client/jobs/${job.id}`,
+            kind: 'PROPOSAL_WITHDRAWN',
+            jobId: job.id,
+            proposalId: withdrawn.id,
+            jobTitle,
+            freelancerId: userId,
+            freelancerName,
+          },
+        });
+      }
+      return withdrawn;
     } catch (error) {
       if (error instanceof PrismaClientKnownRequestError) {
         throw FailedToUpdateProposalException();
@@ -377,7 +463,24 @@ export class ProposalService {
     this.assertActionable(proposal.status);
 
     try {
-      return await this.proposalRepository.rejectProposal(proposal.id);
+      const rejected = await this.proposalRepository.rejectProposal(
+        proposal.id,
+      );
+      const jobTitle = proposal.job.title ?? `Job #${proposal.job.id}`;
+      await this.notificationService?.send({
+        userId: proposal.freelancerId,
+        type: NotificationType.SYSTEM_ANNOUNCEMENT,
+        title: 'Proposal not selected',
+        message: `Your proposal for "${jobTitle}" was declined by the client.`,
+        data: {
+          href: `/freelancer/proposals/${proposal.id}`,
+          kind: 'PROPOSAL_REJECTED',
+          jobId: proposal.job.id,
+          proposalId: proposal.id,
+          jobTitle,
+        },
+      });
+      return rejected;
     } catch (error) {
       if (error instanceof PrismaClientKnownRequestError) {
         throw FailedToUpdateProposalException();

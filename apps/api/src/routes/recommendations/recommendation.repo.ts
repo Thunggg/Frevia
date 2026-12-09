@@ -27,6 +27,13 @@ export type FreelancerDocument = {
     startYear: number | null;
     endYear: number | null;
   }>;
+  portfolioItems?: Array<{
+    title: string;
+    description: string | null;
+    technologies: string[];
+  }>;
+  languages?: string[];
+  certifications?: string[];
   legacyExperience: string[];
 };
 
@@ -45,6 +52,7 @@ export type JobDocument = {
   status: Prisma.JobGetPayload<{ select: typeof jobSelect }>['status'];
   createdAt: Date;
   skills: string[];
+  categories?: string[];
 };
 
 export type RecommendationRow = {
@@ -72,12 +80,15 @@ export type CachedRecommendationRow = {
   budgetScore: number;
   preferenceScore: number;
   finalScore: number;
+  createdAt?: Date;
 };
 
 const freelancerSelect = {
   id: true,
   title: true,
   experience: true,
+  languages: true,
+  certifications: true,
   cvUrl: true,
   profile: {
     select: {
@@ -114,6 +125,16 @@ const freelancerSelect = {
       endYear: true,
     },
   },
+  portfolioItems: {
+    where: { deletedAt: null },
+    orderBy: { createdAt: Prisma.SortOrder.desc },
+    take: 10,
+    select: {
+      title: true,
+      description: true,
+      technologies: true,
+    },
+  },
 } satisfies Prisma.FreelancerProfileSelect;
 
 const jobSelect = {
@@ -131,6 +152,7 @@ const jobSelect = {
   positionsRequired: true,
   positionsFilled: true,
   skills: { select: { skill: { select: { name: true } } } },
+  jobCategories: { select: { category: { select: { name: true } } } },
 } satisfies Prisma.JobSelect;
 
 @Injectable()
@@ -177,11 +199,187 @@ export class RecommendationRepository {
     return job ? mapJob(job) : null;
   }
 
-  /** Job OPEN còn nhận ứng viên, loại job của chính người yêu cầu. */
+  async findOpenJobsByIdsForUser(
+    ids: number[],
+    options: { excludeClientId?: number; excludeAppliedByUserId?: number },
+  ): Promise<JobDocument[]> {
+    if (ids.length === 0) {
+      return [];
+    }
+    const jobs = await this.prisma.job.findMany({
+      where: {
+        id: { in: ids },
+        status: 'OPEN',
+        deletedAt: null,
+        client: { isBanned: false, deletedAt: null },
+        positionsFilled: { lt: this.prisma.job.fields.positionsRequired },
+        OR: [{ expiryDate: null }, { expiryDate: { gt: new Date() } }],
+        ...(options.excludeClientId !== undefined && {
+          clientId: { not: options.excludeClientId },
+        }),
+        ...(options.excludeAppliedByUserId !== undefined && {
+          proposals: {
+            none: {
+              freelancerId: options.excludeAppliedByUserId,
+              deletedAt: null,
+              status: { not: 'WITHDRAWN' },
+            },
+          },
+        }),
+      },
+      select: jobSelect,
+    });
+    return jobs.map(mapJob);
+  }
+
+  async findEligibleFreelancersByProfileIds(
+    profileIds: number[],
+    options: { excludeUserId?: number; jobId?: number },
+  ): Promise<FreelancerDocument[]> {
+    if (profileIds.length === 0) {
+      return [];
+    }
+    const profiles = await this.prisma.freelancerProfile.findMany({
+      where: {
+        id: { in: profileIds },
+        idVerified: true,
+        profile: {
+          availabilityStatus: { not: 'BUSY' },
+          ...(options.excludeUserId !== undefined && {
+            userId: { not: options.excludeUserId },
+          }),
+          user: {
+            isBanned: false,
+            deletedAt: null,
+            ...(options.jobId !== undefined && {
+              proposals: {
+                none: {
+                  jobId: options.jobId,
+                  deletedAt: null,
+                  status: { not: 'WITHDRAWN' },
+                },
+              },
+            }),
+          },
+        },
+      },
+      select: freelancerSelect,
+    });
+    return profiles.map(mapFreelancer);
+  }
+
+  async findDismissedTargetIds(
+    userId: number,
+    targetType: 'cv' | 'jd',
+  ): Promise<Set<number>> {
+    try {
+      const rows = await this.prisma.$queryRaw<Array<{ target_id: number }>>`
+        SELECT target_id
+        FROM ai.match_dismissals
+        WHERE user_id = ${userId} AND target_type = ${targetType}
+      `;
+      return new Set(rows.map((r) => Number(r.target_id)));
+    } catch {
+      return new Set();
+    }
+  }
+
+  /** UC-44.07: Write dismissal directly to Supabase ai.match_dismissals so it works even if AI server is offline. */
+  async saveDismissal(input: {
+    userId: number;
+    targetType: 'cv' | 'jd';
+    targetId: number;
+    reason?: string;
+  }): Promise<{ dismissed: boolean; targetType: 'cv' | 'jd'; targetId: number }> {
+    await this.prisma.$executeRaw`
+      INSERT INTO ai.match_dismissals (user_id, target_type, target_id, reason)
+      VALUES (${input.userId}, ${input.targetType}, ${input.targetId}, ${input.reason ?? null})
+      ON CONFLICT (user_id, target_type, target_id) DO UPDATE SET
+        reason = COALESCE(EXCLUDED.reason, ai.match_dismissals.reason),
+        created_at = NOW()
+    `;
+    return {
+      dismissed: true,
+      targetType: input.targetType,
+      targetId: input.targetId,
+    };
+  }
+
+  async findLatestCachedForSource(params: {
+    requesterId: number;
+    sourceType: AiDocumentType;
+    sourceDocumentId: number;
+    targetType: AiDocumentType;
+    since?: Date;
+    limit?: number;
+  }): Promise<CachedRecommendationRow[]> {
+    const rows = await this.prisma.recommendation.findMany({
+      where: {
+        requesterId: params.requesterId,
+        sourceType: params.sourceType,
+        sourceDocumentId: params.sourceDocumentId,
+        targetType: params.targetType,
+        ...(params.since ? { createdAt: { gte: params.since } } : {}),
+      },
+      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+      distinct: ['targetDocumentId'],
+      take: Math.max(params.limit ?? 20, 20),
+      select: {
+        id: true,
+        targetDocumentId: true,
+        semanticScore: true,
+        skillScore: true,
+        experienceScore: true,
+        budgetScore: true,
+        preferenceScore: true,
+        finalScore: true,
+        createdAt: true,
+      },
+    });
+    return rows.sort((a, b) => b.finalScore - a.finalScore);
+  }
+
+  async findJobsByIds(ids: number[]): Promise<JobDocument[]> {
+    if (ids.length === 0) {
+      return [];
+    }
+    const jobs = await this.prisma.job.findMany({
+      where: {
+        id: { in: ids },
+        status: 'OPEN',
+        deletedAt: null,
+        client: { isBanned: false, deletedAt: null },
+      },
+      select: jobSelect,
+    });
+    return jobs.map(mapJob);
+  }
+
+  async findFreelancersByProfileIds(
+    profileIds: number[],
+  ): Promise<FreelancerDocument[]> {
+    if (profileIds.length === 0) {
+      return [];
+    }
+    const profiles = await this.prisma.freelancerProfile.findMany({
+      where: {
+        id: { in: profileIds },
+        profile: {
+          user: { isBanned: false, deletedAt: null },
+        },
+      },
+      select: freelancerSelect,
+    });
+    return profiles.map(mapFreelancer);
+  }
+
+  /** Job OPEN còn nhận ứng viên, loại job của chính người yêu cầu và job đã nộp proposal. */
   async listOpenJobs(options: {
     excludeClientId?: number;
+    excludeAppliedByUserId?: number;
     skillNames?: string[];
     limit: number;
+    offset?: number;
   }): Promise<JobDocument[]> {
     const whereBase: Prisma.JobWhereInput = {
       status: 'OPEN',
@@ -191,6 +389,15 @@ export class RecommendationRepository {
       OR: [{ expiryDate: null }, { expiryDate: { gt: new Date() } }],
       ...(options.excludeClientId !== undefined && {
         clientId: { not: options.excludeClientId },
+      }),
+      ...(options.excludeAppliedByUserId !== undefined && {
+        proposals: {
+          none: {
+            freelancerId: options.excludeAppliedByUserId,
+            deletedAt: null,
+            status: { not: 'WITHDRAWN' },
+          },
+        },
       }),
     };
 
@@ -244,7 +451,11 @@ export class RecommendationRepository {
 
     const jobs = await this.prisma.job.findMany({
       where: whereBase,
-      orderBy: { createdAt: Prisma.SortOrder.desc },
+      orderBy: [
+        { createdAt: Prisma.SortOrder.desc },
+        { id: Prisma.SortOrder.desc },
+      ],
+      ...(options.offset ? { skip: options.offset } : {}),
       take: options.limit,
       select: jobSelect,
     });
@@ -252,18 +463,25 @@ export class RecommendationRepository {
     return jobs.map(mapJob);
   }
 
-  /** Hồ sơ freelancer có kỹ năng, loại chính người yêu cầu. */
+  /** Hồ sơ freelancer có kỹ năng, loại chính người yêu cầu, chưa KYC hoặc đang quá tải. */
   async listFreelancers(options: {
     excludeUserId?: number;
+    requireKyc?: boolean;
+    excludeBusy?: boolean;
     skillNames?: string[];
     limit: number;
+    offset?: number;
   }): Promise<FreelancerDocument[]> {
     const whereBase: Prisma.FreelancerProfileWhereInput = {
       skills: { some: {} },
+      ...(options.requireKyc ? { idVerified: true } : {}),
       profile: {
         ...(options.excludeUserId !== undefined && {
           userId: { not: options.excludeUserId },
         }),
+        ...(options.excludeBusy
+          ? { availabilityStatus: { not: 'BUSY' } }
+          : {}),
         user: { isBanned: false, deletedAt: null },
       },
     };
@@ -318,7 +536,11 @@ export class RecommendationRepository {
 
     const profiles = await this.prisma.freelancerProfile.findMany({
       where: whereBase,
-      orderBy: { updatedAt: Prisma.SortOrder.desc },
+      orderBy: [
+        { updatedAt: Prisma.SortOrder.desc },
+        { id: Prisma.SortOrder.desc },
+      ],
+      ...(options.offset ? { skip: options.offset } : {}),
       take: options.limit,
       select: freelancerSelect,
     });
@@ -406,6 +628,9 @@ function mapFreelancer(
     })),
     experiences: profile.experiences,
     educations: profile.educations,
+    portfolioItems: profile.portfolioItems ?? [],
+    languages: profile.languages ?? [],
+    certifications: profile.certifications ?? [],
     legacyExperience: profile.experience,
   };
 }
@@ -425,5 +650,6 @@ function mapJob(
     status: job.status,
     createdAt: job.createdAt,
     skills: job.skills.map((item) => item.skill.name),
+    categories: (job.jobCategories ?? []).map((item) => item.category.name),
   };
 }

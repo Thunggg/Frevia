@@ -1,8 +1,17 @@
-\contentsline {table}{\numberline {1}{\ignorespaces Test levels table\relax }}{11}{table.caption.1}%
-\contentsline {table}{\numberline {2}{\ignorespaces Supporting tools table\relax }}{12}{table.caption.2}%
-\contentsline {table}{\numberline {3}{\ignorespaces Human resources table\relax }}{13}{table.caption.3}%
-\contentsline {table}{\numberline {4}{\ignorespaces Test environment table\relax }}{14}{table.caption.4}%
-\contentsline {table}{\numberline {5}{\ignorespaces Test milestones table\relax }}{15}{table.caption.5}%
-\contentsline {table}{\numberline {6}{\ignorespaces Summary of unit and system test cases in Report5\_Unit Test.xls and Report5\_Test Report.xlsx\relax }}{16}{table.caption.6}%
-\contentsline {table}{\numberline {7}{\ignorespaces Test execution summary table\relax }}{17}{table.caption.7}%
-\contentsline {table}{\numberline {8}{\ignorespaces Defect summary table\relax }}{17}{table.caption.8}%
+\babel@toc {english}{}\relax 
+\contentsline {table}{\numberline {1}{\ignorespaces Test levels table}}{14}{table.caption.1}%
+\contentsline {table}{\numberline {2}{\ignorespaces Supporting tools table}}{14}{table.caption.2}%
+\contentsline {table}{\numberline {3}{\ignorespaces Human resources table}}{15}{table.caption.3}%
+\contentsline {table}{\numberline {4}{\ignorespaces Test environment table}}{16}{table.caption.4}%
+\contentsline {table}{\numberline {5}{\ignorespaces Test milestones table}}{17}{table.caption.5}%
+\contentsline {table}{\numberline {6}{\ignorespaces Summary of unit and system test cases in Report5\_Unit Test.xls and Report5\_Test Report.xlsx}}{19}{table.caption.6}%
+\contentsline {table}{\numberline {7}{\ignorespaces Test execution summary table}}{20}{table.caption.7}%
+\contentsline {table}{\numberline {8}{\ignorespaces Defect summary table}}{20}{table.caption.8}%
+\contentsline {table}{\numberline {9}{\ignorespaces Face matching evaluation metrics on LFW View 1 (ArcFace 512-d, $\tau _{\mathrm {cos}} = 0.30$)}}{22}{table.9}%
+\contentsline {table}{\numberline {10}{\ignorespaces Production three-tier eKYC face-match decision policy}}{22}{table.10}%
+\contentsline {table}{\numberline {11}{\ignorespaces Liveness and anti-spoofing evaluation per ISO/IEC 30107-3 (CASIA-FASD crops, print/cut/replay PAIs)}}{23}{table.11}%
+\contentsline {table}{\numberline {12}{\ignorespaces Structured Vietnamese CCCD field extraction, validation rules, and verification status}}{25}{table.12}%
+\contentsline {table}{\numberline {13}{\ignorespaces Candidate recommendation (JD $\to $ CV) ranking benchmarks on \texttt {resume-job-\allowbreak {}description-\allowbreak {}fit} (61 positive queries, 477 CVs)}}{26}{table.13}%
+\contentsline {table}{\numberline {14}{\ignorespaces Job recommendation (CV $\to $ JD) ranking benchmarks on \texttt {resume-job-\allowbreak {}fit-merged-v1} (272 valid CV queries, 41 JDs)}}{26}{table.14}%
+\contentsline {table}{\numberline {15}{\ignorespaces Component-level benchmarks: Language Detection, Rule Engines, and Monolingual Classifiers}}{27}{table.15}%
+\contentsline {table}{\numberline {16}{\ignorespaces Full multilingual hybrid and end-to-end (E2E) moderation performance}}{27}{table.16}%

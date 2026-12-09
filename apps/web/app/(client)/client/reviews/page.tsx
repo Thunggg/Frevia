@@ -1,5 +1,8 @@
 import authServerRequest from "@/apiRequests/auth.server";
+import "@/app/components/home-landing.css";
 import { ReviewManager } from "@/app/(freelancer)/freelancer/profile/review-manager";
+import { DashboardPageHeader } from "@/components/dashboard-page-header";
+import { ReviewManagerSkeleton } from "@/components/reviews/review-skeleton";
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -16,17 +19,13 @@ export default async function ClientReviewsPage() {
   const tReview = await getTranslations("reviewManager");
 
   return (
-    <div className="min-h-full bg-background">
-      <header className="border-b border-border px-6 pb-6 pt-8 lg:px-8">
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-          {t("navReviews")}
-        </h1>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-          {tReview("completedHint")}
-        </p>
-      </header>
-      <div className="mx-auto w-full max-w-7xl px-6 py-8 lg:px-8">
-        <Suspense>
+    <div className="frevia-landing min-h-full bg-[var(--lp-bg)] font-sans text-[var(--lp-fg)]">
+      <DashboardPageHeader
+        title={t("navReviews")}
+        description={tReview("completedHint")}
+      />
+      <div className="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-8 lg:px-10">
+        <Suspense fallback={<ReviewManagerSkeleton />}>
           <ReviewManager userId={user.id} />
         </Suspense>
       </div>

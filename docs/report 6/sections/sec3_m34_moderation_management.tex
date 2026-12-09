@@ -76,15 +76,17 @@
   \item \Needspace{6\baselineskip}\textbf{Before You Begin:} Signed in as Administrator.
 \end{itemize}
 \begin{figure}[H]\centering
-  \includegraphics[width=0.90\textwidth]{images/admin/identity/m35_01_guide.png}
-  \caption{Admin ID Verification Request queue}
+  \setlength{\fboxrule}{1.2pt}\setlength{\fboxsep}{4pt}\fcolorbox{yellow!80!orange}{yellow!30}{\includegraphics[width=0.90\textwidth]{images/admin/identity/m35_01_guide.png}}
+  \caption{Updated Admin ID Verification Request queue with ID Number, green AI Check scores ($\ge 30\%$), and approval status}
 \end{figure}
+\begin{yellowhl}
 \Needspace{6\baselineskip}\paragraph{Step-by-Step User Guide:}
 \begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
-  \item \rbadge{1} \textbf{Search \& Filter eKYC:} Filter verification requests by Pending, Approved, or Rejected status.
-  \item \rbadge{2} \textbf{Review Table Summary:} Inspect applicant name, email, document type, and submission timestamp.
-  \item \rbadge{3} \textbf{Open Request Detail:} Click the Eye icon to open the CCCD inspection modal.
+  \item \rbadge{1} \textbf{Search \& Filter eKYC:} Search by email or display name and filter requests using the \textit{All}, \textit{Pending}, \textit{Approved}, or \textit{Rejected} tabs.
+  \item \rbadge{2} \textbf{Review Table Summary:} Inspect request ID, applicant name/email, \textbf{Document Type}, extracted \textbf{ID Number}, \textbf{AI Check} badge and match score (colored green for $\ge 30\%$, with submissions $\ge 55\%$ automatically marked \texttt{Approved}), \textbf{Status}, and submission date.
+  \item \rbadge{3} \textbf{Open Request Detail:} Click any row or the Eye icon in the \textbf{Actions} column to open the two-column inspection modal.
 \end{enumerate}
+\end{yellowhl}
 \Needspace{6\baselineskip}\paragraph{After You Submit (Result \& Troubleshooting):}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{What Happens Next:} All user eKYC verification submissions are displayed in tabular order.
@@ -98,16 +100,22 @@
   \item \Needspace{6\baselineskip}\textbf{Before You Begin:} Target verification request exists.
 \end{itemize}
 \begin{figure}[H]\centering
-  \includegraphics[width=0.90\textwidth]{images/admin/identity/m35_02_id_review_guide.png}
-  \caption{Admin Reviewing CCCD Images and Verification Detail}
+  \setlength{\fboxrule}{1.2pt}\setlength{\fboxsep}{4pt}\fcolorbox{yellow!80!orange}{yellow!30}{\includegraphics[width=0.90\textwidth]{images/admin/identity/m35_02_id_review_guide.png}}
+  \caption{Admin Two-Column Inspection Modal: Document Photos, Extracted OCR/QR Info, and all-green AI Verification Scorecard}
 \end{figure}
+\begin{figure}[H]\centering
+  \setlength{\fboxrule}{1.2pt}\setlength{\fboxsep}{4pt}\fcolorbox{yellow!80!orange}{yellow!30}{\includegraphics[width=0.90\textwidth]{images/admin/identity/m35_compare_faces.png}}
+  \caption{Side-by-Side Face Comparison modal cropping only the CCCD portrait corner beside the live frontal selfie}
+\end{figure}
+\begin{yellowhl}
 \Needspace{6\baselineskip}\paragraph{Step-by-Step User Guide:}
 \begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
-  \item \rbadge{1} \textbf{Inspect Applicant Info:} Verify applicant name, email, document type, and \texttt{Pending} badge.
-  \item \rbadge{2} \textbf{Compare CCCD Images:} Inspect both uploaded CCCD Front and Back sides (click to zoom full-size).
-  \item \rbadge{3} \textbf{Enter Review Notes:} Add optional review notes in the text box.
-  \item \rbadge{4} \textbf{Choose Action:} Proceed to Approve or Reject based on document authenticity.
+  \item \rbadge{1} \textbf{Inspect Applicant Header:} Verify applicant name, email, submission timestamp, document type, and status badge.
+  \item \rbadge{2} \textbf{Compare Cropped Portraits:} In the left column, inspect the \textbf{Front side}, \textbf{Frontal Face Capture} (with face-count badge), and optional \textbf{Back side} (omitted cleanly when not uploaded). Click \textbf{Compare Faces} to open the canvas-cropped Side-by-Side Face Comparison dialog isolating only the CCCD portrait corner beside the user's selfie face.
+  \item \rbadge{3} \textbf{Verify Extracted Info \& AI Scorecard:} In the right column, cross-check \textbf{Extracted Identity Info} (ID Number, Legacy ID, Full Name, Date of Birth with age, Gender, Issue Date, Doc Sharpness, and Address) and review the \textbf{AI Verification Scorecard} (Face Match bar colored green for $\ge 30\%$, Passive/Active Liveness \texttt{PASS}, QR Consistency \texttt{MATCH}, advisory Tamper Check in green, Faces in Selfie, and \textit{View Raw AI Logs}).
+  \item \rbadge{4} \textbf{Proceed to Decision:} Review the \textbf{Admin Decision} section at the bottom right to Approve or Reject pending submissions ($30\%$--$54\%$ range).
 \end{enumerate}
+\end{yellowhl}
 \Needspace{6\baselineskip}\paragraph{After You Submit (Result \& Troubleshooting):}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{What Happens Next:} Front/back CCCD images and extracted identity data are clearly displayed.
@@ -121,19 +129,21 @@
   \item \Needspace{6\baselineskip}\textbf{Before You Begin:} Request status is PENDING.
 \end{itemize}
 \begin{figure}[H]\centering
-  \includegraphics[width=0.90\textwidth]{images/admin/identity/m35_03_guide.png}
-  \caption{Approving an eKYC identity verification request}
+  \setlength{\fboxrule}{1.2pt}\setlength{\fboxsep}{4pt}\fcolorbox{yellow!80!orange}{yellow!30}{\includegraphics[width=0.90\textwidth]{images/admin/identity/m35_03_guide.png}}
+  \caption{Approving an eKYC identity verification request with AI Scorecard and Review Notes}
 \end{figure}
+\begin{yellowhl}
 \Needspace{6\baselineskip}\paragraph{Step-by-Step User Guide:}
 \begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
-  \item \rbadge{1} \textbf{Add Approval Note:} Optionally enter internal verification notes in the \textit{Review Notes} field.
-  \item \rbadge{2} \textbf{Click Approve:} Click the blue \textbf{Approve} button to grant the user's Verified badge.
-  \item \rbadge{3} \textbf{Verify Toast Feedback:} Observe the green confirmation toast \textit{``Identity verification approved''}.
+  \item \rbadge{1} \textbf{Add Approval Note:} Optionally enter internal verification notes in the \textit{Review Notes} field under \textbf{Admin Decision}.
+  \item \rbadge{2} \textbf{Click Approve:} Click the green \textbf{Approve} button to grant the user's Verified badge (\texttt{freelancerProfile.idVerified = true}).
+  \item \textbf{Verify Toast \& Automated Email:} Observe the confirmation toast \textit{``Identity verification approved''}; the backend simultaneously pushes a real-time in-app notification and sends an approval email to the user's Gmail address.
 \end{enumerate}
+\end{yellowhl}
 \Needspace{6\baselineskip}\paragraph{After You Submit (Result \& Troubleshooting):}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-  \item \textbf{What Happens Next:} Status changes to \texttt{APPROVED} and the user immediately receives the Verified Shield badge.
-  \item \textbf{Troubleshooting \& Common Messages:} Duplicate approvals on already-approved requests are prevented.
+  \item \textbf{What Happens Next:} Status changes to \texttt{APPROVED}, the user receives the Verified Shield badge, and an automated approval email is dispatched via Gmail SMTP.
+  \item \textbf{Troubleshooting \& Common Messages:} Duplicate approvals on already-approved requests are prevented; submissions with AI face match $\ge 55\%$ are auto-approved without entering the pending queue.
 \end{itemize}
 
 \subsubsection{M35.04 -- Reject ID Verification (UC-37.04)}
@@ -143,15 +153,17 @@
   \item \Needspace{6\baselineskip}\textbf{Before You Begin:} Request status is PENDING.
 \end{itemize}
 \begin{figure}[H]\centering
-  \includegraphics[width=0.90\textwidth]{images/admin/identity/m35_04_guide.png}
-  \caption{Rejecting an eKYC verification request with reason}
+  \setlength{\fboxrule}{1.2pt}\setlength{\fboxsep}{4pt}\fcolorbox{yellow!80!orange}{yellow!30}{\includegraphics[width=0.90\textwidth]{images/admin/identity/m35_04_guide.png}}
+  \caption{Rejecting an eKYC verification request with quick rejection reasons and notes}
 \end{figure}
+\begin{yellowhl}
 \Needspace{6\baselineskip}\paragraph{Step-by-Step User Guide:}
 \begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
-  \item \rbadge{1} \textbf{Enter Rejection Reason:} Provide a clear explanation (e.g., blurry CCCD, face mismatch) in \textit{Review Notes}.
+  \item \rbadge{1} \textbf{Select Quick Reason or Type Notes:} Click one or more \textit{Quick rejection reasons} chips (e.g., \textit{+ Document photo is blurry or unreadable}, \textit{+ Face does not match ID card photo}) or type a custom explanation in \textit{Review Notes}.
   \item \rbadge{2} \textbf{Click Reject:} Click the red \textbf{Reject} button to decline the submission.
-  \item \rbadge{3} \textbf{Verify Toast Feedback:} Observe the confirmation toast \textit{``Identity verification rejected''}.
+  \item \textbf{Verify Toast \& Automated Email:} Observe the confirmation toast \textit{``Identity verification rejected''}; the backend notifies the user in-app and via Gmail with the rejection reason.
 \end{enumerate}
+\end{yellowhl}
 \Needspace{6\baselineskip}\paragraph{After You Submit (Result \& Troubleshooting):}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{What Happens Next:} Status updates to \texttt{REJECTED} and the user is notified to re-upload valid documents.

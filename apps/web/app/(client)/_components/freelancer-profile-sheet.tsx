@@ -2,7 +2,6 @@
 
 import { useTranslations } from "next-intl";
 import { useEffect, useState, useCallback, useRef } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Sheet,
@@ -32,6 +31,7 @@ import {
   Sparkles,
   UserRound,
 } from "@/components/icons";
+import { FreelancerProfileSheetSkeleton } from "@/components/profile/profile-skeletons";
 import { profileApiRequest } from "@/apiRequests/profile";
 import { FreelancerReviews } from "./freelancer-reviews";
 import { useActionPermission } from "@/hooks/use-action-permission";
@@ -102,10 +102,15 @@ export function FreelancerProfileSheet({
           .then((res) => ({ ok: true as const, data: res.data }))
           .catch(() => ({ ok: false as const, data: null }));
 
-        if (!profileRes.ok && fallbackUserId && fallbackUserId !== activeId) {
-          activeId = fallbackUserId;
+        const userMismatch =
+          profileRes.ok &&
+          profileRes.data &&
+          fallbackUserId != null &&
+          profileRes.data.userId !== fallbackUserId;
+
+        if ((!profileRes.ok || userMismatch) && fallbackUserId) {
           profileRes = await profileApiRequest
-            .getProfileDetail(activeId)
+            .getProfileDetail(fallbackUserId, "user")
             .then((res) => ({ ok: true as const, data: res.data }))
             .catch(() => ({ ok: false as const, data: null }));
         }
@@ -188,7 +193,7 @@ export function FreelancerProfileSheet({
       <SheetContent
         side="right"
         closeLabel={tCommon("close")}
-        className="w-full sm:max-w-xl md:max-w-2xl overflow-hidden p-0 flex flex-col gap-0 border-l border-border bg-background shadow-2xl z-50 font-sans"
+        className="z-50 flex w-full flex-col gap-0 overflow-hidden border-l border-[#090a0c]/15 bg-[#ffffff] p-0 font-sans text-[#090a0c] dark:border-white/12 dark:bg-[#121416] dark:text-[#f0f2f5] sm:max-w-xl md:max-w-2xl"
       >
         {/* Accessible hidden header for screen readers */}
         <SheetHeader className="sr-only">
@@ -201,7 +206,7 @@ export function FreelancerProfileSheet({
           {/* Subtle Clean Header Banner */}
           <div className="relative">
             <div
-              className="h-28 sm:h-32 w-full bg-cover bg-center relative bg-muted/40 dark:bg-zinc-900/60"
+              className="relative h-28 w-full bg-[#f4f5f7] bg-cover bg-center dark:bg-[#1a1d21] sm:h-32"
               style={
                 profile?.coverUrl
                   ? { backgroundImage: `url(${profile.coverUrl})` }
@@ -210,17 +215,17 @@ export function FreelancerProfileSheet({
             />
 
             {/* Avatar & Quick Actions Row */}
-            <div className="px-6 relative -mt-10 sm:-mt-12 flex items-end justify-between gap-4">
+            <div className="relative -mt-10 flex items-end justify-between gap-4 px-6 sm:-mt-12">
               <div className="relative">
-                <Avatar className="size-20 sm:size-22 rounded-full border-3 border-background shadow-md bg-card">
+                <Avatar className="size-20 rounded-none border-4 border-[#ffffff] bg-[#f4f5f7] dark:border-[#121416] dark:bg-[#1a1d21] sm:size-22">
                   <AvatarImage src={avatarUrl} alt={displayName} />
-                  <AvatarFallback className="bg-muted text-foreground text-lg font-bold">
+                  <AvatarFallback className="rounded-none bg-[#f4f5f7] font-mono text-lg font-bold text-[#090a0c] dark:bg-[#1a1d21] dark:text-[#f0f2f5]">
                     {displayName.charAt(0).toUpperCase()}
                   </AvatarFallback>
                 </Avatar>
                 {isOnline && (
                   <span
-                    className="absolute bottom-1 right-1 size-3.5 rounded-full bg-emerald-500 border-2 border-background"
+                    className="absolute right-0 bottom-0 size-3 rounded-none border-2 border-[#ffffff] bg-emerald-500 dark:border-[#121416]"
                     title={t("onlineTitle")}
                   />
                 )}
@@ -231,7 +236,7 @@ export function FreelancerProfileSheet({
                 {userId && canCreateConversation ? (
                   <Button
                     size="sm"
-                    className="rounded-full bg-[#0069D3] hover:bg-[#005bb8] text-white text-xs font-semibold px-4 h-8 gap-1.5 shadow-xs cursor-pointer"
+                    className="h-8 cursor-pointer gap-1.5 rounded-none border border-[#090a0c] bg-[#090a0c] px-4 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                     disabled={isStartingChat}
                     onClick={() => void handleMessage()}
                   >
@@ -245,39 +250,23 @@ export function FreelancerProfileSheet({
                     </span>
                   </Button>
                 ) : null}
-
-                {profile?.id || targetId ? (
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    asChild
-                    className="rounded-full border-border hover:bg-muted text-foreground text-xs font-medium px-3 h-8 gap-1 cursor-pointer"
-                  >
-                    <Link href={`/profiles/${profile?.id ?? targetId}`} target="_blank">
-                      <ExternalLink className="size-3.5 text-muted-foreground" />
-                      <span className="hidden sm:inline">
-                        {t("openFull")}
-                      </span>
-                    </Link>
-                  </Button>
-                ) : null}
               </div>
             </div>
 
             {/* Identity Info */}
             <div className="px-6 pt-3 pb-4">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-lg sm:text-xl font-bold tracking-tight text-foreground">
+                <h2 className="text-lg font-semibold tracking-tight text-[#090a0c] dark:text-[#f0f2f5] sm:text-xl">
                   {displayName}
                 </h2>
                 {isVerified && <VerifiedBadge size="sm" />}
               </div>
 
-              <p className="mt-0.5 text-xs sm:text-sm font-medium text-muted-foreground">
+              <p className="mt-0.5 text-xs font-medium text-[#686c72] dark:text-[#9a9fa5] sm:text-sm">
                 {title}
               </p>
 
-              <div className="mt-2 flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
+              <div className="mt-2 flex flex-wrap items-center gap-4 font-mono text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
                 {profile?.createdAt && (
                   <span className="flex items-center gap-1">
                     <Calendar className="size-3.5 text-muted-foreground" />
@@ -299,15 +288,15 @@ export function FreelancerProfileSheet({
           </div>
 
           {/* Clean Underline Tab Navigation */}
-          <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-md border-y border-border/70 px-6">
+          <div className="sticky top-0 z-10 border-y border-[#090a0c]/12 bg-[#ffffff]/95 px-6 backdrop-blur-md dark:border-white/10 dark:bg-[#121416]/95">
             <div className="flex items-center gap-6 overflow-x-auto [&>button]:shrink-0">
               <button
                 type="button"
                 onClick={() => setActiveTab("overview")}
-                className={`py-3 text-xs font-semibold border-b-2 transition-colors cursor-pointer flex items-center gap-1.5 ${
+                className={`flex cursor-pointer items-center gap-1.5 border-b-2 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] transition-colors ${
                   activeTab === "overview"
-                    ? "border-[#0069D3] text-[#0069D3]"
-                    : "border-transparent text-muted-foreground hover:text-foreground"
+                    ? "border-[#0069D3] text-[#0069D3] dark:border-[#388efa] dark:text-[#388efa]"
+                    : "border-transparent text-[#686c72] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]"
                 }`}
               >
                 <UserRound className="size-3.5" />
@@ -317,16 +306,16 @@ export function FreelancerProfileSheet({
               <button
                 type="button"
                 onClick={() => setActiveTab("portfolio")}
-                className={`py-3 text-xs font-semibold border-b-2 transition-colors cursor-pointer flex items-center gap-1.5 ${
+                className={`flex cursor-pointer items-center gap-1.5 border-b-2 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] transition-colors ${
                   activeTab === "portfolio"
-                    ? "border-[#0069D3] text-[#0069D3]"
-                    : "border-transparent text-muted-foreground hover:text-foreground"
+                    ? "border-[#0069D3] text-[#0069D3] dark:border-[#388efa] dark:text-[#388efa]"
+                    : "border-transparent text-[#686c72] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]"
                 }`}
               >
                 <Briefcase className="size-3.5" />
                 <span>{t("tabPortfolio")}</span>
                 {portfolios.length > 0 && (
-                  <span className="rounded-full bg-muted text-foreground px-1.5 py-0.2 text-[10px] font-bold">
+                  <span className="rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#090a0c] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#f0f2f5]">
                     {portfolios.length}
                   </span>
                 )}
@@ -335,10 +324,10 @@ export function FreelancerProfileSheet({
               <button
                 type="button"
                 onClick={() => setActiveTab("qualifications")}
-                className={`py-3 text-xs font-semibold border-b-2 transition-colors cursor-pointer flex items-center gap-1.5 ${
+                className={`flex cursor-pointer items-center gap-1.5 border-b-2 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] transition-colors ${
                   activeTab === "qualifications"
-                    ? "border-[#0069D3] text-[#0069D3]"
-                    : "border-transparent text-muted-foreground hover:text-foreground"
+                    ? "border-[#0069D3] text-[#0069D3] dark:border-[#388efa] dark:text-[#388efa]"
+                    : "border-transparent text-[#686c72] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]"
                 }`}
               >
                 <GraduationCap className="size-3.5" />
@@ -347,7 +336,11 @@ export function FreelancerProfileSheet({
               <button
                 type="button"
                 onClick={() => setActiveTab("reviews")}
-                className={`py-3 text-xs font-semibold border-b-2 transition-colors cursor-pointer ${activeTab === "reviews" ? "border-[#0069D3] text-[#0069D3]" : "border-transparent text-muted-foreground hover:text-foreground"}`}
+                className={`cursor-pointer border-b-2 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] transition-colors ${
+                  activeTab === "reviews"
+                    ? "border-[#0069D3] text-[#0069D3] dark:border-[#388efa] dark:text-[#388efa]"
+                    : "border-transparent text-[#686c72] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]"
+                }`}
               >
                 {t("reviews.title")}
               </button>
@@ -357,20 +350,15 @@ export function FreelancerProfileSheet({
           {/* Tab Contents */}
           <div className="p-6">
             {loading ? (
-              <div className="py-20 flex flex-col items-center justify-center text-center">
-                <Loader2 className="size-7 animate-spin text-muted-foreground" />
-                <p className="mt-3 text-xs text-muted-foreground">
-                  {t("loadingDetails")}
-                </p>
-              </div>
+              <FreelancerProfileSheetSkeleton label={t("loadingDetails")} />
             ) : error ? (
-              <div className="rounded-xl border border-destructive/20 p-5 text-center">
+              <div className="rounded-none border border-destructive/25 bg-destructive/5 p-5 text-center">
                 <p className="text-sm font-medium text-destructive">{error}</p>
                 <Button
                   size="sm"
                   variant="outline"
                   onClick={() => targetId && void loadData(targetId)}
-                  className="mt-3 rounded-full text-xs"
+                  className="mt-3 cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
                 >
                   {t("tryAgain")}
                 </Button>
@@ -413,11 +401,11 @@ export function FreelancerProfileSheet({
                           {skills.map((skill) => (
                             <div
                               key={skill.id}
-                              className="inline-flex items-center gap-1.5 rounded-md border border-border/80 bg-background px-2.5 py-1 text-xs text-foreground"
+                              className="inline-flex items-center gap-1.5 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-2.5 py-1 text-xs text-[#090a0c] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#f0f2f5]"
                             >
-                              <Code2 className="size-3 text-muted-foreground" />
+                              <Code2 className="size-3 text-[#686c72] dark:text-[#9a9fa5]" />
                               <span>{skill.skill.name}</span>
-                              <span className="text-[11px] text-muted-foreground">
+                              <span className="font-mono text-[10px] text-[#686c72] dark:text-[#9a9fa5]">
                                 {t("level", { level: skill.proficiencyLevel })}
                               </span>
                             </div>
@@ -429,8 +417,8 @@ export function FreelancerProfileSheet({
                     {/* Languages */}
                     {profile?.freelancerProfile?.languages &&
                       profile.freelancerProfile.languages.length > 0 && (
-                        <div className="pt-2 border-t border-border/60">
-                          <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                        <div className="border-t border-[#090a0c]/12 pt-2 dark:border-white/10">
+                          <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
                             {t("languages")}
                           </h3>
                           <div className="mt-3 flex flex-wrap gap-2">
@@ -438,9 +426,9 @@ export function FreelancerProfileSheet({
                               (lang, idx) => (
                                 <div
                                   key={idx}
-                                  className="inline-flex items-center gap-1.5 rounded-md border border-border/80 bg-background px-2.5 py-1 text-xs text-muted-foreground"
+                                  className="inline-flex items-center gap-1.5 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-2.5 py-1 text-xs text-[#4b5563] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#c7ccd2]"
                                 >
-                                  <Languages className="size-3 text-muted-foreground" />
+                                  <Languages className="size-3 text-[#686c72] dark:text-[#9a9fa5]" />
                                   <span>{lang}</span>
                                 </div>
                               ),
@@ -455,12 +443,12 @@ export function FreelancerProfileSheet({
                 {activeTab === "portfolio" && (
                   <div className="space-y-4">
                     {portfolios.length === 0 ? (
-                      <div className="py-14 text-center rounded-xl border border-dashed border-border">
-                        <Briefcase className="mx-auto size-7 text-muted-foreground/50" />
-                        <h4 className="mt-2 text-xs font-semibold text-foreground">
+                      <div className="rounded-none border border-dashed border-[#090a0c]/15 py-14 text-center dark:border-white/15">
+                        <Briefcase className="mx-auto size-7 text-[#686c72]/50 dark:text-[#9a9fa5]/50" />
+                        <h4 className="mt-2 text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                           {t("noPortfolioTitle")}
                         </h4>
-                        <p className="mt-1 text-xs text-muted-foreground">
+                        <p className="mt-1 text-xs text-[#686c72] dark:text-[#9a9fa5]">
                           {t("noPortfolioHint")}
                         </p>
                       </div>
@@ -469,10 +457,10 @@ export function FreelancerProfileSheet({
                         {portfolios.map((item) => (
                           <div
                             key={item.id}
-                            className="rounded-xl border border-border/80 bg-background p-4 transition-colors"
+                            className="rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-4 transition-colors dark:border-white/10 dark:bg-[#1a1d21]"
                           >
                             <div className="flex items-start justify-between gap-3">
-                              <h4 className="text-sm font-semibold text-foreground">
+                              <h4 className="text-sm font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                                 {item.title}
                               </h4>
                               {item.projectUrl && (
@@ -480,7 +468,7 @@ export function FreelancerProfileSheet({
                                   variant="ghost"
                                   size="sm"
                                   asChild
-                                  className="h-7 px-2 text-xs text-[#0069D3] hover:bg-muted"
+                                  className="h-7 rounded-none px-2 font-mono text-[11px] uppercase tracking-[0.04em] text-[#0069D3] hover:bg-[#f4f5f7] dark:text-[#388efa] dark:hover:bg-[#121416]"
                                 >
                                   <a
                                     href={item.projectUrl}
@@ -496,7 +484,7 @@ export function FreelancerProfileSheet({
                             </div>
 
                             {item.description && (
-                              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                              <p className="mt-1.5 text-xs leading-relaxed text-[#4b5563] dark:text-[#c7ccd2]">
                                 {item.description}
                               </p>
                             )}
@@ -507,7 +495,7 @@ export function FreelancerProfileSheet({
                                   {item.technologies.map((tech, i) => (
                                     <span
                                       key={i}
-                                      className="rounded-md bg-muted px-2 py-0.5 text-[11px] text-muted-foreground font-medium"
+                                      className="rounded-none border border-[#090a0c]/10 bg-[#f4f5f7] px-2 py-0.5 font-mono text-[10px] font-medium text-[#4b5563] dark:border-white/10 dark:bg-[#121416] dark:text-[#c7ccd2]"
                                     >
                                       {tech}
                                     </span>

@@ -88,7 +88,17 @@
     "detailIp": "IP Address",
     "detailCreated": "Created",
     "detailExpires": "Expires",
-    "viewAria": "View session {id}"
+    "viewAria": "View session {id}",
+    "currentCannotRevoke": "Current session can't be revoked",
+    "selectMode": "Select",
+    "selectAll": "Select all",
+    "deselectAll": "Deselect all",
+    "selectedCount": "{count} selected",
+    "revokeSelected": "Revoke ({count})",
+    "revokeSelectedTitle": "Revoke selected sessions?",
+    "revokeSelectedDescription": "The {count} selected devices will be signed out right away and must log in again.",
+    "revokedMany": "{count} sessions revoked.",
+    "selectSessionAria": "Select session"
   },
   "adminNav": {
     "brand": "Frevia Admin",
@@ -600,7 +610,40 @@
     "approveAction": "Approve",
     "noFilePermissionTitle": "Document Preview Restricted",
     "noFilePermissionDesc": "You do not have permission to view verification document files.",
-    "accessDenied": "You do not have permission to view identity verification requests."
+    "accessDenied": "You do not have permission to view identity verification requests.",
+    "colAiCheck": "AI Check",
+    "colIdNumber": "ID Number",
+    "aiScoreLabel": "Face Match",
+    "ocrInfoHeading": "Extracted Identity Info",
+    "fullNameLabel": "Full Name",
+    "idNumberLabel": "ID Number",
+    "dobLabel": "Date of Birth",
+    "aiChecksHeading": "AI Verification Scorecard",
+    "passiveLivenessLabel": "Passive Liveness",
+    "activeLivenessLabel": "Active Liveness",
+    "qrCheckLabel": "QR Consistency",
+    "tamperCheckLabel": "Tamper Check",
+    "viewRawLogs": "View Raw AI Logs",
+    "decisionHeading": "Admin Decision",
+    "quickReasonsLabel": "Quick rejection reasons:",
+    "quickReasonBlurry": "Document photo is blurry or unreadable",
+    "quickReasonMismatch": "Face does not match ID card photo",
+    "quickReasonMissingBack": "Missing or unclear back side of ID card",
+    "quickReasonExpired": "Document is expired or invalid",
+    "noAiData": "Manual upload (no AI scan data)",
+    "legacyIdLabel": "Legacy ID (9-digit)",
+    "genderLabel": "Gender",
+    "issueDateLabel": "Issue Date",
+    "nativePlaceLabel": "Address / Native Place",
+    "ageSuffix": "{age} yrs",
+    "docQualityLabel": "Doc Sharpness (Front / Back)",
+    "selfieFacesLabel": "Faces in Selfie",
+    "tamperScoreLabel": "Tamper Score",
+    "selfieLabel": "Frontal Face Capture (Selfie)",
+    "selfieAlt": "Frontal selfie capture",
+    "selfieMissing": "No frontal selfie captured with this submission.",
+    "compareFacesBtn": "Compare Faces",
+    "compareFacesTitle": "Side-by-Side Face Comparison"
   },
   "adminAssignRole": {
     "metaTitle": "Assign Role | Admin Dashboard | Frevia",
@@ -1077,7 +1120,16 @@
     "noMessagesYet": "No messages yet",
     "metaTitle": "Notifications | Frevia",
     "metaTitleFreelancer": "Notifications | Freelancer Dashboard | Frevia",
-    "metaDescription": "View all your notifications and activity updates."
+    "metaDescription": "View all your notifications and activity updates.",
+    "selectMode": "Select",
+    "selectAll": "Select all",
+    "deselectAll": "Deselect all",
+    "selectedCount": "{count} selected",
+    "deleteSelected": "Delete ({count})",
+    "deleteSelectedTitle": "Delete selected notifications?",
+    "deleteSelectedDescription": "This will permanently delete {count} selected notifications.",
+    "deletedMany": "{count} notifications deleted.",
+    "selectNotificationAria": "Select notification"
   },
   "chat": {
     "active": "Active",
@@ -2316,9 +2368,9 @@
     "verificationStatusTitle": "Verification status",
     "noDocumentsYet": "No documents submitted yet.",
     "aiCheckTitle": "Verify your identity with AI",
-    "aiCheckHint": "Upload photos of the front and back of your ID card, then complete the liveness (selfie) check. Our AI reviews your submission instantly; approved submissions still require final admin approval.",
+    "aiCheckHint": "Upload a photo of the front of your ID card (back is optional), then complete the face liveness check. Submissions with 55%+ face match are automatically approved immediately.",
     "frontImageLabel": "ID card front (photo)",
-    "backImageLabel": "ID card back (photo)",
+    "backImageLabel": "ID card back (optional)",
     "fileImageHint": "JPG, PNG, or WEBP images, max 10MB each.",
     "selectFrontFirst": "Please select the front image of your ID card.",
     "livenessRequired": "Please complete the liveness check first.",
@@ -2326,6 +2378,7 @@
     "livenessHint": "Allow camera access and follow the on-screen prompts. Frames are analyzed live and never kept permanently.",
     "startVerification": "Submit for AI verification",
     "verifying": "Verifying with AI...",
+    "aiAutoApproved": "Identity verified! Your account has been automatically approved.",
     "aiSubmittedPending": "AI verification passed. Your submission is waiting for admin approval.",
     "aiSubmissionRejected": "AI verification rejected: {reason}",
     "aiCheckFailed": "AI verification is currently unavailable. Please try again later.",
@@ -2337,15 +2390,47 @@
       "opening": "Opening camera...",
       "cameraError": "Could not open camera: {message}",
       "noFace": "No face detected — move your face into the frame",
+      "partialFace": "Show your full face inside the oval frame — do not cut off part of your face",
+      "occludedFace": "Face is covered or unclear (mask, glasses, hair, blur) — uncover your face and rescan!",
+      "occludedGlasses": "Glasses detected (eyeglasses or sunglasses) — please remove your glasses and rescan!",
+      "occludedMask": "Nose or mouth is covered (mask or hand) — please uncover your face and rescan!",
+      "occludedHair": "Eyes or eyebrows are covered by hair — please pull hair back clearly and rescan!",
+      "occludedEars": "Ears are not clearly visible — please uncover both ears when looking straight!",
+      "occludedBlurry": "Face image is too blurry — please hold steady in good lighting and rescan!",
+      "occludedMultipleFaces": "Multiple faces detected — only one person is allowed in front of the camera!",
+      "occludedTooDark": "Lighting is too dark — please move to a brighter area and rescan!",
+      "occludedOverexposed": "Lighting is too bright/backlit — please avoid harsh glare and rescan!",
+      "occludedTooFar": "Face is too far away — please move closer to the camera!",
+      "occludedTooClose": "Face is too close — please move slightly back from the camera!",
+      "occludedEyesClosed": "Eyes appear closed — please open your eyes and look straight at the camera!",
+      "occludedSmiling": "Smile or open mouth detected — please keep a neutral expression with your mouth closed (do not smile)!",
+      "headNotLevel": "Keep your head level — do not tilt, look up, or look down",
+      "sessionTimeout": "Face scan session timed out (90s). Please start again.",
       "straightHint": "Look straight at the camera",
       "turnLeftHint": "Slowly turn your head to the left and hold ~1 second",
       "turnRightHint": "Turn your head to the right and hold ~1 second",
       "done": "Liveness check completed",
       "error": "Liveness check error: {message}",
+      "faceChangedError": "Face mismatch detected! You must keep the same person in front of the camera throughout the scan.",
+      "holdStillCountdown": "Hold still — starting capture in {seconds}s...",
       "phaseStraight": "Look straight",
       "phaseLeft": "Turn left",
       "phaseRight": "Turn right",
-      "framesHint": "Frames are analyzed live by the AI."
+      "phaseLight": "Light check",
+      "lightHint": "Look at the flashing colors and blink",
+      "framesHint": "Keep your face centered inside the oval.",
+      "turnLeftWrong": "Wrong direction — please turn your head to the LEFT",
+      "turnRightWrong": "Wrong direction — please turn your head to the RIGHT",
+      "stepOf": "Step {current}/{total}",
+      "singleFaceHint": "Keep only your face inside the oval frame",
+      "capturedReady": "Face scan completed — ready to verify",
+      "turnLeftBadge": "Turn head LEFT",
+      "turnRightBadge": "Turn head RIGHT",
+      "lookStraightBadge": "Look STRAIGHT",
+      "lightCheckBadge": "Blink & hold still",
+      "tipLighting": "Bright, even lighting",
+      "tipNoMask": "No mask or sunglasses",
+      "tipOnlyYou": "Only 1 face in frame"
     },
     "yourLinksTitle": "Your links",
     "findFreelancersTitle": "Find freelancers",
@@ -2364,7 +2449,17 @@
     "showIdentityDetails": "Show details",
     "identityHiddenTitle": "Identity documents are hidden",
     "identityHiddenHint": "Select to reveal your document information and photos.",
-    "navPersonal": "Personal information"
+    "navPersonal": "Personal information",
+    "validationProgressTitle": "Verifying your identity...",
+    "validationStepUpload": "Sending your ID photos and face scan",
+    "validationStepOcr": "Checking the details on your ID card",
+    "validationStepLiveness": "Confirming you are a real person",
+    "validationStepFaceMatch": "Comparing your face with your ID photo",
+    "verificationFailedTitle": "Verification Failed",
+    "faceNotMatchError": "Face does not match the photo on your ID card. Please retake in good lighting.",
+    "multipleFacesError": "More than one face was detected. Please make sure only you are in the frame and retake.",
+    "noFaceIdError": "Could not clearly see the face on your ID card. Please upload a clearer front photo.",
+    "noFaceSelfieError": "Could not clearly see your face. Please center your face inside the oval and retake."
   },
   "verificationStatus": {
     "NOT_SUBMITTED": "Not submitted",
@@ -2480,7 +2575,7 @@
     "strengthLow": "Your profile strength is {percent}%. Profile changes require administrator approval until it reaches 20%.",
     "strengthOk": "Your profile meets the 20% threshold, so changes are saved immediately.",
     "errInvalidValue": "This value is not valid.",
-    "aiAnalyzeFailed": "Unable to analyze CV with AI. Please check the AI service.",
+    "aiAnalyzeFailed": "Unable to analyze your CV right now. Please try again later.",
     "analyzingCv": "Analyzing...",
     "analyzeCvWithAi": "Analyze CV with AI",
     "deleteCvButton": "Delete CV",
@@ -2944,9 +3039,30 @@
       "title": "You have a new follower",
       "message": "{name} started following you."
     },
+    "PROPOSAL_NEW": {
+      "title": "New proposal received",
+      "message": "{name} submitted a proposal for \"{jobTitle}\"."
+    },
     "PROPOSAL_ACCEPTED": {
       "title": "Your proposal was accepted",
       "message": "Your proposal for {jobTitle} was accepted. Review and sign the contract to begin work."
+    },
+    "PROPOSAL_REJECTED": {
+      "title": "Proposal not selected",
+      "message": "Your proposal for \"{jobTitle}\" was declined by the client."
+    },
+    "PROPOSAL_WITHDRAWN": {
+      "title": "Proposal withdrawn",
+      "message": "{name} withdrew their proposal for \"{jobTitle}\"."
+    },
+    "IDENTITY_APPROVED": {
+      "title": "Identity verification approved",
+      "message": "Your identity has been verified. You can now post jobs and submit proposals."
+    },
+    "IDENTITY_REJECTED": {
+      "title": "Identity verification rejected",
+      "message": "Your identity verification was not approved.",
+      "messageWithReason": "Your identity verification was not approved. Reason: {notes}"
     },
     "REVIEW_RECEIVED": {
       "title": "You received a new review",
@@ -2968,6 +3084,31 @@
       "title": "Profile update rejected",
       "message": "Your profile changes were not approved.",
       "messageWithReason": "Your profile changes were not approved. Reason: {notes}"
+    },
+    "FORUM_POST_APPROVED": {
+      "title": "Forum post approved",
+      "message": "Your forum post \"{postTitle}\" has been approved and is now public."
+    },
+    "FORUM_POST_REJECTED": {
+      "title": "Forum post rejected",
+      "message": "Your forum post \"{postTitle}\" was rejected by a moderator."
+    },
+    "IDENTITY_APPROVED": {
+      "title": "Identity verification approved",
+      "message": "Your identity verification (ID card) has been approved."
+    },
+    "IDENTITY_REJECTED": {
+      "title": "Identity verification rejected",
+      "message": "Your identity verification (ID card) was rejected.",
+      "messageWithReason": "Your identity verification (ID card) was rejected. Reason: {reviewNotes}"
+    },
+    "CV_ANALYSIS_READY": {
+      "title": "AI CV analysis completed",
+      "message": "AI finished analyzing \"{fileName}\". Click to review the draft and apply updates to your profile."
+    },
+    "CV_ANALYSIS_FAILED": {
+      "title": "AI CV analysis failed",
+      "message": "Unable to analyze \"{fileName}\". Please check your file and try again."
     }
   },
   "freelancerProfile": {
@@ -3103,10 +3244,27 @@
     "cvSectionTitle": "Resume / CV File",
     "uploadCvHint": "Upload a PDF CV (up to 10 MB) for clients to view and automatically extract info with AI.",
     "cvAvailableNotice": "This CV file will be available to clients when you submit a proposal.",
+    "viewCv": "View CV",
     "downloadCv": "Download CV",
     "noCvUploaded": "No CV uploaded yet.",
     "uploadCv": "Upload CV (PDF)",
     "cvUploadSuccess": "CV uploaded successfully!",
+    "cvUploadSuccessAnalyzing": "CV uploaded! AI analysis has started in the background.",
+    "cvReplaceSuccess": "CV replaced with \"{fileName}\".",
+    "cvReplaceSuccessAnalyzing": "CV replaced with \"{fileName}\". AI analysis has started in the background.",
+    "cvUploadingNotice": "Uploading \"{fileName}\"...",
+    "cvReplacingNotice": "Replacing CV with \"{fileName}\"...",
+    "cvDeletingNotice": "Deleting CV...",
+    "cvStatusActive": "Active",
+    "cvStatusUploading": "Uploading",
+    "cvStatusReplacing": "Replacing",
+    "cvStatusDeleting": "Deleting",
+    "cvStatusAnalyzing": "Analyzing",
+    "cvStatusDraftReady": "AI Draft Ready",
+    "cvStatusDraftOutdated": "Draft Outdated",
+    "cvUploadedAt": "Updated {date}",
+    "cvDraftReadyHint": "AI finished extracting your CV. Review and apply the suggested skills, experience, and education.",
+    "cvDraftOutdatedHint": "Your CV file changed since the last analysis. Re-analyze to update your AI draft.",
     "deleteCvConfirm": "Delete current CV?",
     "deleteCvDesc": "Once deleted, clients will no longer see this CV. You can upload a new one anytime.",
     "deleteCv": "Delete CV",
@@ -3114,6 +3272,7 @@
     "analyzeCv": "Analyze CV with AI",
     "analyzingCv": "Analyzing CV...",
     "reAnalyzeCv": "Re-analyze with AI",
+    "reviewCvDraft": "Review AI CV Draft",
     "savedSuccess": "Information saved successfully!",
     "professionalInfoHint": "Update your title, work experience, and skills to stand out to clients.",
     "viewPublicProfile": "View public profile",
@@ -3121,11 +3280,21 @@
     "fieldExperience": "Work Experience",
     "saveProfessionalInfo": "Save Professional Info",
     "replaceCv": "Replace CV",
-    "aiAnalyzeEmpty": "No analysis data received from the AI service.",
-    "aiAnalyzeFailed": "Unable to analyze CV with AI. Please ensure the AI service is running.",
+    "aiAnalyzeEmpty": "Could not extract information from this CV. Please check that the file is readable and try again.",
+    "aiAnalyzeFailed": "Unable to analyze your CV right now. Please try again later.",
+    "aiAnalyzeTextEmpty": "Could not read text from this CV. Please upload a PDF with selectable text rather than a scanned image.",
+    "aiAnalyzeNotValidCv": "The uploaded file does not have a valid CV structure (e.g. invoice, report, or unrelated document). Please upload an actual CV/resume.",
+    "aiAnalyzeEncrypted": "This PDF is password-protected and cannot be read. Please upload an unlocked PDF.",
+    "aiAnalyzeInvalidPdf": "This file is not a valid PDF. Please re-export your CV as a standard PDF and try again.",
+    "aiAnalyzeDisabled": "AI CV analysis is temporarily disabled by an administrator.",
     "cvFileValidationError": "Please choose a PDF file no larger than 10 MB.",
+    "cvFileEmptyError": "The selected file is empty (0 bytes). Please choose a valid PDF CV.",
+    "cvFileTypeError": "Only PDF files (.pdf) are supported for CV upload.",
+    "cvFileSizeError": "File is {sizeMb} MB, which exceeds the 10 MB limit. Please compress or choose a smaller PDF.",
     "cvUploadFailed": "Unable to upload CV.",
+    "cvReplaceFailed": "Unable to replace CV.",
     "cvDeleteFailed": "Unable to delete CV.",
+    "cvDismissNotice": "Dismiss",
     "professionalInfoSubtitle": "Title, bio, and public availability status.",
     "bioPlaceholder": "Introduce yourself, your core strengths, and your career goals...",
     "experiencePlaceholder": "Senior Frontend Developer - ABC Corp (2022 - Present)\nFullstack Developer - Freelance (2020 - 2022)",
@@ -3256,7 +3425,27 @@
     "noCommentsYet": "No comments yet",
     "noCommentsDescription": "Be the first to share a tip, question, or experience.",
     "relatedPosts": "Related Posts",
-    "viewAllPosts": "View all posts"
+    "viewAllPosts": "View all posts",
+    "talksTitle": "Talks",
+    "tabActive": "Active",
+    "tabRecent": "Recent",
+    "tabUnanswered": "Unanswered",
+    "tabPopular": "Popular",
+    "topContributorsDesc": "People who started the most discussions on Talks.",
+    "unansweredTalks": "Unanswered Talks",
+    "unansweredTalksDesc": "Discussions with no comments. Be first to post a comment.",
+    "allTalksAnswered": "All discussions have been answered!",
+    "repliesCount": "{count, plural, =0 {0 replies} one {# reply} other {# replies}}",
+    "zeroComments": "0 comments",
+    "postedBy": "posted",
+    "categoriesTitle": "Categories",
+    "newTalk": "Create new talk",
+    "createNewTalkTitle": "Create new talk",
+    "createNewTalkDesc": "Share your thoughts or start a discussion with the community.",
+    "discussionCategory": "Discussion category",
+    "aiModerationScanningBtn": "Scanning content with AI...",
+    "aiModerationScanningTitle": "AI Content Moderation in progress",
+    "aiModerationScanningDesc": "Your post is being checked for safety and policy compliance before publishing."
   },
   "nav": {
     "roles": {
@@ -3270,6 +3459,7 @@
       "hireTalent": "Hire Talent",
       "viewProfileFreelancer": "Freelancers",
       "policy": "Policy",
+      "userAgreement": "User Agreement",
       "forum": "Forum",
       "myJobs": "My Jobs",
       "contracts": "Contracts",
@@ -3861,7 +4051,339 @@
     "metricYears": "Years of Experience",
     "metricProjects": "Projects Completed",
     "metricSatisfaction": "Client Satisfaction Rate",
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "landing": {
+      "hero": {
+        "headline": "Right talent, right work, clear at every step",
+        "subtext": "Post jobs, receive tailored freelancer proposals, and track every milestone in one workspace.",
+        "bottomLine": "frevia · DIRECT COLLABORATION · MILESTONE ESCROW",
+        "findWorkCta": "Find work",
+        "postJobCta": "Post a job",
+        "openJobsLive": "{count} open jobs"
+      },
+      "manifesto": {
+        "text": "Great projects start when the right person takes the right job, at a clear price."
+      },
+      "rail": {
+        "title": "Everything for one collaboration",
+        "scrollHint": "SCROLL TO BROWSE · 0{index} — 06",
+        "prevCard": "Previous capability card",
+        "nextCard": "Next capability card",
+        "cards": {
+          "matching": {
+            "title": "Smart Matching",
+            "caption": "Rank candidate profiles by verified skills and hands-on experience.",
+            "fitChip": "GOOD FIT",
+            "considerChip": "REVIEW",
+            "rows": {
+              "r0": {
+                "name": "Freelancer A",
+                "role": "Frontend · React",
+                "score": "96%"
+              },
+              "r1": {
+                "name": "Freelancer B",
+                "role": "UI/UX · Figma",
+                "score": "91%"
+              },
+              "r2": {
+                "name": "Freelancer C",
+                "role": "Backend · Node",
+                "score": "82%"
+              },
+              "r3": {
+                "name": "Freelancer D",
+                "role": "QA · Testing",
+                "score": "74%"
+              }
+            }
+          },
+          "categories": {
+            "title": "Job Categories",
+            "caption": "Demand distribution across the top core disciplines.",
+            "jobsCountShort": "{count} jobs",
+            "fallback": {
+              "r0": {
+                "name": "Engineering",
+                "pct": "42%",
+                "width": "84"
+              },
+              "r1": {
+                "name": "Design",
+                "pct": "26%",
+                "width": "62"
+              },
+              "r2": {
+                "name": "Content",
+                "pct": "18%",
+                "width": "45"
+              },
+              "r3": {
+                "name": "Marketing",
+                "pct": "14%",
+                "width": "34"
+              }
+            }
+          },
+          "scope": {
+            "title": "Project Scope",
+            "caption": "Track requirement revisions cleanly line by line.",
+            "lines": {
+              "r0": {
+                "type": "base",
+                "tag": " ",
+                "text": "v1.0: Landing page with 5 core blocks"
+              },
+              "r1": {
+                "type": "mod",
+                "tag": "~",
+                "text": "Edit: Add 360px responsive mobile layout"
+              },
+              "r2": {
+                "type": "add",
+                "tag": "+",
+                "text": "Add: Handover guide documentation"
+              },
+              "r3": {
+                "type": "add",
+                "tag": "+",
+                "text": "Add: 02 acceptance review rounds"
+              }
+            }
+          },
+          "budget": {
+            "title": "Budget Range",
+            "caption": "Reference benchmarks from low, median, to high tiers.",
+            "rows": {
+              "r0": {
+                "label": "Low tier",
+                "value": "$320",
+                "width": "32"
+              },
+              "r1": {
+                "label": "Median",
+                "value": "$600",
+                "width": "58"
+              },
+              "r2": {
+                "label": "High tier",
+                "value": "$1,040",
+                "width": "92"
+              }
+            },
+            "suggestedLabel": "Sample project benchmark",
+            "suggestedValue": "$600"
+          },
+          "milestones": {
+            "title": "Payment Milestones",
+            "caption": "Split payouts sequentially against approved deliverables.",
+            "rows": {
+              "r0": {
+                "label": "01 · Scope sign-off",
+                "value": "$120"
+              },
+              "r1": {
+                "label": "02 · Interactive prototype",
+                "value": "$180"
+              },
+              "r2": {
+                "label": "03 · Implementation",
+                "value": "$220"
+              },
+              "r3": {
+                "label": "04 · Final acceptance",
+                "value": "$80"
+              }
+            },
+            "totalLabel": "PROJECT TOTAL",
+            "totalValue": "$600"
+          },
+          "alerts": {
+            "title": "New Job Alerts",
+            "caption": "Receive digests filtered by skills and budget thresholds.",
+            "onChip": "ON",
+            "pausedChip": "PAUSED",
+            "rows": {
+              "r0": {
+                "label": "Web Dev over $400",
+                "sub": "Instant · 12 jobs/week"
+              },
+              "r1": {
+                "label": "UI Design Systems",
+                "sub": "Daily · 6 jobs/week"
+              },
+              "r2": {
+                "label": "Technical Writing",
+                "sub": "Weekly · 4 jobs/week"
+              },
+              "r3": {
+                "label": "Performance Tuning",
+                "sub": "Instant · 3 jobs/week"
+              }
+            }
+          }
+        }
+      },
+      "journey": {
+        "title": "Journey of a project",
+        "cardId": "PRJ-0427 · sample",
+        "cues": {
+          "p0": "Clear brief",
+          "p1": "Transparent proposals",
+          "p2": "Milestone tracking",
+          "p3": "Accept and release"
+        },
+        "phaseLive": {
+          "p0": "Phase 1/4: Clear brief — sample project awaiting schedule.",
+          "p1": "Phase 2/4: Transparent proposals — 14-day total schedule locked.",
+          "p2": "Phase 3/4: Milestone tracking — Delivery phase active from day 5.",
+          "p3": "Phase 4/4: Accept and release — project completed and ready for settlement."
+        },
+        "chips": {
+          "pending": "pending",
+          "scheduled": "scheduled",
+          "inProgress": "ACTIVE",
+          "completed": "COMPLETED",
+          "totalDuration": "14 days",
+          "cueCompleted": "COMPLETED"
+        },
+        "sidebar": {
+          "r0": {
+            "id": "PRJ-0427",
+            "label": "14 days",
+            "status": "selected"
+          },
+          "r1": {
+            "id": "PRJ-0426",
+            "label": "9 days",
+            "status": "pass"
+          },
+          "r2": {
+            "id": "PRJ-0425",
+            "label": "21 days",
+            "status": "pass"
+          },
+          "r3": {
+            "id": "PRJ-0424",
+            "label": "7 days",
+            "status": "wait"
+          },
+          "r4": {
+            "id": "PRJ-0423",
+            "label": "12 days",
+            "status": "pass"
+          },
+          "r5": {
+            "id": "PRJ-0422",
+            "label": "paused",
+            "status": "error"
+          }
+        },
+        "columns": {
+          "stage": "STAGE",
+          "start": "START",
+          "duration": "DURATION"
+        },
+        "rows": {
+          "r0": {
+            "name": "Post job",
+            "day": "Day 0",
+            "duration": "1 day"
+          },
+          "r1": {
+            "name": "Receive bids",
+            "day": "Day 1",
+            "duration": "3 days"
+          },
+          "r2": {
+            "name": "Select talent",
+            "day": "Day 4",
+            "duration": "1 day"
+          },
+          "r3": {
+            "name": "Execution",
+            "day": "Day 5",
+            "duration": "7 days"
+          },
+          "r4": {
+            "name": "Acceptance",
+            "day": "Day 12",
+            "duration": "2 days"
+          }
+        }
+      },
+      "band": {
+        "title": "From idea to final delivery",
+        "chapters": {
+          "c0": {
+            "idx": "01 · INITIATE",
+            "title": "Post a Job",
+            "desc": "Define clear goals, budget expectations, and timeline to receive accurate proposals."
+          },
+          "c1": {
+            "idx": "02 · COLLABORATE",
+            "title": "Work Together",
+            "desc": "Communicate directly, lock transparent scope, and follow every agreed milestone."
+          },
+          "c2": {
+            "idx": "03 · HANDOVER",
+            "title": "Complete",
+            "desc": "Review final deliverables, confirm acceptance, and settle payment cleanly."
+          }
+        }
+      },
+      "pricing": {
+        "title": "Transparent service fees",
+        "badge": "Frevia Fee Schedule",
+        "caption": "Free job posting · $0 refund fee if a contract hold is declined or expires",
+        "popularChip": "POPULAR",
+        "cta": "Get started",
+        "columns": {
+          "plan": "Role",
+          "forWho": "For",
+          "fee": "Service Fee",
+          "price": "Monthly Fee",
+          "action": "Action"
+        },
+        "rows": {
+          "p0": {
+            "plan": "Client",
+            "forWho": "job posters",
+            "fee": "3% per contract",
+            "price": "$0 / month (free posting)"
+          },
+          "p1": {
+            "plan": "Freelancer",
+            "forWho": "service providers",
+            "fee": "5% upon milestone release",
+            "price": "$0 / month"
+          }
+        }
+      },
+      "faq": {
+        "eyebrow": "ESSENTIALS",
+        "title": "Frequently asked questions",
+        "intro": "Core rules on posting jobs, choosing freelancers, milestone acceptance, and transaction protection on Frevia.",
+        "principlesTitle": "THREE CORE PRINCIPLES",
+        "principles": {
+          "p0": "0% posting fee",
+          "p1": "Transparent milestones",
+          "p2": "Clear evidence trail"
+        },
+        "cta": "View fee schedule"
+      },
+      "sectionNav": {
+        "ariaLabel": "Page sections",
+        "hero": "Hero",
+        "manifesto": "Principle",
+        "features": "Capabilities",
+        "journey": "Progress",
+        "workflow": "Workflow",
+        "categories": "Categories",
+        "fees": "Fees",
+        "faq": "FAQ"
+      }
+    }
   },
   "language": {
     "switchTo": "Switch language"
@@ -3870,7 +4392,8 @@
     "shell": {
       "tagline": "A curated marketplace connecting talented freelancers with visionary clients.",
       "helpCenter": "Help Center",
-      "guidelines": "Guidelines"
+      "guidelines": "Guidelines",
+      "authModeNav": "Switch authentication mode"
     },
     "fields": {
       "email": "Email address",
@@ -3974,6 +4497,13 @@
     "missingRequirements": "Additional Requirements",
     "evidence": "From your profile:",
     "loadingRecommendations": "Finding projects that match your profile...",
+    "loadingJobExplanation": "Analyzing project compatibility...",
+    "explainStageConnecting": "Connecting to AI analyzer...",
+    "explainStageMatchingSkills": "Comparing required skills and profile...",
+    "explainStageCheckingCache": "Checking saved analysis...",
+    "explainStageGeneratingLlm": "AI is generating detailed summary & insights...",
+    "explainStageVerifyingEvidence": "Verifying claims against profile & job details...",
+    "explainStageFinalizing": "Finalizing explanation...",
     "emptyRecommendationsTitle": "No matching projects yet",
     "emptyRecommendationsDesc": "Update your profile with your skills and experience to receive tailored project recommendations.",
     "updateProfile": "Update Profile",
@@ -3996,7 +4526,56 @@
     "messageCandidate": "Message",
     "freelancerFallback": "Freelancer",
     "moreSkills": "+{count} more",
-    "aiSuggestedTab": "AI Matches"
+    "aiSuggestedTab": "AI Matches",
+    "updatedJustNow": "Updated just now",
+    "updatedMinutesAgo": "Updated {count}m ago",
+    "updatedHoursAgo": "Updated {count}h ago",
+    "updatedDaysAgo": "Updated {count}d ago",
+    "progressReceived": "Request received",
+    "progressExtracting": "Preparing profile and job details",
+    "progressParsing": "Analyzing skills and requirements",
+    "progressEmbedding": "Evaluating compatibility scores",
+    "progressFinalizing": "Finalizing updated rankings",
+    "progressProcessing": "Updating recommendations...",
+    "progressLoadingFresh": "Loading updated recommendations...",
+    "progressChecking": "Checking for new matches...",
+    "progressRanking": "Ranking by skills and experience...",
+    "progressReady": "Recommendations updated!",
+    "progressFailed": "Could not update recommendations right now. Please try again later.",
+    "progressCancelled": "Refresh cancelled.",
+    "progressConnectionLost": "Connection interrupted. Your current list is still shown.",
+    "progressCancelFailed": "Unable to cancel right now. Please try again.",
+    "progressRetryFailed": "Unable to retry right now. Please try again later.",
+    "cancel": "Cancel",
+    "close": "Close",
+    "refreshJobsSuccess": "Job recommendations updated.",
+    "refreshCandidatesSuccess": "Candidate recommendations updated.",
+    "refreshCooldown": "Please wait 30 seconds before refreshing again.",
+    "refreshUnavailable": "AI recommendations are temporarily unavailable. Showing your most recent saved list.",
+    "refreshMaintenance": "AI recommendations are temporarily under maintenance. Showing your most recent saved list.",
+    "refreshJobsFailed": "Could not refresh job recommendations right now. Your current list is still shown.",
+    "refreshCandidatesFailed": "Could not refresh candidate recommendations right now. Your current list is still shown.",
+    "dismissJob": "Not interested • Hide",
+    "dismissing": "Hiding...",
+    "dismissJobConfirmTitle": "Hide this job recommendation?",
+    "dismissJobConfirmDesc": "Are you sure you want to hide \"{title}\" from your AI recommendations? You can still find and apply to it via manual search.",
+    "dismissJobConfirmBtn": "Hide recommendation",
+    "dismissJobSuccess": "Job hidden from your recommendations.",
+    "dismissJobFailed": "Could not hide this job right now.",
+    "hideCandidate": "Hide",
+    "dismissCandidateConfirmTitle": "Hide this candidate recommendation?",
+    "dismissCandidateConfirmDesc": "Are you sure you want to hide \"{name}\" from AI recommendations for this job? You can still view their profile or message them manually.",
+    "dismissCandidateConfirmBtn": "Hide candidate",
+    "dismissCancelBtn": "Cancel",
+    "dismissCandidateSuccess": "Candidate hidden from recommendations.",
+    "dismissCandidateFailed": "Could not hide this candidate right now.",
+    "browseRecentJobs": "Browse recent jobs",
+    "explanationMaintenance": "Detailed AI summary is temporarily under maintenance. Match scores and skills breakdown below are still up to date.",
+    "explanationUnavailable": "Detailed AI summary is temporarily unavailable. You can still review the match scores and skills breakdown below.",
+    "matchedSkillsTitle": "Matched skills ({count})",
+    "missingSkillsTitle": "Skills to consider ({count})",
+    "tipForClient": "Interview & outreach tip",
+    "tipForFreelancer": "Tip to strengthen your proposal"
   },
   "jobAlerts": {
     "title": "Job Alerts",
@@ -4107,27 +4686,23 @@
     "discardFailed": "Failed to discard analysis"
   },
   "adminAiOps": {
-    "metaTitle": "AI Ops & Indexing | Frevia Admin",
-    "title": "AI Ops & Indexing",
-    "subtitle": "Reindex search vector stores and process AI recommendation outbox queue",
+    "metaTitle": "AI Matching Operations | Frevia Admin",
+    "title": "AI Matching Operations",
+    "subtitle": "Enable or disable individual AI features immediately during outages or maintenance.",
     "accessDenied": "You do not have permission to access AI operations.",
-    "reindexTitle": "Reindex AI Recommendations",
-    "reindexDesc": "Rebuild vector embeddings for all job and freelancer data in the system.",
-    "reindexBtn": "Reindex Now",
-    "reindexSuccess": "AI recommendation reindexing completed successfully.",
-    "reindexFailed": "Failed to reindex.",
-    "outboxTitle": "Process AI Outbox Queue",
-    "outboxDesc": "Scan and sync latest changes from the outbox queue into the vector database.",
-    "outboxBtn": "Process Outbox Now",
-    "outboxSuccess": "Successfully processed outbox queue.",
-    "outboxFailed": "Failed to process outbox.",
-    "noPermissionAction": "You do not have permission to perform this action.",
-    "reindexHint": "Recommended: Run after updating scoring weights or reloading embeddings",
-    "outboxHint": "Sync pending job & profile events into the vector store",
-    "indexedItemsLabel": "Indexed:",
-    "itemsUnit": "items",
-    "processedLabel": "Processed:",
-    "failedLabel": "Failed:"
+    "refresh": "Refresh",
+    "offlineTitle": "AI Matching service is currently offline",
+    "offlineDesc": "Unable to reach the AI Matching service right now. Please check the service status and try again.",
+    "tabFlags": "Feature Controls",
+    "flagEnabled": "ENABLED",
+    "flagDisabled": "DISABLED",
+    "flagReasonPlaceholder": "Reason for change (e.g., scheduled maintenance)",
+    "flagUpdatedAt": "Updated: {time}",
+    "flagDefault": "Default",
+    "flagDisableBtn": "Disable",
+    "flagEnableBtn": "Enable",
+    "flagToggleSuccess": "{name}: {state}",
+    "flagToggleFailed": "Could not update feature status."
   },
   "contractWorkspace": {
     "breadcrumbContracts": "Contracts",
@@ -5045,7 +5620,24 @@
       "view": "View",
       "pageOf": "Page {page} of {totalPages}",
       "previous": "Previous",
-      "next": "Next"
+      "next": "Next",
+      "totalFunded": "Total Funded",
+      "activeEscrow": "In Escrow",
+      "grossEarnings": "Gross Earnings",
+      "pendingPayouts": "Pending Processing",
+      "pendingCount": "{count} pending",
+      "escrowBalanceHint": "Funded minus released & refunds",
+      "cashflowChartTitleClient": "Cashflow Over Time",
+      "cashflowChartTitleFreelancer": "Earnings Over Time",
+      "range6M": "6M",
+      "range14D": "14D",
+      "breakdownTitleClient": "Fund Allocation",
+      "breakdownTitleFreelancer": "Earnings Breakdown",
+      "transactionsCount": "{count} txns",
+      "chartEmpty": "No completed transactions in this period yet.",
+      "clickToFilter": "Click a category to filter history below",
+      "clearTypeFilter": "Reset filter",
+      "unreleasedEscrow": "Held in Escrow"
     },
     "settings": {
       "connectSubtitle": "Link your bank account or debit card using Stripe Express. When a client releases a payment, your earnings transfer directly to your bank account.",

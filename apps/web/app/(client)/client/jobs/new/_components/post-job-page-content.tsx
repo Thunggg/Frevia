@@ -4,8 +4,10 @@ import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
+import "@/app/components/home-landing.css";
 
 import { PostJobForm } from "@/app/(client)/client/jobs/_components/post-job-form";
+import { DashboardPageHeader } from "@/components/dashboard-page-header";
 import { useActionPermission } from "@/hooks/use-action-permission";
 import { Button } from "@repo/ui/components/shadcn/button";
 
@@ -23,14 +25,18 @@ export function PostJobPageContent({
 
   if (!isPermissionLoading && !canCreate) {
     return (
-      <div className="flex min-h-dvh flex-col bg-background font-sans">
+      <div className="frevia-landing flex min-h-dvh flex-col bg-[var(--lp-bg)] font-sans text-[var(--lp-fg)]">
         <main className="flex-1">
-          <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-            <div className="rounded-2xl border border-border bg-card p-12 text-center text-muted-foreground shadow-xs">
-              <p className="text-base font-semibold text-foreground mb-4">
+          <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-8 lg:px-10">
+            <div className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-12 text-center text-[var(--lp-fg-muted)]">
+              <p className="mb-4 text-base font-semibold text-[var(--lp-fg)]">
                 {t("accessDenied")}
               </p>
-              <Button asChild variant="outline">
+              <Button
+                asChild
+                variant="outline"
+                className="rounded-none border-[var(--lp-ring)] font-mono text-[11px] uppercase tracking-[0.06em]"
+              >
                 <Link href="/client/jobs">
                   <ArrowLeft className="mr-2 size-4" />
                   {t("backToJobs")}
@@ -45,21 +51,25 @@ export function PostJobPageContent({
 
   if (!isIdentityVerified) {
     return (
-      <div className="flex min-h-dvh flex-col bg-background font-sans">
+      <div className="frevia-landing flex min-h-dvh flex-col bg-[var(--lp-bg)] font-sans text-[var(--lp-fg)]">
         <main className="flex-1">
-          <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-            <div className="mx-auto max-w-lg rounded-2xl border border-border bg-card p-10 text-center shadow-xs">
-              <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-full bg-blue-50 text-[#0069D3] dark:bg-blue-950/60 dark:text-blue-400">
+          <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-8 lg:px-10">
+            <div className="mx-auto max-w-lg rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-10 text-center">
+              <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] text-[var(--lp-accent)]">
                 <ShieldCheck className="size-6" />
               </div>
-              <h1 className="text-lg font-bold text-foreground mb-2">
+              <h1 className="mb-2 text-lg font-semibold text-[var(--lp-fg)]">
                 {t("kycRequiredTitle")}
               </h1>
-              <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
+              <p className="mb-6 text-sm leading-relaxed text-[var(--lp-fg-muted)]">
                 {t("kycRequiredDesc")}
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3">
-                <Button asChild variant="outline" className="rounded-xl">
+                <Button
+                  asChild
+                  variant="outline"
+                  className="rounded-none border-[var(--lp-ring)] font-mono text-[11px] uppercase tracking-[0.06em]"
+                >
                   <Link href="/client/jobs">
                     <ArrowLeft className="mr-2 size-4" />
                     {t("backToJobs")}
@@ -67,7 +77,7 @@ export function PostJobPageContent({
                 </Button>
                 <Button
                   asChild
-                  className="rounded-xl bg-[#0069D3] text-white hover:bg-[#005bb8]"
+                  className="rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                 >
                   <Link href="/client/profile?tab=identity">
                     {t("verifyNow")}
@@ -82,27 +92,28 @@ export function PostJobPageContent({
   }
 
   return (
-    <div className="flex min-h-dvh flex-col bg-background font-sans">
+    <div className="frevia-landing flex min-h-dvh flex-col bg-[var(--lp-bg)] font-sans text-[var(--lp-fg)]">
       <main className="flex-1 pb-[calc(5rem+env(safe-area-inset-bottom))]">
-        <section className="border-b border-border">
-          <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8 lg:py-5">
-            <nav className="flex items-center gap-2 text-xs text-muted-foreground font-medium font-sans">
+        <DashboardPageHeader
+          title={t("breadcrumb")}
+          breadcrumb={
+            <nav className="flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
               <Link
                 href="/client/jobs"
-                className="transition-colors hover:text-[#0069D3]"
+                className="transition-colors hover:text-[var(--lp-accent)]"
               >
                 {tSidebar("navMyJobs")}
               </Link>
-              <span className="text-muted-foreground/40">/</span>
-              <span className="font-semibold text-foreground">
+              <span className="text-[var(--lp-ring)]">/</span>
+              <span className="font-semibold text-[var(--lp-fg)]">
                 {t("breadcrumb")}
               </span>
             </nav>
-          </div>
-        </section>
+          }
+        />
 
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
-          <div className="rounded-2xl border border-border bg-card p-6 sm:p-10 shadow-xs">
+        <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-8 lg:px-10">
+          <div className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-6 sm:p-10">
             <PostJobForm
               mode="page"
               onSaved={() => {

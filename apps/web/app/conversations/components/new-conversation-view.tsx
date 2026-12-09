@@ -102,27 +102,27 @@ export function NewConversationView({
   };
 
   return (
-    <div className="flex h-full flex-col bg-background font-sans">
+    <div className="flex h-full flex-col bg-[#ffffff] font-sans dark:bg-[#090a0c]">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-border bg-background/80 backdrop-blur px-4 py-3 sm:px-6">
-        <div className="flex items-center gap-3 min-w-0">
+      <div className="flex items-center justify-between border-b border-[#090a0c]/12 bg-[#f4f5f7] px-4 py-3 dark:border-white/10 dark:bg-[#121416] sm:px-6">
+        <div className="flex min-w-0 items-center gap-3">
           <Link
             href="/conversations"
-            className="flex size-8 items-center justify-center rounded-full bg-[#F1F0F5] dark:bg-zinc-800 text-muted-foreground hover:text-foreground md:hidden shrink-0 cursor-pointer"
+            className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-none border border-[#090a0c]/15 bg-[#ffffff] text-[#686c72] hover:border-[#0069d3] hover:text-[#090a0c] dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5] md:hidden"
           >
             <ArrowLeft className="size-4" />
           </Link>
-          <Avatar className="size-10 shrink-0">
+          <Avatar className="size-10 shrink-0 rounded-none border border-[#090a0c]/12 dark:border-white/10">
             <AvatarImage src={participantAvatar ?? undefined} alt={displayName} />
-            <AvatarFallback className="bg-muted text-xs font-bold text-foreground">
+            <AvatarFallback className="rounded-none bg-[#0069d3]/10 font-mono text-xs font-bold text-[#0069d3] dark:bg-[#388efa]/15 dark:text-[#388efa]">
               {displayName.charAt(0).toUpperCase()}
             </AvatarFallback>
           </Avatar>
           <div className="min-w-0">
-            <h3 className="truncate text-sm font-bold text-foreground font-sans">
+            <h3 className="truncate font-sans text-sm font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
               {loadingParticipant ? t("loading") : displayName}
             </h3>
-            <p className="text-[11px] text-muted-foreground font-normal">
+            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
               {t("newConversationLabel")}
             </p>
           </div>
@@ -132,30 +132,30 @@ export function NewConversationView({
       {/* Empty state */}
       <div className="flex flex-1 items-center justify-center px-4">
         <div className="text-center">
-          <Avatar className="mx-auto size-16">
+          <Avatar className="mx-auto size-16 rounded-none border border-[#090a0c]/12 dark:border-white/10">
             <AvatarImage src={participantAvatar ?? undefined} alt={displayName} />
-            <AvatarFallback className="text-xl font-bold bg-muted text-foreground">
+            <AvatarFallback className="rounded-none bg-[#0069d3]/10 font-mono text-xl font-bold text-[#0069d3] dark:bg-[#388efa]/15 dark:text-[#388efa]">
               {displayName.charAt(0).toUpperCase()}
             </AvatarFallback>
           </Avatar>
-          <p className="mt-3 text-base font-bold text-foreground font-sans">
+          <p className="mt-3 font-sans text-base font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
             {loadingParticipant ? t("loading") : displayName}
           </p>
-          <p className="mt-1 text-xs text-muted-foreground">
+          <p className="mt-1 text-xs text-[#686c72] dark:text-[#9a9fa5]">
             {t("sendToStart")}
           </p>
         </div>
       </div>
 
-      {/* Modern Capsule Input */}
-      <div className="border-t border-border bg-background/95 backdrop-blur p-3 sm:p-4">
+      {/* Sharp Editorial Input */}
+      <div className="border-t border-[#090a0c]/12 bg-[#ffffff] p-3 dark:border-white/10 dark:bg-[#090a0c] sm:p-4">
         {!isPermissionLoading && !canStartConversation ? (
-          <div className="flex items-center justify-center rounded-xl bg-muted/40 p-3 text-xs text-muted-foreground">
+          <div className="flex items-center justify-center rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] p-3 text-xs text-[#686c72] dark:border-white/10 dark:bg-[#121416] dark:text-[#9a9fa5]">
             {t("noPermissionStartConversation")}
           </div>
         ) : (
           <form
-            className="flex items-center gap-2 rounded-full border border-black/5 dark:border-white/10 bg-[#F3F3F7] dark:bg-zinc-800/80 px-3 py-1.5 focus-within:ring-2 focus-within:ring-[#0069D3]/30 transition-all"
+            className="flex items-center gap-2 rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-3 py-1.5 transition-colors focus-within:border-[#0069d3] dark:border-white/12 dark:bg-[#121416] dark:focus-within:border-[#388efa]"
             onSubmit={(e) => {
               e.preventDefault();
               handleSend();
@@ -165,13 +165,13 @@ export function NewConversationView({
               placeholder={t("typeFirstMessage")}
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              className="flex-1 bg-transparent border-0 outline-none text-xs sm:text-sm font-sans text-foreground placeholder:text-muted-foreground px-2 py-1"
+              className="flex-1 border-0 bg-transparent px-2 py-1 font-sans text-xs text-[#090a0c] placeholder:text-[#686c72] outline-none dark:text-[#f0f2f5] dark:placeholder:text-[#9a9fa5] sm:text-sm"
               autoFocus
             />
             <button
               type="submit"
               disabled={!input.trim() || createConversation.isPending}
-              className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#0069D3] text-white hover:bg-[#0058b3] disabled:opacity-30 disabled:hover:bg-[#0069D3] transition-all cursor-pointer shadow-xs outline-none"
+              className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-none border border-[#090a0c] bg-[#090a0c] text-[#fafafa] transition-colors outline-none hover:border-[#0069d3] hover:bg-[#0069d3] disabled:opacity-30 dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
             >
               {createConversation.isPending ? (
                 <Loader2 className="size-3.5 animate-spin" />

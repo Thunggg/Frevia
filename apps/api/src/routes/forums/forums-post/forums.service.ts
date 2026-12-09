@@ -263,6 +263,18 @@ export class ForumService {
         });
       }
 
+      // Nếu bài sửa bị AI từ chối, không ghi đè bài viết hiện có trong DB
+      if (moderation?.status === 'REJECTED') {
+        return {
+          ...existingPost,
+          moderationStatus: 'REJECTED',
+          moderationScore: moderation.score ?? null,
+          moderationCategories: moderation.categories ?? [],
+          moderationMessage: moderation.message ?? null,
+          moderationLanguage: moderation.language ?? null,
+        };
+      }
+
       return this.forumRepository.updateForumPost(id, body, moderation);
     } catch (error) {
       if (

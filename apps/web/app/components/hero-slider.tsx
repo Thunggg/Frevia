@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { ArrowUpRight, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { http } from "@/lib/http";
 
 const FALLBACK_HERO_IMAGE =
@@ -134,14 +134,6 @@ export function HeroSlider() {
                 >
                   <span>{t("findWorkBtn")}</span>
                   <ArrowRight className="size-4" />
-                </Link>
-
-                <Link
-                  href="/profiles"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/50 bg-white/10 px-6 py-3.5 text-xs font-semibold text-white backdrop-blur-sm transition-all hover:bg-white/20 sm:text-sm"
-                >
-                  <span>{t("exploreExpertsBtn")}</span>
-                  <ArrowUpRight className="size-4" />
                 </Link>
               </div>
 

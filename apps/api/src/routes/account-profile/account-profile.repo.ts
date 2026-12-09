@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Optional } from '@nestjs/common';
 import {
   AddSocialLinkType,
   ClientDirectoryQueryType,
@@ -9,6 +9,7 @@ import {
 } from '@shared/types';
 import { NotificationType, Prisma, VerificationStatus } from '@prisma/client';
 import { PrismaService } from '../../shared/services/prisma.service';
+import { NotificationRealtimeService } from '../../shared/services/notification-realtime.service';
 import {
   calculateClientProfileStrength,
   calculateFreelancerProfileStrength,
@@ -16,7 +17,10 @@ import {
 
 @Injectable()
 export class AccountProfileRepository {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    @Optional() private readonly realtime?: NotificationRealtimeService,
+  ) {}
 
   findUserWithRoles(userId: number) {
     return this.prisma.user.findFirst({
@@ -261,7 +265,7 @@ export class AccountProfileRepository {
     });
   }
 
-  createIdentityAiDocument(data: {
+  async createIdentityAiDocument(data: {
     userId: number;
     documentType: DocumentTypeType;
     fileUrl: string;
@@ -276,8 +280,28 @@ export class AccountProfileRepository {
     aiSummary: Prisma.InputJsonValue;
     aiSelfieSummary: Prisma.InputJsonValue;
     aiScannedAt: Date;
+    reviewedAt?: Date | null;
   }) {
-    return this.prisma.idVerificationDocument.create({ data });
+    if (data.status !== VerificationStatus.APPROVED) {
+      return this.prisma.idVerificationDocument.create({ data });
+    }
+    return this.prisma.$transaction(
+      async (transaction) => {
+        const doc = await transaction.idVerificationDocument.create({ data });
+        const profile = await transaction.profile.findUnique({
+          where: { userId: data.userId },
+          select: { freelancerProfile: { select: { id: true } } },
+        });
+        if (profile?.freelancerProfile) {
+          await transaction.freelancerProfile.update({
+            where: { id: profile.freelancerProfile.id },
+            data: { idVerified: true },
+          });
+        }
+        return doc;
+      },
+      { maxWait: 10_000, timeout: 15_000 },
+    );
   }
 
   /**
@@ -431,7 +455,7 @@ export class AccountProfileRepository {
         data: { clientId, freelancerId },
       });
 
-      await transaction.notification.create({
+      const notification = await transaction.notification.create({
         data: {
           userId: freelancerId,
           type: NotificationType.NEW_FOLLOWER,
@@ -445,6 +469,20 @@ export class AccountProfileRepository {
         },
       });
 
+      return { follow, notification };
+    }).then(({ follow, notification }) => {
+      if (notification) {
+        this.realtime?.emit(notification.userId, {
+          id: notification.id,
+          userId: notification.userId,
+          type: notification.type,
+          title: notification.title,
+          message: notification.message,
+          data: notification.data,
+          isRead: notification.isRead,
+          createdAt: notification.createdAt,
+        });
+      }
       return follow;
     });
   }

@@ -6,7 +6,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowRight,
   FileText,
-  Loader2,
 } from "@/components/icons";
 import { useQuery } from "@tanstack/react-query";
 
@@ -14,6 +13,7 @@ import {
   extractProposalData,
   proposalApiRequest,
 } from "@/apiRequests/proposal";
+import { DashboardPageHeader } from "@/components/dashboard-page-header";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { Button } from "@repo/ui/components/shadcn/button";
@@ -23,7 +23,9 @@ import type {
   ProposalStatusType,
 } from "@shared/types";
 import { useActionPermission } from "@/hooks/use-action-permission";
+import { ProposalsListSkeleton } from "../../_components/freelancer-browse-skeletons";
 import { JobPagination } from "../../_components/job-pagination";
+import "@/app/components/home-landing.css";
 
 const PROPOSAL_STATUSES = [
   "DRAFT",
@@ -35,9 +37,9 @@ const PROPOSAL_STATUSES = [
 ] as const satisfies readonly ProposalStatusType[];
 
 const STATUS_TEXT_COLORS: Record<ProposalStatusType, string> = {
-  HIRED: "text-[#0069D3] dark:text-blue-400",
-  SUBMITTED: "text-amber-600 dark:text-amber-400",
-  REJECTED: "text-destructive",
+  HIRED: "text-[#059669] dark:text-[#34d399]",
+  SUBMITTED: "text-[#0069d3] dark:text-[#388efa]",
+  REJECTED: "text-[#e7000b] dark:text-[#f87171]",
   DRAFT: "text-muted-foreground",
   WITHDRAWN: "text-muted-foreground",
   EXPIRED: "text-muted-foreground",
@@ -135,45 +137,39 @@ export function MyProposalsContent({
   };
 
   return (
-      <div
-        className={`flex flex-col bg-background font-sans ${
-          embedded ? "min-h-0 flex-1" : "min-h-dvh"
-        }`}
-      >
-        {!embedded && <Header role="FREELANCER" />}
-        <main className="flex-1 pb-[calc(5rem+env(safe-area-inset-bottom))]">
-          <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
-          {/* Page Header */}
-          <div className="pb-5 border-b border-border">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <h1 className="text-2xl font-bold tracking-tight text-foreground font-sans sm:text-3xl">
-                  {t("title")}
-                </h1>
-                <p className="mt-1 text-xs sm:text-sm font-normal text-muted-foreground">
-                  {t("subtitle")}
-                </p>
-              </div>
-              {canViewMyProposals && (
-                <p className="text-xs font-medium text-muted-foreground">
-                  {t("count", { count: pagination.totalItems })}
-                </p>
-              )}
-            </div>
-          </div>
+    <div
+      className={`frevia-landing flex flex-col bg-[var(--lp-bg)] font-sans text-[var(--lp-fg)] ${
+        embedded ? "min-h-0 flex-1" : "min-h-dvh"
+      }`}
+    >
+      {!embedded && <Header role="FREELANCER" variant="landing" />}
+      <main className="flex-1 pb-[calc(5rem+env(safe-area-inset-bottom))]">
+        {/* Page Header */}
+        <DashboardPageHeader
+          title={t("title")}
+          description={t("subtitle")}
+          actions={
+            canViewMyProposals ? (
+              <span className="inline-flex h-8 items-center rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-3 font-mono text-[11px] font-medium uppercase tracking-[0.06em] tabular-nums text-[#686c72] dark:border-white/10 dark:bg-[#121416] dark:text-[#9a9fa5]">
+                {t("count", { count: pagination.totalItems })}
+              </span>
+            ) : null
+          }
+        />
 
+        <div className="mx-auto max-w-[1440px] px-4 pt-6 sm:px-8 lg:px-10">
           {/* Status Filter Tabs */}
-          <div className="mt-5 flex items-center justify-between gap-3 rounded-xl border border-border bg-card p-1.5 overflow-x-auto no-scrollbar">
+          <div className="flex items-center justify-between gap-3 overflow-x-auto border-b border-[var(--lp-ring)] pb-3 no-scrollbar">
             <Tabs
               value={currentStatus}
               onValueChange={(value) =>
                 navigateWithParams(1, value === "ALL" ? null : value)
               }
             >
-              <TabsList className="h-auto gap-1 bg-transparent p-0 font-sans">
+              <TabsList className="h-auto gap-1.5 rounded-none bg-transparent p-0 font-mono">
                 <TabsTrigger
                   value="ALL"
-                  className="rounded-lg px-3 py-1.5 text-xs font-medium text-muted-foreground data-[state=active]:bg-muted data-[state=active]:text-foreground data-[state=active]:font-semibold data-[state=active]:shadow-none cursor-pointer"
+                  className="cursor-pointer rounded-none border border-transparent px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg-muted)] transition-colors hover:text-[var(--lp-fg)] data-[state=active]:border-[var(--lp-ring)] data-[state=active]:bg-[var(--lp-surface)] data-[state=active]:font-semibold data-[state=active]:text-[var(--lp-fg)] data-[state=active]:shadow-none"
                 >
                   {t("allStatuses")}
                 </TabsTrigger>
@@ -181,7 +177,7 @@ export function MyProposalsContent({
                   <TabsTrigger
                     key={value}
                     value={value}
-                    className="rounded-lg px-3 py-1.5 text-xs font-medium text-muted-foreground data-[state=active]:bg-muted data-[state=active]:text-foreground data-[state=active]:font-semibold data-[state=active]:shadow-none cursor-pointer"
+                    className="cursor-pointer rounded-none border border-transparent px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg-muted)] transition-colors hover:text-[var(--lp-fg)] data-[state=active]:border-[var(--lp-ring)] data-[state=active]:bg-[var(--lp-surface)] data-[state=active]:font-semibold data-[state=active]:text-[var(--lp-fg)] data-[state=active]:shadow-none"
                   >
                     {tStatus(value)}
                   </TabsTrigger>
@@ -191,20 +187,18 @@ export function MyProposalsContent({
           </div>
 
           {/* Proposals List */}
-          <div className="mt-5">
+          <div className="mt-6">
             {!canViewMyProposals ? (
-              <div className="flex flex-col items-center justify-center rounded-xl border border-border bg-card px-6 py-14 text-center font-sans">
-                <FileText className="size-8 text-muted-foreground mb-3" />
-                <p className="text-sm font-semibold text-foreground">
+              <div className="flex flex-col items-center justify-center rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-6 py-14 text-center font-sans">
+                <FileText className="mb-3 size-8 text-[var(--lp-fg-muted)]" />
+                <p className="text-sm font-semibold text-[var(--lp-fg)]">
                   {t("accessDenied")}
                 </p>
               </div>
             ) : proposalsQuery.isLoading && !liveResult ? (
-              <div className="flex items-center justify-center rounded-xl border border-border bg-card py-16">
-                <Loader2 className="size-6 animate-spin text-muted-foreground" />
-              </div>
+              <ProposalsListSkeleton />
             ) : proposalsQuery.isError ? (
-              <div className="rounded-xl border border-destructive/30 bg-destructive/5 px-5 py-4 text-sm text-destructive">
+              <div className="rounded-none border border-destructive/40 bg-destructive/5 px-5 py-4 font-mono text-xs text-destructive">
                 {t("loadFailed")}
               </div>
             ) : data.length > 0 ? (
@@ -212,20 +206,20 @@ export function MyProposalsContent({
                 {data.map((proposal) => (
                   <article
                     key={proposal.id}
-                    className="rounded-xl border border-border bg-card p-5 font-sans"
+                    className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-5 font-sans transition-colors hover:border-[var(--lp-accent)]"
                   >
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                       <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                        <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-[var(--lp-fg-muted)]">
                           <span
-                            className={`inline-flex items-center gap-1.5 font-semibold ${STATUS_TEXT_COLORS[proposal.status]}`}
+                            className={`inline-flex items-center gap-1.5 font-semibold uppercase tracking-[0.06em] ${STATUS_TEXT_COLORS[proposal.status]}`}
                           >
-                            <span className="size-1.5 rounded-full bg-current" />
+                            <span className="size-1.5 rounded-none bg-current" />
                             <span>{tStatus(proposal.status)}</span>
                           </span>
-                          <span className="text-muted-foreground/40">•</span>
-                          <span>{date(proposal.submittedAt)}</span>
-                          <span className="text-muted-foreground/40">•</span>
+                          <span className="text-[var(--lp-ring)]">•</span>
+                          <span className="tabular-nums">{date(proposal.submittedAt)}</span>
+                          <span className="text-[var(--lp-ring)]">•</span>
                           <span>
                             {proposal.client.profile?.displayName ??
                               proposal.client.email}
@@ -235,26 +229,26 @@ export function MyProposalsContent({
                         {canViewDetail ? (
                           <Link
                             href={`${effectiveBasePath}/${proposal.id}`}
-                            className="mt-2 block text-base sm:text-lg font-semibold tracking-tight text-foreground hover:text-[#0069D3] line-clamp-2"
+                            className="mt-2 block line-clamp-2 text-base font-semibold tracking-tight text-[var(--lp-fg)] transition-colors hover:text-[var(--lp-accent)] sm:text-lg"
                           >
                             {proposal.job.title}
                           </Link>
                         ) : (
-                          <span className="mt-2 block text-base sm:text-lg font-semibold tracking-tight text-foreground line-clamp-2">
+                          <span className="mt-2 block line-clamp-2 text-base font-semibold tracking-tight text-[var(--lp-fg)] sm:text-lg">
                             {proposal.job.title}
                           </span>
                         )}
 
-                        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted-foreground">
+                        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs text-[var(--lp-fg-muted)]">
                           <span>
                             {t("bidLabel")}{" "}
-                            <strong className="font-semibold text-foreground">
+                            <strong className="font-semibold tabular-nums text-[var(--lp-fg)]">
                               {budget(proposal.bidAmount)}
                             </strong>
                           </span>
                           <span>
                             {t("deliveryLabel")}{" "}
-                            <strong className="font-semibold text-foreground">
+                            <strong className="font-semibold tabular-nums text-[var(--lp-fg)]">
                               {proposal.deliveryDays
                                 ? t("deliveryDays", {
                                     count: proposal.deliveryDays,
@@ -270,7 +264,7 @@ export function MyProposalsContent({
                           asChild
                           variant="outline"
                           size="sm"
-                          className="h-8 rounded-lg px-3.5 text-xs font-medium shrink-0 self-start cursor-pointer"
+                          className="h-9 shrink-0 cursor-pointer self-start rounded-none border-[var(--lp-ring)] bg-transparent px-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg)] hover:border-[var(--lp-accent)] hover:bg-[var(--lp-surface)] hover:text-[var(--lp-accent)]"
                         >
                           <Link href={`${effectiveBasePath}/${proposal.id}`}>
                             <span>{tCommon("view")}</span>
@@ -283,20 +277,20 @@ export function MyProposalsContent({
                 ))}
               </div>
             ) : (
-              <div className="rounded-xl border border-border bg-card px-6 py-16 text-center">
-                <FileText className="mx-auto size-8 text-muted-foreground" />
-                <h2 className="mt-4 text-base font-semibold text-foreground">
+              <div className="rounded-none border border-dashed border-[var(--lp-ring)] bg-[var(--lp-surface)] px-6 py-16 text-center">
+                <FileText className="mx-auto size-8 text-[var(--lp-fg-muted)]" />
+                <h2 className="mt-4 text-base font-semibold tracking-tight text-[var(--lp-fg)]">
                   {t("empty")}
                 </h2>
-                <p className="mt-1.5 text-xs sm:text-sm text-muted-foreground">
+                <p className="mt-1.5 text-xs text-[var(--lp-fg-sub)] sm:text-sm">
                   {t("emptyHint")}
                 </p>
                 <Button
                   asChild
                   size="sm"
-                  className="mt-5 rounded-lg bg-[#0069D3] text-white hover:bg-[#005bb8] text-xs font-medium h-9 px-4"
+                  className="btn-primary-themed mt-5 h-9 rounded-none px-4 font-mono text-[11px] font-medium uppercase tracking-[0.06em]"
                 >
-                  <Link href="/freelancer">{t("findWork")}</Link>
+                  <Link href="/freelancer/find-work/best-matches">{t("findWork")}</Link>
                 </Button>
               </div>
             )}
@@ -318,7 +312,7 @@ export function MyProposalsContent({
           </div>
         </div>
       </main>
-      {!embedded && <Footer />}
+      {!embedded && <Footer variant="landing" />}
     </div>
   );
 }

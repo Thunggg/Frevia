@@ -98,14 +98,14 @@ A method to restore a post from the trash.
 \newline -- \code{roleName}: \code{string} -- current role name.
 \newline -- \code{id}: \code{number} -- post identifier.
 \newline -- \textit{Returns:} \code{Promise<ForumPostType>} -- the restored post.
-\newline -- Route: \code{PATCH /forums/admin/trash/posts/:id/restore}; administrator endpoint. \\ \hline
+\newline -- Route: \code{PATCH /forums/\allowbreak{}admin/\allowbreak{}trash/\allowbreak{}posts/\allowbreak{}:id/\allowbreak{}restore}; administrator endpoint. \\ \hline
 
 14 & \code{restoreTrashComment(}\newline\code{roleName: string, id: number)} &
 A method to restore a comment from the trash.
 \newline -- \code{roleName}: \code{string} -- current role name.
 \newline -- \code{id}: \code{number} -- comment identifier.
 \newline -- \textit{Returns:} \code{Promise<ForumAdminCommentType>} -- the restored comment.
-\newline -- Route: \code{PATCH /forums/admin/trash/comments/:id/restore}; administrator endpoint. \\ \hline
+\newline -- Route: \code{PATCH /forums/\allowbreak{}admin/\allowbreak{}trash/\allowbreak{}comments/\allowbreak{}:id/\allowbreak{}restore}; administrator endpoint. \\ \hline
 
 15 & \code{approvePendingPost(}\newline\code{roleName: string, userId: number,}\newline\code{id: number)} &
 A method to approve a pending post.

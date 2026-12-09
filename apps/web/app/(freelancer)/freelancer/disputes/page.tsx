@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { ResolutionCenterView } from "@/app/(client)/_components/disputes/resolution-center-view";
+import "@/app/components/home-landing.css";
 
 export async function generateMetadata() {
   const t = await getTranslations("resolutionCenter.meta");
@@ -11,10 +12,8 @@ export async function generateMetadata() {
 
 export default async function FreelancerDisputesPage() {
   return (
-    <div className="min-h-full bg-background font-sans">
-      <div className="px-6 py-8 lg:px-8 max-w-7xl mx-auto">
-        <ResolutionCenterView basePath="/freelancer" />
-      </div>
+    <div className="frevia-landing min-h-full bg-[var(--lp-bg)] font-sans text-[var(--lp-fg)]">
+      <ResolutionCenterView basePath="/freelancer" />
     </div>
   );
 }

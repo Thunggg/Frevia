@@ -24,10 +24,10 @@ export default async function ClientDashboardLayout({
   return (
     <>
       <style>{`html, body { overflow: hidden; }`}</style>
-      <div className="flex h-dvh bg-background font-sans overflow-hidden">
+      <div className="flex h-dvh flex-col overflow-hidden bg-[#ffffff] font-sans text-[#090a0c] md:flex-row dark:bg-[#090a0c] dark:text-[#f0f2f5]">
         <ClientSidebar />
-        <div className="flex flex-1 flex-col overflow-hidden min-w-0">
-          <main className="flex-1 overflow-y-auto min-h-0 flex flex-col">{children}</main>
+        <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+          <main className="flex min-h-0 flex-1 flex-col overflow-y-auto">{children}</main>
         </div>
       </div>
     </>

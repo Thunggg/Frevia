@@ -298,24 +298,24 @@ export function ResolutionDetailSheet({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side="right"
-        className="w-full sm:max-w-lg overflow-y-auto p-6 flex flex-col justify-between font-sans border-l border-border bg-white dark:bg-zinc-950 z-50"
+        className="z-50 flex w-full flex-col justify-between overflow-y-auto border-l border-[#090a0c]/15 bg-[#ffffff] p-6 font-sans text-[#090a0c] dark:border-white/12 dark:bg-[#121416] dark:text-[#f0f2f5] sm:max-w-lg"
       >
         {isLoading || !dispute ? (
-          <div className="py-20 flex flex-col items-center justify-center gap-2 text-xs text-muted-foreground">
-            <Loader2 className="size-5 animate-spin" />
-            <span>{t("loading")}</span>
+          <div className="flex flex-col items-center justify-center gap-2 py-20 text-xs text-[#686c72] dark:text-[#9a9fa5]">
+            <Loader2 className="size-5 animate-spin text-[#0069d3] dark:text-[#388efa]" />
+            <span className="font-mono uppercase tracking-[0.06em]">{t("loading")}</span>
           </div>
         ) : (
           <div className="space-y-5">
             {/* Header */}
-            <SheetHeader className="p-0 pb-4 border-b border-zinc-200/80 dark:border-zinc-800 space-y-2">
+            <SheetHeader className="space-y-2 border-b border-[#090a0c]/12 p-0 pb-4 dark:border-white/10">
               <div className="flex items-start justify-between gap-2 pr-6">
                 <div>
-                  <SheetTitle className="text-base font-medium text-foreground flex items-center gap-2">
-                    <Scale className="size-4 text-muted-foreground" />
+                  <SheetTitle className="flex items-center gap-2 text-base font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
+                    <Scale className="size-4 text-[#0069d3] dark:text-[#388efa]" />
                     {t("title", { id: String(dispute.id).padStart(4, "0") })}
                   </SheetTitle>
-                  <SheetDescription className="text-xs text-muted-foreground mt-0.5">
+                  <SheetDescription className="mt-0.5 text-xs text-[#686c72] dark:text-[#9a9fa5]">
                     {dispute.milestone?.title ||
                       t("milestoneFallback", { id: dispute.milestoneId })}
                   </SheetDescription>
@@ -327,7 +327,7 @@ export function ResolutionDetailSheet({
               </div>
 
               {isWaitingResponse && !dispute.declinedAt && (
-                <div className="inline-flex items-center gap-1.5 text-[11px] text-amber-700 dark:text-amber-300">
+                <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-amber-700 dark:text-amber-300">
                   <Clock className="size-3.5" />
                   <span>{countdown.label}</span>
                 </div>
@@ -335,7 +335,7 @@ export function ResolutionDetailSheet({
             </SheetHeader>
 
             {/* 4-Step Progress Bar */}
-            <div className="grid grid-cols-4 gap-1.5 text-[10px]">
+            <div className="grid grid-cols-4 gap-1.5 font-mono text-[10px] uppercase tracking-[0.06em]">
               {[
                 { idx: 1, label: t("stepRequest") },
                 { idx: 2, label: t("stepResponse") },
@@ -344,17 +344,17 @@ export function ResolutionDetailSheet({
               ].map((s) => (
                 <div key={s.idx} className="space-y-1">
                   <div
-                    className={`h-1 rounded-full ${
+                    className={`h-1 rounded-none ${
                       activeStepIndex >= s.idx
-                        ? "bg-zinc-900 dark:bg-zinc-100"
-                        : "bg-zinc-200 dark:bg-zinc-800"
+                        ? "bg-[#090a0c] dark:bg-[#fafafa]"
+                        : "bg-[#090a0c]/12 dark:bg-white/12"
                     }`}
                   />
                   <span
                     className={`block truncate ${
                       activeStepIndex >= s.idx
-                        ? "text-foreground font-medium"
-                        : "text-muted-foreground"
+                        ? "font-medium text-[#090a0c] dark:text-[#f0f2f5]"
+                        : "text-[#686c72] dark:text-[#9a9fa5]"
                     }`}
                   >
                     {s.label}
@@ -364,7 +364,7 @@ export function ResolutionDetailSheet({
             </div>
 
             {/* Proposed Resolution Summary (Clean, minimal, no heavy card border/bg) */}
-            <div className="py-2.5 space-y-2 text-xs border-y border-border/40">
+            <div className="space-y-2 border-y border-[#090a0c]/12 py-2.5 text-xs dark:border-white/10">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-muted-foreground">
                   {t("proposedResolution")}
@@ -410,11 +410,11 @@ export function ResolutionDetailSheet({
                 </div>
               )}
 
-              <div className="flex items-center justify-between gap-2 pt-1 border-t border-border/20">
-                <span className="text-muted-foreground">
+              <div className="flex items-center justify-between gap-2 border-t border-[#090a0c]/10 pt-1.5 dark:border-white/10">
+                <span className="text-[#686c72] dark:text-[#9a9fa5]">
                   {t("milestoneEscrow")}
                 </span>
-                <span className="tabular-nums font-medium text-foreground">
+                <span className="font-mono font-medium tabular-nums text-[#090a0c] dark:text-[#f0f2f5]">
                   {formatResolutionCurrency(dispute.milestone?.amount ?? 0)}
                 </span>
               </div>
@@ -465,21 +465,21 @@ export function ResolutionDetailSheet({
                           return (
                             <div
                               key={ev.id}
-                              className="flex items-center justify-between gap-2 rounded-lg py-1.5 px-2 text-xs hover:bg-muted/30 transition-colors"
+                              className="flex items-center justify-between gap-2 rounded-none border border-[#090a0c]/10 bg-[#f4f5f7]/60 px-2.5 py-1.5 text-xs transition-colors hover:bg-[#f4f5f7] dark:border-white/10 dark:bg-[#1a1d21]/60 dark:hover:bg-[#1a1d21]"
                             >
                               <a
                                 href={ev.file!.fileUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-2 text-foreground hover:underline truncate min-w-0 flex-1"
+                                className="flex items-center gap-2 text-[#090a0c] hover:text-[#0069d3] hover:underline dark:text-[#f0f2f5] dark:hover:text-[#388efa] truncate min-w-0 flex-1"
                               >
-                                <FileText className="size-3.5 text-muted-foreground shrink-0" />
+                                <FileText className="size-3.5 text-[#686c72] dark:text-[#9a9fa5] shrink-0" />
                                 <span className="truncate">
                                   {ev.file?.fileName ||
                                     t("evidenceFallback", { id: ev.id })}
                                 </span>
                               </a>
-                              <span className="text-[10px] text-muted-foreground shrink-0 px-1.5 py-0.5 rounded bg-muted/60">
+                              <span className="shrink-0 rounded-none border border-[#090a0c]/12 bg-[#ffffff] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:border-white/10 dark:bg-[#121416] dark:text-[#9a9fa5]">
                                 {submitterLabel}
                               </span>
                             </div>
@@ -493,15 +493,15 @@ export function ResolutionDetailSheet({
               {dispute.declineReason && (
                 <div className="border-l-2 border-rose-500/80 pl-3 py-1 space-y-1 text-xs">
                   <div className="flex items-center justify-between text-[11px] text-rose-600 dark:text-rose-400">
-                    <span className="font-medium flex items-center gap-1.5">
-                      <span className="size-1.5 rounded-full bg-rose-500" />
+                    <span className="font-mono uppercase tracking-[0.06em] font-medium flex items-center gap-1.5">
+                      <span className="size-1.5 rounded-none bg-rose-500" />
                       {t("proposalDeclined")}
                     </span>
                     {dispute.declinedAt && (
-                      <span className="text-muted-foreground">{formatDateTime(dispute.declinedAt)}</span>
+                      <span className="text-[#686c72] dark:text-[#9a9fa5]">{formatDateTime(dispute.declinedAt)}</span>
                     )}
                   </div>
-                  <p className="text-muted-foreground leading-relaxed whitespace-pre-wrap">
+                  <p className="text-[#4b5563] dark:text-[#c7ccd2] leading-relaxed whitespace-pre-wrap">
                     {dispute.declineReason}
                   </p>
                 </div>
@@ -513,15 +513,15 @@ export function ResolutionDetailSheet({
                 dispute.status === "FINALIZED") &&
                 dispute.decisionReason && (
                   <div className="border-l-2 border-emerald-500/80 pl-3 py-1 space-y-1.5 text-xs">
-                    <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
-                      <span className="size-1.5 rounded-full bg-emerald-500" />
+                    <span className="font-mono text-[11px] uppercase tracking-[0.06em] font-medium text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+                      <span className="size-1.5 rounded-none bg-emerald-500" />
                       {dispute.status === "FINALIZED"
                         ? t("finalOutcome")
                         : t("expertDecision")}
                     </span>
                     {dispute.freelancerAmount !== null &&
                       dispute.freelancerAmount !== undefined && (
-                        <p className="text-xs font-medium text-foreground tabular-nums">
+                        <p className="text-xs font-medium text-[#090a0c] dark:text-[#f0f2f5] tabular-nums">
                           {t("decisionAmounts", {
                             clientAmount: formatResolutionCurrency(
                               dispute.clientAmount ?? 0,
@@ -532,7 +532,7 @@ export function ResolutionDetailSheet({
                           })}
                         </p>
                       )}
-                    <p className="text-xs text-muted-foreground leading-relaxed">
+                    <p className="text-xs text-[#4b5563] dark:text-[#c7ccd2] leading-relaxed">
                       {dispute.decisionReason}
                     </p>
                   </div>
@@ -541,8 +541,8 @@ export function ResolutionDetailSheet({
 
             {/* Action Panels */}
             {canRespond && (
-              <div className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 p-4 space-y-3">
-                <p className="text-xs font-medium text-foreground">
+              <div className="space-y-3 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7]/40 p-4 dark:border-white/10 dark:bg-[#1a1d21]/40">
+                <p className="text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                   {t("respondTitle")}
                 </p>
                 {!showDeclineForm ? (
@@ -552,7 +552,7 @@ export function ResolutionDetailSheet({
                       size="sm"
                       disabled={isBusy}
                       onClick={() => void handleAccept()}
-                      className="flex-1 h-9 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 text-white text-xs cursor-pointer"
+                      className="h-9 flex-1 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                     >
                       {isBusy ? (
                         <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -567,7 +567,7 @@ export function ResolutionDetailSheet({
                       size="sm"
                       disabled={isBusy}
                       onClick={() => setShowDeclineForm(true)}
-                      className="flex-1 h-9 rounded-lg text-xs cursor-pointer"
+                      className="h-9 flex-1 cursor-pointer rounded-none border-[#090a0c]/15 bg-transparent font-mono text-[11px] uppercase tracking-[0.06em] hover:bg-[#f4f5f7] dark:border-white/15 dark:hover:bg-[#1a1d21]"
                     >
                       <X className="mr-1.5 size-3.5" />
                       {t("decline")}
@@ -580,14 +580,14 @@ export function ResolutionDetailSheet({
                       placeholder={t("declinePlaceholder")}
                       value={declineReason}
                       onChange={(e) => setDeclineReason(e.target.value)}
-                      className="text-xs resize-none"
+                      className="resize-none rounded-none border-[#090a0c]/15 bg-[#ffffff] text-xs dark:border-white/12 dark:bg-[#121416]"
                     />
 
                     {/* Decline Evidence Upload */}
                     <div className="space-y-2 pt-1">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-medium text-foreground flex items-center gap-1.5">
-                          <Paperclip className="size-3.5 text-muted-foreground" />
+                        <span className="flex items-center gap-1.5 text-xs font-medium text-[#090a0c] dark:text-[#f0f2f5]">
+                          <Paperclip className="size-3.5 text-[#686c72] dark:text-[#9a9fa5]" />
                           {t("attachDeclineEvidence")}
                         </span>
                         <div>
@@ -610,7 +610,7 @@ export function ResolutionDetailSheet({
                             onClick={() =>
                               declineFileInputRef.current?.click()
                             }
-                            className="h-7 px-2.5 text-xs gap-1.5 cursor-pointer"
+                            className="h-7 cursor-pointer gap-1.5 rounded-none border-[#090a0c]/15 px-2.5 text-xs dark:border-white/15"
                           >
                             {isUploadingDeclineFile ? (
                               <Loader2 className="size-3 animate-spin" />
@@ -631,16 +631,16 @@ export function ResolutionDetailSheet({
                           {declineUploadedFiles.map((f) => (
                             <div
                               key={f.id}
-                              className="flex items-center justify-between gap-2 rounded-lg border border-border bg-muted/40 px-2.5 py-1.5 text-xs"
+                              className="flex items-center justify-between gap-2 rounded-none border border-[#090a0c]/12 bg-[#ffffff] px-2.5 py-1.5 text-xs dark:border-white/10 dark:bg-[#121416]"
                             >
                               <div className="flex items-center gap-2 truncate">
-                                <FileText className="size-3.5 text-muted-foreground shrink-0" />
+                                <FileText className="size-3.5 shrink-0 text-[#686c72] dark:text-[#9a9fa5]" />
                                 <span className="truncate">{f.fileName}</span>
                               </div>
                               <button
                                 type="button"
                                 onClick={() => handleRemoveDeclineFile(f.id)}
-                                className="text-muted-foreground hover:text-rose-500 cursor-pointer"
+                                className="cursor-pointer text-[#686c72] hover:text-rose-500 dark:text-[#9a9fa5]"
                               >
                                 <X className="size-3.5" />
                               </button>
@@ -657,7 +657,7 @@ export function ResolutionDetailSheet({
                         size="sm"
                         disabled={isBusy}
                         onClick={() => setShowDeclineForm(false)}
-                        className="h-8 rounded-lg text-xs cursor-pointer"
+                        className="h-8 cursor-pointer rounded-none font-mono text-[11px] uppercase tracking-[0.06em]"
                       >
                         {t("cancel")}
                       </Button>
@@ -666,7 +666,7 @@ export function ResolutionDetailSheet({
                         size="sm"
                         disabled={isBusy}
                         onClick={() => void handleDecline()}
-                        className="h-8 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs cursor-pointer"
+                        className="h-8 cursor-pointer rounded-none bg-rose-600 font-mono text-[11px] uppercase tracking-[0.06em] text-white hover:bg-rose-700"
                       >
                         {isBusy && (
                           <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -688,7 +688,7 @@ export function ResolutionDetailSheet({
                     size="sm"
                     disabled={isBusy}
                     onClick={() => void handleEscalate()}
-                    className="flex-1 h-9 rounded-lg bg-[#0069D3] hover:bg-[#0055b3] text-white text-xs cursor-pointer"
+                    className="h-9 flex-1 cursor-pointer rounded-none border border-[#0069d3] bg-[#0069d3] font-mono text-[11px] uppercase tracking-[0.06em] text-white hover:bg-[#0055b3] dark:border-[#388efa] dark:bg-[#388efa] dark:text-[#090a0c]"
                   >
                     {isBusy ? (
                       <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -706,7 +706,7 @@ export function ResolutionDetailSheet({
                     size="sm"
                     disabled={isBusy}
                     onClick={() => void handleWithdraw()}
-                    className="h-9 rounded-lg text-xs cursor-pointer"
+                    className="h-9 cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
                   >
                     <Undo2 className="mr-1.5 size-3.5" />
                     {t("withdrawRequest")}
@@ -717,13 +717,13 @@ export function ResolutionDetailSheet({
           </div>
         )}
 
-        <SheetFooter className="p-0 pt-4 mt-6 border-t border-zinc-200/80 dark:border-zinc-800 flex-row justify-end">
+        <SheetFooter className="mt-6 flex-row justify-end border-t border-[#090a0c]/12 p-0 pt-4 dark:border-white/10">
           <Button
             type="button"
             variant="outline"
             size="sm"
             onClick={() => onOpenChange(false)}
-            className="rounded-lg text-xs h-8 px-4 cursor-pointer"
+            className="h-8 cursor-pointer rounded-none border-[#090a0c]/15 px-4 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
           >
             {t("close")}
           </Button>
