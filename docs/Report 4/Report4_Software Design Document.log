@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  9 DEC 2026 10:26
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  9 DEC 2026 10:35
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -816,6 +816,13 @@ Package tocloft Info: The document has section divisions on input line 64.
 \cfttabindent=\skip177
 \cfttabnumwidth=\skip178
 )
+(C:\Program Files\MiKTeX\tex/latex/xurl\xurl.sty
+Package: xurl 2022/01/09 v 0.10 modify URL breaks
+
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
+\Urlmuskip=\muskip18
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+))
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
 Package: hyperref 2025-07-12 v7.01o Hypertext links for LaTeX
 
@@ -868,11 +875,6 @@ Package hyperref Info: Backreferencing OFF on input line 4215.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4462.
 \c@Hy@tempcnt=\count337
-
-(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
-\Urlmuskip=\muskip18
-Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
-)
 LaTeX Info: Redefining \url on input line 4801.
 \XeTeXLinkMargin=\dimen272
 
@@ -919,10 +921,10 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 )
 \Hy@SectionHShift=\skip179
 )
-Package hyperref Info: Option `colorlinks' set `true' on input line 285.
-Package hyperref Info: Option `hypertexnames' set `false' on input line 285.
+Package hyperref Info: Option `colorlinks' set `true' on input line 287.
+Package hyperref Info: Option `hypertexnames' set `false' on input line 287.
 LaTeX Font Info:    Trying to load font information for T1+ptm on input line 39
-6.
+8.
 
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1ptm.fd
 File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
@@ -930,32 +932,32 @@ File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
 (Report4_Software Design Document.aux)
 \openout1 = `"Report4_Software Design Document.aux"'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 396.
-LaTeX Font Info:    ... okay on input line 396.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 396.
-LaTeX Font Info:    ... okay on input line 396.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 396.
-LaTeX Font Info:    ... okay on input line 396.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 396.
-LaTeX Font Info:    ... okay on input line 396.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 396.
-LaTeX Font Info:    ... okay on input line 396.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 396.
-LaTeX Font Info:    ... okay on input line 396.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 396.
-LaTeX Font Info:    ... okay on input line 396.
-LaTeX Font Info:    Checking defaults for T5/cmr/m/n on input line 396.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 398.
+LaTeX Font Info:    ... okay on input line 398.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 398.
+LaTeX Font Info:    ... okay on input line 398.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 398.
+LaTeX Font Info:    ... okay on input line 398.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 398.
+LaTeX Font Info:    ... okay on input line 398.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 398.
+LaTeX Font Info:    ... okay on input line 398.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 398.
+LaTeX Font Info:    ... okay on input line 398.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 398.
+LaTeX Font Info:    ... okay on input line 398.
+LaTeX Font Info:    Checking defaults for T5/cmr/m/n on input line 398.
 LaTeX Font Info:    Trying to load font information for T5+cmr on input line 39
-6.
+8.
 
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/vntex\t5cmr.fd
 File: t5cmr.fd 1999/05/25 v2.5h Standard LaTeX font definitions
 )
-LaTeX Font Info:    ... okay on input line 396.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 396.
-LaTeX Font Info:    ... okay on input line 396.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 396.
-LaTeX Font Info:    ... okay on input line 396.
+LaTeX Font Info:    ... okay on input line 398.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 398.
+LaTeX Font Info:    ... okay on input line 398.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 398.
+LaTeX Font Info:    ... okay on input line 398.
 
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mki
 i
@@ -1020,7 +1022,7 @@ Package caption Info: End \AtBeginDocument code.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-Package hyperref Info: Link coloring ON on input line 396.
+Package hyperref Info: Link coloring ON on input line 398.
 (Report4_Software Design Document.out) (Report4_Software Design Document.out)
 \@outlinefile=\write3
 \openout3 = `"Report4_Software Design Document.out"'.
@@ -1120,23 +1122,9 @@ File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 [25 <./images/architecture/frevia-overall-architecture.pdf>] [26]
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <12> not available
 (Font)              Font shape `T1/cmtt/m/n' tried instead on input line 58.
-
-Overfull \hbox (7.16649pt too wide) in paragraph at lines 59--60
-\T1/ptm/m/n/12 au-then-ti-ca-tion dec-o-ra-tors, Cloud-i-nary stor-age wrap-per
-s, Node-mailer in-te-gra-tion, and the shared
- []
-
-[27]
-Overfull \hbox (1.55983pt too wide) in paragraph at lines 73--74
-[][][][][][][] [][]\T1/ptm/m/n/12 Com[]-[]putes[] [][][]1024[]-[]di[]-[]men[]-
- []
-
-
-Overfull \hbox (9.99875pt too wide) in paragraph at lines 82--83
-[][][]\T1/ptm/b/n/12 Cloud[]-[]i[]-[]nary:[] [][]\T1/ptm/m/n/12 Pro[]-[]vides[]
- [][][]cloud[] [][][]ob[]-[]ject[] [][][]stor[]-[]age[] [][][]and[] [][][]CDN[]
- [][][]de[]-[]liv[]-[]ery[] [][][]for[] [][][]avatars,[] [][][]port[]-[]fo[]-[]
-lios,[] [][][]job/dispute[]
+ [27]
+Underfull \hbox (badness 10000) in paragraph at lines 73--74
+[][][][][][][] [][]\T1/ptm/m/n/12 Com[]-[]putes[] [][][]1024[]-[]di[]-
  []
 
 [28]
@@ -1147,14 +1135,7 @@ File: images/architecture/frevia-package-diagram.pdf Graphic file (type pdf)
 Package pdftex.def Info: images/architecture/frevia-package-diagram.pdf  used o
 n input line 95.
 (pdftex.def)             Requested size: 432.48035pt x 293.18134pt.
-
-Overfull \hbox (3.8237pt too wide) in paragraph at lines 100--101
-[]\T1/ptm/b/n/12 Strict Down-ward De-pen-den-cies: \T1/ptm/m/n/12 Ap-pli-ca-tio
-ns (\T1/cmtt/m/n/12 apps/web \T1/ptm/m/n/12 and \T1/cmtt/m/n/12 apps/api\T1/ptm
-/m/n/12 ) de-pend on shared
- []
-
-[29 <./images/architecture/frevia-package-diagram.pdf>]
+ [29 <./images/architecture/frevia-package-diagram.pdf>]
 pdfTeX warning (ext4): destination with the same identifier (name{table.1}) has
  been already used, duplicate ignored
 <to be read again> 
@@ -1236,9 +1217,9 @@ ignored error: Infinite glue shrinkage found in box being split [40]
 ignored error: Infinite glue shrinkage found in box being split [41]
 ignored error: Infinite glue shrinkage found in box being split [42]
 ignored error: Infinite glue shrinkage found in box being split [43]
-Overfull \hbox (6.39323pt too wide) in paragraph at lines 305--306
+Underfull \hbox (badness 1194) in paragraph at lines 305--306
 []\T1/ptm/m/n/12 In ad-di-tion to the 55 ac-tive Prisma do-main ta-bles in the 
-\T1/cmtt/m/n/12 public \T1/ptm/m/n/12 schema, the \T1/cmtt/m/n/12 cv-matching
+\T1/cmtt/m/n/12 public \T1/ptm/m/n/12 schema, the
  []
 
 
@@ -3730,11 +3711,6 @@ Package pdftex.def Info: images/sprint3/ntin/sequences/UC-35.11-upload-dispute-
 evidence-file.pdf  used on input line 96.
 (pdftex.def)             Requested size: 355.08487pt x 417.33023pt.
 ) (sections/ptai/2/sprint3.tex [313]
-Overfull \hbox (1.81122pt too wide) in paragraph at lines 10--11
-[]\T1/ptm/m/n/12 Proposal Man-age-ment cov-ers the full pro-posal work-flow be-
-tween free-lancers and clients.
- []
-
 <images/sprint3/ptai/class-diagrams/UC-34_Freelancer_Proposal_Management_Class_
 Diagram.pdf, id=5244, 1544.6508pt x 1223.53107pt>
 File: images/sprint3/ptai/class-diagrams/UC-34_Freelancer_Proposal_Management_C
@@ -3744,8 +3720,8 @@ ass_Diagram.pdf>
 Package pdftex.def Info: images/sprint3/ptai/class-diagrams/UC-34_Freelancer_Pr
 oposal_Management_Class_Diagram.pdf  used on input line 15.
 (pdftex.def)             Requested size: 418.82901pt x 331.75801pt.
-[314 <./images/sprint3/ntin/sequences/UC-35.11-upload-dispute-evidence-file.pdf
->]
+ [314 <./images/sprint3/ntin/sequences/UC-35.11-upload-dispute-evidence-file.pd
+f>]
 <images/sprint3/ptai/UC-34.01_-_View_My_Proposal_List.pdf, id=5258, 956.61388pt
  x 1621.97961pt>
 File: images/sprint3/ptai/UC-34.01_-_View_My_Proposal_List.pdf Graphic file (ty
@@ -3806,8 +3782,7 @@ File: images/sprint3/ptai/UC-34.04_-_Update_Proposal.pdf Graphic file (type pdf
 Package pdftex.def Info: images/sprint3/ptai/UC-34.04_-_Update_Proposal.pdf  us
 ed on input line 42.
 (pdftex.def)             Requested size: 243.85303pt x 658.11455pt.
-
-[321]
+ [321]
 File: images/sprint3/ptai/class-diagrams/UC-34_Freelancer_Proposal_Management_C
 lass_Diagram.pdf Graphic file (type pdf)
 <use images/sprint3/ptai/class-diagrams/UC-34_Freelancer_Proposal_Management_Cl
@@ -3834,8 +3809,7 @@ Diagram.pdf>
 Package pdftex.def Info: images/sprint3/ptai/class-diagrams/UC-34_Client_Propos
 al_Management_Class_Diagram.pdf  used on input line 55.
 (pdftex.def)             Requested size: 418.8062pt x 313.61531pt.
-
-[324 <./images/sprint3/ptai/UC-34.05_-_Withdraw_Proposal.pdf>]
+ [324 <./images/sprint3/ptai/UC-34.05_-_Withdraw_Proposal.pdf>]
 <images/sprint3/ptai/UC-34.06_-_Accept_Proposal.pdf, id=5373, 956.61388pt x 286
 0.6875pt>
 File: images/sprint3/ptai/UC-34.06_-_Accept_Proposal.pdf Graphic file (type pdf
@@ -3853,7 +3827,7 @@ Diagram.pdf>
 Package pdftex.def Info: images/sprint3/ptai/class-diagrams/UC-34_Client_Propos
 al_Management_Class_Diagram.pdf  used on input line 63.
 (pdftex.def)             Requested size: 418.8062pt x 313.61531pt.
-[326 <./images/sprint3/ptai/UC-34.06_-_Accept_Proposal.pdf>]
+ [326 <./images/sprint3/ptai/UC-34.06_-_Accept_Proposal.pdf>]
 <images/sprint3/ptai/UC-34.07_-_Reject_Proposal.pdf, id=5407, 956.61388pt x 258
 7.74763pt>
 File: images/sprint3/ptai/UC-34.07_-_Reject_Proposal.pdf Graphic file (type pdf
@@ -3879,7 +3853,8 @@ ype pdf)
 Package pdftex.def Info: images/sprint3/ptai/UC-34.08_-_View_Job_Proposal_List.
 pdf  used on input line 74.
 (pdftex.def)             Requested size: 270.81319pt x 658.10815pt.
- [329]
+
+[329]
 File: images/sprint3/ptai/class-diagrams/UC-34_Client_Proposal_Management_Class
 _Diagram.pdf Graphic file (type pdf)
 <use images/sprint3/ptai/class-diagrams/UC-34_Client_Proposal_Management_Class_
@@ -3896,8 +3871,9 @@ e pdf)
 Package pdftex.def Info: images/sprint3/ptai/UC-34.09_-_View_Proposal_Detail.pd
 f  used on input line 82.
 (pdftex.def)             Requested size: 299.8023pt x 658.1155pt.
-) (sections/tthuan/2/sprint3.tex
-[331] [332 <./images/sprint3/ptai/UC-34.09_-_View_Proposal_Detail.pdf>]
+)
+(sections/tthuan/2/sprint3.tex [331] [332 <./images/sprint3/ptai/UC-34.09_-_Vie
+w_Proposal_Detail.pdf>]
 <images/sprint3/tthuan/classDiagram/UserManagement.pdf, id=5468, 2427.0675pt x 
 2308.54462pt>
 File: images/sprint3/tthuan/classDiagram/UserManagement.pdf Graphic file (type 
@@ -3913,8 +3889,7 @@ File: images/sprint3/tthuan/sequences/ViewUserList.pdf Graphic file (type pdf)
 Package pdftex.def Info: images/sprint3/tthuan/sequences/ViewUserList.pdf  used
  on input line 20.
 (pdftex.def)             Requested size: 355.0921pt x 308.48306pt.
-
-[333 <./images/sprint3/tthuan/classDiagram/UserManagement.pdf>]
+ [333 <./images/sprint3/tthuan/classDiagram/UserManagement.pdf>]
 File: images/sprint3/tthuan/classDiagram/UserManagement.pdf Graphic file (type 
 pdf)
 <use images/sprint3/tthuan/classDiagram/UserManagement.pdf>
@@ -3937,7 +3912,8 @@ pdf)
 Package pdftex.def Info: images/sprint3/tthuan/classDiagram/UserManagement.pdf 
  used on input line 33.
 (pdftex.def)             Requested size: 418.81773pt x 398.36528pt.
- [336 <./images/sprint3/tthuan/sequences/ViewUserDetail.pdf>]
+
+[336 <./images/sprint3/tthuan/sequences/ViewUserDetail.pdf>]
 <images/sprint3/tthuan/sequences/CreateUser.pdf, id=5532, 1390.23381pt x 1847.9
 4382pt>
 File: images/sprint3/tthuan/sequences/CreateUser.pdf Graphic file (type pdf)
@@ -3976,8 +3952,7 @@ e pdf)
 Package pdftex.def Info: images/sprint3/tthuan/sequences/UpdateClientProfile.pd
 f  used on input line 52.
 (pdftex.def)             Requested size: 355.0769pt x 479.7434pt.
-
-[341]
+ [341]
 File: images/sprint3/tthuan/classDiagram/UserManagement.pdf Graphic file (type 
 pdf)
 <use images/sprint3/tthuan/classDiagram/UserManagement.pdf>
@@ -3993,8 +3968,7 @@ e (type pdf)
 Package pdftex.def Info: images/sprint3/tthuan/sequences/UpdateFreelancerBasicI
 nfo.pdf  used on input line 60.
 (pdftex.def)             Requested size: 355.08472pt x 485.0761pt.
-
-[343]
+ [343]
 File: images/sprint3/tthuan/classDiagram/UserManagement.pdf Graphic file (type 
 pdf)
 <use images/sprint3/tthuan/classDiagram/UserManagement.pdf>
@@ -4010,8 +3984,7 @@ type pdf)
 Package pdftex.def Info: images/sprint3/tthuan/sequences/UpdateFreelancerSkills
 .pdf  used on input line 68.
 (pdftex.def)             Requested size: 355.0896pt x 479.08813pt.
-
-[345]
+ [345]
 File: images/sprint3/tthuan/classDiagram/UserManagement.pdf Graphic file (type 
 pdf)
 <use images/sprint3/tthuan/classDiagram/UserManagement.pdf>
@@ -4027,8 +4000,7 @@ e (type pdf)
 Package pdftex.def Info: images/sprint3/tthuan/sequences/UpdateFreelancerPortfo
 lio.pdf  used on input line 76.
 (pdftex.def)             Requested size: 355.08472pt x 481.9498pt.
-)
-[347] (sections/kvy/2/sprint4.tex
+) [347] (sections/kvy/2/sprint4.tex
 <images/sprint4/kvy/classDiagram/AI_Content_Moderation.pdf, id=5665, 1909.1325p
 t x 610.19968pt>
 File: images/sprint4/kvy/classDiagram/AI_Content_Moderation.pdf Graphic file (t
@@ -4064,20 +4036,9 @@ le (type pdf)
 Package pdftex.def Info: images/sprint4/kvy/sequences/AI_eKYC_Verification_Pipe
 line.pdf  used on input line 30.
 (pdftex.def)             Requested size: 409.70378pt x 422.70811pt.
- [350 <./images/sprint4/kvy/classDiagram/AI_eKYC_IDVerification.pdf>]
-Overfull \hbox (2.95978pt too wide) in paragraph at lines 37--38
-\T1/ptm/m/n/12 old alone could in-crease False Ac-cep-tance Risk if un-guarded,
- the sys-tem en-forces defense-
- []
-
-
-Overfull \hbox (54.18434pt too wide) in paragraph at lines 41--42
-[]\T1/ptm/m/it/12 Document Qual-ity & Tam-per-ing Anal-y-sis: \T1/ptm/m/n/12 La
-pla-cian blur scor-ing and \T1/cmtt/m/n/12 TamperNetTriStreamCNN
- []
-
-[351 <./images/sprint4/kvy/sequences/AI_eKYC_Verification_Pipeline.pdf>])
-(sections/nhuy/2/sprint4.tex
+ [350 <./images/sprint4/kvy/classDiagram/AI_eKYC_IDVerification.pdf>] [351 <./i
+mages/sprint4/kvy/sequences/AI_eKYC_Verification_Pipeline.pdf>]) (sections/nhuy
+/2/sprint4.tex
 <images/sprint4/nhuy/classDiagram/ReviewManagement.pdf, id=5753, 1730.38463pt x
  919.51526pt>
 File: images/sprint4/nhuy/classDiagram/ReviewManagement.pdf Graphic file (type 
@@ -4131,7 +4092,8 @@ pe pdf)
 Package pdftex.def Info: images/sprint4/nhuy/sequences/UC-41.05-delete-review.p
 df  used on input line 27.
 (pdftex.def)             Requested size: 355.09181pt x 444.78502pt.
- [357 <./images/sprint4/nhuy/sequences/UC-41.04-update-review.pdf>]
+
+[357 <./images/sprint4/nhuy/sequences/UC-41.04-update-review.pdf>]
 <images/sprint4/nhuy/classDiagram/ReviewResponseManagement.pdf, id=5867, 1730.3
 8463pt x 767.9892pt>
 File: images/sprint4/nhuy/classDiagram/ReviewResponseManagement.pdf Graphic fil
@@ -4203,8 +4165,7 @@ type pdf)
 Package pdftex.def Info: images/sprint4/nhuy/sequences/UC-43.03-change-password
 .pdf  used on input line 65.
 (pdftex.def)             Requested size: 355.08228pt x 457.34596pt.
-
-[364 <./images/sprint4/nhuy/sequences/UC-43.02-update-profile.pdf>]
+ [364 <./images/sprint4/nhuy/sequences/UC-43.02-update-profile.pdf>]
 <images/sprint4/nhuy/sequences/UC-43.04-upload-avatar.pdf, id=6028, 1595.9625pt
  x 2094.86644pt>
 File: images/sprint4/nhuy/sequences/UC-43.04-upload-avatar.pdf Graphic file (ty
@@ -4432,9 +4393,9 @@ Package pdftex.def Info: images/sprint4/ptai/UC-44.02_-_Refresh_Best_Matches.pd
 f  used on input line 60.
 (pdftex.def)             Requested size: 382.40886pt x 453.33038pt.
  [388]
-Overfull \hbox (16.70105pt too wide) in paragraph at lines 64--65
+Underfull \hbox (badness 3138) in paragraph at lines 64--65
 []\T1/ptm/m/n/12 The im-ple-mented re-fresh guard en-forces a 30-second cooldow
-n (\T1/cmtt/m/n/12 REFRESH_COOLDOWN_MS
+n (\T1/cmtt/m/n/12 REFRESH_
  []
 
 File: images/sprint4/ptai/class-diagrams/UC-44_AI_Matching_Class_Diagram.pdf Gr
@@ -4869,14 +4830,7 @@ Package pdftex.def Info: images/sprint5/nhuy/sequences/UC-07.06-delete-cv.pdf
 used on input line 62.
 (pdftex.def)             Requested size: 355.08228pt x 466.51111pt.
 ) (sections/ptai/2/sprint5.tex [437 <./images/sprint5/nhuy/sequences/UC-07.05-r
-eplace-cv.pdf>]
-Overfull \hbox (125.83438pt too wide) in paragraph at lines 13--14
-\T1/ptm/m/n/12 chronously in the Post-greSQL \T1/cmtt/m/n/12 ai.processing_jobs
- \T1/ptm/m/n/12 queue (\T1/cmtt/m/n/12 POST /api/profiles/:id/cv/analyze?mode=a
-sync\T1/ptm/m/n/12 )
- []
-
-[438 <./images/sprint5/nhuy/sequences/UC-07.06-delete-cv.pdf>]
+eplace-cv.pdf>] [438 <./images/sprint5/nhuy/sequences/UC-07.06-delete-cv.pdf>]
 <images/sprint5/ptai/class-diagrams/UC-07.07_CV_Parsing_Class_Diagram.pdf, id=7
 109, 1866.975pt x 713.7867pt>
 File: images/sprint5/ptai/class-diagrams/UC-07.07_CV_Parsing_Class_Diagram.pdf 
@@ -4896,8 +4850,7 @@ rofile.pdf  used on input line 22.
  [439 <./images/sprint5/ptai/class-diagrams/UC-07.07_CV_Parsing_Class_Diagram.p
 df>] [440 <./images/sprint5/ptai/UC-07.07_-_Parse_and_Apply_CV_to_Profile.pdf>]
 Package mdframed Info: Not enough space on this page on input line 27.
-)
-(sections/tthuan/2/sprint5.tex
+) (sections/tthuan/2/sprint5.tex
 <images/sprint5/tthuan/classDiagram/ExpertProfileManagement.pdf, id=7149, 2427.
 0675pt x 2308.54462pt>
 File: images/sprint5/tthuan/classDiagram/ExpertProfileManagement.pdf Graphic fi
@@ -4980,7 +4933,8 @@ pdf)
 Package pdftex.def Info: images/sprint5/tthuan/sequences/UpdateJobCategory.pdf 
  used on input line 58.
 (pdftex.def)             Requested size: 355.07883pt x 461.92532pt.
- [448]
+
+[448]
 File: images/sprint5/tthuan/classDiagram/JobCategoryManagement.pdf Graphic file
  (type pdf)
 <use images/sprint5/tthuan/classDiagram/JobCategoryManagement.pdf>
@@ -5003,7 +4957,8 @@ File: images/sprint5/tthuan/classDiagram/JobCategoryManagement.pdf Graphic file
 Package pdftex.def Info: images/sprint5/tthuan/classDiagram/JobCategoryManageme
 nt.pdf  used on input line 71.
 (pdftex.def)             Requested size: 418.79883pt x 185.57462pt.
- [451 <./images/sprint5/tthuan/sequences/DeleteJobCategory.pdf>]
+
+[451 <./images/sprint5/tthuan/sequences/DeleteJobCategory.pdf>]
 <images/sprint5/tthuan/sequences/RestoreJobCategory.pdf, id=7325, 1404.20605pt 
 x 1832.76712pt>
 File: images/sprint5/tthuan/sequences/RestoreJobCategory.pdf Graphic file (type
@@ -5012,14 +4967,9 @@ File: images/sprint5/tthuan/sequences/RestoreJobCategory.pdf Graphic file (type
 Package pdftex.def Info: images/sprint5/tthuan/sequences/RestoreJobCategory.pdf
   used on input line 74.
 (pdftex.def)             Requested size: 355.07883pt x 463.44821pt.
-)) (sections/4.Reference.tex [452] [453 <./images/sprint5/tthuan/sequences/Rest
-oreJobCategory.pdf>]
-Overfull \hbox (7.03575pt too wide) in paragraph at lines 17--18
-\T1/ptm/m/n/12 2024. [On-line]. Avail-able: [][]$\T1/cmtt/m/n/12 https : / / de
-velopers . google . com / identity / protocols /
- []
-
-) [454] (Report4_Software Design Document.aux)
+))
+(sections/4.Reference.tex [452] [453 <./images/sprint5/tthuan/sequences/Restore
+JobCategory.pdf>]) [454] (Report4_Software Design Document.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
@@ -5029,13 +4979,13 @@ not changed.
 (rerunfilecheck)             Checksum: 8B88FD48942EE182449179697EFE3EA4;10199.
  ) 
 Here is how much of TeX's memory you used:
- 21785 strings out of 467871
- 483765 string characters out of 5418860
- 846374 words of memory out of 5000000
- 48995 multiletter control sequences out of 15000+600000
+ 21810 strings out of 467871
+ 484331 string characters out of 5418860
+ 846658 words of memory out of 5000000
+ 49016 multiletter control sequences out of 15000+600000
  711765 words of font info for 154 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 76i,16n,83p,1531b,788s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 76i,16n,83p,1565b,788s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1
 095.pk> <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\
 ecit1200.pk> <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dp
@@ -5049,7 +4999,7 @@ al/Programs/MiKTeX/fonts/type1/urw/symbol/usyr.pfb><C:/Users/ASUS/AppData/Local
 rograms/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/ASUS/AppData/Local/Pr
 ograms/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/ASUS/AppData/Local/Pro
 grams/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on "Report4_Software Design Document.pdf" (454 pages, 24664204 b
+Output written on "Report4_Software Design Document.pdf" (454 pages, 24664363 b
 ytes).
 PDF statistics:
  7852 PDF objects out of 8907 (max. 8388607)

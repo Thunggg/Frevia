@@ -162,7 +162,7 @@ corepack prepare pnpm@latest --activate
 
 Open Windows PowerShell or a Unix terminal and execute the verification commands shown above:
 \begin{itemize}[leftmargin=1.5em,itemsep=3pt]
-  \item \rbadge{1} Execute \texttt{git --version} $\rightarrow$ confirms Git version (e.g., \texttt{git version 2.47.1.windows.1}).
+  \item \rbadge{1} Execute \texttt{git --version} $\rightarrow$ confirms Git version (e.g., \texttt{git version 2.47.1.\allowbreak{}windows.1}).
   \item \rbadge{2} Execute \texttt{node -v} $\rightarrow$ confirms Node.js LTS version (e.g., \texttt{v22.12.0}).
   \item \rbadge{3} Execute \texttt{pnpm -v} $\rightarrow$ confirms pnpm version (e.g., \texttt{9.15.0}).
   \item \rbadge{4} Execute \texttt{docker -v} and \texttt{docker compose version} $\rightarrow$ confirms Docker Desktop engine (e.g., \texttt{Docker version 27.4.0, build bde2b89}) and Docker Compose plugin (e.g., \texttt{Docker Compose version v2.31.0}).
@@ -186,7 +186,7 @@ The \textbf{Frevia} platform integrates \revtext{several external cloud services
 \textbf{Gmail SMTP} & \texttt{EMAIL\_USERNAME} \newline \texttt{EMAIL\_PASSWORD} & Gmail account credentials (\texttt{smtp.gmail.com}) for 6-digit email OTPs and transactional notifications. \\ \hline
 \textbf{Cloudinary CDN} & \texttt{CLOUDINARY\_\allowbreak{}CLOUD\_NAME} \newline \texttt{CLOUDINARY\_\allowbreak{}API\_KEY} \newline \texttt{CLOUDINARY\_\allowbreak{}API\_SECRET} & High-performance cloud hosting and image optimization for avatars, portfolios, and job attachments. \\ \hline
 \textbf{Stripe Connect} & \texttt{STRIPE\_\allowbreak{}SECRET\_KEY} \newline \texttt{STRIPE\_\allowbreak{}WEBHOOK\_SECRET} & Milestone escrow payment processing, customer checkouts, and automated freelancer payouts. \\ \hline
-\rowcolor{revBg}\textbf{Containerized AI \& Moderation} & \texttt{AI\_SERVICE\_URL}, \texttt{FREVIA\_AI\_MATCHING\_URL} \newline \texttt{AI\_MODERATION\_URL} (optional) & Internal FastAPI services (\texttt{id-verification} on \texttt{8001} and \texttt{cv-matching} on \texttt{8003} backed by \texttt{OLLAMA\_URL} inside \texttt{cv-matching}), plus \revtext{configurable internal/host text moderation} (\texttt{8002}). \\ \hline
+\rowcolor{revBg}\textbf{Containerized AI \& Moderation} & \texttt{AI\_SERVICE\_URL}, \texttt{FREVIA\_\allowbreak{}AI\_MATCHING\_URL} \newline \texttt{AI\_MODERATION\_URL} (optional) & Internal FastAPI services (\texttt{id-verification} on \texttt{8001} and \texttt{cv-matching} on \texttt{8003} backed by \texttt{OLLAMA\_URL} inside \texttt{cv-matching}), plus \revtext{configurable internal/host text moderation} (\texttt{8002}). \\ \hline
 \end{longtable}
 
 \subsection{Monorepo Setup, Dependencies \& Database Initialization}

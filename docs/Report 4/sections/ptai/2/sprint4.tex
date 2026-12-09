@@ -61,7 +61,7 @@ Here, $S_{\text{semantic}}$ blends full-document cosine similarity (40\%) with a
 
 \begin{yellowhl}
 \paragraph*{c. Runtime Cooldown and Background Completion Note}
-The implemented refresh guard enforces a 30-second cooldown (\texttt{REFRESH\_COOLDOWN\_MS = 30\_000}) with single-flight in-memory deduplication (\texttt{resumed: true} if an active job is already running) and a detached background watcher that persists freshly scored recommendations to PostgreSQL even if the freelancer navigates away mid-refresh.
+The implemented refresh guard enforces a 30-second cooldown (\texttt{REFRESH\_\allowbreak{}COOLDOWN\_\allowbreak{}MS = 30\_000}) with single-flight in-memory deduplication (\texttt{resumed: true} if an active job is already running) and a detached background watcher that persists freshly scored recommendations to PostgreSQL even if the freelancer navigates away mid-refresh.
 
 \subsubsection{UC-44.03 -- View Recommended Freelancers}
 \end{yellowhl}

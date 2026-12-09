@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  9 DEC 2026 10:26
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  9 DEC 2026 10:36
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -409,6 +409,13 @@ Package tocloft Info: The document has section divisions on input line 64.
 \cfttabindent=\skip107
 \cfttabnumwidth=\skip108
 )
+(C:\Program Files\MiKTeX\tex/latex/xurl\xurl.sty
+Package: xurl 2022/01/09 v 0.10 modify URL breaks
+
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
+\Urlmuskip=\muskip18
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+))
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
 Package: hyperref 2025-07-12 v7.01o Hypertext links for LaTeX
 
@@ -485,11 +492,6 @@ Package hyperref Info: Backreferencing OFF on input line 4215.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4462.
 \c@Hy@tempcnt=\count328
-
-(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
-\Urlmuskip=\muskip18
-Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
-)
 LaTeX Info: Redefining \url on input line 4801.
 \XeTeXLinkMargin=\dimen259
 
@@ -681,10 +683,10 @@ Package: soul-ori 2026-03-06 v3.2 letterspacing/underlining (mf)
 \SOUL@uldp=\dimen269
 \SOUL@ulht=\dimen270
 ))
-Package hyperref Info: Option `hypertexnames' set `false' on input line 100.
-Package hyperref Info: Option `colorlinks' set `true' on input line 100.
+Package hyperref Info: Option `hypertexnames' set `false' on input line 101.
+Package hyperref Info: Option `colorlinks' set `true' on input line 101.
 LaTeX Font Info:    Trying to load font information for T1+ptm on input line 14
-2.
+3.
 
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1ptm.fd
 File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
@@ -692,24 +694,24 @@ File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
 (Report6_Software_User_Guides.aux)
 \openout1 = `Report6_Software_User_Guides.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 142.
-LaTeX Font Info:    ... okay on input line 142.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 142.
-LaTeX Font Info:    ... okay on input line 142.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 142.
-LaTeX Font Info:    ... okay on input line 142.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 142.
-LaTeX Font Info:    ... okay on input line 142.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 142.
-LaTeX Font Info:    ... okay on input line 142.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 142.
-LaTeX Font Info:    ... okay on input line 142.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 142.
-LaTeX Font Info:    ... okay on input line 142.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 142.
-LaTeX Font Info:    ... okay on input line 142.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 142.
-LaTeX Font Info:    ... okay on input line 142.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 143.
+LaTeX Font Info:    ... okay on input line 143.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 143.
+LaTeX Font Info:    ... okay on input line 143.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 143.
+LaTeX Font Info:    ... okay on input line 143.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 143.
+LaTeX Font Info:    ... okay on input line 143.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 143.
+LaTeX Font Info:    ... okay on input line 143.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 143.
+LaTeX Font Info:    ... okay on input line 143.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 143.
+LaTeX Font Info:    ... okay on input line 143.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 143.
+LaTeX Font Info:    ... okay on input line 143.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 143.
+LaTeX Font Info:    ... okay on input line 143.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -775,7 +777,7 @@ File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring ON on input line 142.
+Package hyperref Info: Link coloring ON on input line 143.
  (Report6_Software_User_Guides.out) (Report6_Software_User_Guides.out)
 \@outlinefile=\write3
 \openout3 = `Report6_Software_User_Guides.out'.
@@ -783,7 +785,7 @@ Package hyperref Info: Link coloring ON on input line 142.
 <fpt_logo_r6.png, id=123, 1284.8pt x 500.87125pt>
 File: fpt_logo_r6.png Graphic file (type png)
 <use fpt_logo_r6.png>
-Package pdftex.def Info: fpt_logo_r6.png  used on input line 151.
+Package pdftex.def Info: fpt_logo_r6.png  used on input line 152.
 (pdftex.def)             Requested size: 184.9429pt x 72.09329pt.
 
 [1
@@ -842,17 +844,17 @@ LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7> not available
 \openout6 = `Report6_Software_User_Guides.lot'.
 
  [8]
-Overfull \hbox (0.32083pt too wide) in alignment at lines 183--186
+Overfull \hbox (0.32083pt too wide) in alignment at lines 184--187
  [] [] [] [] 
  []
 
 
-Overfull \hbox (0.32083pt too wide) in alignment at lines 186--189
+Overfull \hbox (0.32083pt too wide) in alignment at lines 187--190
  [] [] [] [] 
  []
 
 
-Overfull \hbox (0.32083pt too wide) in alignment at lines 189--208
+Overfull \hbox (0.32083pt too wide) in alignment at lines 190--209
  [] [] [] [] 
  []
 
@@ -899,18 +901,13 @@ Package pdftex.def Info: images/install/a02_nodejs_download.png  used on input
 line 126.
 (pdftex.def)             Requested size: 409.71692pt x 256.07233pt.
  [14 <./images/install/a01_git_download.png (PNG copy)>]
-Underfull \hbox (badness 1394) in paragraph at lines 131--132
-[][]\T1/ptm/b/n/12 [1][] \T1/ptm/m/n/12 Nav-i-gate to the of-fi-cial Node.js do
-wn-load por-tal at [][]$\T1/cmtt/m/n/12 https : / / nodejs . org / en /
- []
-
 <images/install/a03_docker_download.png, id=732, 1445.4pt x 903.375pt>
 File: images/install/a03_docker_download.png Graphic file (type png)
 <use images/install/a03_docker_download.png>
 Package pdftex.def Info: images/install/a03_docker_download.png  used on input 
 line 145.
 (pdftex.def)             Requested size: 409.71692pt x 256.07233pt.
-[15 <./images/install/a02_nodejs_download.png (PNG copy)>]
+ [15 <./images/install/a02_nodejs_download.png (PNG copy)>]
 <images/install/a04_env_check_versions.png, id=744, 1445.4pt x 903.375pt>
 File: images/install/a04_env_check_versions.png Graphic file (type png)
 <use images/install/a04_env_check_versions.png>
@@ -918,15 +915,10 @@ Package pdftex.def Info: images/install/a04_env_check_versions.png  used on inp
 ut line 159.
 (pdftex.def)             Requested size: 409.71692pt x 256.07233pt.
  [16 <./images/install/a03_docker_download.png (PNG copy)>]
-Overfull \hbox (16.34634pt too wide) in paragraph at lines 165--166
+Underfull \hbox (badness 2035) in paragraph at lines 165--166
 [][]\T1/ptm/b/n/12 [1][] \T1/ptm/m/n/12 Ex-e-cute \T1/cmtt/m/n/12 git --version
  $\OMS/ztmcm/m/n/12 !$ \T1/ptm/m/n/12 con-firms Git ver-sion (e.g., \T1/cmtt/m/
-n/12 git version 2.47.1.windows.1\T1/ptm/m/n/12 ). 
- []
-
-
-Overfull \hbox (10.6249pt too wide) in paragraph at lines 189--189
-\T1/cmtt/m/n/12 FREVIA_AI_MATCHING_URL  
+n/12 git version 2.47.1.
  []
 
 ignored error: Infinite glue shrinkage found in box being split [17 <./images/i
@@ -959,19 +951,13 @@ Underfull \hbox (badness 1442) in paragraph at lines 246--246
 
 ) (sections/sec2_docker_ai.tex [20 <./images/install/a07_prisma_migrate_seed.pn
 g (PNG copy)>]
-Overfull \hbox (13.7236pt too wide) in paragraph at lines 35--36
-\T1/ptm/m/n/12 This work-flow pack-ages and or-ches-trates all 5 sys-tem ser-vi
-ces (\T1/cmtt/m/n/12 id-verification\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 cv-matchin
-g\T1/ptm/m/n/12 ,
- []
-
 <images/install/a08_docker_compose_up.png, id=792, 1445.4pt x 903.375pt>
 File: images/install/a08_docker_compose_up.png Graphic file (type png)
 <use images/install/a08_docker_compose_up.png>
 Package pdftex.def Info: images/install/a08_docker_compose_up.png  used on inpu
 t line 39.
 (pdftex.def)             Requested size: 409.71692pt x 256.07233pt.
-[21] [22 <./images/install/a08_docker_compose_up.png (PNG copy)>]
+ [21] [22 <./images/install/a08_docker_compose_up.png (PNG copy)>]
 <images/install/a09_verify_web_running.png, id=819, 1445.4pt x 903.375pt>
 File: images/install/a09_verify_web_running.png Graphic file (type png)
 <use images/install/a09_verify_web_running.png>
@@ -1063,12 +1049,6 @@ File: images/auth/m02_07_logout.png Graphic file (type png)
 Package pdftex.def Info: images/auth/m02_07_logout.png  used on input line 245.
 
 (pdftex.def)             Requested size: 400.61703pt x 250.37938pt.
-
-Overfull \hbox (29.32721pt too wide) in paragraph at lines 257--258
-[]\T1/ptm/b/n/12 What Hap-pens Next: \T1/ptm/m/n/12 The ap-pli-ca-tion dis-patc
-hes an HTTP POST re-quest to \T1/cmtt/m/n/12 /api/auth/logout\T1/ptm/m/n/12 ,
- []
-
 ) [37 <./images/auth/m02_07_logout.png (PNG copy)>]
 (sections/sec3_m03_account.tex
 <images/client/m1_07_view_client_profile_entry.png, id=955, 1927.2pt x 1084.05p
@@ -1394,11 +1374,6 @@ guide.png  used on input line 48.
 (pdftex.def)             Requested size: 409.71692pt x 256.07233pt.
  [74 <./images/jobs_proposals/m22_02_view_saved_search_detail_guide.png (PNG co
 py)>]
-Overfull \hbox (47.78737pt too wide) in paragraph at lines 70--71
-[]\T1/ptm/b/n/12 Before You Be-gin: \T1/ptm/m/n/12 En-ter at least one search k
-ey-word or side-bar fil-ter on \T1/cmtt/m/n/12 /freelancer/search/jobs
- []
-
 <images/jobs_proposals/m22_03_create_saved_search_guide.png, id=1357, 1445.4pt 
 x 903.375pt>
 File: images/jobs_proposals/m22_03_create_saved_search_guide.png Graphic file (
@@ -1407,7 +1382,7 @@ type png)
 Package pdftex.def Info: images/jobs_proposals/m22_03_create_saved_search_guide
 .png  used on input line 73.
 (pdftex.def)             Requested size: 409.71692pt x 256.07233pt.
-[75 <./images/jobs_proposals/m22_03_create_saved_search_guide.png (PNG copy)>]
+ [75 <./images/jobs_proposals/m22_03_create_saved_search_guide.png (PNG copy)>]
 <images/jobs_proposals/m22_04_delete_saved_search_guide.png, id=1368, 1445.4pt 
 x 903.375pt>
 File: images/jobs_proposals/m22_04_delete_saved_search_guide.png Graphic file (
@@ -1416,8 +1391,7 @@ type png)
 Package pdftex.def Info: images/jobs_proposals/m22_04_delete_saved_search_guide
 .png  used on input line 99.
 (pdftex.def)             Requested size: 409.71692pt x 256.07233pt.
-
-[76 <./images/jobs_proposals/m22_04_delete_saved_search_guide.png (PNG copy)>]
+ [76 <./images/jobs_proposals/m22_04_delete_saved_search_guide.png (PNG copy)>]
 <images/jobs_proposals/m23_01_view_job_alerts_guide.png, id=1378, 1445.4pt x 90
 3.375pt>
 File: images/jobs_proposals/m23_01_view_job_alerts_guide.png Graphic file (type
@@ -1426,12 +1400,11 @@ File: images/jobs_proposals/m23_01_view_job_alerts_guide.png Graphic file (type
 Package pdftex.def Info: images/jobs_proposals/m23_01_view_job_alerts_guide.png
   used on input line 124.
 (pdftex.def)             Requested size: 409.71692pt x 256.07233pt.
-
-[77 <./images/jobs_proposals/m23_01_view_job_alerts_guide.png (PNG copy)>]
-Overfull \hbox (71.76987pt too wide) in paragraph at lines 148--149
+ [77 <./images/jobs_proposals/m23_01_view_job_alerts_guide.png (PNG copy)>]
+Overfull \hbox (7.03494pt too wide) in paragraph at lines 148--149
 []\T1/ptm/b/n/12 Before You Be-gin: \T1/ptm/m/n/12 Click \T1/ptm/b/n/12 View ma
 tch-ing jobs \T1/ptm/m/n/12 on any con-fig-ured alert card in \T1/cmtt/m/n/12 /
-freelancer/job-alerts\T1/ptm/m/n/12 . 
+freelancer/
  []
 
 <images/jobs_proposals/m23_02_view_job_alert_detail_guide.png, id=1390, 1445.4p
@@ -1453,12 +1426,6 @@ Package pdftex.def Info: images/jobs_proposals/m23_03_create_job_alert_guide.pn
 g  used on input line 177.
 (pdftex.def)             Requested size: 409.71692pt x 256.07233pt.
  [79 <./images/jobs_proposals/m23_03_create_job_alert_guide.png (PNG copy)>]
-Overfull \hbox (58.31755pt too wide) in paragraph at lines 201--202
-[]\T1/ptm/b/n/12 Before You Be-gin: \T1/ptm/m/n/12 Click the pen-cil (Edit) ico
-n on any ex-ist-ing alert card in \T1/cmtt/m/n/12 /freelancer/job-alerts\T1/ptm
-/m/n/12 . 
- []
-
 <images/jobs_proposals/m23_04_update_job_alert_guide.png, id=1414, 1445.4pt x 9
 03.375pt>
 File: images/jobs_proposals/m23_04_update_job_alert_guide.png Graphic file (typ
@@ -1467,6 +1434,7 @@ e png)
 Package pdftex.def Info: images/jobs_proposals/m23_04_update_job_alert_guide.pn
 g  used on input line 204.
 (pdftex.def)             Requested size: 409.71692pt x 256.07233pt.
+
 [80 <./images/jobs_proposals/m23_04_update_job_alert_guide.png (PNG copy)>]
 <images/jobs_proposals/m23_05_delete_job_alert_guide.png, id=1426, 1445.4pt x 9
 03.375pt>
@@ -1629,11 +1597,6 @@ uide.png  used on input line 323.
 (pdftex.def)             Requested size: 345.98302pt x 225.84595pt.
  [98 <./images/jobs_proposals/m44_03_recommended_freelancers_guide.png (PNG cop
 y)>]
-Overfull \hbox (10.87463pt too wide) in paragraph at lines 349--350
-[]\T1/ptm/b/n/12 Screen Name & Route Path: \T1/ptm/m/n/12 Pro-file Match De-tai
-ls Modal -- trig-gered from \T1/cmtt/m/n/12 /freelancer/
- []
-
 Package mdframed Info: Not enough space on this page on input line 353.
 <images/jobs_proposals/m44_05_ai_match_explanation_guide.png, id=1608, 1445.4pt
  x 943.525pt>
@@ -1651,9 +1614,9 @@ ED RE-QUIRE-MENTS \T1/ptm/m/n/12 ev-i-dence snip-pets
 
 [99 <./images/jobs_proposals/m44_05_ai_match_explanation_guide.png (PNG copy)>]
 
-Overfull \hbox (16.33492pt too wide) in paragraph at lines 382--383
+Underfull \hbox (badness 1152) in paragraph at lines 382--383
 []\T1/ptm/b/n/12 Screen Name & Route Path: \T1/ptm/m/n/12 Hide Rec-om-men-da-ti
-on Con-fir-ma-tion Di-a-log -- \T1/cmtt/m/n/12 /freelancer/
+on Con-fir-ma-tion Di-a-log -- \T1/cmtt/m/n/12 /
  []
 
 Package mdframed Info: Not enough space on this page on input line 386.
@@ -1985,9 +1948,9 @@ Package pdftex.def Info: images/forum/f14_11_guide.png  used on input line 232.
 
 (pdftex.def)             Requested size: 409.71692pt x 273.14381pt.
 [136 <./images/forum/f14_10_guide.png (PNG copy)>]
-Overfull \hbox (18.25786pt too wide) in paragraph at lines 248--249
+Underfull \hbox (badness 1629) in paragraph at lines 248--249
 []\T1/ptm/b/n/12 Screen Name & Route Path: \T1/ptm/m/n/12 Com-ment Com-poser --
- \T1/cmtt/m/n/12 /forum/{categorySlug}/{postSlug}\T1/ptm/m/n/12 . 
+ \T1/cmtt/m/n/12 /forum/{categorySlug}/
  []
 
 <images/forum/f14_12_guide.png, id=2034, 1445.4pt x 963.6pt>
@@ -2542,13 +2505,6 @@ Package pdftex.def Info: images/disputes/m33_07_escalate_dispute_guide.png  use
 d on input line 175.
 (pdftex.def)             Requested size: 409.71692pt x 273.01405pt.
  [201 <./images/disputes/m33_07_escalate_dispute_guide.png (PNG copy)>]
-Overfull \hbox (37.18774pt too wide) in paragraph at lines 197--198
-[]\T1/ptm/b/n/12 Before You Be-gin: [][]\T1/ptm/m/n/12 Signed[] [][][]in[] [][]
-[]with[] [][][]ac[]-[]tive[] [][][]\T1/cmtt/m/n/12 EXPERT[] [][][]\T1/ptm/m/n/1
-2 role[] [][][]cre[]-[]den[]-[]tials[] [][][]and[] [][][]\T1/cmtt/m/n/12 GET /a
-pi/expert/disputes[]
- []
-
 <images/disputes/m33_08_view_expert_dispute_list_guide.png, id=2709, 1445.4pt x
  903.375pt>
 File: images/disputes/m33_08_view_expert_dispute_list_guide.png Graphic file (t
@@ -2557,7 +2513,7 @@ ype png)
 Package pdftex.def Info: images/disputes/m33_08_view_expert_dispute_list_guide.
 png  used on input line 200.
 (pdftex.def)             Requested size: 409.71692pt x 256.07233pt.
-[202 <./images/disputes/m33_08_view_expert_dispute_list_guide.png (PNG copy)>]
+ [202 <./images/disputes/m33_08_view_expert_dispute_list_guide.png (PNG copy)>]
 <images/disputes/m33_09_view_expert_dispute_detail_guide.png, id=2720, 1445.4pt
  x 903.375pt>
 File: images/disputes/m33_09_view_expert_dispute_detail_guide.png Graphic file 
@@ -2566,9 +2522,8 @@ File: images/disputes/m33_09_view_expert_dispute_detail_guide.png Graphic file
 Package pdftex.def Info: images/disputes/m33_09_view_expert_dispute_detail_guid
 e.png  used on input line 226.
 (pdftex.def)             Requested size: 409.71692pt x 256.07233pt.
-
-[203 <./images/disputes/m33_09_view_expert_dispute_detail_guide.png (PNG copy)>
-]
+ [203 <./images/disputes/m33_09_view_expert_dispute_detail_guide.png (PNG copy)
+>]
 <images/disputes/m33_10_expert_decision_guide.png, id=2731, 2166.0925pt x 1443.
 3925pt>
 File: images/disputes/m33_10_expert_decision_guide.png Graphic file (type png)
@@ -2576,8 +2531,9 @@ File: images/disputes/m33_10_expert_decision_guide.png Graphic file (type png)
 Package pdftex.def Info: images/disputes/m33_10_expert_decision_guide.png  used
  on input line 252.
 (pdftex.def)             Requested size: 409.71692pt x 273.01405pt.
-) (sections/sec3_m43_payment_escrow.tex [204 <./images/disputes/m33_10_expert_d
-ecision_guide.png (PNG copy)>]
+)
+(sections/sec3_m43_payment_escrow.tex [204 <./images/disputes/m33_10_expert_dec
+ision_guide.png (PNG copy)>]
 <images/payments/m43_01_connect_stripe_guide.png, id=2744, 1445.4pt x 903.375pt
 >
 File: images/payments/m43_01_connect_stripe_guide.png Graphic file (type png)
@@ -2594,13 +2550,7 @@ ng)
 Package pdftex.def Info: images/payments/m43_02_check_stripe_status_guide.png  
 used on input line 46.
 (pdftex.def)             Requested size: 409.71692pt x 256.07233pt.
-
-Overfull \hbox (46.55312pt too wide) in paragraph at lines 52--53
-\T1/ptm/m/it/12 Pay-out Ac-count \T1/ptm/m/n/12 and click the cir-cu-lar re-fre
-sh icon to trig-ger \T1/cmtt/m/n/12 GET /api/payments/connect/status
- []
-
-[207 <./images/payments/m43_02_check_stripe_status_guide.png (PNG copy)>]
+ [207 <./images/payments/m43_02_check_stripe_status_guide.png (PNG copy)>]
 <images/payments/m43_03_view_payment_methods_guide.png, id=2770, 1445.4pt x 903
 .375pt>
 File: images/payments/m43_03_view_payment_methods_guide.png Graphic file (type 
@@ -2609,8 +2559,7 @@ png)
 Package pdftex.def Info: images/payments/m43_03_view_payment_methods_guide.png 
  used on input line 72.
 (pdftex.def)             Requested size: 409.71692pt x 256.07233pt.
-
-[208 <./images/payments/m43_03_view_payment_methods_guide.png (PNG copy)>]
+ [208 <./images/payments/m43_03_view_payment_methods_guide.png (PNG copy)>]
 <images/payments/m43_04_set_default_payment_method_guide.png, id=2780, 1445.4pt
  x 903.375pt>
 File: images/payments/m43_04_set_default_payment_method_guide.png Graphic file 
@@ -2619,9 +2568,8 @@ File: images/payments/m43_04_set_default_payment_method_guide.png Graphic file
 Package pdftex.def Info: images/payments/m43_04_set_default_payment_method_guid
 e.png  used on input line 97.
 (pdftex.def)             Requested size: 409.71692pt x 256.07233pt.
-
-[209 <./images/payments/m43_04_set_default_payment_method_guide.png (PNG copy)>
-]
+ [209 <./images/payments/m43_04_set_default_payment_method_guide.png (PNG copy)
+>]
 <images/payments/m43_05_remove_payment_method_guide.png, id=2790, 1445.4pt x 90
 3.375pt>
 File: images/payments/m43_05_remove_payment_method_guide.png Graphic file (type
@@ -2639,8 +2587,7 @@ File: images/payments/m43_06_contract_hold_deposit_guide.png Graphic file (type
 Package pdftex.def Info: images/payments/m43_06_contract_hold_deposit_guide.png
   used on input line 147.
 (pdftex.def)             Requested size: 409.71692pt x 236.44012pt.
-
-[211 <./images/payments/m43_06_contract_hold_deposit_guide.png (PNG copy)>]
+ [211 <./images/payments/m43_06_contract_hold_deposit_guide.png (PNG copy)>]
 <images/payments/m43_07_fund_milestone_checkout_guide.png, id=2812, 1445.4pt x 
 834.11626pt>
 File: images/payments/m43_07_fund_milestone_checkout_guide.png Graphic file (ty
@@ -2649,8 +2596,7 @@ pe png)
 Package pdftex.def Info: images/payments/m43_07_fund_milestone_checkout_guide.p
 ng  used on input line 173.
 (pdftex.def)             Requested size: 409.71692pt x 236.44012pt.
-
-[212 <./images/payments/m43_07_fund_milestone_checkout_guide.png (PNG copy)>]
+ [212 <./images/payments/m43_07_fund_milestone_checkout_guide.png (PNG copy)>]
 <images/payments/m43_08_fund_milestone_saved_card_guide.png, id=2823, 2166.0925
 pt x 1443.3925pt>
 File: images/payments/m43_08_fund_milestone_saved_card_guide.png Graphic file (
@@ -2659,9 +2605,8 @@ type png)
 Package pdftex.def Info: images/payments/m43_08_fund_milestone_saved_card_guide
 .png  used on input line 199.
 (pdftex.def)             Requested size: 409.71692pt x 273.01405pt.
-
-[213 <./images/payments/m43_08_fund_milestone_saved_card_guide.png (PNG copy)>]
-[214]
+ [213 <./images/payments/m43_08_fund_milestone_saved_card_guide.png (PNG copy)>
+] [214]
 <images/payments/m43_09_release_milestone_escrow_guide.png, id=2838, 1445.4pt x
  834.11626pt>
 File: images/payments/m43_09_release_milestone_escrow_guide.png Graphic file (t
@@ -2690,10 +2635,10 @@ anged.
 (rerunfilecheck)             Checksum: DA8E7D339F85FC10703B47B3360D167A;8646.
  ) 
 Here is how much of TeX's memory you used:
- 19532 strings out of 467871
- 359800 string characters out of 5418860
- 1187126 words of memory out of 5000000
- 46554 multiletter control sequences out of 15000+600000
+ 19557 strings out of 467871
+ 360366 string characters out of 5418860
+ 1187427 words of memory out of 5000000
+ 46575 multiletter control sequences out of 15000+600000
  683885 words of font info for 103 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  76i,14n,83p,1145b,1242s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -2709,7 +2654,7 @@ ams/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/ASUS/AppData/Local/Progra
 ms/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/Users/ASUS/AppData/Local/Progra
 ms/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/ASUS/AppData/Local/Program
 s/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on Report6_Software_User_Guides.pdf (218 pages, 29081786 bytes).
+Output written on Report6_Software_User_Guides.pdf (218 pages, 29081991 bytes).
 
 PDF statistics:
  3444 PDF objects out of 3580 (max. 8388607)
