@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  9 DEC 2026 20:19
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  11 DEC 2026 05:45
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1290,14 +1290,13 @@ LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <8> not available
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <6> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 19.
 
-[11]
+[11] [12]
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 50.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7.4> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 50.
- [12]
 LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 6
-6.
+8.
 
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
@@ -2709,11 +2708,11 @@ changed.
 Here is how much of TeX's memory you used:
  20667 strings out of 467871
  384176 string characters out of 5418860
- 1148523 words of memory out of 5000000
+ 1152957 words of memory out of 5000000
  48691 multiletter control sequences out of 15000+600000
  743383 words of font info for 207 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 76i,18n,83p,2060b,998s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 76i,18n,83p,2153b,1288s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1
 000.pk> <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\
 ecit1000.pk> <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dp
@@ -2729,7 +2728,7 @@ grams/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/Users/ASUS/AppData/Local/Pro
 grams/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/ASUS/AppData/Local/Prog
 rams/MiKTeX/fonts/type1/vntex/urwvn/utmr8v.pfb><C:/Users/ASUS/AppData/Local/Pro
 grams/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on "Report7_Final Project Report.pdf" (176 pages, 16213553 bytes
+Output written on "Report7_Final Project Report.pdf" (176 pages, 16218492 bytes
 ).
 PDF statistics:
  2923 PDF objects out of 2984 (max. 8388607)

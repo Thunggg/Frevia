@@ -358,7 +358,7 @@ Each limitation below details the concrete operational boundary, its resolution 
 \begin{itemize}[leftmargin=0.5cm, label=--]
 \item \textbf{Problem Statement:} Monetary transactions, contract pricing, platform fees, and \revtext{escrow settlements} are calculated and denominated exclusively in United States Dollars (USD). Real-time multi-currency display, automatic forex conversion, and jurisdiction-specific tax invoicing are excluded.
 \item \textbf{Current Status:} Partially Mitigated.
-\item \textbf{Resolution / Mitigation Method:} Stripe automatically handles foreign exchange conversion at checkout and payout based on the user's local card or bank currency. \revtext{Transactions store explicit currency ISO codes (\texttt{usd})}, allowing multi-currency pricing and localized display rates to be activated in future versions when multi-currency bank accounts are configured.
+\item \textbf{Resolution / Mitigation Method:} Stripe automatically handles foreign exchange conversion at checkout and payout based on the user's local card or bank currency \revtext{(subject to Stripe international/FX surcharges; current validation enforces a \$10 minimum job budget and \$5 minimum proposal bid, while a dedicated per-milestone minimum threshold to protect against the \$0.30 fixed fee on micro-milestones is planned for commercial hardening)}. \revtext{Transactions store explicit currency ISO codes (\texttt{usd})}, allowing multi-currency pricing and localized display rates to be activated in future versions when multi-currency bank accounts are configured.
 \end{itemize}
 
 \Needspace{6\baselineskip}

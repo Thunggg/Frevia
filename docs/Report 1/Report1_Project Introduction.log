@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  9 DEC 2026 20:18
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  11 DEC 2026 05:44
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -985,13 +985,13 @@ File: image/existing/upwork.png Graphic file (type png)
 <use image/existing/upwork.png>
 Package pdftex.def Info: image/existing/upwork.png  used on input line 9.
 (pdftex.def)             Requested size: 385.02577pt x 216.46835pt.
- [12 <./image/existing/upwork.png (PNG copy)>]
-<image/existing/fiverr.png, id=209, 1135.8435pt x 519.1395pt>
+ [12 <./image/existing/upwork.png (PNG copy)>] [13]
+<image/existing/fiverr.png, id=215, 1135.8435pt x 519.1395pt>
 File: image/existing/fiverr.png Graphic file (type png)
 <use image/existing/fiverr.png>
 Package pdftex.def Info: image/existing/fiverr.png  used on input line 34.
 (pdftex.def)             Requested size: 385.02577pt x 175.97435pt.
- [13] [14 <./image/existing/fiverr.png>]
+ [14 <./image/existing/fiverr.png>]
 <image/existing/freelancer.png, id=222, 1371.1225pt x 770.88pt>
 File: image/existing/freelancer.png Graphic file (type png)
 <use image/existing/freelancer.png>
@@ -1181,7 +1181,7 @@ cer[] [][][]--[] [][][]Fees[] [][][]and[] [][][]Charges.''[] [][][][On[]-[]line
 ].[] [][][]Avail[]-[]able:[] [][][][]\T1/cmtt/m/n/12 https://www.[][][]
  []
 
-
+[38]
 Underfull \hbox (badness 3302) in paragraph at lines 15--16
 [][]\T1/ptm/m/n/12 Stripe[] [][][]Inc.,[] [][][]``Stripe[] [][][]Con[]-[]nect[]
  [][][]Doc[]-[]u[]-[]men[]-[]ta[]-[]tion[] [][][]&[] [][][]Pric[]-[]ing[] [][][
@@ -1209,7 +1209,7 @@ Underfull \hbox (badness 1783) in paragraph at lines 19--20
  [][][](IJCB[] [][][]2025).''[] [][][][On[]-[]line].[]
  []
 
-[38]) [39] (Report1_Project Introduction.aux)
+) [39] (Report1_Project Introduction.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
@@ -1221,11 +1221,11 @@ changed.
 Here is how much of TeX's memory you used:
  16593 strings out of 467871
  266085 string characters out of 5418860
- 812262 words of memory out of 5000000
+ 813706 words of memory out of 5000000
  45064 multiletter control sequences out of 15000+600000
  707696 words of font info for 144 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,17n,83p,1527b,939s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,17n,83p,1559b,1109s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1
 200.pk><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts
 /cm/cmmi10.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/
@@ -1236,7 +1236,7 @@ s/type1/urw/times/utmb8a.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts
 /type1/urw/times/utmr8a.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/
 type1/vntex/urwvn/utmr8v.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts
 /type1/urw/times/utmri8a.pfb>
-Output written on "Report1_Project Introduction.pdf" (39 pages, 2326540 bytes).
+Output written on "Report1_Project Introduction.pdf" (39 pages, 2334120 bytes).
 
 PDF statistics:
  480 PDF objects out of 1000 (max. 8388607)
