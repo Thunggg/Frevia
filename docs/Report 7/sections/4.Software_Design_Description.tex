@@ -162,7 +162,7 @@ Tables~\ref{tab:pkg:frontend}, \ref{tab:pkg:backend}, \ref{tab:pkg:shared}, and 
 17 & \texttt{src/routes/}\newline\texttt{reviews} & Bilateral post-contract rating reviews, score aggregations, and public responses. \\ \hline
 18 & \texttt{src/routes/}\newline\texttt{conversations} & Direct real-time messaging, conversation threads, and message history persistence. \\ \hline
 19 & \texttt{src/routes/}\newline\texttt{notifications} & User notification feed generation, unread status tracking, and push alerts. \\ \hline
-20 & \texttt{src/routes/}\newline\texttt{forums}, \newline\texttt{src/routes/}\newline\texttt{forums-admin} & Public discussion forums, posts, comments, likes, reports, AI moderation queues, and soft-delete trash recovery. \\ \hline
+\rowcolor{revBg}20 & \texttt{src/routes/}\newline\texttt{forums} & Public discussion forums and nested submodules (\texttt{forums-admin}, \texttt{forums-post}, \texttt{forums-comment}, \texttt{forums-like}, \texttt{forums-reports}), AI moderation queues, and soft-delete trash recovery. \\ \hline
 21 & \texttt{src/routes/}\newline\texttt{saved-search}, \newline\texttt{src/routes/}\newline\texttt{job-alert} & Saved job filter criteria and user-configured job alert criteria with matching-job queries. \\ \hline
 \rowcolor{revBg}22 & \texttt{src/routes/}\newline\texttt{recommendations} & AI job and freelancer recommendations, real-time SSE progress and explanation streaming, recommendation dismissal, administrative AI feature kill switches, and transactional outbox vector indexing. \\ \hline
 23 & \texttt{src/routes/}\newline\texttt{banners}, \newline\texttt{src/routes/}\newline\texttt{banners-admin} & Promotional banner delivery, placement targeting, and administrative banner management. \\ \hline
@@ -509,13 +509,13 @@ The \textbf{Frevia} backend (\texttt{apps/api/src/routes/}) and frontend (\textt
 \hline\endfoot
 \hline\endlastfoot
 01 & Authentication \& RBAC & \texttt{auth}, \texttt{roles}, \texttt{permissions}, \texttt{sessions}, \texttt{users} & OTP registration, email/Google OAuth sign-in, JWT session tracking, dynamic RBAC guard validation. \\ \hline
-02 & Profiles, CV \& eKYC & \texttt{profiles}, \texttt{account-profile}, \texttt{portfolios}, \texttt{identity-verifications}, \texttt{expert-profile} & Multi-role profiles, portfolio showcases, PDF CV AI extraction, eKYC ID upload and audit. \\ \hline
-03 & Jobs \& Proposals & \texttt{browse-job}, \texttt{manage-job}, \texttt{job-categories}, \texttt{saved-search}, \texttt{job-alert}, \texttt{proposals}, \texttt{recommendations} & Fixed-price job CRUD, search, bookmarks, job alerts, bidding workflows, AI match ranking. \\ \hline
+\rowcolor{revBg}02 & Profiles, CV \& eKYC & \texttt{profiles}, \texttt{account-profile}, \texttt{profile-revisions}, \texttt{portfolios}, \texttt{identity-verifications}, \texttt{expert-profile} & Multi-role profiles, revision audit history, portfolio showcases, PDF CV AI extraction, eKYC ID upload and audit. \\ \hline
+\rowcolor{revBg}03 & Jobs, Proposals \& Catalogs & \texttt{browse-job}, \texttt{manage-job}, \texttt{job-categories}, \texttt{job-categories-admin}, \texttt{skills-admin}, \texttt{saved-search}, \texttt{job-alert}, \texttt{proposals}, \texttt{recommendations} & Fixed-price job CRUD, search, admin categories/skills catalogs, bookmarks, job alerts, bidding workflows, AI match ranking. \\ \hline
 04 & Contracts \& Workspace & \texttt{contract}, \texttt{shared-file} & Contract issuance from accepted bids, bilateral digital signatures, PDF export, shared workspace files. \\ \hline
 05 & Milestones \& Deliverables & \texttt{milestone}, \texttt{milestone-file}, \texttt{milestone-submission} & Progressive deliverable schedules, progress updates, work submission, change requests, client approval. \\ \hline
 06 & Payments \& Escrow & \texttt{payments} & Stripe Connect Express onboarding, hold deposits, milestone Checkout/saved-card funding, payouts, webhooks. \\ \hline
 07 & Disputes & \texttt{disputes} & 2-tier milestone dispute filing, locked evidence attachments, expert escalation, and binding split rulings. \\ \hline
-08 & Communication \& Forum & \texttt{conversations}, \texttt{notifications}, \texttt{forums}, \texttt{forums-admin}, \texttt{reviews} & Socket.IO real-time messaging, notification center, moderated forum discussions, post-contract reviews. \\ \hline
+\rowcolor{revBg}08 & Communication, Forum \& Banners & \texttt{conversations}, \texttt{notifications}, \texttt{forums}, \texttt{reviews}, \texttt{banners}, \texttt{banners-admin} & Socket.IO real-time messaging, notification center, moderated forum discussions (incl.\ \texttt{forums-admin}), post-contract reviews, banners. \\ \hline
 \rowcolor{revBg}09 & AI Microservices & \texttt{id-verification}, \texttt{cv-matching}, \texttt{ai-moderation} & FastAPI OCR/liveness detection, BGE-M3 + PostgreSQL \texttt{pgvector} + Google Gemini API (via API key, primary) / optional local Ollama (\texttt{qwen3:4b}) fallback, content scoring. \\ \hline
 \end{longtable}
 \endgroup

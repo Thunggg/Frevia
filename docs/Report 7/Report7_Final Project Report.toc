@@ -20,7 +20,7 @@
 \contentsline {section}{\numberline {2.}Entity Relationship Diagram (ERD)}{74}{section.51}%
 \contentsline {subsection}{\numberline {2.1}Table Relationships}{75}{subsection.53}%
 \contentsline {section}{\numberline {3.}Module Overview}{86}{section.54}%
-\contentsline {section}{\numberline {4.}Detailed Design}{87}{section.55}%
+\contentsline {section}{\numberline {4.}Detailed Design}{88}{section.55}%
 \contentsline {subsection}{\numberline {4.1}Authentication \& RBAC Management}{88}{subsection.56}%
 \contentsline {subsection}{\numberline {4.2}Profile, CV \& eKYC Verification Management}{93}{subsection.62}%
 \contentsline {subsection}{\numberline {4.3}Job Posting \& Proposal Management}{97}{subsection.68}%
