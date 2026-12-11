@@ -569,6 +569,7 @@ Controls client job creation, multi-criteria discovery, and freelancer proposal 
 \kfig{0.92\textwidth}{images/sprint3/ptai/class-diagrams/UC-34_Freelancer_Proposal_Management_Class_Diagram}{Class diagram of Proposal Management}{fig:sdd:cls_proposal}
 
 \wfstep{4.3.4. Sequence diagram -- Submit \& Accept Proposal}
+\noindent\textit{Note on Hiring Entry Points (\texttt{UC-34.06} vs.\ \texttt{UC-13.01}):} \texttt{PATCH /api/proposals/:id/accept} (Figure~\ref{fig:sdd:seq_accept_prop}) and \texttt{POST /api/contracts} (Figure~\ref{fig:sdd:seq_create_contract}) are \textbf{mutually exclusive atomic hiring paths}, not sequential steps. On the web UI, clicking \textbf{Create \& Hire Freelancer} invokes \texttt{POST /api/contracts} (\texttt{UC-13.01}) directly on a \texttt{SUBMITTED} proposal to create a contract with custom terms/milestones and transition the proposal to \texttt{HIRED} in one transaction; \texttt{UC-34.06} provides the quick-accept API alternative that auto-generates a default 1-milestone contract. The \texttt{409 ContractAlreadyExists} guard in Figure~\ref{fig:sdd:seq_create_contract} enforces the 1--1 uniqueness constraint between a proposal and its contract.
 \kfig{0.85\textwidth}{images/sprint3/ptai/UC-34.03_-_Submit_Proposal}{Sequence diagram of UC-34.03 Submit Proposal}{fig:sdd:seq_submit_prop}
 \kfig{0.85\textwidth}{images/sprint3/ptai/UC-34.06_-_Accept_Proposal}{Sequence diagram of UC-34.06 Accept Proposal}{fig:sdd:seq_accept_prop}
 

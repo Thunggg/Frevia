@@ -101,7 +101,7 @@ UC-12.02 & Bookmark Job &  & Freelancer & \cellcolor{revBg}Add job to bookmarks;
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-12.03 & Remove Bookmark &  & Freelancer & Remove bookmark from a job. Returns 404 if not bookmarked. \\
 \hline
-UC-13.01 & Create Contract & \multirow{16.7}{2.75cm}{\centering\arraybackslash Contract Management (Part 1)} & Client & \cellcolor{revBg}Insert into contracts (proposal\_id, job\_id, client\_id, freelancer\_id, terms, total\_amount, expires\_at) and initial milestones. \\*
+UC-13.01 & Create Contract & \multirow{16.7}{2.75cm}{\centering\arraybackslash Contract Management (Part 1)} & Client & \cellcolor{revBg}Primary UI hire flow (\texttt{POST /api/contracts}): atomically inserts contract (\texttt{terms}, \texttt{total\_amount}, \texttt{expires\_at}) and custom initial milestones while transitioning a \texttt{SUBMITTED} proposal to \texttt{HIRED}; returns 409 \texttt{ContractAlreadyExists} if a contract already exists for the proposal. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-13.02 & Update Contract &  & Client & \cellcolor{revBg}Update terms, total\_amount, and expires\_at of a contract before activation. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
@@ -309,7 +309,7 @@ UC-34.04 & Update Proposal &  & Freelancer & \cellcolor{revBg}Freelancer updates
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-34.05 & Withdraw Proposal &  & Freelancer & Freelancer withdraws a submitted proposal (status becomes WITHDRAWN). Cannot withdraw if already hired. \\
 \hline
-UC-34.06 & Accept Proposal & \multirow{12.9}{2.75cm}{\centering\arraybackslash Proposal Management (Part 2)} & Client & \cellcolor{revBg}Client accepts a freelancer's proposal, changing status to \texttt{HIRED} and enabling contract creation. \\*
+UC-34.06 & Accept Proposal & \multirow{12.9}{2.75cm}{\centering\arraybackslash Proposal Management (Part 2)} & Client & \cellcolor{revBg}Quick-accept API flow (\texttt{PATCH /api/proposals/:id/accept}): atomically transitions a \texttt{SUBMITTED} proposal to \texttt{HIRED}, updates job slots, and auto-generates a default 1-milestone contract (alternative to \texttt{UC-13.01}; not invoked sequentially before \texttt{POST /api/contracts}). \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-34.07 & Reject Proposal &  & Client & Client rejects a proposal, status becomes REJECTED. Optionally provide a reason. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
