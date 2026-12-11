@@ -1,121 +1,125 @@
 \babel@toc {english}{}\relax 
-\contentsline {figure}{\numberline {1}{\ignorespaces Team Organization Structure}}{18}{figure.caption.16}%
-\contentsline {figure}{\numberline {2}{\ignorespaces Frevia System Context Diagram}}{19}{figure.caption.19}%
-\contentsline {figure}{\numberline {3}{\ignorespaces Guest Usecase}}{21}{figure.caption.21}%
-\contentsline {figure}{\numberline {4}{\ignorespaces Client Usecase 1/6}}{21}{figure.caption.22}%
-\contentsline {figure}{\numberline {5}{\ignorespaces Client Usecase 2/6}}{22}{figure.caption.23}%
-\contentsline {figure}{\numberline {6}{\ignorespaces Client Usecase 3/6}}{23}{figure.caption.24}%
-\contentsline {figure}{\numberline {7}{\ignorespaces Client Usecase 4/6}}{24}{figure.caption.25}%
-\contentsline {figure}{\numberline {8}{\ignorespaces Client Usecase 5/6}}{25}{figure.caption.26}%
-\contentsline {figure}{\numberline {9}{\ignorespaces Client Usecase 6/6}}{26}{figure.caption.27}%
-\contentsline {figure}{\numberline {10}{\ignorespaces Freelancer Usecase 1/7}}{27}{figure.caption.28}%
-\contentsline {figure}{\numberline {11}{\ignorespaces Freelancer Usecase 2/7}}{27}{figure.caption.29}%
-\contentsline {figure}{\numberline {12}{\ignorespaces Freelancer Usecase 3/7}}{28}{figure.caption.30}%
-\contentsline {figure}{\numberline {13}{\ignorespaces Freelancer Usecase 4/7}}{29}{figure.caption.31}%
-\contentsline {figure}{\numberline {14}{\ignorespaces Freelancer Usecase 5/7}}{30}{figure.caption.32}%
-\contentsline {figure}{\numberline {15}{\ignorespaces Freelancer Usecase 6/7}}{31}{figure.caption.33}%
-\contentsline {figure}{\numberline {16}{\ignorespaces Freelancer Usecase 7/7}}{32}{figure.caption.34}%
-\contentsline {figure}{\numberline {17}{\ignorespaces Admin Usecase 1/4}}{33}{figure.caption.35}%
-\contentsline {figure}{\numberline {18}{\ignorespaces Admin Usecase 2/4}}{34}{figure.caption.36}%
-\contentsline {figure}{\numberline {19}{\ignorespaces Admin Usecase 3/4}}{35}{figure.caption.37}%
-\contentsline {figure}{\numberline {20}{\ignorespaces Admin Usecase 4/4}}{36}{figure.caption.38}%
-\contentsline {figure}{\numberline {21}{\ignorespaces Expert Usecase}}{37}{figure.caption.39}%
-\contentsline {figure}{\numberline {22}{\ignorespaces System Architecture Diagram}}{65}{figure.caption.44}%
-\contentsline {figure}{\numberline {23}{\ignorespaces Package diagram}}{69}{figure.caption.46}%
-\contentsline {figure}{\numberline {24}{\ignorespaces Entity--relationship diagram of the Frevia database}}{75}{figure.caption.52}%
-\contentsline {figure}{\numberline {25}{\ignorespaces Class diagram of Authentication Management}}{88}{figure.caption.57}%
-\contentsline {figure}{\numberline {26}{\ignorespaces Sequence diagram of UC-04 Register}}{89}{figure.caption.58}%
-\contentsline {figure}{\numberline {27}{\ignorespaces Sequence diagram of UC-02 Login}}{90}{figure.caption.59}%
-\contentsline {figure}{\numberline {28}{\ignorespaces Class diagram of RBAC Permission Management}}{91}{figure.caption.60}%
-\contentsline {figure}{\numberline {29}{\ignorespaces Sequence diagram of Update Role Permissions}}{92}{figure.caption.61}%
-\contentsline {figure}{\numberline {30}{\ignorespaces Class diagram of Profile Management}}{93}{figure.caption.63}%
-\contentsline {figure}{\numberline {31}{\ignorespaces Class diagram of CV Management}}{93}{figure.caption.64}%
-\contentsline {figure}{\numberline {32}{\ignorespaces Sequence diagram of UC-07.03 Upload CV}}{94}{figure.caption.65}%
-\contentsline {figure}{\numberline {33}{\ignorespaces Class diagram of Identity Verification}}{95}{figure.caption.66}%
-\contentsline {figure}{\numberline {34}{\ignorespaces Sequence diagram of UC-20.01 Upload Identity Documents}}{96}{figure.caption.67}%
-\contentsline {figure}{\numberline {35}{\ignorespaces Class diagram of Job Management}}{97}{figure.caption.69}%
-\contentsline {figure}{\numberline {36}{\ignorespaces Sequence diagram of UC-11.02 Create Job}}{98}{figure.caption.70}%
-\contentsline {figure}{\numberline {37}{\ignorespaces Class diagram of Proposal Management}}{99}{figure.caption.71}%
-\contentsline {figure}{\numberline {38}{\ignorespaces Sequence diagram of UC-34.03 Submit Proposal}}{100}{figure.caption.72}%
-\contentsline {figure}{\numberline {39}{\ignorespaces Sequence diagram of UC-34.06 Accept Proposal}}{101}{figure.caption.73}%
-\contentsline {figure}{\numberline {40}{\ignorespaces Class diagram of Contract Management}}{102}{figure.caption.75}%
-\contentsline {figure}{\numberline {41}{\ignorespaces Class diagram of Shared File Management}}{102}{figure.caption.76}%
-\contentsline {figure}{\numberline {42}{\ignorespaces Sequence diagram of UC-13.01 Create Contract}}{103}{figure.caption.77}%
-\contentsline {figure}{\numberline {43}{\ignorespaces Sequence diagram of UC-13.06 Sign Contract}}{104}{figure.caption.78}%
-\contentsline {figure}{\numberline {44}{\ignorespaces Sequence diagram of UC-13.10 Upload Contract File}}{105}{figure.caption.79}%
-\contentsline {figure}{\numberline {45}{\ignorespaces Class diagram of Milestone Management}}{106}{figure.caption.81}%
-\contentsline {figure}{\numberline {46}{\ignorespaces Class diagram of Milestone Submission Management}}{106}{figure.caption.82}%
-\contentsline {figure}{\numberline {47}{\ignorespaces Sequence diagram of UC-26.03 Create Milestone}}{107}{figure.caption.83}%
-\contentsline {figure}{\numberline {48}{\ignorespaces Sequence diagram of UC-28.01 Submit Milestone}}{108}{figure.caption.84}%
-\contentsline {figure}{\numberline {49}{\ignorespaces Sequence diagram of UC-28.05 Approve Milestone}}{109}{figure.caption.85}%
-\contentsline {figure}{\numberline {50}{\ignorespaces Class diagram of Dispute Management}}{110}{figure.caption.87}%
-\contentsline {figure}{\numberline {51}{\ignorespaces Sequence diagram of UC-35.01 Open Dispute}}{111}{figure.caption.88}%
-\contentsline {figure}{\numberline {52}{\ignorespaces Sequence diagram of UC-35.10 Expert Make Dispute Decision}}{112}{figure.caption.89}%
-\contentsline {figure}{\numberline {53}{\ignorespaces Class diagram of Payment Management}}{113}{figure.caption.91}%
-\contentsline {figure}{\numberline {54}{\ignorespaces Sequence diagram of UC-45.07 Fund Milestone via Stripe Checkout}}{114}{figure.caption.92}%
-\contentsline {figure}{\numberline {55}{\ignorespaces Sequence diagram of UC-45.09 Release Milestone Escrow Payment}}{115}{figure.caption.93}%
-\contentsline {figure}{\numberline {56}{\ignorespaces Class diagram of Forum Management}}{116}{figure.caption.95}%
-\contentsline {figure}{\numberline {57}{\ignorespaces Class diagram of Conversation Management}}{116}{figure.caption.96}%
-\contentsline {figure}{\numberline {58}{\ignorespaces Class diagram of AI eKYC \& Content Verification}}{117}{figure.caption.97}%
-\contentsline {figure}{\numberline {59}{\ignorespaces Sequence diagram of UC-15.03 Create Forum Post}}{118}{figure.caption.98}%
-\contentsline {figure}{\numberline {60}{\ignorespaces Sequence diagram of UC-29.04 Send Direct Message}}{119}{figure.caption.99}%
-\contentsline {figure}{\numberline {61}{\ignorespaces Sequence diagram of AI Content Moderation Pipeline}}{120}{figure.caption.100}%
-\contentsline {figure}{\numberline {62}{\ignorespaces Sequence diagram of AI eKYC Verification Pipeline}}{121}{figure.caption.101}%
-\contentsline {figure}{\numberline {63}{\ignorespaces Class diagram of AI Matching (UC-44.01--UC-44.07)}}{122}{figure.caption.103}%
-\contentsline {figure}{\numberline {64}{\ignorespaces Class diagram of AI Matching Management (UC-51.01--UC-51.02)}}{122}{figure.caption.104}%
-\contentsline {figure}{\numberline {65}{\ignorespaces Class diagram of AI CV Parsing and Profile Application (UC-07.07)}}{122}{figure.caption.105}%
-\contentsline {figure}{\numberline {66}{\ignorespaces Sequence diagram of UC-44.01 View Best Matches}}{123}{figure.caption.106}%
-\contentsline {figure}{\numberline {67}{\ignorespaces Sequence diagram of UC-44.05 View AI Match Explanation}}{124}{figure.caption.107}%
-\contentsline {figure}{\numberline {68}{\ignorespaces Sequence diagram of UC-51.02 Auto-Index Entity Embedding}}{125}{figure.caption.108}%
-\contentsline {figure}{\numberline {69}{\ignorespaces Sequence diagram of UC-07.07 Parse and Apply CV to Profile}}{126}{figure.caption.109}%
-\contentsline {figure}{\numberline {70}{\ignorespaces Building and launching all five system containers via Docker Compose}}{136}{figure.caption.127}%
-\contentsline {figure}{\numberline {71}{\ignorespaces Post-deployment verification of the Frevia web application (\url {http://localhost:3003})}}{137}{figure.caption.128}%
-\contentsline {figure}{\numberline {72}{\ignorespaces Post-deployment verification of the NestJS Swagger API console (\url {http://localhost:3002})}}{137}{figure.caption.129}%
-\contentsline {figure}{\numberline {73}{\ignorespaces Account registration screen with email OTP verification and role selection}}{138}{figure.caption.134}%
-\contentsline {figure}{\numberline {74}{\ignorespaces Sign-in screen supporting email/password credentials and Google OAuth 2.0}}{139}{figure.caption.135}%
-\contentsline {figure}{\numberline {75}{\ignorespaces Active device sessions management view}}{139}{figure.caption.136}%
-\contentsline {figure}{\numberline {76}{\ignorespaces Administrator operations overview dashboard}}{140}{figure.caption.137}%
-\contentsline {figure}{\numberline {77}{\ignorespaces RBAC role management interface}}{140}{figure.caption.138}%
-\contentsline {figure}{\numberline {78}{\ignorespaces Granular route-level RBAC permission assignment matrix}}{141}{figure.caption.139}%
-\contentsline {figure}{\numberline {79}{\ignorespaces Administrator master skills catalog management}}{141}{figure.caption.140}%
-\contentsline {figure}{\numberline {80}{\ignorespaces Account profile overview and presentation settings}}{142}{figure.caption.144}%
-\contentsline {figure}{\numberline {81}{\ignorespaces Client company workspace and saved talent controls}}{142}{figure.caption.145}%
-\contentsline {figure}{\numberline {82}{\ignorespaces Identity document (CCCD) upload interface}}{143}{figure.caption.146}%
-\contentsline {figure}{\numberline {83}{\ignorespaces AI facial liveness detection and identity matching workflow}}{143}{figure.caption.147}%
-\contentsline {figure}{\numberline {84}{\ignorespaces Administrator eKYC request inspection queue}}{144}{figure.caption.148}%
-\contentsline {figure}{\numberline {85}{\ignorespaces Approving an identity verification request}}{145}{figure.caption.149}%
-\contentsline {figure}{\numberline {86}{\ignorespaces Create Contract \& Hire Freelancer drawer with milestone builder}}{146}{figure.caption.153}%
-\contentsline {figure}{\numberline {87}{\ignorespaces Edit Contract Agreement drawer for modifying terms and end date}}{146}{figure.caption.154}%
-\contentsline {figure}{\numberline {88}{\ignorespaces Unified Contract Detail workspace displaying status, milestones, and actions}}{147}{figure.caption.155}%
-\contentsline {figure}{\numberline {89}{\ignorespaces Bilateral digital contract signing confirmation modal}}{147}{figure.caption.156}%
-\contentsline {figure}{\numberline {90}{\ignorespaces Uploading shared workspace reference files to an active contract}}{148}{figure.caption.157}%
-\contentsline {figure}{\numberline {91}{\ignorespaces Exporting signed agreement documentation to PDF}}{148}{figure.caption.158}%
-\contentsline {figure}{\numberline {92}{\ignorespaces Final contract completion confirmation workflow}}{149}{figure.caption.159}%
-\contentsline {figure}{\numberline {93}{\ignorespaces Create Milestone drawer for defining staged deliverables}}{150}{figure.caption.163}%
-\contentsline {figure}{\numberline {94}{\ignorespaces Uploading deliverable files into a milestone workspace}}{150}{figure.caption.164}%
-\contentsline {figure}{\numberline {95}{\ignorespaces Submitting a completed milestone deliverable for client review}}{151}{figure.caption.165}%
-\contentsline {figure}{\numberline {96}{\ignorespaces Client revision request dialog with due date and change notes}}{151}{figure.caption.166}%
-\contentsline {figure}{\numberline {97}{\ignorespaces Client milestone acceptance confirming deliverable satisfaction}}{152}{figure.caption.167}%
-\contentsline {figure}{\numberline {98}{\ignorespaces Stripe Connect Express payout onboarding banner and activation flow}}{153}{figure.caption.171}%
-\contentsline {figure}{\numberline {99}{\ignorespaces Authorizing the initial contract escrow hold plus 3\% client platform fee via Stripe}}{153}{figure.caption.172}%
-\contentsline {figure}{\numberline {100}{\ignorespaces Funding a milestone into escrow via Stripe Checkout Session}}{154}{figure.caption.173}%
-\contentsline {figure}{\numberline {101}{\ignorespaces Funding a milestone directly via 1-Click Saved Card (or fallback Stripe Checkout)}}{154}{figure.caption.174}%
-\contentsline {figure}{\numberline {102}{\ignorespaces Releasing funded milestone escrow payout to the freelancer}}{155}{figure.caption.175}%
-\contentsline {figure}{\numberline {103}{\ignorespaces Reconciled platform payment transactions ledger}}{155}{figure.caption.176}%
-\contentsline {figure}{\numberline {104}{\ignorespaces Opening a formal dispute with claim statement and evidence}}{156}{figure.caption.180}%
-\contentsline {figure}{\numberline {105}{\ignorespaces Submitting the respondent counter-statement and evidence files}}{156}{figure.caption.181}%
-\contentsline {figure}{\numberline {106}{\ignorespaces Escalating an unresolved dispute to formal arbitration review}}{157}{figure.caption.182}%
-\contentsline {figure}{\numberline {107}{\ignorespaces Expert arbitrator decision form allocating held escrow funds}}{157}{figure.caption.183}%
-\contentsline {figure}{\numberline {108}{\ignorespaces Writing a post-contract bilateral rating and review}}{158}{figure.caption.184}%
-\contentsline {figure}{\numberline {109}{\ignorespaces Publishing a response to a received contract review}}{159}{figure.caption.185}%
-\contentsline {figure}{\numberline {110}{\ignorespaces Community forum category explorer}}{160}{figure.caption.189}%
-\contentsline {figure}{\numberline {111}{\ignorespaces Creating a community discussion post with category tagging}}{160}{figure.caption.190}%
-\contentsline {figure}{\numberline {112}{\ignorespaces Automated AI content toxicity screening during post submission}}{161}{figure.caption.191}%
-\contentsline {figure}{\numberline {113}{\ignorespaces Direct messaging conversation list with unread and pinned threads}}{161}{figure.caption.192}%
-\contentsline {figure}{\numberline {114}{\ignorespaces Sending real-time text and attachment messages}}{162}{figure.caption.193}%
-\contentsline {figure}{\numberline {115}{\ignorespaces Administrator content moderation queue inspection}}{162}{figure.caption.194}%
-\contentsline {figure}{\numberline {116}{\ignorespaces Soft-deleted forum post and comment recovery interface}}{163}{figure.caption.195}%
-\contentsline {figure}{\numberline {117}{\ignorespaces Freelancer Best Matches feed displaying Top 5 AI-ranked open jobs, cache freshness, and dismissal controls}}{164}{figure.caption.199}%
-\contentsline {figure}{\numberline {118}{\ignorespaces Profile Match Details modal showing deterministic breakdown, actionable tip, and verbatim evidence claims}}{164}{figure.caption.200}%
-\contentsline {figure}{\numberline {119}{\ignorespaces Administrator AI Matching Operations console with per-feature kill switches and audit reason input}}{165}{figure.caption.201}%
-\contentsline {figure}{\numberline {120}{\ignorespaces AI CV Analysis Results modal showing extracted summary, skill proficiency selectors, and verbatim CV evidence}}{165}{figure.caption.202}%
+\contentsline {figure}{\numberline {1}{\ignorespaces Upwork -- illustrative screenshot of the existing platform}}{17}{figure.caption.19}%
+\contentsline {figure}{\numberline {2}{\ignorespaces Fiverr -- illustrative screenshot of the existing platform}}{19}{figure.caption.21}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Freelancer -- illustrative screenshot of the existing platform}}{20}{figure.caption.23}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Toptal -- illustrative screenshot of the existing platform}}{21}{figure.caption.25}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Team and Structure Diagram}}{74}{figure.caption.60}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Frevia System Context Diagram}}{88}{figure.caption.79}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Guest Usecase}}{90}{figure.caption.81}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Client Usecase 1/6}}{90}{figure.caption.82}%
+\contentsline {figure}{\numberline {9}{\ignorespaces Client Usecase 2/6}}{91}{figure.caption.83}%
+\contentsline {figure}{\numberline {10}{\ignorespaces Client Usecase 3/6}}{92}{figure.caption.84}%
+\contentsline {figure}{\numberline {11}{\ignorespaces Client Usecase 4/6}}{93}{figure.caption.85}%
+\contentsline {figure}{\numberline {12}{\ignorespaces Client Usecase 5/6}}{94}{figure.caption.86}%
+\contentsline {figure}{\numberline {13}{\ignorespaces Client Usecase 6/6}}{95}{figure.caption.87}%
+\contentsline {figure}{\numberline {14}{\ignorespaces Freelancer Usecase 1/7}}{96}{figure.caption.88}%
+\contentsline {figure}{\numberline {15}{\ignorespaces Freelancer Usecase 2/7}}{96}{figure.caption.89}%
+\contentsline {figure}{\numberline {16}{\ignorespaces Freelancer Usecase 3/7}}{97}{figure.caption.90}%
+\contentsline {figure}{\numberline {17}{\ignorespaces Freelancer Usecase 4/7}}{98}{figure.caption.91}%
+\contentsline {figure}{\numberline {18}{\ignorespaces Freelancer Usecase 5/7}}{99}{figure.caption.92}%
+\contentsline {figure}{\numberline {19}{\ignorespaces Freelancer Usecase 6/7}}{100}{figure.caption.93}%
+\contentsline {figure}{\numberline {20}{\ignorespaces Freelancer Usecase 7/7}}{101}{figure.caption.94}%
+\contentsline {figure}{\numberline {21}{\ignorespaces Admin Usecase 1/4}}{102}{figure.caption.95}%
+\contentsline {figure}{\numberline {22}{\ignorespaces Admin Usecase 2/4}}{103}{figure.caption.96}%
+\contentsline {figure}{\numberline {23}{\ignorespaces Admin Usecase 3/4}}{104}{figure.caption.97}%
+\contentsline {figure}{\numberline {24}{\ignorespaces Admin Usecase 4/4}}{105}{figure.caption.98}%
+\contentsline {figure}{\numberline {25}{\ignorespaces Expert Usecase}}{106}{figure.caption.99}%
+\contentsline {figure}{\numberline {26}{\ignorespaces System Architecture Diagram}}{134}{figure.caption.104}%
+\contentsline {figure}{\numberline {27}{\ignorespaces Package diagram}}{138}{figure.caption.106}%
+\contentsline {figure}{\numberline {28}{\ignorespaces Entity--relationship diagram of the Frevia database}}{145}{figure.caption.112}%
+\contentsline {figure}{\numberline {29}{\ignorespaces Class diagram of Authentication Management}}{158}{figure.caption.117}%
+\contentsline {figure}{\numberline {30}{\ignorespaces Sequence diagram of UC-04 Register}}{159}{figure.caption.118}%
+\contentsline {figure}{\numberline {31}{\ignorespaces Sequence diagram of UC-02 Login}}{160}{figure.caption.119}%
+\contentsline {figure}{\numberline {32}{\ignorespaces Class diagram of RBAC Permission Management}}{161}{figure.caption.120}%
+\contentsline {figure}{\numberline {33}{\ignorespaces Sequence diagram of Update Role Permissions}}{162}{figure.caption.121}%
+\contentsline {figure}{\numberline {34}{\ignorespaces Class diagram of Profile Management}}{163}{figure.caption.123}%
+\contentsline {figure}{\numberline {35}{\ignorespaces Class diagram of CV Management}}{163}{figure.caption.124}%
+\contentsline {figure}{\numberline {36}{\ignorespaces Sequence diagram of UC-07.03 Upload CV}}{164}{figure.caption.125}%
+\contentsline {figure}{\numberline {37}{\ignorespaces Class diagram of Identity Verification}}{165}{figure.caption.126}%
+\contentsline {figure}{\numberline {38}{\ignorespaces Sequence diagram of UC-20.01 Upload Identity Documents}}{166}{figure.caption.127}%
+\contentsline {figure}{\numberline {39}{\ignorespaces Class diagram of Job Management}}{167}{figure.caption.129}%
+\contentsline {figure}{\numberline {40}{\ignorespaces Sequence diagram of UC-11.02 Create Job}}{168}{figure.caption.130}%
+\contentsline {figure}{\numberline {41}{\ignorespaces Class diagram of Proposal Management}}{169}{figure.caption.131}%
+\contentsline {figure}{\numberline {42}{\ignorespaces Sequence diagram of UC-34.03 Submit Proposal}}{170}{figure.caption.132}%
+\contentsline {figure}{\numberline {43}{\ignorespaces Sequence diagram of UC-34.06 Accept Proposal}}{171}{figure.caption.133}%
+\contentsline {figure}{\numberline {44}{\ignorespaces Class diagram of Contract Management}}{172}{figure.caption.135}%
+\contentsline {figure}{\numberline {45}{\ignorespaces Class diagram of Shared File Management}}{172}{figure.caption.136}%
+\contentsline {figure}{\numberline {46}{\ignorespaces Sequence diagram of UC-13.01 Create Contract}}{173}{figure.caption.137}%
+\contentsline {figure}{\numberline {47}{\ignorespaces Sequence diagram of UC-13.06 Sign Contract}}{174}{figure.caption.138}%
+\contentsline {figure}{\numberline {48}{\ignorespaces Sequence diagram of UC-13.10 Upload Contract File}}{175}{figure.caption.139}%
+\contentsline {figure}{\numberline {49}{\ignorespaces Class diagram of Milestone Management}}{176}{figure.caption.141}%
+\contentsline {figure}{\numberline {50}{\ignorespaces Class diagram of Milestone Submission Management}}{176}{figure.caption.142}%
+\contentsline {figure}{\numberline {51}{\ignorespaces Sequence diagram of UC-26.03 Create Milestone}}{177}{figure.caption.143}%
+\contentsline {figure}{\numberline {52}{\ignorespaces Sequence diagram of UC-28.01 Submit Milestone}}{178}{figure.caption.144}%
+\contentsline {figure}{\numberline {53}{\ignorespaces Sequence diagram of UC-28.05 Approve Milestone}}{179}{figure.caption.145}%
+\contentsline {figure}{\numberline {54}{\ignorespaces Class diagram of Dispute Management}}{180}{figure.caption.147}%
+\contentsline {figure}{\numberline {55}{\ignorespaces Sequence diagram of UC-35.01 Open Dispute}}{181}{figure.caption.148}%
+\contentsline {figure}{\numberline {56}{\ignorespaces Sequence diagram of UC-35.10 Expert Make Dispute Decision}}{182}{figure.caption.149}%
+\contentsline {figure}{\numberline {57}{\ignorespaces Class diagram of Payment Management}}{183}{figure.caption.151}%
+\contentsline {figure}{\numberline {58}{\ignorespaces Sequence diagram of UC-45.07 Fund Milestone via Stripe Checkout}}{184}{figure.caption.152}%
+\contentsline {figure}{\numberline {59}{\ignorespaces Sequence diagram of UC-45.09 Release Milestone Escrow Payment}}{185}{figure.caption.153}%
+\contentsline {figure}{\numberline {60}{\ignorespaces Class diagram of Forum Management}}{186}{figure.caption.155}%
+\contentsline {figure}{\numberline {61}{\ignorespaces Class diagram of Conversation Management}}{186}{figure.caption.156}%
+\contentsline {figure}{\numberline {62}{\ignorespaces Class diagram of AI eKYC \& Content Verification}}{187}{figure.caption.157}%
+\contentsline {figure}{\numberline {63}{\ignorespaces Sequence diagram of UC-15.03 Create Forum Post}}{188}{figure.caption.158}%
+\contentsline {figure}{\numberline {64}{\ignorespaces Sequence diagram of UC-29.04 Send Direct Message}}{189}{figure.caption.159}%
+\contentsline {figure}{\numberline {65}{\ignorespaces Sequence diagram of AI Content Moderation Pipeline}}{190}{figure.caption.160}%
+\contentsline {figure}{\numberline {66}{\ignorespaces Sequence diagram of AI eKYC Verification Pipeline}}{190}{figure.caption.161}%
+\contentsline {figure}{\numberline {67}{\ignorespaces Class diagram of AI Matching (UC-44.01--UC-44.07)}}{191}{figure.caption.163}%
+\contentsline {figure}{\numberline {68}{\ignorespaces Class diagram of AI Matching Management (UC-51.01--UC-51.02)}}{191}{figure.caption.164}%
+\contentsline {figure}{\numberline {69}{\ignorespaces Class diagram of AI CV Parsing and Profile Application (UC-07.07)}}{191}{figure.caption.165}%
+\contentsline {figure}{\numberline {70}{\ignorespaces Sequence diagram of UC-44.01 View Best Matches}}{192}{figure.caption.166}%
+\contentsline {figure}{\numberline {71}{\ignorespaces Sequence diagram of UC-44.05 View AI Match Explanation}}{193}{figure.caption.167}%
+\contentsline {figure}{\numberline {72}{\ignorespaces Sequence diagram of UC-51.02 Auto-Index Entity Embedding}}{194}{figure.caption.168}%
+\contentsline {figure}{\numberline {73}{\ignorespaces Sequence diagram of UC-07.07 Parse and Apply CV to Profile}}{195}{figure.caption.169}%
+\contentsline {figure}{\numberline {74}{\ignorespaces Building and launching all five system containers via Docker Compose}}{205}{figure.caption.187}%
+\contentsline {figure}{\numberline {75}{\ignorespaces Post-deployment verification of the Frevia web application (\url {http://localhost:3003})}}{206}{figure.caption.188}%
+\contentsline {figure}{\numberline {76}{\ignorespaces Post-deployment verification of the NestJS Swagger API console (\url {http://localhost:3002})}}{206}{figure.caption.189}%
+\contentsline {figure}{\numberline {77}{\ignorespaces Account registration screen with email OTP verification and role selection}}{207}{figure.caption.194}%
+\contentsline {figure}{\numberline {78}{\ignorespaces Sign-in screen supporting email/password credentials and Google OAuth 2.0}}{208}{figure.caption.195}%
+\contentsline {figure}{\numberline {79}{\ignorespaces Active device sessions management view}}{208}{figure.caption.196}%
+\contentsline {figure}{\numberline {80}{\ignorespaces Administrator operations overview dashboard}}{209}{figure.caption.197}%
+\contentsline {figure}{\numberline {81}{\ignorespaces RBAC role management interface}}{209}{figure.caption.198}%
+\contentsline {figure}{\numberline {82}{\ignorespaces Granular route-level RBAC permission assignment matrix}}{210}{figure.caption.199}%
+\contentsline {figure}{\numberline {83}{\ignorespaces Administrator master skills catalog management}}{210}{figure.caption.200}%
+\contentsline {figure}{\numberline {84}{\ignorespaces Account profile overview and presentation settings}}{211}{figure.caption.204}%
+\contentsline {figure}{\numberline {85}{\ignorespaces Client company workspace and saved talent controls}}{211}{figure.caption.205}%
+\contentsline {figure}{\numberline {86}{\ignorespaces Identity document (CCCD) upload interface}}{212}{figure.caption.206}%
+\contentsline {figure}{\numberline {87}{\ignorespaces AI facial liveness detection and identity matching workflow}}{212}{figure.caption.207}%
+\contentsline {figure}{\numberline {88}{\ignorespaces Administrator eKYC request inspection queue}}{213}{figure.caption.208}%
+\contentsline {figure}{\numberline {89}{\ignorespaces Approving an identity verification request}}{214}{figure.caption.209}%
+\contentsline {figure}{\numberline {90}{\ignorespaces Create Contract \& Hire Freelancer drawer with milestone builder}}{215}{figure.caption.213}%
+\contentsline {figure}{\numberline {91}{\ignorespaces Edit Contract Agreement drawer for modifying terms and end date}}{215}{figure.caption.214}%
+\contentsline {figure}{\numberline {92}{\ignorespaces Unified Contract Detail workspace displaying status, milestones, and actions}}{216}{figure.caption.215}%
+\contentsline {figure}{\numberline {93}{\ignorespaces Bilateral digital contract signing confirmation modal}}{216}{figure.caption.216}%
+\contentsline {figure}{\numberline {94}{\ignorespaces Uploading shared workspace reference files to an active contract}}{217}{figure.caption.217}%
+\contentsline {figure}{\numberline {95}{\ignorespaces Exporting signed agreement documentation to PDF}}{217}{figure.caption.218}%
+\contentsline {figure}{\numberline {96}{\ignorespaces Final contract completion confirmation workflow}}{218}{figure.caption.219}%
+\contentsline {figure}{\numberline {97}{\ignorespaces Create Milestone drawer for defining staged deliverables}}{219}{figure.caption.223}%
+\contentsline {figure}{\numberline {98}{\ignorespaces Uploading deliverable files into a milestone workspace}}{219}{figure.caption.224}%
+\contentsline {figure}{\numberline {99}{\ignorespaces Submitting a completed milestone deliverable for client review}}{220}{figure.caption.225}%
+\contentsline {figure}{\numberline {100}{\ignorespaces Client revision request dialog with due date and change notes}}{220}{figure.caption.226}%
+\contentsline {figure}{\numberline {101}{\ignorespaces Client milestone acceptance confirming deliverable satisfaction}}{221}{figure.caption.227}%
+\contentsline {figure}{\numberline {102}{\ignorespaces Stripe Connect Express payout onboarding banner and activation flow}}{222}{figure.caption.231}%
+\contentsline {figure}{\numberline {103}{\ignorespaces Authorizing the initial contract escrow hold plus 3\% client platform fee via Stripe}}{222}{figure.caption.232}%
+\contentsline {figure}{\numberline {104}{\ignorespaces Funding a milestone into escrow via Stripe Checkout Session}}{223}{figure.caption.233}%
+\contentsline {figure}{\numberline {105}{\ignorespaces Funding a milestone directly via 1-Click Saved Card (or fallback Stripe Checkout)}}{223}{figure.caption.234}%
+\contentsline {figure}{\numberline {106}{\ignorespaces Releasing funded milestone escrow payout to the freelancer}}{224}{figure.caption.235}%
+\contentsline {figure}{\numberline {107}{\ignorespaces Reconciled platform payment transactions ledger}}{224}{figure.caption.236}%
+\contentsline {figure}{\numberline {108}{\ignorespaces Opening a formal dispute with claim statement and evidence}}{225}{figure.caption.240}%
+\contentsline {figure}{\numberline {109}{\ignorespaces Submitting the respondent counter-statement and evidence files}}{225}{figure.caption.241}%
+\contentsline {figure}{\numberline {110}{\ignorespaces Escalating an unresolved dispute to formal arbitration review}}{226}{figure.caption.242}%
+\contentsline {figure}{\numberline {111}{\ignorespaces Expert arbitrator decision form allocating held escrow funds}}{226}{figure.caption.243}%
+\contentsline {figure}{\numberline {112}{\ignorespaces Writing a post-contract bilateral rating and review}}{227}{figure.caption.244}%
+\contentsline {figure}{\numberline {113}{\ignorespaces Publishing a response to a received contract review}}{228}{figure.caption.245}%
+\contentsline {figure}{\numberline {114}{\ignorespaces Community forum category explorer}}{229}{figure.caption.249}%
+\contentsline {figure}{\numberline {115}{\ignorespaces Creating a community discussion post with category tagging}}{229}{figure.caption.250}%
+\contentsline {figure}{\numberline {116}{\ignorespaces Automated AI content toxicity screening during post submission}}{230}{figure.caption.251}%
+\contentsline {figure}{\numberline {117}{\ignorespaces Direct messaging conversation list with unread and pinned threads}}{230}{figure.caption.252}%
+\contentsline {figure}{\numberline {118}{\ignorespaces Sending real-time text and attachment messages}}{231}{figure.caption.253}%
+\contentsline {figure}{\numberline {119}{\ignorespaces Administrator content moderation queue inspection}}{231}{figure.caption.254}%
+\contentsline {figure}{\numberline {120}{\ignorespaces Soft-deleted forum post and comment recovery interface}}{232}{figure.caption.255}%
+\contentsline {figure}{\numberline {121}{\ignorespaces Freelancer Best Matches feed displaying Top 5 AI-ranked open jobs, cache freshness, and dismissal controls}}{233}{figure.caption.259}%
+\contentsline {figure}{\numberline {122}{\ignorespaces Profile Match Details modal showing deterministic breakdown, actionable tip, and verbatim evidence claims}}{233}{figure.caption.260}%
+\contentsline {figure}{\numberline {123}{\ignorespaces Administrator AI Matching Operations console with per-feature kill switches and audit reason input}}{234}{figure.caption.261}%
+\contentsline {figure}{\numberline {124}{\ignorespaces AI CV Analysis Results modal showing extracted summary, skill proficiency selectors, and verbatim CV evidence}}{234}{figure.caption.262}%

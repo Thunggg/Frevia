@@ -23,13 +23,13 @@
 \usepackage{amssymb}
 \usepackage{float}
 \usepackage{mdframed}
-\newmdenv[backgroundcolor=yellow!30,hidealllines=true,innerleftmargin=6pt,innerrightmargin=6pt,innertopmargin=4pt,innerbottommargin=4pt,skipabove=4pt,skipbelow=4pt]{yellowhl}
+\newmdenv[backgroundcolor=white,hidealllines=true,innerleftmargin=0pt,innerrightmargin=0pt,innertopmargin=0pt,innerbottommargin=0pt,skipabove=0pt,skipbelow=0pt]{yellowhl}
 
 \definecolor{fptred}{RGB}{192,0,0}
 \definecolor{fptTocBlue}{RGB}{0,112,192}
 \definecolor{headerbg}{RGB}{255,232,225}
 \definecolor{captiongray}{RGB}{89,89,89}
-\definecolor{revBg}{HTML}{FFF3A8}
+\definecolor{revBg}{HTML}{FFFFFF}
 \usepackage{soul}
 \soulregister\textbf1
 \soulregister\textit1
@@ -41,7 +41,7 @@
 \soulregister\allowbreak0
 \soulregister\revtext1
 \sethlcolor{revBg}
-\DeclareRobustCommand{\revtext}[1]{{\color{black}\hl{#1}}}
+\DeclareRobustCommand{\revtext}[1]{#1}
 \AtBeginDocument{\pdfstringdefDisableCommands{\def\revtext#1{#1}}}
 
 \setlength{\emergencystretch}{3em}
@@ -628,8 +628,8 @@ Video-level (Aggregate PAIs) & TTA disabled (\texttt{AI\_FAS\_TTA=false}) & 0.00
 
 \subsubsection{Document Tampering \& Per-Field CCCD OCR Verification}
 \begin{itemize}
-  \item \textbf{Document Tampering (\texttt{TamperNet\allowbreak{}TriStreamCNN}):} Evaluated on the official \textbf{FantasyID} split (284 validation images: Best F1 = \textbf{0.8113} at threshold $0.570$, P = $0.7701$, R = $0.8571$; 1,385 held-out test images: F1 = $0.4481$ at threshold $0.550$, AP = \textbf{0.7429}, face-attack recall = \textbf{79.33\%}, text-attack recall = $26.31\%$, median latency $252.4$\,ms). Because held-out test analysis revealed cross-device domain shift (unseen \texttt{iphone15} capture devices), the model is deliberately deployed in \textbf{advisory mode} (\texttt{AI\_TAMPER\_\allowbreak{}ADVISORY=true}) so tamper indicators inform Admin review without causing false automated rejections.
-  \item \textbf{Per-Field CCCD OCR \& QR Cross-Validation (\texttt{RapidOcrEngine} + \texttt{WeChat\allowbreak{}QRDetector}):} Table~\ref{tab:r5-ocr-fields} details the validation rules and automated test coverage across all seven structured Vietnamese CCCD fields (44/44 \texttt{pytest} regression tests passing; end-to-end sequential eKYC median latency = \textbf{2.89\,s}). Because collecting a large-scale annotated corpus of real citizens' CCCDs is restricted under Vietnam's Personal Data Protection Decree~13/2023/ND-CP, deterministic per-field verification is enforced via regex normalization, QR-to-OCR cross-checking, and fixture regression suites (\texttt{test\_ocr\_\allowbreak{}service.py}, \texttt{test\_qr\_\allowbreak{}service.py}, \texttt{cccd\_back\_\allowbreak{}qr.png}), while large-scale consented field-level Exact Match (EM) / Character Error Rate (CER) benchmarking is deferred to regulated production auditing.
+  \item \textbf{Document Tampering (\texttt{TamperService} / \texttt{TamperNet}):} Evaluated on the official \textbf{FantasyID} split (284 validation images: Best F1 = \textbf{0.8113} at threshold $0.570$, P = $0.7701$, R = $0.8571$; 1,385 held-out test images: F1 = $0.4481$ at threshold $0.550$, AP = \textbf{0.7429}, face-attack recall = \textbf{79.33\%}, text-attack recall = $26.31\%$, median latency $252.4$\,ms). Because held-out test analysis revealed cross-device domain shift (unseen \texttt{iphone15} capture devices), the model is deliberately deployed in \textbf{advisory mode} (\texttt{AI\_TAMPER\_\allowbreak{}ADVISORY=true}) so tamper indicators inform Admin review without causing false automated rejections.
+  \item \textbf{Per-Field CCCD OCR \& QR Cross-Validation (\texttt{OCRService} [RapidOCR] + \texttt{QRService} [WeChatQR]):} Table~\ref{tab:r5-ocr-fields} details the validation rules and automated test coverage across all seven structured Vietnamese CCCD fields (44/44 \texttt{pytest} regression tests passing; end-to-end sequential eKYC median latency = \textbf{2.89\,s}). Because collecting a large-scale annotated corpus of real citizens' CCCDs is restricted under Vietnam's Personal Data Protection Decree~13/2023/ND-CP, deterministic per-field verification is enforced via regex normalization, QR-to-OCR cross-checking, and fixture regression suites (\texttt{test\_ocr\_\allowbreak{}service.py}, \texttt{test\_qr\_\allowbreak{}service.py}, \texttt{cccd\_back\_\allowbreak{}qr.png}), while large-scale consented field-level Exact Match (EM) / Character Error Rate (CER) benchmarking is deferred to regulated production auditing.
 \end{itemize}
 
 \begin{center}
