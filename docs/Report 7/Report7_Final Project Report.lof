@@ -68,54 +68,54 @@
 \contentsline {figure}{\numberline {67}{\ignorespaces Sequence diagram of UC-44.05 View AI Match Explanation}}{166}{figure.caption.134}%
 \contentsline {figure}{\numberline {68}{\ignorespaces Sequence diagram of UC-51.02 Auto-Index Entity Embedding}}{167}{figure.caption.135}%
 \contentsline {figure}{\numberline {69}{\ignorespaces Sequence diagram of UC-07.07 Parse and Apply CV to Profile}}{168}{figure.caption.136}%
-\contentsline {figure}{\numberline {70}{\ignorespaces Building and launching all five system containers via Docker Compose}}{178}{figure.caption.154}%
+\contentsline {figure}{\numberline {70}{\ignorespaces Building and launching all five core Docker Compose containers (\texttt {cv-matching} on port \texttt {8003}, \texttt {id-verification} on port \texttt {8001})}}{179}{figure.caption.154}%
 \contentsline {figure}{\numberline {71}{\ignorespaces Post-deployment verification of the Frevia web application (\url {http://localhost:3003})}}{179}{figure.caption.155}%
-\contentsline {figure}{\numberline {72}{\ignorespaces Post-deployment verification of the NestJS Swagger API console (\url {http://localhost:3002})}}{179}{figure.caption.156}%
-\contentsline {figure}{\numberline {73}{\ignorespaces Account registration screen with email OTP verification and role selection}}{180}{figure.caption.161}%
+\contentsline {figure}{\numberline {72}{\ignorespaces Post-deployment verification of Backend REST API (\url {http://localhost:3002/api/job-categories}) and AI microservice \texttt {/healthz} endpoints (\texttt {8003}, \texttt {8001}) via PowerShell}}{180}{figure.caption.156}%
+\contentsline {figure}{\numberline {73}{\ignorespaces Account registration screen with email OTP verification and role selection}}{181}{figure.caption.161}%
 \contentsline {figure}{\numberline {74}{\ignorespaces Sign-in screen supporting email/password credentials and Google OAuth 2.0}}{181}{figure.caption.162}%
-\contentsline {figure}{\numberline {75}{\ignorespaces Active device sessions management view}}{181}{figure.caption.163}%
+\contentsline {figure}{\numberline {75}{\ignorespaces Active device sessions management view}}{182}{figure.caption.163}%
 \contentsline {figure}{\numberline {76}{\ignorespaces Administrator operations overview dashboard}}{182}{figure.caption.164}%
-\contentsline {figure}{\numberline {77}{\ignorespaces RBAC role management interface}}{182}{figure.caption.165}%
+\contentsline {figure}{\numberline {77}{\ignorespaces RBAC role management interface}}{183}{figure.caption.165}%
 \contentsline {figure}{\numberline {78}{\ignorespaces Granular route-level RBAC permission assignment matrix}}{183}{figure.caption.166}%
-\contentsline {figure}{\numberline {79}{\ignorespaces Administrator master skills catalog management}}{183}{figure.caption.167}%
-\contentsline {figure}{\numberline {80}{\ignorespaces Account profile overview and presentation settings}}{184}{figure.caption.171}%
-\contentsline {figure}{\numberline {81}{\ignorespaces Client company workspace and saved talent controls}}{184}{figure.caption.172}%
-\contentsline {figure}{\numberline {82}{\ignorespaces Identity document (CCCD) upload interface}}{185}{figure.caption.173}%
-\contentsline {figure}{\numberline {83}{\ignorespaces AI facial liveness detection and identity matching workflow}}{185}{figure.caption.174}%
-\contentsline {figure}{\numberline {84}{\ignorespaces Administrator eKYC request inspection queue}}{186}{figure.caption.175}%
+\contentsline {figure}{\numberline {79}{\ignorespaces Administrator master skills catalog management}}{184}{figure.caption.167}%
+\contentsline {figure}{\numberline {80}{\ignorespaces Account profile overview and presentation settings}}{185}{figure.caption.171}%
+\contentsline {figure}{\numberline {81}{\ignorespaces Client company workspace and saved talent controls}}{185}{figure.caption.172}%
+\contentsline {figure}{\numberline {82}{\ignorespaces Identity document (CCCD) upload interface}}{186}{figure.caption.173}%
+\contentsline {figure}{\numberline {83}{\ignorespaces AI facial liveness detection and identity matching workflow}}{186}{figure.caption.174}%
+\contentsline {figure}{\numberline {84}{\ignorespaces Administrator eKYC request inspection queue}}{187}{figure.caption.175}%
 \contentsline {figure}{\numberline {85}{\ignorespaces Approving an identity verification request}}{187}{figure.caption.176}%
 \contentsline {figure}{\numberline {86}{\ignorespaces Create Contract \& Hire Freelancer drawer with milestone builder}}{188}{figure.caption.180}%
-\contentsline {figure}{\numberline {87}{\ignorespaces Edit Contract Agreement drawer for modifying terms and end date}}{188}{figure.caption.181}%
+\contentsline {figure}{\numberline {87}{\ignorespaces Edit Contract Agreement drawer for modifying terms and end date}}{189}{figure.caption.181}%
 \contentsline {figure}{\numberline {88}{\ignorespaces Unified Contract Detail workspace displaying status, milestones, and actions}}{189}{figure.caption.182}%
-\contentsline {figure}{\numberline {89}{\ignorespaces Bilateral digital contract signing confirmation modal}}{189}{figure.caption.183}%
+\contentsline {figure}{\numberline {89}{\ignorespaces Bilateral digital contract signing confirmation modal}}{190}{figure.caption.183}%
 \contentsline {figure}{\numberline {90}{\ignorespaces Uploading shared workspace reference files to an active contract}}{190}{figure.caption.184}%
-\contentsline {figure}{\numberline {91}{\ignorespaces Exporting signed agreement documentation to PDF}}{190}{figure.caption.185}%
+\contentsline {figure}{\numberline {91}{\ignorespaces Exporting signed agreement documentation to PDF}}{191}{figure.caption.185}%
 \contentsline {figure}{\numberline {92}{\ignorespaces Final contract completion confirmation workflow}}{191}{figure.caption.186}%
 \contentsline {figure}{\numberline {93}{\ignorespaces Create Milestone drawer for defining staged deliverables}}{192}{figure.caption.190}%
-\contentsline {figure}{\numberline {94}{\ignorespaces Uploading deliverable files into a milestone workspace}}{192}{figure.caption.191}%
+\contentsline {figure}{\numberline {94}{\ignorespaces Uploading deliverable files into a milestone workspace}}{193}{figure.caption.191}%
 \contentsline {figure}{\numberline {95}{\ignorespaces Submitting a completed milestone deliverable for client review}}{193}{figure.caption.192}%
-\contentsline {figure}{\numberline {96}{\ignorespaces Client revision request dialog with due date and change notes}}{193}{figure.caption.193}%
+\contentsline {figure}{\numberline {96}{\ignorespaces Client revision request dialog with due date and change notes}}{194}{figure.caption.193}%
 \contentsline {figure}{\numberline {97}{\ignorespaces Client milestone acceptance confirming deliverable satisfaction}}{194}{figure.caption.194}%
 \contentsline {figure}{\numberline {98}{\ignorespaces Stripe Connect Express payout onboarding banner and activation flow}}{195}{figure.caption.198}%
-\contentsline {figure}{\numberline {99}{\ignorespaces Authorizing the initial contract escrow hold plus 3\% client platform fee via Stripe}}{195}{figure.caption.199}%
+\contentsline {figure}{\numberline {99}{\ignorespaces Authorizing the initial contract escrow hold plus 3\% client platform fee via Stripe}}{196}{figure.caption.199}%
 \contentsline {figure}{\numberline {100}{\ignorespaces Funding a milestone into escrow via Stripe Checkout Session}}{196}{figure.caption.200}%
-\contentsline {figure}{\numberline {101}{\ignorespaces Funding a milestone directly via 1-Click Saved Card (or fallback Stripe Checkout)}}{196}{figure.caption.201}%
+\contentsline {figure}{\numberline {101}{\ignorespaces Funding a milestone directly via 1-Click Saved Card (or fallback Stripe Checkout)}}{197}{figure.caption.201}%
 \contentsline {figure}{\numberline {102}{\ignorespaces Releasing funded milestone escrow payout to the freelancer}}{197}{figure.caption.202}%
-\contentsline {figure}{\numberline {103}{\ignorespaces Reconciled platform payment transactions ledger}}{197}{figure.caption.203}%
-\contentsline {figure}{\numberline {104}{\ignorespaces Opening a formal dispute with claim statement and evidence}}{198}{figure.caption.207}%
-\contentsline {figure}{\numberline {105}{\ignorespaces Submitting the respondent counter-statement and evidence files}}{198}{figure.caption.208}%
-\contentsline {figure}{\numberline {106}{\ignorespaces Escalating an unresolved dispute to formal arbitration review}}{199}{figure.caption.209}%
-\contentsline {figure}{\numberline {107}{\ignorespaces Expert arbitrator decision form allocating held escrow funds}}{199}{figure.caption.210}%
-\contentsline {figure}{\numberline {108}{\ignorespaces Writing a post-contract bilateral rating and review}}{200}{figure.caption.211}%
-\contentsline {figure}{\numberline {109}{\ignorespaces Publishing a response to a received contract review}}{201}{figure.caption.212}%
-\contentsline {figure}{\numberline {110}{\ignorespaces Community forum category explorer}}{202}{figure.caption.216}%
-\contentsline {figure}{\numberline {111}{\ignorespaces Creating a community discussion post with category tagging}}{202}{figure.caption.217}%
-\contentsline {figure}{\numberline {112}{\ignorespaces Automated AI content toxicity screening during post submission}}{203}{figure.caption.218}%
-\contentsline {figure}{\numberline {113}{\ignorespaces Direct messaging conversation list with unread and pinned threads}}{203}{figure.caption.219}%
-\contentsline {figure}{\numberline {114}{\ignorespaces Sending real-time text and attachment messages}}{204}{figure.caption.220}%
-\contentsline {figure}{\numberline {115}{\ignorespaces Administrator content moderation queue inspection}}{204}{figure.caption.221}%
-\contentsline {figure}{\numberline {116}{\ignorespaces Soft-deleted forum post and comment recovery interface}}{205}{figure.caption.222}%
-\contentsline {figure}{\numberline {117}{\ignorespaces Freelancer Best Matches feed displaying Top 5 AI-ranked open jobs, cache freshness, and dismissal controls}}{206}{figure.caption.226}%
-\contentsline {figure}{\numberline {118}{\ignorespaces Profile Match Details modal showing deterministic breakdown, actionable tip, and verbatim evidence claims}}{206}{figure.caption.227}%
-\contentsline {figure}{\numberline {119}{\ignorespaces Administrator AI Matching Operations console with per-feature kill switches and audit reason input}}{207}{figure.caption.228}%
-\contentsline {figure}{\numberline {120}{\ignorespaces AI CV Analysis Results modal showing extracted summary, skill proficiency selectors, and verbatim CV evidence}}{207}{figure.caption.229}%
+\contentsline {figure}{\numberline {103}{\ignorespaces Reconciled platform payment transactions ledger}}{198}{figure.caption.203}%
+\contentsline {figure}{\numberline {104}{\ignorespaces Opening a formal dispute with claim statement and evidence}}{199}{figure.caption.207}%
+\contentsline {figure}{\numberline {105}{\ignorespaces Submitting the respondent counter-statement and evidence files}}{199}{figure.caption.208}%
+\contentsline {figure}{\numberline {106}{\ignorespaces Escalating an unresolved dispute to formal arbitration review}}{200}{figure.caption.209}%
+\contentsline {figure}{\numberline {107}{\ignorespaces Expert arbitrator decision form allocating held escrow funds}}{200}{figure.caption.210}%
+\contentsline {figure}{\numberline {108}{\ignorespaces Writing a post-contract bilateral rating and review}}{201}{figure.caption.211}%
+\contentsline {figure}{\numberline {109}{\ignorespaces Publishing a response to a received contract review}}{202}{figure.caption.212}%
+\contentsline {figure}{\numberline {110}{\ignorespaces Community forum category explorer}}{203}{figure.caption.216}%
+\contentsline {figure}{\numberline {111}{\ignorespaces Creating a community discussion post with category tagging}}{203}{figure.caption.217}%
+\contentsline {figure}{\numberline {112}{\ignorespaces Automated AI content toxicity screening during post submission}}{204}{figure.caption.218}%
+\contentsline {figure}{\numberline {113}{\ignorespaces Direct messaging conversation list with unread and pinned threads}}{204}{figure.caption.219}%
+\contentsline {figure}{\numberline {114}{\ignorespaces Sending real-time text and attachment messages}}{205}{figure.caption.220}%
+\contentsline {figure}{\numberline {115}{\ignorespaces Administrator content moderation queue inspection}}{205}{figure.caption.221}%
+\contentsline {figure}{\numberline {116}{\ignorespaces Soft-deleted forum post and comment recovery interface}}{206}{figure.caption.222}%
+\contentsline {figure}{\numberline {117}{\ignorespaces Freelancer Best Matches feed displaying Top 5 AI-ranked open jobs, cache freshness, and dismissal controls}}{207}{figure.caption.226}%
+\contentsline {figure}{\numberline {118}{\ignorespaces Profile Match Details modal showing deterministic breakdown, actionable tip, and verbatim evidence claims}}{207}{figure.caption.227}%
+\contentsline {figure}{\numberline {119}{\ignorespaces Administrator AI Matching Operations console with per-feature kill switches and audit reason input}}{208}{figure.caption.228}%
+\contentsline {figure}{\numberline {120}{\ignorespaces AI CV Analysis Results modal showing extracted summary, skill proficiency selectors, and verbatim CV evidence}}{208}{figure.caption.229}%

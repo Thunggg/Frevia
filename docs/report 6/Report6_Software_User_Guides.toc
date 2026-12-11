@@ -206,7 +206,7 @@
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{90}{paragraph*.499}%
 \contentsline {subsubsection}{\numberline {3.7.6}M32.06 -- Accept Proposal \& Hire Freelancer (UC-34.06)}{91}{subsubsection.500}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{91}{paragraph*.502}%
-\contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{91}{paragraph*.507}%
+\contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{92}{paragraph*.507}%
 \contentsline {subsubsection}{\numberline {3.7.7}M32.07 -- Reject Proposal (UC-34.07)}{93}{subsubsection.508}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{93}{paragraph*.510}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{93}{paragraph*.513}%
