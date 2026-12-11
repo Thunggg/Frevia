@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  11 DEC 2026 15:22
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  11 DEC 2026 15:40
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1098,47 +1098,47 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 )
 \Hy@SectionHShift=\skip179
 )
-Package hyperref Info: Option `colorlinks' set `true' on input line 263.
+Package hyperref Info: Option `colorlinks' set `true' on input line 265.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 263.
+(hyperref)                removing `subscript' on input line 265.
 
 \ringwidth=\skip180
-LaTeX Font Info:    Trying to load font information for T1+ptm on input line 39
-9.
+LaTeX Font Info:    Trying to load font information for T1+ptm on input line 40
+1.
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1ptm.fd
 File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
 )
 (Report7_Final Project Report.aux)
 \openout1 = `"Report7_Final Project Report.aux"'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 399.
-LaTeX Font Info:    ... okay on input line 399.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 399.
-LaTeX Font Info:    ... okay on input line 399.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 399.
-LaTeX Font Info:    ... okay on input line 399.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 399.
-LaTeX Font Info:    ... okay on input line 399.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 399.
-LaTeX Font Info:    ... okay on input line 399.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 399.
-LaTeX Font Info:    ... okay on input line 399.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 399.
-LaTeX Font Info:    ... okay on input line 399.
-LaTeX Font Info:    Checking defaults for T5/cmr/m/n on input line 399.
-LaTeX Font Info:    Trying to load font information for T5+cmr on input line 39
-9.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 401.
+LaTeX Font Info:    ... okay on input line 401.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 401.
+LaTeX Font Info:    ... okay on input line 401.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 401.
+LaTeX Font Info:    ... okay on input line 401.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 401.
+LaTeX Font Info:    ... okay on input line 401.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 401.
+LaTeX Font Info:    ... okay on input line 401.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 401.
+LaTeX Font Info:    ... okay on input line 401.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 401.
+LaTeX Font Info:    ... okay on input line 401.
+LaTeX Font Info:    Checking defaults for T5/cmr/m/n on input line 401.
+LaTeX Font Info:    Trying to load font information for T5+cmr on input line 40
+1.
 
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/vntex\t5cmr.fd
 File: t5cmr.fd 1999/05/25 v2.5h Standard LaTeX font definitions
 )
-LaTeX Font Info:    ... okay on input line 399.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 399.
-LaTeX Font Info:    ... okay on input line 399.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 399.
-LaTeX Font Info:    ... okay on input line 399.
+LaTeX Font Info:    ... okay on input line 401.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 401.
+LaTeX Font Info:    ... okay on input line 401.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 401.
+LaTeX Font Info:    ... okay on input line 401.
 
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mki
 i
@@ -1205,7 +1205,7 @@ Package caption Info: End \AtBeginDocument code.
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
 \c@lstlisting=\count359
-Package hyperref Info: Link coloring ON on input line 399.
+Package hyperref Info: Link coloring ON on input line 401.
 (Report7_Final Project Report.out) (Report7_Final Project Report.out)
 \@outlinefile=\write3
 \openout3 = `"Report7_Final Project Report.out"'.
@@ -1213,7 +1213,7 @@ Package hyperref Info: Link coloring ON on input line 399.
 
 (cover.tex
 Package hyperref Info: Option `pageanchor' set `false' on input line 7.
-<images/school_logo.png, id=286, 1284.8pt x 500.87125pt>
+<images/school_logo.png, id=358, 1284.8pt x 500.87125pt>
 File: images/school_logo.png Graphic file (type png)
 <use images/school_logo.png>
 Package pdftex.def Info: images/school_logo.png  used on input line 13.
@@ -1304,23 +1304,63 @@ File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 [13]
 ignored error: Infinite glue shrinkage found in box being split [14]) [15]
 (sections/2.Project_Management_Plan.tex
-Underfull \hbox (badness 1205) in paragraph at lines 14--15
-\T1/cmtt/m/n/12 check-types\T1/ptm/m/n/12 ), Jest unit suites (\T1/cmtt/m/n/12 
-pnpm test\T1/ptm/m/n/12 ), and multi-service \T1/cmtt/m/n/12 docker compose
- []
-
+(../Report 2/sections/1.1-scope-and-estimation.tex
 ignored error: Infinite glue shrinkage found in box being split [16]
-<../Report 2/image/team-structure.png, id=747, 3613.5pt x 1758.57pt>
+ignored error: Infinite glue shrinkage found in box being split [17]
+ignored error: Infinite glue shrinkage found in box being split [18]
+ignored error: Infinite glue shrinkage found in box being split [19]
+ignored error: Infinite glue shrinkage found in box being split [20]
+ignored error: Infinite glue shrinkage found in box being split [21]
+ignored error: Infinite glue shrinkage found in box being split [22]
+ignored error: Infinite glue shrinkage found in box being split [23]
+ignored error: Infinite glue shrinkage found in box being split [24]
+ignored error: Infinite glue shrinkage found in box being split [25]
+ignored error: Infinite glue shrinkage found in box being split [26] [27])
+(../Report 2/sections/1.2-project-objectives.tex [28] [29])
+(../Report 2/sections/1.3-project-risk.tex [30]
+ignored error: Infinite glue shrinkage found in box being split [31]
+ignored error: Infinite glue shrinkage found in box being split [32]
+ignored error: Infinite glue shrinkage found in box being split [33])
+(../Report 2/sections/2-management-approach.tex [34] [35])
+(../Report 2/sections/2.1-project-process.tex [36] [37])
+(../Report 2/sections/2.2-quality-management.tex [38] [39] [40])
+(../Report 2/sections/2.3-training-plan.tex [41]
+ignored error: Infinite glue shrinkage found in box being split [42])
+(../Report 2/sections/3-project-deliverables.tex
+ignored error: Infinite glue shrinkage found in box being split [43]
+ignored error: Infinite glue shrinkage found in box being split [44])
+(../Report 2/sections/4-responsibility-assignments.tex)
+(../Report 2/sections/4.1-team-structures.tex [45]
+<../Report 2/image/team-structure.png, id=972, 3613.5pt x 1758.57pt>
 File: ../Report 2/image/team-structure.png Graphic file (type png)
 <use ../Report 2/image/team-structure.png>
 Package pdftex.def Info: ../Report 2/image/team-structure.png  used on input li
-ne 54.
-(pdftex.def)             Requested size: 371.43729pt x 180.751pt.
- [17])
-[18 <../Report 2/image/team-structure.png (PNG copy)>]
+ne 9.
+(pdftex.def)             Requested size: 452.96826pt x 220.43788pt.
+)
+(../Report 2/sections/4.2-role-responsibilities.tex
+ignored error: Infinite glue shrinkage found in box being split [46 <../Report 
+2/image/team-structure.png (PNG copy)>])
+(../Report 2/sections/4.3-responsibility-matrix.tex [47]
+ignored error: Infinite glue shrinkage found in box being split [48]
+ignored error: Infinite glue shrinkage found in box being split [49]
+ignored error: Infinite glue shrinkage found in box being split [50]
+ignored error: Infinite glue shrinkage found in box being split [51])
+(../Report 2/sections/5-project-communications.tex [52]) [53]
+(../Report 2/sections/6.1-document-management.tex [54])
+(../Report 2/sections/6.2-source-code-management.tex [55])
+Underfull \hbox (badness 1237) in paragraph at lines 20--53
+\T1/cmtt/m/n/12 packages/shared-type \T1/ptm/m/n/12 con-tains the Zod schemas a
+nd the types de-rived from them,
+ []
+
+(../Report 2/sections/6.3-tools-infrastructures.tex
+ignored error: Infinite glue shrinkage found in box being split [56]
+ignored error: Infinite glue shrinkage found in box being split [57])
+(../Report 2/sections/references.tex [58])) [59]
 (sections/3.Software_Requirement_Specification.tex
-<../Report 3/image/context_diagram/frevia-context-diagram.pdf, id=759, 1448.531
-7pt x 1220.64026pt>
+<../Report 3/image/context_diagram/frevia-context-diagram.pdf, id=1050, 1448.53
+17pt x 1220.64026pt>
 File: ../Report 3/image/context_diagram/frevia-context-diagram.pdf Graphic file
  (type pdf)
 <use ../Report 3/image/context_diagram/frevia-context-diagram.pdf>
@@ -1328,153 +1368,154 @@ Package pdftex.def Info: ../Report 3/image/context_diagram/frevia-context-diagr
 am.pdf  used on input line 13.
 (pdftex.def)             Requested size: 398.60162pt x 335.89131pt.
 
-ignored error: Infinite glue shrinkage found in box being split [19 <../Report 
+ignored error: Infinite glue shrinkage found in box being split [60 <../Report 
 3/image/context_diagram/frevia-context-diagram.pdf>]
 (../Report 3/sections/2.Subsections/2.2.Subsections/2.2.1.Diagram.tex
-<../Report 3/image/UC_diagram/Guest.pdf, id=792, 688.49219pt x 435.54718pt>
+<../Report 3/image/UC_diagram/Guest.pdf, id=1084, 688.49219pt x 435.54718pt>
 File: ../Report 3/image/UC_diagram/Guest.pdf Graphic file (type pdf)
 <use ../Report 3/image/UC_diagram/Guest.pdf>
 Package pdftex.def Info: ../Report 3/image/UC_diagram/Guest.pdf  used on input 
 line 10.
 (pdftex.def)             Requested size: 452.9775pt x 286.55817pt.
- [20]
-<../Report 3/image/UC_diagram/Client_1.pdf, id=797, 605.3817pt x 357.25468pt>
+ [61]
+<../Report 3/image/UC_diagram/Client_1.pdf, id=1089, 605.3817pt x 357.25468pt>
 File: ../Report 3/image/UC_diagram/Client_1.pdf Graphic file (type pdf)
 <use ../Report 3/image/UC_diagram/Client_1.pdf>
 Package pdftex.def Info: ../Report 3/image/UC_diagram/Client_1.pdf  used on inp
 ut line 24.
 (pdftex.def)             Requested size: 452.96362pt x 267.308pt.
-<../Report 3/image/UC_diagram/Client_2.pdf, id=798, 767.9892pt x 876.1533pt>
+<../Report 3/image/UC_diagram/Client_2.pdf, id=1090, 767.9892pt x 876.1533pt>
 File: ../Report 3/image/UC_diagram/Client_2.pdf Graphic file (type pdf)
 <use ../Report 3/image/UC_diagram/Client_2.pdf>
 Package pdftex.def Info: ../Report 3/image/UC_diagram/Client_2.pdf  used on inp
 ut line 35.
 (pdftex.def)             Requested size: 452.96907pt x 516.76555pt.
 
-[21 <../Report 3/image/UC_diagram/Guest.pdf> <../Report 3/image/UC_diagram/Clie
+[62 <../Report 3/image/UC_diagram/Guest.pdf> <../Report 3/image/UC_diagram/Clie
 nt_1.pdf>]
-<../Report 3/image/UC_diagram/Client_3.pdf, id=831, 803.8833pt x 738.84026pt>
+<../Report 3/image/UC_diagram/Client_3.pdf, id=1123, 803.8833pt x 738.84026pt>
 File: ../Report 3/image/UC_diagram/Client_3.pdf Graphic file (type pdf)
 <use ../Report 3/image/UC_diagram/Client_3.pdf>
 Package pdftex.def Info: ../Report 3/image/UC_diagram/Client_3.pdf  used on inp
 ut line 46.
 (pdftex.def)             Requested size: 452.96828pt x 416.31815pt.
- [22 <../Report 3/image/UC_diagram/Client_2.pdf>]
-<../Report 3/image/UC_diagram/Client_4.pdf, id=850, 774.97525pt x 551.1792pt>
+ [63 <../Report 3/image/UC_diagram/Client_2.pdf>]
+<../Report 3/image/UC_diagram/Client_4.pdf, id=1142, 774.97525pt x 551.1792pt>
 File: ../Report 3/image/UC_diagram/Client_4.pdf Graphic file (type pdf)
 <use ../Report 3/image/UC_diagram/Client_4.pdf>
 Package pdftex.def Info: ../Report 3/image/UC_diagram/Client_4.pdf  used on inp
 ut line 57.
 (pdftex.def)             Requested size: 452.96255pt x 322.15678pt.
- [23 <../Report 3/image/UC_diagram/Client_3.pdf>]
-<../Report 3/image/UC_diagram/Client_5.pdf, id=869, 813.0375pt x 873.2625pt>
+ [64 <../Report 3/image/UC_diagram/Client_3.pdf>]
+<../Report 3/image/UC_diagram/Client_5.pdf, id=1161, 813.0375pt x 873.2625pt>
 File: ../Report 3/image/UC_diagram/Client_5.pdf Graphic file (type pdf)
 <use ../Report 3/image/UC_diagram/Client_5.pdf>
 Package pdftex.def Info: ../Report 3/image/UC_diagram/Client_5.pdf  used on inp
 ut line 68.
 (pdftex.def)             Requested size: 452.96558pt x 486.51859pt.
- [24 <../Report 3/image/UC_diagram/Client_4.pdf>]
-<../Report 3/image/UC_diagram/Client_6.pdf, id=889, 888.1983pt x 1137.28882pt>
+ [65 <../Report 3/image/UC_diagram/Client_4.pdf>]
+<../Report 3/image/UC_diagram/Client_6.pdf, id=1180, 888.1983pt x 1137.28882pt>
+
 File: ../Report 3/image/UC_diagram/Client_6.pdf Graphic file (type pdf)
 <use ../Report 3/image/UC_diagram/Client_6.pdf>
 Package pdftex.def Info: ../Report 3/image/UC_diagram/Client_6.pdf  used on inp
 ut line 79.
 (pdftex.def)             Requested size: 452.9616pt x 579.99228pt.
 
-[25 <../Report 3/image/UC_diagram/Client_5.pdf>]
-<../Report 3/image/UC_diagram/Freelancer_1.pdf, id=908, 681.50606pt x 327.14218
-pt>
+[66 <../Report 3/image/UC_diagram/Client_5.pdf>]
+<../Report 3/image/UC_diagram/Freelancer_1.pdf, id=1200, 681.50606pt x 327.1421
+8pt>
 File: ../Report 3/image/UC_diagram/Freelancer_1.pdf Graphic file (type pdf)
 <use ../Report 3/image/UC_diagram/Freelancer_1.pdf>
 Package pdftex.def Info: ../Report 3/image/UC_diagram/Freelancer_1.pdf  used on
  input line 93.
 (pdftex.def)             Requested size: 452.96706pt x 217.437pt.
- [26 <../Report 3/image/UC_diagram/Client_6.pdf>]
-<../Report 3/image/UC_diagram/Freelancer_2.pdf, id=927, 801.95605pt x 677.65169
-pt>
+ [67 <../Report 3/image/UC_diagram/Client_6.pdf>]
+<../Report 3/image/UC_diagram/Freelancer_2.pdf, id=1219, 801.95605pt x 677.6516
+9pt>
 File: ../Report 3/image/UC_diagram/Freelancer_2.pdf Graphic file (type pdf)
 <use ../Report 3/image/UC_diagram/Freelancer_2.pdf>
 Package pdftex.def Info: ../Report 3/image/UC_diagram/Freelancer_2.pdf  used on
  input line 104.
 (pdftex.def)             Requested size: 452.9714pt x 382.76018pt.
-<../Report 3/image/UC_diagram/Freelancer_3.pdf, id=928, 741.73106pt x 738.84026
-pt>
+<../Report 3/image/UC_diagram/Freelancer_3.pdf, id=1220, 741.73106pt x 738.8402
+6pt>
 File: ../Report 3/image/UC_diagram/Freelancer_3.pdf Graphic file (type pdf)
 <use ../Report 3/image/UC_diagram/Freelancer_3.pdf>
 Package pdftex.def Info: ../Report 3/image/UC_diagram/Freelancer_3.pdf  used on
  input line 115.
 (pdftex.def)             Requested size: 452.96458pt x 451.19922pt.
- [27 <../Report 3/image/UC_diagram/Freelancer_1.pdf> <../Report 3/image/UC_diag
+ [68 <../Report 3/image/UC_diagram/Freelancer_1.pdf> <../Report 3/image/UC_diag
 ram/Freelancer_2.pdf>]
-<../Report 3/image/UC_diagram/Freelancer_4.pdf, id=961, 785.81581pt x 543.95218
-pt>
+<../Report 3/image/UC_diagram/Freelancer_4.pdf, id=1253, 785.81581pt x 543.9521
+8pt>
 File: ../Report 3/image/UC_diagram/Freelancer_4.pdf Graphic file (type pdf)
 <use ../Report 3/image/UC_diagram/Freelancer_4.pdf>
 Package pdftex.def Info: ../Report 3/image/UC_diagram/Freelancer_4.pdf  used on
  input line 126.
 (pdftex.def)             Requested size: 452.9677pt x 313.55026pt.
- [28 <../Report 3/image/UC_diagram/Freelancer_3.pdf>]
-<../Report 3/image/UC_diagram/Freelancer_5.pdf, id=980, 741.73106pt x 862.18106
-pt>
+ [69 <../Report 3/image/UC_diagram/Freelancer_3.pdf>]
+<../Report 3/image/UC_diagram/Freelancer_5.pdf, id=1272, 741.73106pt x 862.1810
+6pt>
 File: ../Report 3/image/UC_diagram/Freelancer_5.pdf Graphic file (type pdf)
 <use ../Report 3/image/UC_diagram/Freelancer_5.pdf>
 Package pdftex.def Info: ../Report 3/image/UC_diagram/Freelancer_5.pdf  used on
  input line 137.
 (pdftex.def)             Requested size: 452.96458pt x 526.5217pt.
- [29 <../Report 3/image/UC_diagram/Freelancer_4.pdf>]
-<../Report 3/image/UC_diagram/Freelancer_6.pdf, id=999, 771.84357pt x 956.61388
-pt>
+ [70 <../Report 3/image/UC_diagram/Freelancer_4.pdf>]
+<../Report 3/image/UC_diagram/Freelancer_6.pdf, id=1291, 771.84357pt x 956.6138
+8pt>
 File: ../Report 3/image/UC_diagram/Freelancer_6.pdf Graphic file (type pdf)
 <use ../Report 3/image/UC_diagram/Freelancer_6.pdf>
 Package pdftex.def Info: ../Report 3/image/UC_diagram/Freelancer_6.pdf  used on
  input line 148.
 (pdftex.def)             Requested size: 452.98119pt x 561.41957pt.
- [30 <../Report 3/image/UC_diagram/Freelancer_5.pdf>]
-<../Report 3/image/UC_diagram/Freelancer_7.pdf, id=1019, 734.745pt x 840.01831p
+ [71 <../Report 3/image/UC_diagram/Freelancer_5.pdf>]
+<../Report 3/image/UC_diagram/Freelancer_7.pdf, id=1310, 734.745pt x 840.01831p
 t>
 File: ../Report 3/image/UC_diagram/Freelancer_7.pdf Graphic file (type pdf)
 <use ../Report 3/image/UC_diagram/Freelancer_7.pdf>
 Package pdftex.def Info: ../Report 3/image/UC_diagram/Freelancer_7.pdf  used on
  input line 159.
 (pdftex.def)             Requested size: 452.98102pt x 517.88356pt.
- [31 <../Report 3/image/UC_diagram/Freelancer_6.pdf>]
-<../Report 3/image/UC_diagram/Admin_1.pdf, id=1038, 621.28107pt x 270.0489pt>
+ [72 <../Report 3/image/UC_diagram/Freelancer_6.pdf>]
+<../Report 3/image/UC_diagram/Admin_1.pdf, id=1330, 621.28107pt x 270.0489pt>
 File: ../Report 3/image/UC_diagram/Admin_1.pdf Graphic file (type pdf)
 <use ../Report 3/image/UC_diagram/Admin_1.pdf>
 Package pdftex.def Info: ../Report 3/image/UC_diagram/Admin_1.pdf  used on inpu
 t line 173.
 (pdftex.def)             Requested size: 452.98158pt x 196.89507pt.
- [32 <../Report 3/image/UC_diagram/Freelancer_7.pdf>]
-<../Report 3/image/UC_diagram/Admin_2.pdf, id=1057, 754.73969pt x 774.97525pt>
+ [73 <../Report 3/image/UC_diagram/Freelancer_7.pdf>]
+<../Report 3/image/UC_diagram/Admin_2.pdf, id=1349, 754.73969pt x 774.97525pt>
 File: ../Report 3/image/UC_diagram/Admin_2.pdf Graphic file (type pdf)
 <use ../Report 3/image/UC_diagram/Admin_2.pdf>
 Package pdftex.def Info: ../Report 3/image/UC_diagram/Admin_2.pdf  used on inpu
 t line 184.
 (pdftex.def)             Requested size: 452.97398pt x 465.11882pt.
- [33 <../Report 3/image/UC_diagram/Admin_1.pdf>]
-<../Report 3/image/UC_diagram/Admin_3.pdf, id=1076, 821.9508pt x 851.09969pt>
+ [74 <../Report 3/image/UC_diagram/Admin_1.pdf>]
+<../Report 3/image/UC_diagram/Admin_3.pdf, id=1368, 821.9508pt x 851.09969pt>
 File: ../Report 3/image/UC_diagram/Admin_3.pdf Graphic file (type pdf)
 <use ../Report 3/image/UC_diagram/Admin_3.pdf>
 Package pdftex.def Info: ../Report 3/image/UC_diagram/Admin_3.pdf  used on inpu
 t line 195.
 (pdftex.def)             Requested size: 452.96483pt x 469.02834pt.
- [34 <../Report 3/image/UC_diagram/Admin_2.pdf>]
-<../Report 3/image/UC_diagram/Admin_4.pdf, id=1095, 754.73969pt x 843.15pt>
+ [75 <../Report 3/image/UC_diagram/Admin_2.pdf>]
+<../Report 3/image/UC_diagram/Admin_4.pdf, id=1387, 754.73969pt x 843.15pt>
 File: ../Report 3/image/UC_diagram/Admin_4.pdf Graphic file (type pdf)
 <use ../Report 3/image/UC_diagram/Admin_4.pdf>
 Package pdftex.def Info: ../Report 3/image/UC_diagram/Admin_4.pdf  used on inpu
 t line 206.
 (pdftex.def)             Requested size: 452.97398pt x 506.03542pt.
- [35 <../Report 3/image/UC_diagram/Admin_3.pdf>]
-<../Report 3/image/UC_diagram/Expert.pdf, id=1114, 846.0408pt x 688.49219pt>
+ [76 <../Report 3/image/UC_diagram/Admin_3.pdf>]
+<../Report 3/image/UC_diagram/Expert.pdf, id=1406, 846.0408pt x 688.49219pt>
 File: ../Report 3/image/UC_diagram/Expert.pdf Graphic file (type pdf)
 <use ../Report 3/image/UC_diagram/Expert.pdf>
 Package pdftex.def Info: ../Report 3/image/UC_diagram/Expert.pdf  used on input
  line 220.
 (pdftex.def)             Requested size: 452.96947pt x 368.61807pt.
-) [36 <../Report 3/image/UC_diagram/Admin_4.pdf>]
+) [77 <../Report 3/image/UC_diagram/Admin_4.pdf>]
 (../Report 3/sections/2.Subsections/2.2.Subsections/2.2.2.Use_Case_Description.
-tex [37 <../Report 3/image/UC_diagram/Expert.pdf>]
+tex [78 <../Report 3/image/UC_diagram/Expert.pdf>]
 Overfull \hbox (2.68752pt too wide) in alignment at lines 6--13
  [] [] [] [] [] 
  []
@@ -1515,34 +1556,34 @@ Overfull \hbox (2.68752pt too wide) in alignment at lines 427--478
  [] [] [] [] [] 
  []
 
-ignored error: Infinite glue shrinkage found in box being split [38]
-ignored error: Infinite glue shrinkage found in box being split [39]
-ignored error: Infinite glue shrinkage found in box being split [40]
-ignored error: Infinite glue shrinkage found in box being split [41]
-ignored error: Infinite glue shrinkage found in box being split [42]
-ignored error: Infinite glue shrinkage found in box being split [43]
-ignored error: Infinite glue shrinkage found in box being split [44]
-ignored error: Infinite glue shrinkage found in box being split [45]
-ignored error: Infinite glue shrinkage found in box being split [46]
-ignored error: Infinite glue shrinkage found in box being split [47]
-ignored error: Infinite glue shrinkage found in box being split [48]
-ignored error: Infinite glue shrinkage found in box being split [49]
-ignored error: Infinite glue shrinkage found in box being split [50]
-ignored error: Infinite glue shrinkage found in box being split [51]
-ignored error: Infinite glue shrinkage found in box being split [52]
-ignored error: Infinite glue shrinkage found in box being split [53]
-ignored error: Infinite glue shrinkage found in box being split [54]
-ignored error: Infinite glue shrinkage found in box being split [55]
-ignored error: Infinite glue shrinkage found in box being split [56]
-ignored error: Infinite glue shrinkage found in box being split [57]
-ignored error: Infinite glue shrinkage found in box being split [58]
-ignored error: Infinite glue shrinkage found in box being split [59]
-ignored error: Infinite glue shrinkage found in box being split [60]
-ignored error: Infinite glue shrinkage found in box being split [61]
-ignored error: Infinite glue shrinkage found in box being split [62]
-ignored error: Infinite glue shrinkage found in box being split [63])) [64]
-(sections/4.Software_Design_Description.tex
-<../Report 4/images/architecture/frevia-overall-architecture.pdf, id=1266, 1294
+ignored error: Infinite glue shrinkage found in box being split [79]
+ignored error: Infinite glue shrinkage found in box being split [80]
+ignored error: Infinite glue shrinkage found in box being split [81]
+ignored error: Infinite glue shrinkage found in box being split [82]
+ignored error: Infinite glue shrinkage found in box being split [83]
+ignored error: Infinite glue shrinkage found in box being split [84]
+ignored error: Infinite glue shrinkage found in box being split [85]
+ignored error: Infinite glue shrinkage found in box being split [86]
+ignored error: Infinite glue shrinkage found in box being split [87]
+ignored error: Infinite glue shrinkage found in box being split [88]
+ignored error: Infinite glue shrinkage found in box being split [89]
+ignored error: Infinite glue shrinkage found in box being split [90]
+ignored error: Infinite glue shrinkage found in box being split [91]
+ignored error: Infinite glue shrinkage found in box being split [92]
+ignored error: Infinite glue shrinkage found in box being split [93]
+ignored error: Infinite glue shrinkage found in box being split [94]
+ignored error: Infinite glue shrinkage found in box being split [95]
+ignored error: Infinite glue shrinkage found in box being split [96]
+ignored error: Infinite glue shrinkage found in box being split [97]
+ignored error: Infinite glue shrinkage found in box being split [98]
+ignored error: Infinite glue shrinkage found in box being split [99]
+ignored error: Infinite glue shrinkage found in box being split [100]
+ignored error: Infinite glue shrinkage found in box being split [101]
+ignored error: Infinite glue shrinkage found in box being split [102]
+ignored error: Infinite glue shrinkage found in box being split [103]
+ignored error: Infinite glue shrinkage found in box being split [104]))
+[105] (sections/4.Software_Design_Description.tex
+<../Report 4/images/architecture/frevia-overall-architecture.pdf, id=1558, 1294
 .8375pt x 504.92638pt>
 File: ../Report 4/images/architecture/frevia-overall-architecture.pdf Graphic f
 ile (type pdf)
@@ -1550,39 +1591,28 @@ ile (type pdf)
 Package pdftex.def Info: ../Report 4/images/architecture/frevia-overall-archite
 cture.pdf  used on input line 13.
 (pdftex.def)             Requested size: 430.3206pt x 167.80501pt.
- [65 <../Report 4/images/architecture/frevia-overall-architecture.pdf>] [66]
+ [106 <../Report 4/images/architecture/frevia-overall-architecture.pdf>] [107]
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <12> not available
 (Font)              Font shape `T1/cmtt/m/n' tried instead on input line 58.
- [67]
+ [108]
 Underfull \hbox (badness 10000) in paragraph at lines 73--74
-[][][][][][][] [][]\T1/ptm/m/n/12 Com[]-[]putes[] [][][]1024[]-
+[][][][][][][] \T1/ptm/m/n/12 Com-putes 1024-
  []
 
 
 Underfull \hbox (badness 2213) in paragraph at lines 73--74
-[]\T1/ptm/m/n/12 di[]-[]men[]-[]sional[] [][][]dense[] [][][]se[]-[]man[]-[]tic
-[] [][][]em[]-[]bed[]-[]dings[] [][][]via[] [][][]\T1/cmtt/m/n/12 BAAI/bge-m3[]
- [][][]\T1/ptm/m/n/12 stored[] [][][]in[] [][][]Post[]-[]greSQL[]
+\T1/ptm/m/n/12 dimensional dense se-man-tic em-bed-dings via \T1/cmtt/m/n/12 BA
+AI/bge-m3 \T1/ptm/m/n/12 stored in Post-greSQL
  []
 
 
-Underfull \hbox (badness 1019) in paragraph at lines 73--74
-[][][]\T1/cmtt/m/n/12 pgvector[] [][][]\T1/ptm/m/n/12 (HNSW[] [][][]co[]-[]sine
-[] [][][]in[]-[]dex[] [][][]un[]-[]der[] [][][]the[] [][][]\T1/cmtt/m/n/12 ai[]
- [][][]\T1/ptm/m/n/12 schema),[] [][][]ex[]-[]e[]-[]cutes[] [][][]two[]-[]stage
-[] [][][]hy[]-[]brid[]
+Underfull \hbox (badness 2486) in paragraph at lines 73--74
+\T1/ptm/m/n/12 key, \T1/cmtt/m/n/12 gemini-3.5-flash-lite\T1/ptm/m/n/12 , pri-m
+ary) with op-tional lo-cal Ol-lama (\T1/cmtt/m/n/12 qwen3:4b\T1/ptm/m/n/12 )
  []
 
-
-Underfull \hbox (badness 3058) in paragraph at lines 73--74
-[][][]\T1/ptm/m/n/12 key,[] [][][]\T1/cmtt/m/n/12 gemini-3.5-flash-lite[]\T1/pt
-m/m/n/12 ,[] [][][]pri[]-[]mary)[] [][][]with[] [][][]op[]-[]tional[] [][][]lo[
-]-[]cal[] [][][]Ol[]-[]lama[] [][][]([]\T1/cmtt/m/n/12 qwen3:4b[]\T1/ptm/m/n/12
- )[]
- []
-
-[68]
-<../Report 4/images/architecture/frevia-package-diagram.pdf, id=1319, 1100.1902
+[109]
+<../Report 4/images/architecture/frevia-package-diagram.pdf, id=1610, 1100.1902
 6pt x 745.82639pt>
 File: ../Report 4/images/architecture/frevia-package-diagram.pdf Graphic file (
 type pdf)
@@ -1590,25 +1620,25 @@ type pdf)
 Package pdftex.def Info: ../Report 4/images/architecture/frevia-package-diagram
 .pdf  used on input line 95.
 (pdftex.def)             Requested size: 430.31476pt x 291.71327pt.
- [69 <../Report 4/images/architecture/frevia-package-diagram.pdf>]
-ignored error: Infinite glue shrinkage found in box being split [70]
-ignored error: Infinite glue shrinkage found in box being split [71]
-ignored error: Infinite glue shrinkage found in box being split [72] [73]
-Overfull \hbox (6.5215pt too wide) in paragraph at lines 221--228
-[][][]\T1/ptm/m/n/12 vec[]-[]tor[] [][][]em[]-[]bed[]-[]dings[] [][][]and[] [][
-][]back[]-[]ground[] [][][]job[] [][][]ta[]-[]bles[] [][][]([]\T1/cmtt/m/n/12 a
-i.processing_jobs[]\T1/ptm/m/n/12 ,[] [][][]\T1/cmtt/m/n/12 ai.match_dismissals
-[]\T1/ptm/m/n/12 ,[]
+ [110 <../Report 4/images/architecture/frevia-package-diagram.pdf>]
+ignored error: Infinite glue shrinkage found in box being split [111]
+ignored error: Infinite glue shrinkage found in box being split [112]
+ignored error: Infinite glue shrinkage found in box being split [113]
+ignored error: Infinite glue shrinkage found in box being split [114]
+Overfull \hbox (6.6655pt too wide) in paragraph at lines 221--228
+\T1/ptm/m/n/12 vec-tor em-bed-dings and back-ground job ta-bles (\T1/cmtt/m/n/1
+2 ai.processing_jobs\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 ai.match_dismissals\T1/ptm
+/m/n/12 ,
  []
 
-[74]
-<../Report 4/images/database/erd.pdf, id=1375, 3315.26569pt x 2512.34605pt>
+[115]
+<../Report 4/images/database/erd.pdf, id=1666, 3315.26569pt x 2512.34605pt>
 File: ../Report 4/images/database/erd.pdf Graphic file (type pdf)
 <use ../Report 4/images/database/erd.pdf>
 Package pdftex.def Info: ../Report 4/images/database/erd.pdf  used on input lin
 e 236.
 (pdftex.def)             Requested size: 430.29146pt x 326.07976pt.
-
+ [116]
 Underfull \hbox (badness 10000) in paragraph at lines 245--246
 \T1/cmtt/m/n/12 SocialLink\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 Certificate\T1/ptm/m
 /n/12 , \T1/cmtt/m/n/12 IdVerificationDocument\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 
@@ -1621,46 +1651,23 @@ Underfull \hbox (badness 1308) in paragraph at lines 245--246
 /cmtt/m/n/12 DocumentProcessingJob\T1/ptm/m/n/12 ,
  []
 
-[75 <../Report 4/images/database/erd.pdf>] [76]
-Overfull \hbox (2.88713pt too wide) in alignment at lines 262--268
- [] [] [] 
- []
-
-
-Overfull \hbox (2.88713pt too wide) in alignment at lines 268--271
- [] [] [] 
- []
-
-
-Overfull \hbox (2.88713pt too wide) in alignment at lines 271--272
- [] [] [] 
- []
-
-
-Overfull \hbox (2.88713pt too wide) in alignment at lines 272--273
- [] [] [] 
- []
-
-
-Overfull \hbox (2.88713pt too wide) in alignment at lines 273--487
- [] [] [] 
- []
-
-ignored error: Infinite glue shrinkage found in box being split [77]
-ignored error: Infinite glue shrinkage found in box being split [78]
-ignored error: Infinite glue shrinkage found in box being split [79]
-ignored error: Infinite glue shrinkage found in box being split [80]
-ignored error: Infinite glue shrinkage found in box being split [81]
-ignored error: Infinite glue shrinkage found in box being split [82]
-ignored error: Infinite glue shrinkage found in box being split [83]
-ignored error: Infinite glue shrinkage found in box being split [84]
-ignored error: Infinite glue shrinkage found in box being split [85]
+[117 <../Report 4/images/database/erd.pdf>] [118]
+ignored error: Infinite glue shrinkage found in box being split [119]
+ignored error: Infinite glue shrinkage found in box being split [120]
+ignored error: Infinite glue shrinkage found in box being split [121]
+ignored error: Infinite glue shrinkage found in box being split [122]
+ignored error: Infinite glue shrinkage found in box being split [123]
+ignored error: Infinite glue shrinkage found in box being split [124]
+ignored error: Infinite glue shrinkage found in box being split [125]
+ignored error: Infinite glue shrinkage found in box being split [126]
+ignored error: Infinite glue shrinkage found in box being split [127]
 Overfull \hbox (7.72017pt too wide) in paragraph at lines 512--512
 \T1/cmtt/m/n/10.95 identity-verifications\T1/ptm/m/n/10.95 , 
  []
 
-ignored error: Infinite glue shrinkage found in box being split [86] [87]
-<../Report 4/images/sprint1/tthuan/classDiagram/AuthClasses.pdf, id=1446, 2608.
+[128]
+ignored error: Infinite glue shrinkage found in box being split [129]
+<../Report 4/images/sprint1/tthuan/classDiagram/AuthClasses.pdf, id=1741, 2608.
 70605pt x 1552.84132pt>
 File: ../Report 4/images/sprint1/tthuan/classDiagram/AuthClasses.pdf Graphic fi
 le (type pdf)
@@ -1668,7 +1675,8 @@ le (type pdf)
 Package pdftex.def Info: ../Report 4/images/sprint1/tthuan/classDiagram/AuthCla
 sses.pdf  used on input line 531.
 (pdftex.def)             Requested size: 416.72481pt x 248.05688pt.
-<../Report 4/images/sprint1/tthuan/sequences/Register.pdf, id=1447, 1376.26169p
+ [130]
+<../Report 4/images/sprint1/tthuan/sequences/Register.pdf, id=1746, 1376.26169p
 t x 3461.97394pt>
 File: ../Report 4/images/sprint1/tthuan/sequences/Register.pdf Graphic file (ty
 pe pdf)
@@ -1676,7 +1684,7 @@ pe pdf)
 Package pdftex.def Info: ../Report 4/images/sprint1/tthuan/sequences/Register.p
 df  used on input line 534.
 (pdftex.def)             Requested size: 236.69139pt x 595.3951pt.
-<../Report 4/images/sprint1/tthuan/sequences/Login.pdf, id=1448, 1809.64081pt x
+<../Report 4/images/sprint1/tthuan/sequences/Login.pdf, id=1747, 1809.64081pt x
  2901.88144pt>
 File: ../Report 4/images/sprint1/tthuan/sequences/Login.pdf Graphic file (type 
 pdf)
@@ -1685,9 +1693,9 @@ Package pdftex.def Info: ../Report 4/images/sprint1/tthuan/sequences/Login.pdf
  used on input line 535.
 (pdftex.def)             Requested size: 371.31012pt x 595.42091pt.
 
-[88 <../Report 4/images/sprint1/tthuan/classDiagram/AuthClasses.pdf>] [89 <../R
-eport 4/images/sprint1/tthuan/sequences/Register.pdf>]
-<../Report 4/images/sprint2/tthuan/classDiagram/PermissionManagement.pdf, id=14
+[131 <../Report 4/images/sprint1/tthuan/classDiagram/AuthClasses.pdf>] [132 <..
+/Report 4/images/sprint1/tthuan/sequences/Register.pdf>]
+<../Report 4/images/sprint2/tthuan/classDiagram/PermissionManagement.pdf, id=17
 80, 1475.5125pt x 505.89pt>
 File: ../Report 4/images/sprint2/tthuan/classDiagram/PermissionManagement.pdf G
 raphic file (type pdf)
@@ -1695,8 +1703,8 @@ raphic file (type pdf)
 Package pdftex.def Info: ../Report 4/images/sprint2/tthuan/classDiagram/Permiss
 ionManagement.pdf  used on input line 538.
 (pdftex.def)             Requested size: 416.72049pt x 142.87558pt.
- [90 <../Report 4/images/sprint1/tthuan/sequences/Login.pdf>]
-<../Report 4/images/sprint1/tthuan/sequences/UpdateRolePermissions.pdf, id=1496
+ [133 <../Report 4/images/sprint1/tthuan/sequences/Login.pdf>]
+<../Report 4/images/sprint1/tthuan/sequences/UpdateRolePermissions.pdf, id=1795
 , 1361.085pt x 2319.62607pt>
 File: ../Report 4/images/sprint1/tthuan/sequences/UpdateRolePermissions.pdf Gra
 phic file (type pdf)
@@ -1704,9 +1712,9 @@ phic file (type pdf)
 Package pdftex.def Info: ../Report 4/images/sprint1/tthuan/sequences/UpdateRole
 Permissions.pdf  used on input line 541.
 (pdftex.def)             Requested size: 349.38777pt x 595.44333pt.
- [91 <../Report 4/images/sprint2/tthuan/classDiagram/PermissionManagement.pdf>]
- [92 <../Report 4/images/sprint1/tthuan/sequences/UpdateRolePermissions.pdf>]
-<../Report 4/images/sprint1/nhuy/classDiagram/ProfileManagement.pdf, id=1533, 1
+ [134 <../Report 4/images/sprint2/tthuan/classDiagram/PermissionManagement.pdf>
+] [135 <../Report 4/images/sprint1/tthuan/sequences/UpdateRolePermissions.pdf>]
+<../Report 4/images/sprint1/nhuy/classDiagram/ProfileManagement.pdf, id=1832, 1
 768.68776pt x 619.35388pt>
 File: ../Report 4/images/sprint1/nhuy/classDiagram/ProfileManagement.pdf Graphi
 c file (type pdf)
@@ -1714,7 +1722,7 @@ c file (type pdf)
 Package pdftex.def Info: ../Report 4/images/sprint1/nhuy/classDiagram/ProfileMa
 nagement.pdf  used on input line 547.
 (pdftex.def)             Requested size: 416.7212pt x 145.9262pt.
-<../Report 4/images/sprint5/nhuy/classDiagram/CVManagement.pdf, id=1534, 1932.2
+<../Report 4/images/sprint5/nhuy/classDiagram/CVManagement.pdf, id=1833, 1932.2
 5882pt x 824.11888pt>
 File: ../Report 4/images/sprint5/nhuy/classDiagram/CVManagement.pdf Graphic fil
 e (type pdf)
@@ -1722,7 +1730,7 @@ e (type pdf)
 Package pdftex.def Info: ../Report 4/images/sprint5/nhuy/classDiagram/CVManagem
 ent.pdf  used on input line 548.
 (pdftex.def)             Requested size: 416.72484pt x 177.7354pt.
-<../Report 4/images/sprint5/nhuy/sequences/UC-07.03-upload-cv.pdf, id=1535, 159
+<../Report 4/images/sprint5/nhuy/sequences/UC-07.03-upload-cv.pdf, id=1834, 159
 5.9625pt x 2168.1pt>
 File: ../Report 4/images/sprint5/nhuy/sequences/UC-07.03-upload-cv.pdf Graphic 
 file (type pdf)
@@ -1730,9 +1738,9 @@ file (type pdf)
 Package pdftex.def Info: ../Report 4/images/sprint5/nhuy/sequences/UC-07.03-upl
 oad-cv.pdf  used on input line 551.
 (pdftex.def)             Requested size: 385.01137pt x 523.03432pt.
- [93 <../Report 4/images/sprint1/nhuy/classDiagram/ProfileManagement.pdf> <../R
-eport 4/images/sprint5/nhuy/classDiagram/CVManagement.pdf>]
-<../Report 4/images/sprint2/nhuy/classDiagram/IdentityVerification.pdf, id=1566
+ [136 <../Report 4/images/sprint1/nhuy/classDiagram/ProfileManagement.pdf> <../
+Report 4/images/sprint5/nhuy/classDiagram/CVManagement.pdf>]
+<../Report 4/images/sprint2/nhuy/classDiagram/IdentityVerification.pdf, id=1865
 , 1404.20605pt x 765.82106pt>
 File: ../Report 4/images/sprint2/nhuy/classDiagram/IdentityVerification.pdf Gra
 phic file (type pdf)
@@ -1740,9 +1748,9 @@ phic file (type pdf)
 Package pdftex.def Info: ../Report 4/images/sprint2/nhuy/classDiagram/IdentityV
 erification.pdf  used on input line 554.
 (pdftex.def)             Requested size: 416.72267pt x 227.27077pt.
- [94 <../Report 4/images/sprint5/nhuy/sequences/UC-07.03-upload-cv.pdf>]
+ [137 <../Report 4/images/sprint5/nhuy/sequences/UC-07.03-upload-cv.pdf>]
 <../Report 4/images/sprint2/nhuy/sequences/UC-20.01-upload-identity-documents.p
-df, id=1586, 956.61388pt x 2212.18462pt>
+df, id=1885, 956.61388pt x 2212.18462pt>
 File: ../Report 4/images/sprint2/nhuy/sequences/UC-20.01-upload-identity-docume
 nts.pdf Graphic file (type pdf)
 <use ../Report 4/images/sprint2/nhuy/sequences/UC-20.01-upload-identity-documen
@@ -1750,11 +1758,11 @@ ts.pdf>
 Package pdftex.def Info: ../Report 4/images/sprint2/nhuy/sequences/UC-20.01-upl
 oad-identity-documents.pdf  used on input line 557.
 (pdftex.def)             Requested size: 257.48637pt x 595.4413pt.
- [95 <../Report 4/images/sprint2/nhuy/classDiagram/IdentityVerification.pdf>] [
-96 <../Report 4/images/sprint2/nhuy/sequences/UC-20.01-upload-identity-document
-s.pdf>]
+ [138 <../Report 4/images/sprint2/nhuy/classDiagram/IdentityVerification.pdf>] 
+[139 <../Report 4/images/sprint2/nhuy/sequences/UC-20.01-upload-identity-docume
+nts.pdf>]
 <../Report 4/images/sprint1/ptai/class-diagrams/UC-11_Job_Management_Class_Diag
-ram.pdf, id=1619, 1703.40382pt x 1391.1975pt>
+ram.pdf, id=1918, 1703.40382pt x 1391.1975pt>
 File: ../Report 4/images/sprint1/ptai/class-diagrams/UC-11_Job_Management_Class
 _Diagram.pdf Graphic file (type pdf)
 <use ../Report 4/images/sprint1/ptai/class-diagrams/UC-11_Job_Management_Class_
@@ -1762,7 +1770,7 @@ Diagram.pdf>
 Package pdftex.def Info: ../Report 4/images/sprint1/ptai/class-diagrams/UC-11_J
 ob_Management_Class_Diagram.pdf  used on input line 563.
 (pdftex.def)             Requested size: 416.72679pt x 340.34752pt.
-<../Report 4/images/sprint1/ptai/UC-11.02_-_Create_Job.pdf, id=1620, 956.61388p
+<../Report 4/images/sprint1/ptai/UC-11.02_-_Create_Job.pdf, id=1919, 956.61388p
 t x 2760.23212pt>
 File: ../Report 4/images/sprint1/ptai/UC-11.02_-_Create_Job.pdf Graphic file (t
 ype pdf)
@@ -1770,10 +1778,10 @@ ype pdf)
 Package pdftex.def Info: ../Report 4/images/sprint1/ptai/UC-11.02_-_Create_Job.
 pdf  used on input line 566.
 (pdftex.def)             Requested size: 206.35402pt x 595.41788pt.
- [97 <../Report 4/images/sprint1/ptai/class-diagrams/UC-11_Job_Management_Class
-_Diagram.pdf>]
+ [140 <../Report 4/images/sprint1/ptai/class-diagrams/UC-11_Job_Management_Clas
+s_Diagram.pdf>]
 <../Report 4/images/sprint3/ptai/class-diagrams/UC-34_Freelancer_Proposal_Manag
-ement_Class_Diagram.pdf, id=1638, 1544.6508pt x 1223.53107pt>
+ement_Class_Diagram.pdf, id=1937, 1544.6508pt x 1223.53107pt>
 File: ../Report 4/images/sprint3/ptai/class-diagrams/UC-34_Freelancer_Proposal_
 Management_Class_Diagram.pdf Graphic file (type pdf)
 <use ../Report 4/images/sprint3/ptai/class-diagrams/UC-34_Freelancer_Proposal_M
@@ -1781,8 +1789,8 @@ anagement_Class_Diagram.pdf>
 Package pdftex.def Info: ../Report 4/images/sprint3/ptai/class-diagrams/UC-34_F
 reelancer_Proposal_Management_Class_Diagram.pdf  used on input line 569.
 (pdftex.def)             Requested size: 416.73132pt x 330.09642pt.
- [98 <../Report 4/images/sprint1/ptai/UC-11.02_-_Create_Job.pdf>]
-<../Report 4/images/sprint3/ptai/UC-34.03_-_Submit_Proposal.pdf, id=1653, 956.6
+ [141 <../Report 4/images/sprint1/ptai/UC-11.02_-_Create_Job.pdf>]
+<../Report 4/images/sprint3/ptai/UC-34.03_-_Submit_Proposal.pdf, id=1952, 956.6
 1388pt x 2804.55763pt>
 File: ../Report 4/images/sprint3/ptai/UC-34.03_-_Submit_Proposal.pdf Graphic fi
 le (type pdf)
@@ -1790,7 +1798,7 @@ le (type pdf)
 Package pdftex.def Info: ../Report 4/images/sprint3/ptai/UC-34.03_-_Submit_Prop
 osal.pdf  used on input line 572.
 (pdftex.def)             Requested size: 203.09894pt x 595.4364pt.
-<../Report 4/images/sprint3/ptai/UC-34.06_-_Accept_Proposal.pdf, id=1654, 956.6
+<../Report 4/images/sprint3/ptai/UC-34.06_-_Accept_Proposal.pdf, id=1953, 956.6
 1388pt x 2860.6875pt>
 File: ../Report 4/images/sprint3/ptai/UC-34.06_-_Accept_Proposal.pdf Graphic fi
 le (type pdf)
@@ -1798,10 +1806,10 @@ le (type pdf)
 Package pdftex.def Info: ../Report 4/images/sprint3/ptai/UC-34.06_-_Accept_Prop
 osal.pdf  used on input line 573.
 (pdftex.def)             Requested size: 199.11404pt x 595.43675pt.
- [99 <../Report 4/images/sprint3/ptai/class-diagrams/UC-34_Freelancer_Proposal_
-Management_Class_Diagram.pdf>] [100 <../Report 4/images/sprint3/ptai/UC-34.03_-
-_Submit_Proposal.pdf>]
-<../Report 4/images/sprint1/ntin/classDiagram/ContractManagement.pdf, id=1686, 
+ [142 <../Report 4/images/sprint3/ptai/class-diagrams/UC-34_Freelancer_Proposal
+_Management_Class_Diagram.pdf>] [143 <../Report 4/images/sprint3/ptai/UC-34.03_
+-_Submit_Proposal.pdf>]
+<../Report 4/images/sprint1/ntin/classDiagram/ContractManagement.pdf, id=1985, 
 2602.68356pt x 1296.76462pt>
 File: ../Report 4/images/sprint1/ntin/classDiagram/ContractManagement.pdf Graph
 ic file (type pdf)
@@ -1809,7 +1817,7 @@ ic file (type pdf)
 Package pdftex.def Info: ../Report 4/images/sprint1/ntin/classDiagram/ContractM
 anagement.pdf  used on input line 579.
 (pdftex.def)             Requested size: 416.71588pt x 207.62508pt.
-<../Report 4/images/sprint1/ntin/classDiagram/SharedFileManagement.pdf, id=1687
+<../Report 4/images/sprint1/ntin/classDiagram/SharedFileManagement.pdf, id=1986
 , 1707.2583pt x 744.86276pt>
 File: ../Report 4/images/sprint1/ntin/classDiagram/SharedFileManagement.pdf Gra
 phic file (type pdf)
@@ -1817,8 +1825,8 @@ phic file (type pdf)
 Package pdftex.def Info: ../Report 4/images/sprint1/ntin/classDiagram/SharedFil
 eManagement.pdf  used on input line 580.
 (pdftex.def)             Requested size: 416.70589pt x 181.80534pt.
- [101 <../Report 4/images/sprint3/ptai/UC-34.06_-_Accept_Proposal.pdf>]
-<../Report 4/images/sprint1/ntin/sequences/UC-13.01-create-contract.pdf, id=170
+ [144 <../Report 4/images/sprint3/ptai/UC-34.06_-_Accept_Proposal.pdf>]
+<../Report 4/images/sprint1/ntin/sequences/UC-13.01-create-contract.pdf, id=200
 2, 1146.20212pt x 2950.06143pt>
 File: ../Report 4/images/sprint1/ntin/sequences/UC-13.01-create-contract.pdf Gr
 aphic file (type pdf)
@@ -1826,7 +1834,7 @@ aphic file (type pdf)
 Package pdftex.def Info: ../Report 4/images/sprint1/ntin/sequences/UC-13.01-cre
 ate-contract.pdf  used on input line 583.
 (pdftex.def)             Requested size: 231.33511pt x 595.40355pt.
-<../Report 4/images/sprint1/ntin/sequences/UC-13.06-sign-contract.pdf, id=1703,
+<../Report 4/images/sprint1/ntin/sequences/UC-13.06-sign-contract.pdf, id=2003,
  1258.7025pt x 2335.76643pt>
 File: ../Report 4/images/sprint1/ntin/sequences/UC-13.06-sign-contract.pdf Grap
 hic file (type pdf)
@@ -1834,10 +1842,10 @@ hic file (type pdf)
 Package pdftex.def Info: ../Report 4/images/sprint1/ntin/sequences/UC-13.06-sig
 n-contract.pdf  used on input line 584.
 (pdftex.def)             Requested size: 320.85925pt x 595.41655pt.
- [102 <../Report 4/images/sprint1/ntin/classDiagram/ContractManagement.pdf> <..
+ [145 <../Report 4/images/sprint1/ntin/classDiagram/ContractManagement.pdf> <..
 /Report 4/images/sprint1/ntin/classDiagram/SharedFileManagement.pdf>]
 <../Report 4/images/sprint1/ntin/sequences/UC-13.10-upload-contract-file.pdf, i
-d=1735, 1273.8792pt x 2099.92514pt>
+d=2034, 1273.8792pt x 2099.92514pt>
 File: ../Report 4/images/sprint1/ntin/sequences/UC-13.10-upload-contract-file.p
 df Graphic file (type pdf)
 <use ../Report 4/images/sprint1/ntin/sequences/UC-13.10-upload-contract-file.pd
@@ -1845,9 +1853,9 @@ f>
 Package pdftex.def Info: ../Report 4/images/sprint1/ntin/sequences/UC-13.10-upl
 oad-contract-file.pdf  used on input line 585.
 (pdftex.def)             Requested size: 361.21275pt x 595.44089pt.
- [103 <../Report 4/images/sprint1/ntin/sequences/UC-13.01-create-contract.pdf>]
- [104 <../Report 4/images/sprint1/ntin/sequences/UC-13.06-sign-contract.pdf>]
-<../Report 4/images/sprint2/ntin/classDiagram/MilestoneManagement.pdf, id=1762,
+ [146 <../Report 4/images/sprint1/ntin/sequences/UC-13.01-create-contract.pdf>]
+ [147 <../Report 4/images/sprint1/ntin/sequences/UC-13.06-sign-contract.pdf>]
+<../Report 4/images/sprint2/ntin/classDiagram/MilestoneManagement.pdf, id=2061,
  2132.92856pt x 677.65169pt>
 File: ../Report 4/images/sprint2/ntin/classDiagram/MilestoneManagement.pdf Grap
 hic file (type pdf)
@@ -1855,46 +1863,46 @@ hic file (type pdf)
 Package pdftex.def Info: ../Report 4/images/sprint2/ntin/classDiagram/Milestone
 Management.pdf  used on input line 591.
 (pdftex.def)             Requested size: 416.71677pt x 132.39488pt.
-<../Report 4/images/sprint2/ntin/classDiagram/ManagementMilestoneSub.pdf, id=17
-63, 1785.55081pt x 1005.7575pt>
+<../Report 4/images/sprint2/ntin/classDiagram/ManagementMilestoneSub.pdf, id=20
+62, 1785.55081pt x 1005.7575pt>
 File: ../Report 4/images/sprint2/ntin/classDiagram/ManagementMilestoneSub.pdf G
 raphic file (type pdf)
 <use ../Report 4/images/sprint2/ntin/classDiagram/ManagementMilestoneSub.pdf>
 Package pdftex.def Info: ../Report 4/images/sprint2/ntin/classDiagram/Managemen
 tMilestoneSub.pdf  used on input line 592.
 (pdftex.def)             Requested size: 416.7165pt x 234.7263pt.
- [105 <../Report 4/images/sprint1/ntin/sequences/UC-13.10-upload-contract-file.
+ [148 <../Report 4/images/sprint1/ntin/sequences/UC-13.10-upload-contract-file.
 pdf>]
-<../Report 4/images/sprint2/ntin/sequences/UC-26.03-create-milestone.pdf, id=17
-77, 1131.26631pt x 2237.47908pt>
+<../Report 4/images/sprint2/ntin/sequences/UC-26.03-create-milestone.pdf, id=20
+76, 1131.26631pt x 2237.47908pt>
 File: ../Report 4/images/sprint2/ntin/sequences/UC-26.03-create-milestone.pdf G
 raphic file (type pdf)
 <use ../Report 4/images/sprint2/ntin/sequences/UC-26.03-create-milestone.pdf>
 Package pdftex.def Info: ../Report 4/images/sprint2/ntin/sequences/UC-26.03-cre
 ate-milestone.pdf  used on input line 595.
 (pdftex.def)             Requested size: 301.04425pt x 595.42145pt.
-<../Report 4/images/sprint2/ntin/sequences/UC-28.01-submit-milestone.pdf, id=17
-78, 1262.79776pt x 1778.56462pt>
+<../Report 4/images/sprint2/ntin/sequences/UC-28.01-submit-milestone.pdf, id=20
+77, 1262.79776pt x 1778.56462pt>
 File: ../Report 4/images/sprint2/ntin/sequences/UC-28.01-submit-milestone.pdf G
 raphic file (type pdf)
 <use ../Report 4/images/sprint2/ntin/sequences/UC-28.01-submit-milestone.pdf>
 Package pdftex.def Info: ../Report 4/images/sprint2/ntin/sequences/UC-28.01-sub
 mit-milestone.pdf  used on input line 596.
 (pdftex.def)             Requested size: 385.02751pt x 542.28502pt.
- [106 <../Report 4/images/sprint2/ntin/classDiagram/MilestoneManagement.pdf> <.
+ [149 <../Report 4/images/sprint2/ntin/classDiagram/MilestoneManagement.pdf> <.
 ./Report 4/images/sprint2/ntin/classDiagram/ManagementMilestoneSub.pdf>]
-<../Report 4/images/sprint2/ntin/sequences/UC-28.05-approve-milestone.pdf, id=1
-809, 1413.36026pt x 2241.33356pt>
+<../Report 4/images/sprint2/ntin/sequences/UC-28.05-approve-milestone.pdf, id=2
+108, 1413.36026pt x 2241.33356pt>
 File: ../Report 4/images/sprint2/ntin/sequences/UC-28.05-approve-milestone.pdf 
 Graphic file (type pdf)
 <use ../Report 4/images/sprint2/ntin/sequences/UC-28.05-approve-milestone.pdf>
 Package pdftex.def Info: ../Report 4/images/sprint2/ntin/sequences/UC-28.05-app
 rove-milestone.pdf  used on input line 597.
 (pdftex.def)             Requested size: 375.46603pt x 595.42117pt.
- [107 <../Report 4/images/sprint2/ntin/sequences/UC-26.03-create-milestone.pdf>
-] [108 <../Report 4/images/sprint2/ntin/sequences/UC-28.01-submit-milestone.pdf
+ [150 <../Report 4/images/sprint2/ntin/sequences/UC-26.03-create-milestone.pdf>
+] [151 <../Report 4/images/sprint2/ntin/sequences/UC-28.01-submit-milestone.pdf
 >]
-<../Report 4/images/sprint3/ntin/classDiagram/DisputeManagement.pdf, id=1837, 2
+<../Report 4/images/sprint3/ntin/classDiagram/DisputeManagement.pdf, id=2136, 2
 336.73pt x 1153.4292pt>
 File: ../Report 4/images/sprint3/ntin/classDiagram/DisputeManagement.pdf Graphi
 c file (type pdf)
@@ -1902,9 +1910,9 @@ c file (type pdf)
 Package pdftex.def Info: ../Report 4/images/sprint3/ntin/classDiagram/DisputeMa
 nagement.pdf  used on input line 603.
 (pdftex.def)             Requested size: 416.7068pt x 205.68991pt.
- [109 <../Report 4/images/sprint2/ntin/sequences/UC-28.05-approve-milestone.pdf
+ [152 <../Report 4/images/sprint2/ntin/sequences/UC-28.05-approve-milestone.pdf
 >]
-<../Report 4/images/sprint3/ntin/sequences/UC-35.01-open-dispute.pdf, id=1851, 
+<../Report 4/images/sprint3/ntin/sequences/UC-35.01-open-dispute.pdf, id=2150, 
 1266.65211pt x 1597.88962pt>
 File: ../Report 4/images/sprint3/ntin/sequences/UC-35.01-open-dispute.pdf Graph
 ic file (type pdf)
@@ -1913,7 +1921,7 @@ Package pdftex.def Info: ../Report 4/images/sprint3/ntin/sequences/UC-35.01-ope
 n-dispute.pdf  used on input line 606.
 (pdftex.def)             Requested size: 385.02373pt x 485.70985pt.
 <../Report 4/images/sprint3/ntin/sequences/UC-35.10-expert-make-dispute-decisio
-n.pdf, id=1852, 1413.36026pt x 1838.78963pt>
+n.pdf, id=2151, 1413.36026pt x 1838.78963pt>
 File: ../Report 4/images/sprint3/ntin/sequences/UC-35.10-expert-make-dispute-de
 cision.pdf Graphic file (type pdf)
 <use ../Report 4/images/sprint3/ntin/sequences/UC-35.10-expert-make-dispute-dec
@@ -1921,9 +1929,9 @@ ision.pdf>
 Package pdftex.def Info: ../Report 4/images/sprint3/ntin/sequences/UC-35.10-exp
 ert-make-dispute-decision.pdf  used on input line 607.
 (pdftex.def)             Requested size: 385.01982pt x 500.91295pt.
- [110 <../Report 4/images/sprint3/ntin/classDiagram/DisputeManagement.pdf>] [11
-1 <../Report 4/images/sprint3/ntin/sequences/UC-35.01-open-dispute.pdf>]
-<../Report 4/images/sprint4/ntin/classDiagram/PaymentManagement.pdf, id=1883, 2
+ [153 <../Report 4/images/sprint3/ntin/classDiagram/DisputeManagement.pdf>] [15
+4 <../Report 4/images/sprint3/ntin/sequences/UC-35.01-open-dispute.pdf>]
+<../Report 4/images/sprint4/ntin/classDiagram/PaymentManagement.pdf, id=2182, 2
 334.80263pt x 871.33525pt>
 File: ../Report 4/images/sprint4/ntin/classDiagram/PaymentManagement.pdf Graphi
 c file (type pdf)
@@ -1931,10 +1939,10 @@ c file (type pdf)
 Package pdftex.def Info: ../Report 4/images/sprint4/ntin/classDiagram/PaymentMa
 nagement.pdf  used on input line 613.
 (pdftex.def)             Requested size: 416.71935pt x 155.51732pt.
- [112 <../Report 4/images/sprint3/ntin/sequences/UC-35.10-expert-make-dispute-d
+ [155 <../Report 4/images/sprint3/ntin/sequences/UC-35.10-expert-make-dispute-d
 ecision.pdf>]
 <../Report 4/images/sprint4/ntin/sequences/UC-45.07-fund-milestone-via-stripe-c
-heckout.pdf, id=1897, 1195.5867pt x 1859.98882pt>
+heckout.pdf, id=2196, 1195.5867pt x 1859.98882pt>
 File: ../Report 4/images/sprint4/ntin/sequences/UC-45.07-fund-milestone-via-str
 ipe-checkout.pdf Graphic file (type pdf)
 <use ../Report 4/images/sprint4/ntin/sequences/UC-45.07-fund-milestone-via-stri
@@ -1943,7 +1951,7 @@ Package pdftex.def Info: ../Report 4/images/sprint4/ntin/sequences/UC-45.07-fun
 d-milestone-via-stripe-checkout.pdf  used on input line 616.
 (pdftex.def)             Requested size: 382.7415pt x 595.43564pt.
 <../Report 4/images/sprint4/ntin/sequences/UC-45.09-release-milestone-escrow-pa
-yment.pdf, id=1898, 1195.5867pt x 2714.22014pt>
+yment.pdf, id=2197, 1195.5867pt x 2714.22014pt>
 File: ../Report 4/images/sprint4/ntin/sequences/UC-45.09-release-milestone-escr
 ow-payment.pdf Graphic file (type pdf)
 <use ../Report 4/images/sprint4/ntin/sequences/UC-45.09-release-milestone-escro
@@ -1951,10 +1959,10 @@ w-payment.pdf>
 Package pdftex.def Info: ../Report 4/images/sprint4/ntin/sequences/UC-45.09-rel
 ease-milestone-escrow-payment.pdf  used on input line 617.
 (pdftex.def)             Requested size: 262.28192pt x 595.43225pt.
- [113 <../Report 4/images/sprint4/ntin/classDiagram/PaymentManagement.pdf>] [11
-4 <../Report 4/images/sprint4/ntin/sequences/UC-45.07-fund-milestone-via-stripe
+ [156 <../Report 4/images/sprint4/ntin/classDiagram/PaymentManagement.pdf>] [15
+7 <../Report 4/images/sprint4/ntin/sequences/UC-45.07-fund-milestone-via-stripe
 -checkout.pdf>]
-<../Report 4/images/sprint1/kvy/classDiagram/ForumManagement.pdf, id=1930, 2213
+<../Report 4/images/sprint1/kvy/classDiagram/ForumManagement.pdf, id=2229, 2213
 .38907pt x 1838.78963pt>
 File: ../Report 4/images/sprint1/kvy/classDiagram/ForumManagement.pdf Graphic f
 ile (type pdf)
@@ -1962,7 +1970,7 @@ ile (type pdf)
 Package pdftex.def Info: ../Report 4/images/sprint1/kvy/classDiagram/ForumManag
 ement.pdf  used on input line 623.
 (pdftex.def)             Requested size: 416.6981pt x 346.1751pt.
-<../Report 4/images/sprint2/kvy/classDiagram/ManageConversation.pdf, id=1931, 1
+<../Report 4/images/sprint2/kvy/classDiagram/ManageConversation.pdf, id=2230, 1
 938.28131pt x 1237.7442pt>
 File: ../Report 4/images/sprint2/kvy/classDiagram/ManageConversation.pdf Graphi
 c file (type pdf)
@@ -1970,19 +1978,19 @@ c file (type pdf)
 Package pdftex.def Info: ../Report 4/images/sprint2/kvy/classDiagram/ManageConv
 ersation.pdf  used on input line 624.
 (pdftex.def)             Requested size: 416.72237pt x 266.10982pt.
- [115 <../Report 4/images/sprint4/ntin/sequences/UC-45.09-release-milestone-esc
+ [158 <../Report 4/images/sprint4/ntin/sequences/UC-45.09-release-milestone-esc
 row-payment.pdf>]
-<../Report 4/images/sprint4/kvy/classDiagram/AI_eKYC_IDVerification.pdf, id=194
-5, 1467.56276pt x 1032.9792pt>
+<../Report 4/images/sprint4/kvy/classDiagram/AI_eKYC_IDVerification.pdf, id=224
+4, 1121.14856pt x 800.02888pt>
 File: ../Report 4/images/sprint4/kvy/classDiagram/AI_eKYC_IDVerification.pdf Gr
 aphic file (type pdf)
 <use ../Report 4/images/sprint4/kvy/classDiagram/AI_eKYC_IDVerification.pdf>
 Package pdftex.def Info: ../Report 4/images/sprint4/kvy/classDiagram/AI_eKYC_ID
 Verification.pdf  used on input line 625.
-(pdftex.def)             Requested size: 416.737pt x 293.33032pt.
- [116 <../Report 4/images/sprint1/kvy/classDiagram/ForumManagement.pdf> <../Rep
+(pdftex.def)             Requested size: 416.7345pt x 297.37329pt.
+ [159 <../Report 4/images/sprint1/kvy/classDiagram/ForumManagement.pdf> <../Rep
 ort 4/images/sprint2/kvy/classDiagram/ManageConversation.pdf>]
-<../Report 4/images/sprint1/kvy/sequences/UC-15.03-create-post.pdf, id=1976, 12
+<../Report 4/images/sprint1/kvy/sequences/UC-15.03-create-post.pdf, id=2275, 12
 41.59856pt x 2011.515pt>
 File: ../Report 4/images/sprint1/kvy/sequences/UC-15.03-create-post.pdf Graphic
  file (type pdf)
@@ -1990,7 +1998,7 @@ File: ../Report 4/images/sprint1/kvy/sequences/UC-15.03-create-post.pdf Graphic
 Package pdftex.def Info: ../Report 4/images/sprint1/kvy/sequences/UC-15.03-crea
 te-post.pdf  used on input line 628.
 (pdftex.def)             Requested size: 367.51878pt x 595.41754pt.
-<../Report 4/images/sprint2/kvy/sequences/UC-29.04-send-message.pdf, id=1977, 1
+<../Report 4/images/sprint2/kvy/sequences/UC-29.04-send-message.pdf, id=2276, 1
 085.97713pt x 1851.79831pt>
 File: ../Report 4/images/sprint2/kvy/sequences/UC-29.04-send-message.pdf Graphi
 c file (type pdf)
@@ -1998,42 +2006,46 @@ c file (type pdf)
 Package pdftex.def Info: ../Report 4/images/sprint2/kvy/sequences/UC-29.04-send
 -message.pdf  used on input line 629.
 (pdftex.def)             Requested size: 349.19342pt x 595.44144pt.
- [117 <../Report 4/images/sprint4/kvy/classDiagram/AI_eKYC_IDVerification.pdf>]
+ [160 <../Report 4/images/sprint4/kvy/classDiagram/AI_eKYC_IDVerification.pdf>]
 <../Report 4/images/sprint4/kvy/sequences/AI_Content_Moderation_Pipeline.pdf, i
-d=1995, 1258.7025pt x 855.195pt>
+d=2301, 1043.81963pt x 767.9892pt>
 File: ../Report 4/images/sprint4/kvy/sequences/AI_Content_Moderation_Pipeline.p
 df Graphic file (type pdf)
 <use ../Report 4/images/sprint4/kvy/sequences/AI_Content_Moderation_Pipeline.pd
 f>
 Package pdftex.def Info: ../Report 4/images/sprint4/kvy/sequences/AI_Content_Mo
 deration_Pipeline.pdf  used on input line 630.
-(pdftex.def)             Requested size: 385.02727pt x 261.59747pt.
- [118 <../Report 4/images/sprint1/kvy/sequences/UC-15.03-create-post.pdf>]
+(pdftex.def)             Requested size: 385.01266pt x 283.27266pt.
+ [161 <../Report 4/images/sprint1/kvy/sequences/UC-15.03-create-post.pdf>]
 <../Report 4/images/sprint4/kvy/sequences/AI_eKYC_Verification_Pipeline.pdf, id
-=2010, 1487.5575pt x 1534.77382pt>
+=2316, 1408.30132pt x 1075.13669pt>
 File: ../Report 4/images/sprint4/kvy/sequences/AI_eKYC_Verification_Pipeline.pd
 f Graphic file (type pdf)
 <use ../Report 4/images/sprint4/kvy/sequences/AI_eKYC_Verification_Pipeline.pdf
 >
 Package pdftex.def Info: ../Report 4/images/sprint4/kvy/sequences/AI_eKYC_Verif
 ication_Pipeline.pdf  used on input line 631.
-(pdftex.def)             Requested size: 385.03076pt x 397.25195pt.
- [119 <../Report 4/images/sprint2/kvy/sequences/UC-29.04-send-message.pdf>] [12
-0 <../Report 4/images/sprint4/kvy/sequences/AI_Content_Moderation_Pipeline.pdf>
-]
-Underfull \hbox (badness 2744) in paragraph at lines 635--636
+(pdftex.def)             Requested size: 385.01698pt x 293.93275pt.
+ [162 <../Report 4/images/sprint2/kvy/sequences/UC-29.04-send-message.pdf>]
+Underfull \hbox (badness 7030) in paragraph at lines 635--636
 []\T1/ptm/m/n/12 Provides two-stage \T1/cmtt/m/n/12 pgvector \T1/ptm/m/n/12 se-
 man-tic CV--job rec-om-men-da-tions (\T1/cmtt/m/n/12 UC-44.01\T1/ptm/m/n/12 --
  []
 
 
-Underfull \hbox (badness 1231) in paragraph at lines 635--636
+Underfull \hbox (badness 2781) in paragraph at lines 635--636
 \T1/cmtt/m/n/12 UC-44.07\T1/ptm/m/n/12 ), run-time AI fea-ture kill switches an
 d trans-ac-tional out-box auto-indexing
  []
 
+Package mdframed Info: You first box width is to small
+ mdframed fixed it
+(mdframed)              on input line 636.
+[163 <../Report 4/images/sprint4/kvy/sequences/AI_Content_Moderation_Pipeline.p
+df> <../Report 4/images/sprint4/kvy/sequences/AI_eKYC_Verification_Pipeline.pdf
+>]
 <../Report 4/images/sprint4/ptai/class-diagrams/UC-44_AI_Matching_Class_Diagram
-.pdf, id=2039, 1866.975pt x 736.67218pt>
+.pdf, id=2367, 1866.975pt x 736.67218pt>
 File: ../Report 4/images/sprint4/ptai/class-diagrams/UC-44_AI_Matching_Class_Di
 agram.pdf Graphic file (type pdf)
 <use ../Report 4/images/sprint4/ptai/class-diagrams/UC-44_AI_Matching_Class_Dia
@@ -2042,7 +2054,7 @@ Package pdftex.def Info: ../Report 4/images/sprint4/ptai/class-diagrams/UC-44_A
 I_Matching_Class_Diagram.pdf  used on input line 639.
 (pdftex.def)             Requested size: 425.77728pt x 168.00346pt.
 <../Report 4/images/sprint4/ptai/class-diagrams/UC-51_AI_Matching_Management_Cl
-ass_Diagram.pdf, id=2040, 1807.71356pt x 536.0025pt>
+ass_Diagram.pdf, id=2368, 1807.71356pt x 536.0025pt>
 File: ../Report 4/images/sprint4/ptai/class-diagrams/UC-51_AI_Matching_Manageme
 nt_Class_Diagram.pdf Graphic file (type pdf)
 <use ../Report 4/images/sprint4/ptai/class-diagrams/UC-51_AI_Matching_Managemen
@@ -2050,10 +2062,8 @@ t_Class_Diagram.pdf>
 Package pdftex.def Info: ../Report 4/images/sprint4/ptai/class-diagrams/UC-51_A
 I_Matching_Management_Class_Diagram.pdf  used on input line 640.
 (pdftex.def)             Requested size: 425.77817pt x 126.24686pt.
-[121 <../Report 4/images/sprint4/kvy/sequences/AI_eKYC_Verification_Pipeline.pd
-f>]
 <../Report 4/images/sprint5/ptai/class-diagrams/UC-07.07_CV_Parsing_Class_Diagr
-am.pdf, id=2055, 1866.975pt x 713.7867pt>
+am.pdf, id=2369, 1866.975pt x 713.7867pt>
 File: ../Report 4/images/sprint5/ptai/class-diagrams/UC-07.07_CV_Parsing_Class_
 Diagram.pdf Graphic file (type pdf)
 <use ../Report 4/images/sprint5/ptai/class-diagrams/UC-07.07_CV_Parsing_Class_D
@@ -2061,7 +2071,7 @@ iagram.pdf>
 Package pdftex.def Info: ../Report 4/images/sprint5/ptai/class-diagrams/UC-07.0
 7_CV_Parsing_Class_Diagram.pdf  used on input line 641.
 (pdftex.def)             Requested size: 425.77728pt x 162.78426pt.
-<../Report 4/images/sprint4/ptai/UC-44.01_-_View_Best_Matches.pdf, id=2056, 143
+<../Report 4/images/sprint4/ptai/UC-44.01_-_View_Best_Matches.pdf, id=2370, 143
 3.355pt x 1780.73276pt>
 File: ../Report 4/images/sprint4/ptai/UC-44.01_-_View_Best_Matches.pdf Graphic 
 file (type pdf)
@@ -2070,19 +2080,19 @@ Package pdftex.def Info: ../Report 4/images/sprint4/ptai/UC-44.01_-_View_Best_M
 atches.pdf  used on input line 644.
 (pdftex.def)             Requested size: 385.02075pt x 478.33165pt.
 <../Report 4/images/sprint4/ptai/UC-44.05_-_View_AI_Match_Explanation.pdf, id=2
-057, 1434.31856pt x 1837.82607pt>
+371, 1434.31856pt x 1837.82607pt>
 File: ../Report 4/images/sprint4/ptai/UC-44.05_-_View_AI_Match_Explanation.pdf 
 Graphic file (type pdf)
 <use ../Report 4/images/sprint4/ptai/UC-44.05_-_View_AI_Match_Explanation.pdf>
 Package pdftex.def Info: ../Report 4/images/sprint4/ptai/UC-44.05_-_View_AI_Mat
 ch_Explanation.pdf  used on input line 645.
 (pdftex.def)             Requested size: 385.01694pt x 493.33125pt.
- [122 <../Report 4/images/sprint4/ptai/class-diagrams/UC-44_AI_Matching_Class_D
+ [164 <../Report 4/images/sprint4/ptai/class-diagrams/UC-44_AI_Matching_Class_D
 iagram.pdf> <../Report 4/images/sprint4/ptai/class-diagrams/UC-51_AI_Matching_M
 anagement_Class_Diagram.pdf> <../Report 4/images/sprint5/ptai/class-diagrams/UC
 -07.07_CV_Parsing_Class_Diagram.pdf>]
 <../Report 4/images/sprint4/ptai/UC-51.02_-_Auto-Index_Entity_Embedding.pdf, id
-=2101, 1318.9275pt x 2023.56pt>
+=2415, 1318.9275pt x 2023.56pt>
 File: ../Report 4/images/sprint4/ptai/UC-51.02_-_Auto-Index_Entity_Embedding.pd
 f Graphic file (type pdf)
 <use ../Report 4/images/sprint4/ptai/UC-51.02_-_Auto-Index_Entity_Embedding.pdf
@@ -2090,9 +2100,9 @@ f Graphic file (type pdf)
 Package pdftex.def Info: ../Report 4/images/sprint4/ptai/UC-51.02_-_Auto-Index_
 Entity_Embedding.pdf  used on input line 646.
 (pdftex.def)             Requested size: 385.01495pt x 590.70789pt.
- [123 <../Report 4/images/sprint4/ptai/UC-44.01_-_View_Best_Matches.pdf>]
+ [165 <../Report 4/images/sprint4/ptai/UC-44.01_-_View_Best_Matches.pdf>]
 <../Report 4/images/sprint5/ptai/UC-07.07_-_Parse_and_Apply_CV_to_Profile.pdf, 
-id=2121, 1675.21857pt x 3504.13144pt>
+id=2435, 1675.21857pt x 3504.13144pt>
 File: ../Report 4/images/sprint5/ptai/UC-07.07_-_Parse_and_Apply_CV_to_Profile.
 pdf Graphic file (type pdf)
 <use ../Report 4/images/sprint5/ptai/UC-07.07_-_Parse_and_Apply_CV_to_Profile.p
@@ -2100,14 +2110,15 @@ df>
 Package pdftex.def Info: ../Report 4/images/sprint5/ptai/UC-07.07_-_Parse_and_A
 pply_CV_to_Profile.pdf  used on input line 647.
 (pdftex.def)             Requested size: 284.65558pt x 595.42712pt.
- [124 <../Report 4/images/sprint4/ptai/UC-44.05_-_View_AI_Match_Explanation.pdf
->] [125 <../Report 4/images/sprint4/ptai/UC-51.02_-_Auto-Index_Entity_Embedding
-.pdf>] [126 <../Report 4/images/sprint5/ptai/UC-07.07_-_Parse_and_Apply_CV_to_P
-rofile.pdf>] [127]
+ [166 <../Report 4/images/sprint4/ptai/UC-44.05_-_View_AI_Match_Explanation.pdf
+>] [167 <../Report 4/images/sprint4/ptai/UC-51.02_-_Auto-Index_Entity_Embedding
+.pdf>] [168 <../Report 4/images/sprint5/ptai/UC-07.07_-_Parse_and_Apply_CV_to_P
+rofile.pdf>] [169]
+Package mdframed Info: Not enough space on this page on input line 689.
 Package mdframed Info: Box was splittet wrong
  starting loop to iterate the splitting point
 (mdframed)              on input line 689.
- [128]) [129]
+ [170]) [171]
 (sections/5.Software_Testing_Documentation.tex
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <10.95> not available
 (Font)              Font shape `T1/cmtt/m/n' tried instead on input line 21.
@@ -2117,46 +2128,27 @@ Underfull \hbox (badness 6284) in paragraph at lines 33--34
 T1/ptm/m/n/12 ), Stripe Test Mode web-hooks,
  []
 
-[130]
+[172]
 Overfull \hbox (8.17023pt too wide) in paragraph at lines 50--61
  [][] 
  []
 
-[131] [132]
+[173] [174]
 Underfull \hbox (badness 3396) in paragraph at lines 109--110
 \T1/cmtt/m/n/12 cv-matching\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 id-verification\T1/
 ptm/m/n/12 , and \T1/cmtt/m/n/12 ollama\T1/ptm/m/n/12 ) built cleanly and re-po
 rted \T1/cmtt/m/n/12 Up
  []
 
-[133]
-Underfull \hbox (badness 1231) in paragraph at lines 136--137
-[][][]\T1/ptm/b/n/12 CV[]--[]Job[] [][][]Match[]-[]ing[] [][][]\T1/cmtt/m/n/12 
-finalScore[] [][][]\T1/ptm/b/n/12 For[]-[]mula[] [][][]&[] [][][]Ev[]-[]i[]-[]d
-ence[]-[]Grounded[] [][][]Layer:[] [][]\T1/ptm/m/n/12 Fre[]-[]via[]
+[175]
+Underfull \hbox (badness 2050) in paragraph at lines 136--137
+\T1/ptm/m/n/12 (\T1/cmtt/m/n/12 renormalize_missing=True\T1/ptm/m/n/12 , \T1/cm
+tt/m/n/12 must_have_penalty=True\T1/ptm/m/n/12 , $\OT1/ztmcm/m/n/12 0\OML/ztmcm
+/m/it/12 :\OT1/ztmcm/m/n/12 25$ \T1/ptm/m/n/12 rel-e-vance floor),
  []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 136--137
-[][][][][]
- []
-
-
-Underfull \hbox (badness 2913) in paragraph at lines 136--137
-[][][]\T1/ptm/m/n/12 ([]\T1/cmtt/m/n/12 renormalize_missing=True[]\T1/ptm/m/n/1
-2 ,[] [][][]\T1/cmtt/m/n/12 must_have_penalty=True[]\T1/ptm/m/n/12 ,[] [][][][]
-[] [][][]rel[]-[]e[]-[]vance[] [][][]floor),[]
- []
-
-
-Underfull \hbox (badness 1231) in paragraph at lines 136--137
-[][][]\T1/ptm/m/n/12 in[]-[]ter[]-[]ac[]-[]tion[] [][][]teleme[]-[]try[] [][][]
-ac[]-[]cu[]-[]mu[]-[]lates.[] [][][]On[] [][][]\T1/cmtt/m/n/12 cnamuangtoun/res
-ume-job-description-
- []
-
-) [134] (sections/6.Release_Package_and_User_Guides.tex [135]
-<../Report 6/images/install/a08_docker_compose_up.png, id=2239, 1445.4pt x 903.
+) [176] (sections/6.Release_Package_and_User_Guides.tex [177]
+<../Report 6/images/install/a08_docker_compose_up.png, id=2553, 1445.4pt x 903.
 375pt>
 File: ../Report 6/images/install/a08_docker_compose_up.png Graphic file (type p
 ng)
@@ -2164,7 +2156,7 @@ ng)
 Package pdftex.def Info: ../Report 6/images/install/a08_docker_compose_up.png  
 used on input line 59.
 (pdftex.def)             Requested size: 389.55746pt x 243.4734pt.
-<../Report 6/images/install/a09_verify_web_running.png, id=2240, 1445.4pt x 903
+<../Report 6/images/install/a09_verify_web_running.png, id=2554, 1445.4pt x 903
 .375pt>
 File: ../Report 6/images/install/a09_verify_web_running.png Graphic file (type 
 png)
@@ -2172,8 +2164,8 @@ png)
 Package pdftex.def Info: ../Report 6/images/install/a09_verify_web_running.png 
  used on input line 61.
 (pdftex.def)             Requested size: 389.55746pt x 243.4734pt.
- [136 <../Report 6/images/install/a08_docker_compose_up.png (PNG copy)>]
-<../Report 6/images/install/a10_verify_api_swagger.png, id=2247, 1445.4pt x 903
+ [178 <../Report 6/images/install/a08_docker_compose_up.png (PNG copy)>]
+<../Report 6/images/install/a10_verify_api_swagger.png, id=2561, 1445.4pt x 903
 .375pt>
 File: ../Report 6/images/install/a10_verify_api_swagger.png Graphic file (type 
 png)
@@ -2181,29 +2173,29 @@ png)
 Package pdftex.def Info: ../Report 6/images/install/a10_verify_api_swagger.png 
  used on input line 63.
 (pdftex.def)             Requested size: 389.55746pt x 243.4734pt.
- [137 <../Report 6/images/install/a09_verify_web_running.png (PNG copy)> <../Re
+ [179 <../Report 6/images/install/a09_verify_web_running.png (PNG copy)> <../Re
 port 6/images/install/a10_verify_api_swagger.png (PNG copy)>]
-<../Report 6/images/auth/m02_01_register.png, id=2255, 1445.4pt x 983.675pt>
+<../Report 6/images/auth/m02_01_register.png, id=2569, 1445.4pt x 983.675pt>
 File: ../Report 6/images/auth/m02_01_register.png Graphic file (type png)
 <use ../Report 6/images/auth/m02_01_register.png>
 Package pdftex.def Info: ../Report 6/images/auth/m02_01_register.png  used on i
 nput line 81.
 (pdftex.def)             Requested size: 385.01413pt x 262.0235pt.
-<../Report 6/images/auth/m02_02_login.png, id=2258, 1445.4pt x 903.375pt>
+<../Report 6/images/auth/m02_02_login.png, id=2572, 1445.4pt x 903.375pt>
 File: ../Report 6/images/auth/m02_02_login.png Graphic file (type png)
 <use ../Report 6/images/auth/m02_02_login.png>
 Package pdftex.def Info: ../Report 6/images/auth/m02_02_login.png  used on inpu
 t line 86.
 (pdftex.def)             Requested size: 385.01413pt x 240.63383pt.
- [138 <../Report 6/images/auth/m02_01_register.png (PNG copy)>]
-<../Report 6/images/auth/m02_05_sessions_list.png, id=2264, 1445.4pt x 903.375p
+ [180 <../Report 6/images/auth/m02_01_register.png (PNG copy)>]
+<../Report 6/images/auth/m02_05_sessions_list.png, id=2578, 1445.4pt x 903.375p
 t>
 File: ../Report 6/images/auth/m02_05_sessions_list.png Graphic file (type png)
 <use ../Report 6/images/auth/m02_05_sessions_list.png>
 Package pdftex.def Info: ../Report 6/images/auth/m02_05_sessions_list.png  used
  on input line 88.
 (pdftex.def)             Requested size: 385.01413pt x 240.63383pt.
-<../Report 6/images/admin/m14_01_admin_dashboard.png, id=2269, 1445.4pt x 903.3
+<../Report 6/images/admin/m14_01_admin_dashboard.png, id=2583, 1445.4pt x 903.3
 75pt>
 File: ../Report 6/images/admin/m14_01_admin_dashboard.png Graphic file (type pn
 g)
@@ -2211,16 +2203,16 @@ g)
 Package pdftex.def Info: ../Report 6/images/admin/m14_01_admin_dashboard.png  u
 sed on input line 93.
 (pdftex.def)             Requested size: 385.01413pt x 240.63383pt.
- [139 <../Report 6/images/auth/m02_02_login.png (PNG copy)> <../Report 6/images
+ [181 <../Report 6/images/auth/m02_02_login.png (PNG copy)> <../Report 6/images
 /auth/m02_05_sessions_list.png (PNG copy)>]
-<../Report 6/images/admin/m14_03_admin_roles.png, id=2274, 1445.4pt x 903.375pt
+<../Report 6/images/admin/m14_03_admin_roles.png, id=2588, 1445.4pt x 903.375pt
 >
 File: ../Report 6/images/admin/m14_03_admin_roles.png Graphic file (type png)
 <use ../Report 6/images/admin/m14_03_admin_roles.png>
 Package pdftex.def Info: ../Report 6/images/admin/m14_03_admin_roles.png  used 
 on input line 95.
 (pdftex.def)             Requested size: 385.01413pt x 240.63383pt.
-<../Report 6/images/admin/m14_04_role_permissions_matrix.png, id=2275, 1445.4pt
+<../Report 6/images/admin/m14_04_role_permissions_matrix.png, id=2589, 1445.4pt
  x 903.375pt>
 File: ../Report 6/images/admin/m14_04_role_permissions_matrix.png Graphic file 
 (type png)
@@ -2228,18 +2220,18 @@ File: ../Report 6/images/admin/m14_04_role_permissions_matrix.png Graphic file
 Package pdftex.def Info: ../Report 6/images/admin/m14_04_role_permissions_matri
 x.png  used on input line 97.
 (pdftex.def)             Requested size: 385.01413pt x 240.63383pt.
- [140 <../Report 6/images/admin/m14_01_admin_dashboard.png (PNG copy)> <../Repo
+ [182 <../Report 6/images/admin/m14_01_admin_dashboard.png (PNG copy)> <../Repo
 rt 6/images/admin/m14_03_admin_roles.png (PNG copy)>]
-<../Report 6/images/admin/m15_01_admin_skills.png, id=2280, 1445.4pt x 903.375p
+<../Report 6/images/admin/m15_01_admin_skills.png, id=2594, 1445.4pt x 903.375p
 t>
 File: ../Report 6/images/admin/m15_01_admin_skills.png Graphic file (type png)
 <use ../Report 6/images/admin/m15_01_admin_skills.png>
 Package pdftex.def Info: ../Report 6/images/admin/m15_01_admin_skills.png  used
  on input line 99.
 (pdftex.def)             Requested size: 385.01413pt x 240.63383pt.
- [141 <../Report 6/images/admin/m14_04_role_permissions_matrix.png (PNG copy)> 
+ [183 <../Report 6/images/admin/m14_04_role_permissions_matrix.png (PNG copy)> 
 <../Report 6/images/admin/m15_01_admin_skills.png (PNG copy)>]
-<../Report 6/images/client/m3_01_view_client_profile.png, id=2287, 1857.94125pt
+<../Report 6/images/client/m3_01_view_client_profile.png, id=2601, 1857.94125pt
  x 933.4875pt>
 File: ../Report 6/images/client/m3_01_view_client_profile.png Graphic file (typ
 e png)
@@ -2247,7 +2239,7 @@ e png)
 Package pdftex.def Info: ../Report 6/images/client/m3_01_view_client_profile.pn
 g  used on input line 113.
 (pdftex.def)             Requested size: 385.0195pt x 193.44577pt.
-<../Report 6/images/client/m7_01_client_workspace.png, id=2288, 1445.4pt x 903.
+<../Report 6/images/client/m7_01_client_workspace.png, id=2602, 1445.4pt x 903.
 375pt>
 File: ../Report 6/images/client/m7_01_client_workspace.png Graphic file (type p
 ng)
@@ -2255,9 +2247,9 @@ ng)
 Package pdftex.def Info: ../Report 6/images/client/m7_01_client_workspace.png  
 used on input line 115.
 (pdftex.def)             Requested size: 385.01413pt x 240.63383pt.
- [142 <../Report 6/images/client/m3_01_view_client_profile.png (PNG copy)> <../
+ [184 <../Report 6/images/client/m3_01_view_client_profile.png (PNG copy)> <../
 Report 6/images/client/m7_01_client_workspace.png (PNG copy)>]
-<../Report 6/images/freelancer/m5_01_upload_identity_documents.png, id=2295, 14
+<../Report 6/images/freelancer/m5_01_upload_identity_documents.png, id=2609, 14
 45.4pt x 1084.05pt>
 File: ../Report 6/images/freelancer/m5_01_upload_identity_documents.png Graphic
  file (type png)
@@ -2265,15 +2257,15 @@ File: ../Report 6/images/freelancer/m5_01_upload_identity_documents.png Graphic
 Package pdftex.def Info: ../Report 6/images/freelancer/m5_01_upload_identity_do
 cuments.png  used on input line 120.
 (pdftex.def)             Requested size: 385.01413pt x 288.76059pt.
-<../Report 6/images/ai/ai_face_scan_guide.png, id=2296, 1445.4pt x 963.6pt>
+<../Report 6/images/ai/ai_face_scan_guide.png, id=2610, 1445.4pt x 963.6pt>
 File: ../Report 6/images/ai/ai_face_scan_guide.png Graphic file (type png)
 <use ../Report 6/images/ai/ai_face_scan_guide.png>
 Package pdftex.def Info: ../Report 6/images/ai/ai_face_scan_guide.png  used on 
 input line 122.
 (pdftex.def)             Requested size: 385.01413pt x 256.67609pt.
- [143 <../Report 6/images/freelancer/m5_01_upload_identity_documents.png (PNG c
+ [185 <../Report 6/images/freelancer/m5_01_upload_identity_documents.png (PNG c
 opy)> <../Report 6/images/ai/ai_face_scan_guide.png (PNG copy)>]
-<../Report 6/images/admin/identity/m35_02_id_review_guide.png, id=2303, 1445.4p
+<../Report 6/images/admin/identity/m35_02_id_review_guide.png, id=2617, 1445.4p
 t x 1324.95pt>
 File: ../Report 6/images/admin/identity/m35_02_id_review_guide.png Graphic file
  (type png)
@@ -2281,7 +2273,7 @@ File: ../Report 6/images/admin/identity/m35_02_id_review_guide.png Graphic file
 Package pdftex.def Info: ../Report 6/images/admin/identity/m35_02_id_review_gui
 de.png  used on input line 127.
 (pdftex.def)             Requested size: 385.01413pt x 352.92961pt.
-<../Report 6/images/admin/identity/m35_03_approve_id_verification.png, id=2304,
+<../Report 6/images/admin/identity/m35_03_approve_id_verification.png, id=2618,
  1371.1225pt x 903.375pt>
 File: ../Report 6/images/admin/identity/m35_03_approve_id_verification.png Grap
 hic file (type png)
@@ -2289,9 +2281,9 @@ hic file (type png)
 Package pdftex.def Info: ../Report 6/images/admin/identity/m35_03_approve_id_ve
 rification.png  used on input line 129.
 (pdftex.def)             Requested size: 385.02052pt x 253.67384pt.
- [144 <../Report 6/images/admin/identity/m35_02_id_review_guide.png (PNG copy)>
+ [186 <../Report 6/images/admin/identity/m35_02_id_review_guide.png (PNG copy)>
 ]
-<../Report 6/images/contracts/m13_01_create_contract_guide.png, id=2311, 1445.4
+<../Report 6/images/contracts/m13_01_create_contract_guide.png, id=2625, 1445.4
 pt x 903.375pt>
 File: ../Report 6/images/contracts/m13_01_create_contract_guide.png Graphic fil
 e (type png)
@@ -2299,9 +2291,9 @@ e (type png)
 Package pdftex.def Info: ../Report 6/images/contracts/m13_01_create_contract_gu
 ide.png  used on input line 143.
 (pdftex.def)             Requested size: 385.01413pt x 240.63383pt.
- [145 <../Report 6/images/admin/identity/m35_03_approve_id_verification.png (PN
+ [187 <../Report 6/images/admin/identity/m35_03_approve_id_verification.png (PN
 G copy)>]
-<../Report 6/images/contracts/m13_02_update_contract_guide.png, id=2318, 1445.4
+<../Report 6/images/contracts/m13_02_update_contract_guide.png, id=2632, 1445.4
 pt x 903.375pt>
 File: ../Report 6/images/contracts/m13_02_update_contract_guide.png Graphic fil
 e (type png)
@@ -2309,7 +2301,7 @@ e (type png)
 Package pdftex.def Info: ../Report 6/images/contracts/m13_02_update_contract_gu
 ide.png  used on input line 148.
 (pdftex.def)             Requested size: 385.01413pt x 240.63383pt.
-<../Report 6/images/contracts/m13_04_view_contract_detail_guide.png, id=2319, 1
+<../Report 6/images/contracts/m13_04_view_contract_detail_guide.png, id=2633, 1
 445.4pt x 903.375pt>
 File: ../Report 6/images/contracts/m13_04_view_contract_detail_guide.png Graphi
 c file (type png)
@@ -2318,9 +2310,9 @@ Package pdftex.def Info: ../Report 6/images/contracts/m13_04_view_contract_deta
 il_guide.png  used on input line 150.
 (pdftex.def)             Requested size: 385.01413pt x 240.63383pt.
 
-[146 <../Report 6/images/contracts/m13_01_create_contract_guide.png (PNG copy)>
+[188 <../Report 6/images/contracts/m13_01_create_contract_guide.png (PNG copy)>
  <../Report 6/images/contracts/m13_02_update_contract_guide.png (PNG copy)>]
-<../Report 6/images/contracts/m13_05_sign_contract_guide.png, id=2326, 1445.4pt
+<../Report 6/images/contracts/m13_05_sign_contract_guide.png, id=2640, 1445.4pt
  x 903.375pt>
 File: ../Report 6/images/contracts/m13_05_sign_contract_guide.png Graphic file 
 (type png)
@@ -2328,7 +2320,7 @@ File: ../Report 6/images/contracts/m13_05_sign_contract_guide.png Graphic file
 Package pdftex.def Info: ../Report 6/images/contracts/m13_05_sign_contract_guid
 e.png  used on input line 155.
 (pdftex.def)             Requested size: 385.01413pt x 240.63383pt.
-<../Report 6/images/contracts/m13_10_upload_contract_file_guide.png, id=2327, 1
+<../Report 6/images/contracts/m13_10_upload_contract_file_guide.png, id=2641, 1
 445.4pt x 836.12375pt>
 File: ../Report 6/images/contracts/m13_10_upload_contract_file_guide.png Graphi
 c file (type png)
@@ -2337,9 +2329,9 @@ Package pdftex.def Info: ../Report 6/images/contracts/m13_10_upload_contract_fi
 le_guide.png  used on input line 157.
 (pdftex.def)             Requested size: 385.01413pt x 222.71997pt.
 
-[147 <../Report 6/images/contracts/m13_04_view_contract_detail_guide.png (PNG c
+[189 <../Report 6/images/contracts/m13_04_view_contract_detail_guide.png (PNG c
 opy)> <../Report 6/images/contracts/m13_05_sign_contract_guide.png (PNG copy)>]
-<../Report 6/images/contracts/m13_06_export_contract_pdf_guide.png, id=2334, 14
+<../Report 6/images/contracts/m13_06_export_contract_pdf_guide.png, id=2648, 14
 45.4pt x 903.375pt>
 File: ../Report 6/images/contracts/m13_06_export_contract_pdf_guide.png Graphic
  file (type png)
@@ -2347,7 +2339,7 @@ File: ../Report 6/images/contracts/m13_06_export_contract_pdf_guide.png Graphic
 Package pdftex.def Info: ../Report 6/images/contracts/m13_06_export_contract_pd
 f_guide.png  used on input line 162.
 (pdftex.def)             Requested size: 385.01413pt x 240.63383pt.
-<../Report 6/images/contracts/m13_08_complete_contract_guide.png, id=2335, 1445
+<../Report 6/images/contracts/m13_08_complete_contract_guide.png, id=2649, 1445
 .4pt x 903.375pt>
 File: ../Report 6/images/contracts/m13_08_complete_contract_guide.png Graphic f
 ile (type png)
@@ -2355,10 +2347,10 @@ ile (type png)
 Package pdftex.def Info: ../Report 6/images/contracts/m13_08_complete_contract_
 guide.png  used on input line 164.
 (pdftex.def)             Requested size: 385.01413pt x 240.63383pt.
-[148 <../Report 6/images/contracts/m13_10_upload_contract_file_guide.png (PNG c
+[190 <../Report 6/images/contracts/m13_10_upload_contract_file_guide.png (PNG c
 opy)> <../Report 6/images/contracts/m13_06_export_contract_pdf_guide.png (PNG c
 opy)>]
-<../Report 6/images/milestones/m24_03_create_milestone_guide.png, id=2341, 1445
+<../Report 6/images/milestones/m24_03_create_milestone_guide.png, id=2655, 1445
 .4pt x 903.375pt>
 File: ../Report 6/images/milestones/m24_03_create_milestone_guide.png Graphic f
 ile (type png)
@@ -2366,9 +2358,9 @@ ile (type png)
 Package pdftex.def Info: ../Report 6/images/milestones/m24_03_create_milestone_
 guide.png  used on input line 178.
 (pdftex.def)             Requested size: 385.01413pt x 240.63383pt.
- [149 <../Report 6/images/contracts/m13_08_complete_contract_guide.png (PNG cop
+ [191 <../Report 6/images/contracts/m13_08_complete_contract_guide.png (PNG cop
 y)>]
-<../Report 6/images/milestones/m25_02_upload_milestone_file_guide.png, id=2348,
+<../Report 6/images/milestones/m25_02_upload_milestone_file_guide.png, id=2662,
  1445.4pt x 835.12pt>
 File: ../Report 6/images/milestones/m25_02_upload_milestone_file_guide.png Grap
 hic file (type png)
@@ -2376,7 +2368,7 @@ hic file (type png)
 Package pdftex.def Info: ../Report 6/images/milestones/m25_02_upload_milestone_
 file_guide.png  used on input line 183.
 (pdftex.def)             Requested size: 385.01413pt x 222.4526pt.
-<../Report 6/images/milestones/m26_01_submit_milestone_guide.png, id=2349, 1445
+<../Report 6/images/milestones/m26_01_submit_milestone_guide.png, id=2663, 1445
 .4pt x 903.375pt>
 File: ../Report 6/images/milestones/m26_01_submit_milestone_guide.png Graphic f
 ile (type png)
@@ -2384,18 +2376,18 @@ ile (type png)
 Package pdftex.def Info: ../Report 6/images/milestones/m26_01_submit_milestone_
 guide.png  used on input line 185.
 (pdftex.def)             Requested size: 385.01413pt x 240.63383pt.
- [150 <../Report 6/images/milestones/m24_03_create_milestone_guide.png (PNG cop
+ [192 <../Report 6/images/milestones/m24_03_create_milestone_guide.png (PNG cop
 y)> <../Report 6/images/milestones/m25_02_upload_milestone_file_guide.png (PNG 
 copy)>]
 <../Report 6/images/milestones/m26_04_request_milestone_changes_guide.png, id=2
-357, 1445.4pt x 772.8875pt>
+671, 1445.4pt x 772.8875pt>
 File: ../Report 6/images/milestones/m26_04_request_milestone_changes_guide.png 
 Graphic file (type png)
 <use ../Report 6/images/milestones/m26_04_request_milestone_changes_guide.png>
 Package pdftex.def Info: ../Report 6/images/milestones/m26_04_request_milestone
 _changes_guide.png  used on input line 190.
 (pdftex.def)             Requested size: 385.01413pt x 205.87561pt.
-<../Report 6/images/milestones/m26_05_approve_milestone_guide.png, id=2358, 144
+<../Report 6/images/milestones/m26_05_approve_milestone_guide.png, id=2672, 144
 5.4pt x 834.11626pt>
 File: ../Report 6/images/milestones/m26_05_approve_milestone_guide.png Graphic 
 file (type png)
@@ -2403,10 +2395,10 @@ file (type png)
 Package pdftex.def Info: ../Report 6/images/milestones/m26_05_approve_milestone
 _guide.png  used on input line 192.
 (pdftex.def)             Requested size: 385.01413pt x 222.18524pt.
- [151 <../Report 6/images/milestones/m26_01_submit_milestone_guide.png (PNG cop
+ [193 <../Report 6/images/milestones/m26_01_submit_milestone_guide.png (PNG cop
 y)> <../Report 6/images/milestones/m26_04_request_milestone_changes_guide.png (
 PNG copy)>]
-<../Report 6/images/payments/m43_01_connect_stripe_guide.png, id=2364, 1445.4pt
+<../Report 6/images/payments/m43_01_connect_stripe_guide.png, id=2678, 1445.4pt
  x 903.375pt>
 File: ../Report 6/images/payments/m43_01_connect_stripe_guide.png Graphic file 
 (type png)
@@ -2414,9 +2406,9 @@ File: ../Report 6/images/payments/m43_01_connect_stripe_guide.png Graphic file
 Package pdftex.def Info: ../Report 6/images/payments/m43_01_connect_stripe_guid
 e.png  used on input line 206.
 (pdftex.def)             Requested size: 385.01413pt x 240.63383pt.
- [152 <../Report 6/images/milestones/m26_05_approve_milestone_guide.png (PNG co
+ [194 <../Report 6/images/milestones/m26_05_approve_milestone_guide.png (PNG co
 py)>]
-<../Report 6/images/payments/m43_06_contract_hold_deposit_guide.png, id=2370, 1
+<../Report 6/images/payments/m43_06_contract_hold_deposit_guide.png, id=2684, 1
 445.4pt x 834.11626pt>
 File: ../Report 6/images/payments/m43_06_contract_hold_deposit_guide.png Graphi
 c file (type png)
@@ -2424,7 +2416,7 @@ c file (type png)
 Package pdftex.def Info: ../Report 6/images/payments/m43_06_contract_hold_depos
 it_guide.png  used on input line 211.
 (pdftex.def)             Requested size: 385.01413pt x 222.18524pt.
-<../Report 6/images/payments/m43_07_fund_milestone_checkout_guide.png, id=2373,
+<../Report 6/images/payments/m43_07_fund_milestone_checkout_guide.png, id=2687,
  1445.4pt x 834.11626pt>
 File: ../Report 6/images/payments/m43_07_fund_milestone_checkout_guide.png Grap
 hic file (type png)
@@ -2432,18 +2424,18 @@ hic file (type png)
 Package pdftex.def Info: ../Report 6/images/payments/m43_07_fund_milestone_chec
 kout_guide.png  used on input line 216.
 (pdftex.def)             Requested size: 385.01413pt x 222.18524pt.
- [153 <../Report 6/images/payments/m43_01_connect_stripe_guide.png (PNG copy)> 
+ [195 <../Report 6/images/payments/m43_01_connect_stripe_guide.png (PNG copy)> 
 <../Report 6/images/payments/m43_06_contract_hold_deposit_guide.png (PNG copy)>
 ]
-<../Report 6/images/payments/m43_08_fund_milestone_saved_card_guide.png, id=237
-8, 2166.0925pt x 1443.3925pt>
+<../Report 6/images/payments/m43_08_fund_milestone_saved_card_guide.png, id=269
+2, 2166.0925pt x 1443.3925pt>
 File: ../Report 6/images/payments/m43_08_fund_milestone_saved_card_guide.png Gr
 aphic file (type png)
 <use ../Report 6/images/payments/m43_08_fund_milestone_saved_card_guide.png>
 Package pdftex.def Info: ../Report 6/images/payments/m43_08_fund_milestone_save
 d_card_guide.png  used on input line 218.
 (pdftex.def)             Requested size: 385.02121pt x 256.56186pt.
-<../Report 6/images/payments/m43_09_release_milestone_escrow_guide.png, id=2381
+<../Report 6/images/payments/m43_09_release_milestone_escrow_guide.png, id=2695
 , 1445.4pt x 834.11626pt>
 File: ../Report 6/images/payments/m43_09_release_milestone_escrow_guide.png Gra
 phic file (type png)
@@ -2451,21 +2443,21 @@ phic file (type png)
 Package pdftex.def Info: ../Report 6/images/payments/m43_09_release_milestone_e
 scrow_guide.png  used on input line 223.
 (pdftex.def)             Requested size: 385.01413pt x 222.18524pt.
- [154 <../Report 6/images/payments/m43_07_fund_milestone_checkout_guide.png (PN
+ [196 <../Report 6/images/payments/m43_07_fund_milestone_checkout_guide.png (PN
 G copy)> <../Report 6/images/payments/m43_08_fund_milestone_saved_card_guide.pn
 g (PNG copy)>]
-<../Report 6/images/payments/m43_10_view_payment_transactions_guide.png, id=238
-6, 1445.4pt x 903.375pt>
+<../Report 6/images/payments/m43_10_view_payment_transactions_guide.png, id=270
+0, 1445.4pt x 903.375pt>
 File: ../Report 6/images/payments/m43_10_view_payment_transactions_guide.png Gr
 aphic file (type png)
 <use ../Report 6/images/payments/m43_10_view_payment_transactions_guide.png>
 Package pdftex.def Info: ../Report 6/images/payments/m43_10_view_payment_transa
 ctions_guide.png  used on input line 225.
 (pdftex.def)             Requested size: 385.01413pt x 240.63383pt.
- [155 <../Report 6/images/payments/m43_09_release_milestone_escrow_guide.png (P
+ [197 <../Report 6/images/payments/m43_09_release_milestone_escrow_guide.png (P
 NG copy)> <../Report 6/images/payments/m43_10_view_payment_transactions_guide.p
 ng (PNG copy)>]
-<../Report 6/images/disputes/m33_01_open_dispute_guide.png, id=2393, 1445.4pt x
+<../Report 6/images/disputes/m33_01_open_dispute_guide.png, id=2707, 1445.4pt x
  903.375pt>
 File: ../Report 6/images/disputes/m33_01_open_dispute_guide.png Graphic file (t
 ype png)
@@ -2473,7 +2465,7 @@ ype png)
 Package pdftex.def Info: ../Report 6/images/disputes/m33_01_open_dispute_guide.
 png  used on input line 239.
 (pdftex.def)             Requested size: 385.01413pt x 240.63383pt.
-<../Report 6/images/disputes/m33_05_respond_to_dispute_guide.png, id=2394, 2166
+<../Report 6/images/disputes/m33_05_respond_to_dispute_guide.png, id=2708, 2166
 .0925pt x 1443.3925pt>
 File: ../Report 6/images/disputes/m33_05_respond_to_dispute_guide.png Graphic f
 ile (type png)
@@ -2481,9 +2473,9 @@ ile (type png)
 Package pdftex.def Info: ../Report 6/images/disputes/m33_05_respond_to_dispute_
 guide.png  used on input line 241.
 (pdftex.def)             Requested size: 385.02121pt x 256.56186pt.
- [156 <../Report 6/images/disputes/m33_01_open_dispute_guide.png (PNG copy)> <.
+ [198 <../Report 6/images/disputes/m33_01_open_dispute_guide.png (PNG copy)> <.
 ./Report 6/images/disputes/m33_05_respond_to_dispute_guide.png (PNG copy)>]
-<../Report 6/images/disputes/m33_07_escalate_dispute_guide.png, id=2402, 2166.0
+<../Report 6/images/disputes/m33_07_escalate_dispute_guide.png, id=2716, 2166.0
 925pt x 1443.3925pt>
 File: ../Report 6/images/disputes/m33_07_escalate_dispute_guide.png Graphic fil
 e (type png)
@@ -2491,7 +2483,7 @@ e (type png)
 Package pdftex.def Info: ../Report 6/images/disputes/m33_07_escalate_dispute_gu
 ide.png  used on input line 246.
 (pdftex.def)             Requested size: 385.02121pt x 256.56186pt.
-<../Report 6/images/disputes/m33_10_expert_decision_guide.png, id=2403, 2166.09
+<../Report 6/images/disputes/m33_10_expert_decision_guide.png, id=2717, 2166.09
 25pt x 1443.3925pt>
 File: ../Report 6/images/disputes/m33_10_expert_decision_guide.png Graphic file
  (type png)
@@ -2499,9 +2491,9 @@ File: ../Report 6/images/disputes/m33_10_expert_decision_guide.png Graphic file
 Package pdftex.def Info: ../Report 6/images/disputes/m33_10_expert_decision_gui
 de.png  used on input line 248.
 (pdftex.def)             Requested size: 385.02121pt x 256.56186pt.
- [157 <../Report 6/images/disputes/m33_07_escalate_dispute_guide.png (PNG copy)
+ [199 <../Report 6/images/disputes/m33_07_escalate_dispute_guide.png (PNG copy)
 > <../Report 6/images/disputes/m33_10_expert_decision_guide.png (PNG copy)>]
-<../Report 6/images/community/m11_05_write_review.png, id=2410, 834.11626pt x 8
+<../Report 6/images/community/m11_05_write_review.png, id=2724, 834.11626pt x 8
 89.3225pt>
 File: ../Report 6/images/community/m11_05_write_review.png Graphic file (type p
 ng)
@@ -2509,7 +2501,7 @@ ng)
 Package pdftex.def Info: ../Report 6/images/community/m11_05_write_review.png  
 used on input line 253.
 (pdftex.def)             Requested size: 385.03453pt x 410.51816pt.
-<../Report 6/images/community/m11_06_respond_to_review.png, id=2411, 1190.4475p
+<../Report 6/images/community/m11_06_respond_to_review.png, id=2725, 1190.4475p
 t x 736.7525pt>
 File: ../Report 6/images/community/m11_06_respond_to_review.png Graphic file (t
 ype png)
@@ -2517,45 +2509,45 @@ ype png)
 Package pdftex.def Info: ../Report 6/images/community/m11_06_respond_to_review.
 png  used on input line 255.
 (pdftex.def)             Requested size: 385.01988pt x 238.2838pt.
- [158 <../Report 6/images/community/m11_05_write_review.png (PNG copy)>]
-<../Report 6/images/forum/f14_01_guide.png, id=2419, 1445.4pt x 963.6pt>
+ [200 <../Report 6/images/community/m11_05_write_review.png (PNG copy)>]
+<../Report 6/images/forum/f14_01_guide.png, id=2733, 1445.4pt x 963.6pt>
 File: ../Report 6/images/forum/f14_01_guide.png Graphic file (type png)
 <use ../Report 6/images/forum/f14_01_guide.png>
 Package pdftex.def Info: ../Report 6/images/forum/f14_01_guide.png  used on inp
 ut line 269.
 (pdftex.def)             Requested size: 385.01413pt x 256.67609pt.
- [159 <../Report 6/images/community/m11_06_respond_to_review.png (PNG copy)>]
-<../Report 6/images/forum/f14_05_guide.png, id=2424, 1445.4pt x 963.6pt>
+ [201 <../Report 6/images/community/m11_06_respond_to_review.png (PNG copy)>]
+<../Report 6/images/forum/f14_05_guide.png, id=2738, 1445.4pt x 963.6pt>
 File: ../Report 6/images/forum/f14_05_guide.png Graphic file (type png)
 <use ../Report 6/images/forum/f14_05_guide.png>
 Package pdftex.def Info: ../Report 6/images/forum/f14_05_guide.png  used on inp
 ut line 271.
 (pdftex.def)             Requested size: 385.01413pt x 256.67609pt.
-<../Report 6/images/ai/ai_moderate_guide.png, id=2425, 1445.4pt x 963.6pt>
+<../Report 6/images/ai/ai_moderate_guide.png, id=2739, 1445.4pt x 963.6pt>
 File: ../Report 6/images/ai/ai_moderate_guide.png Graphic file (type png)
 <use ../Report 6/images/ai/ai_moderate_guide.png>
 Package pdftex.def Info: ../Report 6/images/ai/ai_moderate_guide.png  used on i
 nput line 273.
 (pdftex.def)             Requested size: 385.01413pt x 256.67609pt.
- [160 <../Report 6/images/forum/f14_01_guide.png (PNG copy)> <../Report 6/image
+ [202 <../Report 6/images/forum/f14_01_guide.png (PNG copy)> <../Report 6/image
 s/forum/f14_05_guide.png (PNG copy)>]
-<../Report 6/images/conversation/c27_01_guide.png, id=2432, 1371.1225pt x 903.3
+<../Report 6/images/conversation/c27_01_guide.png, id=2746, 1371.1225pt x 903.3
 75pt>
 File: ../Report 6/images/conversation/c27_01_guide.png Graphic file (type png)
 <use ../Report 6/images/conversation/c27_01_guide.png>
 Package pdftex.def Info: ../Report 6/images/conversation/c27_01_guide.png  used
  on input line 278.
 (pdftex.def)             Requested size: 385.02052pt x 253.67384pt.
-<../Report 6/images/conversation/c27_04_guide.png, id=2433, 1371.1225pt x 903.3
+<../Report 6/images/conversation/c27_04_guide.png, id=2747, 1371.1225pt x 903.3
 75pt>
 File: ../Report 6/images/conversation/c27_04_guide.png Graphic file (type png)
 <use ../Report 6/images/conversation/c27_04_guide.png>
 Package pdftex.def Info: ../Report 6/images/conversation/c27_04_guide.png  used
  on input line 280.
 (pdftex.def)             Requested size: 385.02052pt x 253.67384pt.
- [161 <../Report 6/images/ai/ai_moderate_guide.png (PNG copy)> <../Report 6/ima
+ [203 <../Report 6/images/ai/ai_moderate_guide.png (PNG copy)> <../Report 6/ima
 ges/conversation/c27_01_guide.png (PNG copy)>]
-<../Report 6/images/admin/moderation/m34_01_moderation_guide.png, id=2440, 1371
+<../Report 6/images/admin/moderation/m34_01_moderation_guide.png, id=2754, 1371
 .1225pt x 903.375pt>
 File: ../Report 6/images/admin/moderation/m34_01_moderation_guide.png Graphic f
 ile (type png)
@@ -2563,7 +2555,7 @@ ile (type png)
 Package pdftex.def Info: ../Report 6/images/admin/moderation/m34_01_moderation_
 guide.png  used on input line 285.
 (pdftex.def)             Requested size: 385.02052pt x 253.67384pt.
-<../Report 6/images/admin/trash/m36_01_trash_guide.png, id=2441, 1371.1225pt x 
+<../Report 6/images/admin/trash/m36_01_trash_guide.png, id=2755, 1371.1225pt x 
 903.375pt>
 File: ../Report 6/images/admin/trash/m36_01_trash_guide.png Graphic file (type 
 png)
@@ -2571,9 +2563,9 @@ png)
 Package pdftex.def Info: ../Report 6/images/admin/trash/m36_01_trash_guide.png 
  used on input line 287.
 (pdftex.def)             Requested size: 385.02052pt x 253.67384pt.
- [162 <../Report 6/images/conversation/c27_04_guide.png (PNG copy)> <../Report 
+ [204 <../Report 6/images/conversation/c27_04_guide.png (PNG copy)> <../Report 
 6/images/admin/moderation/m34_01_moderation_guide.png (PNG copy)>]
-<../Report 6/images/jobs_proposals/m44_01_view_best_matches_guide.png, id=2449,
+<../Report 6/images/jobs_proposals/m44_01_view_best_matches_guide.png, id=2763,
  1445.4pt x 943.525pt>
 File: ../Report 6/images/jobs_proposals/m44_01_view_best_matches_guide.png Grap
 hic file (type png)
@@ -2581,19 +2573,19 @@ hic file (type png)
 Package pdftex.def Info: ../Report 6/images/jobs_proposals/m44_01_view_best_mat
 ches_guide.png  used on input line 303.
 (pdftex.def)             Requested size: 385.01413pt x 251.32866pt.
- [163 <../Report 6/images/admin/trash/m36_01_trash_guide.png (PNG copy)>]
-<../Report 6/images/jobs_proposals/m44_05_ai_match_explanation_guide.png, id=24
-54, 1445.4pt x 943.525pt>
+ [205 <../Report 6/images/admin/trash/m36_01_trash_guide.png (PNG copy)>]
+<../Report 6/images/jobs_proposals/m44_05_ai_match_explanation_guide.png, id=27
+68, 1445.4pt x 943.525pt>
 File: ../Report 6/images/jobs_proposals/m44_05_ai_match_explanation_guide.png G
 raphic file (type png)
 <use ../Report 6/images/jobs_proposals/m44_05_ai_match_explanation_guide.png>
 Package pdftex.def Info: ../Report 6/images/jobs_proposals/m44_05_ai_match_expl
 anation_guide.png  used on input line 305.
 (pdftex.def)             Requested size: 385.01413pt x 251.32866pt.
- [164 <../Report 6/images/jobs_proposals/m44_01_view_best_matches_guide.png (PN
+ [206 <../Report 6/images/jobs_proposals/m44_01_view_best_matches_guide.png (PN
 G copy)> <../Report 6/images/jobs_proposals/m44_05_ai_match_explanation_guide.p
 ng (PNG copy)>]
-<../Report 6/images/admin/m51_01_admin_ai_ops_guide.png, id=2460, 1445.4pt x 60
+<../Report 6/images/admin/m51_01_admin_ai_ops_guide.png, id=2774, 1445.4pt x 60
 2.25pt>
 File: ../Report 6/images/admin/m51_01_admin_ai_ops_guide.png Graphic file (type
  png)
@@ -2601,7 +2593,7 @@ File: ../Report 6/images/admin/m51_01_admin_ai_ops_guide.png Graphic file (type
 Package pdftex.def Info: ../Report 6/images/admin/m51_01_admin_ai_ops_guide.png
   used on input line 312.
 (pdftex.def)             Requested size: 385.01413pt x 160.42255pt.
-<../Report 6/images/freelancer/m07_07_cv_analysis_dialog_guide.png, id=2462, 14
+<../Report 6/images/freelancer/m07_07_cv_analysis_dialog_guide.png, id=2776, 14
 45.4pt x 943.525pt>
 File: ../Report 6/images/freelancer/m07_07_cv_analysis_dialog_guide.png Graphic
  file (type png)
@@ -2609,19 +2601,19 @@ File: ../Report 6/images/freelancer/m07_07_cv_analysis_dialog_guide.png Graphic
 Package pdftex.def Info: ../Report 6/images/freelancer/m07_07_cv_analysis_dialo
 g_guide.png  used on input line 319.
 (pdftex.def)             Requested size: 385.01413pt x 251.32866pt.
-) [165 <../Report 6/images/admin/m51_01_admin_ai_ops_guide.png (PNG copy)> <../
+) [207 <../Report 6/images/admin/m51_01_admin_ai_ops_guide.png (PNG copy)> <../
 Report 6/images/freelancer/m07_07_cv_analysis_dialog_guide.png (PNG copy)>]
 (sections/7.Conclusion_and_Future_Work.tex (sections/limitations_verbatim.tex
-[166]
+[208]
 Underfull \hbox (badness 1072) in paragraph at lines 13--14
 \T1/ptm/m/n/12 al-ity is pro-vided ex-clu-sively by Stripe. Di-rect do-mes-tic 
 bank trans-fers,
  []
 
-[167]
+[209]
 Underfull \hbox (badness 1515) in paragraph at lines 45--46
 []\T1/ptm/b/n/12 Problem State-ment: \T1/ptm/m/n/12 AI in-te-gra-tion is scoped
- strictly to [][]four[] [][][]bounded[]
+ strictly to four bounded
  []
 
 
@@ -2632,39 +2624,72 @@ u-di-ca-tion are
 
 
 Underfull \hbox (badness 1968) in paragraph at lines 47--48
-[][][]\T1/ptm/m/n/12 per[]-[]mits[] [][][]au[]-[]to[]-[]matic[] [][][]ap[]-[]pr
-oval[] [][][]only[] [][][]for[] [][][]high[]-[]con[]-[]fi[]-[]dence[] [][][]mat
-ches[] [][][](bio[]-[]met[]-[]ric[]
+\T1/ptm/m/n/12 per-mits au-to-matic ap-proval only for high-confidence matches 
+(bio-met-ric
  []
 
-[168]
-Underfull \hbox (badness 1082) in paragraph at lines 55--56
-[][][]\T1/ptm/m/n/12 ver[]-[]i[]-[]fi[]-[]ca[]-[]tion[] [][][]an[] [][][]Ad[]-[
-]min[]-[]is[]-[]tra[]-[]tor[] [][][]fall[]-[]back[] [][][]work[]-[]flow[] [][][
-]al[]-[]lows[] [][][]man[]-[]ual[] [][][]in[]-[]spec[]-[]tion[]
+[210]
+Underfull \hbox (badness 1168) in paragraph at lines 55--56
+\T1/ptm/m/n/12 even if the ex-ter-nal Gem-ini API is throt-tled or un-avail-abl
+e, cached ex-
  []
 
 
-Underfull \hbox (badness 1681) in paragraph at lines 55--56
-[][][]\T1/cmtt/m/n/12 ai-moderation[]\T1/ptm/m/n/12 ,[] [][][]\T1/cmtt/m/n/12 A
-IModerationService[] [][][]\T1/ptm/m/n/12 in[]-[]ten[]-[]tion[]-[]ally[] [][][]
-ap[]-[]plies[] [][][]a[] [][][]fail[]-[]open[]
+Underfull \hbox (badness 1424) in paragraph at lines 55--56
+\T1/ptm/m/n/12 pla-na-tions and 24-hour rec-om-men-da-tion caches ab-sorb tran-
+sient out-ages,
  []
 
+
+Underfull \hbox (badness 10000) in paragraph at lines 55--56
+\T1/cmtt/m/n/12 POST /api/identity-verifications/ai-check \T1/ptm/m/n/12 fails 
+grace-fully with
+ []
+
+
+Underfull \hbox (badness 1616) in paragraph at lines 55--56
+\T1/ptm/m/n/12 while the back-end re-tains the man-ual doc-u-ment up-load end-p
+oint (\T1/cmtt/m/n/12 POST
+ []
+
+[211]
 LaTeX Font Info:    Trying to load font information for T5+ptm on input line 61
 .
-(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/vntex\t5ptm.fd
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/vntex\t5ptm.fd
 File: t5utm.fd 2005/08/24 Fontinst v1.929 font definitions for T5/ptm.
-) [169{C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/vntex/t5.enc
-}]
-[170] [171]
-Underfull \hbox (badness 1342) in paragraph at lines 125--126
-[][][]\T1/ptm/m/n/12 sim[]-[]i[]-[]lar[]-[]ity[] [][][][]),[] [][][]with[] [][]
-[]manda[]-[]tory[] [][][]Ad[]-[]min[]-[]is[]-[]tra[]-[]tor[] [][][]re[]-[]view[
-] [][][]for[] [][][]all[] [][][]bor[]-[]der[]-[]line[] [][][]cases[]
+)
+Underfull \hbox (badness 1194) in paragraph at lines 63--64
+[]\T1/ptm/b/n/12 Resolution / Mit-i-ga-tion Method: \T1/ptm/m/n/12 With de-faul
+t non-mandatory QR set-
  []
 
-) [172]) [173] (sections/8.References.tex
+
+Underfull \hbox (badness 1371) in paragraph at lines 63--64
+\T1/ptm/m/n/12 tings (\T1/cmtt/m/n/12 AI_QR_REQUIRE=false\T1/ptm/m/n/12 ), when
+ a for-eign or non-CCCD doc-u-ment
+ []
+
+
+Underfull \hbox (badness 1609) in paragraph at lines 63--64
+\T1/cmtt/m/n/12 PENDING \T1/ptm/m/n/12 queue even if regex OCR document-number 
+ex-trac-tion re-turns
+ []
+
+
+Underfull \hbox (badness 1102) in paragraph at lines 63--64
+\T1/cmtt/m/n/12 /api/identity-verifications/documents\T1/ptm/m/n/12 , UC-20.01)
+. Ad-min-is-tra-tors
+ []
+
+[212{C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/vntex/t5.enc}]
+[213] [214]
+Underfull \hbox (badness 1038) in paragraph at lines 125--126
+\T1/ptm/m/n/12 sim-i-lar-ity $\OMS/ztmcm/m/n/12 ^^U \OT1/ztmcm/m/n/12 0\OML/ztm
+cm/m/it/12 :\OT1/ztmcm/m/n/12 55$\T1/ptm/m/n/12 ), with manda-tory Ad-min-is-tr
+a-tor re-view for all bor-der-line cases
+ []
+
+)) [215] (sections/8.References.tex
 Underfull \hbox (badness 1448) in paragraph at lines 10--11
 []\T1/ptm/m/n/12 IEEE Com-puter So-ci-ety, ``IEEE Stan-dard for In-for-ma-tion 
 Technology---Systems
@@ -2682,37 +2707,23 @@ Underfull \hbox (badness 2409) in paragraph at lines 26--27
  [][]$\T1/cmtt/m/n/12 h t t p s :
  []
 
-
-Underfull \hbox (badness 6641) in paragraph at lines 30--31
-[][]\T1/ptm/m/n/12 Fiverr[] [][][]In[]-[]ter[]-[]na[]-[]tional[] [][][]Ltd.,[] 
-[][][]``Pay[]-[]ment[] [][][]Terms,[] [][][]Seller[] [][][]Com[]-[]mis[]-[]sion
-s[] [][][](20%),[] [][][]and[]
- []
-
-
-Underfull \hbox (badness 4556) in paragraph at lines 30--31
-[][][]\T1/ptm/m/n/12 Buyer[] [][][]Ser[]-[]vice[] [][][]Fees[] [][][](5.5%),''[
-] [][][]Fiverr[] [][][]Help[] [][][]Cen[]-[]ter,[] [][][]2026.[] [][][][On[]-[]
-line].[] [][][]Avail[]-[]able:[]
- []
-
-[174]) [175] (Report7_Final Project Report.aux)
+[216]) [217] (Report7_Final Project Report.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
 Package rerunfilecheck Info: File `"Report7_Final Project Report".out' has not 
 changed.
-(rerunfilecheck)             Checksum: 26FCDA63F6487BB13326C9CD2A7388C7;13411.
+(rerunfilecheck)             Checksum: 26DBDB67453CF6AEF8724B7EEE2328BF;16376.
  ) 
 Here is how much of TeX's memory you used:
- 20667 strings out of 467871
- 384176 string characters out of 5418860
- 1152957 words of memory out of 5000000
- 48691 multiletter control sequences out of 15000+600000
+ 20901 strings out of 467871
+ 391220 string characters out of 5418860
+ 1141892 words of memory out of 5000000
+ 48786 multiletter control sequences out of 15000+600000
  743383 words of font info for 207 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 76i,18n,83p,2153b,1288s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 76i,18n,83p,2153b,794s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1
 000.pk> <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\
 ecit1000.pk> <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dp
@@ -2728,10 +2739,10 @@ grams/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/Users/ASUS/AppData/Local/Pro
 grams/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/ASUS/AppData/Local/Prog
 rams/MiKTeX/fonts/type1/vntex/urwvn/utmr8v.pfb><C:/Users/ASUS/AppData/Local/Pro
 grams/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on "Report7_Final Project Report.pdf" (176 pages, 16199676 bytes
+Output written on "Report7_Final Project Report.pdf" (218 pages, 16275025 bytes
 ).
 PDF statistics:
- 2923 PDF objects out of 2984 (max. 8388607)
- 418 named destinations out of 1000 (max. 500000)
- 1174 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 3259 PDF objects out of 3580 (max. 8388607)
+ 492 named destinations out of 1000 (max. 500000)
+ 1318 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -1,30 +1,29 @@
 \babel@toc {english}{}\relax 
-\contentsline {table}{\numberline {1}{\ignorespaces Project team table}}{12}{table.caption.5}%
-\contentsline {table}{\numberline {2}{\ignorespaces Supervisors table}}{12}{table.caption.7}%
-\contentsline {table}{\numberline {3}{\ignorespaces Comparative feature matrix between existing platforms and FREVIA}}{24}{table.caption.28}%
-\contentsline {table}{\numberline {4}{\ignorespaces Traceability matrix linking Report 1, Report 2, and Report 3}}{33}{table.4}%
-\contentsline {table}{\numberline {5}{\ignorespaces Scope and Estimation (SMAR Work Breakdown)}}{44}{table.5}%
-\contentsline {table}{\numberline {6}{\ignorespaces Testing Stages and Quality Targets}}{58}{table.caption.51}%
-\contentsline {table}{\numberline {7}{\ignorespaces Project Risks and Response Plans}}{59}{table.7}%
-\contentsline {table}{\numberline {8}{\ignorespaces Team Training Plan}}{70}{table.8}%
-\contentsline {table}{\numberline {9}{\ignorespaces Project Deliverables}}{71}{table.9}%
-\contentsline {table}{\numberline {10}{\ignorespaces Roles and Responsibilities}}{74}{table.10}%
-\contentsline {table}{\numberline {11}{\ignorespaces Responsibility Assignments Matrix}}{76}{table.11}%
-\contentsline {table}{\numberline {12}{\ignorespaces Project Communication Plan}}{81}{table.caption.64}%
-\contentsline {table}{\numberline {13}{\ignorespaces Tools and Infrastructures}}{84}{table.13}%
-\contentsline {table}{\numberline {14}{\ignorespaces Actors of the Frevia Platform}}{88}{table.14}%
-\contentsline {table}{\numberline {15}{\ignorespaces Use case table}}{107}{table.15}%
-\contentsline {table}{\numberline {16}{\ignorespaces Frontend package description (\texttt {apps/web})}}{139}{table.16}%
-\contentsline {table}{\numberline {17}{\ignorespaces Backend package description (\texttt {apps/api})}}{140}{table.17}%
-\contentsline {table}{\numberline {18}{\ignorespaces Shared and tooling packages description (\texttt {packages/})}}{142}{table.18}%
-\contentsline {table}{\numberline {19}{\ignorespaces AI microservices package description (\texttt {ai-services/})}}{143}{table.19}%
-\contentsline {table}{\numberline {20}{\ignorespaces Table descriptions of the Frevia database}}{147}{table.20}%
-\contentsline {table}{\numberline {21}{\ignorespaces Software Module Overview}}{157}{table.21}%
-\contentsline {table}{\numberline {22}{\ignorespaces Active Multi-Criteria Hybrid Ranking Weights}}{196}{table.caption.170}%
-\contentsline {table}{\numberline {23}{\ignorespaces Implemented Technology Stack}}{199}{table.caption.175}%
-\contentsline {table}{\numberline {24}{\ignorespaces Overall Test Case Statistics by Testing Level}}{200}{table.caption.178}%
-\contentsline {table}{\numberline {25}{\ignorespaces Unit Test Distribution Across Team Members (UF-01 to UF-258)}}{201}{table.caption.179}%
-\contentsline {table}{\numberline {26}{\ignorespaces Defect Summary and Resolution Status}}{201}{table.caption.181}%
-\contentsline {table}{\numberline {27}{\ignorespaces Quantitative AI Model Evaluation Summary}}{202}{table.caption.183}%
-\contentsline {table}{\numberline {28}{\ignorespaces Frevia v1.0 Release Package Deliverables}}{204}{table.28}%
-\contentsline {table}{\numberline {29}{\ignorespaces Orchestrated Container Service Port Mapping}}{205}{table.caption.186}%
+\contentsline {table}{\numberline {1}{\ignorespaces Project Overview Summary}}{11}{table.caption.3}%
+\contentsline {table}{\numberline {2}{\ignorespaces Objective Fee Structure and Pricing Rationale Comparison}}{13}{table.caption.10}%
+\contentsline {table}{\numberline {3}{\ignorespaces Summary of Frevia Major Features (FE-01 to FE-22)}}{14}{table.3}%
+\contentsline {table}{\numberline {4}{\ignorespaces Scope and Estimation (SMAR Work Breakdown)}}{16}{table.4}%
+\contentsline {table}{\numberline {5}{\ignorespaces Testing Stages and Quality Targets}}{30}{table.caption.18}%
+\contentsline {table}{\numberline {6}{\ignorespaces Project Risks and Response Plans}}{31}{table.6}%
+\contentsline {table}{\numberline {7}{\ignorespaces Team Training Plan}}{42}{table.7}%
+\contentsline {table}{\numberline {8}{\ignorespaces Project Deliverables}}{43}{table.8}%
+\contentsline {table}{\numberline {9}{\ignorespaces Roles and Responsibilities}}{46}{table.9}%
+\contentsline {table}{\numberline {10}{\ignorespaces Responsibility Assignments Matrix}}{48}{table.10}%
+\contentsline {table}{\numberline {11}{\ignorespaces Project Communication Plan}}{53}{table.caption.31}%
+\contentsline {table}{\numberline {12}{\ignorespaces Tools and Infrastructures}}{56}{table.12}%
+\contentsline {table}{\numberline {13}{\ignorespaces Actors of the Frevia Platform}}{60}{table.13}%
+\contentsline {table}{\numberline {14}{\ignorespaces Use case table}}{79}{table.14}%
+\contentsline {table}{\numberline {15}{\ignorespaces Frontend package description (\texttt {apps/web})}}{111}{table.15}%
+\contentsline {table}{\numberline {16}{\ignorespaces Backend package description (\texttt {apps/api})}}{112}{table.16}%
+\contentsline {table}{\numberline {17}{\ignorespaces Shared and tooling packages description (\texttt {packages/})}}{114}{table.17}%
+\contentsline {table}{\numberline {18}{\ignorespaces AI microservices package description (\texttt {ai-services/})}}{115}{table.18}%
+\contentsline {table}{\numberline {19}{\ignorespaces Table descriptions of the Frevia database}}{119}{table.19}%
+\contentsline {table}{\numberline {20}{\ignorespaces Software Module Overview}}{129}{table.20}%
+\contentsline {table}{\numberline {21}{\ignorespaces Active Multi-Criteria Hybrid Ranking Weights}}{169}{table.caption.137}%
+\contentsline {table}{\numberline {22}{\ignorespaces Implemented Technology Stack}}{172}{table.caption.142}%
+\contentsline {table}{\numberline {23}{\ignorespaces Overall Test Case Statistics by Testing Level}}{173}{table.caption.145}%
+\contentsline {table}{\numberline {24}{\ignorespaces Unit Test Distribution Across Team Members (UF-01 to UF-258)}}{174}{table.caption.146}%
+\contentsline {table}{\numberline {25}{\ignorespaces Defect Summary and Resolution Status}}{174}{table.caption.148}%
+\contentsline {table}{\numberline {26}{\ignorespaces Quantitative AI Model Evaluation Summary}}{175}{table.caption.150}%
+\contentsline {table}{\numberline {27}{\ignorespaces Frevia v1.0 Release Package Deliverables}}{177}{table.27}%
+\contentsline {table}{\numberline {28}{\ignorespaces Orchestrated Container Service Port Mapping}}{178}{table.caption.153}%

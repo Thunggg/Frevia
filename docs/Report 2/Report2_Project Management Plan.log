@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  9 DEC 2026 20:18
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  11 DEC 2026 15:38
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1043,11 +1043,11 @@ ot changed.
 Here is how much of TeX's memory you used:
  16609 strings out of 467871
  267273 string characters out of 5418860
- 981332 words of memory out of 5000000
+ 959843 words of memory out of 5000000
  45033 multiletter control sequences out of 15000+600000
  712555 words of font info for 164 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,17n,83p,1668b,942s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,17n,83p,1668b,683s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1
 095.pk> <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\
 ectt1200.pk> <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dp
@@ -1058,7 +1058,7 @@ onts/type1/urw/times/utmb8a.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fo
 nts/type1/urw/times/utmbi8a.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fo
 nts/type1/urw/times/utmr8a.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fon
 ts/type1/urw/times/utmri8a.pfb>
-Output written on "Report2_Project Management Plan.pdf" (50 pages, 547444 bytes
+Output written on "Report2_Project Management Plan.pdf" (50 pages, 527852 bytes
 ).
 PDF statistics:
  543 PDF objects out of 1000 (max. 8388607)
