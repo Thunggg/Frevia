@@ -2375,7 +2375,7 @@
     "selectFrontFirst": "Vui lòng chọn ảnh mặt trước CCCD.",
     "livenessRequired": "Vui lòng hoàn tất kiểm tra người thật trước.",
     "livenessTitle": "Kiểm tra người thật (selfie)",
-    "livenessHint": "Cho phép truy cập camera và làm theo hướng dẫn trên màn hình. Khung hình được AI phân tích trực tiếp và không được lưu lâu dài.",
+    "livenessHint": "Các khung hình chuyển động chỉ xử lý trực tiếp và không lưu; 01 ảnh chân dung chính diện được lưu phân quyền chặt (hỗ trợ xóa mềm) để Admin đối chiếu hồ sơ biên (30%–54%).",
     "startVerification": "Gửi xác minh bằng AI",
     "verifying": "Đang xác minh bằng AI...",
     "aiAutoApproved": "Xác minh danh tính thành công! Tài khoản của bạn đã được duyệt tự động.",

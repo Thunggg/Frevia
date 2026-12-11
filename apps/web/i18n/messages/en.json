@@ -2375,7 +2375,7 @@
     "selectFrontFirst": "Please select the front image of your ID card.",
     "livenessRequired": "Please complete the liveness check first.",
     "livenessTitle": "Liveness check (selfie)",
-    "livenessHint": "Allow camera access and follow the on-screen prompts. Frames are analyzed live and never kept permanently.",
+    "livenessHint": "Motion frames are analyzed live and discarded; 1 frontal selfie is stored under strict RBAC (soft-deletable) for Admin audit on 30%–54% matches.",
     "startVerification": "Submit for AI verification",
     "verifying": "Verifying with AI...",
     "aiAutoApproved": "Identity verified! Your account has been automatically approved.",

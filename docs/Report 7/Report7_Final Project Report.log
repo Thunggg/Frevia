@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.29)  11 DEC 2026 13:44
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.29)  11 DEC 2026 14:38
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1303,6 +1303,12 @@ Underfull \hbox (badness 3482) in paragraph at lines 22--23
 mes-tamp (\T1/cmtt/m/n/12 createdAt\T1/ptm/m/n/12 ), re-view times-tamp
  []
 
+
+Underfull \hbox (badness 2027) in paragraph at lines 25--26
+[]\T1/ptm/b/n/12 Data Ex-cluded from Per-sis-tence & Tran-sient vs. Re-tained C
+ap-tures: \T1/ptm/m/n/12 Cru-
+ []
+
 [14] [15]) (../Report 1/sections/existing_system.tex [16]
 <../Report 1/image/existing/upwork.png, id=945, 1371.1225pt x 770.88pt>
 File: ../Report 1/image/existing/upwork.png Graphic file (type png)
@@ -1482,17 +1488,37 @@ ches[] [][][](bio[]-[]met[]-[]ric[]
  []
 
 [38]
-Underfull \hbox (badness 1082) in paragraph at lines 377--378
-[][][]\T1/ptm/m/n/12 ver[]-[]i[]-[]fi[]-[]ca[]-[]tion[] [][][]an[] [][][]Ad[]-[
-]min[]-[]is[]-[]tra[]-[]tor[] [][][]fall[]-[]back[] [][][]work[]-[]flow[] [][][
-]al[]-[]lows[] [][][]man[]-[]ual[] [][][]in[]-[]spec[]-[]tion[]
+Underfull \hbox (badness 1248) in paragraph at lines 377--378
+[][][]\T1/ptm/m/n/12 even[] [][][]if[] [][][]the[] [][][]ex[]-[]ter[]-[]nal[] [
+][][]Gem[]-[]ini[] [][][]API[] [][][]is[] [][][]throt[]-[]tled[] [][][]or[] [][
+][]un[]-[]avail[]-[]able,[] [][][]cached[] [][][]ex[]-
  []
 
 
-Underfull \hbox (badness 1681) in paragraph at lines 377--378
-[][][]\T1/cmtt/m/n/12 ai-moderation[]\T1/ptm/m/n/12 ,[] [][][]\T1/cmtt/m/n/12 A
-IModerationService[] [][][]\T1/ptm/m/n/12 in[]-[]ten[]-[]tion[]-[]ally[] [][][]
-ap[]-[]plies[] [][][]a[] [][][]fail[]-[]open[]
+Underfull \hbox (badness 1424) in paragraph at lines 377--378
+[]\T1/ptm/m/n/12 pla[]-[]na[]-[]tions[] [][][]and[] [][][]24[]-[]hour[] [][][]r
+ec[]-[]om[]-[]men[]-[]da[]-[]tion[] [][][]caches[] [][][]ab[]-[]sorb[] [][][]tr
+an[]-[]sient[] [][][]out[]-[]ages,[]
+ []
+
+
+Underfull \hbox (badness 1142) in paragraph at lines 377--378
+[][][]\T1/ptm/m/n/12 code[] [][][]changes.[] [][][]When[] [][][]\T1/cmtt/m/n/12
+ cv-matching[] [][][]\T1/ptm/m/n/12 or[] [][][]\T1/cmtt/m/n/12 id-verification[
+] [][][]\T1/ptm/m/n/12 is[] [][][]un[]-[]reach[]-[]able,[]
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 377--378
+[][][]\T1/cmtt/m/n/12 POST /api/identity-verifications/ai-check[] [][][]\T1/ptm
+/m/n/12 fails[] [][][]grace[]-[]fully[] [][][]with[]
+ []
+
+
+Underfull \hbox (badness 1616) in paragraph at lines 377--378
+[][][]\T1/ptm/m/n/12 while[] [][][]the[] [][][]back[]-[]end[] [][][]re[]-[]tain
+s[] [][][]the[] [][][]man[]-[]ual[] [][][]doc[]-[]u[]-[]ment[] [][][]up[]-[]loa
+d[] [][][]end[]-[]point[] [][][]([]\T1/cmtt/m/n/12 POST
  []
 
 LaTeX Font Info:    Trying to load font information for T5+ptm on input line 38
@@ -1500,6 +1526,31 @@ LaTeX Font Info:    Trying to load font information for T5+ptm on input line 38
 (C:\Users\Lenovo\AppData\Local\Programs\MiKTeX\tex/latex/vntex\t5ptm.fd
 File: t5utm.fd 2005/08/24 Fontinst v1.929 font definitions for T5/ptm.
 )
+Underfull \hbox (badness 1194) in paragraph at lines 385--386
+[]\T1/ptm/b/n/12 Resolution / Mit-i-ga-tion Method: [][]\T1/ptm/m/n/12 With[] [
+][][]de[]-[]fault[] [][][]non[]-[]manda[]-[]tory[] [][][]QR[] [][][]set[]-
+ []
+
+
+Underfull \hbox (badness 1521) in paragraph at lines 385--386
+[]\T1/ptm/m/n/12 tings[] [][][]([]\T1/cmtt/m/n/12 AI_QR_REQUIRE=false[]\T1/ptm/
+m/n/12 ),[] [][][]when[] [][][]a[] [][][]for[]-[]eign[] [][][]or[] [][][]non[]-
+[]CCCD[] [][][]doc[]-[]u[]-[]ment[]
+ []
+
+
+Underfull \hbox (badness 1609) in paragraph at lines 385--386
+[][][]\T1/cmtt/m/n/12 PENDING[] [][][]\T1/ptm/m/n/12 queue[] [][][]even[] [][][
+]if[] [][][]regex[] [][][]OCR[] [][][]doc[]-[]u[]-[]ment[]-[]num[]-[]ber[] [][]
+[]ex[]-[]trac[]-[]tion[] [][][]re[]-[]turns[]
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 385--386
+\T1/cmtt/m/n/12 /api/identity-verifications/documents[]\T1/ptm/m/n/12 ,[] [][][
+]UC[]-[]20.01).[] [][][]Ad[]-[]min[]-[]is[]-[]tra[]-[]tors[]
+ []
+
 [39{C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/vntex/t5.enc}
 ] [40] [41]
 Underfull \hbox (badness 1342) in paragraph at lines 447--448
@@ -1508,14 +1559,14 @@ Underfull \hbox (badness 1342) in paragraph at lines 447--448
 ] [][][]for[] [][][]all[] [][][]bor[]-[]der[]-[]line[] [][][]cases[]
  []
 
-) (../Report 1/sections/references.tex
+) (../Report 1/sections/references.tex [42]
 Overfull \hbox (7.52522pt too wide) in paragraph at lines 11--12
 [][]\T1/ptm/m/n/12 Free[]-[]lancer[] [][][]Lim[]-[]ited,[] [][][]``Free[]-[]lan
 cer[] [][][]--[] [][][]Fees[] [][][]and[] [][][]Charges.''[] [][][][On[]-[]line
 ].[] [][][]Avail[]-[]able:[] [][][][]\T1/cmtt/m/n/12 https://www.[][][]
  []
 
-[42]
+
 Underfull \hbox (badness 3302) in paragraph at lines 15--16
 [][]\T1/ptm/m/n/12 Stripe[] [][][]Inc.,[] [][][]``Stripe[] [][][]Con[]-[]nect[]
  [][][]Doc[]-[]u[]-[]men[]-[]ta[]-[]tion[] [][][]&[] [][][]Pric[]-[]ing[] [][][
@@ -2900,27 +2951,73 @@ ches[] [][][](bio[]-[]met[]-[]ric[]
  []
 
 [237]
-Underfull \hbox (badness 1082) in paragraph at lines 55--56
-[][][]\T1/ptm/m/n/12 ver[]-[]i[]-[]fi[]-[]ca[]-[]tion[] [][][]an[] [][][]Ad[]-[
-]min[]-[]is[]-[]tra[]-[]tor[] [][][]fall[]-[]back[] [][][]work[]-[]flow[] [][][
-]al[]-[]lows[] [][][]man[]-[]ual[] [][][]in[]-[]spec[]-[]tion[]
+Underfull \hbox (badness 1248) in paragraph at lines 55--56
+[][][]\T1/ptm/m/n/12 even[] [][][]if[] [][][]the[] [][][]ex[]-[]ter[]-[]nal[] [
+][][]Gem[]-[]ini[] [][][]API[] [][][]is[] [][][]throt[]-[]tled[] [][][]or[] [][
+][]un[]-[]avail[]-[]able,[] [][][]cached[] [][][]ex[]-
  []
 
 
-Underfull \hbox (badness 1681) in paragraph at lines 55--56
-[][][]\T1/cmtt/m/n/12 ai-moderation[]\T1/ptm/m/n/12 ,[] [][][]\T1/cmtt/m/n/12 A
-IModerationService[] [][][]\T1/ptm/m/n/12 in[]-[]ten[]-[]tion[]-[]ally[] [][][]
-ap[]-[]plies[] [][][]a[] [][][]fail[]-[]open[]
+Underfull \hbox (badness 1424) in paragraph at lines 55--56
+[]\T1/ptm/m/n/12 pla[]-[]na[]-[]tions[] [][][]and[] [][][]24[]-[]hour[] [][][]r
+ec[]-[]om[]-[]men[]-[]da[]-[]tion[] [][][]caches[] [][][]ab[]-[]sorb[] [][][]tr
+an[]-[]sient[] [][][]out[]-[]ages,[]
  []
 
-[238] [239] [240]
+
+Underfull \hbox (badness 1142) in paragraph at lines 55--56
+[][][]\T1/ptm/m/n/12 code[] [][][]changes.[] [][][]When[] [][][]\T1/cmtt/m/n/12
+ cv-matching[] [][][]\T1/ptm/m/n/12 or[] [][][]\T1/cmtt/m/n/12 id-verification[
+] [][][]\T1/ptm/m/n/12 is[] [][][]un[]-[]reach[]-[]able,[]
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 55--56
+[][][]\T1/cmtt/m/n/12 POST /api/identity-verifications/ai-check[] [][][]\T1/ptm
+/m/n/12 fails[] [][][]grace[]-[]fully[] [][][]with[]
+ []
+
+
+Underfull \hbox (badness 1616) in paragraph at lines 55--56
+[][][]\T1/ptm/m/n/12 while[] [][][]the[] [][][]back[]-[]end[] [][][]re[]-[]tain
+s[] [][][]the[] [][][]man[]-[]ual[] [][][]doc[]-[]u[]-[]ment[] [][][]up[]-[]loa
+d[] [][][]end[]-[]point[] [][][]([]\T1/cmtt/m/n/12 POST
+ []
+
+[238]
+Underfull \hbox (badness 1194) in paragraph at lines 63--64
+[]\T1/ptm/b/n/12 Resolution / Mit-i-ga-tion Method: [][]\T1/ptm/m/n/12 With[] [
+][][]de[]-[]fault[] [][][]non[]-[]manda[]-[]tory[] [][][]QR[] [][][]set[]-
+ []
+
+
+Underfull \hbox (badness 1521) in paragraph at lines 63--64
+[]\T1/ptm/m/n/12 tings[] [][][]([]\T1/cmtt/m/n/12 AI_QR_REQUIRE=false[]\T1/ptm/
+m/n/12 ),[] [][][]when[] [][][]a[] [][][]for[]-[]eign[] [][][]or[] [][][]non[]-
+[]CCCD[] [][][]doc[]-[]u[]-[]ment[]
+ []
+
+
+Underfull \hbox (badness 1609) in paragraph at lines 63--64
+[][][]\T1/cmtt/m/n/12 PENDING[] [][][]\T1/ptm/m/n/12 queue[] [][][]even[] [][][
+]if[] [][][]regex[] [][][]OCR[] [][][]doc[]-[]u[]-[]ment[]-[]num[]-[]ber[] [][]
+[]ex[]-[]trac[]-[]tion[] [][][]re[]-[]turns[]
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 63--64
+\T1/cmtt/m/n/12 /api/identity-verifications/documents[]\T1/ptm/m/n/12 ,[] [][][
+]UC[]-[]20.01).[] [][][]Ad[]-[]min[]-[]is[]-[]tra[]-[]tors[]
+ []
+
+[239] [240] [241]
 Underfull \hbox (badness 1342) in paragraph at lines 125--126
 [][][]\T1/ptm/m/n/12 sim[]-[]i[]-[]lar[]-[]ity[] [][][][]),[] [][][]with[] [][]
 []manda[]-[]tory[] [][][]Ad[]-[]min[]-[]is[]-[]tra[]-[]tor[] [][][]re[]-[]view[
 ] [][][]for[] [][][]all[] [][][]bor[]-[]der[]-[]line[] [][][]cases[]
  []
 
-) [241]) [242] (sections/8.References.tex
+)) [242] (sections/8.References.tex
 Underfull \hbox (badness 1448) in paragraph at lines 10--11
 []\T1/ptm/m/n/12 IEEE Com-puter So-ci-ety, ``IEEE Stan-dard for In-for-ma-tion 
 Technology---Systems
@@ -2957,10 +3054,6 @@ line].[] [][][]Avail[]-[]able:[]
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
-
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
 Package rerunfilecheck Info: File `"Report7_Final Project Report".out' has not 
 changed.
 (rerunfilecheck)             Checksum: 4B3DC3F11DD34D062D8AFE537CA69C4C;18934.
@@ -2968,11 +3061,11 @@ changed.
 Here is how much of TeX's memory you used:
  21080 strings out of 467871
  398199 string characters out of 5417891
- 1153391 words of memory out of 5000000
+ 1153068 words of memory out of 5000000
  48883 multiletter control sequences out of 15000+600000
  743383 words of font info for 207 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 76i,18n,83p,2060b,956s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 76i,18n,83p,2060b,981s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\Lenovo\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ect
 t1000.pk> <C:\Users\Lenovo\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi
 600\ecit1000.pk> <C:\Users\Lenovo\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen
@@ -2988,7 +3081,7 @@ novo/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/Users/
 Lenovo/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users
 /Lenovo/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/urwvn/utmr8v.pfb><C:/Us
 ers/Lenovo/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on "Report7_Final Project Report.pdf" (245 pages, 18449110 bytes
+Output written on "Report7_Final Project Report.pdf" (245 pages, 18461834 bytes
 ).
 PDF statistics:
  3514 PDF objects out of 3580 (max. 8388607)

@@ -209,10 +209,10 @@
         <mxCell id="v56" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;fillColor=none;strokeColor=#000000;strokeWidth=1.1;width=48;height=22;fontSize=11;fontStyle=1;fontFamily=Helvetica;" value="opt" vertex="1">
           <mxGeometry height="112" width="980" x="10" y="498" as="geometry" />
         </mxCell>
-        <mxCell id="v57" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;fontStyle=1;fontFamily=Helvetica;" value="[qr_consistency == MISMATCH  OR  age &lt; 18]" vertex="1">
+        <mxCell id="v57" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;fontStyle=1;fontFamily=Helvetica;" value="[qr_payload != null AND qr_consistency == MISMATCH  OR  age &lt; 18]" vertex="1">
           <mxGeometry height="20" width="324" x="83" y="502" as="geometry" />
         </mxCell>
-        <mxCell id="e58" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#000000;strokeWidth=1.1;fontSize=10;fontFamily=Helvetica;labelBackgroundColor=none;" value="8.1. Return REJECTED (&#39;QR/OCR mismatch&#39; / &#39;Under 18 years old&#39;)">
+        <mxCell id="e58" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#000000;strokeWidth=1.1;fontSize=10;fontFamily=Helvetica;labelBackgroundColor=none;" value="8.1. Return REJECTED ('QR/OCR mismatch' / 'Under 18 years old')">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="904" y="535" as="sourcePoint" />
             <mxPoint x="721" y="535" as="targetPoint" />
@@ -295,7 +295,7 @@
         <mxCell id="v71" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;fillColor=none;strokeColor=#000000;strokeWidth=1.1;width=48;height=22;fontSize=11;fontStyle=1;fontFamily=Helvetica;" value="opt" vertex="1">
           <mxGeometry height="95" width="551" x="10" y="1005" as="geometry" />
         </mxCell>
-        <mxCell id="v72" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;fontStyle=1;fontFamily=Helvetica;" value="[aiStatus != &#39;VERIFIED&#39;  OR  faceScore &lt; 0.30  OR  duplicate != null]" vertex="1">
+        <mxCell id="v72" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;fontStyle=1;fontFamily=Helvetica;" value="[aiStatus != 'VERIFIED'  OR  faceScore &lt; 0.30  OR  duplicate != null]" vertex="1">
           <mxGeometry height="20" width="513" x="83" y="1009" as="geometry" />
         </mxCell>
         <mxCell id="e73" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#000000;strokeWidth=1.1;fontSize=10;fontFamily=Helvetica;labelBackgroundColor=none;" value="17.1. Throw 422 IdentityAiRejectedException (no DB row persisted)">
@@ -355,7 +355,7 @@
             <mxPoint x="271" y="1305" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e84" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#000000;strokeWidth=1.1;fontSize=10;fontFamily=Helvetica;labelBackgroundColor=none;" value="18.1.6. Display &#39;Auto-verified (&amp;gt;=55%)! Email sent&#39;">
+        <mxCell id="e84" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#000000;strokeWidth=1.1;fontSize=10;fontFamily=Helvetica;labelBackgroundColor=none;" value="18.1.6. Display 'Auto-verified (&amp;gt;=55%)! Email sent'">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="259" y="1330" as="sourcePoint" />
             <mxPoint x="81" y="1330" as="targetPoint" />
@@ -379,7 +379,7 @@
             <mxPoint x="271" y="1450" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e88" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#000000;strokeWidth=1.1;fontSize=10;fontFamily=Helvetica;labelBackgroundColor=none;" value="18.2.4. Display &#39;AI passed, waiting Admin review&#39;">
+        <mxCell id="e88" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#000000;strokeWidth=1.1;fontSize=10;fontFamily=Helvetica;labelBackgroundColor=none;" value="18.2.4. Display 'AI passed, waiting Admin review'">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="259" y="1475" as="sourcePoint" />
             <mxPoint x="81" y="1475" as="targetPoint" />
