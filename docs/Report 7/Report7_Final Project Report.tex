@@ -106,7 +106,8 @@
 \soulregister\revtext1
 \sethlcolor{revBg}
 \DeclareRobustCommand{\revtext}[1]{{\color{black}\hl{#1}}}
-\AtBeginDocument{\pdfstringdefDisableCommands{\def\revtext#1{#1}}}
+\DeclareRobustCommand{\revurlpart}[2]{\href{#1}{{\sethlcolor{revBg}\color{fptBlue}\ttfamily\hl{#2}}}}
+\AtBeginDocument{\pdfstringdefDisableCommands{\def\revtext#1{#1}\def\revurlpart#1#2{#2}}}
 \usepackage{mdframed}
 \newmdenv[backgroundcolor=revBg,hidealllines=true,innerleftmargin=6pt,innerrightmargin=6pt,innertopmargin=4pt,innerbottommargin=4pt,skipabove=4pt,skipbelow=4pt]{yellowhl}
 
@@ -195,6 +196,7 @@
 }
 \captionsetup[table]{position=above}
 \captionsetup[figure]{position=below}
+\setlength{\LTcapwidth}{\textwidth}
 
 %====================================================
 % TABLE OF CONTENTS FORMATTING

@@ -1,110 +1,19 @@
 % ========================================================
 % FILE: sections/1.Project_Introduction.tex
-% Part I: Project Introduction (Executive format matching docs_NA)
+% Part I: Project Introduction (100% verbatim from Report 1)
 % ========================================================
 \part{Project Introduction}
 
-\section{Overview}
+\input{../Report 1/sections/overview}
 
-\textbf{\revtext{Frevia: Intelligent Freelance Marketplace Platform}} (Project Code: \texttt{SEP490\_04}) is a full-stack bilingual (English and Vietnamese) freelance marketplace and professional community platform developed by five FPT University students over 15 weeks (September to December 2026). Rather than relying solely on open unverified bidding, Frevia combines structured contract governance, milestone-scoped \textbf{Stripe Connect} escrow payments, transparent bilateral dispute arbitration, real-time messaging, and \textbf{\revtext{transparent, evidence-grounded AI services}} for electronic identity verification (eKYC) and CV-to-job matching.
+\input{../Report 1/sections/product_background}
 
-\colorbox{revBg}{\revtext{Table~\ref{tab:intro_summary}}} summarizes the high-level project profile and core engineering boundaries.
+\input{../Report 1/sections/existing_system}
 
-\begin{table}[H]
-\centering
-\caption[Project Overview Summary]{\revtext{Project Overview Summary}}\label{tab:intro_summary}
-\renewcommand{\arraystretch}{1.35}
-\setlength{\tabcolsep}{6pt}
-\small
-\begin{tabular}{|L{4.4cm}|L{10.4cm}|}
-\hline
-\rowcolor{fptHeader}
-\textbf{Attribute} & \textbf{Description} \\ \hline
-\rowcolor{revBg}\textbf{Project Name} & Frevia: Intelligent Freelance Marketplace Platform \\ \hline
-\textbf{Project Code / Supervisor} & \texttt{SEP490\_04} -- Supervised by Ms. Cao Hong Nga (FPT University Can Tho) \\ \hline
-\textbf{Architecture} & Turborepo Monorepo: Next.js 16 (React 19) Web App, NestJS 11 API + Socket.IO, PostgreSQL 16 (Prisma 7 ORM), FastAPI Python AI Microservices \\ \hline
-\textbf{User Roles} & Guest, Client, Freelancer, Expert, and Platform Administrator \\ \hline
-\rowcolor{revBg}\textbf{Monetization Model} & 3\% client platform fee (of total contract value) collected on initial contract escrow hold; 5\% freelancer platform fee deducted upon milestone payout (95\% net via Stripe Connect) \\ \hline
-\rowcolor{revBg}\textbf{Scope Summary} & Product level: 10 Functional Feature Groups / 22 Major Features (\texttt{FE-01}--\texttt{FE-22}); Code level: 33 Backend API Route Modules + 3 AI services; Data level: 71 Prisma models; QA level: 45 System-Test Modules \\ \hline
-\end{tabular}
-\end{table}
+\input{../Report 1/sections/business_opportunity}
 
-\section{Problem Statement}
+\input{../Report 1/sections/software_product_vision}
 
-Contemporary freelance marketplaces have solved initial job discovery, yet critical trust, cost-allocation, and screening challenges remain across established platforms (such as Upwork, Fiverr, Freelancer, and Toptal):
+\input{../Report 1/sections/project_scope_limitations}
 
-\begin{enumerate}[leftmargin=1.2cm, itemsep=4pt]
-    \item \textbf{\revtext{Identity Fraud and Trust Gaps in Vietnam's Domestic Remote Market:}} \revtext{Within Vietnam's growing domestic freelance and software outsourcing ecosystem, remote clients and independent contractors frequently transact without prior acquaintance or shared institutional oversight. Open marketplaces remain vulnerable to rented accounts, fabricated portfolios, and automated spam proposals. To address this domestic market reality, Frevia's eKYC pipeline is primarily optimized for Vietnamese Citizen Identity Cards (CCCD OCR, QR cross-checking, and facial liveness), while also having been evaluated on international multi-language ID templates via the public FantasyID benchmark~[14] and routing submissions that pass biometric face-match, liveness, and tamper checks (including foreign IDs lacking Vietnamese QR codes, or direct manual uploads) into an Admin \texttt{PENDING} queue for human inspection.}
-    \item \textbf{\revtext{Double-Sided Fee Structures and Cost Basis vs. Incumbent Platforms:}} \revtext{Global platforms operate double-sided percentage take-rates---for example, Upwork applies a variable 0\%--15\% Freelancer Service Fee (commonly 10\% on standard contracts) alongside a 5\% Client Marketplace Fee on Basic card/PayPal plans (3\% via eligible U.S. ACH, up to 7.99\% in select regions) plus a \$0.99--\$14.99 Contract Initiation Fee (approx. 15\% combined)~[11], while Fiverr charges a 20\% Seller Commission plus a 5.5\% Buyer Service Fee and small-order fees (25.5\%+ combined)~[12]. These higher rates reflect their global business models: massive international buyer acquisition and SEO marketing budgets, multi-currency tax/payout infrastructure, hourly desktop surveillance software, and 24/7 global customer operations. By focusing on Vietnam's fixed-price milestone market and automating core workflows, Frevia avoids heavy acquisition markups and establishes a transparent \textbf{8\% combined fee} (\textbf{3\% Client fee} on total contract value collected at initial escrow hold---voided at \$0 if declined or expired---and \textbf{5\% Freelancer fee} upon milestone payout, 0\% job-posting fee), grounded directly in Stripe card/Connect Express processing costs ($\approx 2.9\% + \$0.30$ plus Connect payouts)~[5, 13], self-hosted AI microservice inference, and 2-tier expert arbitration overhead (Table~\ref{tab:fee_comparison}).}
-    \item \textbf{Manual Screening Fatigue:} Popular job postings attract large volumes of unstructured proposals and unformatted CVs, forcing clients to spend hours manually inspecting candidate qualifications without structured skill or experience comparisons.
-    \item \textbf{Financial Settlement and Lump-Sum Risk:} Platforms lacking per-milestone escrow force clients to pay upfront for entire orders or leave freelancers working without verified funding guarantees, leading to abandoned engagements and payment disputes.
-    \item \textbf{Unstructured Dispute Resolution and Scattered Communication:} When disagreements arise over deliverables, external chat logs and opaque support tickets make evidence gathering slow and arbitration decisions difficult to audit or appeal.
-\end{enumerate}
-
-\begin{table}[H]
-\centering
-\caption[Objective Fee Structure and Pricing Rationale Comparison]{\revtext{Objective Fee Structure and Pricing Rationale Comparison}}\label{tab:fee_comparison}
-\renewcommand{\arraystretch}{1.3}
-\setlength{\tabcolsep}{5pt}
-\footnotesize
-\begin{tabular}{|L{2.2cm}|L{3.1cm}|L{2.5cm}|L{6.6cm}|}
-\hline
-\rowcolor{fptHeader}
-\textbf{Platform} & \textbf{Published Take-Rate} & \textbf{Combined Fee} & \textbf{Underlying Pricing Rationale / Cost Basis} \\ \hline
-\rowcolor{revBg}\textbf{Upwork}~[11] & 0\%--15\% Freelancer (10\% std.) + 3\%--7.99\% Client (5\% std.) + \$0.99--\$14.99 init. & $\approx 15\%$ standard & Funds global buyer acquisition, multi-currency payouts, hourly time-tracking protection, and 24/7 global support. \\ \hline
-\rowcolor{revBg}\textbf{Fiverr}~[12] & 20\% Seller + 5.5\% Buyer (+ small-order fee) & $\ge 25.5\%$ & Supports high inbound SEO/paid gig traffic generation, pre-packaged catalog discovery, and lump-sum protection. \\ \hline
-\rowcolor{revBg}\textbf{Frevia}~[5, 13] & 3\% Client (of total contract value at hold; \$0 if voided) + 5\% Freelancer (milestone release) & \textbf{8\% total} (0\% posting) & Focused domestic Vietnam fixed-price milestone scope; priced to cover Stripe processing ($\approx 2.9\% + \$0.30$ + Connect), AI verification/matching, and expert arbitration. \\ \hline
-\end{tabular}
-\end{table}
-
-Frevia addresses these problems through four concrete mechanisms: (i) \textbf{multi-step eKYC verification} \revtext{combining CCCD OCR/QR validation, facial liveness (also evaluated on FantasyID~[14]), and administrator review}; (ii) \textbf{milestone-scoped escrow} using Stripe Checkout, hold deposits (\revtext{3\% client fee on total contract value}), and Connect Express transfers (\revtext{5\% freelancer payout fee}); (iii) \textbf{rule-bound 2-tier dispute arbitration} (48-hour counterparty proposal followed by Frevia Expert ruling) with locked evidence tracking and automated split settlement; and (iv) \textbf{\revtext{transparent scoring and evidence-grounded AI assistance}} that parses uploaded CVs, explains CV--job matches with verbatim source-verified claims, and pre-scores forum content while leaving every final hiring and moderation decision under explicit human control.
-
-\section{Report 1 -- Feature List}
-
-\revtext{The functional scope delivered in Frevia is organized across three consistent levels of granularity throughout the report suite:}
-\begin{itemize}[leftmargin=1.0cm, itemsep=2pt]
-    \item \revtext{\textbf{Product Feature Taxonomy (10 Feature Groups / 22 Major Features):} High-level domain capabilities (\texttt{FE-01} to \texttt{FE-22}), summarized in Table~\ref{tab:intro_features}.}
-    \item \revtext{\textbf{Backend Architecture Modules (33 API Route Modules):} Physical NestJS domain packages in \texttt{apps/api/src/routes/} (grouped into 9 subsystems alongside AI microservices in Part~IV).}
-    \item \revtext{\textbf{QA \& User-Guide Modules (45 System-Test Modules):} Fine-grained UI workflow suites tracked in Report~5 (\texttt{Report5\_Test Report.xlsx}) and documented per screen in Report~6 (Parts~V--VI).}
-\end{itemize}
-
-\begingroup
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.28}
-\begin{longtable}{|C{1.4cm}|L{3.9cm}|L{2.8cm}|L{6.5cm}|}
-\caption{Summary of Frevia Major Features (FE-01 to FE-22)}\label{tab:intro_features} \\
-\hline
-\rowcolor{fptHeader}
-\textbf{ID} & \textbf{Feature Name} & \textbf{Primary Actors} & \textbf{Core Capabilities} \\ \hline
-\endfirsthead
-\hline
-\rowcolor{fptHeader}
-\textbf{ID} & \textbf{Feature Name} & \textbf{Primary Actors} & \textbf{Core Capabilities} \\ \hline
-\endhead
-\hline\endfoot
-\hline\endlastfoot
-FE-01 & Manage Authentication & Guest, All Auth Users & OTP signup, email/password \& Google OAuth login, password reset, logout. \\ \hline
-FE-02 & Manage Roles \& Permissions & Admin, All Auth Users & Dynamic RBAC CRUD, permission matrix binding, join/switch active role. \\ \hline
-FE-03 & Manage Accounts \& Sessions & Admin, All Auth Users & Active device session list/revoke, admin user search, update, ban/unban. \\ \hline
-FE-04 & Manage Profiles & Guest, Client, Freelancer, Expert, Admin & Public/role profiles, education, work history, profile revisions, expert directory. \\ \hline
-FE-05 & Manage Skills Catalogue & Freelancer, Admin & Freelancer skill proficiency (1--10), Admin skill catalogue CRUD \& restore. \\ \hline
-FE-06 & Manage Portfolios & Guest, Client, Freelancer & Portfolio project showcase CRUD, media cover, tech tags, demo URLs. \\ \hline
-\rowcolor{revBg}FE-07 & Manage CV \& AI Extraction & Freelancer & PDF CV upload (max 10~MB), preview, async AI CV parsing with verbatim evidence \& selective profile apply. \\ \hline
-\rowcolor{revBg}FE-08 & Manage Identity Verification & Client, Freelancer, Admin & CCCD/Passport OCR, webcam liveness capture, Admin KYC audit approve/reject. \\ \hline
-FE-09 & Manage Job Postings & Guest, Client, Freelancer & Fixed-price job CRUD, publish/close/reopen, multi-filter search \& view. \\ \hline
-\rowcolor{revBg}FE-10 & Manage Job Categories & Guest, Client, Freelancer, Admin & Flat job category browsing and Admin CRUD/soft-delete restore. \\ \hline
-FE-11 & Manage Bookmarks \& Alerts & Freelancer & Job bookmarks, saved search filter presets, personalized job alert rules. \\ \hline
-\rowcolor{revBg}FE-12 & Manage Proposals \& Hiring & Client, Freelancer & Draft/submit/update/withdraw proposals, client review, reject, hire to initiate contract. \\ \hline
-FE-13 & Manage Contracts & Client, Freelancer & Contract editing, bilateral signing, shared files, PDF export, cancel/complete. \\ \hline
-FE-14 & Manage Milestones & Client, Freelancer & Milestone scheduling, file upload, deliverable submission, request changes, approve. \\ \hline
-FE-15 & Manage Payments \& Escrow & Client, Freelancer & Stripe Express onboarding, saved cards, hold deposit, escrow fund/release, ledger. \\ \hline
-FE-16 & Manage Disputes & Client, Freelancer, Expert & 2-tier milestone dispute filing, locked evidence, response, escalate, expert ruling. \\ \hline
-FE-17 & Manage Reviews & Client, Freelancer & Post-contract bilateral star ratings, comments, and single public reply. \\ \hline
-FE-18 & Direct Messaging \& Alerts & Client, Freelancer, Expert & Real-time Socket.IO 1-on-1 chat, attachments, read/pin/recall, notifications. \\ \hline
-FE-19 & Manage Community Forum & Guest, All Auth, Admin & Category/post/comment browsing, authoring, likes, reporting, Admin trash restore. \\ \hline
-FE-20 & Manage Content Moderation & Admin, AI Service & Automated AI toxicity risk scoring, moderation queue triage, approve/remove. \\ \hline
-FE-21 & Banners \& Platform Settings & Guest, Admin & Active announcement/promotional banners across 5 zones, Admin banner CRUD. \\ \hline
-\rowcolor{revBg}FE-22 & AI Matching \& AI Operations & Client, Freelancer, Admin & Two-stage \texttt{pgvector} Best Matches \& Recommended Freelancers, SSE refresh, 2-layer match explanations, dismiss, Admin AI kill switches \& auto-indexing. \\ \hline
-\end{longtable}
-\endgroup
+\input{../Report 1/sections/references}
