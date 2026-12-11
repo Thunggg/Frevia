@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.10.8)  11 DEC 2026 15:17
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.10.8)  11 DEC 2026 15:47
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1209,7 +1209,7 @@ changed.
 Here is how much of TeX's memory you used:
  16823 strings out of 467392
  271958 string characters out of 5415751
- 827753 words of memory out of 5000000
+ 828753 words of memory out of 5000000
  45771 multiletter control sequences out of 15000+600000
  708464 words of font info for 144 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
@@ -1222,10 +1222,10 @@ MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Program Files/MiKTeX/fonts
 i8a.pfb><C:/Program Files/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/ASU
 S/AppData/Roaming/MiKTeX/fonts/type1/vntex/urwvn/utmr8v.pfb><C:/Program Files/M
 iKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on "Report1_Project Introduction.pdf" (39 pages, 2334977 bytes).
+Output written on "Report1_Project Introduction.pdf" (39 pages, 2335465 bytes).
 
 PDF statistics:
- 481 PDF objects out of 1000 (max. 8388607)
+ 482 PDF objects out of 1000 (max. 8388607)
  88 named destinations out of 1000 (max. 500000)
  218 words of extra memory for PDF output out of 10000 (max. 10000000)
 

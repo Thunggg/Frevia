@@ -12,61 +12,61 @@
 \contentsline {part}{III.\hspace {1em}Software Requirement Specification}{19}{part*.17}%
 \contentsline {section}{\numberline {1.}System Actors}{19}{section*.18}%
 \contentsline {section}{\numberline {2.}Use Case Diagram}{20}{section*.20}%
-\contentsline {section}{\numberline {3.}Main Use Cases}{37}{section*.40}%
-\contentsline {part}{IV.\hspace {1em}Software Design Description}{65}{part*.41}%
-\contentsline {section}{\numberline {1.}Architecture Diagram}{65}{section*.42}%
-\contentsline {subsection}{\numberline {1.1}System Architecture}{65}{subsection*.43}%
-\contentsline {subsection}{\numberline {1.2}Package Diagram}{69}{subsection*.45}%
-\contentsline {section}{\numberline {2.}Entity Relationship Diagram (ERD)}{74}{section*.51}%
-\contentsline {subsection}{\numberline {2.1}Table Relationships}{75}{subsection*.53}%
-\contentsline {section}{\numberline {3.}Module Overview}{86}{section*.54}%
-\contentsline {section}{\numberline {4.}Detailed Design}{88}{section*.55}%
-\contentsline {subsection}{\numberline {4.1}Authentication \& RBAC Management}{88}{subsection*.56}%
-\contentsline {subsection}{\numberline {4.2}Profile, CV \& eKYC Verification Management}{93}{subsection*.62}%
-\contentsline {subsection}{\numberline {4.3}Job Posting \& Proposal Management}{97}{subsection*.68}%
-\contentsline {subsection}{\numberline {4.4}Contract \& Shared Workspace Management}{101}{subsection*.74}%
-\contentsline {subsection}{\numberline {4.5}Milestone \& Deliverable Submission Management}{105}{subsection*.80}%
-\contentsline {subsection}{\numberline {4.6}Dispute Arbitration Management}{109}{subsection*.86}%
-\contentsline {subsection}{\numberline {4.7}Payment \& Stripe Escrow Management}{112}{subsection*.90}%
-\contentsline {subsection}{\numberline {4.8}Community Forum, Messaging \& AI Moderation}{115}{subsection*.94}%
-\contentsline {subsection}{\numberline {4.9}AI Matching, Evidence-Grounded Explanation \& CV Parsing}{121}{subsection*.102}%
-\contentsline {part}{V.\hspace {1em}Implementation \& Testing Summary}{130}{part*.113}%
-\contentsline {section}{\numberline {1.}Implementation Overview}{130}{section*.114}%
-\contentsline {section}{\numberline {2.}Testing Summary}{131}{section*.116}%
-\contentsline {subsection}{\numberline {2.1}Test Case Statistics}{131}{subsection*.117}%
-\contentsline {subsection}{\numberline {2.2}Test Results}{132}{subsection*.120}%
-\contentsline {subsection}{\numberline {2.3}\revtext {AI Model Evaluation, Threshold Rationale \& System Resilience}}{133}{subsection*.122}%
-\contentsline {part}{VI.\hspace {1em}Release Package \& User Guides}{135}{part*.124}%
-\contentsline {section}{\numberline {1.}Release Package}{135}{section*.125}%
-\contentsline {section}{\numberline {2.}Representative User Workflows}{138}{section*.130}%
-\contentsline {subsection}{\numberline {2.1}Authentication \& Role-Based Administration}{138}{subsection*.131}%
-\contentsline {subsubsection}{\numberline {2.1.1}Purpose}{138}{subsubsection*.132}%
-\contentsline {subsubsection}{\numberline {2.1.2}Step-by-Step User Guide}{138}{subsubsection*.133}%
-\contentsline {subsection}{\numberline {2.2}Profile Setup \& eKYC Identity Verification}{142}{subsection*.141}%
-\contentsline {subsubsection}{\numberline {2.2.1}Purpose}{142}{subsubsection*.142}%
-\contentsline {subsubsection}{\numberline {2.2.2}Step-by-Step User Guide}{142}{subsubsection*.143}%
-\contentsline {subsection}{\numberline {2.3}Contract Creation, Bilateral Signing \& Shared Files}{146}{subsection*.150}%
-\contentsline {subsubsection}{\numberline {2.3.1}Purpose}{146}{subsubsection*.151}%
-\contentsline {subsubsection}{\numberline {2.3.2}Step-by-Step User Guide}{146}{subsubsection*.152}%
-\contentsline {subsection}{\numberline {2.4}Milestone Deliverable Execution \& Review}{149}{subsection*.160}%
-\contentsline {subsubsection}{\numberline {2.4.1}Purpose}{149}{subsubsection*.161}%
-\contentsline {subsubsection}{\numberline {2.4.2}Step-by-Step User Guide}{150}{subsubsection*.162}%
-\contentsline {subsection}{\numberline {2.5}Stripe Connect Escrow \& Milestone Settlement}{152}{subsection*.168}%
-\contentsline {subsubsection}{\numberline {2.5.1}Purpose}{152}{subsubsection*.169}%
-\contentsline {subsubsection}{\numberline {2.5.2}Step-by-Step User Guide}{153}{subsubsection*.170}%
-\contentsline {subsection}{\numberline {2.6}Dispute Filing, Arbitration \& Bilateral Reviews}{156}{subsection*.177}%
-\contentsline {subsubsection}{\numberline {2.6.1}Purpose}{156}{subsubsection*.178}%
-\contentsline {subsubsection}{\numberline {2.6.2}Step-by-Step User Guide}{156}{subsubsection*.179}%
-\contentsline {subsection}{\numberline {2.7}Community Forum, Direct Messaging \& AI Moderation}{160}{subsection*.186}%
-\contentsline {subsubsection}{\numberline {2.7.1}Purpose}{160}{subsubsection*.187}%
-\contentsline {subsubsection}{\numberline {2.7.2}Step-by-Step User Guide}{160}{subsubsection*.188}%
-\contentsline {subsection}{\numberline {2.8}AI Matching, Evidence-Grounded Explanations, Admin AI Ops \& AI CV Parsing}{164}{subsection*.196}%
-\contentsline {subsubsection}{\numberline {2.8.1}Purpose}{164}{subsubsection*.197}%
-\contentsline {subsubsection}{\numberline {2.8.2}Step-by-Step User Guide}{164}{subsubsection*.198}%
-\contentsline {part}{VII.\hspace {1em}Conclusion \& Future Work}{167}{part*.203}%
-\contentsline {section}{\numberline {1.}Project Conclusion}{167}{section*.204}%
-\contentsline {section}{\numberline {2.}Project Limitations}{167}{section*.205}%
-\contentsline {subsection}{\numberline {2.1}Limitations}{167}{subsection*.206}%
-\contentsline {subsection}{\numberline {2.2}Exclusions}{173}{subsection*.207}%
-\contentsline {section}{\numberline {3.}Future Work}{174}{section*.208}%
-\contentsline {part}{VIII.\hspace {1em}References}{175}{part*.214}%
+\contentsline {section}{\numberline {3.}Main Use Cases}{38}{section*.40}%
+\contentsline {part}{IV.\hspace {1em}Software Design Description}{67}{part*.41}%
+\contentsline {section}{\numberline {1.}Architecture Diagram}{67}{section*.42}%
+\contentsline {subsection}{\numberline {1.1}System Architecture}{67}{subsection*.43}%
+\contentsline {subsection}{\numberline {1.2}Package Diagram}{71}{subsection*.45}%
+\contentsline {section}{\numberline {2.}Entity Relationship Diagram (ERD)}{76}{section*.51}%
+\contentsline {subsection}{\numberline {2.1}Table Relationships}{77}{subsection*.53}%
+\contentsline {section}{\numberline {3.}Module Overview}{88}{section*.54}%
+\contentsline {section}{\numberline {4.}Detailed Design}{90}{section*.55}%
+\contentsline {subsection}{\numberline {4.1}Authentication \& RBAC Management}{90}{subsection*.56}%
+\contentsline {subsection}{\numberline {4.2}Profile, CV \& eKYC Verification Management}{95}{subsection*.62}%
+\contentsline {subsection}{\numberline {4.3}Job Posting \& Proposal Management}{99}{subsection*.68}%
+\contentsline {subsection}{\numberline {4.4}Contract \& Shared Workspace Management}{103}{subsection*.74}%
+\contentsline {subsection}{\numberline {4.5}Milestone \& Deliverable Submission Management}{107}{subsection*.80}%
+\contentsline {subsection}{\numberline {4.6}Dispute Arbitration Management}{111}{subsection*.86}%
+\contentsline {subsection}{\numberline {4.7}Payment \& Stripe Escrow Management}{114}{subsection*.90}%
+\contentsline {subsection}{\numberline {4.8}Community Forum, Messaging \& AI Moderation}{117}{subsection*.94}%
+\contentsline {subsection}{\numberline {4.9}AI Matching, Evidence-Grounded Explanation \& CV Parsing}{123}{subsection*.102}%
+\contentsline {part}{V.\hspace {1em}Implementation \& Testing Summary}{132}{part*.113}%
+\contentsline {section}{\numberline {1.}Implementation Overview}{132}{section*.114}%
+\contentsline {section}{\numberline {2.}Testing Summary}{133}{section*.116}%
+\contentsline {subsection}{\numberline {2.1}Test Case Statistics}{133}{subsection*.117}%
+\contentsline {subsection}{\numberline {2.2}Test Results}{134}{subsection*.120}%
+\contentsline {subsection}{\numberline {2.3}\revtext {AI Model Evaluation, Threshold Rationale \& System Resilience}}{135}{subsection*.122}%
+\contentsline {part}{VI.\hspace {1em}Release Package \& User Guides}{137}{part*.124}%
+\contentsline {section}{\numberline {1.}Release Package}{137}{section*.125}%
+\contentsline {section}{\numberline {2.}Representative User Workflows}{140}{section*.130}%
+\contentsline {subsection}{\numberline {2.1}Authentication \& Role-Based Administration}{140}{subsection*.131}%
+\contentsline {subsubsection}{\numberline {2.1.1}Purpose}{140}{subsubsection*.132}%
+\contentsline {subsubsection}{\numberline {2.1.2}Step-by-Step User Guide}{140}{subsubsection*.133}%
+\contentsline {subsection}{\numberline {2.2}Profile Setup \& eKYC Identity Verification}{144}{subsection*.141}%
+\contentsline {subsubsection}{\numberline {2.2.1}Purpose}{144}{subsubsection*.142}%
+\contentsline {subsubsection}{\numberline {2.2.2}Step-by-Step User Guide}{144}{subsubsection*.143}%
+\contentsline {subsection}{\numberline {2.3}Contract Creation, Bilateral Signing \& Shared Files}{148}{subsection*.150}%
+\contentsline {subsubsection}{\numberline {2.3.1}Purpose}{148}{subsubsection*.151}%
+\contentsline {subsubsection}{\numberline {2.3.2}Step-by-Step User Guide}{148}{subsubsection*.152}%
+\contentsline {subsection}{\numberline {2.4}Milestone Deliverable Execution \& Review}{151}{subsection*.160}%
+\contentsline {subsubsection}{\numberline {2.4.1}Purpose}{151}{subsubsection*.161}%
+\contentsline {subsubsection}{\numberline {2.4.2}Step-by-Step User Guide}{152}{subsubsection*.162}%
+\contentsline {subsection}{\numberline {2.5}Stripe Connect Escrow \& Milestone Settlement}{154}{subsection*.168}%
+\contentsline {subsubsection}{\numberline {2.5.1}Purpose}{154}{subsubsection*.169}%
+\contentsline {subsubsection}{\numberline {2.5.2}Step-by-Step User Guide}{155}{subsubsection*.170}%
+\contentsline {subsection}{\numberline {2.6}Dispute Filing, Arbitration \& Bilateral Reviews}{158}{subsection*.177}%
+\contentsline {subsubsection}{\numberline {2.6.1}Purpose}{158}{subsubsection*.178}%
+\contentsline {subsubsection}{\numberline {2.6.2}Step-by-Step User Guide}{158}{subsubsection*.179}%
+\contentsline {subsection}{\numberline {2.7}Community Forum, Direct Messaging \& AI Moderation}{162}{subsection*.186}%
+\contentsline {subsubsection}{\numberline {2.7.1}Purpose}{162}{subsubsection*.187}%
+\contentsline {subsubsection}{\numberline {2.7.2}Step-by-Step User Guide}{162}{subsubsection*.188}%
+\contentsline {subsection}{\numberline {2.8}AI Matching, Evidence-Grounded Explanations, Admin AI Ops \& AI CV Parsing}{166}{subsection*.196}%
+\contentsline {subsubsection}{\numberline {2.8.1}Purpose}{166}{subsubsection*.197}%
+\contentsline {subsubsection}{\numberline {2.8.2}Step-by-Step User Guide}{166}{subsubsection*.198}%
+\contentsline {part}{VII.\hspace {1em}Conclusion \& Future Work}{169}{part*.203}%
+\contentsline {section}{\numberline {1.}Project Conclusion}{169}{section*.204}%
+\contentsline {section}{\numberline {2.}Project Limitations}{169}{section*.205}%
+\contentsline {subsection}{\numberline {2.1}Limitations}{169}{subsection*.206}%
+\contentsline {subsection}{\numberline {2.2}Exclusions}{175}{subsection*.207}%
+\contentsline {section}{\numberline {3.}Future Work}{176}{section*.208}%
+\contentsline {part}{VIII.\hspace {1em}References}{177}{part*.214}%

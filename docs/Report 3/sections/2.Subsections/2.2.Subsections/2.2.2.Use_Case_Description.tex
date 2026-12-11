@@ -47,7 +47,7 @@ UC-06.05 & Delete Role &  & Admin & Delete a role from the system. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-06.06 & Update Role Permissions &  & Admin & Assign route access rights to roles. \\
 \hline
-UC-07.01 & View Freelancer Profile & \multirow{22.5}{2.75cm}{\centering\arraybackslash Freelancer Profile Management} & Freelancer & Retrieve all profile information of a freelancer, including data from both profiles and freelancer\_profiles tables. \\*
+UC-07.01 & View Freelancer Profile & \multirow{22.5}{2.75cm}{\centering\arraybackslash Freelancer Profile Management} & Guest,\newline Client,\newline Freelancer & Retrieve public profile information of a freelancer (\texttt{@IsPublic}), including data from both \texttt{profiles} and \texttt{freelancer\_profiles} tables. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-07.02 & Update Freelancer Profile &  & Freelancer & Update fields such as display\_name, bio, title, education, certifications, languages, availability\_status, etc. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
@@ -67,11 +67,11 @@ UC-08.02 & Add Freelancer Skill &  & Freelancer & Add a new skill to the freelan
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-08.03 & Delete Freelancer Skill &  & Freelancer & Remove a skill from the freelancer's profile (hard delete). \\
 \hline
-UC-09.01 & View Portfolios List & \multirow{12.5}{2.75cm}{\centering\arraybackslash Portfolio Management} & Freelancer & Retrieve the list of portfolios created by the freelancer. \\*
+UC-09.01 & View Portfolios List & \multirow{12.5}{2.75cm}{\centering\arraybackslash Portfolio Management} & Guest,\newline Client,\newline Freelancer & Retrieve the public list of portfolios created by a freelancer (\texttt{@IsPublic}). \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-09.02 & Add Portfolio &  & Freelancer & \cellcolor{revBg}Create a new portfolio entry (title, description, technologies, and optional project URL). \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-09.03 & View Portfolio Details &  & Freelancer & View detailed information of a specific portfolio. \\*
+UC-09.03 & View Portfolio Details &  & Guest,\newline Client,\newline Freelancer & View detailed information of a specific public portfolio (\texttt{@IsPublic}). \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-09.04 & Update Portfolio &  & Freelancer & \cellcolor{revBg}Update an existing portfolio's title, description, technologies, or project URL. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
@@ -143,9 +143,9 @@ UC-15.06 & Like Post &  & Client,\newline Freelancer & Insert a like record into
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-15.07 & Unlike Post &  & Client,\newline Freelancer & Remove the like record from forum\_likes for the user and post. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-15.08 & View Post Likes &  & Client,\newline Freelancer & Get list of users like this post. \\
+UC-15.08 & View Post Likes &  & Guest,\newline Client,\newline Freelancer & Get list of users who liked this post. \\
 \hline
-UC-16.01 & View Post Comments & \multirow{17.9}{2.75cm}{\centering\arraybackslash Forum Comment Management} & Client,\newline Freelancer & Get list of comments for a post (forum\_comments: content, author, created\_at). \\*
+UC-16.01 & View Post Comments & \multirow{17.9}{2.75cm}{\centering\arraybackslash Forum Comment Management} & Guest,\newline Client,\newline Freelancer & Get list of comments for a post (forum\_comments: content, author, created\_at). \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-16.02 & Create Comment &  & Client,\newline Freelancer & Insert a new comment into forum\_comments (post\_id, user\_id, content). \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
@@ -239,9 +239,9 @@ UC-27.03 & Delete Milestone File &  & Freelancer & Allow the freelancer to delet
 \hline
 UC-28.01 & Submit Milestone & \multirow{16.5}{2.75cm}{\centering\arraybackslash Milestone Submission} & Freelancer & Allow the freelancer to submit a completed milestone with a note and selected deliverable files for client review. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-28.02 & View Milestone Submissions List &  & Client & Retrieve the latest milestone submission and submission history, including notes, files, status, and submission timestamps. \\*
+UC-28.02 & View Milestone Submissions List &  & Client,\newline Freelancer & Retrieve the latest milestone submission and submission history, including notes, files, status, and submission timestamps. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-28.03 & View Milestone Submission Details &  & Client & Retrieve the latest milestone submission detail and submission history, including notes, files, status, and submission timestamps. \\*
+UC-28.03 & View Milestone Submission Details &  & Client,\newline Freelancer & Retrieve the latest milestone submission detail and submission history, including notes, files, status, and submission timestamps. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-28.04 & Request Milestone Changes &  & Client & Allow the client to request changes to a submitted milestone and provide feedback or revision instructions. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
@@ -359,7 +359,7 @@ UC-38.02 & View Deleted Posts/Comments Details &  & Admin & View full detail of 
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-38.03 & Restore Deleted Posts/Comments &  & Admin & Restore an item back to the forum: rejected post $\rightarrow$ moderationStatus = PENDING and clear reviewer fields; soft-deleted post/comment $\rightarrow$ clear deletedAt $\rightarrow$ back to public after approval; via \texttt{PATCH /api/\allowbreak{}forums/\allowbreak{}admin/\allowbreak{}trash/\allowbreak{}posts/\allowbreak{}:id/\allowbreak{}restore} and \texttt{PATCH /api/\allowbreak{}forums/\allowbreak{}admin/\allowbreak{}trash/\allowbreak{}comments/\allowbreak{}:id/\allowbreak{}restore}. \\
 \hline
-UC-39.01 & View Banners List & \multirow{12.5}{2.75cm}{\centering\arraybackslash Banner Management} & Admin & Get all advertisement banners (advertisement\_banners). \\*
+UC-39.01 & View Banners List & \multirow{12.5}{2.75cm}{\centering\arraybackslash Banner Management} & Admin & Get all advertisement banners (\texttt{advertisement\_banners}) for administration; active storefront banners are also exposed publicly (\texttt{@IsPublic}) to Guest, Client, and Freelancer. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-39.02 & View Banner Details &  & Admin & View a single banner by ID. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
@@ -439,7 +439,7 @@ UC-45.09 & Release Milestone Escrow Payment &  & Client & Transfer escrow funds 
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-45.10 & View Payment Transactions History &  & Client,\newline Freelancer & View paginated transaction history (escrow deposits, releases, fees) \\
 \hline
-\rowcolor{revBg}UC-46.01 & Moderate Content by AI & AI Content Moderation & Client,\newline Freelancer & Automatically score forum post content via AI before publishing: \texttt{BLOCK} $\rightarrow$ \texttt{REJECTED} (visible in admin trash for restore); \texttt{REVIEW} $\rightarrow$ \texttt{PENDING} for manual admin review; \texttt{ALLOW} (or fail-open when \texttt{ai-moderation} is unavailable) $\rightarrow$ \texttt{APPROVED} and visible immediately. \\
+\rowcolor{revBg}UC-46.01 & Moderate Content by AI & AI Content Moderation & AI Service\newline (System) & Automatically invoked (\texttt{<<include>>} upon Client/Freelancer forum post submission) to score content via AI before publishing: \texttt{BLOCK} $\rightarrow$ \texttt{REJECTED} (visible in admin trash for restore); \texttt{REVIEW} $\rightarrow$ \texttt{PENDING} for manual admin review; \texttt{ALLOW} (or fail-open when \texttt{ai-moderation} is unavailable) $\rightarrow$ \texttt{APPROVED} and visible immediately. \\
 \hline
 \rowcolor{revBg}UC-47.01 & Scan Face and Detect Duplicate Identity & AI Face Scan \& Identity Check & Client,\newline Freelancer & Scan the face and CCCD via \texttt{id-verification} AI, extract identity fields (full name, DOB, ID number, document type), check duplicates by approved \texttt{identityNumber}, and apply threshold-gated approval ($\ge 0.55$ auto-approved, $0.30$--$0.54$ routed to \texttt{PENDING} admin review, $< 0.30$ or duplicate rejected immediately without persisting a row). \\
 \hline
@@ -467,9 +467,9 @@ UC-49.05 & View Profile Update Request History &  & Admin & Admin views the hist
 \hhline{|--|~|--|}\noalign{\penalty10000}
 UC-49.06 & Update Profile Expert &  & Expert & \cellcolor{revBg}Edit the expert profile via \texttt{/admin/profile} (submitted as a pending revision for administrator approval). \\
 \hline
-UC-50.01 & View Job Categories List & \multirow{5.0}{2.75cm}{\centering\arraybackslash Job Category (Freelancer)} & Freelancer & Retrieve the list of available job categories for browsing and job creation. \\*
+UC-50.01 & View Job Categories List & \multirow{5.0}{2.75cm}{\centering\arraybackslash Job Category (Public Browse)} & Guest,\newline Client,\newline Freelancer & Retrieve the public list of available job categories (\texttt{@IsPublic}) for browsing and job creation. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
-UC-50.02 & View Job Category Details &  & Freelancer & View category details and associated jobs. \\
+UC-50.02 & View Job Category Details &  & Guest,\newline Client,\newline Freelancer & View public category details and associated jobs (\texttt{@IsPublic}). \\
 \hline
 \rowcolor{revBg}UC-51.01 & Toggle AI Feature Kill Switch &  & Admin & Enable or disable individual AI features (Parse CV, Best Matches, Recommended Freelancers, AI Match Explanation) immediately during outages or maintenance with audit reasons. \\*
 \hhline{|--|~|--|}\noalign{\penalty10000}
