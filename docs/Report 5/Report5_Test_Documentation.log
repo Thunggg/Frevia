@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.29)  11 DEC 2026 13:32
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.29)  11 DEC 2026 14:45
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1186,9 +1186,8 @@ same 61 pos-i-tive
 
  [2] [3] [4] [5]
 Underfull \hbox (badness 1028) in paragraph at lines 247--248
-\T1/ptm/m/n/12 ci-sion re-view es-ca-la-tion, [][]ex[]-[]pert[] [][][]ar[]-[]bi
-[]-[]tra[]-[]tion[] [][][]with[] [][][]split[] [][][]pay[]-[]outs[], and post-c
-ontract
+\T1/ptm/m/n/12 ci-sion re-view es-ca-la-tion, ex-pert ar-bi-tra-tion with split
+ pay-outs, and post-contract
  []
 
 
@@ -1253,7 +1252,7 @@ Report5_Unit Test.xls \T1/ptm/m/it/12 (v2.5) and
  []
 
 [18]
-Underfull \hbox (badness 1173) in paragraph at lines 579--581
+Underfull \hbox (badness 3872) in paragraph at lines 579--581
 []\T1/ptm/m/n/12 Face ver-i-fi-ca-tion ex-tracts L2-normalized 512-dimensional 
 Ar-c-Face em-bed-dings
  []
@@ -1276,7 +1275,7 @@ See the caption package documentation for explanation.
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <12> not available
 (Font)              Font shape `T1/cmtt/m/n' tried instead on input line 631.
 
-Underfull \hbox (badness 2150) in paragraph at lines 632--633
+Underfull \hbox (badness 4713) in paragraph at lines 632--633
 []\T1/ptm/b/n/12 Per-Field CCCD OCR & QR Cross-Validation (\T1/cmtt/m/n/12 OCRS
 ervice \T1/ptm/b/n/12 [Rapi-dOCR] +
  []
@@ -1289,17 +1288,15 @@ See the caption package documentation for explanation.
 LaTeX Font Info:    Font shape `T1/cmtt/bx/it' in size <12> not available
 (Font)              Font shape `T1/cmtt/m/it' tried instead on input line 652.
 
-Underfull \hbox (badness 2644) in paragraph at lines 656--659
-\T1/ptm/m/n/12 only \T1/cmtt/m/n/12 budget \T1/ptm/m/n/12 ($\OT1/ztmcm/m/n/12 0
-\OML/ztmcm/m/it/12 :\OT1/ztmcm/m/n/12 05$\T1/ptm/m/n/12 ) and \T1/cmtt/m/n/12 p
-references \T1/ptm/m/n/12 ($\OT1/ztmcm/m/n/12 0\OML/ztmcm/m/it/12 :\OT1/ztmcm/m
-/n/12 05$\T1/ptm/m/n/12 ) fields are au-to-mat-i-cally dropped by
- []
-
-
 Package caption Warning: The option `hypcap=true' will be ignored for this
 (caption)                particular \caption on input line 665.
 See the caption package documentation for explanation.
+
+
+Underfull \hbox (badness 1147) in paragraph at lines 684--685
+[]\T1/ptm/m/n/12 The de-ployed mul-ti-lin-gual \T1/cmtt/m/n/12 AIModerationCont
+ent \T1/ptm/m/n/12 pipeline routes in-com-ing text
+ []
 
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
@@ -1311,27 +1308,31 @@ Package caption Warning: The option `hypcap=true' will be ignored for this
 (caption)                particular \caption on input line 706.
 See the caption package documentation for explanation.
 
-[19] [20] [21] [22]
+[19] [20] [21]
 Package mdframed Info: Box was splittet wrong
  starting loop to iterate the splitting point
 (mdframed)              on input line 727.
- [23] [24] [25] [26] [27] (Report5_Test_Documentation.aux)
+ [22] [23] [24] [25] [26] [27] (Report5_Test_Documentation.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
 Package rerunfilecheck Info: File `Report5_Test_Documentation.out' has not chan
 ged.
 (rerunfilecheck)             Checksum: FEE1A248B209DF9F591A0C66C0665401;3091.
  ) 
 Here is how much of TeX's memory you used:
- 17192 strings out of 467871
- 278769 string characters out of 5417891
- 865521 words of memory out of 5000000
- 45668 multiletter control sequences out of 15000+600000
+ 17191 strings out of 467871
+ 278753 string characters out of 5417891
+ 864246 words of memory out of 5000000
+ 45667 multiletter control sequences out of 15000+600000
  722722 words of font info for 178 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 76i,17n,83p,1432b,723s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 76i,17n,83p,1432b,716s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\Lenovo\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\eci
 t1000.pk> <C:\Users\Lenovo\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi
 600\ecit1200.pk> <C:\Users\Lenovo\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen
@@ -1349,7 +1350,7 @@ tmb8a.pfb><C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/
 utmbi8a.pfb><C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/type1/urw/time
 s/utmr8a.pfb><C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/type1/urw/tim
 es/utmri8a.pfb>
-Output written on Report5_Test_Documentation.pdf (28 pages, 359742 bytes).
+Output written on Report5_Test_Documentation.pdf (28 pages, 350170 bytes).
 PDF statistics:
  617 PDF objects out of 1000 (max. 8388607)
  78 named destinations out of 1000 (max. 500000)

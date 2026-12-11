@@ -75,7 +75,7 @@
 \definecolor{fptHeader}{RGB}{255,232,225}
 \definecolor{fptHeaderText}{RGB}{110,37,0}
 \definecolor{fptTocBlue}{RGB}{46,116,181}
-\definecolor{revBg}{HTML}{FFF3A8}
+\definecolor{revBg}{HTML}{FFFFFF}
 \definecolor{revFg}{HTML}{9A3412}
 \usepackage{soul}
 \soulregister\textbf1
@@ -88,7 +88,7 @@
 \soulregister\allowbreak0
 \soulregister\revtext1
 \sethlcolor{revBg}
-\DeclareRobustCommand{\revtext}[1]{{\color{black}\hl{#1}}}
+\DeclareRobustCommand{\revtext}[1]{#1}
 \AtBeginDocument{\pdfstringdefDisableCommands{\def\revtext#1{#1}}}
 
 %====================================================

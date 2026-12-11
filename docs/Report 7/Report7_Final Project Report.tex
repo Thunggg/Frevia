@@ -91,7 +91,7 @@
 \definecolor{fptHeaderText}{RGB}{110,37,0}
 \definecolor{fptTocBlue}{RGB}{46,116,181}
 \definecolor{codebg}{RGB}{248,249,250}
-\definecolor{revBg}{HTML}{FFF3A8}
+\definecolor{revBg}{HTML}{FFFFFF}
 \definecolor{revFg}{HTML}{9A3412}
 \newcommand{\revtag}[1][UPDATED]{\colorbox{revBg}{\textbf{\scriptsize\textcolor{revFg}{#1}}}}
 \usepackage{soul}
@@ -105,11 +105,11 @@
 \soulregister\allowbreak0
 \soulregister\revtext1
 \sethlcolor{revBg}
-\DeclareRobustCommand{\revtext}[1]{{\color{black}\hl{#1}}}
-\DeclareRobustCommand{\revurlpart}[2]{\href{#1}{{\sethlcolor{revBg}\color{fptBlue}\ttfamily\hl{#2}}}}
+\DeclareRobustCommand{\revtext}[1]{#1}
+\DeclareRobustCommand{\revurlpart}[2]{\href{#1}{{\color{fptBlue}\ttfamily #2}}}
 \AtBeginDocument{\pdfstringdefDisableCommands{\def\revtext#1{#1}\def\revurlpart#1#2{#2}}}
 \usepackage{mdframed}
-\newmdenv[backgroundcolor=revBg,hidealllines=true,innerleftmargin=6pt,innerrightmargin=6pt,innertopmargin=4pt,innerbottommargin=4pt,skipabove=4pt,skipbelow=4pt]{yellowhl}
+\newmdenv[backgroundcolor=white,hidealllines=true,innerleftmargin=0pt,innerrightmargin=0pt,innertopmargin=0pt,innerbottommargin=0pt,skipabove=0pt,skipbelow=0pt]{yellowhl}
 
 %====================================================
 % SECTION NUMBERING & FORMATTING

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.29)  11 DEC 2026 14:38
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.29)  11 DEC 2026 14:45
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1132,7 +1132,13 @@ LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <12> not available
 (Font)              Font shape `T1/cmtt/m/n' tried instead on input line 58.
  [27]
 Underfull \hbox (badness 10000) in paragraph at lines 73--74
-[][][][][][][] [][]\T1/ptm/m/n/12 Com[]-[]putes[] [][][]1024[]-[]di[]-
+[][][][][][][] \T1/ptm/m/n/12 Com-putes 1024-
+ []
+
+
+Underfull \hbox (badness 2608) in paragraph at lines 73--74
+\T1/ptm/m/n/12 dimensional dense se-man-tic em-bed-dings via \T1/cmtt/m/n/12 BA
+AI/bge-m3 \T1/ptm/m/n/12 stored in Post-greSQL
  []
 
 [28]
@@ -1145,9 +1151,8 @@ n input line 95.
 (pdftex.def)             Requested size: 432.48035pt x 293.18134pt.
  [29 <./images/architecture/frevia-package-diagram.pdf>]
 Underfull \hbox (badness 2080) in paragraph at lines 101--102
-[][][]\T1/ptm/m/n/12 mod[]-[]ule[] [][][]ser[]-[]vice[] [][][]ex[]-[]ports[] []
-[][](such[] [][][]as[] [][][]\T1/cmtt/m/n/12 PaymentService[] [][][]\T1/ptm/m/n
-/12 and[] [][][]\T1/cmtt/m/n/12 EmbeddingOutboxService[]\T1/ptm/m/n/12 )[]
+\T1/ptm/m/n/12 mod-ule ser-vice ex-ports (such as \T1/cmtt/m/n/12 PaymentServic
+e \T1/ptm/m/n/12 and \T1/cmtt/m/n/12 EmbeddingOutboxService\T1/ptm/m/n/12 )
  []
 
 
@@ -4039,24 +4044,14 @@ Package pdftex.def Info: images/sprint4/kvy/sequences/AI_eKYC_Verification_Pipe
 line.pdf  used on input line 30.
 (pdftex.def)             Requested size: 409.70775pt x 312.78238pt.
  [351 <./images/sprint4/kvy/classDiagram/AI_eKYC_IDVerification.pdf>]
-Underfull \hbox (badness 1708) in paragraph at lines 34--35
-[]\T1/ptm/m/n/12 As spec-i-fied in \T1/cmtt/m/n/12 VerifyService \T1/ptm/m/n/12
- and \T1/cmtt/m/n/12 FaceService.cosine_similarity \T1/ptm/m/n/12 (see
+Overfull \hbox (47.65588pt too wide) in paragraph at lines 41--42
+\T1/cmtt/m/n/12 TamperNet \T1/ptm/m/n/12 (Tri-Stream CNN: RGB + SRM + DCT, ad-v
+i-sory mode \T1/cmtt/m/n/12 AI_TAMPER_ADVISORY=true\T1/ptm/m/n/12 )
  []
 
-
-Overfull \hbox (4.7964pt too wide) in paragraph at lines 41--42
-[]\T1/ptm/m/it/12 Document Qual-ity & Tam-per-ing Anal-y-sis: \T1/ptm/m/n/12 La
-pla-cian blur scor-ing and \T1/cmtt/m/n/12 TamperService
- []
-
-
-Overfull \hbox (65.27179pt too wide) in paragraph at lines 41--42
-\T1/ptm/m/n/12 / \T1/cmtt/m/n/12 TamperNet \T1/ptm/m/n/12 (Tri-Stream CNN: RGB 
-+ SRM + DCT, ad-vi-sory mode \T1/cmtt/m/n/12 AI_TAMPER_ADVISORY=true\T1/ptm/m/n
-/12 )
- []
-
+Package mdframed Info: Box was splittet wrong
+ starting loop to iterate the splitting point
+(mdframed)              on input line 46.
 [352 <./images/sprint4/kvy/sequences/AI_eKYC_Verification_Pipeline.pdf>])
 (sections/nhuy/2/sprint4.tex
 <images/sprint4/nhuy/classDiagram/ReviewManagement.pdf, id=5785, 1730.38463pt x
@@ -4374,9 +4369,15 @@ Package pdftex.def Info: images/sprint4/ntin/sequences/UC-45.10-view-payment-tr
 ansactions-history.pdf  used on input line 88.
 (pdftex.def)             Requested size: 355.0808pt x 345.73251pt.
 ) (sections/ptai/2/sprint4.tex
-Underfull \hbox (badness 1953) in paragraph at lines 12--13
-\T1/ptm/m/n/12 cooldown (\T1/cmtt/m/n/12 REFRESH_COOLDOWN_MS = 30_000\T1/ptm/m/
-n/12 ), a 25% min-i-mum rel-e-vance thresh-old
+Underfull \hbox (badness 2165) in paragraph at lines 12--13
+[]\T1/ptm/m/n/12 AI Match-ing pro-vides two-stage se-man-tic job and free-lance
+r rec-om-men-da-tions
+ []
+
+
+Underfull \hbox (badness 2189) in paragraph at lines 12--13
+\T1/ptm/m/n/12 pow-ered by Post-greSQL \T1/cmtt/m/n/12 pgvector \T1/ptm/m/n/12 
+(1024-dimensional \T1/cmtt/m/n/12 BAAI/bge-m3 \T1/ptm/m/n/12 em-bed-dings with
  []
 
 Package mdframed Info: You first box width is to small
@@ -4419,18 +4420,13 @@ Package pdftex.def Info: images/sprint4/ptai/UC-44.02_-_Refresh_Best_Matches.pd
 f  used on input line 60.
 (pdftex.def)             Requested size: 382.40886pt x 453.33038pt.
  [389]
-Underfull \hbox (badness 3138) in paragraph at lines 64--65
-[]\T1/ptm/m/n/12 The im-ple-mented re-fresh guard en-forces a 30-second cooldow
-n (\T1/cmtt/m/n/12 REFRESH_
- []
-
 File: images/sprint4/ptai/class-diagrams/UC-44_AI_Matching_Class_Diagram.pdf Gr
 aphic file (type pdf)
 <use images/sprint4/ptai/class-diagrams/UC-44_AI_Matching_Class_Diagram.pdf>
 Package pdftex.def Info: images/sprint4/ptai/class-diagrams/UC-44_AI_Matching_C
 lass_Diagram.pdf  used on input line 70.
 (pdftex.def)             Requested size: 427.91386pt x 168.84651pt.
-[390 <./images/sprint4/ptai/UC-44.02_-_Refresh_Best_Matches.pdf>]
+ [390 <./images/sprint4/ptai/UC-44.02_-_Refresh_Best_Matches.pdf>]
 <images/sprint4/ptai/UC-44.03_-_View_Recommended_Freelancers.pdf, id=6372, 1437
 .45026pt x 2207.36658pt>
 File: images/sprint4/ptai/UC-44.03_-_View_Recommended_Freelancers.pdf Graphic f
@@ -4439,8 +4435,8 @@ ile (type pdf)
 Package pdftex.def Info: images/sprint4/ptai/UC-44.03_-_View_Recommended_Freela
 ncers.pdf  used on input line 73.
 (pdftex.def)             Requested size: 382.39206pt x 587.20604pt.
- [391]
-[392 <./images/sprint4/ptai/UC-44.03_-_View_Recommended_Freelancers.pdf>]
+
+[391] [392 <./images/sprint4/ptai/UC-44.03_-_View_Recommended_Freelancers.pdf>]
 File: images/sprint4/ptai/class-diagrams/UC-44_AI_Matching_Class_Diagram.pdf Gr
 aphic file (type pdf)
 <use images/sprint4/ptai/class-diagrams/UC-44_AI_Matching_Class_Diagram.pdf>
@@ -4455,19 +4451,15 @@ c file (type pdf)
 Package pdftex.def Info: images/sprint4/ptai/UC-44.04_-_Refresh_Recommended_Fre
 elancers.pdf  used on input line 86.
 (pdftex.def)             Requested size: 382.3962pt x 519.28345pt.
-
 [393]
-Package mdframed Info: Box was splittet wrong
- starting loop to iterate the splitting point
-(mdframed)              on input line 93.
- [394 <./images/sprint4/ptai/UC-44.04_-_Refresh_Recommended_Freelancers.pdf>]
 File: images/sprint4/ptai/class-diagrams/UC-44_AI_Matching_Class_Diagram.pdf Gr
 aphic file (type pdf)
 <use images/sprint4/ptai/class-diagrams/UC-44_AI_Matching_Class_Diagram.pdf>
 Package pdftex.def Info: images/sprint4/ptai/class-diagrams/UC-44_AI_Matching_C
 lass_Diagram.pdf  used on input line 96.
 (pdftex.def)             Requested size: 427.91386pt x 168.84651pt.
-<images/sprint4/ptai/UC-44.05_-_View_AI_Match_Explanation.pdf, id=6422, 1434.31
+ [394 <./images/sprint4/ptai/UC-44.04_-_Refresh_Recommended_Freelancers.pdf>]
+<images/sprint4/ptai/UC-44.05_-_View_AI_Match_Explanation.pdf, id=6423, 1434.31
 856pt x 1837.82607pt>
 File: images/sprint4/ptai/UC-44.05_-_View_AI_Match_Explanation.pdf Graphic file
  (type pdf)
@@ -4548,12 +4540,8 @@ le (type pdf)
 Package pdftex.def Info: images/sprint4/ptai/UC-51.02_-_Auto-Index_Entity_Embed
 ding.pdf  used on input line 157.
 (pdftex.def)             Requested size: 382.39868pt x 586.69386pt.
- [403]
-Package mdframed Info: You first box width is to small
- mdframed fixed it
-(mdframed)              on input line 169.
- [404 <./images/sprint4/ptai/UC-51.02_-_Auto-Index_Entity_Embedding.pdf>]) (sec
-tions/tthuan/2/sprint4.tex [405]
+ [403] [404 <./images/sprint4/ptai/UC-51.02_-_Auto-Index_Entity_Embedding.pdf>]
+) (sections/tthuan/2/sprint4.tex [405]
 <images/sprint4/tthuan/classDiagram/BannerManagement.pdf, id=6570, 1801.69106pt
  x 1336.03131pt>
 File: images/sprint4/tthuan/classDiagram/BannerManagement.pdf Graphic file (typ
@@ -4857,9 +4845,9 @@ used on input line 62.
 (pdftex.def)             Requested size: 355.08228pt x 466.51111pt.
 ) (sections/ptai/2/sprint5.tex [438 <./images/sprint5/nhuy/sequences/UC-07.05-r
 eplace-cv.pdf>]
-Underfull \hbox (badness 10000) in paragraph at lines 13--14
-\T1/cmtt/m/n/12 ai.processing_jobs \T1/ptm/m/n/12 queue (\T1/cmtt/m/n/12 POST /
-api/profiles/:id/cv/analyze?mode=async\T1/ptm/m/n/12 )
+Underfull \hbox (badness 1158) in paragraph at lines 13--14
+\T1/cmtt/m/n/12 Profile \T1/ptm/m/n/12 (strictly ex-clud-ing KYC iden-tity fiel
+ds) and en-queu-ing \T1/cmtt/m/n/12 pgvector \T1/ptm/m/n/12 re-indexing
  []
 
 [439 <./images/sprint5/nhuy/sequences/UC-07.06-delete-cv.pdf>]
@@ -5005,18 +4993,22 @@ oreJobCategory.pdf>]) [455]
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
 Package rerunfilecheck Info: File `"Report4_Software Design Document".out' has 
 not changed.
 (rerunfilecheck)             Checksum: 8B88FD48942EE182449179697EFE3EA4;10199.
  ) 
 Here is how much of TeX's memory you used:
- 21812 strings out of 467871
- 485916 string characters out of 5417891
- 850891 words of memory out of 5000000
- 49017 multiletter control sequences out of 15000+600000
+ 21811 strings out of 467871
+ 485900 string characters out of 5417891
+ 848550 words of memory out of 5000000
+ 49016 multiletter control sequences out of 15000+600000
  711765 words of font info for 154 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 76i,16n,83p,1610b,818s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 76i,16n,83p,1610b,709s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\Lenovo\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ect
 t1095.pk> <C:\Users\Lenovo\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi
 600\ecit1200.pk> <C:\Users\Lenovo\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen
@@ -5030,7 +5022,7 @@ novo/AppData/Local/Programs/MiKTeX/fonts/type1/urw/symbol/usyr.pfb><C:/Users/Le
 novo/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/L
 enovo/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/
 Lenovo/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on "Report4_Software Design Document.pdf" (455 pages, 24698993 b
+Output written on "Report4_Software Design Document.pdf" (455 pages, 24679181 b
 ytes).
 PDF statistics:
  7893 PDF objects out of 8907 (max. 8388607)

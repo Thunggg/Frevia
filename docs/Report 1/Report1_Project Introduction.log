@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.29)  11 DEC 2026 14:37
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.29)  11 DEC 2026 14:45
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -987,9 +987,21 @@ mes-tamp (\T1/cmtt/m/n/12 createdAt\T1/ptm/m/n/12 ), re-view times-tamp
  []
 
 
-Underfull \hbox (badness 2027) in paragraph at lines 25--26
-[]\T1/ptm/b/n/12 Data Ex-cluded from Per-sis-tence & Tran-sient vs. Re-tained C
-ap-tures: \T1/ptm/m/n/12 Cru-
+Underfull \hbox (badness 1281) in paragraph at lines 25--26
+\T1/ptm/m/n/12 or fa-cial land-mark co-or-di-nate vec-tors in the database. Fur
+-ther-more, in-ter-ac-tive
+ []
+
+
+Underfull \hbox (badness 1354) in paragraph at lines 25--26
+\T1/ptm/m/n/12 cessed tran-siently in mem-ory and im-me-di-ately dis-carded; on
+ly one frontal face
+ []
+
+
+Underfull \hbox (badness 1910) in paragraph at lines 25--26
+\T1/ptm/m/n/12 cap-ture (\T1/cmtt/m/n/12 aiSelfieSummary.fileUrl\T1/ptm/m/n/12 
+) is stored un-der strict RBAC iso-la-tion for
  []
 
 [9] [10]) [11] (sections/existing_system.tex
@@ -1150,7 +1162,7 @@ bank trans-fers,
 [32] [33]
 Underfull \hbox (badness 1515) in paragraph at lines 367--368
 []\T1/ptm/b/n/12 Problem State-ment: \T1/ptm/m/n/12 AI in-te-gra-tion is scoped
- strictly to [][]four[] [][][]bounded[]
+ strictly to four bounded
  []
 
 
@@ -1161,138 +1173,88 @@ u-di-ca-tion are
 
 
 Underfull \hbox (badness 1968) in paragraph at lines 369--370
-[][][]\T1/ptm/m/n/12 per[]-[]mits[] [][][]au[]-[]to[]-[]matic[] [][][]ap[]-[]pr
-oval[] [][][]only[] [][][]for[] [][][]high[]-[]con[]-[]fi[]-[]dence[] [][][]mat
-ches[] [][][](bio[]-[]met[]-[]ric[]
+\T1/ptm/m/n/12 per-mits au-to-matic ap-proval only for high-confidence matches 
+(bio-met-ric
  []
 
 
-Underfull \hbox (badness 1248) in paragraph at lines 377--378
-[][][]\T1/ptm/m/n/12 even[] [][][]if[] [][][]the[] [][][]ex[]-[]ter[]-[]nal[] [
-][][]Gem[]-[]ini[] [][][]API[] [][][]is[] [][][]throt[]-[]tled[] [][][]or[] [][
-][]un[]-[]avail[]-[]able,[] [][][]cached[] [][][]ex[]-
+Underfull \hbox (badness 1168) in paragraph at lines 377--378
+\T1/ptm/m/n/12 even if the ex-ter-nal Gem-ini API is throt-tled or un-avail-abl
+e, cached ex-
  []
 
 
 Underfull \hbox (badness 1424) in paragraph at lines 377--378
-[]\T1/ptm/m/n/12 pla[]-[]na[]-[]tions[] [][][]and[] [][][]24[]-[]hour[] [][][]r
-ec[]-[]om[]-[]men[]-[]da[]-[]tion[] [][][]caches[] [][][]ab[]-[]sorb[] [][][]tr
-an[]-[]sient[] [][][]out[]-[]ages,[]
- []
-
-
-Underfull \hbox (badness 1142) in paragraph at lines 377--378
-[][][]\T1/ptm/m/n/12 code[] [][][]changes.[] [][][]When[] [][][]\T1/cmtt/m/n/12
- cv-matching[] [][][]\T1/ptm/m/n/12 or[] [][][]\T1/cmtt/m/n/12 id-verification[
-] [][][]\T1/ptm/m/n/12 is[] [][][]un[]-[]reach[]-[]able,[]
+\T1/ptm/m/n/12 pla-na-tions and 24-hour rec-om-men-da-tion caches ab-sorb tran-
+sient out-ages,
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 377--378
-[][][]\T1/cmtt/m/n/12 POST /api/identity-verifications/ai-check[] [][][]\T1/ptm
-/m/n/12 fails[] [][][]grace[]-[]fully[] [][][]with[]
+\T1/cmtt/m/n/12 POST /api/identity-verifications/ai-check \T1/ptm/m/n/12 fails 
+grace-fully with
  []
 
 
 Underfull \hbox (badness 1616) in paragraph at lines 377--378
-[][][]\T1/ptm/m/n/12 while[] [][][]the[] [][][]back[]-[]end[] [][][]re[]-[]tain
-s[] [][][]the[] [][][]man[]-[]ual[] [][][]doc[]-[]u[]-[]ment[] [][][]up[]-[]loa
-d[] [][][]end[]-[]point[] [][][]([]\T1/cmtt/m/n/12 POST
+\T1/ptm/m/n/12 while the back-end re-tains the man-ual doc-u-ment up-load end-p
+oint (\T1/cmtt/m/n/12 POST
  []
 
 [34]
 Underfull \hbox (badness 1194) in paragraph at lines 385--386
-[]\T1/ptm/b/n/12 Resolution / Mit-i-ga-tion Method: [][]\T1/ptm/m/n/12 With[] [
-][][]de[]-[]fault[] [][][]non[]-[]manda[]-[]tory[] [][][]QR[] [][][]set[]-
+[]\T1/ptm/b/n/12 Resolution / Mit-i-ga-tion Method: \T1/ptm/m/n/12 With de-faul
+t non-mandatory QR set-
  []
 
 
-Underfull \hbox (badness 1521) in paragraph at lines 385--386
-[]\T1/ptm/m/n/12 tings[] [][][]([]\T1/cmtt/m/n/12 AI_QR_REQUIRE=false[]\T1/ptm/
-m/n/12 ),[] [][][]when[] [][][]a[] [][][]for[]-[]eign[] [][][]or[] [][][]non[]-
-[]CCCD[] [][][]doc[]-[]u[]-[]ment[]
+Underfull \hbox (badness 1371) in paragraph at lines 385--386
+\T1/ptm/m/n/12 tings (\T1/cmtt/m/n/12 AI_QR_REQUIRE=false\T1/ptm/m/n/12 ), when
+ a for-eign or non-CCCD doc-u-ment
  []
 
 
 Underfull \hbox (badness 1609) in paragraph at lines 385--386
-[][][]\T1/cmtt/m/n/12 PENDING[] [][][]\T1/ptm/m/n/12 queue[] [][][]even[] [][][
-]if[] [][][]regex[] [][][]OCR[] [][][]doc[]-[]u[]-[]ment[]-[]num[]-[]ber[] [][]
-[]ex[]-[]trac[]-[]tion[] [][][]re[]-[]turns[]
+\T1/cmtt/m/n/12 PENDING \T1/ptm/m/n/12 queue even if regex OCR document-number 
+ex-trac-tion re-turns
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 385--386
-\T1/cmtt/m/n/12 /api/identity-verifications/documents[]\T1/ptm/m/n/12 ,[] [][][
-]UC[]-[]20.01).[] [][][]Ad[]-[]min[]-[]is[]-[]tra[]-[]tors[]
+Underfull \hbox (badness 1102) in paragraph at lines 385--386
+\T1/cmtt/m/n/12 /api/identity-verifications/documents\T1/ptm/m/n/12 , UC-20.01)
+. Ad-min-is-tra-tors
  []
 
 [35] [36] [37]
-Underfull \hbox (badness 1342) in paragraph at lines 447--448
-[][][]\T1/ptm/m/n/12 sim[]-[]i[]-[]lar[]-[]ity[] [][][][]),[] [][][]with[] [][]
-[]manda[]-[]tory[] [][][]Ad[]-[]min[]-[]is[]-[]tra[]-[]tor[] [][][]re[]-[]view[
-] [][][]for[] [][][]all[] [][][]bor[]-[]der[]-[]line[] [][][]cases[]
+Underfull \hbox (badness 1038) in paragraph at lines 447--448
+\T1/ptm/m/n/12 sim-i-lar-ity $\OMS/ztmcm/m/n/12 ^^U \OT1/ztmcm/m/n/12 0\OML/ztm
+cm/m/it/12 :\OT1/ztmcm/m/n/12 55$\T1/ptm/m/n/12 ), with manda-tory Ad-min-is-tr
+a-tor re-view for all bor-der-line cases
  []
 
 ) (sections/references.tex
-Overfull \hbox (7.52522pt too wide) in paragraph at lines 11--12
-[][]\T1/ptm/m/n/12 Free[]-[]lancer[] [][][]Lim[]-[]ited,[] [][][]``Free[]-[]lan
-cer[] [][][]--[] [][][]Fees[] [][][]and[] [][][]Charges.''[] [][][][On[]-[]line
-].[] [][][]Avail[]-[]able:[] [][][][]\T1/cmtt/m/n/12 https://www.[][][]
+Underfull \hbox (badness 2150) in paragraph at lines 11--12
+[]\T1/ptm/m/n/12 Freelancer Lim-ited, ``Free-lancer -- Fees and Charges.'' [On-
+line]. Avail-able:
  []
 
-[38]
-Underfull \hbox (badness 3302) in paragraph at lines 15--16
-[][]\T1/ptm/m/n/12 Stripe[] [][][]Inc.,[] [][][]``Stripe[] [][][]Con[]-[]nect[]
- [][][]Doc[]-[]u[]-[]men[]-[]ta[]-[]tion[] [][][]&[] [][][]Pric[]-[]ing[] [][][
-]([][] [][][]Stan[]-
- []
-
-
-Underfull \hbox (badness 7832) in paragraph at lines 15--16
-[]\T1/ptm/m/n/12 dard[] [][][]Card[] [][][]Pro[]-[]cess[]-[]ing,[] [][][]Es[]-[
-]crow[] [][][]Holds,[] [][][]and[] [][][]Trans[]-[]fers).''[] [][][][On[]-[]lin
-e].[] [][][]Avail[]-[]able:[]
- []
-
-
-Underfull \hbox (badness 2269) in paragraph at lines 19--20
-[][]\T1/ptm/m/n/12 Idiap[] [][][]Re[]-[]search[] [][][]In[]-[]sti[]-[]tute,[] [
-][][]``Fan[]-[]ta[]-[]syID:[] [][][]Mul[]-[]ti[]-[]lin[]-[]gual[] [][][]Syn[]-[
-]thetic[] [][][]Iden[]-[]tity[] [][][]Doc[]-[]u[]-[]ment[]
- []
-
-
-Underfull \hbox (badness 1783) in paragraph at lines 19--20
-[][][]\T1/ptm/m/n/12 Dataset[] [][][]for[] [][][]Tam[]-[]per[] [][][]and[] [][]
-[]Pre[]-[]sen[]-[]ta[]-[]tion[] [][][]At[]-[]tack[] [][][]De[]-[]tec[]-[]tion[]
- [][][](IJCB[] [][][]2025).''[] [][][][On[]-[]line].[]
- []
-
-) [39] (Report1_Project Introduction.aux)
+[38]) [39] (Report1_Project Introduction.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
-
-
-Package rerunfilecheck Warning: File `"Report1_Project Introduction".out' has c
-hanged.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `"Report1_Project Introduction".out'
-:
-(rerunfilecheck)             Before: 2ADCEE6B56E0CA85FF8CEC9468CB50C7;3437
-(rerunfilecheck)             After:  BA8B4D98F13EBCA3553EC2CCB0BEB174;3413.
+Package rerunfilecheck Info: File `"Report1_Project Introduction".out' has not 
+changed.
+(rerunfilecheck)             Checksum: BA8B4D98F13EBCA3553EC2CCB0BEB174;3413.
  ) 
 Here is how much of TeX's memory you used:
  16594 strings out of 467871
  267098 string characters out of 5417891
- 813253 words of memory out of 5000000
+ 739775 words of memory out of 5000000
  45065 multiletter control sequences out of 15000+600000
  707696 words of font info for 144 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,17n,83p,1759b,979s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,17n,83p,1759b,729s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\Lenovo\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ect
 t1200.pk><C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsf
 onts/cm/cmmi10.pfb><C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/fonts/type1/p
@@ -1303,10 +1265,10 @@ MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/Users/Lenovo/AppData/Local/Program
 s/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/Lenovo/AppData/Local/Progra
 ms/MiKTeX/fonts/type1/vntex/urwvn/utmr8v.pfb><C:/Users/Lenovo/AppData/Local/Pro
 grams/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on "Report1_Project Introduction.pdf" (39 pages, 2332729 bytes).
+Output written on "Report1_Project Introduction.pdf" (39 pages, 2237892 bytes).
 
 PDF statistics:
- 480 PDF objects out of 1000 (max. 8388607)
+ 482 PDF objects out of 1000 (max. 8388607)
  88 named destinations out of 1000 (max. 500000)
  218 words of extra memory for PDF output out of 10000 (max. 10000000)
 

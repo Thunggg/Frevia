@@ -276,7 +276,7 @@
 \contentsline {subsubsection}{\numberline {3.41.2}UC-44.02 -- Refresh Best Matches}{388}{subsubsection.657}%
 \contentsline {subsubsection}{\numberline {3.41.3}UC-44.03 -- View Recommended Freelancers}{390}{subsubsection.660}%
 \contentsline {subsubsection}{\numberline {3.41.4}UC-44.04 -- Refresh Recommended Freelancers}{393}{subsubsection.663}%
-\contentsline {subsubsection}{\numberline {3.41.5}UC-44.05 -- View AI Match Explanation}{395}{subsubsection.666}%
+\contentsline {subsubsection}{\numberline {3.41.5}UC-44.05 -- View AI Match Explanation}{394}{subsubsection.666}%
 \contentsline {subsubsection}{\numberline {3.41.6}UC-44.06 -- Track Real-time Matching Progress}{397}{subsubsection.671}%
 \contentsline {subsubsection}{\numberline {3.41.7}UC-44.07 -- Dismiss Match Recommendation}{399}{subsubsection.674}%
 \contentsline {subsection}{\numberline {3.42}AI Matching Management}{400}{subsection.677}%

@@ -5,7 +5,7 @@
 % BASIC PACKAGES  (same setup as Report 3)
 %====================================================
 \usepackage[table]{xcolor}
-\definecolor{revBg}{HTML}{FFF3A8}
+\definecolor{revBg}{HTML}{FFFFFF}
 \usepackage{soul}
 \soulregister\textbf1
 \soulregister\textit1
@@ -17,7 +17,7 @@
 \soulregister\allowbreak0
 \soulregister\revtext1
 \sethlcolor{revBg}
-\DeclareRobustCommand{\revtext}[1]{{\color{black}\hl{#1}}}
+\DeclareRobustCommand{\revtext}[1]{#1}
 \AtBeginDocument{\pdfstringdefDisableCommands{\def\revtext#1{#1}}}
 \usepackage{float}
 \usepackage{tabularx}
@@ -63,7 +63,7 @@
 \usepackage{graphicx}
 \usepackage{pdflscape}
 \usepackage{mdframed}
-\newmdenv[backgroundcolor=revBg,hidealllines=true,innerleftmargin=6pt,innerrightmargin=6pt,innertopmargin=4pt,innerbottommargin=4pt,skipabove=4pt,skipbelow=4pt]{yellowhl}
+\newmdenv[backgroundcolor=white,hidealllines=true,innerleftmargin=0pt,innerrightmargin=0pt,innertopmargin=0pt,innerbottommargin=0pt,skipabove=0pt,skipbelow=0pt]{yellowhl}
 
 %----- diagram placeholder macro ---------------------
 % \kfig{width}{path WITHOUT extension}{caption}{label}
@@ -93,7 +93,7 @@
 \newcommand{\kfigyellow}[4]{%
 \begin{figure}[H]
     \centering
-    \colorbox{yellow!30}{%
+    \colorbox{white}{%
     \IfFileExists{#2.pdf}{%
         \includegraphics[width=#1,height=0.9\textheight,keepaspectratio]{"#2.pdf"}%
     }{%
