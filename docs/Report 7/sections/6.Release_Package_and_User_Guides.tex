@@ -27,7 +27,7 @@ The official \textbf{Frevia v1.0} release package (\url{https://github.com/Thung
 \hline\endfoot
 \hline\endlastfoot
 1 & Source Code (Monorepo) & Next.js 16 web portal (\texttt{apps/web}), NestJS 11 API + WebSocket server (\texttt{apps/api}), and shared workspace libraries (\texttt{packages/shared-type}, \texttt{packages/ui}). & Git / TS \\ \hline
-\rowcolor{revBg}2 & AI Microservices & Independent FastAPI services for CCCD OCR \& liveness (\texttt{ai-services/id-verification}) and semantic CV--job matching (\texttt{ai-services/cv-matching} with Google Gemini API via API key primary and optional local Ollama \texttt{qwen3:4b} fallback). & Python / FastAPI \\ \hline
+\rowcolor{revBg}2 & AI Microservices & Containerized FastAPI services bundled in Docker Compose for CCCD OCR \& liveness (\texttt{ai-services/id-verification}, port \texttt{8001}) and semantic CV--job matching (\texttt{ai-services/cv-matching}, port \texttt{8003}, with Google Gemini API via API key primary and optional local Ollama \texttt{qwen3:4b} fallback), plus configurable host-mounted/external content moderation (\texttt{ai-moderation}, port \texttt{8000} via \texttt{AI\_MODERATION\_URL} with fail-open \texttt{APPROVED} fallback). & Python / FastAPI \\ \hline
 3 & Database Schema \& Seeds & PostgreSQL schema containing \revtext{71 models} (\texttt{apps/api/prisma/schema.prisma}), 73 SQL migrations, and RBAC/demo seeders (\texttt{apps/api/src/seed-datas/}). & Prisma / SQL \\ \hline
 4 & Container Orchestration & Unified \texttt{docker-compose.yml}, multi-stage service \texttt{Dockerfile}s, and \texttt{.env.example} templates. & Docker YAML \\ \hline
 5 & QA \& Verification Suite & Unit, Integration, System, and UAT test specifications, execution logs, and Jest coverage reports (\texttt{docs/Report 5/}). & \texttt{.xls/\allowbreak{}.xlsx/\allowbreak{}.html} \\ \hline
@@ -50,17 +50,18 @@ Backend REST/WS API & \texttt{frevia-backend} & \texttt{3002} & \url{http://loca
 \rowcolor{revBg}CV Matching AI & \texttt{frevia-cv-matching} & \texttt{8003} & \url{http://localhost:8003} (BGE-M3 + PostgreSQL \texttt{pgvector} + Gemini API primary / optional Ollama) \\ \hline
 ID Verification AI & \texttt{frevia-id-\allowbreak{}verification} & \texttt{8001} & \url{http://localhost:8001} (RapidOCR, UltraFace, MediaPipe) \\ \hline
 \rowcolor{revBg}Ollama LLM Runtime & \texttt{frevia-ollama} & \texttt{11434} & \url{http://localhost:11434} (Optional local \texttt{qwen3:4b} fallback) \\ \hline
+\rowcolor{revBg}AI Content Moderation (Opt.) & Host / External & \texttt{8000} & \url{http://host.docker.internal:8000/api/v1} (Configurable via \texttt{AI\_MODERATION\_URL}; fail-open \texttt{APPROVED} if omitted) \\ \hline
 PostgreSQL DB & Host / External & \texttt{5432} & \texttt{localhost:5432} (Configured via \texttt{DATABASE\_URL}) \\ \hline
 \end{tabular}
 \end{table}
 
-\paragraph*{Deployment Quick-Start:} After configuring \texttt{.env} from \texttt{.env.example}, operators launch the full stack with \texttt{docker compose up -d --build}, confirm container health via \texttt{docker compose ps} (Figure~\ref{fig:rel_docker_up}), and verify both the web frontend (Figure~\ref{fig:rel_web_verify}) and REST API Swagger documentation (Figure~\ref{fig:rel_api_verify}).
+\paragraph*{Deployment Quick-Start:} After configuring \texttt{.env} from \texttt{.env.example}, operators launch the five core Compose containers (\texttt{frontend}, \texttt{backend}, \texttt{cv-matching}, \texttt{id-verification}, \texttt{ollama}; with optional host-mounted \texttt{ai-moderation} connected via \texttt{AI\_MODERATION\_URL}) using \texttt{docker compose up -d --build}, confirm container health via \texttt{docker compose ps} (Figure~\ref{fig:rel_docker_up}), and verify both the web frontend (Figure~\ref{fig:rel_web_verify}) and the Backend REST API and AI microservice \texttt{/healthz} endpoints via PowerShell (Figure~\ref{fig:rel_api_verify}).
 
-\wffig[0.86]{images/install/a08_docker_compose_up.png}{Building and launching all five system containers via Docker Compose}{fig:rel_docker_up}
+\wffig[0.86]{images/install/a08_docker_compose_up.png}{Building and launching all five core Docker Compose containers (\texttt{cv-matching} on port \texttt{8003}, \texttt{id-verification} on port \texttt{8001})}{fig:rel_docker_up}
 
 \wffig[0.86]{images/install/a09_verify_web_running.png}{Post-deployment verification of the Frevia web application (\url{http://localhost:3003})}{fig:rel_web_verify}
 
-\wffig[0.86]{images/install/a10_verify_api_swagger.png}{Post-deployment verification of the NestJS Swagger API console (\url{http://localhost:3002})}{fig:rel_api_verify}
+\wffig[0.86]{images/install/a10_verify_api_swagger.png}{Post-deployment verification of Backend REST API (\url{http://localhost:3002/api/job-categories}) and AI microservice \texttt{/healthz} endpoints (\texttt{8003}, \texttt{8001}) via PowerShell}{fig:rel_api_verify}
 
 \section{Representative User Workflows}
 
@@ -138,7 +139,7 @@ Converts accepted proposals into legally binding fixed-price agreements with cus
 \subsubsection{Step-by-Step User Guide}
 
 \wfstep{Step 1: Create Contract \& Define Initial Milestones}
-When hiring a winning proposal, the Client opens the \textbf{Create Contract \& Hire Freelancer} drawer, sets the total budget and end date, configures milestone splits, and issues the contract (Figure~\ref{fig:wf_m13_create}).
+When hiring a winning \texttt{SUBMITTED} proposal, the Client opens the \textbf{Create Contract \& Hire Freelancer} drawer, sets the total budget and end date, configures custom milestone splits, and clicks \textbf{Create \& Hire Freelancer} (Figure~\ref{fig:wf_m13_create}). This action directly invokes \texttt{POST /api/contracts} (\texttt{UC-13.01}), atomically creating the contract and milestones while transitioning the proposal to \texttt{HIRED} in a single transaction (an alternative to the 1-milestone quick-accept API in \texttt{UC-34.06}).
 
 \wffig[0.85]{images/contracts/m13_01_create_contract_guide.png}{Create Contract \& Hire Freelancer drawer with milestone builder}{fig:wf_m13_create}
 

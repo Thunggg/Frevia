@@ -625,7 +625,7 @@ Primary Actor: & Client & Secondary Actors: & Freelancer, System \\ \hline
 
 Trigger: & \multicolumn{3}{L{11.1cm}|}{When a client chooses to accept a pending proposal from a job's proposal list or detail page.} \\ \hline
 
-Description: & \multicolumn{3}{p{11.1cm}|}{Allows a client to accept a freelancer's proposal, changing its status to accepted. The system also rejects the other pending proposals of the job, moves the job to in progress, and creates a contract.} \\ \hline
+Description: & \multicolumn{3}{p{11.1cm}|}{Provides the quick-accept API path (\texttt{PATCH /api/proposals/:id/accept}) allowing a client to accept a \texttt{SUBMITTED} proposal atomically: transitions status to \texttt{HIRED}, increments job slots (rejecting other pending proposals for single-hire jobs and moving the job to \texttt{IN\_PROGRESS} when filled), and auto-creates a default 1-milestone contract. Note: this quick-accept flow is an atomic alternative to \texttt{UC-13.01} (\texttt{POST /api/contracts}, the primary UI ``Create \& Hire Freelancer'' drawer with custom terms and multi-milestone configuration); the two endpoints are mutually exclusive per proposal.} \\ \hline
 
 Preconditions: & \multicolumn{3}{L{11.1cm}|}{
 \textbf{PRE-1} The client is authenticated.

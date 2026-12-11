@@ -70,8 +70,8 @@
         <mxCell id="icAI" value="AI" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#7E57C2;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=18;" parent="internal" vertex="1">
           <mxGeometry x="78" y="55" width="44" height="44" as="geometry" />
         </mxCell>
-        <mxCell id="lbAI" value="&lt;b&gt;AI Microservices (FastAPI)&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px'&gt;eKYC ID · CV matching · Moderation · Ollama&lt;/font&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;" parent="internal" vertex="1">
-          <mxGeometry x="10" y="108" width="180" height="60" as="geometry" />
+        <mxCell id="lbAI" value="&lt;b&gt;AI Microservices (FastAPI)&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px'&gt;eKYC ID · CV matching (pgvector) · Moderation · opt. Ollama&lt;/font&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;" parent="internal" vertex="1">
+          <mxGeometry x="8" y="108" width="184" height="65" as="geometry" />
         </mxCell>
         <mxCell id="icMail" value="&amp;#9993;" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#22B573;strokeColor=none;fontColor=#FFFFFF;fontSize=24;" parent="third" vertex="1">
           <mxGeometry x="233" y="130" width="44" height="44" as="geometry" />
@@ -80,15 +80,21 @@
           <mxGeometry x="175" y="176" width="160" height="40" as="geometry" />
         </mxCell>
         <mxCell id="icInfisical" value="&amp;#8734;" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#E0ED34;strokeColor=none;fontColor=#000000;fontStyle=1;fontSize=24;" parent="third" vertex="1">
-          <mxGeometry x="148" y="225" width="44" height="44" as="geometry" />
+          <mxGeometry x="63" y="225" width="44" height="44" as="geometry" />
         </mxCell>
         <mxCell id="lbInfisical" value="&lt;b&gt;Infisical&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px'&gt;secrets loaded at start-up&lt;/font&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;" parent="third" vertex="1">
-          <mxGeometry x="90" y="271" width="160" height="40" as="geometry" />
+          <mxGeometry x="5" y="271" width="160" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="icGemini" value="&amp;#10022;" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#1A73E8;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=24;" parent="third" vertex="1">
+          <mxGeometry x="233" y="225" width="44" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="lbGemini" value="&lt;b&gt;Google Gemini API&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px'&gt;gemini-3.5-flash-lite · primary LLM&lt;/font&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;" parent="third" vertex="1">
+          <mxGeometry x="170" y="271" width="165" height="42" as="geometry" />
         </mxCell>
         <mxCell id="db" value="" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
           <mxGeometry x="1200" y="450" width="100" height="95" as="geometry" />
         </mxCell>
-        <mxCell id="dbLabel" value="&lt;b&gt;PostgreSQL Database&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px'&gt;Prisma 7 · 71 domain models&lt;/font&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;" parent="1" vertex="1">
+        <mxCell id="dbLabel" value="&lt;b&gt;PostgreSQL Database&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px'&gt;Prisma 7 · 71 models · pgvector&lt;/font&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;" parent="1" vertex="1">
           <mxGeometry x="1175" y="548" width="150" height="40" as="geometry" />
         </mxCell>
         <mxCell id="note" value="Note" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;size=20;verticalAlign=top;fontStyle=1;fillColor=#ffffff;strokeColor=#000000;" parent="1" vertex="1">
@@ -186,6 +192,12 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e24" style="edgeStyle=none;html=1;rounded=0;endArrow=classic;endFill=1;strokeColor=#000000;exitPerimeter=0;entryPerimeter=0;dashed=1;exitX=0;exitY=0.5714;exitDx=0;exitDy=0;entryX=1;entryY=0.2813;entryDx=0;entryDy=0;" parent="1" source="internal" target="server" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e25" style="edgeStyle=none;html=1;rounded=0;endArrow=classic;endFill=1;strokeColor=#000000;exitX=1;exitY=0.4048;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.1970;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="internal" target="third" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e26" style="edgeStyle=none;html=1;rounded=0;endArrow=classic;endFill=1;strokeColor=#000000;dashed=1;exitX=0;exitY=0.3030;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5714;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="third" target="internal" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>

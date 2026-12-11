@@ -1,556 +1,556 @@
 \contentsline {section}{I. Record of Changes}{9}{Doc-Start}%
 \contentsline {section}{II. Release Package \& User Guides}{11}{table.1}%
-\contentsline {section}{\numberline {1}Deliverable Package}{11}{section.1}%
-\contentsline {section}{\numberline {2}Installation Guides}{12}{section.24}%
-\contentsline {subsection}{\numberline {2.1}System Requirements}{12}{subsection.25}%
-\contentsline {subsubsection}{\numberline {2.1.1}Hardware Requirements}{13}{subsubsection.26}%
-\contentsline {subsubsection}{\numberline {2.1.2}Software Prerequisites}{13}{subsubsection.28}%
-\contentsline {subsection}{\numberline {2.2}Software Prerequisites \& Download Instructions}{14}{subsection.30}%
-\contentsline {subsubsection}{\numberline {2.2.1}Step 1: Download and Install Git SCM}{14}{subsubsection.31}%
-\contentsline {subsubsection}{\numberline {2.2.2}Step 2: Download and Install Node.js LTS and pnpm}{15}{subsubsection.33}%
-\contentsline {subsubsection}{\numberline {2.2.3}Step 3: Download and Install Docker Desktop}{16}{subsubsection.39}%
-\contentsline {subsubsection}{\numberline {2.2.4}Step 4: Verify Installed Runtime Environments}{17}{subsubsection.41}%
-\contentsline {subsection}{\numberline {2.3}Third-Party Services Configuration \& Environment Variables}{17}{subsection.43}%
-\contentsline {subsection}{\numberline {2.4}Monorepo Setup, Dependencies \& Database Initialization}{18}{subsection.44}%
-\contentsline {subsubsection}{\numberline {2.4.1}Step 1: Clone Repository and Install Dependencies}{18}{subsubsection.45}%
-\contentsline {subsubsection}{\numberline {2.4.2}Step 2: Configure Environment Files}{19}{subsubsection.47}%
-\contentsline {subsubsection}{\numberline {2.4.3}Step 3: Database Schema Migration and Initial Seeding}{20}{subsubsection.61}%
-\contentsline {subsection}{\numberline {2.5}Service Port Mapping}{20}{subsection.63}%
-\contentsline {subsection}{\numberline {2.6}System Startup Options}{21}{subsection.65}%
-\contentsline {subsubsection}{\numberline {2.6.1}Option 1: Automated Deployment via Docker Compose (Recommended)}{21}{subsubsection.66}%
-\contentsline {subsubsection}{\numberline {2.6.2}Option 2: Local Development Workflow}{22}{subsubsection.76}%
-\contentsline {subsection}{\numberline {2.7}Post-Installation System Verification}{23}{subsection.83}%
-\contentsline {subsubsection}{\numberline {2.7.1}Frontend Web Application Verification}{23}{subsubsection.84}%
-\contentsline {subsubsection}{\numberline {2.7.2}Backend RESTful API \& AI Health Check Verification}{24}{subsubsection.86}%
-\contentsline {subsubsection}{\numberline {2.7.3}Seeded Test Accounts}{24}{subsubsection.93}%
-\contentsline {section}{\numberline {3}User Manual}{25}{section.94}%
-\contentsline {subsection}{\numberline {3.1}Overview of the Application \& System Actors}{25}{subsection.95}%
-\contentsline {subsection}{\numberline {3.2}Module 2: Authentication \& Session Management}{26}{subsection.96}%
-\contentsline {subsubsection}{\numberline {3.2.1}M2.01 -- New User Registration \& Email OTP Verification (UC-04)}{26}{subsubsection.97}%
+\contentsline {section}{\numberline {1}Deliverable Package}{11}{section*.1}%
+\contentsline {section}{\numberline {2}Installation Guides}{12}{section*.24}%
+\contentsline {subsection}{\numberline {2.1}System Requirements}{12}{subsection*.25}%
+\contentsline {subsubsection}{\numberline {2.1.1}Hardware Requirements}{13}{subsubsection*.26}%
+\contentsline {subsubsection}{\numberline {2.1.2}Software Prerequisites}{13}{subsubsection*.28}%
+\contentsline {subsection}{\numberline {2.2}Software Prerequisites \& Download Instructions}{14}{subsection*.30}%
+\contentsline {subsubsection}{\numberline {2.2.1}Step 1: Download and Install Git SCM}{14}{subsubsection*.31}%
+\contentsline {subsubsection}{\numberline {2.2.2}Step 2: Download and Install Node.js LTS and pnpm}{15}{subsubsection*.33}%
+\contentsline {subsubsection}{\numberline {2.2.3}Step 3: Download and Install Docker Desktop}{16}{subsubsection*.39}%
+\contentsline {subsubsection}{\numberline {2.2.4}Step 4: Verify Installed Runtime Environments}{17}{subsubsection*.41}%
+\contentsline {subsection}{\numberline {2.3}Third-Party Services Configuration \& Environment Variables}{17}{subsection*.43}%
+\contentsline {subsection}{\numberline {2.4}Monorepo Setup, Dependencies \& Database Initialization}{18}{subsection*.44}%
+\contentsline {subsubsection}{\numberline {2.4.1}Step 1: Clone Repository and Install Dependencies}{18}{subsubsection*.45}%
+\contentsline {subsubsection}{\numberline {2.4.2}Step 2: Configure Environment Files}{19}{subsubsection*.47}%
+\contentsline {subsubsection}{\numberline {2.4.3}Step 3: Database Schema Migration and Initial Seeding}{20}{subsubsection*.61}%
+\contentsline {subsection}{\numberline {2.5}Service Port Mapping}{20}{subsection*.63}%
+\contentsline {subsection}{\numberline {2.6}System Startup Options}{21}{subsection*.65}%
+\contentsline {subsubsection}{\numberline {2.6.1}Option 1: Automated Deployment via Docker Compose (Recommended)}{21}{subsubsection*.66}%
+\contentsline {subsubsection}{\numberline {2.6.2}Option 2: Local Development Workflow}{22}{subsubsection*.76}%
+\contentsline {subsection}{\numberline {2.7}Post-Installation System Verification}{23}{subsection*.83}%
+\contentsline {subsubsection}{\numberline {2.7.1}Frontend Web Application Verification}{23}{subsubsection*.84}%
+\contentsline {subsubsection}{\numberline {2.7.2}Backend RESTful API \& AI Health Check Verification}{24}{subsubsection*.86}%
+\contentsline {subsubsection}{\numberline {2.7.3}Seeded Test Accounts}{24}{subsubsection*.93}%
+\contentsline {section}{\numberline {3}User Manual}{25}{section*.94}%
+\contentsline {subsection}{\numberline {3.1}Overview of the Application \& System Actors}{25}{subsection*.95}%
+\contentsline {subsection}{\numberline {3.2}Module 2: Authentication \& Session Management}{26}{subsection*.96}%
+\contentsline {subsubsection}{\numberline {3.2.1}M2.01 -- New User Registration \& Email OTP Verification (UC-04)}{26}{subsubsection*.97}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{26}{paragraph*.99}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{27}{paragraph*.109}%
-\contentsline {subsubsection}{\numberline {3.2.2}M2.02 -- User Authentication via Email \& Password (UC-02)}{28}{subsubsection.110}%
+\contentsline {subsubsection}{\numberline {3.2.2}M2.02 -- User Authentication via Email \& Password (UC-02)}{28}{subsubsection*.110}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{28}{paragraph*.112}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{28}{paragraph*.118}%
-\contentsline {subsubsection}{\numberline {3.2.3}M2.03 -- Single Sign-On via Google OAuth 2.0 (UC-01)}{30}{subsubsection.119}%
+\contentsline {subsubsection}{\numberline {3.2.3}M2.03 -- Single Sign-On via Google OAuth 2.0 (UC-01)}{30}{subsubsection*.119}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{30}{paragraph*.121}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{30}{paragraph*.123}%
-\contentsline {subsubsection}{\numberline {3.2.4}M2.04 -- Password Recovery \& Reset via Email OTP (UC-05)}{31}{subsubsection.124}%
+\contentsline {subsubsection}{\numberline {3.2.4}M2.04 -- Password Recovery \& Reset via Email OTP (UC-05)}{31}{subsubsection*.124}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{31}{paragraph*.126}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{32}{paragraph*.134}%
-\contentsline {subsubsection}{\numberline {3.2.5}M2.05 -- Active Sessions \& Detail Audit (UC-18.01, UC-18.02)}{33}{subsubsection.135}%
+\contentsline {subsubsection}{\numberline {3.2.5}M2.05 -- Active Sessions \& Detail Audit (UC-18.01, UC-18.02)}{33}{subsubsection*.135}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{33}{paragraph*.137}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{34}{paragraph*.143}%
-\contentsline {subsubsection}{\numberline {3.2.6}M2.06 -- Remote Session Revocation \& Security Enforcement (UC-18.03)}{35}{subsubsection.144}%
+\contentsline {subsubsection}{\numberline {3.2.6}M2.06 -- Remote Session Revocation \& Security Enforcement (UC-18.03)}{35}{subsubsection*.144}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{35}{paragraph*.146}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{35}{paragraph*.151}%
-\contentsline {subsubsection}{\numberline {3.2.7}M2.07 -- Secure User Sign-Out \& Session Invalidation (UC-03)}{37}{subsubsection.152}%
+\contentsline {subsubsection}{\numberline {3.2.7}M2.07 -- Secure User Sign-Out \& Session Invalidation (UC-03)}{37}{subsubsection*.152}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{37}{paragraph*.154}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{37}{paragraph*.157}%
-\contentsline {subsection}{\numberline {3.3}Public Profiles, Account Settings and Client Workspace}{38}{subsection.158}%
-\contentsline {subsubsection}{\numberline {3.3.1}M1.07 -- View Public Client Profile}{38}{subsubsection.159}%
+\contentsline {subsection}{\numberline {3.3}Public Profiles, Account Settings and Client Workspace}{38}{subsection*.158}%
+\contentsline {subsubsection}{\numberline {3.3.1}M1.07 -- View Public Client Profile}{38}{subsubsection*.159}%
 \contentsline {paragraph}{Screen-Transition Workflow:}{38}{paragraph*.160}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{38}{paragraph*.162}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{38}{paragraph*.166}%
-\contentsline {subsubsection}{\numberline {3.3.2}M1.08 -- Public Expert Directory -- Availability}{39}{subsubsection.167}%
+\contentsline {subsubsection}{\numberline {3.3.2}M1.08 -- Public Expert Directory -- Availability}{39}{subsubsection*.167}%
 \contentsline {paragraph}{Screen-Transition Workflow:}{39}{paragraph*.168}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{39}{paragraph*.169}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{39}{paragraph*.172}%
-\contentsline {subsubsection}{\numberline {3.3.3}M3.01 -- Update Personal Information}{40}{subsubsection.173}%
+\contentsline {subsubsection}{\numberline {3.3.3}M3.01 -- Update Personal Information}{40}{subsubsection*.173}%
 \contentsline {paragraph}{Screen-Transition Workflow:}{40}{paragraph*.174}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{40}{paragraph*.176}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{40}{paragraph*.180}%
-\contentsline {subsubsection}{\numberline {3.3.4}M3.02 -- Upload Profile Photo}{41}{subsubsection.181}%
+\contentsline {subsubsection}{\numberline {3.3.4}M3.02 -- Upload Profile Photo}{41}{subsubsection*.181}%
 \contentsline {paragraph}{Screen-Transition Workflow:}{41}{paragraph*.182}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{41}{paragraph*.184}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{41}{paragraph*.188}%
-\contentsline {subsubsection}{\numberline {3.3.5}M3.03 -- Change Password}{42}{subsubsection.189}%
+\contentsline {subsubsection}{\numberline {3.3.5}M3.03 -- Change Password}{42}{subsubsection*.189}%
 \contentsline {paragraph}{Screen-Transition Workflow:}{42}{paragraph*.190}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{42}{paragraph*.192}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{42}{paragraph*.196}%
-\contentsline {subsubsection}{\numberline {3.3.6}M3.04 -- Manage Social Links}{43}{subsubsection.197}%
+\contentsline {subsubsection}{\numberline {3.3.6}M3.04 -- Manage Social Links}{43}{subsubsection*.197}%
 \contentsline {paragraph}{Screen-Transition Workflow:}{43}{paragraph*.198}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{43}{paragraph*.200}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{43}{paragraph*.205}%
-\contentsline {subsubsection}{\numberline {3.3.7}M3.05 -- Join a Marketplace Role}{44}{subsubsection.206}%
+\contentsline {subsubsection}{\numberline {3.3.7}M3.05 -- Join a Marketplace Role}{44}{subsubsection*.206}%
 \contentsline {paragraph}{Screen-Transition Workflow:}{44}{paragraph*.207}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{44}{paragraph*.209}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{44}{paragraph*.213}%
-\contentsline {subsubsection}{\numberline {3.3.8}M3.06 -- Switch Active Role}{45}{subsubsection.214}%
+\contentsline {subsubsection}{\numberline {3.3.8}M3.06 -- Switch Active Role}{45}{subsubsection*.214}%
 \contentsline {paragraph}{Screen-Transition Workflow:}{45}{paragraph*.215}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{45}{paragraph*.217}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{45}{paragraph*.221}%
-\contentsline {subsubsection}{\numberline {3.3.9}M7.01 -- Open Client Workspace}{46}{subsubsection.222}%
+\contentsline {subsubsection}{\numberline {3.3.9}M7.01 -- Open Client Workspace}{46}{subsubsection*.222}%
 \contentsline {paragraph}{Screen-Transition Workflow:}{46}{paragraph*.223}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{46}{paragraph*.225}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{46}{paragraph*.229}%
-\contentsline {subsubsection}{\numberline {3.3.10}M7.02 -- Update Company Information}{47}{subsubsection.230}%
+\contentsline {subsubsection}{\numberline {3.3.10}M7.02 -- Update Company Information}{47}{subsubsection*.230}%
 \contentsline {paragraph}{Screen-Transition Workflow:}{47}{paragraph*.231}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{47}{paragraph*.233}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{47}{paragraph*.237}%
-\contentsline {subsubsection}{\numberline {3.3.11}M7.03 -- Manage Favorite Freelancers}{48}{subsubsection.238}%
+\contentsline {subsubsection}{\numberline {3.3.11}M7.03 -- Manage Favorite Freelancers}{48}{subsubsection*.238}%
 \contentsline {paragraph}{Screen-Transition Workflow:}{48}{paragraph*.239}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{48}{paragraph*.241}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{48}{paragraph*.245}%
-\contentsline {subsubsection}{\numberline {3.3.12}M7.04 -- Manage Following List}{49}{subsubsection.246}%
+\contentsline {subsubsection}{\numberline {3.3.12}M7.04 -- Manage Following List}{49}{subsubsection*.246}%
 \contentsline {paragraph}{Screen-Transition Workflow:}{49}{paragraph*.247}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{49}{paragraph*.249}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{49}{paragraph*.253}%
-\contentsline {subsection}{\numberline {3.4}Identity Verification and Expert Workspace}{50}{subsection.254}%
-\contentsline {subsubsection}{\numberline {3.4.1}M5.01 -- Submit Identity Verification}{50}{subsubsection.255}%
+\contentsline {subsection}{\numberline {3.4}Identity Verification and Expert Workspace}{50}{subsection*.254}%
+\contentsline {subsubsection}{\numberline {3.4.1}M5.01 -- Submit Identity Verification}{50}{subsubsection*.255}%
 \contentsline {paragraph}{Screen-Transition Workflow:}{50}{paragraph*.256}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{50}{paragraph*.258}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{51}{paragraph*.264}%
-\contentsline {subsubsection}{\numberline {3.4.2}M5.02 -- View Identity Verification Status}{52}{subsubsection.265}%
+\contentsline {subsubsection}{\numberline {3.4.2}M5.02 -- View Identity Verification Status}{52}{subsubsection*.265}%
 \contentsline {paragraph}{Screen-Transition Workflow:}{52}{paragraph*.266}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{52}{paragraph*.268}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{53}{paragraph*.272}%
-\contentsline {subsubsection}{\numberline {3.4.3}M13.01 -- Open Expert Workspace in Admin User Management}{54}{subsubsection.273}%
+\contentsline {subsubsection}{\numberline {3.4.3}M13.01 -- Open Expert Workspace in Admin User Management}{54}{subsubsection*.273}%
 \contentsline {paragraph}{Screen-Transition Workflow:}{54}{paragraph*.274}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{54}{paragraph*.276}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{54}{paragraph*.280}%
-\contentsline {subsubsection}{\numberline {3.4.4}M13.02 -- Maintain Expert Profile in User Management}{55}{subsubsection.281}%
+\contentsline {subsubsection}{\numberline {3.4.4}M13.02 -- Maintain Expert Profile in User Management}{55}{subsubsection*.281}%
 \contentsline {paragraph}{Screen-Transition Workflow:}{55}{paragraph*.282}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{55}{paragraph*.284}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{55}{paragraph*.290}%
-\contentsline {subsubsection}{\numberline {3.4.5}M13.03 -- Check Expert Profile Status and Review Outcome}{56}{subsubsection.291}%
+\contentsline {subsubsection}{\numberline {3.4.5}M13.03 -- Check Expert Profile Status and Review Outcome}{56}{subsubsection*.291}%
 \contentsline {paragraph}{Screen-Transition Workflow:}{56}{paragraph*.292}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{56}{paragraph*.294}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{56}{paragraph*.298}%
-\contentsline {subsection}{\numberline {3.5}Modules 10--12: Job Browsing, Client Job Management \& Bookmarked Jobs}{57}{subsection.299}%
-\contentsline {subsubsection}{\numberline {3.5.1}M10.01 -- View Jobs List (UC-10.01)}{57}{subsubsection.300}%
+\contentsline {subsection}{\numberline {3.5}Modules 10--12: Job Browsing, Client Job Management \& Bookmarked Jobs}{57}{subsection*.299}%
+\contentsline {subsubsection}{\numberline {3.5.1}M10.01 -- View Jobs List (UC-10.01)}{57}{subsubsection*.300}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{58}{paragraph*.303}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{58}{paragraph*.308}%
-\contentsline {subsubsection}{\numberline {3.5.2}M10.02 -- View Job Details (UC-10.02)}{59}{subsubsection.309}%
+\contentsline {subsubsection}{\numberline {3.5.2}M10.02 -- View Job Details (UC-10.02)}{59}{subsubsection*.309}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{60}{paragraph*.312}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{60}{paragraph*.316}%
-\contentsline {subsubsection}{\numberline {3.5.3}M11.01 -- View My Jobs Dashboard (UC-11.01)}{61}{subsubsection.317}%
+\contentsline {subsubsection}{\numberline {3.5.3}M11.01 -- View My Jobs Dashboard (UC-11.01)}{61}{subsubsection*.317}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{61}{paragraph*.319}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{61}{paragraph*.324}%
-\contentsline {subsubsection}{\numberline {3.5.4}M11.02 -- Create Job (UC-11.02)}{62}{subsubsection.325}%
+\contentsline {subsubsection}{\numberline {3.5.4}M11.02 -- Create Job (UC-11.02)}{62}{subsubsection*.325}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{62}{paragraph*.327}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{62}{paragraph*.332}%
-\contentsline {subsubsection}{\numberline {3.5.5}M11.03 -- Publish Draft Job (UC-11.03)}{64}{subsubsection.333}%
+\contentsline {subsubsection}{\numberline {3.5.5}M11.03 -- Publish Draft Job (UC-11.03)}{64}{subsubsection*.333}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{64}{paragraph*.335}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{64}{paragraph*.338}%
-\contentsline {subsubsection}{\numberline {3.5.6}M11.04 -- Update Job (UC-11.04)}{65}{subsubsection.339}%
+\contentsline {subsubsection}{\numberline {3.5.6}M11.04 -- Update Job (UC-11.04)}{65}{subsubsection*.339}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{65}{paragraph*.341}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{65}{paragraph*.345}%
-\contentsline {subsubsection}{\numberline {3.5.7}M11.05 -- Delete Job (UC-11.05)}{66}{subsubsection.346}%
+\contentsline {subsubsection}{\numberline {3.5.7}M11.05 -- Delete Job (UC-11.05)}{66}{subsubsection*.346}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{66}{paragraph*.348}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{66}{paragraph*.351}%
-\contentsline {subsubsection}{\numberline {3.5.8}M11.06 -- Close Job (UC-11.06)}{67}{subsubsection.352}%
+\contentsline {subsubsection}{\numberline {3.5.8}M11.06 -- Close Job (UC-11.06)}{67}{subsubsection*.352}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{67}{paragraph*.354}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{67}{paragraph*.358}%
-\contentsline {subsubsection}{\numberline {3.5.9}M11.07 -- Reopen Job (UC-11.07)}{68}{subsubsection.359}%
+\contentsline {subsubsection}{\numberline {3.5.9}M11.07 -- Reopen Job (UC-11.07)}{68}{subsubsection*.359}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{68}{paragraph*.361}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{68}{paragraph*.364}%
-\contentsline {subsubsection}{\numberline {3.5.10}M12.01 -- View Bookmarked Jobs List (UC-12.01)}{69}{subsubsection.365}%
+\contentsline {subsubsection}{\numberline {3.5.10}M12.01 -- View Bookmarked Jobs List (UC-12.01)}{69}{subsubsection*.365}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{69}{paragraph*.367}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{69}{paragraph*.371}%
-\contentsline {subsubsection}{\numberline {3.5.11}M12.02 -- Bookmark Job (UC-12.02)}{70}{subsubsection.372}%
+\contentsline {subsubsection}{\numberline {3.5.11}M12.02 -- Bookmark Job (UC-12.02)}{70}{subsubsection*.372}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{70}{paragraph*.374}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{70}{paragraph*.377}%
-\contentsline {subsubsection}{\numberline {3.5.12}M12.03 -- Remove Bookmark (UC-12.03)}{71}{subsubsection.378}%
+\contentsline {subsubsection}{\numberline {3.5.12}M12.03 -- Remove Bookmark (UC-12.03)}{71}{subsubsection*.378}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{71}{paragraph*.380}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{71}{paragraph*.383}%
-\contentsline {subsection}{\numberline {3.6}Modules 22, 23 \& 46: Saved Searches, Job Alerts \& Job Category Browsing}{72}{subsection.384}%
-\contentsline {subsubsection}{\numberline {3.6.1}M22.01 -- View Saved Searches List (UC-24.01)}{72}{subsubsection.385}%
+\contentsline {subsection}{\numberline {3.6}Modules 22, 23 \& 46: Saved Searches, Job Alerts \& Job Category Browsing}{72}{subsection*.384}%
+\contentsline {subsubsection}{\numberline {3.6.1}M22.01 -- View Saved Searches List (UC-24.01)}{72}{subsubsection*.385}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{72}{paragraph*.387}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{73}{paragraph*.392}%
-\contentsline {subsubsection}{\numberline {3.6.2}M22.02 -- View Saved Search Details (UC-24.02)}{74}{subsubsection.393}%
+\contentsline {subsubsection}{\numberline {3.6.2}M22.02 -- View Saved Search Details (UC-24.02)}{74}{subsubsection*.393}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{74}{paragraph*.395}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{74}{paragraph*.398}%
-\contentsline {subsubsection}{\numberline {3.6.3}M22.03 -- Create Saved Search (UC-24.03)}{75}{subsubsection.399}%
+\contentsline {subsubsection}{\numberline {3.6.3}M22.03 -- Create Saved Search (UC-24.03)}{75}{subsubsection*.399}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{75}{paragraph*.401}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{75}{paragraph*.405}%
-\contentsline {subsubsection}{\numberline {3.6.4}M22.04 -- Delete Saved Search (UC-24.04)}{76}{subsubsection.406}%
+\contentsline {subsubsection}{\numberline {3.6.4}M22.04 -- Delete Saved Search (UC-24.04)}{76}{subsubsection*.406}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{76}{paragraph*.408}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{76}{paragraph*.411}%
-\contentsline {subsubsection}{\numberline {3.6.5}M23.01 -- View Job Alerts List (UC-25.01)}{77}{subsubsection.412}%
+\contentsline {subsubsection}{\numberline {3.6.5}M23.01 -- View Job Alerts List (UC-25.01)}{77}{subsubsection*.412}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{77}{paragraph*.414}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{77}{paragraph*.419}%
-\contentsline {subsubsection}{\numberline {3.6.6}M23.02 -- View Job Alert Details \& Matching Jobs (UC-25.02)}{78}{subsubsection.420}%
+\contentsline {subsubsection}{\numberline {3.6.6}M23.02 -- View Job Alert Details \& Matching Jobs (UC-25.02)}{78}{subsubsection*.420}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{78}{paragraph*.422}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{78}{paragraph*.426}%
-\contentsline {subsubsection}{\numberline {3.6.7}M23.03 -- Create Job Alert (UC-25.03)}{79}{subsubsection.427}%
+\contentsline {subsubsection}{\numberline {3.6.7}M23.03 -- Create Job Alert (UC-25.03)}{79}{subsubsection*.427}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{79}{paragraph*.429}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{79}{paragraph*.434}%
-\contentsline {subsubsection}{\numberline {3.6.8}M23.04 -- Update Job Alert (UC-25.04)}{80}{subsubsection.435}%
+\contentsline {subsubsection}{\numberline {3.6.8}M23.04 -- Update Job Alert (UC-25.04)}{80}{subsubsection*.435}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{80}{paragraph*.437}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{80}{paragraph*.442}%
-\contentsline {subsubsection}{\numberline {3.6.9}M23.05 -- Delete Job Alert (UC-25.05)}{81}{subsubsection.443}%
+\contentsline {subsubsection}{\numberline {3.6.9}M23.05 -- Delete Job Alert (UC-25.05)}{81}{subsubsection*.443}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{81}{paragraph*.445}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{81}{paragraph*.448}%
-\contentsline {subsubsection}{\numberline {3.6.10}M46.07 -- View Job Categories List (UC-50.01)}{82}{subsubsection.449}%
+\contentsline {subsubsection}{\numberline {3.6.10}M46.07 -- View Job Categories List (UC-50.01)}{82}{subsubsection*.449}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{82}{paragraph*.451}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{82}{paragraph*.455}%
-\contentsline {subsubsection}{\numberline {3.6.11}M46.08 -- View Job Category Details (UC-50.02)}{83}{subsubsection.456}%
+\contentsline {subsubsection}{\numberline {3.6.11}M46.08 -- View Job Category Details (UC-50.02)}{83}{subsubsection*.456}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{83}{paragraph*.458}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{83}{paragraph*.462}%
-\contentsline {subsection}{\numberline {3.7}Modules 32, 42, 51 \& CV Parsing: Proposal Management, AI Matching, AI Operations \& CV Parsing}{84}{subsection.463}%
-\contentsline {subsubsection}{\numberline {3.7.1}M32.01 -- View My Proposals List (UC-34.01)}{84}{subsubsection.464}%
+\contentsline {subsection}{\numberline {3.7}Modules 32, 42, 51 \& CV Parsing: Proposal Management, AI Matching, AI Operations \& CV Parsing}{84}{subsection*.463}%
+\contentsline {subsubsection}{\numberline {3.7.1}M32.01 -- View My Proposals List (UC-34.01)}{84}{subsubsection*.464}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{84}{paragraph*.466}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{85}{paragraph*.471}%
-\contentsline {subsubsection}{\numberline {3.7.2}M32.02 -- View My Proposal Details (UC-34.02)}{86}{subsubsection.472}%
+\contentsline {subsubsection}{\numberline {3.7.2}M32.02 -- View My Proposal Details (UC-34.02)}{86}{subsubsection*.472}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{86}{paragraph*.474}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{86}{paragraph*.478}%
-\contentsline {subsubsection}{\numberline {3.7.3}M32.03 -- Submit Proposal (UC-34.03)}{87}{subsubsection.479}%
+\contentsline {subsubsection}{\numberline {3.7.3}M32.03 -- Submit Proposal (UC-34.03)}{87}{subsubsection*.479}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{87}{paragraph*.481}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{87}{paragraph*.486}%
-\contentsline {subsubsection}{\numberline {3.7.4}M32.04 -- Update Draft Proposal (UC-34.04)}{88}{subsubsection.487}%
+\contentsline {subsubsection}{\numberline {3.7.4}M32.04 -- Update Draft Proposal (UC-34.04)}{88}{subsubsection*.487}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{88}{paragraph*.489}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{88}{paragraph*.493}%
-\contentsline {subsubsection}{\numberline {3.7.5}M32.05 -- Withdraw Proposal (UC-34.05)}{89}{subsubsection.494}%
+\contentsline {subsubsection}{\numberline {3.7.5}M32.05 -- Withdraw Proposal (UC-34.05)}{89}{subsubsection*.494}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{89}{paragraph*.496}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{89}{paragraph*.499}%
-\contentsline {subsubsection}{\numberline {3.7.6}M32.06 -- Accept Proposal \& Hire Freelancer (UC-34.06)}{90}{subsubsection.500}%
+\contentsline {subsubsection}{\numberline {3.7.6}M32.06 -- Accept Proposal \& Hire Freelancer (UC-34.06)}{90}{subsubsection*.500}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{90}{paragraph*.502}%
-\contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{90}{paragraph*.507}%
-\contentsline {subsubsection}{\numberline {3.7.7}M32.07 -- Reject Proposal (UC-34.07)}{92}{subsubsection.508}%
+\contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{91}{paragraph*.507}%
+\contentsline {subsubsection}{\numberline {3.7.7}M32.07 -- Reject Proposal (UC-34.07)}{92}{subsubsection*.508}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{92}{paragraph*.510}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{92}{paragraph*.513}%
-\contentsline {subsubsection}{\numberline {3.7.8}M32.08 -- View Job Proposals List (UC-34.08)}{93}{subsubsection.514}%
+\contentsline {subsubsection}{\numberline {3.7.8}M32.08 -- View Job Proposals List (UC-34.08)}{93}{subsubsection*.514}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{93}{paragraph*.516}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{93}{paragraph*.520}%
-\contentsline {subsubsection}{\numberline {3.7.9}M32.09 -- View Proposal Details (Client Drawer) (UC-34.09)}{94}{subsubsection.521}%
+\contentsline {subsubsection}{\numberline {3.7.9}M32.09 -- View Proposal Details (Client Drawer) (UC-34.09)}{94}{subsubsection*.521}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{94}{paragraph*.523}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{94}{paragraph*.527}%
-\contentsline {subsubsection}{\numberline {3.7.10}M42.01 -- View Best Matches (UC-44.01)}{95}{subsubsection.528}%
+\contentsline {subsubsection}{\numberline {3.7.10}M42.01 -- View Best Matches (UC-44.01)}{95}{subsubsection*.528}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{95}{paragraph*.530}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{95}{paragraph*.535}%
-\contentsline {subsubsection}{\numberline {3.7.11}M42.02 -- Refresh Best Matches \& Track Real-Time Progress (UC-44.02 \& UC-44.06)}{96}{subsubsection.536}%
+\contentsline {subsubsection}{\numberline {3.7.11}M42.02 -- Refresh Best Matches \& Track Real-Time Progress (UC-44.02 \& UC-44.06)}{96}{subsubsection*.536}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{96}{paragraph*.538}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{96}{paragraph*.542}%
-\contentsline {subsubsection}{\numberline {3.7.12}M42.03 -- View \& Refresh Recommended Freelancers (UC-44.03 \& UC-44.04)}{98}{subsubsection.543}%
+\contentsline {subsubsection}{\numberline {3.7.12}M42.03 -- View \& Refresh Recommended Freelancers (UC-44.03 \& UC-44.04)}{98}{subsubsection*.543}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{98}{paragraph*.545}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{98}{paragraph*.550}%
-\contentsline {subsubsection}{\numberline {3.7.13}M42.04 -- View AI Match Explanation (UC-44.05)}{99}{subsubsection.551}%
+\contentsline {subsubsection}{\numberline {3.7.13}M42.04 -- View AI Match Explanation (UC-44.05)}{99}{subsubsection*.551}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{99}{paragraph*.553}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{99}{paragraph*.558}%
-\contentsline {subsubsection}{\numberline {3.7.14}M42.05 -- Dismiss Match Recommendation (UC-44.07)}{100}{subsubsection.559}%
+\contentsline {subsubsection}{\numberline {3.7.14}M42.05 -- Dismiss Match Recommendation (UC-44.07)}{100}{subsubsection*.559}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{100}{paragraph*.561}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{100}{paragraph*.565}%
-\contentsline {subsubsection}{\numberline {3.7.15}M51.01 -- AI Feature Kill Switches \& Auto-Index Embedding (UC-51.01 \& UC-51.02)}{101}{subsubsection.566}%
+\contentsline {subsubsection}{\numberline {3.7.15}M51.01 -- AI Feature Kill Switches \& Auto-Index Embedding (UC-51.01 \& UC-51.02)}{101}{subsubsection*.566}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{101}{paragraph*.568}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{101}{paragraph*.573}%
-\contentsline {subsubsection}{\numberline {3.7.16}M07.07 -- Parse \& Apply CV to Profile (UC-07.07)}{103}{subsubsection.574}%
+\contentsline {subsubsection}{\numberline {3.7.16}M07.07 -- Parse \& Apply CV to Profile (UC-07.07)}{103}{subsubsection*.574}%
 \contentsline {paragraph}{Step-by-Step User Guide -- Part 1 (Upload \& Trigger Asynchronous CV Parsing):}{103}{paragraph*.576}%
 \contentsline {paragraph}{Step-by-Step User Guide -- Part 2 (Review Evidence \& Selectively Apply to Profile):}{104}{paragraph*.582}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{104}{paragraph*.587}%
-\contentsline {subsection}{\numberline {3.8}Administrator System, RBAC \& User Management}{105}{subsection.588}%
-\contentsline {subsubsection}{\numberline {3.8.1}M14.01 -- Administrator Central Operations Dashboard (\texttt {/admin})}{105}{subsubsection.589}%
+\contentsline {subsection}{\numberline {3.8}Administrator System, RBAC \& User Management}{105}{subsection*.588}%
+\contentsline {subsubsection}{\numberline {3.8.1}M14.01 -- Administrator Central Operations Dashboard (\texttt {/admin})}{105}{subsubsection*.589}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{105}{paragraph*.591}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{106}{paragraph*.596}%
-\contentsline {subsubsection}{\numberline {3.8.2}M14.02 -- Administrator Profile \& Privileges}{107}{subsubsection.597}%
+\contentsline {subsubsection}{\numberline {3.8.2}M14.02 -- Administrator Profile \& Privileges}{107}{subsubsection*.597}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{107}{paragraph*.599}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{107}{paragraph*.604}%
-\contentsline {subsubsection}{\numberline {3.8.3}M14.03 -- System \& Custom Roles Management (UC-06.01--06.05)}{108}{subsubsection.605}%
+\contentsline {subsubsection}{\numberline {3.8.3}M14.03 -- System \& Custom Roles Management (UC-06.01--06.05)}{108}{subsubsection*.605}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{108}{paragraph*.607}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{109}{paragraph*.613}%
-\contentsline {subsubsection}{\numberline {3.8.4}M14.04 -- Dynamic Role-Permission Assignment Matrix (UC-06.06)}{110}{subsubsection.614}%
+\contentsline {subsubsection}{\numberline {3.8.4}M14.04 -- Dynamic Role-Permission Assignment Matrix (UC-06.06)}{110}{subsubsection*.614}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{110}{paragraph*.616}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{110}{paragraph*.623}%
-\contentsline {subsubsection}{\numberline {3.8.5}M14.05 -- API Permission Catalog \& Detail (UC-17.01--17.02)}{111}{subsubsection.624}%
+\contentsline {subsubsection}{\numberline {3.8.5}M14.05 -- API Permission Catalog \& Detail (UC-17.01--17.02)}{111}{subsubsection*.624}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{111}{paragraph*.626}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{112}{paragraph*.633}%
-\contentsline {subsubsection}{\numberline {3.8.6}M14.06 -- User Directory \& Account Provisioning (UC-30.01, UC-30.03)}{113}{subsubsection.634}%
+\contentsline {subsubsection}{\numberline {3.8.6}M14.06 -- User Directory \& Account Provisioning (UC-30.01, UC-30.03)}{113}{subsubsection*.634}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{113}{paragraph*.636}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{113}{paragraph*.642}%
-\contentsline {subsubsection}{\numberline {3.8.7}M14.07 -- User Account Status \& Suspension (UC-30.04)}{114}{subsubsection.643}%
+\contentsline {subsubsection}{\numberline {3.8.7}M14.07 -- User Account Status \& Suspension (UC-30.04)}{114}{subsubsection*.643}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{114}{paragraph*.645}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{114}{paragraph*.651}%
-\contentsline {subsubsection}{\numberline {3.8.8}M14.08 -- User Multi-Profile Management (UC-30.02, UC-30.05--30.09)}{115}{subsubsection.652}%
+\contentsline {subsubsection}{\numberline {3.8.8}M14.08 -- User Multi-Profile Management (UC-30.02, UC-30.05--30.09)}{115}{subsubsection*.652}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{115}{paragraph*.654}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{116}{paragraph*.665}%
-\contentsline {subsection}{\numberline {3.9}Module 15: Administrator Master Data Catalog Management}{117}{subsection.666}%
-\contentsline {subsubsection}{\numberline {3.9.1}M15.01 -- Skills Catalog Management (UC-40.01--40.06)}{117}{subsubsection.667}%
+\contentsline {subsection}{\numberline {3.9}Module 15: Administrator Master Data Catalog Management}{117}{subsection*.666}%
+\contentsline {subsubsection}{\numberline {3.9.1}M15.01 -- Skills Catalog Management (UC-40.01--40.06)}{117}{subsubsection*.667}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{117}{paragraph*.669}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{118}{paragraph*.675}%
-\contentsline {subsubsection}{\numberline {3.9.2}M15.02 -- Job Categories Management (UC-48.01--48.06)}{119}{subsubsection.676}%
+\contentsline {subsubsection}{\numberline {3.9.2}M15.02 -- Job Categories Management (UC-48.01--48.06)}{119}{subsubsection*.676}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{119}{paragraph*.678}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{119}{paragraph*.684}%
-\contentsline {subsubsection}{\numberline {3.9.3}M15.03 -- Forum Discussion Categories Management (UC-19.01 to UC-19.06)}{120}{subsubsection.685}%
+\contentsline {subsubsection}{\numberline {3.9.3}M15.03 -- Forum Discussion Categories Management (UC-19.01 to UC-19.06)}{120}{subsubsection*.685}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{120}{paragraph*.687}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{120}{paragraph*.693}%
-\contentsline {subsubsection}{\numberline {3.9.4}M15.04 -- Advertisement Banners Management (UC-39.01--39.05)}{121}{subsubsection.694}%
+\contentsline {subsubsection}{\numberline {3.9.4}M15.04 -- Advertisement Banners Management (UC-39.01--39.05)}{121}{subsubsection*.694}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{121}{paragraph*.696}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{122}{paragraph*.703}%
-\contentsline {subsection}{\numberline {3.10}Contract Reviews, Banner Management and Approval Workflows}{123}{subsection.704}%
-\contentsline {subsubsection}{\numberline {3.10.1}M11.05 -- Write, Update and Delete Contract Reviews}{123}{subsubsection.705}%
+\contentsline {subsection}{\numberline {3.10}Contract Reviews, Banner Management and Approval Workflows}{123}{subsection*.704}%
+\contentsline {subsubsection}{\numberline {3.10.1}M11.05 -- Write, Update and Delete Contract Reviews}{123}{subsubsection*.705}%
 \contentsline {paragraph}{Screen-Transition Workflow:}{123}{paragraph*.706}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{123}{paragraph*.708}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{123}{paragraph*.713}%
-\contentsline {subsubsection}{\numberline {3.10.2}M11.06 -- Respond to a Review}{124}{subsubsection.714}%
+\contentsline {subsubsection}{\numberline {3.10.2}M11.06 -- Respond to a Review}{124}{subsubsection*.714}%
 \contentsline {paragraph}{Screen-Transition Workflow:}{124}{paragraph*.715}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{124}{paragraph*.717}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{124}{paragraph*.721}%
-\contentsline {subsubsection}{\numberline {3.10.3}M15.04 -- Manage Banners}{125}{subsubsection.722}%
+\contentsline {subsubsection}{\numberline {3.10.3}M15.04 -- Manage Banners}{125}{subsubsection*.722}%
 \contentsline {paragraph}{Screen-Transition Workflow:}{125}{paragraph*.723}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{125}{paragraph*.725}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{125}{paragraph*.730}%
-\contentsline {subsubsection}{\numberline {3.10.4}M16.01 -- Review Identity Verification Requests}{126}{subsubsection.731}%
+\contentsline {subsubsection}{\numberline {3.10.4}M16.01 -- Review Identity Verification Requests}{126}{subsubsection*.731}%
 \contentsline {paragraph}{Screen-Transition Workflow:}{126}{paragraph*.732}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{126}{paragraph*.734}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{126}{paragraph*.738}%
-\contentsline {subsubsection}{\numberline {3.10.5}M16.02 -- Review Profile Update Requests}{127}{subsubsection.739}%
+\contentsline {subsubsection}{\numberline {3.10.5}M16.02 -- Review Profile Update Requests}{127}{subsubsection*.739}%
 \contentsline {paragraph}{Screen-Transition Workflow:}{127}{paragraph*.740}%
 \contentsline {paragraph}{Step-by-Step User Instructions:}{127}{paragraph*.742}%
 \contentsline {paragraph}{Expected Output \& Exception Handling:}{127}{paragraph*.747}%
-\contentsline {subsection}{\numberline {3.11}Module 14: Forum Management}{127}{subsection.748}%
-\contentsline {subsubsection}{\numberline {3.11.1}M14.01 -- View Forum Category List (UC-14.01)}{127}{subsubsection.749}%
+\contentsline {subsection}{\numberline {3.11}Module 14: Forum Management}{127}{subsection*.748}%
+\contentsline {subsubsection}{\numberline {3.11.1}M14.01 -- View Forum Category List (UC-14.01)}{127}{subsubsection*.749}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{128}{paragraph*.751}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{128}{paragraph*.756}%
-\contentsline {subsubsection}{\numberline {3.11.2}M14.02 -- View Forum Category Detail (UC-14.02)}{128}{subsubsection.757}%
+\contentsline {subsubsection}{\numberline {3.11.2}M14.02 -- View Forum Category Detail (UC-14.02)}{128}{subsubsection*.757}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{129}{paragraph*.759}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{129}{paragraph*.763}%
-\contentsline {subsubsection}{\numberline {3.11.3}M14.03 -- View Post List (UC-15.01)}{129}{subsubsection.764}%
+\contentsline {subsubsection}{\numberline {3.11.3}M14.03 -- View Post List (UC-15.01)}{129}{subsubsection*.764}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{130}{paragraph*.766}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{130}{paragraph*.770}%
-\contentsline {subsubsection}{\numberline {3.11.4}M14.04 -- View Post Detail (UC-15.02)}{130}{subsubsection.771}%
+\contentsline {subsubsection}{\numberline {3.11.4}M14.04 -- View Post Detail (UC-15.02)}{130}{subsubsection*.771}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{131}{paragraph*.773}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{131}{paragraph*.778}%
-\contentsline {subsubsection}{\numberline {3.11.5}M14.05 -- Create Post (UC-15.03)}{131}{subsubsection.779}%
+\contentsline {subsubsection}{\numberline {3.11.5}M14.05 -- Create Post (UC-15.03)}{131}{subsubsection*.779}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{132}{paragraph*.781}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{132}{paragraph*.785}%
-\contentsline {subsubsection}{\numberline {3.11.6}M14.06 -- Update Post (UC-15.04)}{132}{subsubsection.786}%
+\contentsline {subsubsection}{\numberline {3.11.6}M14.06 -- Update Post (UC-15.04)}{132}{subsubsection*.786}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{133}{paragraph*.788}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{133}{paragraph*.792}%
-\contentsline {subsubsection}{\numberline {3.11.7}M14.07 -- Delete Post (UC-15.05)}{133}{subsubsection.793}%
+\contentsline {subsubsection}{\numberline {3.11.7}M14.07 -- Delete Post (UC-15.05)}{133}{subsubsection*.793}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{134}{paragraph*.795}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{134}{paragraph*.798}%
-\contentsline {subsubsection}{\numberline {3.11.8}M14.08 -- Like Post (UC-15.06)}{134}{subsubsection.799}%
+\contentsline {subsubsection}{\numberline {3.11.8}M14.08 -- Like Post (UC-15.06)}{134}{subsubsection*.799}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{135}{paragraph*.801}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{135}{paragraph*.804}%
-\contentsline {subsubsection}{\numberline {3.11.9}M14.09 -- Unlike Post (UC-15.07)}{135}{subsubsection.805}%
+\contentsline {subsubsection}{\numberline {3.11.9}M14.09 -- Unlike Post (UC-15.07)}{135}{subsubsection*.805}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{136}{paragraph*.807}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{136}{paragraph*.810}%
-\contentsline {subsubsection}{\numberline {3.11.10}M14.10 -- View Post Likes (UC-15.08)}{136}{subsubsection.811}%
+\contentsline {subsubsection}{\numberline {3.11.10}M14.10 -- View Post Likes (UC-15.08)}{136}{subsubsection*.811}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{137}{paragraph*.813}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{137}{paragraph*.816}%
-\contentsline {subsubsection}{\numberline {3.11.11}M14.11 -- View Post Comments (UC-16.01)}{137}{subsubsection.817}%
+\contentsline {subsubsection}{\numberline {3.11.11}M14.11 -- View Post Comments (UC-16.01)}{137}{subsubsection*.817}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{138}{paragraph*.819}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{138}{paragraph*.822}%
-\contentsline {subsubsection}{\numberline {3.11.12}M14.12 -- Create Comment (UC-16.02)}{138}{subsubsection.823}%
+\contentsline {subsubsection}{\numberline {3.11.12}M14.12 -- Create Comment (UC-16.02)}{138}{subsubsection*.823}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{139}{paragraph*.825}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{139}{paragraph*.828}%
-\contentsline {subsubsection}{\numberline {3.11.13}M14.13 -- Update Comment (UC-16.03)}{139}{subsubsection.829}%
+\contentsline {subsubsection}{\numberline {3.11.13}M14.13 -- Update Comment (UC-16.03)}{139}{subsubsection*.829}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{140}{paragraph*.831}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{140}{paragraph*.834}%
-\contentsline {subsubsection}{\numberline {3.11.14}M14.14 -- Delete Comment (UC-16.04)}{140}{subsubsection.835}%
+\contentsline {subsubsection}{\numberline {3.11.14}M14.14 -- Delete Comment (UC-16.04)}{140}{subsubsection*.835}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{141}{paragraph*.837}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{141}{paragraph*.840}%
-\contentsline {subsubsection}{\numberline {3.11.15}M14.15 -- Like Comment (UC-16.05)}{141}{subsubsection.841}%
+\contentsline {subsubsection}{\numberline {3.11.15}M14.15 -- Like Comment (UC-16.05)}{141}{subsubsection*.841}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{142}{paragraph*.843}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{142}{paragraph*.845}%
-\contentsline {subsubsection}{\numberline {3.11.16}M14.16 -- Unlike Comment (UC-16.06)}{142}{subsubsection.846}%
+\contentsline {subsubsection}{\numberline {3.11.16}M14.16 -- Unlike Comment (UC-16.06)}{142}{subsubsection*.846}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{143}{paragraph*.848}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{143}{paragraph*.850}%
-\contentsline {subsubsection}{\numberline {3.11.17}M14.17 -- Report Content (UC-16.07)}{143}{subsubsection.851}%
+\contentsline {subsubsection}{\numberline {3.11.17}M14.17 -- Report Content (UC-16.07)}{143}{subsubsection*.851}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{144}{paragraph*.853}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{144}{paragraph*.856}%
-\contentsline {subsection}{\numberline {3.12}Module 27: Conversation Management}{144}{subsection.857}%
-\contentsline {subsubsection}{\numberline {3.12.1}M27.01 -- View Conversation List (UC-29.01)}{144}{subsubsection.858}%
+\contentsline {subsection}{\numberline {3.12}Module 27: Conversation Management}{144}{subsection*.857}%
+\contentsline {subsubsection}{\numberline {3.12.1}M27.01 -- View Conversation List (UC-29.01)}{144}{subsubsection*.858}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{145}{paragraph*.860}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{145}{paragraph*.864}%
-\contentsline {subsubsection}{\numberline {3.12.2}M27.02 -- Start Conversation (UC-29.02)}{145}{subsubsection.865}%
+\contentsline {subsubsection}{\numberline {3.12.2}M27.02 -- Start Conversation (UC-29.02)}{145}{subsubsection*.865}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{146}{paragraph*.867}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{146}{paragraph*.871}%
-\contentsline {subsubsection}{\numberline {3.12.3}M27.03 -- View Conversation Detail (UC-29.03)}{146}{subsubsection.872}%
+\contentsline {subsubsection}{\numberline {3.12.3}M27.03 -- View Conversation Detail (UC-29.03)}{146}{subsubsection*.872}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{147}{paragraph*.874}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{147}{paragraph*.878}%
-\contentsline {subsubsection}{\numberline {3.12.4}M27.04 -- Send Message (UC-29.04)}{147}{subsubsection.879}%
+\contentsline {subsubsection}{\numberline {3.12.4}M27.04 -- Send Message (UC-29.04)}{147}{subsubsection*.879}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{148}{paragraph*.881}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{148}{paragraph*.885}%
-\contentsline {subsubsection}{\numberline {3.12.5}M27.05 -- Mark Message as Read (UC-29.05)}{148}{subsubsection.886}%
+\contentsline {subsubsection}{\numberline {3.12.5}M27.05 -- Mark Message as Read (UC-29.05)}{148}{subsubsection*.886}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{149}{paragraph*.888}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{149}{paragraph*.891}%
-\contentsline {subsubsection}{\numberline {3.12.6}M27.06 -- Delete / Recall Message (UC-29.06)}{149}{subsubsection.892}%
+\contentsline {subsubsection}{\numberline {3.12.6}M27.06 -- Delete / Recall Message (UC-29.06)}{149}{subsubsection*.892}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{150}{paragraph*.894}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{150}{paragraph*.897}%
-\contentsline {subsubsection}{\numberline {3.12.7}M27.07 -- Pin / Unpin Conversation (UC-29.07)}{150}{subsubsection.898}%
+\contentsline {subsubsection}{\numberline {3.12.7}M27.07 -- Pin / Unpin Conversation (UC-29.07)}{150}{subsubsection*.898}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{151}{paragraph*.900}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{151}{paragraph*.903}%
-\contentsline {subsubsection}{\numberline {3.12.8}M27.08 -- Send File Attachment (UC-29.08)}{151}{subsubsection.904}%
+\contentsline {subsubsection}{\numberline {3.12.8}M27.08 -- Send File Attachment (UC-29.08)}{151}{subsubsection*.904}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{152}{paragraph*.906}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{152}{paragraph*.911}%
-\contentsline {subsection}{\numberline {3.13}Module 34--36: Moderation, ID Verification \& Forum Trash}{152}{subsection.912}%
-\contentsline {subsubsection}{\numberline {3.13.1}M34.01 -- View Moderation Queue (UC-36.01)}{152}{subsubsection.913}%
+\contentsline {subsection}{\numberline {3.13}Module 34--36: Moderation, ID Verification \& Forum Trash}{152}{subsection*.912}%
+\contentsline {subsubsection}{\numberline {3.13.1}M34.01 -- View Moderation Queue (UC-36.01)}{152}{subsubsection*.913}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{153}{paragraph*.915}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{153}{paragraph*.919}%
-\contentsline {subsubsection}{\numberline {3.13.2}M34.02 -- View Moderation Item Detail (UC-36.02)}{153}{subsubsection.920}%
+\contentsline {subsubsection}{\numberline {3.13.2}M34.02 -- View Moderation Item Detail (UC-36.02)}{153}{subsubsection*.920}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{154}{paragraph*.922}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{154}{paragraph*.926}%
-\contentsline {subsubsection}{\numberline {3.13.3}M34.03 -- Resolve Moderation Item (UC-36.03)}{154}{subsubsection.927}%
+\contentsline {subsubsection}{\numberline {3.13.3}M34.03 -- Resolve Moderation Item (UC-36.03)}{154}{subsubsection*.927}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{155}{paragraph*.929}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{155}{paragraph*.932}%
-\contentsline {subsubsection}{\numberline {3.13.4}M35.01 -- View ID Verification Request List (UC-37.01)}{155}{subsubsection.933}%
+\contentsline {subsubsection}{\numberline {3.13.4}M35.01 -- View ID Verification Request List (UC-37.01)}{155}{subsubsection*.933}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{156}{paragraph*.935}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{156}{paragraph*.939}%
-\contentsline {subsubsection}{\numberline {3.13.5}M35.02 -- View ID Verification Request Detail (UC-37.02)}{156}{subsubsection.940}%
+\contentsline {subsubsection}{\numberline {3.13.5}M35.02 -- View ID Verification Request Detail (UC-37.02)}{156}{subsubsection*.940}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{158}{paragraph*.943}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{158}{paragraph*.948}%
-\contentsline {subsubsection}{\numberline {3.13.6}M35.03 -- Approve ID Verification (UC-37.03)}{159}{subsubsection.949}%
+\contentsline {subsubsection}{\numberline {3.13.6}M35.03 -- Approve ID Verification (UC-37.03)}{159}{subsubsection*.949}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{159}{paragraph*.951}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{160}{paragraph*.955}%
-\contentsline {subsubsection}{\numberline {3.13.7}M35.04 -- Reject ID Verification (UC-37.04)}{160}{subsubsection.956}%
+\contentsline {subsubsection}{\numberline {3.13.7}M35.04 -- Reject ID Verification (UC-37.04)}{160}{subsubsection*.956}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{161}{paragraph*.958}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{161}{paragraph*.962}%
-\contentsline {subsubsection}{\numberline {3.13.8}M36.01 -- View Deleted Posts/Comments List (UC-38.01)}{161}{subsubsection.963}%
+\contentsline {subsubsection}{\numberline {3.13.8}M36.01 -- View Deleted Posts/Comments List (UC-38.01)}{161}{subsubsection*.963}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{162}{paragraph*.965}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{162}{paragraph*.969}%
-\contentsline {subsubsection}{\numberline {3.13.9}M36.02 -- View Deleted Posts/Comments Detail (UC-38.02)}{162}{subsubsection.970}%
+\contentsline {subsubsection}{\numberline {3.13.9}M36.02 -- View Deleted Posts/Comments Detail (UC-38.02)}{162}{subsubsection*.970}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{162}{paragraph*.972}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{163}{paragraph*.975}%
-\contentsline {subsubsection}{\numberline {3.13.10}M36.03 -- Restore Deleted Posts/Comments (UC-38.03)}{163}{subsubsection.976}%
+\contentsline {subsubsection}{\numberline {3.13.10}M36.03 -- Restore Deleted Posts/Comments (UC-38.03)}{163}{subsubsection*.976}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{163}{paragraph*.978}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{163}{paragraph*.981}%
-\contentsline {subsection}{\numberline {3.14}Module 44--45: AI Content Moderation \& Face Scan}{164}{subsection.982}%
-\contentsline {subsubsection}{\numberline {3.14.1}M44.01 -- Moderate Content by AI (UC-46.01)}{164}{subsubsection.983}%
+\contentsline {subsection}{\numberline {3.14}Module 44--45: AI Content Moderation \& Face Scan}{164}{subsection*.982}%
+\contentsline {subsubsection}{\numberline {3.14.1}M44.01 -- Moderate Content by AI (UC-46.01)}{164}{subsubsection*.983}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{164}{paragraph*.985}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{165}{paragraph*.990}%
-\contentsline {subsubsection}{\numberline {3.14.2}M45.01 -- Scan Face and Detect Duplicate Identity (UC-47.01)}{165}{subsubsection.991}%
+\contentsline {subsubsection}{\numberline {3.14.2}M45.01 -- Scan Face and Detect Duplicate Identity (UC-47.01)}{165}{subsubsection*.991}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{165}{paragraph*.993}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{166}{paragraph*.998}%
-\contentsline {subsection}{\numberline {3.15}Module 13: Contract Management}{167}{subsection.999}%
-\contentsline {subsubsection}{\numberline {3.15.1}M13.01 -- Create Contract (UC-13.01)}{167}{subsubsection.1000}%
+\contentsline {subsection}{\numberline {3.15}Module 13: Contract Management}{167}{subsection*.999}%
+\contentsline {subsubsection}{\numberline {3.15.1}M13.01 -- Create Contract (UC-13.01)}{167}{subsubsection*.1000}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{167}{paragraph*.1002}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{168}{paragraph*.1007}%
-\contentsline {subsubsection}{\numberline {3.15.2}M13.02 -- Update Contract (UC-13.02)}{169}{subsubsection.1008}%
+\contentsline {subsubsection}{\numberline {3.15.2}M13.02 -- Update Contract (UC-13.02)}{169}{subsubsection*.1008}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{169}{paragraph*.1010}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{169}{paragraph*.1015}%
-\contentsline {subsubsection}{\numberline {3.15.3}M13.03 -- View Contracts List (UC-13.04)}{170}{subsubsection.1016}%
+\contentsline {subsubsection}{\numberline {3.15.3}M13.03 -- View Contracts List (UC-13.04)}{170}{subsubsection*.1016}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{170}{paragraph*.1018}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{170}{paragraph*.1023}%
-\contentsline {subsubsection}{\numberline {3.15.4}M13.04 -- View Contract Details (UC-13.05)}{171}{subsubsection.1024}%
+\contentsline {subsubsection}{\numberline {3.15.4}M13.04 -- View Contract Details (UC-13.05)}{171}{subsubsection*.1024}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{171}{paragraph*.1026}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{171}{paragraph*.1031}%
-\contentsline {subsubsection}{\numberline {3.15.5}M13.05 -- Sign Contract Agreement (UC-13.06)}{172}{subsubsection.1032}%
+\contentsline {subsubsection}{\numberline {3.15.5}M13.05 -- Sign Contract Agreement (UC-13.06)}{172}{subsubsection*.1032}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{172}{paragraph*.1034}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{172}{paragraph*.1037}%
-\contentsline {subsubsection}{\numberline {3.15.6}M13.06 -- Export Signed Contract PDF (UC-13.07)}{173}{subsubsection.1038}%
+\contentsline {subsubsection}{\numberline {3.15.6}M13.06 -- Export Signed Contract PDF (UC-13.07)}{173}{subsubsection*.1038}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{173}{paragraph*.1040}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{173}{paragraph*.1043}%
-\contentsline {subsubsection}{\numberline {3.15.7}M13.07 -- Cancel Contract (UC-13.08)}{174}{subsubsection.1044}%
+\contentsline {subsubsection}{\numberline {3.15.7}M13.07 -- Cancel Contract (UC-13.08)}{174}{subsubsection*.1044}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{174}{paragraph*.1046}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{174}{paragraph*.1049}%
-\contentsline {subsubsection}{\numberline {3.15.8}M13.08 -- Complete Contract (UC-13.03)}{175}{subsubsection.1050}%
+\contentsline {subsubsection}{\numberline {3.15.8}M13.08 -- Complete Contract (UC-13.03)}{175}{subsubsection*.1050}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{175}{paragraph*.1052}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{175}{paragraph*.1055}%
-\contentsline {subsubsection}{\numberline {3.15.9}M13.09 -- View Contract Shared Files (UC-13.09)}{176}{subsubsection.1056}%
+\contentsline {subsubsection}{\numberline {3.15.9}M13.09 -- View Contract Shared Files (UC-13.09)}{176}{subsubsection*.1056}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{176}{paragraph*.1058}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{176}{paragraph*.1061}%
-\contentsline {subsubsection}{\numberline {3.15.10}M13.10 -- Upload Contract File (UC-13.10)}{177}{subsubsection.1062}%
+\contentsline {subsubsection}{\numberline {3.15.10}M13.10 -- Upload Contract File (UC-13.10)}{177}{subsubsection*.1062}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{177}{paragraph*.1064}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{177}{paragraph*.1068}%
-\contentsline {subsubsection}{\numberline {3.15.11}M13.11 -- Delete Contract File (UC-13.11)}{178}{subsubsection.1069}%
+\contentsline {subsubsection}{\numberline {3.15.11}M13.11 -- Delete Contract File (UC-13.11)}{178}{subsubsection*.1069}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{178}{paragraph*.1071}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{178}{paragraph*.1074}%
-\contentsline {subsubsection}{\numberline {3.15.12}M13.12 -- Reject Contract Offer (UC-13.12)}{179}{subsubsection.1075}%
+\contentsline {subsubsection}{\numberline {3.15.12}M13.12 -- Reject Contract Offer (UC-13.12)}{179}{subsubsection*.1075}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{179}{paragraph*.1077}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{179}{paragraph*.1081}%
-\contentsline {subsection}{\numberline {3.16}Modules 24--26: Milestones, Shared Files \& Deliverable Submissions}{180}{subsection.1082}%
-\contentsline {subsubsection}{\numberline {3.16.1}M24.01 -- View Milestones List (UC-26.01)}{180}{subsubsection.1083}%
+\contentsline {subsection}{\numberline {3.16}Modules 24--26: Milestones, Shared Files \& Deliverable Submissions}{180}{subsection*.1082}%
+\contentsline {subsubsection}{\numberline {3.16.1}M24.01 -- View Milestones List (UC-26.01)}{180}{subsubsection*.1083}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{180}{paragraph*.1085}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{181}{paragraph*.1090}%
-\contentsline {subsubsection}{\numberline {3.16.2}M24.02 -- View Milestone Details (UC-26.02)}{182}{subsubsection.1091}%
+\contentsline {subsubsection}{\numberline {3.16.2}M24.02 -- View Milestone Details (UC-26.02)}{182}{subsubsection*.1091}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{182}{paragraph*.1093}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{182}{paragraph*.1097}%
-\contentsline {subsubsection}{\numberline {3.16.3}M24.03 -- Create Milestone (UC-26.03)}{183}{subsubsection.1098}%
+\contentsline {subsubsection}{\numberline {3.16.3}M24.03 -- Create Milestone (UC-26.03)}{183}{subsubsection*.1098}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{183}{paragraph*.1100}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{183}{paragraph*.1104}%
-\contentsline {subsubsection}{\numberline {3.16.4}M24.04 -- Update Milestone (UC-26.04)}{184}{subsubsection.1105}%
+\contentsline {subsubsection}{\numberline {3.16.4}M24.04 -- Update Milestone (UC-26.04)}{184}{subsubsection*.1105}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{184}{paragraph*.1107}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{184}{paragraph*.1111}%
-\contentsline {subsubsection}{\numberline {3.16.5}M24.05 -- Delete Milestone (UC-26.05)}{185}{subsubsection.1112}%
+\contentsline {subsubsection}{\numberline {3.16.5}M24.05 -- Delete Milestone (UC-26.05)}{185}{subsubsection*.1112}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{185}{paragraph*.1114}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{185}{paragraph*.1117}%
-\contentsline {subsubsection}{\numberline {3.16.6}M24.06 -- Update Milestone Progress (UC-26.06)}{186}{subsubsection.1118}%
+\contentsline {subsubsection}{\numberline {3.16.6}M24.06 -- Update Milestone Progress (UC-26.06)}{186}{subsubsection*.1118}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{186}{paragraph*.1120}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{186}{paragraph*.1123}%
-\contentsline {subsubsection}{\numberline {3.16.7}M25.01 -- View Milestone Files (UC-27.01)}{187}{subsubsection.1124}%
+\contentsline {subsubsection}{\numberline {3.16.7}M25.01 -- View Milestone Files (UC-27.01)}{187}{subsubsection*.1124}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{187}{paragraph*.1126}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{187}{paragraph*.1130}%
-\contentsline {subsubsection}{\numberline {3.16.8}M25.02 -- Upload Milestone File (UC-27.02)}{188}{subsubsection.1131}%
+\contentsline {subsubsection}{\numberline {3.16.8}M25.02 -- Upload Milestone File (UC-27.02)}{188}{subsubsection*.1131}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{188}{paragraph*.1133}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{188}{paragraph*.1137}%
-\contentsline {subsubsection}{\numberline {3.16.9}M25.03 -- Delete Milestone File (UC-27.03)}{189}{subsubsection.1138}%
+\contentsline {subsubsection}{\numberline {3.16.9}M25.03 -- Delete Milestone File (UC-27.03)}{189}{subsubsection*.1138}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{189}{paragraph*.1140}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{189}{paragraph*.1143}%
-\contentsline {subsubsection}{\numberline {3.16.10}M26.01 -- Submit Milestone Deliverable (UC-28.01)}{190}{subsubsection.1144}%
+\contentsline {subsubsection}{\numberline {3.16.10}M26.01 -- Submit Milestone Deliverable (UC-28.01)}{190}{subsubsection*.1144}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{190}{paragraph*.1146}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{190}{paragraph*.1151}%
-\contentsline {subsubsection}{\numberline {3.16.11}M26.02 -- View Milestone Submissions List (UC-28.02)}{191}{subsubsection.1152}%
+\contentsline {subsubsection}{\numberline {3.16.11}M26.02 -- View Milestone Submissions List (UC-28.02)}{191}{subsubsection*.1152}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{191}{paragraph*.1154}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{191}{paragraph*.1157}%
-\contentsline {subsubsection}{\numberline {3.16.12}M26.03 -- View Milestone Submission Details (UC-28.03)}{192}{subsubsection.1158}%
+\contentsline {subsubsection}{\numberline {3.16.12}M26.03 -- View Milestone Submission Details (UC-28.03)}{192}{subsubsection*.1158}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{192}{paragraph*.1160}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{192}{paragraph*.1164}%
-\contentsline {subsubsection}{\numberline {3.16.13}M26.04 -- Request Milestone Changes (UC-28.04)}{193}{subsubsection.1165}%
+\contentsline {subsubsection}{\numberline {3.16.13}M26.04 -- Request Milestone Changes (UC-28.04)}{193}{subsubsection*.1165}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{193}{paragraph*.1167}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{193}{paragraph*.1172}%
-\contentsline {subsubsection}{\numberline {3.16.14}M26.05 -- Approve Milestone Deliverable (UC-28.05)}{194}{subsubsection.1173}%
+\contentsline {subsubsection}{\numberline {3.16.14}M26.05 -- Approve Milestone Deliverable (UC-28.05)}{194}{subsubsection*.1173}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{194}{paragraph*.1175}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{194}{paragraph*.1179}%
-\contentsline {subsection}{\numberline {3.17}Module 33: Dispute Resolution \& Expert Arbitration}{195}{subsection.1180}%
-\contentsline {subsubsection}{\numberline {3.17.1}M33.01 -- Open Formal Dispute (UC-35.01)}{195}{subsubsection.1181}%
+\contentsline {subsection}{\numberline {3.17}Module 33: Dispute Resolution \& Expert Arbitration}{195}{subsection*.1180}%
+\contentsline {subsubsection}{\numberline {3.17.1}M33.01 -- Open Formal Dispute (UC-35.01)}{195}{subsubsection*.1181}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{195}{paragraph*.1183}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{196}{paragraph*.1188}%
-\contentsline {subsubsection}{\numberline {3.17.2}M33.02 -- View Disputes List (UC-35.02)}{197}{subsubsection.1189}%
+\contentsline {subsubsection}{\numberline {3.17.2}M33.02 -- View Disputes List (UC-35.02)}{197}{subsubsection*.1189}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{197}{paragraph*.1191}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{197}{paragraph*.1195}%
-\contentsline {subsubsection}{\numberline {3.17.3}M33.03 -- View Dispute Case Details (UC-35.03)}{198}{subsubsection.1196}%
+\contentsline {subsubsection}{\numberline {3.17.3}M33.03 -- View Dispute Case Details (UC-35.03)}{198}{subsubsection*.1196}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{198}{paragraph*.1198}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{198}{paragraph*.1202}%
-\contentsline {subsubsection}{\numberline {3.17.4}M33.04 -- View Dispute by Milestone (UC-35.04)}{199}{subsubsection.1203}%
+\contentsline {subsubsection}{\numberline {3.17.4}M33.04 -- View Dispute by Milestone (UC-35.04)}{199}{subsubsection*.1203}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{199}{paragraph*.1205}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{199}{paragraph*.1208}%
-\contentsline {subsubsection}{\numberline {3.17.5}M33.05 -- Respond to Dispute Proposal (UC-35.05)}{200}{subsubsection.1209}%
+\contentsline {subsubsection}{\numberline {3.17.5}M33.05 -- Respond to Dispute Proposal (UC-35.05)}{200}{subsubsection*.1209}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{200}{paragraph*.1211}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{200}{paragraph*.1215}%
-\contentsline {subsubsection}{\numberline {3.17.6}M33.06 -- Withdraw Dispute Request (UC-35.06)}{201}{subsubsection.1216}%
+\contentsline {subsubsection}{\numberline {3.17.6}M33.06 -- Withdraw Dispute Request (UC-35.06)}{201}{subsubsection*.1216}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{201}{paragraph*.1218}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{201}{paragraph*.1221}%
-\contentsline {subsubsection}{\numberline {3.17.7}M33.07 -- Escalate Dispute to Expert (UC-35.07)}{202}{subsubsection.1222}%
+\contentsline {subsubsection}{\numberline {3.17.7}M33.07 -- Escalate Dispute to Expert (UC-35.07)}{202}{subsubsection*.1222}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{202}{paragraph*.1224}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{202}{paragraph*.1227}%
-\contentsline {subsubsection}{\numberline {3.17.8}M33.08 -- View Expert Disputes Queue (UC-35.08)}{203}{subsubsection.1228}%
+\contentsline {subsubsection}{\numberline {3.17.8}M33.08 -- View Expert Disputes Queue (UC-35.08)}{203}{subsubsection*.1228}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{203}{paragraph*.1230}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{203}{paragraph*.1234}%
-\contentsline {subsubsection}{\numberline {3.17.9}M33.09 -- View Expert Dispute Details (UC-35.09)}{204}{subsubsection.1235}%
+\contentsline {subsubsection}{\numberline {3.17.9}M33.09 -- View Expert Dispute Details (UC-35.09)}{204}{subsubsection*.1235}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{204}{paragraph*.1237}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{204}{paragraph*.1241}%
-\contentsline {subsubsection}{\numberline {3.17.10}M33.10 -- Expert Make Dispute Decision (UC-35.10)}{205}{subsubsection.1242}%
+\contentsline {subsubsection}{\numberline {3.17.10}M33.10 -- Expert Make Dispute Decision (UC-35.10)}{205}{subsubsection*.1242}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{205}{paragraph*.1244}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{205}{paragraph*.1249}%
-\contentsline {subsection}{\numberline {3.18}Module 43: Payments, Stripe Escrow \& Connect Payouts}{206}{subsection.1250}%
-\contentsline {subsubsection}{\numberline {3.18.1}M43.01 -- Connect Stripe Payout Account (UC-45.01)}{206}{subsubsection.1251}%
+\contentsline {subsection}{\numberline {3.18}Module 43: Payments, Stripe Escrow \& Connect Payouts}{206}{subsection*.1250}%
+\contentsline {subsubsection}{\numberline {3.18.1}M43.01 -- Connect Stripe Payout Account (UC-45.01)}{206}{subsubsection*.1251}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{206}{paragraph*.1253}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{207}{paragraph*.1257}%
-\contentsline {subsubsection}{\numberline {3.18.2}M43.02 -- Check Stripe Connect Status (UC-45.02)}{208}{subsubsection.1258}%
+\contentsline {subsubsection}{\numberline {3.18.2}M43.02 -- Check Stripe Connect Status (UC-45.02)}{208}{subsubsection*.1258}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{208}{paragraph*.1260}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{208}{paragraph*.1264}%
-\contentsline {subsubsection}{\numberline {3.18.3}M43.03 -- View Saved Payment Methods (UC-45.03)}{209}{subsubsection.1265}%
+\contentsline {subsubsection}{\numberline {3.18.3}M43.03 -- View Saved Payment Methods (UC-45.03)}{209}{subsubsection*.1265}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{209}{paragraph*.1267}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{209}{paragraph*.1270}%
-\contentsline {subsubsection}{\numberline {3.18.4}M43.04 -- Set Default Payment Method (UC-45.04)}{210}{subsubsection.1271}%
+\contentsline {subsubsection}{\numberline {3.18.4}M43.04 -- Set Default Payment Method (UC-45.04)}{210}{subsubsection*.1271}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{210}{paragraph*.1273}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{210}{paragraph*.1276}%
-\contentsline {subsubsection}{\numberline {3.18.5}M43.05 -- Remove Saved Payment Method (UC-45.05)}{211}{subsubsection.1277}%
+\contentsline {subsubsection}{\numberline {3.18.5}M43.05 -- Remove Saved Payment Method (UC-45.05)}{211}{subsubsection*.1277}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{211}{paragraph*.1279}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{211}{paragraph*.1282}%
-\contentsline {subsubsection}{\numberline {3.18.6}M43.06 -- Create Contract Hold Deposit (UC-45.06)}{212}{subsubsection.1283}%
+\contentsline {subsubsection}{\numberline {3.18.6}M43.06 -- Create Contract Hold Deposit (UC-45.06)}{212}{subsubsection*.1283}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{212}{paragraph*.1285}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{212}{paragraph*.1289}%
-\contentsline {subsubsection}{\numberline {3.18.7}M43.07 -- Fund Milestone via Stripe Checkout (UC-45.07)}{213}{subsubsection.1290}%
+\contentsline {subsubsection}{\numberline {3.18.7}M43.07 -- Fund Milestone via Stripe Checkout (UC-45.07)}{213}{subsubsection*.1290}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{213}{paragraph*.1292}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{213}{paragraph*.1296}%
-\contentsline {subsubsection}{\numberline {3.18.8}M43.08 -- Fund Milestone with Saved Card (UC-45.08)}{214}{subsubsection.1297}%
+\contentsline {subsubsection}{\numberline {3.18.8}M43.08 -- Fund Milestone with Saved Card (UC-45.08)}{214}{subsubsection*.1297}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{214}{paragraph*.1299}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{215}{paragraph*.1303}%
-\contentsline {subsubsection}{\numberline {3.18.9}M43.09 -- Release Milestone Escrow (UC-45.09)}{216}{subsubsection.1304}%
+\contentsline {subsubsection}{\numberline {3.18.9}M43.09 -- Release Milestone Escrow (UC-45.09)}{216}{subsubsection*.1304}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{216}{paragraph*.1306}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{216}{paragraph*.1310}%
-\contentsline {subsubsection}{\numberline {3.18.10}M43.10 -- Payment History & Sync (UC-45.10--45.13)}{217}{subsubsection.1311}%
+\contentsline {subsubsection}{\numberline {3.18.10}M43.10 -- Payment History & Sync (UC-45.10--45.13)}{217}{subsubsection*.1311}%
 \contentsline {paragraph}{Step-by-Step User Guide:}{217}{paragraph*.1313}%
 \contentsline {paragraph}{After You Submit (Result \& Troubleshooting):}{217}{paragraph*.1318}%
