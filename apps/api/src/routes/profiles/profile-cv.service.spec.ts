@@ -829,6 +829,56 @@ describe('ProfileService CV', () => {
       expect(repository.confirmCvAnalysis).not.toHaveBeenCalled();
     });
 
+    it('applies user-edited summary with overwriteBio=true and respects summary=null opt-out', async () => {
+      repository.findFreelancerProfileById.mockResolvedValue(
+        freelancerProfile({ cvUrl: CV_URL }),
+      );
+      repository.findCvAnalysisById.mockResolvedValue(
+        cvAnalysisWithProfile({
+          payload: {
+            skills: [],
+            experience: [],
+            education: [],
+            projects: [],
+            summary: 'Original AI summary',
+          },
+        }),
+      );
+      repository.findSkillsByProfileId.mockResolvedValue([]);
+      repository.confirmCvAnalysis.mockResolvedValue({
+        profileCompletionPercent: 60,
+      });
+
+      await service.confirmCvAnalysis(5, 10, 7, {
+        summary: 'Edited summary by freelancer',
+        skills: [],
+        experience: [],
+      });
+
+      expect(repository.confirmCvAnalysis).toHaveBeenCalledWith(
+        expect.objectContaining({
+          summary: 'Edited summary by freelancer',
+          overwriteBio: true,
+        }),
+      );
+
+      repository.confirmCvAnalysis.mockClear();
+      await service.confirmCvAnalysis(5, 10, 7, {
+        summary: null,
+        skills: [],
+        experience: [],
+      });
+
+      expect(repository.confirmCvAnalysis).toHaveBeenCalledWith(
+        expect.objectContaining({
+          summary: null,
+        }),
+      );
+      expect(repository.confirmCvAnalysis).not.toHaveBeenCalledWith(
+        expect.objectContaining({ overwriteBio: true }),
+      );
+    });
+
     it('throws when the optimistic claim fails (already processed)', async () => {
       repository.findFreelancerProfileById.mockResolvedValue(
         freelancerProfile({ cvUrl: CV_URL }),

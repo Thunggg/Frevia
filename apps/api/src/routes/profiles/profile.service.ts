@@ -778,8 +778,17 @@ export class ProfileService {
     }));
 
     const rawPayload = analysis.payload as Record<string, unknown> | null;
-    const summary =
-      typeof rawPayload?.summary === 'string' ? rawPayload.summary : undefined;
+    let summary: string | null | undefined;
+    let overwriteBio: boolean | undefined;
+    if (dto.summary !== undefined) {
+      const trimmedSummary = dto.summary?.trim() || null;
+      summary = trimmedSummary;
+      if (trimmedSummary) {
+        overwriteBio = true;
+      }
+    } else if (typeof rawPayload?.summary === 'string') {
+      summary = rawPayload.summary;
+    }
 
     const result = await this.profileRepository.confirmCvAnalysis({
       analysisId,
@@ -789,6 +798,7 @@ export class ProfileService {
       education,
       projects,
       ...(summary !== undefined ? { summary } : {}),
+      ...(overwriteBio ? { overwriteBio: true } : {}),
     });
     if (!result) throw CvAnalysisNotPendingException();
 

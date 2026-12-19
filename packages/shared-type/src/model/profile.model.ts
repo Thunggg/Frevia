@@ -198,6 +198,7 @@ export const CvAnalysisConfirmProjectSchema = z.object({
 
 export const CvAnalysisConfirmSchema = z
   .object({
+    summary: z.string().trim().max(1500).nullable().optional(),
     skills: z.array(CvAnalysisConfirmSkillSchema).max(50).optional(),
     experience: z.array(CvAnalysisConfirmExperienceSchema).max(20).optional(),
     education: z.array(CvAnalysisConfirmEducationSchema).max(10).optional(),

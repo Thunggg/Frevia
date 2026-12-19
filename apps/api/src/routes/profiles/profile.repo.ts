@@ -52,6 +52,7 @@ export type CvAnalysisConfirmInput = {
     description: string | null;
   }[];
   summary?: string | null;
+  overwriteBio?: boolean;
 };
 
 export function formatExperienceLine(item: {
@@ -582,7 +583,9 @@ export class ProfileRepository {
 
       const rawSummary = (input.summary || '').trim();
       const updatedBio =
-        !profile.bio && rawSummary ? rawSummary.slice(0, 5000) : profile.bio;
+        rawSummary && (input.overwriteBio || !profile.bio)
+          ? rawSummary.slice(0, 5000)
+          : profile.bio;
 
       const profileCompletionPercent = calculateFreelancerProfileStrength({
         displayName: profile.displayName,

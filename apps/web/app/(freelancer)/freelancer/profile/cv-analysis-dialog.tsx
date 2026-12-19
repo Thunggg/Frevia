@@ -129,6 +129,8 @@ export function CvAnalysisDialog({
     null,
   );
 
+  const [summarySelected, setSummarySelected] = useState(false);
+  const [summaryText, setSummaryText] = useState("");
   const [skills, setSkills] = useState<SkillRow[]>([]);
   const [activeSkillIdx, setActiveSkillIdx] = useState<number | null>(null);
   const [skillOptions, setSkillOptions] = useState<SkillOption[]>([]);
@@ -138,12 +140,22 @@ export function CvAnalysisDialog({
   const [education, setEducation] = useState<EducationRow[]>([]);
   const [projects, setProjects] = useState<ProjectRow[]>([]);
 
+  const getProficiencyLabel = (level: number) => {
+    if (level >= 8) return t("proficiencyExpert");
+    if (level >= 4) return t("proficiencyIntermediate");
+    return t("proficiencyBeginner");
+  };
+
   useEffect(() => {
     if (!open) {
       setActiveSkillIdx(null);
       setSkillOptions([]);
       return;
     }
+
+    const initialSummary = draft.payload.summary?.trim() ?? "";
+    setSummaryText(initialSummary);
+    setSummarySelected(Boolean(initialSummary));
 
     setSkills(
       draft.payload.skills.map((s) => {
@@ -252,6 +264,8 @@ export function CvAnalysisDialog({
     setPendingAction("confirm");
     try {
       const payload: CvAnalysisConfirmType = {
+        summary:
+          summarySelected && summaryText.trim() ? summaryText.trim() : null,
         skills: skills
           .filter((s) => s.selected && s.name.trim())
           .map((s) => ({
@@ -356,6 +370,7 @@ export function CvAnalysisDialog({
   };
 
   const selectedCount =
+    (summarySelected && summaryText.trim() ? 1 : 0) +
     skills.filter((s) => s.selected).length +
     experience.filter((e) => e.selected).length +
     education.filter((ed) => ed.selected).length +
@@ -420,10 +435,33 @@ export function CvAnalysisDialog({
 
             {draft.payload.summary && (
               <section className="space-y-2">
-                <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em]">{t("summaryTitle")}</h3>
-                <p className="rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] p-3 text-sm leading-relaxed dark:border-white/10 dark:bg-[#1a1d21]">
-                  {draft.payload.summary}
-                </p>
+                <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em]">
+                  {t("summaryTitle")}
+                </h3>
+                <div
+                  className={`rounded-none border p-3 ${summarySelected ? "border-[#0069d3]/40 bg-[#0069d3]/5 dark:border-[#388efa]/40 dark:bg-[#388efa]/10" : "border-[#090a0c]/12 bg-[#f4f5f7] dark:border-white/10 dark:bg-[#1a1d21]"}`}
+                >
+                  <div className="flex items-start gap-3">
+                    <Checkbox
+                      checked={summarySelected}
+                      onCheckedChange={(v) => setSummarySelected(Boolean(v))}
+                      className="mt-2"
+                    />
+                    <div className="flex-1 space-y-1.5">
+                      <Textarea
+                        className="rounded-none border-[#090a0c]/15 bg-[#ffffff] text-sm leading-relaxed shadow-none dark:border-white/12 dark:bg-[#121416]"
+                        value={summaryText}
+                        onChange={(e) => setSummaryText(e.target.value)}
+                        placeholder={t("summaryPlaceholder")}
+                        maxLength={1500}
+                        rows={3}
+                      />
+                      <p className="text-xs text-[#686c72] dark:text-[#9a9fa5]">
+                        {t("summaryApplyHint")}
+                      </p>
+                    </div>
+                  </div>
+                </div>
               </section>
             )}
 
@@ -544,7 +582,7 @@ export function CvAnalysisDialog({
                             >
                               {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
                                 <option key={n} value={n}>
-                                  {n}
+                                  {n}/10 · {getProficiencyLabel(n)}
                                 </option>
                               ))}
                             </select>
