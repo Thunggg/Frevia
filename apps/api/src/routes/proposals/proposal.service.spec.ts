@@ -14,6 +14,7 @@ describe('ProposalService (UC-32)', () => {
     findJobForProposal: jest.fn(),
     findJobForClientProposals: jest.fn(),
     findFreelancerStatus: jest.fn(),
+    isIdentityVerified: jest.fn(),
     countProposalsByFreelancerAndJob: jest.fn(),
     cancelPendingProposalsForJob: jest.fn(),
     findActiveProposal: jest.fn(),
@@ -87,6 +88,7 @@ describe('ProposalService (UC-32)', () => {
       isBanned: false,
       deletedAt: null,
     });
+    repository.isIdentityVerified.mockResolvedValue(true);
     repository.countProposalsByFreelancerAndJob.mockResolvedValue(0);
     repository.cancelPendingProposalsForJob.mockResolvedValue(0);
     repository.findActiveProposal.mockResolvedValue(null);
@@ -492,6 +494,32 @@ describe('ProposalService (UC-32)', () => {
     it('throws ForbiddenException if user is not a client', async () => {
       await expect(
         service.acceptProposal(99, RoleName.FREELANCER, 1),
+      ).rejects.toBeInstanceOf(ForbiddenException);
+    });
+
+    it('throws ForbiddenException if client is not identity verified (eKYC)', async () => {
+      repository.isIdentityVerified.mockResolvedValueOnce(false);
+
+      await expect(
+        service.acceptProposal(99, RoleName.CLIENT, 1),
+      ).rejects.toBeInstanceOf(ForbiddenException);
+      expect(repository.hireProposal).not.toHaveBeenCalled();
+    });
+
+    it('throws ForbiddenException if freelancer is not identity verified on createProposal / submitDraft (eKYC)', async () => {
+      repository.isIdentityVerified.mockResolvedValueOnce(false);
+      await expect(
+        service.createProposal(12, RoleName.FREELANCER, 10, {
+          coverLetter: 'Valid cover letter content here',
+          bidAmount: 500,
+          deliveryDays: 7,
+        }),
+      ).rejects.toBeInstanceOf(ForbiddenException);
+
+      repository.findProposal.mockResolvedValueOnce(mockDraftProposal);
+      repository.isIdentityVerified.mockResolvedValueOnce(false);
+      await expect(
+        service.submitDraft(12, RoleName.FREELANCER, 2),
       ).rejects.toBeInstanceOf(ForbiddenException);
     });
 

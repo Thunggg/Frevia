@@ -292,21 +292,40 @@ export function JobList({
   const [isKYCDialogOpen, setIsKYCDialogOpen] = useState(false);
   const [isCheckingKyc, setIsCheckingKyc] = useState(false);
 
-  const handleCreateJobClick = async () => {
-    if (isCheckingKyc) return;
+  const ensureClientIdentityVerified = async () => {
+    if (isCheckingKyc) return false;
     setIsCheckingKyc(true);
     try {
       const status = await accountProfileApi.getIdentityStatus();
       if (status.data?.status !== VerificationStatus.APPROVED) {
         setIsKYCDialogOpen(true);
-        return;
+        return false;
       }
+      return true;
     } catch {
-      // Fail-open nếu backend lỗi; POST /manage-jobs vẫn chặn ở server.
+      // Fail-open nếu backend lỗi; API vẫn chặn ở server.
+      return true;
     } finally {
       setIsCheckingKyc(false);
     }
+  };
+
+  const handleCreateJobClick = async () => {
+    const verified = await ensureClientIdentityVerified();
+    if (!verified) return;
     router.push("/client/jobs/new");
+  };
+
+  const handlePublishJobClick = async (jobId: number) => {
+    const verified = await ensureClientIdentityVerified();
+    if (!verified) return;
+    setPendingPublishJobId(jobId);
+  };
+
+  const handleReopenJobClick = async (jobId: number) => {
+    const verified = await ensureClientIdentityVerified();
+    if (!verified) return;
+    setPendingReopenJobId(jobId);
   };
 
   const toggleBookmark = (jobId: number) => {
@@ -415,6 +434,16 @@ export function JobList({
       setPendingPublishJobId(null);
       router.refresh();
     } catch (error) {
+      if (error instanceof ApiFail && error.status === 403) {
+        const status = await accountProfileApi
+          .getIdentityStatus()
+          .catch(() => null);
+        if (status && status.data?.status !== VerificationStatus.APPROVED) {
+          setPendingPublishJobId(null);
+          setIsKYCDialogOpen(true);
+          return;
+        }
+      }
       const message =
         error instanceof ApiFail
           ? (error.response?.error?.message ?? error.message)
@@ -468,7 +497,17 @@ export function JobList({
       toastSuccess({ message: t("reopened") });
       setPendingReopenJobId(null);
       router.refresh();
-    } catch {
+    } catch (error) {
+      if (error instanceof ApiFail && error.status === 403) {
+        const status = await accountProfileApi
+          .getIdentityStatus()
+          .catch(() => null);
+        if (status && status.data?.status !== VerificationStatus.APPROVED) {
+          setPendingReopenJobId(null);
+          setIsKYCDialogOpen(true);
+          return;
+        }
+      }
       toastError({ message: t("reopenFailed") });
     } finally {
       setIsReopening(false);
@@ -817,7 +856,7 @@ export function JobList({
 
                           {isDraft && canPublish && (
                             <DropdownMenuItem
-                              onClick={() => setPendingPublishJobId(job.id)}
+                              onClick={() => void handlePublishJobClick(job.id)}
                               className="flex items-center gap-2 text-xs font-medium text-[#0069D3] cursor-pointer"
                             >
                               <TrendingUp className="size-3.5" />
@@ -837,7 +876,7 @@ export function JobList({
 
                           {isClosed && canReopen && (
                             <DropdownMenuItem
-                              onClick={() => setPendingReopenJobId(job.id)}
+                              onClick={() => void handleReopenJobClick(job.id)}
                               className="flex items-center gap-2 text-xs font-medium text-[#0069D3] cursor-pointer"
                             >
                               <CheckCircle2 className="size-3.5" />
@@ -966,7 +1005,7 @@ export function JobList({
                       {isDraft && canPublish && (
                         <Button
                           size="sm"
-                          onClick={() => setPendingPublishJobId(job.id)}
+                          onClick={() => void handlePublishJobClick(job.id)}
                           className="h-8 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-4 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                         >
                           <span>{t("publish")}</span>

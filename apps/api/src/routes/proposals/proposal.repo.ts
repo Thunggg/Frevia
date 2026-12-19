@@ -6,6 +6,7 @@ import {
   NotificationType,
   Prisma,
   ProposalStatus,
+  VerificationStatus,
 } from '@prisma/client';
 import {
   CreateProposalBodyType,
@@ -116,6 +117,19 @@ export class ProposalRepository {
         profile: { select: { displayName: true } },
       },
     });
+  }
+
+  async isIdentityVerified(userId: number): Promise<boolean> {
+    const approvedDocument = await this.prisma.idVerificationDocument.findFirst(
+      {
+        where: {
+          userId,
+          status: VerificationStatus.APPROVED,
+        },
+        select: { id: true },
+      },
+    );
+    return Boolean(approvedDocument);
   }
 
   async countProposalsByFreelancerAndJob(

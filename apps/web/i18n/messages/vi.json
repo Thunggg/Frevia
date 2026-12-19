@@ -1566,6 +1566,12 @@
     "resubmit": "Gửi lại sản phẩm bàn giao"
   },
   "clientProposals": {
+    "kycDialog": {
+      "title": "Yêu cầu xác minh danh tính",
+      "description": "Bạn cần hoàn tất xác minh danh tính (CCCD) trước khi có thể tuyển freelancer.",
+      "cancel": "Để sau",
+      "confirm": "Xác minh ngay"
+    },
     "hiringTypeSingleBadge": "Tuyển 1 người (Hire One)",
     "hiringTypeMultipleBadge": "Tuyển nhiều người ({filled}/{required} vị trí)",
     "jobFilledBadge": "Đã tuyển đủ ({filled}/{required})",
@@ -2140,7 +2146,7 @@
     "viewDetailAction": "Xem chi tiết →",
     "kycDialog": {
       "title": "Yêu cầu xác minh danh tính",
-      "description": "Bạn cần hoàn tất xác minh danh tính (CCCD) trước khi tạo công việc mới.",
+      "description": "Bạn cần hoàn tất xác minh danh tính (CCCD) trước khi tạo, đăng hoặc mở lại công việc.",
       "cancel": "Để sau",
       "confirm": "Xác minh ngay"
     }

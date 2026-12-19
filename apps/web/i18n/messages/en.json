@@ -1566,6 +1566,12 @@
     "resubmit": "Resubmit Deliverables"
   },
   "clientProposals": {
+    "kycDialog": {
+      "title": "Identity Verification Required",
+      "description": "You need to complete identity verification (CCCD) before you can hire a freelancer.",
+      "cancel": "Later",
+      "confirm": "Verify Now"
+    },
     "hiringTypeSingleBadge": "Hire One",
     "hiringTypeMultipleBadge": "Hire Multiple ({filled}/{required} positions)",
     "jobFilledBadge": "Filled ({filled}/{required})",
@@ -2140,7 +2146,7 @@
     "viewDetailAction": "View Details →",
     "kycDialog": {
       "title": "Identity Verification Required",
-      "description": "You need to complete identity verification (CCCD) before you can create a new job.",
+      "description": "You need to complete identity verification (CCCD) before you can create, publish, or reopen a job.",
       "cancel": "Later",
       "confirm": "Verify Now"
     }

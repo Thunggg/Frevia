@@ -409,6 +409,11 @@ export class ManageJobService {
     jobId: number,
   ): Promise<JobType> {
     this.assertClientRole(roleName);
+    const isVerified =
+      await this.manageJobRepository.isIdentityVerified(userId);
+    if (!isVerified) {
+      throw ClientIdentityNotVerifiedException();
+    }
 
     const jobDetail = await this.manageJobRepository.getClientJobDetail(
       userId,
@@ -471,6 +476,11 @@ export class ManageJobService {
     jobId: number,
   ): Promise<JobType> {
     this.assertClientRole(roleName);
+    const isVerified =
+      await this.manageJobRepository.isIdentityVerified(userId);
+    if (!isVerified) {
+      throw ClientIdentityNotVerifiedException();
+    }
 
     try {
       const job = await this.manageJobRepository.reopenJob(userId, jobId);
