@@ -243,7 +243,47 @@
 \end{frame}
 
 % ==============================================================================
-% SLIDE 2: TEAM MEMBERS & ORGANIZATION STRUCTURE
+% SLIDE 2: MEET THE DEVELOPMENT TEAM (PORTRAITS & PRESENTER ROLES)
+% ==============================================================================
+\begin{frame}[t]{Meet the Development Team -- Group SEP490\_04}
+  \framesubtitle{5 Capstone Members: Portraits, Domain Ownership \& Defense Presentation Allocation}
+  \vspace{2pt}
+  \centering
+  \begin{tikzpicture}[font=\sffamily]
+    \newcommand{\membercard}[8]{%
+      % #1: x, #2: color, #3: initials, #4: name, #5: id, #6: role, #7: domain, #8: presenting
+      \begin{scope}[shift={(#1,0)}]
+        \fill[bgmid, rounded corners=6pt] (0,0) rectangle (2.68,5.45);
+        \draw[cardborder, line width=0.8pt, rounded corners=6pt] (0,0) rectangle (2.68,5.45);
+        \fill[#2, rounded corners=2pt] (0.08,5.36) rectangle (2.60,5.43);
+        % Photo slot
+        \fill[bgdark, rounded corners=5pt] (0.28,3.26) rectangle (2.40,5.20);
+        \draw[#2, dashed, line width=0.8pt, rounded corners=5pt] (0.28,3.26) rectangle (2.40,5.20);
+        \fill[#2] (1.34,4.45) circle (0.46cm);
+        \node[text=white, font=\fontsize{10}{11}\selectfont\bfseries] at (1.34,4.45) {#3};
+        \node[text=textmuted, font=\fontsize{6.5}{8}\selectfont, align=center] at (1.34,3.62) {Insert Photo\\(3$\times$4)};
+        % Name & ID
+        \node[text=white, font=\fontsize{7.4}{9.0}\selectfont\bfseries, align=center] at (1.34,2.96) {#4};
+        \node[fill=bgdark, draw=#2, line width=0.7pt, rounded corners=3pt, inner xsep=6pt, inner ysep=1.5pt, text=white, font=\fontsize{6.8}{8}\selectfont\bfseries] at (1.34,2.62) {#5};
+        % Role & Domain
+        \node[text=fptgold, font=\fontsize{6.8}{8.2}\selectfont\bfseries, align=center, text width=2.45cm] at (1.34,2.24) {#6};
+        \node[text=textlight, font=\fontsize{6.4}{8.0}\selectfont, align=center, text width=2.42cm] at (1.34,1.62) {#7};
+        % Presenter badge
+        \fill[#2, rounded corners=4pt] (0.14,0.16) rectangle (2.54,1.02);
+        \node[text=white, font=\fontsize{6.2}{7.5}\selectfont\bfseries] at (1.34,0.85) {PRESENTER};
+        \node[text=white, font=\fontsize{6.8}{8.4}\selectfont\bfseries, align=center, text width=2.30cm] at (1.34,0.46) {#8};
+      \end{scope}
+    }
+    \membercard{0.00}{freviagreen}{PKV}{Pham Kha Vy}{CE182254}{Leader $\cdot$ AI \& Test}{Forum, eKYC, AI Mod. (ICEIR 2026) \& QA}{Intro, Ch. I--II\\Ch. IV(b) \& ICEIR}
+    \membercard{2.84}{fptcyan}{NTT}{Nguyen Tien Thuan}{CE181024}{Backend \& QA Lead}{Auth, Dynamic RBAC, Admin \& Arch.}{Ch. IV(a)\\Arch. \& Caching}
+    \membercard{5.68}{fptgold}{TPT}{Tran Phat Tai}{CE181632}{Full-Stack \& AI}{Jobs, Proposals, CV--Job AI \& Parsing}{Ch. III\\Scope \& Actors}
+    \membercard{8.52}{fptorange}{VNT}{Vo Nhut Tin}{CE180619}{Backend \& Escrow}{Contracts, Milestones, Stripe \& Disputes}{Ch. IV(c)\\Contracts \& Escrow}
+    \membercard{11.36}{cardborder}{NLNH}{Nguyen Lu Nhat Huy}{CE181196}{Frontend \& QA}{Profiles, Portfolios, Reviews \& Docs}{Ch. V--VII\\Testing \& Release}
+  \end{tikzpicture}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 3: TEAM MEMBERS & ORGANIZATION STRUCTURE
 % ==============================================================================
 \begin{frame}[t]{Team Members \& Organization Structure}
   \framesubtitle{Group SEP490\_04 (Fall 2026) -- Roles, Responsibilities \& Team Chart}
@@ -295,7 +335,7 @@
     \textbf{Ch. IV (a)} & System Design: Tech Stack, Internal AI Services, Caching \& Async Queue & Nguyen Tien Thuan \\
     \textbf{Ch. IV (b)} & Database Design (Updated Non-Overlapping ERD-ALL) \& AI Pipelines (eKYC / CV) & Pham Kha Vy \\
     \textbf{Ch. IV (c)} & Core Business Flow, Contract \& Stripe Escrow Class/Sequence Design & Vo Nhut Tin \\
-    \textbf{Ch. V--VII} & Testing + Quantitative AI Benchmarks, Deployment, Future Work \& Publication & Nguyen Lu Nhat Huy \\
+    \textbf{Ch. V--VII} & Testing + Quantitative AI Benchmarks, Deployment, Future Work \& 2 Springer Papers & Pham Kha Vy / Nguyen Lu Nhat Huy \\
     \bottomrule
   \end{tabularx}
 \end{frame}
@@ -797,7 +837,7 @@
 % ==============================================================================
 % CHAPTER VII: FUTURE WORK, PUBLICATION & CLOSING
 % ==============================================================================
-\chapterframe{CHAPTER VII}{Future Work, Publication \& Closing}{Strategic Roadmap, Springer Nature Publication, and Live Demonstration}{Nguyen Lu Nhat Huy}
+\chapterframe{CHAPTER VII}{Future Work, Publications \& Closing}{Strategic Roadmap, 2 Springer Nature Publications, and Live Demonstration}{Nguyen Lu Nhat Huy}
 
 \begin{frame}[t]{Strategic Future Directions}
   \framesubtitle{Planned enhancements beyond the Vietnam single-node v1.0 release}
@@ -817,8 +857,33 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}[t]{Research Publication \& Academic Contribution}
-  \framesubtitle{Published Paper in Springer Nature (EAI GOODTECHS 2024 -- LNICST Vol. 648)}
+\begin{frame}[t]{Research Publication (1/2): ICEIR 2026}
+  \framesubtitle{Accepted in Springer Nature LNNS -- Direct Foundation for Frevia AI Moderation}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \cardbox[freviagreen]{6.8cm}{Accepted Paper (Paper ID: 278)}{%
+        \fontsize{7.8}{10.1}\selectfont
+        \bul{\textbf{Status:} \textcolor{freviagreenlight}{\textbf{Accepted (21 Nov 2026 -- Springer Nature LNNS)}}}\\[2.5pt]
+        \bul{\textbf{Title:} \textit{SensitiveAI: An Ablation Study of Optimization Recipes for Vietnamese Hate Speech Detection}}\\[2.5pt]
+        \bul{\textbf{Venue:} 3rd Int. Conf. on Intelligent Computing \& Efficient Information Retrieval (\textbf{ICEIR 2026})}\\[2.5pt]
+        \bul{\textbf{Author:} Pham Kha Vy (Team Leader / AI Developer)}\\[2.5pt]
+        \bul{\textbf{Link to Frevia:} Validates the Vietnamese hate-speech optimization recipes deployed in \texttt{UC-46.01} AI Content Moderation.}
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \vspace{0.55cm}
+      \begin{tikzpicture}
+        \node[draw=freviagreen, fill=white, rounded corners=6pt, line width=1.1pt, inner sep=3pt] {%
+          \includegraphics[width=6.8cm, height=4.80cm, keepaspectratio]{paper_iceir_2026.png}%
+        };
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Research Publication (2/2): EAI GOODTECHS 2024}
+  \framesubtitle{Published in Springer Nature (LNICST Vol. 648, pp. 72--80, 2025)}
   \begin{columns}[T]
     \begin{column}{0.49\textwidth}
       \cardbox[freviagreen]{6.8cm}{Published Research Paper}{%
