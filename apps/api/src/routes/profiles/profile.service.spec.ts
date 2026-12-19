@@ -1,4 +1,4 @@
-import { ForbiddenException } from '@nestjs/common';
+import { BadRequestException, ForbiddenException } from '@nestjs/common';
 import { RoleName } from '@shared/types';
 import { CloudinaryService } from '../../shared/services/cloudinary.service';
 import { AiCvAnalyzerService } from '../../shared/services/ai-cv-analyzer.service';
@@ -34,11 +34,16 @@ describe('ProfileService', () => {
     submitFreelancer: jest.fn(),
   };
   const outbox = { enqueueAndProcess: jest.fn().mockResolvedValue(undefined) };
+  const skillResolver = {
+    resolveSkill: jest.fn(),
+    resolveSkillEntries: jest.fn(),
+    searchByAliases: jest.fn().mockResolvedValue([]),
+  };
   const service = new ProfileService(
     repository as unknown as ProfileRepository,
     {} as CloudinaryService,
     {} as AiCvAnalyzerService,
-    {} as SkillResolverService,
+    skillResolver as unknown as SkillResolverService,
     revisions as unknown as ProfileRevisionService,
     outbox as unknown as EmbeddingOutboxService,
   );
@@ -138,11 +143,12 @@ describe('ProfileService', () => {
     expect(repository.deleteSkill).not.toHaveBeenCalled();
   });
 
-  it('uses the canonical catalog skill when adding a profile skill', async () => {
+  it('uses the canonical catalog skill via SkillResolver when adding a profile skill', async () => {
     repository.findFreelancerProfileById.mockResolvedValue(freelancerProfile());
-    repository.findOrCreateCatalogSkill.mockResolvedValue({
+    skillResolver.resolveSkill.mockResolvedValue({
       id: 3,
       name: 'Next.js',
+      slug: 'nextjs',
     });
     repository.findSkillByProfileIdAndSkillId.mockResolvedValue(null);
     repository.addSkillToProfile.mockResolvedValue({ id: 7 });
@@ -152,11 +158,26 @@ describe('ProfileService', () => {
       proficiencyLevel: 8,
     });
 
-    expect(repository.findOrCreateCatalogSkill).toHaveBeenCalledWith('next.js');
+    expect(skillResolver.resolveSkill).toHaveBeenCalledWith('next.js');
+    expect(repository.findOrCreateCatalogSkill).not.toHaveBeenCalled();
     expect(repository.findSkillByProfileIdAndSkillId).toHaveBeenCalledWith(
       5,
       3,
     );
     expect(repository.addSkillToProfile).toHaveBeenCalledWith(5, 3, 8);
+  });
+
+  it('rejects adding a skill that does not exist in the shared catalog (strict mode)', async () => {
+    repository.findFreelancerProfileById.mockResolvedValue(freelancerProfile());
+    skillResolver.resolveSkill.mockResolvedValue(null);
+
+    await expect(
+      service.addSkill(5, 10, {
+        skillName: 'Made Up Skill XYZ',
+        proficiencyLevel: 7,
+      }),
+    ).rejects.toBeInstanceOf(BadRequestException);
+    expect(repository.findOrCreateCatalogSkill).not.toHaveBeenCalled();
+    expect(repository.addSkillToProfile).not.toHaveBeenCalled();
   });
 });

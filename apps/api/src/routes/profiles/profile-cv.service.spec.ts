@@ -764,17 +764,19 @@ describe('ProfileService CV', () => {
       );
       repository.findCvAnalysisById.mockResolvedValue(cvAnalysisWithProfile());
       repository.findSkillsByProfileId.mockResolvedValue([]);
-      repository.findOrCreateCatalogSkill.mockResolvedValue({
-        id: 42,
-        name: 'React',
-        slug: 'react',
-      });
+      skillResolver.resolveSkillEntries.mockResolvedValue([
+        {
+          name: 'React',
+          skill: { id: 42, name: 'React', slug: 'react' },
+        },
+      ]);
       repository.confirmCvAnalysis.mockResolvedValue({
         profileCompletionPercent: 57,
       });
 
       const result = await service.confirmCvAnalysis(5, 10, 7, confirmedDto);
 
+      expect(repository.findOrCreateCatalogSkill).not.toHaveBeenCalled();
       expect(repository.confirmCvAnalysis).toHaveBeenCalledWith({
         analysisId: 7,
         freelancerProfileId: 5,
@@ -803,6 +805,28 @@ describe('ProfileService CV', () => {
         counts: { skills: 1, experience: 1, education: 0, projects: 0 },
         profileCompletionPercent: 57,
       });
+    });
+
+    it('rejects confirming a skill that is not in the shared Skill catalog (strict mode)', async () => {
+      repository.findFreelancerProfileById.mockResolvedValue(
+        freelancerProfile({ cvUrl: CV_URL }),
+      );
+      repository.findCvAnalysisById.mockResolvedValue(cvAnalysisWithProfile());
+      repository.findSkillsByProfileId.mockResolvedValue([]);
+      skillResolver.resolveSkillEntries.mockResolvedValue([
+        { name: 'Unknown Custom Skill', skill: null },
+      ]);
+
+      await expect(
+        service.confirmCvAnalysis(5, 10, 7, {
+          skills: [{ skillName: 'Unknown Custom Skill', proficiencyLevel: 6 }],
+          experience: [],
+          education: [],
+          projects: [],
+        }),
+      ).rejects.toThrow();
+      expect(repository.findOrCreateCatalogSkill).not.toHaveBeenCalled();
+      expect(repository.confirmCvAnalysis).not.toHaveBeenCalled();
     });
 
     it('throws when the optimistic claim fails (already processed)', async () => {
@@ -968,6 +992,12 @@ describe('ProfileService CV', () => {
           },
         },
       });
+      skillResolver.resolveSkillEntries.mockResolvedValue([
+        {
+          name: 'React',
+          skill: { id: 1, name: 'React', slug: 'react' },
+        },
+      ]);
       repository.createCvAnalysis.mockResolvedValue({
         id: 77,
         status: 'PENDING',
@@ -983,7 +1013,7 @@ describe('ProfileService CV', () => {
         durationMs: 1500,
         warnings: [],
         payload: {
-          skills: [{ name: 'React', proficiencyLevel: 5 }],
+          skills: [{ name: 'React', proficiencyLevel: 5, inCatalog: true }],
           experience: [],
           education: [],
           projects: [],
@@ -1000,7 +1030,7 @@ describe('ProfileService CV', () => {
       expect(repository.createCvAnalysis).toHaveBeenCalled();
       expect(draft.id).toBe(77);
       expect(draft.payload.skills).toEqual([
-        { name: 'React', proficiencyLevel: 5 },
+        { name: 'React', proficiencyLevel: 5, inCatalog: true },
       ]);
     });
   });

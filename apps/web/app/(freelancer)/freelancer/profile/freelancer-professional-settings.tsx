@@ -1576,21 +1576,27 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
                 }}
                 onFocus={() => setIsSkillMenuOpen(true)}
               />
-              {isSkillMenuOpen && availableSkillOptions.length > 0 && (
+              {isSkillMenuOpen && (availableSkillOptions.length > 0 || skillName.trim().length > 0) && (
                 <div className="absolute left-0 right-0 top-full z-50 mt-1 max-h-48 overflow-y-auto rounded-xl border border-border bg-popover p-1 shadow-lg">
-                  {availableSkillOptions.map((opt) => (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      className="w-full rounded-lg px-3 py-1.5 text-left text-xs text-foreground hover:bg-[#D0E1F8]/30 dark:hover:bg-zinc-800"
-                      onClick={() => {
-                        setSkillName(opt.name);
-                        setIsSkillMenuOpen(false);
-                      }}
-                    >
-                      {opt.name}
-                    </button>
-                  ))}
+                  {availableSkillOptions.length > 0 ? (
+                    availableSkillOptions.map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        className="w-full rounded-lg px-3 py-1.5 text-left text-xs text-foreground hover:bg-[#D0E1F8]/30 dark:hover:bg-zinc-800"
+                        onClick={() => {
+                          setSkillName(opt.name);
+                          setIsSkillMenuOpen(false);
+                        }}
+                      >
+                        {opt.name}
+                      </button>
+                    ))
+                  ) : (
+                    <p className="px-3 py-2 text-xs text-muted-foreground">
+                      {t("noCatalogSkillMatch")}
+                    </p>
+                  )}
                 </div>
               )}
             </div>

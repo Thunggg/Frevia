@@ -283,7 +283,15 @@ export class ProfileRepository {
       where: {
         deletedAt: null,
         ...(search && {
-          name: { contains: search, mode: Prisma.QueryMode.insensitive },
+          OR: [
+            { name: { contains: search, mode: Prisma.QueryMode.insensitive } },
+            {
+              description: {
+                contains: search,
+                mode: Prisma.QueryMode.insensitive,
+              },
+            },
+          ],
         }),
       },
       select: { id: true, name: true },

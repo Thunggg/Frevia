@@ -26,6 +26,7 @@ import { SkillResolverService } from '../../shared/services/skill-resolver.servi
 import { ProfileRevisionService } from '../profile-revisions/profile-revision.service';
 import { EmbeddingOutboxService } from '../recommendations/embedding-outbox.service';
 import {
+  CatalogSkillNotFoundException,
   CvAiUnavailableException,
   CvAnalysisNotFoundException,
   CvAnalysisNotPendingException,
@@ -372,6 +373,64 @@ export class ProfileService {
     };
   }
 
+  private async canonicalizeDraftSkills(
+    skills: CvAnalysisPayloadType['skills'],
+  ): Promise<CvAnalysisPayloadType['skills']> {
+    if (
+      skills.length === 0 ||
+      typeof this.skillResolver?.resolveSkillEntries !== 'function'
+    ) {
+      return skills;
+    }
+
+    const entries = await this.skillResolver.resolveSkillEntries(
+      skills.map((skill) => skill.name),
+    );
+    const resolvedByInput = new Map<string, string | null>();
+    for (const entry of entries) {
+      resolvedByInput.set(
+        entry.name.trim().toLowerCase(),
+        entry.skill?.name ?? null,
+      );
+    }
+
+    const deduped = new Map<string, CvAnalysisPayloadType['skills'][number]>();
+    for (const skill of skills) {
+      const inputKey = skill.name.trim().toLowerCase();
+      const catalogName = resolvedByInput.get(inputKey) ?? null;
+      const finalName = catalogName ?? skill.name;
+      const inCatalog = catalogName !== null;
+      const key = finalName.trim().toLowerCase();
+      const prev = deduped.get(key);
+      if (!prev) {
+        deduped.set(key, {
+          ...skill,
+          name: finalName,
+          inCatalog,
+        });
+      } else {
+        deduped.set(key, {
+          ...prev,
+          proficiencyLevel:
+            skill.proficiencyLevel !== null &&
+            (prev.proficiencyLevel === null ||
+              skill.proficiencyLevel > prev.proficiencyLevel)
+              ? skill.proficiencyLevel
+              : prev.proficiencyLevel,
+          confidence:
+            skill.confidence !== null &&
+            (prev.confidence === null || skill.confidence > prev.confidence)
+              ? skill.confidence
+              : prev.confidence,
+          evidence: prev.evidence ?? skill.evidence,
+          inCatalog: Boolean(prev.inCatalog || inCatalog),
+        });
+      }
+    }
+
+    return [...deduped.values()];
+  }
+
   private async persistCvAnalysisDraft(
     cv: {
       id: number;
@@ -381,8 +440,9 @@ export class ProfileService {
     cvUrl: string,
     analysis: AiCvAnalysis,
   ) {
+    const canonicalSkills = await this.canonicalizeDraftSkills(analysis.skills);
     const payload: CvAnalysisPayloadType = {
-      skills: analysis.skills,
+      skills: canonicalSkills,
       experience: analysis.experience,
       education: analysis.education,
       projects: analysis.projects,
@@ -587,7 +647,17 @@ export class ProfileService {
     }
 
     if (!row) throw CvAnalysisNotFoundException();
-    return this.toCvAnalysisDraft(row, cv.cvUrl);
+    const draft = this.toCvAnalysisDraft(row, cv.cvUrl);
+    if (
+      draft.payload.skills.length > 0 &&
+      draft.payload.skills.some((skill) => skill.inCatalog === undefined)
+    ) {
+      draft.payload = {
+        ...draft.payload,
+        skills: await this.canonicalizeDraftSkills(draft.payload.skills),
+      };
+    }
+    return draft;
   }
 
   async confirmCvAnalysis(
@@ -625,12 +695,30 @@ export class ProfileService {
       existingSkills.map((skill) => skill.skillId),
     );
 
+    const requestedSkills = dto.skills ?? [];
+    const resolvedEntries =
+      requestedSkills.length > 0
+        ? await this.skillResolver.resolveSkillEntries(
+            requestedSkills.map((skill) => skill.skillName),
+          )
+        : [];
+    const catalogByInput = new Map<string, { id: number; name: string }>();
+    for (const entry of resolvedEntries) {
+      if (entry.skill) {
+        catalogByInput.set(entry.name.trim().toLowerCase(), entry.skill);
+      }
+    }
+
+    const unknownSkillNames: string[] = [];
     const resolvedSkills: { skillId: number; proficiencyLevel: number }[] = [];
     const seenSkillIds = new Set<number>();
-    for (const skill of dto.skills ?? []) {
-      const catalog = await this.profileRepository.findOrCreateCatalogSkill(
-        skill.skillName,
-      );
+    for (const skill of requestedSkills) {
+      const normalizedKey = skill.skillName.trim().toLowerCase();
+      const catalog = catalogByInput.get(normalizedKey);
+      if (!catalog) {
+        unknownSkillNames.push(skill.skillName.trim());
+        continue;
+      }
       if (existingSkillIds.has(catalog.id) || seenSkillIds.has(catalog.id)) {
         continue;
       }
@@ -639,6 +727,9 @@ export class ProfileService {
         skillId: catalog.id,
         proficiencyLevel: skill.proficiencyLevel,
       });
+    }
+    if (unknownSkillNames.length > 0) {
+      throw CatalogSkillNotFoundException(unknownSkillNames);
     }
 
     const experience = (dto.experience ?? [])
@@ -937,7 +1028,31 @@ export class ProfileService {
   }
 
   async searchSkillSuggestions(search?: string) {
-    return this.profileRepository.searchActiveCatalogSkills(search?.trim());
+    const trimmed = search?.trim();
+    const direct =
+      await this.profileRepository.searchActiveCatalogSkills(trimmed);
+    if (
+      !trimmed ||
+      typeof this.skillResolver?.searchByAliases !== 'function'
+    ) {
+      return direct;
+    }
+
+    const aliasHits = await this.skillResolver.searchByAliases(trimmed);
+    if (aliasHits.length === 0) {
+      return direct;
+    }
+
+    const merged = new Map<number, { id: number; name: string }>();
+    for (const hit of aliasHits) {
+      merged.set(hit.id, { id: hit.id, name: hit.name });
+    }
+    for (const item of direct) {
+      if (!merged.has(item.id)) {
+        merged.set(item.id, item);
+      }
+    }
+    return [...merged.values()].slice(0, 50);
   }
 
   async addSkill(
@@ -955,10 +1070,11 @@ export class ProfileService {
       throw ProfileForbiddenException();
     }
 
-    // Chuẩn hoá về skill trong catalog: kỹ năng gõ tự do chưa tồn tại sẽ được tạo mới
-    const catalogSkill = await this.profileRepository.findOrCreateCatalogSkill(
-      dto.skillName,
-    );
+    // Chế độ Chặt: chỉ cho phép gắn kỹ năng đã tồn tại trong bảng Skill dùng chung
+    const catalogSkill = await this.skillResolver.resolveSkill(dto.skillName);
+    if (!catalogSkill) {
+      throw CatalogSkillNotFoundException([dto.skillName.trim()]);
+    }
 
     const existingSkill =
       await this.profileRepository.findSkillByProfileIdAndSkillId(

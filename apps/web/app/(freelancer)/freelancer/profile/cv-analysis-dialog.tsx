@@ -39,7 +39,12 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+type SkillOption = {
+  id: number;
+  name: string;
+};
 
 type SkillRow = {
   selected: boolean;
@@ -47,6 +52,7 @@ type SkillRow = {
   proficiencyLevel: number;
   confidence: number | null;
   evidence: string | null;
+  inCatalog: boolean;
 };
 
 type ExperienceRow = {
@@ -114,6 +120,7 @@ export function CvAnalysisDialog({
     "POST",
     "/api/profiles/:id/cv/analysis/:analysisId/discard",
   );
+  const canSuggestSkills = can("GET", "/api/profiles/skills/suggestions");
 
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [discardOpen, setDiscardOpen] = useState(false);
@@ -123,21 +130,33 @@ export function CvAnalysisDialog({
   );
 
   const [skills, setSkills] = useState<SkillRow[]>([]);
+  const [activeSkillIdx, setActiveSkillIdx] = useState<number | null>(null);
+  const [skillOptions, setSkillOptions] = useState<SkillOption[]>([]);
+  const [loadingSkillOptions, setLoadingSkillOptions] = useState(false);
+  const skillComboContainerRef = useRef<HTMLDivElement>(null);
   const [experience, setExperience] = useState<ExperienceRow[]>([]);
   const [education, setEducation] = useState<EducationRow[]>([]);
   const [projects, setProjects] = useState<ProjectRow[]>([]);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      setActiveSkillIdx(null);
+      setSkillOptions([]);
+      return;
+    }
 
     setSkills(
-      draft.payload.skills.map((s) => ({
-        selected: s.confidence === null || s.confidence >= 0.5,
-        name: s.name,
-        proficiencyLevel: s.proficiencyLevel ?? 5,
-        confidence: s.confidence,
-        evidence: s.evidence,
-      })),
+      draft.payload.skills.map((s) => {
+        const inCatalog = s.inCatalog !== false;
+        return {
+          selected: inCatalog && (s.confidence === null || s.confidence >= 0.5),
+          name: s.name,
+          proficiencyLevel: s.proficiencyLevel ?? 5,
+          confidence: s.confidence,
+          evidence: s.evidence,
+          inCatalog,
+        };
+      }),
     );
     setExperience(
       draft.payload.experience.map((e) => ({
@@ -173,6 +192,44 @@ export function CvAnalysisDialog({
     );
   }, [open, draft]);
 
+  const activeSkillQuery =
+    activeSkillIdx !== null ? (skills[activeSkillIdx]?.name ?? "") : "";
+
+  useEffect(() => {
+    if (!open || activeSkillIdx === null || !canSuggestSkills) return;
+    let ignore = false;
+    setLoadingSkillOptions(true);
+    const timeout = setTimeout(async () => {
+      try {
+        const res = await profileApiRequest.searchSkillSuggestions(
+          activeSkillQuery.trim(),
+        );
+        if (!ignore && res.success) {
+          setSkillOptions(res.data);
+        }
+      } catch {
+        if (!ignore) setSkillOptions([]);
+      } finally {
+        if (!ignore) setLoadingSkillOptions(false);
+      }
+    }, activeSkillQuery.trim() ? 200 : 0);
+
+    return () => {
+      ignore = true;
+      clearTimeout(timeout);
+    };
+  }, [open, activeSkillIdx, activeSkillQuery, canSuggestSkills]);
+
+  useEffect(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (!skillComboContainerRef.current?.contains(e.target as Node)) {
+        setActiveSkillIdx(null);
+      }
+    };
+    document.addEventListener("mousedown", handleOutside);
+    return () => document.removeEventListener("mousedown", handleOutside);
+  }, []);
+
   const hasWarnings = draft.meta.warnings.length > 0 || draft.meta.ocrUsed;
   const hasOcrNote =
     draft.meta.ocrUsed ||
@@ -183,6 +240,14 @@ export function CvAnalysisDialog({
 
   const handleConfirm = async () => {
     if (!canConfirm) return;
+    const hasInvalidCatalogSkill = skills.some(
+      (s) => s.selected && s.name.trim() && !s.inCatalog,
+    );
+    if (hasInvalidCatalogSkill) {
+      setConfirmOpen(false);
+      toastError({ message: t("selectCatalogSkillsWarning") });
+      return;
+    }
     setSubmitting(true);
     setPendingAction("confirm");
     try {
@@ -374,7 +439,7 @@ export function CvAnalysisDialog({
                   {t("emptySection")}
                 </p>
               ) : (
-                <div className="space-y-2">
+                <div className="space-y-2" ref={skillComboContainerRef}>
                   {skills.map((s, idx) => (
                     <div
                       key={idx}
@@ -396,18 +461,74 @@ export function CvAnalysisDialog({
                         />
                         <div className="flex-1 space-y-2">
                           <div className="grid gap-2 sm:grid-cols-2">
-                            <Input
-                              className="h-9 rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
-                              value={s.name}
-                              onChange={(e) =>
-                                setSkills((prev) =>
-                                  prev.map((x, i) =>
-                                    i === idx ? { ...x, name: e.target.value } : x,
-                                  ),
-                                )
-                              }
-                              placeholder={t("skillName")}
-                            />
+                            <div className="relative">
+                              <Input
+                                autoComplete="off"
+                                className={`h-9 rounded-none bg-[#ffffff] shadow-none dark:bg-[#121416] ${
+                                  s.inCatalog
+                                    ? "border-[#090a0c]/15 dark:border-white/12"
+                                    : "border-amber-500/60 dark:border-amber-400/50"
+                                }`}
+                                value={s.name}
+                                onFocus={() => setActiveSkillIdx(idx)}
+                                onChange={(e) => {
+                                  const nextVal = e.target.value;
+                                  setActiveSkillIdx(idx);
+                                  setSkills((prev) =>
+                                    prev.map((x, i) =>
+                                      i === idx
+                                        ? {
+                                            ...x,
+                                            name: nextVal,
+                                            inCatalog: false,
+                                          }
+                                        : x,
+                                    ),
+                                  );
+                                }}
+                                placeholder={t("skillCatalogHint")}
+                              />
+                              {activeSkillIdx === idx && canSuggestSkills && (
+                                <div className="absolute left-0 right-0 top-full z-50 mt-1 max-h-44 overflow-y-auto rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-1 shadow-lg dark:border-white/15 dark:bg-[#121416]">
+                                  {loadingSkillOptions ? (
+                                    <div className="flex items-center gap-2 px-2.5 py-1.5 text-xs text-[#686c72] dark:text-[#9a9fa5]">
+                                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                                      <span>...</span>
+                                    </div>
+                                  ) : skillOptions.length > 0 ? (
+                                    skillOptions.map((opt) => (
+                                      <button
+                                        key={opt.id}
+                                        type="button"
+                                        className="w-full px-2.5 py-1.5 text-left text-xs text-foreground hover:bg-[#0069d3]/10 dark:hover:bg-[#388efa]/15"
+                                        onMouseDown={(e) => e.preventDefault()}
+                                        onClick={() => {
+                                          setSkills((prev) =>
+                                            prev.map((x, i) =>
+                                              i === idx
+                                                ? {
+                                                    ...x,
+                                                    name: opt.name,
+                                                    inCatalog: true,
+                                                    selected: true,
+                                                  }
+                                                : x,
+                                            ),
+                                          );
+                                          setActiveSkillIdx(null);
+                                        }}
+                                      >
+                                        {opt.name}
+                                      </button>
+                                    ))
+                                  ) : (
+                                    <div className="px-2.5 py-1.5 text-xs text-[#686c72] dark:text-[#9a9fa5]">
+                                      {t("noCatalogMatch")}
+                                    </div>
+                                  )}
+                                </div>
+                              )}
+                            </div>
                             <select
                               value={s.proficiencyLevel}
                               onChange={(e) =>
@@ -428,11 +549,24 @@ export function CvAnalysisDialog({
                               ))}
                             </select>
                           </div>
-                          {s.confidence !== null && s.confidence < 0.5 && (
-                            <span className="inline-flex items-center gap-1 rounded-none border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.04em] text-amber-700 dark:text-amber-300">
-                              {t("lowConfidence")}
-                            </span>
-                          )}
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            {s.inCatalog ? (
+                              <span className="inline-flex items-center gap-1 rounded-none border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.04em] text-emerald-700 dark:text-emerald-300">
+                                <Check className="h-3 w-3" />
+                                {t("inCatalogBadge")}
+                              </span>
+                            ) : (
+                              <span className="inline-flex items-center gap-1 rounded-none border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.04em] text-amber-700 dark:text-amber-300">
+                                <AlertTriangle className="h-3 w-3" />
+                                {t("notInCatalogBadge")}
+                              </span>
+                            )}
+                            {s.confidence !== null && s.confidence < 0.5 && (
+                              <span className="inline-flex items-center gap-1 rounded-none border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.04em] text-amber-700 dark:text-amber-300">
+                                {t("lowConfidence")}
+                              </span>
+                            )}
+                          </div>
                           {s.evidence && (
                             <p className="text-xs text-[#686c72] dark:text-[#9a9fa5]">
                               <span className="font-medium">{t("evidence")}:</span>{" "}

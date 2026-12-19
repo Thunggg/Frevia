@@ -103,6 +103,7 @@ export const CvAnalysisSkillSchema = z.object({
   proficiencyLevel: z.number().int().min(1).max(10).nullable(),
   confidence: z.number().min(0).max(1).nullable(),
   evidence: z.string().max(200).nullable(),
+  inCatalog: z.boolean().optional(),
 });
 
 export const CvAnalysisExperienceSchema = z.object({
