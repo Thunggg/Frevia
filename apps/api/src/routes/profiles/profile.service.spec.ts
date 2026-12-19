@@ -98,7 +98,7 @@ describe('ProfileService', () => {
     );
   });
 
-  it('indexes the general profile ID after deleting a skill', async () => {
+  it('indexes the FreelancerProfile ID (matching RecommendationRepository & PgVectorStore) after deleting a skill', async () => {
     repository.findSkillById.mockResolvedValue({
       freelancerProfile: { id: 99, profile: { id: 5, userId: 10 } },
     });
@@ -107,7 +107,7 @@ describe('ProfileService', () => {
     expect(outbox.enqueueAndProcess).toHaveBeenCalledWith({
       eventType: 'UPSERT',
       documentType: 'CV',
-      documentId: 5,
+      documentId: 99,
     });
   });
 

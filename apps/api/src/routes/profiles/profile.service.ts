@@ -133,10 +133,11 @@ export class ProfileService {
       const oldPath = this.resolveLocalCvPath(freelancerProfile.cvUrl);
       if (oldPath) await unlink(oldPath).catch(() => undefined);
     }
+    const freelancerDocId = cv.id ?? profile.freelancerProfile?.id ?? profile.id;
     await this.embeddingOutbox.enqueueAndProcess({
       eventType: 'UPSERT',
       documentType: 'CV',
-      documentId: profile.id,
+      documentId: freelancerDocId,
     });
     const isProtectedUrl =
       cv.cvUrl?.startsWith('local://') ||
@@ -164,10 +165,11 @@ export class ProfileService {
 
     await this.profileRepository.clearCv(profile.id);
     this.activeCvParseJobs.delete(profileId);
+    // Deleting the PDF CV file does not delete the FreelancerProfile; re-index remaining profile data
     await this.embeddingOutbox.enqueueAndProcess({
-      eventType: 'DELETE',
+      eventType: 'UPSERT',
       documentType: 'CV',
-      documentId: profile.id,
+      documentId: cv.id ?? profile.id,
     });
     return { message: 'CV deleted successfully.' };
   }
@@ -793,7 +795,7 @@ export class ProfileService {
     await this.embeddingOutbox.enqueueAndProcess({
       eventType: 'UPSERT',
       documentType: 'CV',
-      documentId: profile.id,
+      documentId: analysis.freelancerProfile.id,
     });
 
     return {
@@ -1010,7 +1012,7 @@ export class ProfileService {
     await this.embeddingOutbox.enqueueAndProcess({
       eventType: 'UPSERT',
       documentType: 'CV',
-      documentId: profile.id,
+      documentId: profile.freelancerProfile?.id ?? profile.id,
     });
     return this.profileRevisionService.directUpdateResult(
       updated?.profileCompletionPercent ?? profile.profileCompletionPercent,
@@ -1099,7 +1101,7 @@ export class ProfileService {
     await this.embeddingOutbox.enqueueAndProcess({
       eventType: 'UPSERT',
       documentType: 'CV',
-      documentId: profile.id,
+      documentId: profile.freelancerProfile?.id ?? profile.id,
     });
     return result;
   }
@@ -1118,7 +1120,7 @@ export class ProfileService {
     await this.embeddingOutbox.enqueueAndProcess({
       eventType: 'UPSERT',
       documentType: 'CV',
-      documentId: skill.freelancerProfile.profile.id,
+      documentId: skill.freelancerProfile.id ?? skill.freelancerProfile.profile.id,
     });
     return result;
   }
