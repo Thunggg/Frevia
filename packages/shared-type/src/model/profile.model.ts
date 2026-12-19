@@ -209,6 +209,8 @@ export const CvAnalysisConfirmSchema = z
 export const CvAnalysisConfirmResultSchema = z.object({
   message: z.string(),
   status: CvAnalysisStatusEnum,
+  reviewRequired: z.boolean().optional(),
+  revisionId: z.number().optional(),
   counts: z.object({
     skills: z.number(),
     experience: z.number(),

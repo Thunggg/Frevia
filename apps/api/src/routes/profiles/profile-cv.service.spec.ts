@@ -159,6 +159,9 @@ describe('ProfileService CV', () => {
     resolveSkills: jest.Mock;
     resolveSkillEntries: jest.Mock;
   };
+  let profileRevisionService: {
+    submitCvImport: jest.Mock;
+  };
   let recommendationIndex: {
     enqueueAndProcess: jest.Mock;
   };
@@ -203,6 +206,9 @@ describe('ProfileService CV', () => {
       resolveSkills: jest.fn().mockResolvedValue([]),
       resolveSkillEntries: jest.fn().mockResolvedValue([]),
     };
+    profileRevisionService = {
+      submitCvImport: jest.fn(),
+    };
     recommendationIndex = {
       enqueueAndProcess: jest.fn().mockResolvedValue(undefined),
     };
@@ -214,7 +220,7 @@ describe('ProfileService CV', () => {
       cloudinary as unknown as CloudinaryService,
       cvAnalyzer as unknown as AiCvAnalyzerService,
       skillResolver as unknown as SkillResolverService,
-      {} as ProfileRevisionService,
+      profileRevisionService as unknown as ProfileRevisionService,
       recommendationIndex as unknown as EmbeddingOutboxService,
       undefined,
       appNotification as unknown as AppNotificationService,
@@ -758,7 +764,7 @@ describe('ProfileService CV', () => {
       ).rejects.toEqual(CvAnalysisStaleException());
     });
 
-    it('writes the confirmed data, recomputes strength and syncs the index', async () => {
+    it('submits confirmed CV data to Admin ProfileRevision queue instead of writing directly', async () => {
       repository.findFreelancerProfileById.mockResolvedValue(
         freelancerProfile({ cvUrl: CV_URL }),
       );
@@ -770,17 +776,22 @@ describe('ProfileService CV', () => {
           skill: { id: 42, name: 'React', slug: 'react' },
         },
       ]);
-      repository.confirmCvAnalysis.mockResolvedValue({
+      profileRevisionService.submitCvImport.mockResolvedValue({
+        revision: { id: 301, status: 'PENDING' },
         profileCompletionPercent: 57,
       });
 
       const result = await service.confirmCvAnalysis(5, 10, 7, confirmedDto);
 
       expect(repository.findOrCreateCatalogSkill).not.toHaveBeenCalled();
-      expect(repository.confirmCvAnalysis).toHaveBeenCalledWith({
-        analysisId: 7,
+      expect(repository.confirmCvAnalysis).not.toHaveBeenCalled();
+      expect(recommendationIndex.enqueueAndProcess).not.toHaveBeenCalled();
+      expect(profileRevisionService.submitCvImport).toHaveBeenCalledWith({
+        userId: 10,
+        profileId: 5,
         freelancerProfileId: 5,
-        skills: [{ skillId: 42, proficiencyLevel: 8 }],
+        analysisId: 7,
+        skills: [{ skillId: 42, skillName: 'React', proficiencyLevel: 8 }],
         experience: [
           {
             title: 'Frontend Developer',
@@ -794,14 +805,11 @@ describe('ProfileService CV', () => {
         education: [],
         projects: [],
       });
-      expect(recommendationIndex.enqueueAndProcess).toHaveBeenCalledWith({
-        eventType: 'UPSERT',
-        documentType: 'CV',
-        documentId: 5,
-      });
       expect(result).toEqual({
-        message: 'Success.CvAnalysisConfirmed',
+        message: 'Success.ProfileRevisionSubmitted',
         status: 'CONFIRMED',
+        reviewRequired: true,
+        revisionId: 301,
         counts: { skills: 1, experience: 1, education: 0, projects: 0 },
         profileCompletionPercent: 57,
       });
@@ -826,10 +834,10 @@ describe('ProfileService CV', () => {
         }),
       ).rejects.toThrow();
       expect(repository.findOrCreateCatalogSkill).not.toHaveBeenCalled();
-      expect(repository.confirmCvAnalysis).not.toHaveBeenCalled();
+      expect(profileRevisionService.submitCvImport).not.toHaveBeenCalled();
     });
 
-    it('applies user-edited summary with overwriteBio=true and respects summary=null opt-out', async () => {
+    it('forwards user-edited summary with overwriteBio=true and respects summary=null opt-out', async () => {
       repository.findFreelancerProfileById.mockResolvedValue(
         freelancerProfile({ cvUrl: CV_URL }),
       );
@@ -845,7 +853,8 @@ describe('ProfileService CV', () => {
         }),
       );
       repository.findSkillsByProfileId.mockResolvedValue([]);
-      repository.confirmCvAnalysis.mockResolvedValue({
+      profileRevisionService.submitCvImport.mockResolvedValue({
+        revision: { id: 302, status: 'PENDING' },
         profileCompletionPercent: 60,
       });
 
@@ -855,26 +864,26 @@ describe('ProfileService CV', () => {
         experience: [],
       });
 
-      expect(repository.confirmCvAnalysis).toHaveBeenCalledWith(
+      expect(profileRevisionService.submitCvImport).toHaveBeenCalledWith(
         expect.objectContaining({
           summary: 'Edited summary by freelancer',
           overwriteBio: true,
         }),
       );
 
-      repository.confirmCvAnalysis.mockClear();
+      profileRevisionService.submitCvImport.mockClear();
       await service.confirmCvAnalysis(5, 10, 7, {
         summary: null,
         skills: [],
         experience: [],
       });
 
-      expect(repository.confirmCvAnalysis).toHaveBeenCalledWith(
+      expect(profileRevisionService.submitCvImport).toHaveBeenCalledWith(
         expect.objectContaining({
           summary: null,
         }),
       );
-      expect(repository.confirmCvAnalysis).not.toHaveBeenCalledWith(
+      expect(profileRevisionService.submitCvImport).not.toHaveBeenCalledWith(
         expect.objectContaining({ overwriteBio: true }),
       );
     });
@@ -885,7 +894,7 @@ describe('ProfileService CV', () => {
       );
       repository.findCvAnalysisById.mockResolvedValue(cvAnalysisWithProfile());
       repository.findSkillsByProfileId.mockResolvedValue([]);
-      repository.confirmCvAnalysis.mockResolvedValue(null);
+      profileRevisionService.submitCvImport.mockResolvedValue(null);
 
       await expect(
         service.confirmCvAnalysis(5, 10, 7, { skills: [], experience: [] }),

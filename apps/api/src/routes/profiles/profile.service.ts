@@ -712,7 +712,11 @@ export class ProfileService {
     }
 
     const unknownSkillNames: string[] = [];
-    const resolvedSkills: { skillId: number; proficiencyLevel: number }[] = [];
+    const resolvedSkills: {
+      skillId: number;
+      skillName: string;
+      proficiencyLevel: number;
+    }[] = [];
     const seenSkillIds = new Set<number>();
     for (const skill of requestedSkills) {
       const normalizedKey = skill.skillName.trim().toLowerCase();
@@ -727,6 +731,7 @@ export class ProfileService {
       seenSkillIds.add(catalog.id);
       resolvedSkills.push({
         skillId: catalog.id,
+        skillName: catalog.name,
         proficiencyLevel: skill.proficiencyLevel,
       });
     }
@@ -790,9 +795,13 @@ export class ProfileService {
       summary = rawPayload.summary;
     }
 
-    const result = await this.profileRepository.confirmCvAnalysis({
-      analysisId,
+    // Mọi thao tác áp dụng CV đều đi qua hàng đợi Admin duyệt (`ProfileRevision`).
+    // Chỉ khi Admin approve thì dữ liệu mới ghi vào hồ sơ thật và kích hoạt EmbeddingOutboxEvent.
+    const result = await this.profileRevisionService.submitCvImport({
+      userId,
+      profileId: profile.id,
       freelancerProfileId: analysis.freelancerProfile.id,
+      analysisId,
       skills: resolvedSkills,
       experience,
       education,
@@ -802,15 +811,11 @@ export class ProfileService {
     });
     if (!result) throw CvAnalysisNotPendingException();
 
-    await this.embeddingOutbox.enqueueAndProcess({
-      eventType: 'UPSERT',
-      documentType: 'CV',
-      documentId: analysis.freelancerProfile.id,
-    });
-
     return {
-      message: ProfileMessage.CV_ANALYSIS_CONFIRMED,
+      message: ProfileMessage.PROFILE_REVISION_SUBMITTED,
       status: 'CONFIRMED' as const,
+      reviewRequired: true,
+      revisionId: result.revision.id,
       counts: {
         skills: resolvedSkills.length,
         experience: experience.length,

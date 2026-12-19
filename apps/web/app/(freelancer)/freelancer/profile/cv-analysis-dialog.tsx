@@ -335,7 +335,11 @@ export function CvAnalysisDialog({
         draft.id,
         payload,
       );
-      toastSuccess({ message: t("confirmedToast") });
+      toastSuccess({
+        message: res.data.reviewRequired
+          ? t("submittedForReviewToast")
+          : t("confirmedToast"),
+      });
       onOpenChange(false);
       onConfirmed(res.data.profileCompletionPercent);
     } catch (error) {
@@ -1035,7 +1039,7 @@ export function CvAnalysisDialog({
           <AlertDialogHeader>
             <AlertDialogTitle>{t("confirmAction")}</AlertDialogTitle>
             <AlertDialogDescription>
-              {selectedCount} items will be added to your profile. Continue?
+              {t("confirmReviewDescription", { count: selectedCount })}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
