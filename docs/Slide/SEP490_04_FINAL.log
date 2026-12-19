@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.12) (preloaded format=xelatex 2026.11.1)  9 DEC 2026 12:50
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.12) (preloaded format=xelatex 2026.11.1)  11 DEC 2026 22:21
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1407,18 +1407,396 @@ LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <4.59999> not available
 [1
 
 ]
-LaTeX Font Info:    Calculating math sizes for size <8.3> on input line 278.
+! Illegal parameter number in definition of \iterate.
+<to be read again> 
+                   1
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+! Illegal parameter number in definition of \iterate.
+<to be read again> 
+                   2
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+! Illegal parameter number in definition of \iterate.
+<to be read again> 
+                   2
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+! Illegal parameter number in definition of \iterate.
+<to be read again> 
+                   2
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+! Illegal parameter number in definition of \iterate.
+<to be read again> 
+                   3
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+! Illegal parameter number in definition of \iterate.
+<to be read again> 
+                   4
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+! Illegal parameter number in definition of \iterate.
+<to be read again> 
+                   2
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+! Illegal parameter number in definition of \iterate.
+<to be read again> 
+                   5
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+! Illegal parameter number in definition of \iterate.
+<to be read again> 
+                   6
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+! Illegal parameter number in definition of \iterate.
+<to be read again> 
+                   7
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+! Illegal parameter number in definition of \iterate.
+<to be read again> 
+                   2
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+! Illegal parameter number in definition of \iterate.
+<to be read again> 
+                   8
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+! Illegal parameter number in definition of \iterate.
+<to be read again> 
+                   1
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+! Illegal parameter number in definition of \iterate.
+<to be read again> 
+                   2
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+! Illegal parameter number in definition of \iterate.
+<to be read again> 
+                   2
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+! Illegal parameter number in definition of \iterate.
+<to be read again> 
+                   2
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+! Illegal parameter number in definition of \iterate.
+<to be read again> 
+                   3
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+! Illegal parameter number in definition of \iterate.
+<to be read again> 
+                   4
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+! Illegal parameter number in definition of \iterate.
+<to be read again> 
+                   2
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+! Illegal parameter number in definition of \iterate.
+<to be read again> 
+                   5
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+! Illegal parameter number in definition of \iterate.
+<to be read again> 
+                   6
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+! Illegal parameter number in definition of \iterate.
+<to be read again> 
+                   7
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+! Illegal parameter number in definition of \iterate.
+<to be read again> 
+                   2
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+! Illegal parameter number in definition of \iterate.
+<to be read again> 
+                   8
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+! Illegal parameter number in definition of \beamer@doifinframe.
+<to be read again> 
+                   1
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+! Illegal parameter number in definition of \beamer@doifinframe.
+<to be read again> 
+                   2
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+! Illegal parameter number in definition of \beamer@doifinframe.
+<to be read again> 
+                   2
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+! Illegal parameter number in definition of \beamer@doifinframe.
+<to be read again> 
+                   2
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+! Illegal parameter number in definition of \beamer@doifinframe.
+<to be read again> 
+                   3
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+! Illegal parameter number in definition of \beamer@doifinframe.
+<to be read again> 
+                   4
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+! Illegal parameter number in definition of \beamer@doifinframe.
+<to be read again> 
+                   2
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+! Illegal parameter number in definition of \beamer@doifinframe.
+<to be read again> 
+                   5
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+! Illegal parameter number in definition of \beamer@doifinframe.
+<to be read again> 
+                   6
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+! Illegal parameter number in definition of \beamer@doifinframe.
+<to be read again> 
+                   7
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+! Illegal parameter number in definition of \beamer@doifinframe.
+<to be read again> 
+                   2
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+! Illegal parameter number in definition of \beamer@doifinframe.
+<to be read again> 
+                   8
+l.283 \end{frame}
+                 
+You meant to type ## instead of #, right?
+Or maybe a } was forgotten somewhere earlier, and things
+are all screwed up? I'm going to assume that you meant ##.
+
+LaTeX Font Info:    Calculating math sizes for size <6.5> on input line 283.
+
+LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <6.5> not available
+(Font)              size <6> substituted on input line 283.
+
+
+LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <4.54997> not available
+(Font)              size <5> substituted on input line 283.
+
+
+LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <3.25> not available
+(Font)              size <5> substituted on input line 283.
+
+
+LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <6.5> not available
+(Font)              size <6> substituted on input line 283.
+
+
+LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <4.54997> not available
+(Font)              size <5> substituted on input line 283.
+
+
+LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <3.25> not available
+(Font)              size <5> substituted on input line 283.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <6.5> not available
+(Font)              size <6> substituted on input line 283.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <4.54997> not available
+(Font)              size <5> substituted on input line 283.
+
+LaTeX Font Info:    Calculating math sizes for size <6.8> on input line 283.
+
+LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <3.4> not available
+(Font)              size <5> substituted on input line 283.
+
+
+LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <3.4> not available
+(Font)              size <5> substituted on input line 283.
+
+File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
+<../../apps/web/public/frevia-mark.png>
+File: ../Report 4/images/school_logo.png Graphic file (type bmp)
+<../Report 4/images/school_logo.png>
+
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 283--283
+[][][][][]  
+ []
+
+[2
+
+]
+LaTeX Font Info:    Calculating math sizes for size <8.3> on input line 318.
 
 
 LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <4.15> not available
-(Font)              size <5> substituted on input line 278.
+(Font)              size <5> substituted on input line 318.
 
 
 LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <4.15> not available
-(Font)              size <5> substituted on input line 278.
+(Font)              size <5> substituted on input line 318.
 
 
-Overfull \hbox (58.61026pt too wide) in paragraph at lines 278--278
+Overfull \hbox (58.61026pt too wide) in paragraph at lines 318--318
 [][]  
  []
 
@@ -1429,55 +1807,74 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 278--278
-[][][][][]  
- []
-
-[2
-
-]
-File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
-<../../apps/web/public/frevia-mark.png>
-File: ../Report 4/images/school_logo.png Graphic file (type bmp)
-<../Report 4/images/school_logo.png>
-
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 301--301
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 318--318
 [][][][][]  
  []
 
 [3
 
 ]
+Underfull \hbox (badness 10000) in paragraph at lines 341--341
+[]|\TU/SegoeUI(0)/m/n/8.8 Project Introduction, Vietnam Target Market &
+ []
+
+
+Underfull \hbox (badness 2608) in paragraph at lines 341--341
+[]|\TU/SegoeUI(0)/m/n/8.8 Project Management, 12-Week Scrum Timeline &
+ []
+
+
+Underfull \hbox (badness 3407) in paragraph at lines 341--341
+[]|\TU/SegoeUI(0)/m/n/8.8 System Design: Tech Stack, Internal AI Services,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 341--341
+[]|\TU/SegoeUI(0)/m/n/8.8 Core Business Flow, Contract & Stripe Escrow
+ []
+
 File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 <../../apps/web/public/frevia-mark.png>
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
- [4
 
-]
-File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
-<../../apps/web/public/frevia-mark.png>
-File: ../Report 4/images/school_logo.png Graphic file (type bmp)
-<../Report 4/images/school_logo.png>
-
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 330--330
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 341--341
 [][][][][]  
  []
 
-[5
+[4
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 350--350
+File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
+<../../apps/web/public/frevia-mark.png>
+File: ../Report 4/images/school_logo.png Graphic file (type bmp)
+<../Report 4/images/school_logo.png>
+ [5
+
+]
+File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
+<../../apps/web/public/frevia-mark.png>
+File: ../Report 4/images/school_logo.png Graphic file (type bmp)
+<../Report 4/images/school_logo.png>
+
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 370--370
+[][][][][]  
+ []
+
+[6
+
+]
+Underfull \hbox (badness 10000) in paragraph at lines 390--390
 []|\TU/SegoeUI(0)/m/n/8.1 Heavy inbound SEO/paid gig marketing,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 350--350
+Underfull \hbox (badness 10000) in paragraph at lines 390--390
 \TU/SegoeUI(0)/m/n/8.1 pre-packaged catalog discovery, lump-sum
  []
 
 
-Underfull \hbox (badness 2020) in paragraph at lines 350--350
+Underfull \hbox (badness 2020) in paragraph at lines 390--390
 \TU/SegoeUI(0)/m/n/8.1 covers Stripe ($\OMS/cmsy/m/n/8 ^^Y \OT1/cmr/m/n/8 2\OML
 /cmm/m/it/8 :\OT1/cmr/m/n/8 9[] + $0\OML/cmm/m/it/8 :\OT1/cmr/m/n/8 30$ \TU/Seg
 oeUI(0)/m/n/8.1 + Connect),
@@ -1488,75 +1885,75 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 350--350
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 390--390
 [][][][][]  
  []
 
-[6
+[7
 
 ]
 File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 <../../apps/web/public/frevia-mark.png>
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
- [7
+ [8
 
 ]
-LaTeX Font Info:    Calculating math sizes for size <7.9> on input line 386.
+LaTeX Font Info:    Calculating math sizes for size <7.9> on input line 426.
 
 
 LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <5.52997> not available
-(Font)              size <6> substituted on input line 386.
+(Font)              size <6> substituted on input line 426.
 
 
 LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <3.95> not available
-(Font)              size <5> substituted on input line 386.
+(Font)              size <5> substituted on input line 426.
 
 
 LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <5.52997> not available
-(Font)              size <6> substituted on input line 386.
+(Font)              size <6> substituted on input line 426.
 
 
 LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <3.95> not available
-(Font)              size <5> substituted on input line 386.
+(Font)              size <5> substituted on input line 426.
 
 
 LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <5.52997> not available
-(Font)              size <6> substituted on input line 386.
+(Font)              size <6> substituted on input line 426.
 
 LaTeX Font Info:    Font shape `TU/Consolas(0)/m/n' will be
-(Font)              scaled to size 6.55197pt on input line 386.
+(Font)              scaled to size 6.55197pt on input line 426.
 File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 <../../apps/web/public/frevia-mark.png>
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 386--386
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 426--426
 [][][][][]  
  []
 
-[8
+[9
 
 ]
 File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 <../../apps/web/public/frevia-mark.png>
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
- [9
+ [10
 
 ]
 LaTeX Font Info:    Font shape `TU/Consolas(0)/m/n' will be
-(Font)              scaled to size 6.71997pt on input line 417.
+(Font)              scaled to size 6.71997pt on input line 457.
 File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 <../../apps/web/public/frevia-mark.png>
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 417--417
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 457--457
 [][][][][]  
  []
 
-[10
+[11
 
 ]
 File: ../Report 3/image/context_diagram/frevia-context-diagram.pdf Graphic file
@@ -1567,17 +1964,17 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 419--419
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 459--459
 [][][][][]  
  []
 
-[11
+[12
 
 ]
 File: ../Report 3/image/UC_diagram/Guest.pdf Graphic file (type pdf)
 <use ../Report 3/image/UC_diagram/Guest.pdf>
 
-Underfull \hbox (badness 1910) in paragraph at lines 422--422
+Underfull \hbox (badness 1910) in paragraph at lines 462--462
 [][][]\TU/SegoeUI(0)/m/n/7.5 Account Registration (UC-04), Public Job Browsing 
 (UC-10) & Forum Access 
  []
@@ -1587,11 +1984,11 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 422--422
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 462--462
 [][][][][]  
  []
 
-[12
+[13
 
 ]
 File: ../Report 3/image/UC_diagram/Client_1.pdf Graphic file (type pdf)
@@ -1601,11 +1998,11 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 423--423
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 463--463
 [][][][][]  
  []
 
-[13
+[14
 
 ]
 File: ../Report 3/image/UC_diagram/Client_2.pdf Graphic file (type pdf)
@@ -1615,11 +2012,11 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 424--424
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 464--464
 [][][][][]  
  []
 
-[14
+[15
 
 ]
 File: ../Report 3/image/UC_diagram/Client_3.pdf Graphic file (type pdf)
@@ -1629,11 +2026,11 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 425--425
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 465--465
 [][][][][]  
  []
 
-[15
+[16
 
 ]
 File: ../Report 3/image/UC_diagram/Client_4.pdf Graphic file (type pdf)
@@ -1643,11 +2040,11 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 426--426
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 466--466
 [][][][][]  
  []
 
-[16
+[17
 
 ]
 File: ../Report 3/image/UC_diagram/Client_5.pdf Graphic file (type pdf)
@@ -1657,11 +2054,11 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 427--427
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 467--467
 [][][][][]  
  []
 
-[17
+[18
 
 ]
 File: ../Report 3/image/UC_diagram/Client_6.pdf Graphic file (type pdf)
@@ -1671,11 +2068,11 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 428--428
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 468--468
 [][][][][]  
  []
 
-[18
+[19
 
 ]
 File: ../Report 3/image/UC_diagram/Freelancer_1.pdf Graphic file (type pdf)
@@ -1685,11 +2082,11 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 429--429
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 469--469
 [][][][][]  
  []
 
-[19
+[20
 
 ]
 File: ../Report 3/image/UC_diagram/Freelancer_2.pdf Graphic file (type pdf)
@@ -1699,17 +2096,17 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 430--430
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 470--470
 [][][][][]  
  []
 
-[20
+[21
 
 ]
 File: ../Report 3/image/UC_diagram/Freelancer_3.pdf Graphic file (type pdf)
 <use ../Report 3/image/UC_diagram/Freelancer_3.pdf>
 
-Underfull \hbox (badness 1845) in paragraph at lines 431--431
+Underfull \hbox (badness 1845) in paragraph at lines 471--471
 [][][]\TU/SegoeUI(0)/b/n/12.2 UC Diagram – Freelancer (3/7): eKYC & 
  []
 
@@ -1718,11 +2115,11 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 431--431
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 471--471
 [][][][][]  
  []
 
-[21
+[22
 
 ]
 File: ../Report 3/image/UC_diagram/Freelancer_4.pdf Graphic file (type pdf)
@@ -1732,22 +2129,22 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 432--432
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 472--472
 [][][][][]  
  []
 
-[22
+[23
 
 ]
 File: ../Report 3/image/UC_diagram/Freelancer_5.pdf Graphic file (type pdf)
 <use ../Report 3/image/UC_diagram/Freelancer_5.pdf>
 
-Underfull \hbox (badness 1466) in paragraph at lines 433--433
+Underfull \hbox (badness 1466) in paragraph at lines 473--473
 [][][]\TU/SegoeUI(0)/b/n/12.2 UC Diagram – Freelancer (5/7): Alerts & 
  []
 
 
-Underfull \hbox (badness 1264) in paragraph at lines 433--433
+Underfull \hbox (badness 1264) in paragraph at lines 473--473
 [][][]\TU/SegoeUI(0)/m/n/7.5 Social Links (UC-22), Saved Searches (UC-24), Job 
 Alerts (UC-25) & Milestone 
  []
@@ -1757,11 +2154,11 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 433--433
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 473--473
 [][][][][]  
  []
 
-[23
+[24
 
 ]
 File: ../Report 3/image/UC_diagram/Freelancer_6.pdf Graphic file (type pdf)
@@ -1771,11 +2168,11 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 434--434
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 474--474
 [][][][][]  
  []
 
-[24
+[25
 
 ]
 File: ../Report 3/image/UC_diagram/Freelancer_7.pdf Graphic file (type pdf)
@@ -1785,11 +2182,11 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 435--435
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 475--475
 [][][][][]  
  []
 
-[25
+[26
 
 ]
 File: ../Report 3/image/UC_diagram/Admin_1.pdf Graphic file (type pdf)
@@ -1799,11 +2196,11 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 436--436
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 476--476
 [][][][][]  
  []
 
-[26
+[27
 
 ]
 File: ../Report 3/image/UC_diagram/Admin_2.pdf Graphic file (type pdf)
@@ -1813,11 +2210,11 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 437--437
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 477--477
 [][][][][]  
  []
 
-[27
+[28
 
 ]
 File: ../Report 3/image/UC_diagram/Admin_3.pdf Graphic file (type pdf)
@@ -1827,11 +2224,11 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 438--438
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 478--478
 [][][][][]  
  []
 
-[28
+[29
 
 ]
 File: ../Report 3/image/UC_diagram/Admin_4.pdf Graphic file (type pdf)
@@ -1841,11 +2238,11 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 439--439
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 479--479
 [][][][][]  
  []
 
-[29
+[30
 
 ]
 File: ../Report 3/image/UC_diagram/Expert.pdf Graphic file (type pdf)
@@ -1855,24 +2252,24 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 440--440
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 480--480
 [][][][][]  
  []
 
-[30
+[31
 
 ]
 File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 <../../apps/web/public/frevia-mark.png>
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
- [31
+ [32
 
 ]
 LaTeX Font Info:    Font shape `TU/Consolas(0)/b/n' will be
-(Font)              scaled to size 7.55997pt on input line 478.
+(Font)              scaled to size 7.55997pt on input line 518.
 
-Underfull \hbox (badness 1158) in paragraph at lines 478--478
+Underfull \hbox (badness 1158) in paragraph at lines 518--518
 [][]$\U/msa/m/n/7.8 I$[] \TU/SegoeUI(0)/m/n/7.8 Socket.IO \TU/SegoeUI(0)/b/n/7.
 8 11.2.1 
  []
@@ -1882,11 +2279,11 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 478--478
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 518--518
 [][][][][]  
  []
 
-[32
+[33
 
 ]
 File: ../Report 4/images/architecture/frevia-overall-architecture.pdf Graphic f
@@ -1897,11 +2294,11 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 480--480
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 520--520
 [][][][][]  
  []
 
-[33
+[34
 
 ]
 File: ../Report 4/images/architecture/frevia-package-diagram.pdf Graphic file (
@@ -1912,11 +2309,11 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 482--482
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 522--522
 [][][][][]  
  []
 
-[34
+[35
 
 ]
 File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
@@ -1924,11 +2321,11 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 518--518
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 558--558
 [][][][][]  
  []
 
-[35
+[36
 
 ]
 File: ../Report 3/image/ERD/ERD-ALL.drawio.pdf Graphic file (type pdf)
@@ -1938,11 +2335,11 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 526--526
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 566--566
 [][][][][]  
  []
 
-[36
+[37
 
 ]
 File: ../Report 4/images/database/erd-11.pdf Graphic file (type pdf)
@@ -1952,11 +2349,11 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 528--528
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 568--568
 [][][][][]  
  []
 
-[37
+[38
 
 ]
 File: ../Report 4/images/database/erd-14.pdf Graphic file (type pdf)
@@ -1966,11 +2363,11 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 530--530
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 570--570
 [][][][][]  
  []
 
-[38
+[39
 
 ]
 File: ../Report 3/image/screenshot/sprint4/kvy/IdentityLivenessCheck.png Graphi
@@ -1979,64 +2376,64 @@ c file (type bmp)
 File: ../Report 3/image/screenshot/sprint3/kvy/AdminCompareFaces.png Graphic fi
 le (type bmp)
 <../Report 3/image/screenshot/sprint3/kvy/AdminCompareFaces.png>
-LaTeX Font Info:    Calculating math sizes for size <7.5> on input line 559.
+LaTeX Font Info:    Calculating math sizes for size <7.5> on input line 599.
 
 
 LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <7.5> not available
-(Font)              size <7> substituted on input line 559.
+(Font)              size <7> substituted on input line 599.
 
 
 LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <3.75> not available
-(Font)              size <5> substituted on input line 559.
+(Font)              size <5> substituted on input line 599.
 
 
 LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <7.5> not available
-(Font)              size <7> substituted on input line 559.
+(Font)              size <7> substituted on input line 599.
 
 
 LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <3.75> not available
-(Font)              size <5> substituted on input line 559.
+(Font)              size <5> substituted on input line 599.
 
 
 LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <7.5> not available
-(Font)              size <7> substituted on input line 559.
+(Font)              size <7> substituted on input line 599.
 
 File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 <../../apps/web/public/frevia-mark.png>
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 559--559
-[][][][][]  
- []
-
-[39
-
-]
-LaTeX Font Info:    Font shape `TU/Consolas(0)/b/n' will be
-(Font)              scaled to size 6.55197pt on input line 602.
-File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
-<../../apps/web/public/frevia-mark.png>
-File: ../Report 4/images/school_logo.png Graphic file (type bmp)
-<../Report 4/images/school_logo.png>
-
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 602--602
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 599--599
 [][][][][]  
  []
 
 [40
 
 ]
+LaTeX Font Info:    Font shape `TU/Consolas(0)/b/n' will be
+(Font)              scaled to size 6.55197pt on input line 642.
 File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 <../../apps/web/public/frevia-mark.png>
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 643--643
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 642--642
 [][][][][]  
  []
 
 [41
+
+]
+File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
+<../../apps/web/public/frevia-mark.png>
+File: ../Report 4/images/school_logo.png Graphic file (type bmp)
+<../Report 4/images/school_logo.png>
+
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 683--683
+[][][][][]  
+ []
+
+[42
 
 ]
 File: ../Report 4/images/sprint1/ntin/classDiagram/ContractManagement.pdf Graph
@@ -2047,11 +2444,11 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 645--645
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 685--685
 [][][][][]  
  []
 
-[42
+[43
 
 ]
 File: ../Report 4/images/sprint1/ntin/sequences/UC-13.06-sign-contract.pdf Grap
@@ -2062,11 +2459,11 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 646--646
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 686--686
 [][][][][]  
  []
 
-[43
+[44
 
 ]
 File: ../Report 4/images/sprint4/ntin/classDiagram/PaymentManagement.pdf Graphi
@@ -2077,11 +2474,11 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 647--647
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 687--687
 [][][][][]  
  []
 
-[44
+[45
 
 ]
 File: ../Report 4/images/sprint4/ntin/sequences/UC-45.09-release-milestone-escr
@@ -2093,21 +2490,21 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 648--648
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 688--688
 [][][][][]  
  []
 
-[45
+[46
 
 ]
 File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 <../../apps/web/public/frevia-mark.png>
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
- [46
+ [47
 
 ]
-Underfull \hbox (badness 1142) in paragraph at lines 683--683
+Underfull \hbox (badness 1142) in paragraph at lines 723--723
 \TU/SegoeUI(0)/b/n/7.8 passed \TU/SegoeUI(0)/m/n/7.8 across \TU/SegoeUI(0)/b/n/
 7.8 39 Jest suites \TU/SegoeUI(0)/m/n/7.8 (Jest 30.0.0, 
  []
@@ -2117,11 +2514,11 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 683--683
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 723--723
 [][][][][]  
  []
 
-[47
+[48
 
 ]
 File: test_summary_pie.png Graphic file (type bmp)
@@ -2131,75 +2528,56 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 685--685
-[][][][][]  
- []
-
-[48
-
-]
-File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
-<../../apps/web/public/frevia-mark.png>
-File: ../Report 4/images/school_logo.png Graphic file (type bmp)
-<../Report 4/images/school_logo.png>
-
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 714--714
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 725--725
 [][][][][]  
  []
 
 [49
 
 ]
-LaTeX Font Info:    Font shape `TU/Consolas(0)/b/n' will be
-(Font)              scaled to size 6.88795pt on input line 759.
-LaTeX Font Info:    Calculating math sizes for size <7.3> on input line 759.
-
-
-LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <3.65> not available
-(Font)              size <5> substituted on input line 759.
-
-
-LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <3.65> not available
-(Font)              size <5> substituted on input line 759.
-
-LaTeX Font Info:    Font shape `TU/Consolas(0)/m/n' will be
-(Font)              scaled to size 6.13197pt on input line 759.
 File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 <../../apps/web/public/frevia-mark.png>
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 759--759
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 754--754
 [][][][][]  
  []
 
 [50
 
 ]
+LaTeX Font Info:    Font shape `TU/Consolas(0)/b/n' will be
+(Font)              scaled to size 6.88795pt on input line 799.
+LaTeX Font Info:    Calculating math sizes for size <7.3> on input line 799.
+
+
+LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <3.65> not available
+(Font)              size <5> substituted on input line 799.
+
+
+LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <3.65> not available
+(Font)              size <5> substituted on input line 799.
+
+LaTeX Font Info:    Font shape `TU/Consolas(0)/m/n' will be
+(Font)              scaled to size 6.13197pt on input line 799.
 File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 <../../apps/web/public/frevia-mark.png>
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
- [51
 
-]
-File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
-<../../apps/web/public/frevia-mark.png>
-File: ../Report 4/images/school_logo.png Graphic file (type bmp)
-<../Report 4/images/school_logo.png>
-
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 795--795
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 799--799
 [][][][][]  
  []
 
-[52
+[51
 
 ]
 File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 <../../apps/web/public/frevia-mark.png>
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
- [53
+ [52
 
 ]
 File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
@@ -2207,11 +2585,49 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 818--818
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 835--835
 [][][][][]  
  []
 
-[54
+[53
+
+]
+File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
+<../../apps/web/public/frevia-mark.png>
+File: ../Report 4/images/school_logo.png Graphic file (type bmp)
+<../Report 4/images/school_logo.png>
+ [54
+
+]
+File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
+<../../apps/web/public/frevia-mark.png>
+File: ../Report 4/images/school_logo.png Graphic file (type bmp)
+<../Report 4/images/school_logo.png>
+
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 858--858
+[][][][][]  
+ []
+
+[55
+
+]
+File: paper_iceir_2026.png Graphic file (type bmp)
+<paper_iceir_2026.png>
+
+Overfull \hbox (1.72351pt too wide) in paragraph at lines 883--883
+ [][] 
+ []
+
+File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
+<../../apps/web/public/frevia-mark.png>
+File: ../Report 4/images/school_logo.png Graphic file (type bmp)
+<../Report 4/images/school_logo.png>
+
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 883--883
+[][][][][]  
+ []
+
+[56
 
 ]
 File: paper_acceptance.png Graphic file (type bmp)
@@ -2221,11 +2637,11 @@ File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 
-Overfull \hbox (0.6156pt too wide) in paragraph at lines 843--843
+Overfull \hbox (0.6156pt too wide) in paragraph at lines 908--908
 [][][][][]  
  []
 
-[55
+[57
 
 ]
 File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
@@ -2234,7 +2650,7 @@ File: ../Report 4/images/school_logo.png Graphic file (type bmp)
 <../Report 4/images/school_logo.png>
 File: ../../apps/web/public/frevia-mark.png Graphic file (type bmp)
 <../../apps/web/public/frevia-mark.png>
- [56
+ [58
 
 ]
 \tf@nav=\write6
@@ -2254,18 +2670,18 @@ L3 programming layer <2025-12-24>
 
 
 LaTeX Font Warning: Size substitutions with differences
-(Font)              up to 1.55pt have occurred.
+(Font)              up to 1.75pt have occurred.
 
 Package rerunfilecheck Info: File `SEP490_04_FINAL.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 30943 strings out of 402987
- 679465 string characters out of 5448317
- 1150623 words of memory out of 5000000
- 58896 multiletter control sequences out of 15000+600000
- 658907 words of font info for 349 fonts, out of 8000000 for 9000
+ 31045 strings out of 402987
+ 682027 string characters out of 5448317
+ 1185928 words of memory out of 5000000
+ 58982 multiletter control sequences out of 15000+600000
+ 662899 words of font info for 382 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  128i,15n,123p,430b,1194s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on SEP490_04_FINAL.pdf (56 pages).
+Output written on SEP490_04_FINAL.pdf (58 pages).
