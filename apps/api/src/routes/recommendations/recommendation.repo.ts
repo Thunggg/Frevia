@@ -349,6 +349,8 @@ export class RecommendationRepository {
         status: 'OPEN',
         deletedAt: null,
         client: { isBanned: false, deletedAt: null },
+        positionsFilled: { lt: this.prisma.job.fields.positionsRequired },
+        OR: [{ expiryDate: null }, { expiryDate: { gt: new Date() } }],
       },
       select: jobSelect,
     });
@@ -546,6 +548,22 @@ export class RecommendationRepository {
     });
 
     return profiles.map(mapFreelancer);
+  }
+
+  async clearCachedRecommendations(params: {
+    requesterId: number;
+    sourceType: AiDocumentType;
+    sourceDocumentId: number;
+    targetType: AiDocumentType;
+  }): Promise<void> {
+    await this.prisma.recommendation.deleteMany({
+      where: {
+        requesterId: params.requesterId,
+        sourceType: params.sourceType,
+        sourceDocumentId: params.sourceDocumentId,
+        targetType: params.targetType,
+      },
+    });
   }
 
   async saveRecommendations(

@@ -1,10 +1,11 @@
 "use client";
 
 import { useFormatter, useTranslations } from "next-intl";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Bell,
   Eye,
+  Loader2,
   Pencil,
   Plus,
   Search,
@@ -12,9 +13,12 @@ import {
   X,
 } from "@/components/icons";
 
+import { profileApiRequest } from "@/apiRequests/profile";
 import jobAlertApiRequest from "@/apiRequests/job-alert";
 import { DashboardPageHeader } from "@/components/dashboard-page-header";
 import { useActionPermission } from "@/hooks/use-action-permission";
+import { useBackendMessage } from "@/hooks/use-backend-message";
+import { ApiFail } from "@/lib/http";
 import { Badge } from "@repo/ui/components/shadcn/badge";
 import { Button } from "@repo/ui/components/shadcn/button";
 import { Checkbox } from "@repo/ui/components/shadcn/checkbox";
@@ -30,11 +34,12 @@ import { Input } from "@repo/ui/components/shadcn/input";
 import { Label } from "@repo/ui/components/shadcn/label";
 import { Switch } from "@repo/ui/components/shadcn/switch";
 import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
-import type {
-  CreateJobAlertBodyType,
-  JobAlertFrequencyType,
-  JobAlertType,
-  NotificationChannelType,
+import {
+  ManageJobAlertMessage,
+  type CreateJobAlertBodyType,
+  type JobAlertFrequencyType,
+  type JobAlertType,
+  type NotificationChannelType,
 } from "@shared/types";
 
 import { JobAlertDetailDialog } from "./job-alert-detail-dialog";
@@ -49,6 +54,7 @@ export function JobAlertsContent({
 }: JobAlertsContentProps) {
   const t = useTranslations("jobAlerts");
   const format = useFormatter();
+  const translateMessage = useBackendMessage();
 
   const { can } = useActionPermission();
   const canViewJobAlerts = can("GET", "/api/job-alerts");
@@ -70,8 +76,19 @@ export function JobAlertsContent({
   const [keywords, setKeywords] = useState("");
   const [skillInput, setSkillInput] = useState("");
   const [skills, setSkills] = useState<string[]>([]);
+  const [skillOptions, setSkillOptions] = useState<
+    Array<{ id: number; name: string }>
+  >([]);
+  const [isSkillMenuOpen, setIsSkillMenuOpen] = useState(false);
+  const [isSearchingSkills, setIsSearchingSkills] = useState(false);
+  const skillPickerRef = useRef<HTMLDivElement>(null);
   const [frequency, setFrequency] = useState<JobAlertFrequencyType>("DAILY");
   const [channels, setChannels] = useState<NotificationChannelType[]>(["IN_APP"]);
+  const [formErrors, setFormErrors] = useState<{
+    criteria?: string;
+    skills?: string;
+    channels?: string;
+  }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Delete & Detail Dialog State
@@ -99,6 +116,55 @@ export function JobAlertsContent({
     });
   }, [alerts, searchQuery]);
 
+  // Close skill dropdown on outside click
+  useEffect(() => {
+    if (!isSkillMenuOpen) return;
+    const closeOnOutsideClick = (event: MouseEvent) => {
+      if (!skillPickerRef.current?.contains(event.target as Node)) {
+        setIsSkillMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", closeOnOutsideClick);
+    return () => document.removeEventListener("mousedown", closeOnOutsideClick);
+  }, [isSkillMenuOpen]);
+
+  // Search official Skill catalog (same API & UX as Create Job)
+  useEffect(() => {
+    if (!isDialogOpen || !isSkillMenuOpen) return;
+    const search = skillInput.trim();
+    let cancelled = false;
+    const timeoutId = window.setTimeout(
+      async () => {
+        setIsSearchingSkills(true);
+        try {
+          const response = await profileApiRequest.searchSkillSuggestions(search);
+          if (!cancelled && response.success && Array.isArray(response.data)) {
+            setSkillOptions(response.data);
+          }
+        } catch {
+          if (!cancelled) setSkillOptions([]);
+        } finally {
+          if (!cancelled) setIsSearchingSkills(false);
+        }
+      },
+      search ? 250 : 0,
+    );
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timeoutId);
+    };
+  }, [isDialogOpen, isSkillMenuOpen, skillInput]);
+
+  const availableSkillOptions = useMemo(
+    () =>
+      skillOptions.filter(
+        (opt) =>
+          !skills.some((s) => s.toLowerCase() === opt.name.toLowerCase()),
+      ),
+    [skillOptions, skills],
+  );
+
   // Open Create Dialog
   const handleOpenCreate = () => {
     if (!canCreateJobAlert) return;
@@ -107,8 +173,10 @@ export function JobAlertsContent({
     setKeywords("");
     setSkillInput("");
     setSkills([]);
+    setIsSkillMenuOpen(false);
     setFrequency("DAILY");
     setChannels(["IN_APP"]);
+    setFormErrors({});
     setIsDialogOpen(true);
   };
 
@@ -120,25 +188,33 @@ export function JobAlertsContent({
     setKeywords(alert.keywords ?? "");
     setSkillInput("");
     setSkills(alert.skills ?? []);
+    setIsSkillMenuOpen(false);
     setFrequency(alert.frequency);
     setChannels(alert.channels ?? ["IN_APP"]);
+    setFormErrors({});
     setIsDialogOpen(true);
   };
 
-  // Add skill tag
-  const handleAddSkill = () => {
-    const trimmed = skillInput.trim();
+  // Select canonical skill from catalog dropdown
+  const handleSelectSkill = (skillName: string) => {
+    const trimmed = skillName.trim();
     if (!trimmed) return;
-    if (skills.length >= 20) return;
-    if (!skills.includes(trimmed)) {
-      setSkills([...skills, trimmed]);
+    if (skills.length >= 20) {
+      setFormErrors((prev) => ({ ...prev, skills: t("maxSkillsReached") }));
+      return;
     }
+    if (!skills.some((s) => s.toLowerCase() === trimmed.toLowerCase())) {
+      setSkills((prev) => [...prev, trimmed]);
+    }
+    setFormErrors((prev) => ({ ...prev, criteria: undefined, skills: undefined }));
     setSkillInput("");
+    setIsSkillMenuOpen(false);
   };
 
   // Remove skill tag
   const handleRemoveSkill = (skillToRemove: string) => {
-    setSkills(skills.filter((s) => s !== skillToRemove));
+    setSkills((prev) => prev.filter((s) => s !== skillToRemove));
+    setFormErrors((prev) => ({ ...prev, skills: undefined }));
   };
 
   // Toggle active state
@@ -168,20 +244,40 @@ export function JobAlertsContent({
     e.preventDefault();
     if (editingAlert && !canUpdateJobAlert) return;
     if (!editingAlert && !canCreateJobAlert) return;
+
+    const nextErrors: {
+      criteria?: string;
+      skills?: string;
+      channels?: string;
+    } = {};
+
     if (!keywords.trim() && skills.length === 0) {
-      toastError({ message: t("keywordsLabel") });
-      return;
+      nextErrors.criteria = translateMessage(
+        ManageJobAlertMessage.KEYWORD_OR_SKILL_REQUIRED,
+      );
+    }
+    if (skills.length > 20) {
+      nextErrors.skills = t("maxSkillsReached");
     }
     if (channels.length === 0) {
-      toastError({ message: t("channelsLabel") });
+      nextErrors.channels = t("channelsRequired");
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
+      setFormErrors(nextErrors);
+      toastError({
+        message:
+          nextErrors.criteria || nextErrors.skills || nextErrors.channels || "",
+      });
       return;
     }
 
+    setFormErrors({});
     setIsSubmitting(true);
     try {
       if (editingAlert) {
         const updatePayload = {
-          name: name.trim() || undefined,
+          name: name.trim() || null,
           keywords: keywords.trim() || null,
           skills,
           frequency,
@@ -211,8 +307,13 @@ export function JobAlertsContent({
       }
       setIsDialogOpen(false);
     } catch (err: unknown) {
-      const msg = (err as { message?: string })?.message;
-      toastError({ message: msg || (editingAlert ? t("updateFailed") : t("createFailed")) });
+      const msg =
+        err instanceof ApiFail
+          ? (err.response?.error?.message ?? err.message)
+          : (err as { message?: string })?.message;
+      toastError({
+        message: msg || (editingAlert ? t("updateFailed") : t("createFailed")),
+      });
     } finally {
       setIsSubmitting(false);
     }
@@ -511,9 +612,14 @@ export function JobAlertsContent({
           <form onSubmit={handleSubmit} className="mt-4 space-y-4">
             {/* Alert Name */}
             <div className="space-y-1.5">
-              <Label htmlFor="alert-name" className="text-xs font-medium">
-                {t("nameLabel")}
-              </Label>
+              <div className="flex items-center justify-between">
+                <Label htmlFor="alert-name" className="text-xs font-medium">
+                  {t("nameLabel")}
+                </Label>
+                <span className="font-mono text-[10px] tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
+                  {name.length}/100
+                </span>
+              </div>
               <Input
                 id="alert-name"
                 value={name}
@@ -526,47 +632,97 @@ export function JobAlertsContent({
 
             {/* Keywords */}
             <div className="space-y-1.5">
-              <Label htmlFor="alert-keywords" className="text-xs font-medium">
-                {t("keywordsLabel")}
-              </Label>
+              <div className="flex items-center justify-between">
+                <Label htmlFor="alert-keywords" className="text-xs font-medium">
+                  {t("keywordsLabel")}
+                </Label>
+                <span className="font-mono text-[10px] tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
+                  {keywords.length}/200
+                </span>
+              </div>
               <Input
                 id="alert-keywords"
                 value={keywords}
-                onChange={(e) => setKeywords(e.target.value)}
+                onChange={(e) => {
+                  setKeywords(e.target.value);
+                  if (formErrors.criteria) {
+                    setFormErrors((prev) => ({ ...prev, criteria: undefined }));
+                  }
+                }}
                 placeholder={t("keywordsPlaceholder")}
                 maxLength={200}
+                aria-invalid={Boolean(formErrors.criteria)}
                 className="h-10 rounded-none border-[#090a0c]/15 bg-[#f4f5f7] text-sm shadow-none focus-visible:border-[#0069d3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21]"
               />
             </div>
 
-            {/* Skills Tags Input */}
+            {/* Skills Picker (Official Skill Catalog — same as Create Job) */}
             <div className="space-y-1.5">
-              <Label htmlFor="skill-input" className="text-xs font-medium">
-                {t("skillsLabel")}
-              </Label>
-              <div className="flex gap-2">
+              <div className="flex items-center justify-between">
+                <Label htmlFor="skill-input" className="text-xs font-medium">
+                  {t("skillsLabel")}
+                </Label>
+                <span className="font-mono text-[10px] tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
+                  {skills.length}/20
+                </span>
+              </div>
+              <div ref={skillPickerRef} className="relative">
                 <Input
                   id="skill-input"
                   value={skillInput}
-                  onChange={(e) => setSkillInput(e.target.value)}
+                  disabled={skills.length >= 20}
+                  onFocus={() => setIsSkillMenuOpen(true)}
+                  onChange={(e) => {
+                    setSkillInput(e.target.value);
+                    setIsSkillMenuOpen(true);
+                  }}
                   onKeyDown={(e) => {
                     if (e.key === "Enter") {
                       e.preventDefault();
-                      handleAddSkill();
+                      const exact = availableSkillOptions.find(
+                        (opt) =>
+                          opt.name.toLowerCase() ===
+                          skillInput.trim().toLowerCase(),
+                      );
+                      const pick = exact ?? availableSkillOptions[0];
+                      if (pick) handleSelectSkill(pick.name);
+                    } else if (e.key === "Escape") {
+                      setIsSkillMenuOpen(false);
                     }
                   }}
-                  placeholder={t("skillsPlaceholder")}
+                  placeholder={
+                    skills.length >= 20
+                      ? t("maxSkillsReached")
+                      : t("skillSearchPlaceholder")
+                  }
                   maxLength={100}
-                  className="h-10 flex-1 rounded-none border-[#090a0c]/15 bg-[#f4f5f7] text-sm shadow-none focus-visible:border-[#0069d3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21]"
+                  aria-invalid={Boolean(formErrors.criteria || formErrors.skills)}
+                  className="h-10 rounded-none border-[#090a0c]/15 bg-[#f4f5f7] text-sm shadow-none focus-visible:border-[#0069d3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21]"
                 />
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={handleAddSkill}
-                  className="h-10 cursor-pointer rounded-none border-[#090a0c]/15 px-4 font-mono text-xs uppercase tracking-[0.06em] shadow-none dark:border-white/15"
-                >
-                  <Plus className="mr-1 size-3.5" /> {t("addSkillBtn")}
-                </Button>
+                {isSkillMenuOpen && skills.length < 20 && (
+                  <div className="absolute z-20 mt-1 max-h-52 w-full overflow-y-auto rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-1.5 shadow-lg dark:border-white/12 dark:bg-[#121416]">
+                    {isSearchingSkills ? (
+                      <div className="flex items-center justify-center py-3 text-xs text-[#686c72] dark:text-[#9a9fa5]">
+                        <Loader2 className="size-4 animate-spin" />
+                      </div>
+                    ) : availableSkillOptions.length === 0 ? (
+                      <div className="px-2.5 py-2 text-xs text-[#686c72] dark:text-[#9a9fa5]">
+                        {t("noSkillFound")}
+                      </div>
+                    ) : (
+                      availableSkillOptions.map((skill) => (
+                        <button
+                          key={skill.id}
+                          type="button"
+                          onClick={() => handleSelectSkill(skill.name)}
+                          className="flex w-full cursor-pointer items-center justify-between px-2.5 py-1.5 text-left text-xs text-[#090a0c] transition-colors hover:bg-[#f4f5f7] hover:text-[#0069d3] dark:text-[#f0f2f5] dark:hover:bg-[#1a1d21] dark:hover:text-[#388efa]"
+                        >
+                          <span>{skill.name}</span>
+                        </button>
+                      ))
+                    )}
+                  </div>
+                )}
               </div>
               {skills.length > 0 && (
                 <div className="flex flex-wrap gap-1.5 pt-2">
@@ -586,6 +742,11 @@ export function JobAlertsContent({
                     </span>
                   ))}
                 </div>
+              )}
+              {(formErrors.criteria || formErrors.skills) && (
+                <p className="text-xs text-[#e7000b] dark:text-[#ff6467]">
+                  {formErrors.skills || formErrors.criteria}
+                </p>
               )}
             </div>
 
@@ -623,9 +784,15 @@ export function JobAlertsContent({
                     checked={channels.includes("IN_APP")}
                     onCheckedChange={(checked) => {
                       if (checked) {
-                        setChannels([...channels, "IN_APP"]);
+                        setChannels((prev) =>
+                          prev.includes("IN_APP") ? prev : [...prev, "IN_APP"],
+                        );
+                        setFormErrors((prev) => ({
+                          ...prev,
+                          channels: undefined,
+                        }));
                       } else {
-                        setChannels(channels.filter((c) => c !== "IN_APP"));
+                        setChannels((prev) => prev.filter((c) => c !== "IN_APP"));
                       }
                     }}
                   />
@@ -636,15 +803,26 @@ export function JobAlertsContent({
                     checked={channels.includes("EMAIL")}
                     onCheckedChange={(checked) => {
                       if (checked) {
-                        setChannels([...channels, "EMAIL"]);
+                        setChannels((prev) =>
+                          prev.includes("EMAIL") ? prev : [...prev, "EMAIL"],
+                        );
+                        setFormErrors((prev) => ({
+                          ...prev,
+                          channels: undefined,
+                        }));
                       } else {
-                        setChannels(channels.filter((c) => c !== "EMAIL"));
+                        setChannels((prev) => prev.filter((c) => c !== "EMAIL"));
                       }
                     }}
                   />
                   {t("channelEmail")}
                 </label>
               </div>
+              {formErrors.channels && (
+                <p className="text-xs text-[#e7000b] dark:text-[#ff6467]">
+                  {formErrors.channels}
+                </p>
+              )}
             </div>
 
             <DialogFooter className="mt-6 flex gap-2 border-t border-[#090a0c]/10 pt-4 dark:border-white/10">

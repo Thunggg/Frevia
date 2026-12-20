@@ -150,4 +150,89 @@ describe('ProfileRevisionService', () => {
     );
     expect(result.status).toBe(RevisionStatus.APPROVED);
   });
+
+  it('approves a CV-import freelancer revision and enqueues AI embedding sync', async () => {
+    const embeddingOutbox = {
+      enqueueAndProcess: jest.fn().mockResolvedValue(undefined),
+    };
+    const svcWithOutbox = new ProfileRevisionService(
+      repository as unknown as ProfileRevisionRepository,
+      undefined,
+      embeddingOutbox as never,
+    );
+    const cvRevision = {
+      id: 9,
+      userId: 10,
+      profileId: 5,
+      status: RevisionStatus.PENDING,
+      profileType: ProfileRevisionType.FREELANCER,
+      proposedData: {
+        displayName: 'Freelancer A',
+        title: 'Frontend Developer',
+        bio: 'Updated bio from CV',
+        availabilityStatus: 'AVAILABLE',
+        education: ['BSc CS - FPT (2020 - 2024)'],
+        certifications: [],
+        languages: ['Vietnamese'],
+        experience: ['Frontend Dev - Acme (2022-03 - Nay)'],
+        skills: ['React (8/10)'],
+        projects: ['Shop App (React)'],
+        cvImport: {
+          analysisId: 7,
+          freelancerProfileId: 12,
+          skills: [{ skillId: 42, skillName: 'React', proficiencyLevel: 8 }],
+          experience: [
+            {
+              title: 'Frontend Dev',
+              company: 'Acme',
+              startDate: '2022-03',
+              endDate: null,
+              isCurrent: true,
+              description: 'Built SPA',
+            },
+          ],
+          education: [],
+          projects: [
+            {
+              name: 'Shop App',
+              technologies: ['React'],
+              description: 'E-commerce',
+            },
+          ],
+        },
+      },
+    };
+    repository.findById.mockResolvedValue(cvRevision);
+    repository.review.mockResolvedValue({
+      ...cvRevision,
+      status: RevisionStatus.APPROVED,
+    });
+    repository.findProfileForSnapshot.mockResolvedValue({
+      id: 5,
+      userId: 10,
+      freelancerProfile: { id: 12 },
+    });
+
+    const result = await svcWithOutbox.approve(9, 1, 'Approved CV import');
+
+    expect(repository.review).toHaveBeenCalledWith(
+      9,
+      1,
+      RevisionStatus.APPROVED,
+      'Approved CV import',
+      expect.objectContaining({
+        cvImport: expect.objectContaining({
+          analysisId: 7,
+          freelancerProfileId: 12,
+        }),
+      }),
+      ProfileRevisionType.FREELANCER,
+    );
+    expect(embeddingOutbox.enqueueAndProcess).toHaveBeenCalledWith({
+      eventType: 'UPSERT',
+      documentType: 'CV',
+      documentId: 12,
+    });
+    expect(result.status).toBe(RevisionStatus.APPROVED);
+  });
 });

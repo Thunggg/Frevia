@@ -252,6 +252,7 @@ export class AiRecommendationService {
       targetVersion?: string;
       userId?: number;
       viewerRole?: 'freelancer' | 'client';
+      locale?: 'en' | 'vi';
     },
   ): Promise<AiExplanation> {
     const payload = await this.post('/internal/explain', {
@@ -266,6 +267,7 @@ export class AiRecommendationService {
       ...(meta?.targetVersion ? { target_version: meta.targetVersion } : {}),
       ...(meta?.userId !== undefined ? { user_id: meta.userId } : {}),
       ...(meta?.viewerRole ? { viewer_role: meta.viewerRole } : {}),
+      ...(meta?.locale ? { locale: meta.locale } : {}),
     });
 
     const data = payload as {

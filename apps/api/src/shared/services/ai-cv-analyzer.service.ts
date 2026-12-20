@@ -1,3 +1,4 @@
+import { createHash } from 'crypto';
 import { Injectable } from '@nestjs/common';
 
 import { aiInternalAuthHeaders } from './ai-internal-auth';
@@ -261,20 +262,39 @@ export class AiCvAnalyzerService {
   }
 
   /**
+   * Build a CV-file-scoped `document_id` so replacing a CV creates an isolated
+   * queue entity instead of colliding with an older in-flight parse job.
+   */
+  buildCvParseDocumentId(profileId: number, cvUrl?: string): string {
+    const trimmedUrl = cvUrl?.trim();
+    if (!trimmedUrl) {
+      return `cv_parse_${profileId}`;
+    }
+    const hash = createHash('sha256')
+      .update(trimmedUrl)
+      .digest('hex')
+      .slice(0, 12);
+    return `cv_parse_${profileId}_${hash}`;
+  }
+
+  /**
    * UC-07.07 (Background): Enqueue CV file into PostgreSQL `ai.processing_jobs`
    * with `job_type=parse_cv` so parsing finishes even if the user closes the browser.
    */
   async enqueueParseJob(
     fileBuffer: Buffer,
     fileName: string,
-    opts: { profileId: number; userId: number },
+    opts: { profileId: number; userId: number; cvUrl?: string },
   ): Promise<{ jobId: string; status: string; deduplicated: boolean }> {
     const form = new FormData();
     const blob = new Blob([new Uint8Array(fileBuffer)], {
       type: 'application/pdf',
     });
     form.append('document_type', 'cv');
-    form.append('document_id', `cv_parse_${opts.profileId}`);
+    form.append(
+      'document_id',
+      this.buildCvParseDocumentId(opts.profileId, opts.cvUrl),
+    );
     form.append(
       'version',
       String(Math.max(1, Math.floor(Date.now() / 1000) % 999999)),
@@ -322,7 +342,30 @@ export class AiCvAnalyzerService {
     };
   }
 
-  async getActiveParseJob(profileId: number): Promise<{
+  async cancelParseJob(jobId: string): Promise<void> {
+    if (!jobId) return;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5_000);
+    try {
+      await fetch(
+        `${FREVIA_AI_MATCHING_URL}/internal/jobs/${encodeURIComponent(jobId)}`,
+        {
+          method: 'DELETE',
+          headers: aiInternalAuthHeaders(),
+          signal: controller.signal,
+        },
+      );
+    } catch {
+      // Best-effort cancellation (PROCESSING or terminal jobs return 409/404)
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async getActiveParseJob(
+    profileId: number,
+    cvUrl?: string,
+  ): Promise<{
     jobId: string;
     status: string;
     step: string;
@@ -333,7 +376,7 @@ export class AiCvAnalyzerService {
     try {
       const qs = new URLSearchParams({
         document_type: 'cv',
-        document_id: `cv_parse_${profileId}`,
+        document_id: this.buildCvParseDocumentId(profileId, cvUrl),
       });
       const response = await fetch(
         `${FREVIA_AI_MATCHING_URL}/internal/jobs/active?${qs.toString()}`,
@@ -369,6 +412,7 @@ export class AiCvAnalyzerService {
 
   async getParseJobStatus(jobId: string): Promise<{
     jobId: string;
+    documentId: string | null;
     status: string;
     step: string;
     progress: number;
@@ -398,6 +442,7 @@ export class AiCvAnalyzerService {
 
     const body = (await response.json()) as {
       job_id: string;
+      document_id?: string | null;
       status: string;
       step: string;
       progress: number;
@@ -413,6 +458,8 @@ export class AiCvAnalyzerService {
 
     return {
       jobId: body.job_id,
+      documentId:
+        typeof body.document_id === 'string' ? body.document_id : null,
       status: body.status,
       step: body.step,
       progress: body.progress,

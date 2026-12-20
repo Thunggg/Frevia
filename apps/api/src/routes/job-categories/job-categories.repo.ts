@@ -17,20 +17,25 @@ const VISIBLE_CATEGORY_WHERE = {
 } satisfies Prisma.JobCategoryWhereInput;
 
 // Công việc được xem khi duyệt theo danh mục:
-// job đang mở, chưa xoá và thuộc khách hàng hợp lệ (giống điều kiện của trang tìm việc).
-const VISIBLE_JOB_WHERE = {
-  status: JobStatus.OPEN,
-  deletedAt: null,
-  client: { isBanned: false, deletedAt: null },
-} as const;
+// job đang mở, chưa hết hạn đăng, chưa xoá và thuộc khách hàng hợp lệ.
+function visibleJobWhere(now: Date): Prisma.JobWhereInput {
+  return {
+    status: JobStatus.OPEN,
+    deletedAt: null,
+    client: { isBanned: false, deletedAt: null },
+    OR: [{ expiryDate: null }, { expiryDate: { gt: now } }],
+  };
+}
 
-const jobCategorySelect = {
-  id: true,
-  name: true,
-  slug: true,
-  description: true,
-  _count: { select: { jobs: { where: { job: VISIBLE_JOB_WHERE } } } },
-} as const;
+function buildJobCategorySelect(now: Date) {
+  return {
+    id: true,
+    name: true,
+    slug: true,
+    description: true,
+    _count: { select: { jobs: { where: { job: visibleJobWhere(now) } } } },
+  } satisfies Prisma.JobCategorySelect;
+}
 
 const browseJobSelect = {
   id: true,
@@ -50,6 +55,7 @@ const browseJobSelect = {
   createdAt: true,
   updatedAt: true,
   skills: {
+    where: { skill: { deletedAt: null } },
     select: {
       jobId: true,
       skillId: true,
@@ -57,13 +63,21 @@ const browseJobSelect = {
     },
   },
   jobCategories: {
+    where: { category: VISIBLE_CATEGORY_WHERE },
     select: { category: { select: { id: true, name: true, slug: true } } },
+  },
+  _count: {
+    select: { proposals: true },
   },
 } satisfies Prisma.JobSelect;
 
-type JobCategoryRow = Prisma.JobCategoryGetPayload<{
-  select: typeof jobCategorySelect;
-}>;
+type JobCategoryRow = {
+  id: number;
+  name: string;
+  slug: string;
+  description: string | null;
+  _count: { jobs: number };
+};
 
 type BrowseJobRow = Prisma.JobGetPayload<{ select: typeof browseJobSelect }>;
 
@@ -90,10 +104,11 @@ export class JobCategoriesRepository {
         : {}),
     };
 
+    const now = new Date();
     const [jobCategories, total] = await this.prisma.$transaction([
       this.prisma.jobCategory.findMany({
         where,
-        select: jobCategorySelect,
+        select: buildJobCategorySelect(now),
         orderBy: { name: 'asc' },
         skip: (page - 1) * limit,
         take: limit,
@@ -119,9 +134,10 @@ export class JobCategoriesRepository {
     limit: number,
     search?: string,
   ): Promise<ViewJobCategoryDetailResponseType> {
+    const now = new Date();
     const category = await this.prisma.jobCategory.findFirst({
       where: { ...VISIBLE_CATEGORY_WHERE, slug },
-      select: jobCategorySelect,
+      select: buildJobCategorySelect(now),
     });
 
     if (!category) {
@@ -130,7 +146,7 @@ export class JobCategoriesRepository {
 
     const trimmedSearch = search?.trim();
     const where: Prisma.JobWhereInput = {
-      ...VISIBLE_JOB_WHERE,
+      ...visibleJobWhere(now),
       jobCategories: { some: { categoryId: category.id } },
       ...(trimmedSearch
         ? {
@@ -175,11 +191,13 @@ export class JobCategoriesRepository {
   private normalizeJob(
     job: BrowseJobRow,
   ): ViewJobCategoryDetailResponseType['jobs'][number] {
+    const { _count, ...rest } = job;
     return {
-      ...job,
+      ...rest,
       budgetMin: job.budgetMin === null ? null : Number(job.budgetMin),
       budgetMax: job.budgetMax === null ? null : Number(job.budgetMax),
       jobCategories: job.jobCategories.map(({ category }) => category),
+      proposalsCount: _count.proposals,
     };
   }
 }

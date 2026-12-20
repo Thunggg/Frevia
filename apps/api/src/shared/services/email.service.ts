@@ -112,4 +112,101 @@ export class EmailService {
       );
     }
   }
+
+  async sendJobAlertNotification({
+    email,
+    displayName,
+    alertName,
+    frequency,
+    jobs,
+  }: {
+    email: string;
+    displayName?: string | null;
+    alertName?: string | null;
+    frequency: 'INSTANT' | 'DAILY' | 'WEEKLY';
+    jobs: Array<{
+      title: string;
+      slug: string;
+      budgetMin?: number | null;
+      budgetMax?: number | null;
+    }>;
+  }) {
+    if (!email || jobs.length === 0) return;
+
+    const appUrl = (
+      process.env.NEXT_URL ||
+      process.env.CLIENT_URL ||
+      'http://localhost:3003'
+    ).replace(/\/+$/, '');
+    const safeName = this.escapeHtml(displayName?.trim() || email);
+    const safeAlertName = alertName?.trim()
+      ? this.escapeHtml(alertName.trim())
+      : null;
+
+    const subject =
+      jobs.length === 1
+        ? `[Frevia] New matching job: ${jobs[0].title}`
+        : `[Frevia] ${jobs.length} new jobs match your alert${alertName?.trim() ? ` "${alertName.trim()}"` : ''}`;
+
+    const freqLabel =
+      frequency === 'INSTANT'
+        ? 'Instant Job Alert'
+        : frequency === 'WEEKLY'
+          ? 'Weekly Job Digest'
+          : 'Daily Job Digest';
+
+    const formatBudget = (min?: number | null, max?: number | null) => {
+      if (min != null && max != null && min !== max) {
+        return `$${min.toLocaleString('en-US')} - $${max.toLocaleString('en-US')}`;
+      }
+      if (max != null) return `$${max.toLocaleString('en-US')}`;
+      if (min != null) return `$${min.toLocaleString('en-US')}`;
+      return 'Negotiable';
+    };
+
+    const jobItemsHtml = jobs
+      .map((job) => {
+        const safeTitle = this.escapeHtml(job.title);
+        const safeHref = `${appUrl}/freelancer/jobs/${encodeURIComponent(job.slug)}`;
+        const budget = formatBudget(job.budgetMin, job.budgetMax);
+        return `
+          <li style="margin-bottom: 12px; padding: 12px 14px; border: 1px solid #e5e7eb; border-radius: 8px; background: #f9fafb; list-style: none;">
+            <a href="${safeHref}" style="color: #0069D3; font-weight: 600; font-size: 15px; text-decoration: none;">${safeTitle}</a>
+            <div style="margin-top: 4px; font-size: 13px; color: #4b5563;">Budget: <strong>${budget}</strong></div>
+          </li>
+        `;
+      })
+      .join('');
+
+    const html = `
+      <div style="font-family: Arial, sans-serif; max-width: 580px; margin: 0 auto; padding: 24px; border: 1px solid #e5e7eb; border-radius: 12px; color: #111827;">
+        <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #0069D3; margin-bottom: 6px;">${freqLabel}</div>
+        <h2 style="margin: 0 0 12px; color: #111827;">New Matching Jobs on Frevia</h2>
+        <p style="margin: 0 0 16px; line-height: 1.6;">
+          Hi <strong>${safeName}</strong>, we found <strong>${jobs.length}</strong> new open job${jobs.length > 1 ? 's' : ''} matching your alert${safeAlertName ? ` <strong>"${safeAlertName}"</strong>` : ''}:
+        </p>
+        <ul style="padding: 0; margin: 0 0 18px;">${jobItemsHtml}</ul>
+        <a href="${appUrl}/freelancer/job-alerts" style="display: inline-block; padding: 10px 18px; background: #0069D3; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 13px;">
+          Manage Job Alerts
+        </a>
+        <p style="margin: 18px 0 0; font-size: 12px; color: #6b7280;">Best regards,<br/>Frevia Team</p>
+      </div>
+    `;
+
+    try {
+      await this.transporter.sendMail({
+        from: `"Frevia Team" <${envConfig.EMAIL_USERNAME}>`,
+        to: email,
+        subject,
+        html,
+      });
+      this.logger.log(
+        `Sent ${frequency} job alert email to ${email} (${jobs.length} job(s))`,
+      );
+    } catch (error: any) {
+      this.logger.error(
+        `Failed to send job alert email to ${email}: ${error?.message ?? error}`,
+      );
+    }
+  }
 }

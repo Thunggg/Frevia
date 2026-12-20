@@ -10,6 +10,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Loader2 } from "@/components/icons";
 import { Controller, useForm } from "react-hook-form";
 
+import { accountProfileApi } from "@/apiRequests/account-profile";
 import { proposalApiRequest } from "@/apiRequests/proposal";
 import { DashboardPageHeader } from "@/components/dashboard-page-header";
 import { Footer } from "@/components/footer";
@@ -43,6 +44,7 @@ import {
   CreateProposalBodySchema,
   ManageProposalMessage,
   SaveProposalDraftBodySchema,
+  VerificationStatus,
   type CreateProposalBodyType,
   type ProposalDetailType,
   type SaveProposalDraftBodyType,
@@ -64,6 +66,7 @@ export function ProposalDetailContent({
   const router = useRouter();
   const queryClient = useQueryClient();
   const t = useTranslations("proposalDetail");
+  const tJobDetail = useTranslations("jobDetail");
   const tStatus = useTranslations("proposalStatus");
   const tList = useTranslations("proposals");
   const tCommon = useTranslations("common");
@@ -77,6 +80,20 @@ export function ProposalDetailContent({
     null,
   );
   const [withdrawOpen, setWithdrawOpen] = useState(false);
+  const [isKYCDialogOpen, setIsKYCDialogOpen] = useState(false);
+
+  const ensureIdentityVerified = async () => {
+    try {
+      const status = await accountProfileApi.getIdentityStatus();
+      if (status.data?.status !== VerificationStatus.APPROVED) {
+        setIsKYCDialogOpen(true);
+        return false;
+      }
+      return true;
+    } catch {
+      return true;
+    }
+  };
 
   const { can } = useActionPermission();
   const canUpdateDraft = can("PATCH", "/api/proposals/:id/draft");
@@ -213,6 +230,9 @@ export function ProposalDetailContent({
       return;
     }
 
+    const verified = await ensureIdentityVerified();
+    if (!verified) return;
+
     if (maxDaysFromDeadline && body.deliveryDays > maxDaysFromDeadline) {
       form.setError("deliveryDays", {
         type: "manual",
@@ -228,6 +248,15 @@ export function ProposalDetailContent({
       toastSuccess({ message: t("submitted") });
       router.refresh();
     } catch (error) {
+      if (error instanceof ApiFail && error.status === 403) {
+        const status = await accountProfileApi
+          .getIdentityStatus()
+          .catch(() => null);
+        if (status && status.data?.status !== VerificationStatus.APPROVED) {
+          setIsKYCDialogOpen(true);
+          return;
+        }
+      }
       handleApiError(error, t("submitFailed"));
     } finally {
       setAction(null);
@@ -565,6 +594,32 @@ export function ProposalDetailContent({
             >
               {action === "withdraw" ? t("withdrawing") : t("withdraw")}
             </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+      <AlertDialog open={isKYCDialogOpen} onOpenChange={setIsKYCDialogOpen}>
+        <AlertDialogContent className="rounded-none border-[#090a0c]/15 bg-[#ffffff] dark:border-white/12 dark:bg-[#121416]">
+          <AlertDialogHeader>
+            <AlertDialogTitle className="text-[#090a0c] dark:text-[#f0f2f5]">
+              {tJobDetail("kycDialog.title")}
+            </AlertDialogTitle>
+            <AlertDialogDescription className="text-[#4b5563] dark:text-[#9a9fa5]">
+              {tJobDetail("kycDialog.description")}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12">
+              {tJobDetail("kycDialog.cancel")}
+            </AlertDialogCancel>
+            <Button
+              className="rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+              onClick={() => {
+                setIsKYCDialogOpen(false);
+                router.push("/freelancer/profile?tab=identity");
+              }}
+            >
+              {tJobDetail("kycDialog.confirm")}
+            </Button>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
