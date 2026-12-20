@@ -1,5 +1,6 @@
 "use client";
 
+import "@/app/components/home-landing.css";
 import Link from "next/link";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
@@ -26,7 +27,7 @@ type HomeProfileSidebarProps = {
 
 export function HomeProfileSidebar({
   user,
-  profileCompletionPercentage = 40,
+  profileCompletionPercentage,
 }: HomeProfileSidebarProps) {
   const t = useTranslations("homeProfileSidebar");
   const [reachMoreOpen, setReachMoreOpen] = useState(true);
@@ -34,6 +35,17 @@ export function HomeProfileSidebar({
   const displayName = user?.profile?.displayName || t("defaultName");
   const avatarUrl = user?.profile?.avatarUrl;
   const initial = displayName.charAt(0).toUpperCase();
+  const completionPercent = Math.min(
+    100,
+    Math.max(
+      0,
+      Math.round(
+        profileCompletionPercentage ??
+          user?.profile?.profileCompletionPercent ??
+          0,
+      ),
+    ),
+  );
 
   return (
     <aside className="w-full shrink-0 space-y-4 font-sans lg:w-80">
@@ -94,13 +106,22 @@ export function HomeProfileSidebar({
               {t("completeProfile")}
             </Link>
             <span className="font-mono text-xs font-semibold tabular-nums text-[var(--lp-fg)]">
-              {profileCompletionPercentage}%
+              {completionPercent}%
             </span>
           </div>
-          <div className="h-1.5 w-full overflow-hidden rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)]">
+          <div
+            role="progressbar"
+            aria-valuenow={completionPercent}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            className="h-1.5 w-full overflow-hidden rounded-none border border-[var(--lp-ring,rgba(9,10,12,0.12))] bg-[var(--lp-surface,#f4f5f7)]"
+          >
             <div
-              className="h-full rounded-none bg-[var(--lp-accent)] transition-all duration-500"
-              style={{ width: `${profileCompletionPercentage}%` }}
+              className="h-full rounded-none bg-[var(--lp-accent,#0069d3)] transition-all duration-500"
+              style={{
+                width: `${completionPercent}%`,
+                backgroundColor: "var(--lp-accent, #0069d3)",
+              }}
             />
           </div>
         </div>

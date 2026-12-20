@@ -1,5 +1,6 @@
 "use client";
 
+import "@/app/components/home-landing.css";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";

@@ -2,13 +2,15 @@ import { Injectable, Logger } from '@nestjs/common';
 import { envConfig } from '../config/validate-env';
 
 import { aiInternalAuthHeaders } from './ai-internal-auth';
+import { fetchAiWithRetry } from './ai-http.util';
 
 const AI_SERVICE_URL = (
+  process.env.FREVIA_LOCAL_AI_MATCHING_URL ??
   process.env.FREVIA_AI_MATCHING_URL ??
   process.env.FREVIA_AI_URL ??
   envConfig.FREVIA_AI_MATCHING_URL ??
   envConfig.FREVIA_AI_URL ??
-  'http://127.0.0.1:8003'
+  'http://127.0.0.1:8002'
 ).replace(/\/+$/, '');
 const REQUEST_TIMEOUT_MS = Math.max(
   envConfig.AI_SERVICE_TIMEOUT_MS ?? 60000,
@@ -492,7 +494,7 @@ export class AiRecommendationService {
     let response: Response;
 
     try {
-      response = await fetch(`${AI_SERVICE_URL}${path}`, {
+      response = await fetchAiWithRetry(`${AI_SERVICE_URL}${path}`, () => ({
         method,
         headers: {
           ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
@@ -500,7 +502,7 @@ export class AiRecommendationService {
         },
         ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
         signal: AbortSignal.timeout(timeoutMs),
-      });
+      }));
     } catch (error) {
       this.logger.error(`AI service unreachable at ${path}`, error);
       throw new AiServiceError('AI service is unreachable.');

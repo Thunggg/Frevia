@@ -1,0 +1,13 @@
+C:\Users\Lenovo\AppData\Local\Programs\Python\Python311\Lib\site-packages\peft\import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+INFO:app.main:LLM provider=gemini model=gemini-3.5-flash-lite
+INFO:     Started server process [11924]
+INFO:     Waiting for application startup.
+INFO:sentence_transformers.SentenceTransformer:Load pretrained SentenceTransformer: C:\Users\Lenovo\.cache\huggingface\hub\models--BAAI--bge-m3\snapshots\5617a9f61b028005a4858fdac845db406aefb181
+INFO:app.main:warmed up embedding model BAAI/bge-m3
+WARNING:app.processing:startup recovery requeued/failed 1 orphaned PROCESSING job(s)
+INFO:app.processing:processing worker started (poll=1.0s, max_attempts=3)
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8002 (Press CTRL+C to quit)
+INFO:httpx:HTTP Request: GET https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite "HTTP/1.1 200 OK"
+WARNING:app.security:INTERNAL_API_KEY chưa cấu hình: /internal/* đang mở (chỉ dùng cho dev).

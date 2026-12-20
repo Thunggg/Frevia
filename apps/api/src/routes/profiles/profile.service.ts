@@ -137,6 +137,7 @@ export class ProfileService {
       documentType: 'CV',
       documentId: profile.id,
     });
+    this.cacheService?.del(`${AUTH_ME_CACHE_PREFIX}${userId}`);
     const isProtectedUrl =
       cv.cvUrl?.startsWith('local://') ||
       cv.cvUrl?.startsWith('cloudinary-auth://');
@@ -704,6 +705,7 @@ export class ProfileService {
       documentType: 'CV',
       documentId: profile.id,
     });
+    this.cacheService?.del(`${AUTH_ME_CACHE_PREFIX}${userId}`);
 
     return {
       message: ProfileMessage.CV_ANALYSIS_CONFIRMED,
@@ -985,6 +987,7 @@ export class ProfileService {
       documentType: 'CV',
       documentId: profile.id,
     });
+    this.cacheService?.del(`${AUTH_ME_CACHE_PREFIX}${currentUserId}`);
     return result;
   }
 
@@ -1004,6 +1007,7 @@ export class ProfileService {
       documentType: 'CV',
       documentId: skill.freelancerProfile.profile.id,
     });
+    this.cacheService?.del(`${AUTH_ME_CACHE_PREFIX}${currentUserId}`);
     return result;
   }
 }

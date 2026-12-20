@@ -5,6 +5,7 @@ import {
   ServiceUnavailableException,
 } from '@nestjs/common';
 import { envConfig } from '../config/validate-env';
+import { fetchAiWithRetry } from './ai-http.util';
 
 const aiDetails = (message: string, path = 'ai') => [{ message, path }];
 
@@ -62,22 +63,24 @@ const toBlob = (file: Express.Multer.File) =>
  */
 @Injectable()
 export class IdentityAiService {
-  private readonly baseUrl = envConfig.AI_SERVICE_URL.replace(/\/+$/, '');
+  private readonly baseUrl = (
+    process.env.FREVIA_LOCAL_AI_SERVICE_URL || envConfig.AI_SERVICE_URL
+  ).replace(/\/+$/, '');
   private readonly timeoutMs = envConfig.AI_SERVICE_TIMEOUT_MS;
 
   private async postForm<T>(
     path: string,
-    form: FormData,
+    buildForm: () => FormData,
   ): Promise<T | undefined> {
     let response: Response;
     const url = `${this.baseUrl}${path}`;
     console.log(`[IdentityAiService] POST ${url}`);
     try {
-      response = await fetch(url, {
+      response = await fetchAiWithRetry(url, () => ({
         method: 'POST',
-        body: form,
+        body: buildForm(),
         signal: AbortSignal.timeout(this.timeoutMs),
-      });
+      }));
     } catch (error) {
       console.error(`[IdentityAiService] Request failed to ${url}:`, error);
       if ((error as Error)?.name === 'TimeoutError') {
@@ -118,18 +121,20 @@ export class IdentityAiService {
     file: Express.Multer.File,
     reference?: Express.Multer.File,
   ): Promise<IdentityAiPoseResult> {
-    const form = new FormData();
-    form.append('file', toBlob(file), file.originalname || 'frame.jpg');
-    if (reference) {
-      form.append(
-        'reference',
-        toBlob(reference),
-        reference.originalname || 'reference.jpg',
-      );
-    }
     const result = await this.postForm<IdentityAiPoseResult>(
       '/liveness/pose',
-      form,
+      () => {
+        const form = new FormData();
+        form.append('file', toBlob(file), file.originalname || 'frame.jpg');
+        if (reference) {
+          form.append(
+            'reference',
+            toBlob(reference),
+            reference.originalname || 'reference.jpg',
+          );
+        }
+        return form;
+      },
     );
     return {
       face_found: Boolean(result?.face_found),
@@ -161,16 +166,18 @@ export class IdentityAiService {
     selfie: Express.Multer.File;
     liveness: Express.Multer.File[];
   }): Promise<IdentityAiVerifyResult> {
-    const form = new FormData();
-    form.append('front', toBlob(input.front), 'front.jpg');
-    if (input.back) form.append('back', toBlob(input.back), 'back.jpg');
-    form.append('selfie', toBlob(input.selfie), 'selfie.jpg');
-    input.liveness.forEach((frame, index) => {
-      form.append('liveness', toBlob(frame), `liveness_${index}.jpg`);
-    });
     const result = await this.postForm<IdentityAiVerifyResult>(
       '/verify/',
-      form,
+      () => {
+        const form = new FormData();
+        form.append('front', toBlob(input.front), 'front.jpg');
+        if (input.back) form.append('back', toBlob(input.back), 'back.jpg');
+        form.append('selfie', toBlob(input.selfie), 'selfie.jpg');
+        input.liveness.forEach((frame, index) => {
+          form.append('liveness', toBlob(frame), `liveness_${index}.jpg`);
+        });
+        return form;
+      },
     );
     return result ?? {};
   }

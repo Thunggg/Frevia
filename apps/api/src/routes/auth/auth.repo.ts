@@ -299,6 +299,7 @@ export class AuthRepository {
             id: true,
             displayName: true,
             avatarUrl: true,
+            profileCompletionPercent: true,
           },
         },
         role: {
