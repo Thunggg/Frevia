@@ -104,6 +104,7 @@ export const SendOTPSchema = EmailVerificationSchema.pick({
 export const LoginBodySchema = z.object({
   email: normalizedEmailSchema,
   password: z.string().min(1, AuthMessage.PASSWORD_IS_REQUIRE),
+  rememberMe: z.boolean().optional(),
 });
 
 export const LoginResSchema = z

@@ -4444,6 +4444,9 @@
       "success": "Đăng nhập thành công",
       "failed": "Đăng nhập thất bại",
       "googleFailed": "Đăng nhập bằng Google thất bại. Vui lòng thử lại.",
+      "googleCancelled": "Bạn đã hủy đăng nhập bằng Google.",
+      "googleBanned": "Tài khoản Google này đã bị khóa.",
+      "googleUnavailable": "Email này không khả dụng để đăng ký.",
       "googleLinkFailed": "Không lấy được liên kết đăng nhập Google"
     },
     "register": {

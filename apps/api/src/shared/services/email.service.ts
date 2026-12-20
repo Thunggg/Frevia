@@ -3,6 +3,7 @@ import {
   InternalServerErrorException,
   Logger,
 } from '@nestjs/common';
+import { AuthMessage } from '@shared/types';
 import nodemailer from 'nodemailer';
 import { envConfig } from '../config/validate-env';
 
@@ -40,10 +41,10 @@ export class EmailService {
       };
 
       await this.transporter.sendMail(mainOptions);
-    } catch (error: any) {
-      this.logger.error(error);
+    } catch (error: unknown) {
+      this.logger.error('Failed to send OTP email', error);
       throw new InternalServerErrorException([
-        { message: error?.message, path: 'email' },
+        { message: AuthMessage.FAILED_TO_SEND_OTP, path: 'email' },
       ]);
     }
   }

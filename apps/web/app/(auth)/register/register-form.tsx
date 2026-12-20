@@ -127,7 +127,10 @@ export function RegisterForm() {
     });
   }
 
-  function sendOtp() {
+  async function sendOtp() {
+    const isEmailValid = await form.trigger("email");
+    if (!isEmailValid) return;
+
     sendOtpMutation.mutate(
       {
         email: form.getValues("email"),
@@ -442,7 +445,13 @@ export function RegisterForm() {
           type="button"
           variant="outline"
           className={`${EDITORIAL_OUTLINE_BUTTON_CLASS} sm:w-auto sm:min-w-[108px]`}
-          onClick={() => form.reset()}
+          onClick={() => {
+            form.reset();
+            setIsTermsAccepted(false);
+            setCountdown(0);
+            setShowPassword(false);
+            setShowConfirmPassword(false);
+          }}
         >
           {tAction("reset")}
         </Button>

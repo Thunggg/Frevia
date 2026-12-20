@@ -96,10 +96,18 @@ export class AuthRepository {
       isBanned?: boolean;
       fullName: string;
       roleId: number;
+      roleName?: (typeof RoleName)[keyof typeof RoleName];
     },
   ): Promise<
     Omit<UserType, 'password' | 'createdAt' | 'updatedAt' | 'deletedAt'>
   > {
+    const roleProfileCreate =
+      user.roleName === RoleName.FREELANCER
+        ? { freelancerProfile: { create: {} } }
+        : user.roleName === RoleName.CLIENT
+          ? { clientProfile: { create: {} } }
+          : {};
+
     const [, createdUser] = await this.prisma.$transaction([
       this.prisma.verificationCode.deleteMany({
         where: {
@@ -122,6 +130,7 @@ export class AuthRepository {
           profile: {
             create: {
               displayName: user.fullName,
+              ...roleProfileCreate,
             },
           },
         },
@@ -134,9 +143,17 @@ export class AuthRepository {
     email: string;
     fullName: string;
     roleId: number;
+    roleName?: (typeof RoleName)[keyof typeof RoleName];
     provider: (typeof OauthProvider)[keyof typeof OauthProvider];
     providerUserId: string;
   }): Promise<UserType & { role: RoleType }> {
+    const roleProfileCreate =
+      user.roleName === RoleName.FREELANCER
+        ? { freelancerProfile: { create: {} } }
+        : user.roleName === RoleName.CLIENT
+          ? { clientProfile: { create: {} } }
+          : {};
+
     return await this.prisma.$transaction((tx) =>
       tx.user.create({
         data: {
@@ -150,6 +167,7 @@ export class AuthRepository {
           profile: {
             create: {
               displayName: user.fullName,
+              ...roleProfileCreate,
             },
           },
           oauthAccounts: {

@@ -159,6 +159,7 @@ describe('User Authentication (UF-37 to UF-41)', () => {
         email: 'new@frevia.com',
         fullName: 'New Google User',
         roleId: 2,
+        roleName: RoleName.CLIENT,
         provider: OauthProvider.GOOGLE,
         providerUserId: 'g-new',
       });
@@ -205,6 +206,7 @@ describe('User Authentication (UF-37 to UF-41)', () => {
         email: 'freelancer@frevia.com',
         fullName: 'New Freelancer User',
         roleId: 3,
+        roleName: RoleName.FREELANCER,
         provider: OauthProvider.GOOGLE,
         providerUserId: 'g-freelancer',
       });
@@ -1058,6 +1060,137 @@ describe('User Authentication (UF-37 to UF-41)', () => {
         service.googleCallback({ code: 'valid-code', state: validState }),
       ).rejects.toBeInstanceOf(UnprocessableEntityException);
       expect(authRepository.createUserAndRegisterGoogle).not.toHaveBeenCalled();
+    });
+
+    it('does not save verification code when sendOTP email delivery fails', async () => {
+      authRepository.findUserByEmail.mockResolvedValue({
+        id: 7,
+        email: 'user@frevia.com',
+      });
+      authRepository.findVerificationCodeByEmailAndType.mockResolvedValue(null);
+      emailService.sendOTP.mockRejectedValue(
+        new InternalServerErrorException([
+          { message: 'Error.FailedToSendOTP', path: 'email' },
+        ]),
+      );
+
+      await expect(
+        service.sendOTP({
+          email: 'user@frevia.com',
+          type: TypeOfVerificationCode.PASSWORD_RESET,
+        }),
+      ).rejects.toBeInstanceOf(InternalServerErrorException);
+
+      expect(authRepository.upsertVerificationCode).not.toHaveBeenCalled();
+    });
+
+    it('locks OTP verification after 5 wrong attempts and resets counter when a fresh OTP is sent', async () => {
+      const targetEmail = 'brute@frevia.com';
+      authRepository.findVerificationCode.mockResolvedValue(null);
+      authRepository.deleteVerifycationCode.mockResolvedValue(undefined);
+
+      for (let i = 0; i < 4; i++) {
+        await expect(
+          service.validateVerificationCode({
+            email: targetEmail,
+            code: '000000',
+            type: TypeOfVerificationCode.EMAIL_VERIFICATION,
+          }),
+        ).rejects.toBeInstanceOf(UnprocessableEntityException);
+      }
+
+      // Lần sai thứ 5 xóa OTP đang hiệu lực và chặn tiếp tục thử
+      await expect(
+        service.validateVerificationCode({
+          email: targetEmail,
+          code: '000000',
+          type: TypeOfVerificationCode.EMAIL_VERIFICATION,
+        }),
+      ).rejects.toBeInstanceOf(UnprocessableEntityException);
+      expect(authRepository.deleteVerifycationCode).toHaveBeenCalledWith({
+        email: targetEmail,
+        type: TypeOfVerificationCode.EMAIL_VERIFICATION,
+      });
+
+      // Gửi OTP mới thành công phải reset bộ đếm lỗi xác thực
+      authRepository.findUserByEmail.mockResolvedValue(null);
+      authRepository.findUserByEmailIncludingDeleted.mockResolvedValue(null);
+      authRepository.findVerificationCodeByEmailAndType.mockResolvedValue(null);
+      emailService.sendOTP.mockResolvedValue(undefined);
+      authRepository.upsertVerificationCode.mockResolvedValue(undefined);
+
+      await service.sendOTP({
+        email: targetEmail,
+        type: TypeOfVerificationCode.EMAIL_VERIFICATION,
+      });
+
+      authRepository.findVerificationCode.mockResolvedValue({
+        id: 88,
+        attempts: 1,
+        code: '123456',
+        type: TypeOfVerificationCode.EMAIL_VERIFICATION,
+        expiresAt: futureDate,
+        createdAt: new Date(),
+      });
+
+      const verified = await service.validateVerificationCode({
+        email: targetEmail,
+        code: '123456',
+        type: TypeOfVerificationCode.EMAIL_VERIFICATION,
+      });
+      expect(verified.code).toBe('123456');
+    });
+
+    it('preserves safe internal redirect in Google OAuth state and drops unsafe targets', async () => {
+      const mockGenerateAuthUrl = jest.fn(
+        ({ state }: { state: string }) =>
+          `https://accounts.google.com/o/oauth2/v2/auth?state=${state}`,
+      );
+      service.oauth2Client.generateAuthUrl = mockGenerateAuthUrl;
+
+      const safeRes = service.getAuthorizationUrl({
+        userAgent: 'Jest',
+        ip: '127.0.0.1',
+        role: RoleName.CLIENT,
+        redirect: '/jobs/42?tab=proposals',
+      });
+      const safeState = new URL(safeRes.url).searchParams.get('state')!;
+      expect(
+        JSON.parse(Buffer.from(safeState, 'base64url').toString()),
+      ).toMatchObject({
+        redirect: '/jobs/42?tab=proposals',
+      });
+
+      const unsafeRes = service.getAuthorizationUrl({
+        userAgent: 'Jest',
+        ip: '127.0.0.1',
+        redirect: '//evil.example.com',
+      });
+      const unsafeState = new URL(unsafeRes.url).searchParams.get('state')!;
+      expect(
+        JSON.parse(Buffer.from(unsafeState, 'base64url').toString()).redirect,
+      ).toBeUndefined();
+
+      mockGetToken.mockResolvedValue({ tokens: { access_token: 'g-token' } });
+      mockOAuthRequest.mockResolvedValue({
+        data: { id: 'g-redir', email: 'redir@frevia.com', name: 'Redir User' },
+      });
+      authRepository.findUserByEmailIncludeRole.mockResolvedValue({
+        id: 55,
+        email: 'redir@frevia.com',
+        isBanned: false,
+        role: { id: 2, name: RoleName.CLIENT },
+      });
+
+      const callbackResult = await service.googleCallback({
+        code: 'valid-code',
+        state: safeState,
+      });
+      expect(callbackResult).toEqual({
+        accessToken: 'access-token-jwt',
+        refreshToken: 'refresh-token-jwt',
+        redirect: '/jobs/42?tab=proposals',
+      });
     });
   });
 });

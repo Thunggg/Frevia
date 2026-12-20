@@ -4444,6 +4444,9 @@
       "success": "Login successful",
       "failed": "Login failed",
       "googleFailed": "Google login failed. Please try again.",
+      "googleCancelled": "Google sign-in was cancelled.",
+      "googleBanned": "This Google account has been banned.",
+      "googleUnavailable": "This email is unavailable for registration.",
       "googleLinkFailed": "Failed to get Google link"
     },
     "register": {

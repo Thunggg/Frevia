@@ -13,12 +13,20 @@ const resolveLocale = (value: string | undefined): Locale =>
   isLocale(value) ? value : defaultLocale;
 
 export async function POST(request: Request) {
-  const body = await request.json();
+  const rawBody = (await request.json()) as {
+    email?: unknown;
+    password?: unknown;
+    rememberMe?: unknown;
+  };
+  const rememberMe = rawBody.rememberMe === true;
 
   const nestRes = await fetch(`${envConfig?.NESTJS_API_URL}/api/auth/login`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
+    body: JSON.stringify({
+      email: rawBody.email,
+      password: rawBody.password,
+    }),
   });
 
   const data = await nestRes.json();
@@ -32,10 +40,14 @@ export async function POST(request: Request) {
   }
 
   const cookieStore = await cookies();
-  setAuthCookies(cookieStore, {
-    accessToken: data.data.accessToken,
-    refreshToken: data.data.refreshToken,
-  });
+  setAuthCookies(
+    cookieStore,
+    {
+      accessToken: data.data.accessToken,
+      refreshToken: data.data.refreshToken,
+    },
+    { rememberMe },
+  );
 
   // Không trả token về client — client chỉ cần biết login thành công hay chưa
   return Response.json({ success: true });
