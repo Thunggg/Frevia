@@ -30,6 +30,20 @@ export class AuthRepository {
     });
   }
 
+  async findUserByEmailIncludingDeleted(
+    email: string,
+  ): Promise<Pick<UserType, 'id' | 'email' | 'isBanned' | 'deletedAt'> | null> {
+    return this.prisma.user.findUnique({
+      where: { email },
+      select: {
+        id: true,
+        email: true,
+        isBanned: true,
+        deletedAt: true,
+      },
+    });
+  }
+
   async findUserByEmailIncludeRole(
     email: string,
   ): Promise<(UserType & { role: RoleType }) | null> {
@@ -120,30 +134,40 @@ export class AuthRepository {
     email: string;
     fullName: string;
     roleId: number;
+    provider: (typeof OauthProvider)[keyof typeof OauthProvider];
+    providerUserId: string;
   }): Promise<UserType & { role: RoleType }> {
-    return await this.prisma.user.create({
-      data: {
-        email: user.email,
-        roleId: user.roleId,
-        userRoles: {
-          create: {
-            roleId: user.roleId,
+    return await this.prisma.$transaction((tx) =>
+      tx.user.create({
+        data: {
+          email: user.email,
+          roleId: user.roleId,
+          userRoles: {
+            create: {
+              roleId: user.roleId,
+            },
           },
-        },
-        profile: {
-          create: {
-            displayName: user.fullName,
+          profile: {
+            create: {
+              displayName: user.fullName,
+            },
           },
+          oauthAccounts: {
+            create: {
+              provider: user.provider,
+              providerUserId: user.providerUserId,
+            },
+          },
+          isBanned: false,
+          createdAt: new Date(),
+          updatedAt: new Date(),
+          deletedAt: null,
         },
-        isBanned: false,
-        createdAt: new Date(),
-        updatedAt: new Date(),
-        deletedAt: null,
-      },
-      include: {
-        role: true,
-      },
-    });
+        include: {
+          role: true,
+        },
+      }),
+    );
   }
 
   async upsertVerificationCode(data: {
@@ -519,25 +543,6 @@ export class AuthRepository {
       });
 
       return { status: 'joined' as const, role: targetRole };
-    });
-  }
-
-  async createOauthAccount({
-    userId,
-    provider,
-    providerUserId,
-  }: {
-    userId: number;
-    provider: (typeof OauthProvider)[keyof typeof OauthProvider];
-    providerUserId: string;
-  }) {
-    return await this.prisma.oauthAccount.create({
-      data: {
-        userId,
-        provider,
-        providerUserId,
-        createdAt: new Date(),
-      },
     });
   }
 }

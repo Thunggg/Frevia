@@ -90,8 +90,8 @@ export class AuthService {
 
       this.logger.log(`Register attempt for email: ${email}`);
 
-      // 1. Kiểm tra xem user đã tồn tại hay chưa
-      const existingUser = await this.authRepository.findUserByEmail(email);
+      // 1. Kiểm tra xem user đã tồn tại (kể cả đã xóa mềm) hay chưa
+      const existingUser = await this.findExistingUserByEmail(email);
 
       if (existingUser?.isBanned) {
         this.logger.warn(`Banned user attempted to register: ${email}`);
@@ -164,8 +164,16 @@ export class AuthService {
         this.authRepository.findVerificationCodeByEmailAndType(email, type),
       ]);
 
-      if (type === TypeOfVerificationCode.EMAIL_VERIFICATION && user) {
-        throw EmailAlreadyExistsException();
+      if (type === TypeOfVerificationCode.EMAIL_VERIFICATION) {
+        const existingEmailUser =
+          user ??
+          (await this.authRepository.findUserByEmailIncludingDeleted?.(email));
+        if (existingEmailUser?.isBanned) {
+          throw UserBannedException();
+        }
+        if (existingEmailUser) {
+          throw EmailAlreadyExistsException();
+        }
       }
 
       if (type === TypeOfVerificationCode.PASSWORD_RESET && !user) {
@@ -475,6 +483,14 @@ export class AuthService {
     return {
       message: 'Update password successfully',
     };
+  }
+
+  private async findExistingUserByEmail(email: string) {
+    const activeUser = await this.authRepository.findUserByEmail(email);
+    if (activeUser) {
+      return activeUser;
+    }
+    return this.authRepository.findUserByEmailIncludingDeleted?.(email) ?? null;
   }
 
   async validateVerificationCode(uniqueValue: {
@@ -788,27 +804,37 @@ export class AuthService {
       throw EmailNotFoundException();
     }
 
-    let user = await this.authRepository.findUserByEmailIncludeRole(
-      data.email as string,
-    );
+    const googleEmail = (data.email as string).trim().toLowerCase();
 
-    // Nếu user không tồn tại thì tạo mới user
+    let user =
+      await this.authRepository.findUserByEmailIncludeRole(googleEmail);
+
+    // Nếu user không tồn tại (active) -> kiểm tra email từng xóa mềm trước khi tạo mới trong transaction
     if (!user) {
+      const deletedUser =
+        await this.authRepository.findUserByEmailIncludingDeleted?.(
+          googleEmail,
+        );
+      if (deletedUser?.isBanned) {
+        this.logger.warn(
+          `Banned deleted user attempted to login via Google: ${googleEmail}`,
+        );
+        throw UserBannedException();
+      }
+      if (deletedUser) {
+        throw EmailAlreadyExistsException();
+      }
+
       const roleId =
         selectedRole === RoleName.FREELANCER
           ? await this.sharedRoleRepository.getFreelancerRoleId()
           : await this.sharedRoleRepository.getClientRoleId();
 
-      // Tạo user mới
+      // Tạo user mới cùng OauthAccount atomically trong transaction
       user = await this.authRepository.createUserAndRegisterGoogle({
-        email: data.email as string,
+        email: googleEmail,
         fullName: data.name as string,
         roleId,
-      });
-
-      // Tạo oauth account
-      await this.authRepository.createOauthAccount({
-        userId: user.id,
         provider: OauthProvider.GOOGLE,
         providerUserId: data.id as string,
       });
