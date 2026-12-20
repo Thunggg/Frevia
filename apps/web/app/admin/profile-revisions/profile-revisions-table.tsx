@@ -38,7 +38,10 @@ const fieldKeys = [
   "title",
   "bio",
   "availabilityStatus",
+  "skills",
+  "experience",
   "education",
+  "projects",
   "certifications",
   "languages",
   "companyName",
@@ -47,6 +50,8 @@ const fieldKeys = [
   "expertise",
   "yearsOfExperience",
 ] as const;
+
+const HIDDEN_REVISION_KEYS = new Set(["cvImport"]);
 
 function presentValue(
   value: unknown,
@@ -127,14 +132,16 @@ export function ProfileRevisionsTable({
       ...Object.keys(selected.currentData),
       ...Object.keys(selected.proposedData),
     ]);
-    return [...keys].map((key) => ({
-      key,
-      before: selected.currentData[key],
-      after: selected.proposedData[key],
-      changed:
-        JSON.stringify(selected.currentData[key]) !==
-        JSON.stringify(selected.proposedData[key]),
-    }));
+    return [...keys]
+      .filter((key) => !HIDDEN_REVISION_KEYS.has(key))
+      .map((key) => ({
+        key,
+        before: selected.currentData[key],
+        after: selected.proposedData[key],
+        changed:
+          JSON.stringify(selected.currentData[key]) !==
+          JSON.stringify(selected.proposedData[key]),
+      }));
   }, [selected]);
 
   const setFilter = (key: "status" | "profileType", value: string) => {
@@ -348,9 +355,11 @@ export function ProfileRevisionsTable({
               <div className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100">
                 {selected.profileType === "EXPERT"
                   ? t("expertNotice")
-                  : t("lowStrengthNotice", {
-                      strength: formatNumber(selected.profileStrength, locale),
-                    })}
+                  : Boolean(selected.proposedData?.cvImport)
+                    ? t("cvImportNotice")
+                    : t("lowStrengthNotice", {
+                        strength: formatNumber(selected.profileStrength, locale),
+                      })}
               </div>
               <div className="hidden grid-cols-[160px_minmax(0,1fr)_minmax(0,1fr)] gap-3 border-b pb-2 text-xs font-semibold text-muted-foreground sm:grid">
                 <span>{t("colField")}</span>

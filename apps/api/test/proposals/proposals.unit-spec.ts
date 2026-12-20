@@ -34,6 +34,7 @@ describe('Proposals Management (UF-110 to UF-118)', () => {
     findJobForProposal: jest.Mock;
     findJobForClientProposals: jest.Mock;
     findFreelancerStatus: jest.Mock;
+    isIdentityVerified: jest.Mock;
     countProposalsByFreelancerAndJob: jest.Mock;
     cancelPendingProposalsForJob: jest.Mock;
     findActiveProposal: jest.Mock;
@@ -105,6 +106,7 @@ describe('Proposals Management (UF-110 to UF-118)', () => {
         isBanned: false,
         deletedAt: null,
       }),
+      isIdentityVerified: jest.fn().mockResolvedValue(true),
       countProposalsByFreelancerAndJob: jest.fn().mockResolvedValue(0),
       cancelPendingProposalsForJob: jest.fn().mockResolvedValue(0),
       findActiveProposal: jest.fn().mockResolvedValue(null),

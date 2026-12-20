@@ -32,6 +32,7 @@ export const ManageProposalMessage = {
   FAILED_TO_LOAD: "Error.FailedToLoadProposal",
   FREELANCER_BANNED: "Error.FreelancerBanned",
   MAX_SUBMISSIONS_EXCEEDED: "Error.MaxProposalSubmissionsExceeded",
+  IDENTITY_VERIFICATION_REQUIRED: "Error.IdentityVerificationRequired",
 } as const;
 
 export {

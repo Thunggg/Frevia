@@ -39,7 +39,12 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+type SkillOption = {
+  id: number;
+  name: string;
+};
 
 type SkillRow = {
   selected: boolean;
@@ -47,6 +52,7 @@ type SkillRow = {
   proficiencyLevel: number;
   confidence: number | null;
   evidence: string | null;
+  inCatalog: boolean;
 };
 
 type ExperienceRow = {
@@ -114,6 +120,7 @@ export function CvAnalysisDialog({
     "POST",
     "/api/profiles/:id/cv/analysis/:analysisId/discard",
   );
+  const canSuggestSkills = can("GET", "/api/profiles/skills/suggestions");
 
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [discardOpen, setDiscardOpen] = useState(false);
@@ -122,22 +129,46 @@ export function CvAnalysisDialog({
     null,
   );
 
+  const [summarySelected, setSummarySelected] = useState(false);
+  const [summaryText, setSummaryText] = useState("");
   const [skills, setSkills] = useState<SkillRow[]>([]);
+  const [activeSkillIdx, setActiveSkillIdx] = useState<number | null>(null);
+  const [skillOptions, setSkillOptions] = useState<SkillOption[]>([]);
+  const [loadingSkillOptions, setLoadingSkillOptions] = useState(false);
+  const skillComboContainerRef = useRef<HTMLDivElement>(null);
   const [experience, setExperience] = useState<ExperienceRow[]>([]);
   const [education, setEducation] = useState<EducationRow[]>([]);
   const [projects, setProjects] = useState<ProjectRow[]>([]);
 
+  const getProficiencyLabel = (level: number) => {
+    if (level >= 8) return t("proficiencyExpert");
+    if (level >= 4) return t("proficiencyIntermediate");
+    return t("proficiencyBeginner");
+  };
+
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      setActiveSkillIdx(null);
+      setSkillOptions([]);
+      return;
+    }
+
+    const initialSummary = draft.payload.summary?.trim() ?? "";
+    setSummaryText(initialSummary);
+    setSummarySelected(Boolean(initialSummary));
 
     setSkills(
-      draft.payload.skills.map((s) => ({
-        selected: s.confidence === null || s.confidence >= 0.5,
-        name: s.name,
-        proficiencyLevel: s.proficiencyLevel ?? 5,
-        confidence: s.confidence,
-        evidence: s.evidence,
-      })),
+      draft.payload.skills.map((s) => {
+        const inCatalog = s.inCatalog !== false;
+        return {
+          selected: inCatalog && (s.confidence === null || s.confidence >= 0.5),
+          name: s.name,
+          proficiencyLevel: s.proficiencyLevel ?? 5,
+          confidence: s.confidence,
+          evidence: s.evidence,
+          inCatalog,
+        };
+      }),
     );
     setExperience(
       draft.payload.experience.map((e) => ({
@@ -164,7 +195,9 @@ export function CvAnalysisDialog({
     );
     setProjects(
       draft.payload.projects.map((p) => ({
-        selected: p.confidence === null || p.confidence >= 0.5,
+        selected:
+          Boolean(p.name?.trim()) &&
+          (p.confidence === null || p.confidence >= 0.5),
         name: p.name ?? "",
         technologies: (p.technologies || []).join(", "),
         description: p.description ?? "",
@@ -172,6 +205,44 @@ export function CvAnalysisDialog({
       })),
     );
   }, [open, draft]);
+
+  const activeSkillQuery =
+    activeSkillIdx !== null ? (skills[activeSkillIdx]?.name ?? "") : "";
+
+  useEffect(() => {
+    if (!open || activeSkillIdx === null || !canSuggestSkills) return;
+    let ignore = false;
+    setLoadingSkillOptions(true);
+    const timeout = setTimeout(async () => {
+      try {
+        const res = await profileApiRequest.searchSkillSuggestions(
+          activeSkillQuery.trim(),
+        );
+        if (!ignore && res.success) {
+          setSkillOptions(res.data);
+        }
+      } catch {
+        if (!ignore) setSkillOptions([]);
+      } finally {
+        if (!ignore) setLoadingSkillOptions(false);
+      }
+    }, activeSkillQuery.trim() ? 200 : 0);
+
+    return () => {
+      ignore = true;
+      clearTimeout(timeout);
+    };
+  }, [open, activeSkillIdx, activeSkillQuery, canSuggestSkills]);
+
+  useEffect(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (!skillComboContainerRef.current?.contains(e.target as Node)) {
+        setActiveSkillIdx(null);
+      }
+    };
+    document.addEventListener("mousedown", handleOutside);
+    return () => document.removeEventListener("mousedown", handleOutside);
+  }, []);
 
   const hasWarnings = draft.meta.warnings.length > 0 || draft.meta.ocrUsed;
   const hasOcrNote =
@@ -181,82 +252,144 @@ export function CvAnalysisDialog({
       w.toLowerCase().includes("ocr"),
     );
 
+  const parseEducationYear = (
+    raw: string,
+  ): { valid: boolean; value: number | null } => {
+    const trimmed = raw.trim();
+    if (!trimmed) return { valid: true, value: null };
+    if (!/^\d{4}$/.test(trimmed)) return { valid: false, value: null };
+    const parsed = Number(trimmed);
+    if (!Number.isInteger(parsed) || parsed < 1950 || parsed > 2100) {
+      return { valid: false, value: null };
+    }
+    return { valid: true, value: parsed };
+  };
+
   const handleConfirm = async () => {
     if (!canConfirm) return;
+    const hasInvalidCatalogSkill = skills.some(
+      (s) => s.selected && s.name.trim() && !s.inCatalog,
+    );
+    if (hasInvalidCatalogSkill) {
+      setConfirmOpen(false);
+      toastError({ message: t("selectCatalogSkillsWarning") });
+      return;
+    }
+
+    const hasUnnamedSelectedProject = projects.some(
+      (p) => p.selected && !p.name.trim(),
+    );
+    if (hasUnnamedSelectedProject) {
+      setConfirmOpen(false);
+      toastError({ message: t("projectNameRequired") });
+      return;
+    }
+
+    const parsedEducation: NonNullable<CvAnalysisConfirmType["education"]> = [];
+    for (const ed of education) {
+      if (!ed.selected) continue;
+      const hasContent = Boolean(
+        ed.degree.trim() ||
+          ed.school.trim() ||
+          ed.startYear.trim() ||
+          ed.endYear.trim() ||
+          ed.description.trim(),
+      );
+      if (!hasContent) continue;
+
+      const start = parseEducationYear(ed.startYear);
+      const end = parseEducationYear(ed.endYear);
+      if (!start.valid || !end.valid) {
+        setConfirmOpen(false);
+        toastError({ message: t("invalidEducationYear") });
+        return;
+      }
+      if (
+        start.value !== null &&
+        end.value !== null &&
+        start.value > end.value
+      ) {
+        setConfirmOpen(false);
+        toastError({ message: t("educationYearOrderError") });
+        return;
+      }
+      parsedEducation.push({
+        degree: ed.degree.trim().slice(0, 150) || null,
+        school: ed.school.trim().slice(0, 150) || null,
+        startYear: start.value,
+        endYear: end.value,
+        description: ed.description.trim().slice(0, 1000) || null,
+      });
+    }
+
+    const payload: CvAnalysisConfirmType = {
+      summary:
+        summarySelected && summaryText.trim()
+          ? summaryText.trim().slice(0, 1500)
+          : null,
+      skills: skills
+        .filter((s) => s.selected && s.name.trim())
+        .map((s) => ({
+          skillName: s.name.trim().slice(0, 100),
+          proficiencyLevel: Math.max(1, Math.min(10, s.proficiencyLevel)),
+        })),
+      experience: experience
+        .filter(
+          (e) =>
+            e.selected &&
+            (e.title.trim() ||
+              e.company.trim() ||
+              e.startDate.trim() ||
+              e.endDate.trim() ||
+              e.description.trim()),
+        )
+        .map((e) => ({
+          title: e.title.trim().slice(0, 150) || null,
+          company: e.company.trim().slice(0, 150) || null,
+          startDate: e.startDate.trim().slice(0, 10) || null,
+          endDate: e.isCurrent ? null : e.endDate.trim().slice(0, 10) || null,
+          isCurrent: e.isCurrent,
+          description: e.description.trim().slice(0, 1000) || null,
+        })),
+      education: parsedEducation,
+      projects: projects
+        .filter((p) => p.selected && p.name.trim())
+        .map((p) => ({
+          name: p.name.trim().slice(0, 150),
+          technologies: p.technologies
+            .split(",")
+            .map((tech) => tech.trim().slice(0, 60))
+            .filter(Boolean)
+            .slice(0, 30),
+          description: p.description.trim().slice(0, 1000) || null,
+        })),
+    };
+
+    const effectiveCount =
+      (payload.summary ? 1 : 0) +
+      (payload.skills?.length ?? 0) +
+      (payload.experience?.length ?? 0) +
+      (payload.education?.length ?? 0) +
+      (payload.projects?.length ?? 0);
+    if (effectiveCount === 0) {
+      setConfirmOpen(false);
+      toastError({ message: t("nothingSelected") });
+      return;
+    }
+
     setSubmitting(true);
     setPendingAction("confirm");
     try {
-      const payload: CvAnalysisConfirmType = {
-        skills: skills
-          .filter((s) => s.selected && s.name.trim())
-          .map((s) => ({
-            skillName: s.name.trim(),
-            proficiencyLevel: Math.max(
-              1,
-              Math.min(10, s.proficiencyLevel),
-            ),
-          })),
-        experience: experience
-          .filter(
-            (e) =>
-              e.selected &&
-              (e.title.trim() ||
-                e.company.trim() ||
-                e.startDate.trim() ||
-                e.endDate.trim() ||
-                e.description.trim()),
-          )
-          .map((e) => ({
-            title: e.title.trim() || null,
-            company: e.company.trim() || null,
-            startDate: e.startDate.trim() || null,
-            endDate: e.endDate.trim() || null,
-            isCurrent: e.isCurrent,
-            description: e.description.trim() || null,
-          })),
-        education: education
-          .filter(
-            (ed) =>
-              ed.selected &&
-              (ed.degree.trim() ||
-                ed.school.trim() ||
-                ed.startYear.trim() ||
-                ed.endYear.trim() ||
-                ed.description.trim()),
-          )
-          .map((ed) => {
-            const startYear = ed.startYear.trim()
-              ? Number(ed.startYear.trim())
-              : null;
-            const endYear = ed.endYear.trim()
-              ? Number(ed.endYear.trim())
-              : null;
-            return {
-              degree: ed.degree.trim() || null,
-              school: ed.school.trim() || null,
-              startYear: isNaN(startYear as number) ? null : startYear,
-              endYear: isNaN(endYear as number) ? null : endYear,
-              description: ed.description.trim() || null,
-            };
-          }),
-        projects: projects
-          .filter((p) => p.selected && p.name.trim())
-          .map((p) => ({
-            name: p.name.trim(),
-            technologies: p.technologies
-              .split(",")
-              .map((t) => t.trim())
-              .filter(Boolean),
-            description: p.description.trim() || null,
-          })),
-      };
-
       const res = await profileApiRequest.confirmCvAnalysis(
         profileId,
         draft.id,
         payload,
       );
-      toastSuccess({ message: t("confirmedToast") });
+      toastSuccess({
+        message: res.data.reviewRequired
+          ? t("submittedForReviewToast")
+          : t("confirmedToast"),
+      });
       onOpenChange(false);
       onConfirmed(res.data.profileCompletionPercent);
     } catch (error) {
@@ -291,6 +424,7 @@ export function CvAnalysisDialog({
   };
 
   const selectedCount =
+    (summarySelected && summaryText.trim() ? 1 : 0) +
     skills.filter((s) => s.selected).length +
     experience.filter((e) => e.selected).length +
     education.filter((ed) => ed.selected).length +
@@ -355,10 +489,33 @@ export function CvAnalysisDialog({
 
             {draft.payload.summary && (
               <section className="space-y-2">
-                <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em]">{t("summaryTitle")}</h3>
-                <p className="rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] p-3 text-sm leading-relaxed dark:border-white/10 dark:bg-[#1a1d21]">
-                  {draft.payload.summary}
-                </p>
+                <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em]">
+                  {t("summaryTitle")}
+                </h3>
+                <div
+                  className={`rounded-none border p-3 ${summarySelected ? "border-[#0069d3]/40 bg-[#0069d3]/5 dark:border-[#388efa]/40 dark:bg-[#388efa]/10" : "border-[#090a0c]/12 bg-[#f4f5f7] dark:border-white/10 dark:bg-[#1a1d21]"}`}
+                >
+                  <div className="flex items-start gap-3">
+                    <Checkbox
+                      checked={summarySelected}
+                      onCheckedChange={(v) => setSummarySelected(Boolean(v))}
+                      className="mt-2"
+                    />
+                    <div className="flex-1 space-y-1.5">
+                      <Textarea
+                        className="rounded-none border-[#090a0c]/15 bg-[#ffffff] text-sm leading-relaxed shadow-none dark:border-white/12 dark:bg-[#121416]"
+                        value={summaryText}
+                        onChange={(e) => setSummaryText(e.target.value)}
+                        placeholder={t("summaryPlaceholder")}
+                        maxLength={1500}
+                        rows={3}
+                      />
+                      <p className="text-xs text-[#686c72] dark:text-[#9a9fa5]">
+                        {t("summaryApplyHint")}
+                      </p>
+                    </div>
+                  </div>
+                </div>
               </section>
             )}
 
@@ -374,7 +531,7 @@ export function CvAnalysisDialog({
                   {t("emptySection")}
                 </p>
               ) : (
-                <div className="space-y-2">
+                <div className="space-y-2" ref={skillComboContainerRef}>
                   {skills.map((s, idx) => (
                     <div
                       key={idx}
@@ -396,18 +553,74 @@ export function CvAnalysisDialog({
                         />
                         <div className="flex-1 space-y-2">
                           <div className="grid gap-2 sm:grid-cols-2">
-                            <Input
-                              className="h-9 rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
-                              value={s.name}
-                              onChange={(e) =>
-                                setSkills((prev) =>
-                                  prev.map((x, i) =>
-                                    i === idx ? { ...x, name: e.target.value } : x,
-                                  ),
-                                )
-                              }
-                              placeholder={t("skillName")}
-                            />
+                            <div className="relative">
+                              <Input
+                                autoComplete="off"
+                                className={`h-9 rounded-none bg-[#ffffff] shadow-none dark:bg-[#121416] ${
+                                  s.inCatalog
+                                    ? "border-[#090a0c]/15 dark:border-white/12"
+                                    : "border-amber-500/60 dark:border-amber-400/50"
+                                }`}
+                                value={s.name}
+                                onFocus={() => setActiveSkillIdx(idx)}
+                                onChange={(e) => {
+                                  const nextVal = e.target.value;
+                                  setActiveSkillIdx(idx);
+                                  setSkills((prev) =>
+                                    prev.map((x, i) =>
+                                      i === idx
+                                        ? {
+                                            ...x,
+                                            name: nextVal,
+                                            inCatalog: false,
+                                          }
+                                        : x,
+                                    ),
+                                  );
+                                }}
+                                placeholder={t("skillCatalogHint")}
+                              />
+                              {activeSkillIdx === idx && canSuggestSkills && (
+                                <div className="absolute left-0 right-0 top-full z-50 mt-1 max-h-44 overflow-y-auto rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-1 shadow-lg dark:border-white/15 dark:bg-[#121416]">
+                                  {loadingSkillOptions ? (
+                                    <div className="flex items-center gap-2 px-2.5 py-1.5 text-xs text-[#686c72] dark:text-[#9a9fa5]">
+                                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                                      <span>...</span>
+                                    </div>
+                                  ) : skillOptions.length > 0 ? (
+                                    skillOptions.map((opt) => (
+                                      <button
+                                        key={opt.id}
+                                        type="button"
+                                        className="w-full px-2.5 py-1.5 text-left text-xs text-foreground hover:bg-[#0069d3]/10 dark:hover:bg-[#388efa]/15"
+                                        onMouseDown={(e) => e.preventDefault()}
+                                        onClick={() => {
+                                          setSkills((prev) =>
+                                            prev.map((x, i) =>
+                                              i === idx
+                                                ? {
+                                                    ...x,
+                                                    name: opt.name,
+                                                    inCatalog: true,
+                                                    selected: true,
+                                                  }
+                                                : x,
+                                            ),
+                                          );
+                                          setActiveSkillIdx(null);
+                                        }}
+                                      >
+                                        {opt.name}
+                                      </button>
+                                    ))
+                                  ) : (
+                                    <div className="px-2.5 py-1.5 text-xs text-[#686c72] dark:text-[#9a9fa5]">
+                                      {t("noCatalogMatch")}
+                                    </div>
+                                  )}
+                                </div>
+                              )}
+                            </div>
                             <select
                               value={s.proficiencyLevel}
                               onChange={(e) =>
@@ -423,16 +636,29 @@ export function CvAnalysisDialog({
                             >
                               {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
                                 <option key={n} value={n}>
-                                  {n}
+                                  {n}/10 · {getProficiencyLabel(n)}
                                 </option>
                               ))}
                             </select>
                           </div>
-                          {s.confidence !== null && s.confidence < 0.5 && (
-                            <span className="inline-flex items-center gap-1 rounded-none border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.04em] text-amber-700 dark:text-amber-300">
-                              {t("lowConfidence")}
-                            </span>
-                          )}
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            {s.inCatalog ? (
+                              <span className="inline-flex items-center gap-1 rounded-none border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.04em] text-emerald-700 dark:text-emerald-300">
+                                <Check className="h-3 w-3" />
+                                {t("inCatalogBadge")}
+                              </span>
+                            ) : (
+                              <span className="inline-flex items-center gap-1 rounded-none border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.04em] text-amber-700 dark:text-amber-300">
+                                <AlertTriangle className="h-3 w-3" />
+                                {t("notInCatalogBadge")}
+                              </span>
+                            )}
+                            {s.confidence !== null && s.confidence < 0.5 && (
+                              <span className="inline-flex items-center gap-1 rounded-none border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.04em] text-amber-700 dark:text-amber-300">
+                                {t("lowConfidence")}
+                              </span>
+                            )}
+                          </div>
                           {s.evidence && (
                             <p className="text-xs text-[#686c72] dark:text-[#9a9fa5]">
                               <span className="font-medium">{t("evidence")}:</span>{" "}
@@ -485,6 +711,7 @@ export function CvAnalysisDialog({
                           <Input
                             className="h-9 rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                             value={e.title}
+                            maxLength={150}
                             onChange={(ev) =>
                               setExperience((prev) =>
                                 prev.map((x, i) =>
@@ -499,6 +726,7 @@ export function CvAnalysisDialog({
                           <Input
                             className="h-9 rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                             value={e.company}
+                            maxLength={150}
                             onChange={(ev) =>
                               setExperience((prev) =>
                                 prev.map((x, i) =>
@@ -514,6 +742,7 @@ export function CvAnalysisDialog({
                             <Input
                               className="h-9 rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                               value={e.startDate}
+                              maxLength={10}
                               onChange={(ev) =>
                                 setExperience((prev) =>
                                   prev.map((x, i) =>
@@ -528,6 +757,7 @@ export function CvAnalysisDialog({
                             <Input
                               className="h-9 rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                               value={e.endDate}
+                              maxLength={10}
                               onChange={(ev) =>
                                 setExperience((prev) =>
                                   prev.map((x, i) =>
@@ -565,6 +795,7 @@ export function CvAnalysisDialog({
                           <Textarea
                             className="rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                             value={e.description}
+                            maxLength={1000}
                             onChange={(ev) =>
                               setExperience((prev) =>
                                 prev.map((x, i) =>
@@ -628,6 +859,7 @@ export function CvAnalysisDialog({
                           <Input
                             className="h-9 rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                             value={ed.degree}
+                            maxLength={150}
                             onChange={(ev) =>
                               setEducation((prev) =>
                                 prev.map((x, i) =>
@@ -642,6 +874,7 @@ export function CvAnalysisDialog({
                           <Input
                             className="h-9 rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                             value={ed.school}
+                            maxLength={150}
                             onChange={(ev) =>
                               setEducation((prev) =>
                                 prev.map((x, i) =>
@@ -657,6 +890,8 @@ export function CvAnalysisDialog({
                             <Input
                               className="h-9 rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                               value={ed.startYear}
+                              inputMode="numeric"
+                              maxLength={4}
                               onChange={(ev) =>
                                 setEducation((prev) =>
                                   prev.map((x, i) =>
@@ -671,6 +906,8 @@ export function CvAnalysisDialog({
                             <Input
                               className="h-9 rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                               value={ed.endYear}
+                              inputMode="numeric"
+                              maxLength={4}
                               onChange={(ev) =>
                                 setEducation((prev) =>
                                   prev.map((x, i) =>
@@ -686,6 +923,7 @@ export function CvAnalysisDialog({
                           <Textarea
                             className="rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                             value={ed.description}
+                            maxLength={1000}
                             onChange={(ev) =>
                               setEducation((prev) =>
                                 prev.map((x, i) =>
@@ -749,6 +987,7 @@ export function CvAnalysisDialog({
                           <Input
                             className="h-9 rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                             value={p.name}
+                            maxLength={150}
                             onChange={(ev) =>
                               setProjects((prev) =>
                                 prev.map((x, i) =>
@@ -780,6 +1019,7 @@ export function CvAnalysisDialog({
                           <Textarea
                             className="rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                             value={p.description}
+                            maxLength={1000}
                             onChange={(ev) =>
                               setProjects((prev) =>
                                 prev.map((x, i) =>
@@ -863,7 +1103,7 @@ export function CvAnalysisDialog({
           <AlertDialogHeader>
             <AlertDialogTitle>{t("confirmAction")}</AlertDialogTitle>
             <AlertDialogDescription>
-              {selectedCount} items will be added to your profile. Continue?
+              {t("confirmReviewDescription", { count: selectedCount })}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

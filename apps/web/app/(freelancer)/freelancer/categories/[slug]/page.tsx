@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
 import jobCategoryServerRequest from "@/apiRequests/job-category.server";
 import { Button } from "@repo/ui/components/shadcn/button";
@@ -50,7 +50,7 @@ export default async function FreelancerCategoryDetailPage({
   const parsedPage = Number(query.page);
   const page = Number.isInteger(parsedPage) && parsedPage > 0 ? parsedPage : 1;
   const limit = Number(query.limit) === 20 ? 20 : CATEGORY_JOB_PAGE_SIZE;
-  const search = query.search?.trim() || undefined;
+  const search = query.search?.trim().slice(0, 100) || undefined;
   const t = await getTranslations("jobCategories");
 
   const { data: jobCategory, status } =
@@ -85,6 +85,24 @@ export default async function FreelancerCategoryDetailPage({
           </Button>
         </div>
       </div>
+    );
+  }
+
+  if (
+    jobCategory.pagination.totalPages > 0 &&
+    page > jobCategory.pagination.totalPages
+  ) {
+    const nextParams = new URLSearchParams();
+    if (search) nextParams.set("search", search);
+    if (limit === 20) nextParams.set("limit", "20");
+    if (jobCategory.pagination.totalPages > 1) {
+      nextParams.set("page", String(jobCategory.pagination.totalPages));
+    }
+    const qs = nextParams.toString();
+    redirect(
+      qs
+        ? `/freelancer/categories/${jobCategory.slug}?${qs}`
+        : `/freelancer/categories/${jobCategory.slug}`,
     );
   }
 

@@ -26,6 +26,7 @@ import { SkillResolverService } from '../../shared/services/skill-resolver.servi
 import { ProfileRevisionService } from '../profile-revisions/profile-revision.service';
 import { EmbeddingOutboxService } from '../recommendations/embedding-outbox.service';
 import {
+  CatalogSkillNotFoundException,
   CvAiUnavailableException,
   CvAnalysisNotFoundException,
   CvAnalysisNotPendingException,
@@ -61,6 +62,10 @@ export class ProfileService {
     { jobId: string; cvUrl: string; startedAt: number }
   >();
   private readonly persistedCvParseJobIds = new Set<string>();
+  private readonly persistingCvParseJobs = new Map<
+    string,
+    Promise<Awaited<ReturnType<ProfileRepository['createCvAnalysis']>> | null>
+  >();
 
   constructor(
     private readonly profileRepository: ProfileRepository,
@@ -121,9 +126,17 @@ export class ProfileService {
       cvFileName: file.originalname,
       cvPublicId,
     });
-    // Invalidate any previous in-flight CV parse job when the CV is uploaded or replaced
+    // Invalidate & best-effort cancel any previous in-flight CV parse job when the CV is uploaded or replaced
+    const previousJob = this.activeCvParseJobs.get(profileId);
     this.activeCvParseJobs.delete(profileId);
+    if (previousJob) {
+      void this.aiCvAnalyzer.cancelParseJob?.(previousJob.jobId);
+    }
     const { freelancerProfile } = profile;
+    const targetFpId = cv.id ?? freelancerProfile?.id;
+    if (targetFpId) {
+      await this.profileRepository.discardPendingCvAnalyses?.(targetFpId);
+    }
     if (freelancerProfile?.cvPublicId) {
       await this.cloudinary
         .deleteFile(freelancerProfile.cvPublicId)
@@ -132,10 +145,11 @@ export class ProfileService {
       const oldPath = this.resolveLocalCvPath(freelancerProfile.cvUrl);
       if (oldPath) await unlink(oldPath).catch(() => undefined);
     }
+    const freelancerDocId = cv.id ?? profile.freelancerProfile?.id ?? profile.id;
     await this.embeddingOutbox.enqueueAndProcess({
       eventType: 'UPSERT',
       documentType: 'CV',
-      documentId: profile.id,
+      documentId: freelancerDocId,
     });
     const isProtectedUrl =
       cv.cvUrl?.startsWith('local://') ||
@@ -162,11 +176,19 @@ export class ProfileService {
     }
 
     await this.profileRepository.clearCv(profile.id);
+    const previousJob = this.activeCvParseJobs.get(profileId);
     this.activeCvParseJobs.delete(profileId);
+    if (previousJob) {
+      void this.aiCvAnalyzer.cancelParseJob?.(previousJob.jobId);
+    }
+    if (cv.id) {
+      await this.profileRepository.discardPendingCvAnalyses?.(cv.id);
+    }
+    // Deleting the PDF CV file does not delete the FreelancerProfile; re-index remaining profile data
     await this.embeddingOutbox.enqueueAndProcess({
-      eventType: 'DELETE',
+      eventType: 'UPSERT',
       documentType: 'CV',
-      documentId: profile.id,
+      documentId: cv.id ?? profile.id,
     });
     return { message: 'CV deleted successfully.' };
   }
@@ -335,6 +357,7 @@ export class ProfileService {
       created = await this.aiCvAnalyzer.enqueueParseJob(buffer, fileName, {
         profileId,
         userId,
+        cvUrl,
       });
     } catch (error) {
       const errMsg = error instanceof Error ? error.message : String(error);
@@ -372,6 +395,64 @@ export class ProfileService {
     };
   }
 
+  private async canonicalizeDraftSkills(
+    skills: CvAnalysisPayloadType['skills'],
+  ): Promise<CvAnalysisPayloadType['skills']> {
+    if (
+      skills.length === 0 ||
+      typeof this.skillResolver?.resolveSkillEntries !== 'function'
+    ) {
+      return skills;
+    }
+
+    const entries = await this.skillResolver.resolveSkillEntries(
+      skills.map((skill) => skill.name),
+    );
+    const resolvedByInput = new Map<string, string | null>();
+    for (const entry of entries) {
+      resolvedByInput.set(
+        entry.name.trim().toLowerCase(),
+        entry.skill?.name ?? null,
+      );
+    }
+
+    const deduped = new Map<string, CvAnalysisPayloadType['skills'][number]>();
+    for (const skill of skills) {
+      const inputKey = skill.name.trim().toLowerCase();
+      const catalogName = resolvedByInput.get(inputKey) ?? null;
+      const finalName = catalogName ?? skill.name;
+      const inCatalog = catalogName !== null;
+      const key = finalName.trim().toLowerCase();
+      const prev = deduped.get(key);
+      if (!prev) {
+        deduped.set(key, {
+          ...skill,
+          name: finalName,
+          inCatalog,
+        });
+      } else {
+        deduped.set(key, {
+          ...prev,
+          proficiencyLevel:
+            skill.proficiencyLevel !== null &&
+            (prev.proficiencyLevel === null ||
+              skill.proficiencyLevel > prev.proficiencyLevel)
+              ? skill.proficiencyLevel
+              : prev.proficiencyLevel,
+          confidence:
+            skill.confidence !== null &&
+            (prev.confidence === null || skill.confidence > prev.confidence)
+              ? skill.confidence
+              : prev.confidence,
+          evidence: prev.evidence ?? skill.evidence,
+          inCatalog: Boolean(prev.inCatalog || inCatalog),
+        });
+      }
+    }
+
+    return [...deduped.values()];
+  }
+
   private async persistCvAnalysisDraft(
     cv: {
       id: number;
@@ -381,8 +462,9 @@ export class ProfileService {
     cvUrl: string,
     analysis: AiCvAnalysis,
   ) {
+    const canonicalSkills = await this.canonicalizeDraftSkills(analysis.skills);
     const payload: CvAnalysisPayloadType = {
-      skills: analysis.skills,
+      skills: canonicalSkills,
       experience: analysis.experience,
       education: analysis.education,
       projects: analysis.projects,
@@ -432,7 +514,10 @@ export class ProfileService {
       this.activeCvParseJobs.delete(profileId);
     }
 
-    const active = await this.aiCvAnalyzer.getActiveParseJob?.(profileId);
+    const active = await this.aiCvAnalyzer.getActiveParseJob?.(
+      profileId,
+      cvUrl,
+    );
     if (!active) {
       return { jobId: null };
     }
@@ -452,6 +537,40 @@ export class ProfileService {
     );
 
     return active;
+  }
+
+  private async persistCvParseJobOnce(
+    jobId: string,
+    cv: {
+      id: number;
+      cvFileName: string | null;
+      cvUploadedAt: Date | null;
+    },
+    cvUrl: string,
+    analysis: AiCvAnalysis,
+  ) {
+    const existingPromise = this.persistingCvParseJobs.get(jobId);
+    if (existingPromise) {
+      return existingPromise;
+    }
+    if (this.persistedCvParseJobIds.has(jobId)) {
+      return null;
+    }
+
+    const work = (async () => {
+      const saved = await this.persistCvAnalysisDraft(cv, cvUrl, analysis);
+      this.persistedCvParseJobIds.add(jobId);
+      return saved;
+    })();
+
+    this.persistingCvParseJobs.set(jobId, work);
+    try {
+      return await work;
+    } finally {
+      if (this.persistingCvParseJobs.get(jobId) === work) {
+        this.persistingCvParseJobs.delete(jobId);
+      }
+    }
   }
 
   private async watchCvParseAndPersistDraft(
@@ -487,23 +606,29 @@ export class ProfileService {
             !this.persistedCvParseJobIds.has(jobId)
           ) {
             try {
-              this.persistedCvParseJobIds.add(jobId);
-              await this.persistCvAnalysisDraft(cv, cvUrl, statusRes.analysis);
-              this.logger.log(
-                `Saved background CV analysis draft for profile ${profileId} (job=${jobId})`,
+              const saved = await this.persistCvParseJobOnce(
+                jobId,
+                cv,
+                cvUrl,
+                statusRes.analysis,
               );
-              await this.appNotification?.send({
-                userId,
-                type: NotificationType.SYSTEM_ANNOUNCEMENT,
-                title: 'AI CV analysis completed',
-                message: `AI finished analyzing "${fileName}". Review the draft and apply updates to your profile.`,
-                data: {
-                  kind: 'CV_ANALYSIS_READY',
-                  fileName,
-                  profileId,
-                  href: '/freelancer/profile?tab=professional&reviewCv=1',
-                },
-              });
+              if (saved) {
+                this.logger.log(
+                  `Saved background CV analysis draft for profile ${profileId} (job=${jobId})`,
+                );
+                await this.appNotification?.send({
+                  userId,
+                  type: NotificationType.SYSTEM_ANNOUNCEMENT,
+                  title: 'AI CV analysis completed',
+                  message: `AI finished analyzing "${fileName}". Review the draft and apply updates to your profile.`,
+                  data: {
+                    kind: 'CV_ANALYSIS_READY',
+                    fileName,
+                    profileId,
+                    href: '/freelancer/profile?tab=professional&reviewCv=1',
+                  },
+                });
+              }
             } catch (err) {
               this.logger.error(
                 `Failed saving background CV draft for profile ${profileId}: ${
@@ -553,6 +678,13 @@ export class ProfileService {
     const cv = profile.freelancerProfile;
     if (!cv) throw CvAnalysisNotFoundException();
 
+    // If the background watcher is currently persisting this exact jobId to DB,
+    // wait for that write to finish before querying findPendingCvAnalysis so we
+    // never race and return an earlier CV's stale draft.
+    if (jobId && this.persistingCvParseJobs.has(jobId)) {
+      await this.persistingCvParseJobs.get(jobId)?.catch(() => undefined);
+    }
+
     let row = await this.profileRepository.findPendingCvAnalysis(cv.id);
 
     // Recovery path: if NestJS restarted, the in-memory watcher hasn't saved yet,
@@ -561,21 +693,39 @@ export class ProfileService {
     if (jobId && cv.cvUrl && !this.persistedCvParseJobIds.has(jobId)) {
       try {
         const statusRes = await this.aiCvAnalyzer.getParseJobStatus(jobId);
-        if (statusRes.status === 'READY' && statusRes.analysis) {
+        const expectedDocId = this.aiCvAnalyzer.buildCvParseDocumentId?.(
+          profileId,
+          cv.cvUrl,
+        );
+        const matchesCurrentCv =
+          !statusRes.documentId ||
+          !expectedDocId ||
+          statusRes.documentId === expectedDocId;
+
+        if (
+          statusRes.status === 'READY' &&
+          statusRes.analysis &&
+          matchesCurrentCv
+        ) {
           const jobFinishedMs = statusRes.finishedAt
             ? statusRes.finishedAt * 1000
             : null;
+          const rowIsStale = Boolean(row?.cvUrl && row.cvUrl !== cv.cvUrl);
           const rowIsOlder =
             !row ||
+            rowIsStale ||
             (jobFinishedMs !== null &&
               row.updatedAt.getTime() < jobFinishedMs - 1_000);
           if (rowIsOlder) {
-            this.persistedCvParseJobIds.add(jobId);
-            row = await this.persistCvAnalysisDraft(
+            const recovered = await this.persistCvParseJobOnce(
+              jobId,
               cv,
               cv.cvUrl,
               statusRes.analysis,
             );
+            row =
+              recovered ??
+              (await this.profileRepository.findPendingCvAnalysis(cv.id));
             this.logger.log(
               `Recovered completed CV analysis draft for profile ${profileId} from job=${jobId}`,
             );
@@ -587,7 +737,17 @@ export class ProfileService {
     }
 
     if (!row) throw CvAnalysisNotFoundException();
-    return this.toCvAnalysisDraft(row, cv.cvUrl);
+    const draft = this.toCvAnalysisDraft(row, cv.cvUrl);
+    if (
+      draft.payload.skills.length > 0 &&
+      draft.payload.skills.some((skill) => skill.inCatalog === undefined)
+    ) {
+      draft.payload = {
+        ...draft.payload,
+        skills: await this.canonicalizeDraftSkills(draft.payload.skills),
+      };
+    }
+    return draft;
   }
 
   async confirmCvAnalysis(
@@ -625,20 +785,46 @@ export class ProfileService {
       existingSkills.map((skill) => skill.skillId),
     );
 
-    const resolvedSkills: { skillId: number; proficiencyLevel: number }[] = [];
+    const requestedSkills = dto.skills ?? [];
+    const resolvedEntries =
+      requestedSkills.length > 0
+        ? await this.skillResolver.resolveSkillEntries(
+            requestedSkills.map((skill) => skill.skillName),
+          )
+        : [];
+    const catalogByInput = new Map<string, { id: number; name: string }>();
+    for (const entry of resolvedEntries) {
+      if (entry.skill) {
+        catalogByInput.set(entry.name.trim().toLowerCase(), entry.skill);
+      }
+    }
+
+    const unknownSkillNames: string[] = [];
+    const resolvedSkills: {
+      skillId: number;
+      skillName: string;
+      proficiencyLevel: number;
+    }[] = [];
     const seenSkillIds = new Set<number>();
-    for (const skill of dto.skills ?? []) {
-      const catalog = await this.profileRepository.findOrCreateCatalogSkill(
-        skill.skillName,
-      );
+    for (const skill of requestedSkills) {
+      const normalizedKey = skill.skillName.trim().toLowerCase();
+      const catalog = catalogByInput.get(normalizedKey);
+      if (!catalog) {
+        unknownSkillNames.push(skill.skillName.trim());
+        continue;
+      }
       if (existingSkillIds.has(catalog.id) || seenSkillIds.has(catalog.id)) {
         continue;
       }
       seenSkillIds.add(catalog.id);
       resolvedSkills.push({
         skillId: catalog.id,
+        skillName: catalog.name,
         proficiencyLevel: skill.proficiencyLevel,
       });
+    }
+    if (unknownSkillNames.length > 0) {
+      throw CatalogSkillNotFoundException(unknownSkillNames);
     }
 
     const experience = (dto.experience ?? [])
@@ -685,29 +871,39 @@ export class ProfileService {
     }));
 
     const rawPayload = analysis.payload as Record<string, unknown> | null;
-    const summary =
-      typeof rawPayload?.summary === 'string' ? rawPayload.summary : undefined;
+    let summary: string | null | undefined;
+    let overwriteBio: boolean | undefined;
+    if (dto.summary !== undefined) {
+      const trimmedSummary = dto.summary?.trim() || null;
+      summary = trimmedSummary;
+      if (trimmedSummary) {
+        overwriteBio = true;
+      }
+    } else if (typeof rawPayload?.summary === 'string') {
+      summary = rawPayload.summary;
+    }
 
-    const result = await this.profileRepository.confirmCvAnalysis({
-      analysisId,
+    // Mọi thao tác áp dụng CV đều đi qua hàng đợi Admin duyệt (`ProfileRevision`).
+    // Chỉ khi Admin approve thì dữ liệu mới ghi vào hồ sơ thật và kích hoạt EmbeddingOutboxEvent.
+    const result = await this.profileRevisionService.submitCvImport({
+      userId,
+      profileId: profile.id,
       freelancerProfileId: analysis.freelancerProfile.id,
+      analysisId,
       skills: resolvedSkills,
       experience,
       education,
       projects,
       ...(summary !== undefined ? { summary } : {}),
+      ...(overwriteBio ? { overwriteBio: true } : {}),
     });
     if (!result) throw CvAnalysisNotPendingException();
 
-    await this.embeddingOutbox.enqueueAndProcess({
-      eventType: 'UPSERT',
-      documentType: 'CV',
-      documentId: profile.id,
-    });
-
     return {
-      message: ProfileMessage.CV_ANALYSIS_CONFIRMED,
+      message: ProfileMessage.PROFILE_REVISION_SUBMITTED,
       status: 'CONFIRMED' as const,
+      reviewRequired: true,
+      revisionId: result.revision.id,
       counts: {
         skills: resolvedSkills.length,
         experience: experience.length,
@@ -919,7 +1115,7 @@ export class ProfileService {
     await this.embeddingOutbox.enqueueAndProcess({
       eventType: 'UPSERT',
       documentType: 'CV',
-      documentId: profile.id,
+      documentId: profile.freelancerProfile?.id ?? profile.id,
     });
     return this.profileRevisionService.directUpdateResult(
       updated?.profileCompletionPercent ?? profile.profileCompletionPercent,
@@ -937,7 +1133,8 @@ export class ProfileService {
   }
 
   async searchSkillSuggestions(search?: string) {
-    return this.profileRepository.searchActiveCatalogSkills(search?.trim());
+    const trimmed = search?.trim();
+    return this.profileRepository.searchActiveCatalogSkills(trimmed);
   }
 
   async addSkill(
@@ -955,10 +1152,11 @@ export class ProfileService {
       throw ProfileForbiddenException();
     }
 
-    // Chuẩn hoá về skill trong catalog: kỹ năng gõ tự do chưa tồn tại sẽ được tạo mới
-    const catalogSkill = await this.profileRepository.findOrCreateCatalogSkill(
-      dto.skillName,
-    );
+    // Chế độ Chặt: chỉ cho phép gắn kỹ năng đã tồn tại trong bảng Skill dùng chung
+    const catalogSkill = await this.skillResolver.resolveSkill(dto.skillName);
+    if (!catalogSkill) {
+      throw CatalogSkillNotFoundException([dto.skillName.trim()]);
+    }
 
     const existingSkill =
       await this.profileRepository.findSkillByProfileIdAndSkillId(
@@ -983,7 +1181,7 @@ export class ProfileService {
     await this.embeddingOutbox.enqueueAndProcess({
       eventType: 'UPSERT',
       documentType: 'CV',
-      documentId: profile.id,
+      documentId: profile.freelancerProfile?.id ?? profile.id,
     });
     return result;
   }
@@ -1002,7 +1200,7 @@ export class ProfileService {
     await this.embeddingOutbox.enqueueAndProcess({
       eventType: 'UPSERT',
       documentType: 'CV',
-      documentId: skill.freelancerProfile.profile.id,
+      documentId: skill.freelancerProfile.id ?? skill.freelancerProfile.profile.id,
     });
     return result;
   }

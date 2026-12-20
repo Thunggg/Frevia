@@ -2,6 +2,7 @@
 
 import { useFormatter, useTranslations } from "next-intl";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import "@/app/components/home-landing.css";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -23,6 +24,7 @@ import {
   SelectValue,
 } from "@repo/ui/components/shadcn/select";
 
+import { accountProfileApi } from "@/apiRequests/account-profile";
 import {
   extractProposalData,
   proposalApiRequest,
@@ -45,9 +47,10 @@ import { DashboardPageHeader } from "@/components/dashboard-page-header";
 import { ClientJobProposalCardsSkeleton } from "@/components/skeletons/shared-feature-skeletons";
 import { Tabs, TabsList, TabsTrigger } from "@repo/ui/components/shadcn/tabs";
 import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
-import type {
-  ClientJobProposalType,
-  SubmittedProposalStatusType,
+import {
+  VerificationStatus,
+  type ClientJobProposalType,
+  type SubmittedProposalStatusType,
 } from "@shared/types";
 import { FreelancerProfileSheet } from "@/app/(client)/_components/freelancer-profile-sheet";
 import { ProposalDetailSheet } from "./proposal-detail-sheet";
@@ -162,6 +165,7 @@ export function ProposalList({
   positionsFilled?: number;
   jobStatus?: string;
 }) {
+  const router = useRouter();
   const queryClient = useQueryClient();
   const t = useTranslations("clientProposals");
   const tDetail = useTranslations("jobDetailClient");
@@ -196,6 +200,25 @@ export function ProposalList({
   const [rejecting, setRejecting] = useState<ClientProposal | null>(null);
   const [isRejecting, setIsRejecting] = useState(false);
   const [contractingProposal, setContractingProposal] = useState<ClientProposal | null>(null);
+  const [isKYCDialogOpen, setIsKYCDialogOpen] = useState(false);
+  const [isCheckingKyc, setIsCheckingKyc] = useState(false);
+
+  const handleHireProposalClick = async (proposal: ClientProposal) => {
+    if (isCheckingKyc) return;
+    setIsCheckingKyc(true);
+    try {
+      const status = await accountProfileApi.getIdentityStatus();
+      if (status.data?.status !== VerificationStatus.APPROVED) {
+        setIsKYCDialogOpen(true);
+        return;
+      }
+    } catch {
+      // Fail-open nếu backend lỗi; API vẫn kiểm tra ở server.
+    } finally {
+      setIsCheckingKyc(false);
+    }
+    setContractingProposal(proposal);
+  };
 
   // Freelancer profile sheet
   const [profileSheetOpen, setProfileSheetOpen] = useState(false);
@@ -590,8 +613,8 @@ export function ProposalList({
                                 type="button"
                                 size="sm"
                                 className="h-8 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
-                                onClick={() => setContractingProposal(proposal)}
-                                disabled={cannotHireMore}
+                                onClick={() => void handleHireProposalClick(proposal)}
+                                disabled={cannotHireMore || isCheckingKyc}
                                 title={
                                   cannotHireMore
                                     ? t("jobFilledDisabled")
@@ -712,8 +735,8 @@ export function ProposalList({
             rawProposals.find((item) => item.id === id) ??
             selectedProposalData;
           if (p) {
-            setContractingProposal(p);
             setProposalSheetOpen(false);
+            void handleHireProposalClick(p);
           }
         }}
         onReject={async (id) => {
@@ -743,6 +766,30 @@ export function ProposalList({
         profileId={selectedProfileId}
         initialData={selectedProfileData}
       />
+
+      {/* KYC Verification Required */}
+      <AlertDialog open={isKYCDialogOpen} onOpenChange={setIsKYCDialogOpen}>
+        <AlertDialogContent className="max-w-md rounded-none border border-[#090a0c]/15 bg-[#ffffff] dark:border-white/12 dark:bg-[#121416]">
+          <AlertDialogTitle>{t("kycDialog.title")}</AlertDialogTitle>
+          <AlertDialogDescription>
+            {t("kycDialog.description")}
+          </AlertDialogDescription>
+          <div className="mt-4 flex justify-end gap-2">
+            <AlertDialogCancel className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15">
+              {t("kycDialog.cancel")}
+            </AlertDialogCancel>
+            <Button
+              className="cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+              onClick={() => {
+                setIsKYCDialogOpen(false);
+                router.push("/client/profile?tab=identity");
+              }}
+            >
+              {t("kycDialog.confirm")}
+            </Button>
+          </div>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

@@ -161,6 +161,16 @@ export class RecommendationService {
         ({ item }) => safe(item.score) >= MIN_RECOMMENDATION_SCORE,
       );
 
+      // Clear stale cached recommendations for this freelancer before persisting fresh results
+      await this.repository
+        .clearCachedRecommendations?.({
+          requesterId: userId,
+          sourceType: 'CV',
+          sourceDocumentId: cv.profileId,
+          targetType: 'JOB',
+        })
+        .catch(() => undefined);
+
       if (rankedItems.length === 0) {
         return { data: [], updatedAt: new Date().toISOString(), fromCache: false, notice: null };
       }
@@ -386,6 +396,16 @@ export class RecommendationService {
         ({ item }) => safe(item.score) >= MIN_RECOMMENDATION_SCORE,
       );
 
+      // Clear stale cached candidates for this job before persisting fresh results
+      await this.repository
+        .clearCachedRecommendations?.({
+          requesterId: userId,
+          sourceType: 'JOB',
+          sourceDocumentId: job.id,
+          targetType: 'CV',
+        })
+        .catch(() => undefined);
+
       if (rankedItems.length === 0) {
         return { data: [], updatedAt: new Date().toISOString(), fromCache: false, notice: null };
       }
@@ -503,7 +523,19 @@ export class RecommendationService {
     }
   }
 
-  async getExplanation(userId: number, recommendationId: number) {
+  private normalizeExplainLocale(locale?: string): 'en' | 'vi' | undefined {
+    const normalized = locale?.trim().toLowerCase();
+    if (!normalized) return undefined;
+    if (normalized.startsWith('en')) return 'en';
+    if (normalized.startsWith('vi')) return 'vi';
+    return undefined;
+  }
+
+  async getExplanation(
+    userId: number,
+    recommendationId: number,
+    locale?: string,
+  ) {
     const recommendation =
       await this.repository.findRecommendationById(recommendationId);
 
@@ -561,6 +593,9 @@ export class RecommendationService {
           targetId: `cv_${cv.profileId}`,
           userId,
           viewerRole,
+          ...(this.normalizeExplainLocale(locale)
+            ? { locale: this.normalizeExplainLocale(locale) }
+            : {}),
         },
       )
       .catch((err) => {
@@ -589,14 +624,12 @@ export class RecommendationService {
       ready: explanation.ready,
       summary: explanation.summary,
       actionableTip: explanation.actionableTip ?? null,
-      matchedSkills:
-        explanation.matchedSkills && explanation.matchedSkills.length > 0
-          ? explanation.matchedSkills
-          : localMatched,
-      missingSkills:
-        explanation.missingSkills && explanation.missingSkills.length > 0
-          ? explanation.missingSkills
-          : localMissing,
+      matchedSkills: Array.isArray(explanation.matchedSkills)
+        ? explanation.matchedSkills
+        : localMatched,
+      missingSkills: Array.isArray(explanation.missingSkills)
+        ? explanation.missingSkills
+        : localMissing,
       claims: explanation.claims.map((claim) => ({
         statement: claim.statement,
         verdict: claim.verdict,
@@ -858,6 +891,7 @@ export class RecommendationService {
     userId: number,
     recommendationId: number,
     res: Response,
+    locale?: string,
   ): Promise<void> {
     const recommendation =
       await this.repository.findRecommendationById(recommendationId);
@@ -949,6 +983,9 @@ export class RecommendationService {
           user_id: userId,
           viewer_role:
             recommendation.sourceType === 'CV' ? 'freelancer' : 'client',
+          ...(this.normalizeExplainLocale(locale)
+            ? { locale: this.normalizeExplainLocale(locale) }
+            : {}),
         }),
         signal: controller.signal,
       });
@@ -1440,17 +1477,69 @@ export class RecommendationService {
   }
 }
 
+const LOCAL_SKILL_ALIASES: Readonly<Record<string, string>> = {
+  node: 'node.js',
+  nodejs: 'node.js',
+  javascript: 'js',
+  typescript: 'ts',
+  reactjs: 'react',
+  'react.js': 'react',
+  vuejs: 'vue',
+  'vue.js': 'vue',
+  nextjs: 'next.js',
+  nestjs: 'nest',
+  postgresql: 'postgres',
+  golang: 'go',
+  angularjs: 'angular',
+  k8s: 'kubernetes',
+  py: 'python',
+  mongo: 'mongodb',
+  tailwindcss: 'tailwind css',
+  tailwind: 'tailwind css',
+  'restful api': 'rest api',
+  restful: 'rest api',
+  cicd: 'ci/cd',
+};
+
+function normalizeOverlapSkill(name: string): string {
+  const key = name.normalize('NFC').trim().toLowerCase().replace(/\s+/g, ' ');
+  return LOCAL_SKILL_ALIASES[key] ?? key;
+}
+
+function skillsOverlapMatch(a: string, b: string): boolean {
+  const x = normalizeOverlapSkill(a);
+  const y = normalizeOverlapSkill(b);
+  if (x === y) return true;
+  const ax = new Set(x.replace(/-/g, ' ').split(/\s+/).filter(Boolean));
+  const bx = new Set(y.replace(/-/g, ' ').split(/\s+/).filter(Boolean));
+  if ((ax.has('java') && bx.has('javascript')) || (ax.has('javascript') && bx.has('java'))) {
+    return false;
+  }
+  if ((ax.has('c') && (bx.has('c++') || bx.has('c#'))) || ((ax.has('c++') || ax.has('c#')) && bx.has('c'))) {
+    return false;
+  }
+  if ((ax.has('react') && bx.has('native')) || (bx.has('react') && ax.has('native'))) {
+    return false;
+  }
+  if (ax.size > 0 && bx.size > 0) {
+    const aSubB = [...ax].every((t) => bx.has(t));
+    const bSubA = [...bx].every((t) => ax.has(t));
+    if (aSubB || bSubA) return true;
+  }
+  return false;
+}
+
 function computeLocalSkillOverlap(
   job: JobDocument,
   cv: FreelancerDocument,
 ): { matchedSkills: string[]; missingSkills: string[] } {
-  const cvSet = new Set<string>();
+  const cvNames: string[] = [];
   for (const s of cv.skills ?? []) {
-    if (s.name?.trim()) cvSet.add(s.name.trim().toLowerCase());
+    if (s.name?.trim()) cvNames.push(s.name.trim());
   }
   for (const proj of cv.portfolioItems ?? []) {
     for (const tech of proj.technologies ?? []) {
-      if (tech?.trim()) cvSet.add(tech.trim().toLowerCase());
+      if (tech?.trim()) cvNames.push(tech.trim());
     }
   }
   const matchedSkills: string[] = [];
@@ -1461,8 +1550,11 @@ function computeLocalSkillOverlap(
     const key = name?.toLowerCase();
     if (!name || !key || seen.has(key)) continue;
     seen.add(key);
-    if (cvSet.has(key)) matchedSkills.push(name);
-    else missingSkills.push(name);
+    if (cvNames.some((cvSkill) => skillsOverlapMatch(cvSkill, name))) {
+      matchedSkills.push(name);
+    } else {
+      missingSkills.push(name);
+    }
   }
   return { matchedSkills, missingSkills };
 }

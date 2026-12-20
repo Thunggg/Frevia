@@ -6,9 +6,10 @@ import { ManageJobService } from './manage-job.service';
 import { JobAutomationService } from './job-automation.service';
 import { SharedModule } from '../../shared/shared.module';
 import { RecommendationModule } from '../recommendations/recommendation.module';
+import { JobAlertModule } from '../job-alert/job-alert.module';
 
 @Module({
-  imports: [SharedModule, RecommendationModule],
+  imports: [SharedModule, RecommendationModule, JobAlertModule],
   controllers: [ManageJobController],
   providers: [ManageJobRepository, ManageJobService, JobAutomationService],
 })
