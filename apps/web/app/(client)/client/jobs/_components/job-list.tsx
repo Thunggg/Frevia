@@ -6,8 +6,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import "@/app/components/home-landing.css";
 import {
-  Bookmark,
-  BookmarkCheck,
   Briefcase,
   CheckCircle2,
   Edit2,
@@ -120,9 +118,6 @@ export function JobList({
   const [searchQuery, setSearchQuery] = useState(initialSearch);
   const [debouncedSearch, setDebouncedSearch] = useState(initialSearch);
   const [isSearching, setIsSearching] = useState(false);
-  const [bookmarkedJobIds, setBookmarkedJobIds] = useState<Set<number>>(
-    new Set(),
-  );
 
   const isFirstMount = useRef(true);
   const searchParamsRef = useRef(searchParams);
@@ -326,18 +321,6 @@ export function JobList({
     const verified = await ensureClientIdentityVerified();
     if (!verified) return;
     setPendingReopenJobId(jobId);
-  };
-
-  const toggleBookmark = (jobId: number) => {
-    setBookmarkedJobIds((prev) => {
-      const next = new Set(prev);
-      if (next.has(jobId)) {
-        next.delete(jobId);
-      } else {
-        next.add(jobId);
-      }
-      return next;
-    });
   };
 
   const handleClearSearch = () => {
@@ -822,7 +805,6 @@ export function JobList({
                 job.status === "EXPIRED" ||
                 job.status === "CANCELLED";
 
-              const isBookmarked = bookmarkedJobIds.has(job.id);
               const relativeDate = formatRelativeDays(job.createdAt);
 
               const statusTextColor =
@@ -882,19 +864,6 @@ export function JobList({
                     </div>
 
                     <div className="flex items-center gap-1">
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={() => toggleBookmark(job.id)}
-                        className="size-8 cursor-pointer rounded-none text-[var(--lp-fg-muted)] hover:text-[var(--lp-fg)]"
-                      >
-                        {isBookmarked ? (
-                          <BookmarkCheck className="size-4 text-[var(--lp-accent)]" />
-                        ) : (
-                          <Bookmark className="size-4" />
-                        )}
-                      </Button>
-
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                           <Button
