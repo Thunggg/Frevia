@@ -62,7 +62,10 @@ export function CategoryDetailContent({
 
   const handleSearchSubmit = (event: FormEvent) => {
     event.preventDefault();
-    pushWithParams({ search: searchInput.trim() || null, page: null });
+    pushWithParams({
+      search: searchInput.trim().slice(0, 100) || null,
+      page: null,
+    });
   };
 
   const handleClearSearch = () => {
@@ -143,6 +146,7 @@ export function CategoryDetailContent({
                 <input
                   type="text"
                   value={searchInput}
+                  maxLength={100}
                   onChange={(event) => setSearchInput(event.target.value)}
                   placeholder={t("detailSearchPlaceholder")}
                   className="h-10 w-full rounded-none border border-[var(--lp-ring)] bg-[var(--lp-bg)] pr-8 pl-9 text-xs text-[var(--lp-fg)] placeholder:text-[var(--lp-fg-muted)] focus:border-[var(--lp-accent)] focus:outline-none sm:text-sm"

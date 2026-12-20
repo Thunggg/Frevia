@@ -490,7 +490,7 @@ export function JobCard({
         {normalizedSkills.slice(0, 6).map((skill) => (
           <Link
             key={`${job.id}-${skill.id}`}
-            href={`${filterBasePath}?keyword=${encodeURIComponent(skill.name)}`}
+            href={`${filterBasePath}?skill=${encodeURIComponent(skill.name)}`}
             prefetch={false}
             className={
               isEditorial

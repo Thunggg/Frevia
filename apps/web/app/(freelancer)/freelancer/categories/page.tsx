@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 
 import jobCategoryServerRequest from "@/apiRequests/job-category.server";
 import { Button } from "@repo/ui/components/shadcn/button";
@@ -34,7 +35,7 @@ export default async function FreelancerCategoriesPage({
   const params = await searchParams;
   const parsedPage = Number(params.page);
   const page = Number.isInteger(parsedPage) && parsedPage > 0 ? parsedPage : 1;
-  const search = params.search?.trim() || undefined;
+  const search = params.search?.trim().slice(0, 100) || undefined;
   const t = await getTranslations("jobCategories");
 
   const [result, suggestionsResult] = await Promise.all([
@@ -69,6 +70,16 @@ export default async function FreelancerCategoriesPage({
         </div>
       </div>
     );
+  }
+
+  if (result.pagination.totalPages > 0 && page > result.pagination.totalPages) {
+    const nextParams = new URLSearchParams();
+    if (search) nextParams.set("search", search);
+    if (result.pagination.totalPages > 1) {
+      nextParams.set("page", String(result.pagination.totalPages));
+    }
+    const qs = nextParams.toString();
+    redirect(qs ? `/freelancer/categories?${qs}` : "/freelancer/categories");
   }
 
   const suggestionSource =

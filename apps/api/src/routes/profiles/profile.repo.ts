@@ -460,6 +460,19 @@ export class ProfileRepository {
     return result.count > 0;
   }
 
+  async discardPendingCvAnalyses(freelancerProfileId: number) {
+    await this.prisma.cvAnalysis.updateMany({
+      where: {
+        freelancerProfileId,
+        status: CvAnalysisStatus.PENDING,
+      },
+      data: {
+        status: CvAnalysisStatus.DISCARDED,
+        discardedAt: new Date(),
+      },
+    });
+  }
+
   /**
    * Ghi dữ liệu bản nháp đã xác nhận vào hồ sơ: FreelancerSkill /
    * FreelancerExperience / FreelancerEducation / PortfolioItem, rồi đánh dấu

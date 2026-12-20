@@ -140,6 +140,7 @@ describe('ProfileService CV', () => {
     findPendingCvAnalysis: jest.Mock;
     findCvAnalysisById: jest.Mock;
     discardCvAnalysis: jest.Mock;
+    discardPendingCvAnalyses: jest.Mock;
     confirmCvAnalysis: jest.Mock;
   };
   let cloudinary: {
@@ -154,6 +155,7 @@ describe('ProfileService CV', () => {
     extractSkills: jest.Mock;
     enqueueParseJob: jest.Mock;
     getParseJobStatus: jest.Mock;
+    cancelParseJob: jest.Mock;
   };
   let skillResolver: {
     resolveSkills: jest.Mock;
@@ -183,6 +185,7 @@ describe('ProfileService CV', () => {
       findPendingCvAnalysis: jest.fn(),
       findCvAnalysisById: jest.fn(),
       discardCvAnalysis: jest.fn(),
+      discardPendingCvAnalyses: jest.fn().mockResolvedValue(undefined),
       confirmCvAnalysis: jest.fn(),
     };
     cloudinary = {
@@ -201,6 +204,7 @@ describe('ProfileService CV', () => {
       extractSkills: jest.fn(),
       enqueueParseJob: jest.fn(),
       getParseJobStatus: jest.fn(),
+      cancelParseJob: jest.fn().mockResolvedValue(undefined),
     };
     skillResolver = {
       resolveSkills: jest.fn().mockResolvedValue([]),
@@ -1091,6 +1095,114 @@ describe('ProfileService CV', () => {
       expect(draft.payload.skills).toEqual([
         { name: 'React', proficiencyLevel: 5, inCatalog: true },
       ]);
+    });
+
+    it('passes cvUrl to enqueueParseJob and cancels previous tracked job when CV is replaced', async () => {
+      const fetchMock = jest.fn().mockResolvedValue({
+        ok: true,
+        arrayBuffer: jest.fn().mockResolvedValue(Buffer.from('%PDF-1.7')),
+      });
+      global.fetch = fetchMock as unknown as typeof fetch;
+
+      repository.findFreelancerProfileById.mockResolvedValue(
+        freelancerProfile({ cvUrl: CV_URL, cvFileName: 'old.pdf' }),
+      );
+      cvAnalyzer.enqueueParseJob.mockResolvedValue({
+        jobId: 'job-old-cv',
+        status: 'PENDING',
+        deduplicated: false,
+      });
+      cvAnalyzer.getParseJobStatus.mockResolvedValue({
+        status: 'PENDING',
+        step: 'RECEIVED',
+        progress: 5,
+      });
+
+      await service.enqueueAnalyzeCv(5, 10);
+      expect(cvAnalyzer.enqueueParseJob).toHaveBeenCalledWith(
+        expect.any(Buffer),
+        'old.pdf',
+        { profileId: 5, userId: 10, cvUrl: CV_URL },
+      );
+
+      repository.updateCv.mockResolvedValue({
+        id: 5,
+        cvUrl: 'local://cvs/10/new-cv.pdf',
+        cvFileName: 'new.pdf',
+      });
+      await service.uploadCv(5, 10, pdfFile({ originalname: 'new.pdf' }));
+
+      expect(cvAnalyzer.cancelParseJob).toHaveBeenCalledWith('job-old-cv');
+      expect(repository.discardPendingCvAnalyses).toHaveBeenCalledWith(5);
+    });
+
+    it('replaces a stale pending draft in getCvAnalysis when the completed job belongs to the new CV', async () => {
+      const NEW_CV_URL = 'local://cvs/10/brand-new.pdf';
+      repository.findFreelancerProfileById.mockResolvedValue(
+        freelancerProfile({ cvUrl: NEW_CV_URL, cvFileName: 'new.pdf' }),
+      );
+      // Simulate an old PENDING draft still sitting in DB with the earlier cvUrl
+      repository.findPendingCvAnalysis.mockResolvedValue(
+        cvAnalysisRow({ id: 7, cvUrl: CV_URL, cvFileName: 'old.pdf' }),
+      );
+      cvAnalyzer.getParseJobStatus.mockResolvedValue({
+        jobId: 'job-new-cv',
+        documentId: null,
+        status: 'READY',
+        step: 'FINALIZING',
+        progress: 100,
+        lastError: null,
+        finishedAt: null,
+        analysis: {
+          skills: [{ name: 'PostgreSQL', proficiencyLevel: 7 }],
+          experience: [],
+          education: [],
+          projects: [],
+          summary: 'New CV summary',
+          meta: {
+            source: 'pdf_text',
+            pages: 1,
+            chars: 300,
+            truncated: false,
+            ocrUsed: false,
+            model: 'gemini-2.5-flash',
+            durationMs: 900,
+            warnings: [],
+          },
+        },
+      });
+      skillResolver.resolveSkillEntries.mockResolvedValue([
+        {
+          name: 'PostgreSQL',
+          skill: { id: 9, name: 'PostgreSQL', slug: 'postgresql' },
+        },
+      ]);
+      repository.createCvAnalysis.mockResolvedValue(
+        cvAnalysisRow({
+          id: 88,
+          cvUrl: NEW_CV_URL,
+          cvFileName: 'new.pdf',
+          payload: {
+            skills: [{ name: 'PostgreSQL', proficiencyLevel: 7, inCatalog: true }],
+            experience: [],
+            education: [],
+            projects: [],
+            summary: 'New CV summary',
+          },
+        }),
+      );
+
+      const draft = await service.getCvAnalysis(5, 10, 'job-new-cv');
+
+      expect(repository.createCvAnalysis).toHaveBeenCalledWith(
+        expect.objectContaining({
+          cvUrl: NEW_CV_URL,
+          cvFileName: 'new.pdf',
+        }),
+      );
+      expect(draft.id).toBe(88);
+      expect(draft.isStale).toBe(false);
+      expect(draft.payload.summary).toBe('New CV summary');
     });
   });
 });

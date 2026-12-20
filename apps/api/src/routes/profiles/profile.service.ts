@@ -62,6 +62,10 @@ export class ProfileService {
     { jobId: string; cvUrl: string; startedAt: number }
   >();
   private readonly persistedCvParseJobIds = new Set<string>();
+  private readonly persistingCvParseJobs = new Map<
+    string,
+    Promise<Awaited<ReturnType<ProfileRepository['createCvAnalysis']>> | null>
+  >();
 
   constructor(
     private readonly profileRepository: ProfileRepository,
@@ -122,9 +126,17 @@ export class ProfileService {
       cvFileName: file.originalname,
       cvPublicId,
     });
-    // Invalidate any previous in-flight CV parse job when the CV is uploaded or replaced
+    // Invalidate & best-effort cancel any previous in-flight CV parse job when the CV is uploaded or replaced
+    const previousJob = this.activeCvParseJobs.get(profileId);
     this.activeCvParseJobs.delete(profileId);
+    if (previousJob) {
+      void this.aiCvAnalyzer.cancelParseJob?.(previousJob.jobId);
+    }
     const { freelancerProfile } = profile;
+    const targetFpId = cv.id ?? freelancerProfile?.id;
+    if (targetFpId) {
+      await this.profileRepository.discardPendingCvAnalyses?.(targetFpId);
+    }
     if (freelancerProfile?.cvPublicId) {
       await this.cloudinary
         .deleteFile(freelancerProfile.cvPublicId)
@@ -164,7 +176,14 @@ export class ProfileService {
     }
 
     await this.profileRepository.clearCv(profile.id);
+    const previousJob = this.activeCvParseJobs.get(profileId);
     this.activeCvParseJobs.delete(profileId);
+    if (previousJob) {
+      void this.aiCvAnalyzer.cancelParseJob?.(previousJob.jobId);
+    }
+    if (cv.id) {
+      await this.profileRepository.discardPendingCvAnalyses?.(cv.id);
+    }
     // Deleting the PDF CV file does not delete the FreelancerProfile; re-index remaining profile data
     await this.embeddingOutbox.enqueueAndProcess({
       eventType: 'UPSERT',
@@ -338,6 +357,7 @@ export class ProfileService {
       created = await this.aiCvAnalyzer.enqueueParseJob(buffer, fileName, {
         profileId,
         userId,
+        cvUrl,
       });
     } catch (error) {
       const errMsg = error instanceof Error ? error.message : String(error);
@@ -494,7 +514,10 @@ export class ProfileService {
       this.activeCvParseJobs.delete(profileId);
     }
 
-    const active = await this.aiCvAnalyzer.getActiveParseJob?.(profileId);
+    const active = await this.aiCvAnalyzer.getActiveParseJob?.(
+      profileId,
+      cvUrl,
+    );
     if (!active) {
       return { jobId: null };
     }
@@ -514,6 +537,40 @@ export class ProfileService {
     );
 
     return active;
+  }
+
+  private async persistCvParseJobOnce(
+    jobId: string,
+    cv: {
+      id: number;
+      cvFileName: string | null;
+      cvUploadedAt: Date | null;
+    },
+    cvUrl: string,
+    analysis: AiCvAnalysis,
+  ) {
+    const existingPromise = this.persistingCvParseJobs.get(jobId);
+    if (existingPromise) {
+      return existingPromise;
+    }
+    if (this.persistedCvParseJobIds.has(jobId)) {
+      return null;
+    }
+
+    const work = (async () => {
+      const saved = await this.persistCvAnalysisDraft(cv, cvUrl, analysis);
+      this.persistedCvParseJobIds.add(jobId);
+      return saved;
+    })();
+
+    this.persistingCvParseJobs.set(jobId, work);
+    try {
+      return await work;
+    } finally {
+      if (this.persistingCvParseJobs.get(jobId) === work) {
+        this.persistingCvParseJobs.delete(jobId);
+      }
+    }
   }
 
   private async watchCvParseAndPersistDraft(
@@ -549,23 +606,29 @@ export class ProfileService {
             !this.persistedCvParseJobIds.has(jobId)
           ) {
             try {
-              this.persistedCvParseJobIds.add(jobId);
-              await this.persistCvAnalysisDraft(cv, cvUrl, statusRes.analysis);
-              this.logger.log(
-                `Saved background CV analysis draft for profile ${profileId} (job=${jobId})`,
+              const saved = await this.persistCvParseJobOnce(
+                jobId,
+                cv,
+                cvUrl,
+                statusRes.analysis,
               );
-              await this.appNotification?.send({
-                userId,
-                type: NotificationType.SYSTEM_ANNOUNCEMENT,
-                title: 'AI CV analysis completed',
-                message: `AI finished analyzing "${fileName}". Review the draft and apply updates to your profile.`,
-                data: {
-                  kind: 'CV_ANALYSIS_READY',
-                  fileName,
-                  profileId,
-                  href: '/freelancer/profile?tab=professional&reviewCv=1',
-                },
-              });
+              if (saved) {
+                this.logger.log(
+                  `Saved background CV analysis draft for profile ${profileId} (job=${jobId})`,
+                );
+                await this.appNotification?.send({
+                  userId,
+                  type: NotificationType.SYSTEM_ANNOUNCEMENT,
+                  title: 'AI CV analysis completed',
+                  message: `AI finished analyzing "${fileName}". Review the draft and apply updates to your profile.`,
+                  data: {
+                    kind: 'CV_ANALYSIS_READY',
+                    fileName,
+                    profileId,
+                    href: '/freelancer/profile?tab=professional&reviewCv=1',
+                  },
+                });
+              }
             } catch (err) {
               this.logger.error(
                 `Failed saving background CV draft for profile ${profileId}: ${
@@ -615,6 +678,13 @@ export class ProfileService {
     const cv = profile.freelancerProfile;
     if (!cv) throw CvAnalysisNotFoundException();
 
+    // If the background watcher is currently persisting this exact jobId to DB,
+    // wait for that write to finish before querying findPendingCvAnalysis so we
+    // never race and return an earlier CV's stale draft.
+    if (jobId && this.persistingCvParseJobs.has(jobId)) {
+      await this.persistingCvParseJobs.get(jobId)?.catch(() => undefined);
+    }
+
     let row = await this.profileRepository.findPendingCvAnalysis(cv.id);
 
     // Recovery path: if NestJS restarted, the in-memory watcher hasn't saved yet,
@@ -623,21 +693,39 @@ export class ProfileService {
     if (jobId && cv.cvUrl && !this.persistedCvParseJobIds.has(jobId)) {
       try {
         const statusRes = await this.aiCvAnalyzer.getParseJobStatus(jobId);
-        if (statusRes.status === 'READY' && statusRes.analysis) {
+        const expectedDocId = this.aiCvAnalyzer.buildCvParseDocumentId?.(
+          profileId,
+          cv.cvUrl,
+        );
+        const matchesCurrentCv =
+          !statusRes.documentId ||
+          !expectedDocId ||
+          statusRes.documentId === expectedDocId;
+
+        if (
+          statusRes.status === 'READY' &&
+          statusRes.analysis &&
+          matchesCurrentCv
+        ) {
           const jobFinishedMs = statusRes.finishedAt
             ? statusRes.finishedAt * 1000
             : null;
+          const rowIsStale = Boolean(row?.cvUrl && row.cvUrl !== cv.cvUrl);
           const rowIsOlder =
             !row ||
+            rowIsStale ||
             (jobFinishedMs !== null &&
               row.updatedAt.getTime() < jobFinishedMs - 1_000);
           if (rowIsOlder) {
-            this.persistedCvParseJobIds.add(jobId);
-            row = await this.persistCvAnalysisDraft(
+            const recovered = await this.persistCvParseJobOnce(
+              jobId,
               cv,
               cv.cvUrl,
               statusRes.analysis,
             );
+            row =
+              recovered ??
+              (await this.profileRepository.findPendingCvAnalysis(cv.id));
             this.logger.log(
               `Recovered completed CV analysis draft for profile ${profileId} from job=${jobId}`,
             );

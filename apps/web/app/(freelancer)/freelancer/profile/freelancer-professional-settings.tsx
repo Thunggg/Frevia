@@ -296,12 +296,19 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
 
   // Restore any pending AI CV analysis draft saved in background while user was away
   useEffect(() => {
-    if (!canViewCvAnalysis || !profile?.freelancerProfile?.cvFileName) return;
+    if (
+      !canViewCvAnalysis ||
+      !profile?.freelancerProfile?.cvFileName ||
+      cvUploadingFile ||
+      cvParseJobId
+    ) {
+      return;
+    }
     let active = true;
     profileApiRequest
       .getCvAnalysis(profileId)
       .then((res) => {
-        if (active && res.data) {
+        if (active && res.data && !res.data.isStale) {
           setCvAnalysisDraft(res.data);
         }
       })
@@ -311,7 +318,13 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
     return () => {
       active = false;
     };
-  }, [canViewCvAnalysis, profile?.freelancerProfile?.cvFileName, profileId]);
+  }, [
+    canViewCvAnalysis,
+    cvParseJobId,
+    cvUploadingFile,
+    profile?.freelancerProfile?.cvFileName,
+    profileId,
+  ]);
 
   // Auto-open CV review modal when arriving from the completion notification
   useEffect(() => {
@@ -603,7 +616,7 @@ export function FreelancerProfessionalSettings({ profileId }: Props) {
             profileId,
             completedJobId,
           );
-          if (res.data) {
+          if (res.data && !res.data.isStale) {
             setCvAnalysisDraft(res.data);
             setCvError(null);
             setCvParseCompletedToken((n) => n + 1);
