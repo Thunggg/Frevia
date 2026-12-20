@@ -27,14 +27,33 @@ export function RolesTable() {
   const t = useTranslations("adminRoles");
   const tCommon = useTranslations("adminCommon");
   const format = useFormatter();
-  const { can } = useActionPermission();
+  const { can, isLoading: isPermissionLoading } = useActionPermission();
   const canViewList = can("GET", "/api/roles");
   const canCreate = can("POST", "/api/roles");
   const canViewDetail = can("GET", "/api/roles/:id");
   const canUpdate = can("PATCH", "/api/roles/:id");
   const canDelete = can("DELETE", "/api/roles/:id");
 
-  const { data: roles = [], isLoading, isError } = useRoles();
+  const { data: roles = [], isLoading, isError } = useRoles(
+    !isPermissionLoading && canViewList,
+  );
+
+  if (isPermissionLoading) {
+    return (
+      <div className="space-y-6">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <h1 className="text-3xl font-bold tracking-tight">{t("title")}</h1>
+            <p className="text-muted-foreground mt-1">{t("subtitle")}</p>
+          </div>
+        </div>
+        <AdminTableSkeleton
+          columns={["w-16", "w-40", "", "w-24", "w-28", "w-36"]}
+          rows={6}
+        />
+      </div>
+    );
+  }
 
   if (!canViewList) {
     return (
