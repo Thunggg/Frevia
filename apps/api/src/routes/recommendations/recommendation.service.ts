@@ -523,7 +523,19 @@ export class RecommendationService {
     }
   }
 
-  async getExplanation(userId: number, recommendationId: number) {
+  private normalizeExplainLocale(locale?: string): 'en' | 'vi' | undefined {
+    const normalized = locale?.trim().toLowerCase();
+    if (!normalized) return undefined;
+    if (normalized.startsWith('en')) return 'en';
+    if (normalized.startsWith('vi')) return 'vi';
+    return undefined;
+  }
+
+  async getExplanation(
+    userId: number,
+    recommendationId: number,
+    locale?: string,
+  ) {
     const recommendation =
       await this.repository.findRecommendationById(recommendationId);
 
@@ -581,6 +593,9 @@ export class RecommendationService {
           targetId: `cv_${cv.profileId}`,
           userId,
           viewerRole,
+          ...(this.normalizeExplainLocale(locale)
+            ? { locale: this.normalizeExplainLocale(locale) }
+            : {}),
         },
       )
       .catch((err) => {
@@ -876,6 +891,7 @@ export class RecommendationService {
     userId: number,
     recommendationId: number,
     res: Response,
+    locale?: string,
   ): Promise<void> {
     const recommendation =
       await this.repository.findRecommendationById(recommendationId);
@@ -967,6 +983,9 @@ export class RecommendationService {
           user_id: userId,
           viewer_role:
             recommendation.sourceType === 'CV' ? 'freelancer' : 'client',
+          ...(this.normalizeExplainLocale(locale)
+            ? { locale: this.normalizeExplainLocale(locale) }
+            : {}),
         }),
         signal: controller.signal,
       });

@@ -71,8 +71,9 @@ export class RecommendationController {
   getExplanation(
     @UserActive('userId') userId: number,
     @Param('id', ParseIntPipe) id: number,
+    @Query('locale') locale?: string,
   ) {
-    return this.recommendationService.getExplanation(userId, id);
+    return this.recommendationService.getExplanation(userId, id, locale);
   }
 
   @Get(':id/explanation/stream')
@@ -80,8 +81,14 @@ export class RecommendationController {
     @UserActive('userId') userId: number,
     @Param('id', ParseIntPipe) id: number,
     @Res() res: Response,
+    @Query('locale') locale?: string,
   ) {
-    return this.recommendationService.proxyExplanationStream(userId, id, res);
+    return this.recommendationService.proxyExplanationStream(
+      userId,
+      id,
+      res,
+      locale,
+    );
   }
 
   @Post('jobs/refresh')
