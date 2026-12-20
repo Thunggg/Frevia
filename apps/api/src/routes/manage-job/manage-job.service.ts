@@ -38,6 +38,7 @@ import { EmbeddingOutboxService } from '../recommendations/embedding-outbox.serv
 import { FastTextService } from '../../shared/services/fasttext.service';
 import { CacheService } from '../../shared/services/cache.service';
 import { AppNotificationService } from '../../shared/services/app-notification.service';
+import { JobAlertDispatcherService } from '../job-alert/job-alert-dispatcher.service';
 
 @Injectable()
 export class ManageJobService {
@@ -47,6 +48,8 @@ export class ManageJobService {
     private readonly fastTextService: FastTextService,
     @Optional() private readonly cacheService?: CacheService,
     @Optional() private readonly notificationService?: AppNotificationService,
+    @Optional()
+    private readonly jobAlertDispatcher?: JobAlertDispatcherService,
   ) {}
 
   private invalidateJobCategoryCache(): void {
@@ -339,6 +342,7 @@ export class ManageJobService {
           documentType: 'JOB',
           documentId: job.id,
         });
+        void this.jobAlertDispatcher?.dispatchForOpenJob(job.id);
       }
       return job;
     } catch (error) {
@@ -435,6 +439,7 @@ export class ManageJobService {
         documentType: 'JOB',
         documentId: job.id,
       });
+      void this.jobAlertDispatcher?.dispatchForOpenJob(job.id);
       return job;
     } catch (error) {
       if (error instanceof PrismaClientKnownRequestError) {
@@ -490,6 +495,7 @@ export class ManageJobService {
         documentType: 'JOB',
         documentId: job.id,
       });
+      void this.jobAlertDispatcher?.dispatchForOpenJob(job.id);
       return job;
     } catch (error) {
       if (error instanceof PrismaClientKnownRequestError) {

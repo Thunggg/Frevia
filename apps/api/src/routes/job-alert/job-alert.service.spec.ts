@@ -247,6 +247,62 @@ describe('JobAlertService (UC-23)', () => {
       ).rejects.toBeInstanceOf(BadRequestException);
       expect(repository.update).not.toHaveBeenCalled();
     });
+
+    it('throws BadRequestException when partial update clears the last remaining criterion (BR-JA-07)', async () => {
+      repository.findByIdAndUserId.mockResolvedValue({
+        ...mockAlert,
+        keywords: 'NodeJS',
+        skills: [],
+      });
+
+      await expect(
+        service.updateJobAlert(10, RoleName.FREELANCER, 1, {
+          keywords: null,
+        }),
+      ).rejects.toBeInstanceOf(BadRequestException);
+      expect(repository.update).not.toHaveBeenCalled();
+    });
+
+    it('allows clearing keywords on partial update when existing skills remain', async () => {
+      repository.findByIdAndUserId.mockResolvedValue({
+        ...mockAlert,
+        keywords: 'NodeJS',
+        skills: ['NestJS'],
+      });
+      repository.update.mockResolvedValue({
+        ...mockAlert,
+        keywords: null,
+        skills: ['NestJS'],
+      });
+
+      const result = await service.updateJobAlert(10, RoleName.FREELANCER, 1, {
+        keywords: null,
+      });
+
+      expect(result.keywords).toBeNull();
+      expect(repository.update).toHaveBeenCalledWith(1, 10, { keywords: null });
+    });
+
+    it('deduplicates skills case-insensitively on create', async () => {
+      repository.create.mockResolvedValue({
+        ...mockAlert,
+        skills: ['React', 'NestJS'],
+      });
+
+      await service.createJobAlert(10, RoleName.FREELANCER, {
+        keywords: null,
+        skills: ['React', 'react', 'NestJS', 'REACT'],
+        frequency: 'INSTANT',
+        channels: ['IN_APP', 'IN_APP'],
+      });
+
+      expect(repository.create).toHaveBeenCalledWith(10, {
+        keywords: null,
+        skills: ['React', 'NestJS'],
+        frequency: 'INSTANT',
+        channels: ['IN_APP'],
+      });
+    });
   });
 
   describe('UC-23.05: Delete Job Alert', () => {

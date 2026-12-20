@@ -1046,30 +1046,7 @@ export class ProfileService {
 
   async searchSkillSuggestions(search?: string) {
     const trimmed = search?.trim();
-    const direct =
-      await this.profileRepository.searchActiveCatalogSkills(trimmed);
-    if (
-      !trimmed ||
-      typeof this.skillResolver?.searchByAliases !== 'function'
-    ) {
-      return direct;
-    }
-
-    const aliasHits = await this.skillResolver.searchByAliases(trimmed);
-    if (aliasHits.length === 0) {
-      return direct;
-    }
-
-    const merged = new Map<number, { id: number; name: string }>();
-    for (const hit of aliasHits) {
-      merged.set(hit.id, { id: hit.id, name: hit.name });
-    }
-    for (const item of direct) {
-      if (!merged.has(item.id)) {
-        merged.set(item.id, item);
-      }
-    }
-    return [...merged.values()].slice(0, 50);
+    return this.profileRepository.searchActiveCatalogSkills(trimmed);
   }
 
   async addSkill(

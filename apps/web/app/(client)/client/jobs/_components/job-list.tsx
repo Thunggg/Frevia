@@ -374,6 +374,56 @@ export function JobList({
   const completedCount = overviewCounts?.completed ?? 0;
   const expiredCount = overviewCounts?.expired ?? 0;
 
+  const [isExpiredNoticeVisible, setIsExpiredNoticeVisible] = useState(false);
+
+  const dismissExpiredNotice = () => {
+    setIsExpiredNoticeVisible(false);
+    try {
+      sessionStorage.setItem(
+        "frevia:dismissed-expired-jobs-count",
+        String(expiredCount),
+      );
+    } catch {
+      // Ignore storage errors in restricted browsing contexts.
+    }
+  };
+
+  useEffect(() => {
+    if (expiredCount <= 0 || activeTab === "EXPIRED") {
+      setIsExpiredNoticeVisible(false);
+      return;
+    }
+
+    let dismissedCount = 0;
+    try {
+      dismissedCount = Number(
+        sessionStorage.getItem("frevia:dismissed-expired-jobs-count") ?? "0",
+      );
+    } catch {
+      dismissedCount = 0;
+    }
+
+    if (Number.isFinite(dismissedCount) && dismissedCount >= expiredCount) {
+      setIsExpiredNoticeVisible(false);
+      return;
+    }
+
+    setIsExpiredNoticeVisible(true);
+    const timer = setTimeout(() => {
+      setIsExpiredNoticeVisible(false);
+      try {
+        sessionStorage.setItem(
+          "frevia:dismissed-expired-jobs-count",
+          String(expiredCount),
+        );
+      } catch {
+        // Ignore storage errors.
+      }
+    }, 10_000);
+
+    return () => clearTimeout(timer);
+  }, [expiredCount, activeTab]);
+
   // Filtered jobs based on tab and search
   const filteredJobs = useMemo(() => {
     let list = jobs;
@@ -657,20 +707,35 @@ export function JobList({
         </div>
 
         {/* ── Expired Jobs Notice (when Client opens My Jobs) ── */}
-        {expiredCount > 0 && activeTab !== "EXPIRED" && (
+        {isExpiredNoticeVisible && (
           <div className="mt-5 flex flex-col justify-between gap-3 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-4 py-3 text-xs sm:flex-row sm:items-center">
             <p className="text-[var(--lp-fg)]">
               {t("expiredJobsNotice", { count: expiredCount })}
             </p>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => handleTabChange("EXPIRED")}
-              className="h-8 shrink-0 cursor-pointer self-start rounded-none border-[var(--lp-ring)] px-3 font-mono text-[11px] font-medium uppercase tracking-[0.05em] sm:self-auto"
-            >
-              {t("viewExpiredJobs")}
-            </Button>
+            <div className="flex shrink-0 items-center gap-2 self-start sm:self-auto">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  dismissExpiredNotice();
+                  handleTabChange("EXPIRED");
+                }}
+                className="h-8 cursor-pointer rounded-none border-[var(--lp-ring)] px-3 font-mono text-[11px] font-medium uppercase tracking-[0.05em]"
+              >
+                {t("viewExpiredJobs")}
+              </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                aria-label="Dismiss expired jobs notice"
+                onClick={dismissExpiredNotice}
+                className="size-8 cursor-pointer rounded-none text-[var(--lp-fg-muted)] hover:bg-[var(--lp-bg)] hover:text-[var(--lp-fg)]"
+              >
+                <X className="size-4" />
+              </Button>
+            </div>
           </div>
         )}
 

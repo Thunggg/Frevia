@@ -180,4 +180,20 @@ describe('ProfileService', () => {
     expect(repository.findOrCreateCatalogSkill).not.toHaveBeenCalled();
     expect(repository.addSkillToProfile).not.toHaveBeenCalled();
   });
+
+  it('searches skill suggestions strictly by catalog name without alias expansion', async () => {
+    repository.searchActiveCatalogSkills.mockResolvedValue([
+      { id: 1, name: 'React' },
+      { id: 2, name: 'React Native' },
+    ]);
+
+    const result = await service.searchSkillSuggestions('  react  ');
+
+    expect(repository.searchActiveCatalogSkills).toHaveBeenCalledWith('react');
+    expect(skillResolver.searchByAliases).not.toHaveBeenCalled();
+    expect(result).toEqual([
+      { id: 1, name: 'React' },
+      { id: 2, name: 'React Native' },
+    ]);
+  });
 });
