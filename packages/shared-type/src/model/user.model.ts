@@ -400,7 +400,7 @@ export type AdminUserCustomRoleProfileType = z.infer<
 // ====== Admin: body/response khi admin TẠO tài khoản mới ======
 export const AdminCreateUserBodySchema = z
   .object({
-    email: z.email(AuthMessage.INVALID_EMAIL).trim().toLowerCase().max(254),
+    email: normalizedEmailSchema,
     fullName: z
       .string()
       .trim()
@@ -460,12 +460,7 @@ export type AdminCreateUserResponseType = z.infer<
 // Tất cả trường đều tuỳ chọn; superRefine yêu cầu ít nhất 1 trường được gửi lên.
 export const AdminUpdateUserBodySchema = z
   .object({
-    email: z
-      .email(AuthMessage.INVALID_EMAIL)
-      .trim()
-      .toLowerCase()
-      .max(254)
-      .optional(),
+    email: normalizedEmailSchema.optional(),
     fullName: z
       .union([
         z
