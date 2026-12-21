@@ -26,7 +26,6 @@ import { Textarea } from "@repo/ui/components/shadcn/textarea";
 import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
 import {
   CreateRoleBodySchema,
-  RoleName,
   type CreateRoleBodyType,
   type RoleListItemType,
 } from "@shared/types";
@@ -34,14 +33,7 @@ import { Loader2, Pencil } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
-
-const SYSTEM_ROLE_NAMES = new Set(
-  Object.values(RoleName).map((name) => name.toLowerCase()),
-);
-
-function isSystemRole(name: string) {
-  return SYSTEM_ROLE_NAMES.has(name.trim().toLowerCase());
-}
+import { isSystemRole } from "./role-utils";
 
 type UpdateRoleDialogProps = {
   role: RoleListItemType;

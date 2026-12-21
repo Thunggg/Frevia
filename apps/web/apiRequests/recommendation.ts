@@ -64,9 +64,9 @@ export const recommendationApiRequest = {
       `/recommendations/freelancers?jobId=${jobId}&limit=${limit}${fresh ? "&fresh=true" : ""}`,
     ),
 
-  getExplanation: (recommendationId: number) =>
+  getExplanation: (recommendationId: number, locale?: "en" | "vi") =>
     http.get<ExplanationWithMeta>(
-      `/recommendations/${recommendationId}/explanation`,
+      `/recommendations/${recommendationId}/explanation${locale ? `?locale=${locale}` : ""}`,
     ),
 
   refreshJobs: () =>

@@ -729,4 +729,24 @@ describe('ManageJobService', () => {
       expect(repository.removeBookmark).toHaveBeenCalledWith(1, 10);
     });
   });
+
+  describe('eKYC enforcement on publishJob and reopenJob', () => {
+    it('throws ClientIdentityNotVerifiedException when publishing job without eKYC', async () => {
+      repository.isIdentityVerified.mockResolvedValueOnce(false);
+
+      await expect(
+        service.publishJob(1, RoleName.CLIENT, 10),
+      ).rejects.toThrow(ClientIdentityNotVerifiedException());
+      expect(repository.publishJob).not.toHaveBeenCalled();
+    });
+
+    it('throws ClientIdentityNotVerifiedException when reopening job without eKYC', async () => {
+      repository.isIdentityVerified.mockResolvedValueOnce(false);
+
+      await expect(
+        service.reopenJob(1, RoleName.CLIENT, 10),
+      ).rejects.toThrow(ClientIdentityNotVerifiedException());
+      expect(repository.reopenJob).not.toHaveBeenCalled();
+    });
+  });
 });

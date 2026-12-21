@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -75,7 +75,7 @@ type InflightExplainSnapshot = {
 };
 
 const INFLIGHT_SNAPSHOT_TTL_MS = 3 * 60 * 1000;
-const EXPLAIN_STORAGE_KEY = "frevia_explain_cache_v1";
+const EXPLAIN_STORAGE_KEY = "frevia_explain_cache_v2";
 const EXPLAIN_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 const EXPLAIN_CACHE_MAX_ENTRIES = 25;
 
@@ -85,27 +85,33 @@ type StoredExplainEntry = {
   scoreKey: string;
 };
 
-const inflightExplainSnapshots = new Map<number, InflightExplainSnapshot>();
-const completedExplainCache = new Map<number, StoredExplainEntry>();
+const inflightExplainSnapshots = new Map<string, InflightExplainSnapshot>();
+const completedExplainCache = new Map<string, StoredExplainEntry>();
+
+function makeExplainCacheKey(id: number, locale: "en" | "vi"): string {
+  return `${id}:${locale}`;
+}
 
 function readCompletedExplainCache(
   id: number,
+  locale: "en" | "vi",
   scoreKey: string,
 ): ExplanationWithMeta | null {
+  const cacheKey = makeExplainCacheKey(id, locale);
   const now = Date.now();
-  const mem = completedExplainCache.get(id);
+  const mem = completedExplainCache.get(cacheKey);
   if (mem) {
     if (now - mem.savedAt <= EXPLAIN_CACHE_TTL_MS && mem.scoreKey === scoreKey) {
       return mem.data;
     }
-    completedExplainCache.delete(id);
+    completedExplainCache.delete(cacheKey);
   }
   if (typeof window === "undefined") return null;
   try {
     const raw = window.localStorage.getItem(EXPLAIN_STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Record<string, StoredExplainEntry>;
-    const entry = parsed?.[String(id)];
+    const entry = parsed?.[cacheKey];
     if (
       !entry ||
       !entry.data?.ready ||
@@ -114,7 +120,7 @@ function readCompletedExplainCache(
     ) {
       return null;
     }
-    completedExplainCache.set(id, entry);
+    completedExplainCache.set(cacheKey, entry);
     return entry.data;
   } catch {
     return null;
@@ -123,22 +129,24 @@ function readCompletedExplainCache(
 
 function writeCompletedExplainCache(
   id: number,
+  locale: "en" | "vi",
   scoreKey: string,
   data: ExplanationWithMeta,
 ): void {
   if (!data?.ready) return;
+  const cacheKey = makeExplainCacheKey(id, locale);
   const entry: StoredExplainEntry = {
     data,
     savedAt: Date.now(),
     scoreKey,
   };
-  completedExplainCache.set(id, entry);
+  completedExplainCache.set(cacheKey, entry);
   if (typeof window === "undefined") return;
   try {
     const raw = window.localStorage.getItem(EXPLAIN_STORAGE_KEY);
     const parsed: Record<string, StoredExplainEntry> = raw ? JSON.parse(raw) : {};
     const now = Date.now();
-    parsed[String(id)] = entry;
+    parsed[cacheKey] = entry;
 
     // Prune expired and enforce max LRU entries
     const validEntries = Object.entries(parsed)
@@ -160,11 +168,15 @@ function writeCompletedExplainCache(
   }
 }
 
-function readInflightSnapshot(id: number): InflightExplainSnapshot | null {
-  const snap = inflightExplainSnapshots.get(id);
+function readInflightSnapshot(
+  id: number,
+  locale: "en" | "vi",
+): InflightExplainSnapshot | null {
+  const cacheKey = makeExplainCacheKey(id, locale);
+  const snap = inflightExplainSnapshots.get(cacheKey);
   if (!snap) return null;
   if (Date.now() - snap.updatedAt > INFLIGHT_SNAPSHOT_TTL_MS) {
-    inflightExplainSnapshots.delete(id);
+    inflightExplainSnapshots.delete(cacheKey);
     return null;
   }
   return snap;
@@ -229,6 +241,10 @@ export function RecommendationExplanationDialog({
   variant = "job",
 }: RecommendationExplanationDialogProps) {
   const t = useTranslations("recommendation");
+  const rawLocale = useLocale();
+  const explainLocale: "en" | "vi" = rawLocale.toLowerCase().startsWith("en")
+    ? "en"
+    : "vi";
   const isCandidateMode = variant === "freelancer";
   const detailsDesc = isCandidateMode
     ? t("candidateMatchDetailsDesc")
@@ -266,7 +282,11 @@ export function RecommendationExplanationDialog({
 
     // If this explanation already finished (in memory or persisted across browser
     // restarts in localStorage), render immediately with zero loading state.
-    const cachedReady = readCompletedExplainCache(recommendationId, scoreCacheKey);
+    const cachedReady = readCompletedExplainCache(
+      recommendationId,
+      explainLocale,
+      scoreCacheKey,
+    );
     if (cachedReady) {
       setExplanation(cachedReady);
       setProgressPct(100);
@@ -282,16 +302,17 @@ export function RecommendationExplanationDialog({
     let cancelled = false;
     let finished = false;
     let source: EventSource | null = null;
+    const inflightKey = makeExplainCacheKey(recommendationId, explainLocale);
 
     // Resume from last known live progress if user closed & reopened while still running.
-    const prevSnap = readInflightSnapshot(recommendationId);
+    const prevSnap = readInflightSnapshot(recommendationId, explainLocale);
     let latestStage: ExplainStage = prevSnap?.stage ?? "connecting";
     let latestPct = prevSnap?.progressPct ?? 5;
     let latestMatched = prevSnap?.matchedSkills ?? [];
     let latestMissing = prevSnap?.missingSkills ?? [];
 
     const saveSnapshot = () => {
-      inflightExplainSnapshots.set(recommendationId, {
+      inflightExplainSnapshots.set(inflightKey, {
         stage: latestStage,
         progressPct: latestPct,
         matchedSkills: latestMatched,
@@ -315,13 +336,18 @@ export function RecommendationExplanationDialog({
     const fallbackFetch = () => {
       if (cancelled || finished) return;
       recommendationApiRequest
-        .getExplanation(recommendationId)
+        .getExplanation(recommendationId, explainLocale)
         .then((res) => {
           if (cancelled || finished) return;
           finished = true;
-          inflightExplainSnapshots.delete(recommendationId);
+          inflightExplainSnapshots.delete(inflightKey);
           if (res.data?.ready) {
-            writeCompletedExplainCache(recommendationId, scoreCacheKey, res.data);
+            writeCompletedExplainCache(
+              recommendationId,
+              explainLocale,
+              scoreCacheKey,
+              res.data,
+            );
           }
           setProgressPct(100);
           setExplanation(res.data);
@@ -331,7 +357,7 @@ export function RecommendationExplanationDialog({
         .catch(() => {
           if (cancelled || finished) return;
           finished = true;
-          inflightExplainSnapshots.delete(recommendationId);
+          inflightExplainSnapshots.delete(inflightKey);
           setExplanation(null);
           setShowProgressBar(false);
           setLoading(false);
@@ -340,7 +366,7 @@ export function RecommendationExplanationDialog({
 
     try {
       source = new EventSource(
-        `/api/backend/recommendations/${recommendationId}/explanation/stream`,
+        `/api/backend/recommendations/${recommendationId}/explanation/stream?locale=${explainLocale}`,
       );
 
       source.addEventListener("progress", (ev) => {
@@ -423,7 +449,7 @@ export function RecommendationExplanationDialog({
         if (cancelled || finished) return;
         finished = true;
         source?.close();
-        inflightExplainSnapshots.delete(recommendationId);
+        inflightExplainSnapshots.delete(inflightKey);
         try {
           const raw = JSON.parse((ev as MessageEvent).data) as Record<
             string,
@@ -431,7 +457,12 @@ export function RecommendationExplanationDialog({
           >;
           const normalized = normalizeStreamPayload(raw);
           if (normalized.ready) {
-            writeCompletedExplainCache(recommendationId, scoreCacheKey, normalized);
+            writeCompletedExplainCache(
+              recommendationId,
+              explainLocale,
+              scoreCacheKey,
+              normalized,
+            );
           }
           setProgressPct(100);
           setExplanation(normalized);
@@ -457,7 +488,7 @@ export function RecommendationExplanationDialog({
       cancelled = true;
       source?.close();
     };
-  }, [open, recommendationId, canViewExplanation, scoreCacheKey]);
+  }, [open, recommendationId, canViewExplanation, scoreCacheKey, explainLocale]);
 
   const scorePercent =
     typeof matchScore === "number" ? Math.round(matchScore * 100) : null;

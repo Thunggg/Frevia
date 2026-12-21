@@ -119,8 +119,14 @@ export class AuthController {
     @UserAgent() userAgent: string,
     @Ip() ip: string,
     @Query('role') role?: string,
+    @Query('redirect') redirect?: string,
   ) {
-    return this.authService.getAuthorizationUrl({ userAgent, ip, role });
+    return this.authService.getAuthorizationUrl({
+      userAgent,
+      ip,
+      role,
+      redirect,
+    });
   }
 
   @Get('google/callback')
@@ -128,21 +134,46 @@ export class AuthController {
   async googleCallback(
     @Query('code') code: string,
     @Query('state') state: string,
+    @Query('error') oauthError: string | undefined,
     @Res() res: Response,
   ) {
+    if (oauthError) {
+      this.logger.warn(`Google OAuth rejected or cancelled: ${oauthError}`);
+      const errorCode =
+        oauthError === 'access_denied' ? 'google_cancelled' : 'google';
+      res.redirect(`${envConfig.NEXT_URL}/login?error=${errorCode}`);
+      return;
+    }
+
     try {
       const data = await this.authService.googleCallback({ code, state });
       const params = new URLSearchParams({
         accessToken: data.accessToken,
         refreshToken: data.refreshToken,
       });
+      if (data.redirect) {
+        params.set('redirect', data.redirect);
+      }
 
       res.redirect(
         `${envConfig.NEXT_URL}/api/auth/google?${params.toString()}`,
       );
     } catch (error) {
       this.logger.error('Google OAuth callback failed', error);
-      res.redirect(`${envConfig.NEXT_URL}/login?error=google`);
+      const status =
+        typeof (error as { getStatus?: () => number })?.getStatus === 'function'
+          ? (error as { getStatus: () => number }).getStatus()
+          : undefined;
+      const serialized = JSON.stringify(
+        (error as { getResponse?: () => unknown })?.getResponse?.() ?? '',
+      );
+      let errorCode = 'google';
+      if (status === 403 || serialized.includes('Error.UserBanned')) {
+        errorCode = 'google_banned';
+      } else if (serialized.includes('Error.EmailAlreadyExists')) {
+        errorCode = 'google_unavailable';
+      }
+      res.redirect(`${envConfig.NEXT_URL}/login?error=${errorCode}`);
     }
   }
 

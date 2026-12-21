@@ -159,7 +159,7 @@ The Proposal Management module orchestrates competitive bidding between identity
   \item \rbadge{1} \textbf{Set Budget \& End Date:} Review the pre-filled \textit{Total Contract Budget (USD)} from the Freelancer's bid and choose a future \textit{Contract End Date}.
   \item \rbadge{2} \textbf{Configure Contract Milestones:} Verify the default milestone or click \textbf{+ Add Milestone} to split deliverables, ensuring milestone totals match the contract budget exactly.
   \item \rbadge{3} \textbf{Review Scope \& Terms:} Edit \textit{Contract Terms \& Scope of Work} to clarify acceptance criteria.
-  \item \rbadge{4} \textbf{Click Create \& Hire Freelancer:} Click the blue \textbf{Create \& Hire Freelancer} button to accept the proposal and create the contract atomically.
+  \item \rbadge{4} \textbf{Click Create \& Hire Freelancer:} Click the blue \textbf{Create \& Hire Freelancer} button to invoke \texttt{POST /api/contracts} (\texttt{UC-13.01}), accepting the \texttt{SUBMITTED} proposal (\texttt{HIRED}) and creating the custom-milestone contract atomically in one transaction (the backend also exposes \texttt{PATCH /api/proposals/:id/accept} under \texttt{UC-34.06} as a quick-accept API alternative with one default milestone; the two endpoints are mutually exclusive per proposal).
 \end{enumerate}
 \Needspace{6\baselineskip}\paragraph{After You Submit (Result \& Troubleshooting):}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]

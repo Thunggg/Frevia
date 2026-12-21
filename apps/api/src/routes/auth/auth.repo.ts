@@ -30,6 +30,20 @@ export class AuthRepository {
     });
   }
 
+  async findUserByEmailIncludingDeleted(
+    email: string,
+  ): Promise<Pick<UserType, 'id' | 'email' | 'isBanned' | 'deletedAt'> | null> {
+    return this.prisma.user.findUnique({
+      where: { email },
+      select: {
+        id: true,
+        email: true,
+        isBanned: true,
+        deletedAt: true,
+      },
+    });
+  }
+
   async findUserByEmailIncludeRole(
     email: string,
   ): Promise<(UserType & { role: RoleType }) | null> {
@@ -82,10 +96,18 @@ export class AuthRepository {
       isBanned?: boolean;
       fullName: string;
       roleId: number;
+      roleName?: (typeof RoleName)[keyof typeof RoleName];
     },
   ): Promise<
     Omit<UserType, 'password' | 'createdAt' | 'updatedAt' | 'deletedAt'>
   > {
+    const roleProfileCreate =
+      user.roleName === RoleName.FREELANCER
+        ? { freelancerProfile: { create: {} } }
+        : user.roleName === RoleName.CLIENT
+          ? { clientProfile: { create: {} } }
+          : {};
+
     const [, createdUser] = await this.prisma.$transaction([
       this.prisma.verificationCode.deleteMany({
         where: {
@@ -108,6 +130,7 @@ export class AuthRepository {
           profile: {
             create: {
               displayName: user.fullName,
+              ...roleProfileCreate,
             },
           },
         },
@@ -120,30 +143,49 @@ export class AuthRepository {
     email: string;
     fullName: string;
     roleId: number;
+    roleName?: (typeof RoleName)[keyof typeof RoleName];
+    provider: (typeof OauthProvider)[keyof typeof OauthProvider];
+    providerUserId: string;
   }): Promise<UserType & { role: RoleType }> {
-    return await this.prisma.user.create({
-      data: {
-        email: user.email,
-        roleId: user.roleId,
-        userRoles: {
-          create: {
-            roleId: user.roleId,
+    const roleProfileCreate =
+      user.roleName === RoleName.FREELANCER
+        ? { freelancerProfile: { create: {} } }
+        : user.roleName === RoleName.CLIENT
+          ? { clientProfile: { create: {} } }
+          : {};
+
+    return await this.prisma.$transaction((tx) =>
+      tx.user.create({
+        data: {
+          email: user.email,
+          roleId: user.roleId,
+          userRoles: {
+            create: {
+              roleId: user.roleId,
+            },
           },
-        },
-        profile: {
-          create: {
-            displayName: user.fullName,
+          profile: {
+            create: {
+              displayName: user.fullName,
+              ...roleProfileCreate,
+            },
           },
+          oauthAccounts: {
+            create: {
+              provider: user.provider,
+              providerUserId: user.providerUserId,
+            },
+          },
+          isBanned: false,
+          createdAt: new Date(),
+          updatedAt: new Date(),
+          deletedAt: null,
         },
-        isBanned: false,
-        createdAt: new Date(),
-        updatedAt: new Date(),
-        deletedAt: null,
-      },
-      include: {
-        role: true,
-      },
-    });
+        include: {
+          role: true,
+        },
+      }),
+    );
   }
 
   async upsertVerificationCode(data: {
@@ -520,25 +562,6 @@ export class AuthRepository {
       });
 
       return { status: 'joined' as const, role: targetRole };
-    });
-  }
-
-  async createOauthAccount({
-    userId,
-    provider,
-    providerUserId,
-  }: {
-    userId: number;
-    provider: (typeof OauthProvider)[keyof typeof OauthProvider];
-    providerUserId: string;
-  }) {
-    return await this.prisma.oauthAccount.create({
-      data: {
-        userId,
-        provider,
-        providerUserId,
-        createdAt: new Date(),
-      },
     });
   }
 }

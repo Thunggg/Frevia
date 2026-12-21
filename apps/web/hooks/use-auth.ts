@@ -15,7 +15,8 @@ const useLogin = () => {
 
 function useGoogleLink() {
   return useMutation({
-    mutationFn: (role?: string) => authApiRequest.getGoogleLink(role),
+    mutationFn: (input?: string | { role?: string; redirect?: string }) =>
+      authApiRequest.getGoogleLink(input),
   });
 }
 

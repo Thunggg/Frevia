@@ -38,12 +38,18 @@ import {
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
+import { AdminListPageSkeleton } from "../../_components/admin-skeletons";
 import {
   HttpMethodBadge,
   getMethodDotColor,
 } from "../../components/http-method-badge";
 
 const HTTP_METHODS = Object.values(HttpMethod);
+const NON_ASSIGNABLE_ROLE_NAMES = new Set([
+  RoleName.ADMIN.toUpperCase(),
+  RoleName.CLIENT.toUpperCase(),
+  RoleName.FREELANCER.toUpperCase(),
+]);
 
 export function AssignRoleContent() {
   const t = useTranslations("adminAssignRole");
@@ -51,33 +57,42 @@ export function AssignRoleContent() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const { can } = useActionPermission();
+  const { can, isLoading: isPermissionLoading } = useActionPermission();
+  const canViewRoles = can("GET", "/api/roles");
+  const canViewRoleDetail = can("GET", "/api/roles/:id");
+  const canViewPermissions = can("GET", "/api/permissions");
   const canAssign = can("PUT", "/api/roles/:id/permissions");
+  const canAccessPage =
+    canViewRoles && canViewRoleDetail && canViewPermissions;
 
   const roleIdParam = Number(searchParams.get("roleId"));
   const selectedRoleId =
     Number.isInteger(roleIdParam) && roleIdParam > 0 ? roleIdParam : null;
 
-  // Lấy danh sách tất cả các role
+  // Lấy danh sách tất cả các role sau khi đã kiểm tra quyền truy cập
   const {
     data: roles = [],
     isLoading: isRolesLoading,
     isError: isRolesError,
-  } = useRoles();
+  } = useRoles(!isPermissionLoading && canAccessPage);
 
   // Lấy thông tin chi tiết của role được chọn
   const {
     data: role,
     isLoading: isRoleLoading,
     isError: isRoleError,
-  } = useRole(selectedRoleId ?? 0);
+  } = useRole(
+    !isPermissionLoading && canAccessPage && selectedRoleId
+      ? selectedRoleId
+      : 0,
+  );
 
   // Lấy danh sách tất cả các permission
   const {
     data,
     isLoading: isPermissionsLoading,
     isError: isPermissionsError,
-  } = useAllPermissions();
+  } = useAllPermissions(!isPermissionLoading && canAccessPage);
 
   // Cập nhật quyền của role
   const setRolePermissions = useSetRolePermissions();
@@ -91,9 +106,18 @@ export function AssignRoleContent() {
     () =>
       roles.filter(
         (item) =>
-          item.name !== RoleName.CLIENT && item.name !== RoleName.FREELANCER,
+          !NON_ASSIGNABLE_ROLE_NAMES.has(item.name.trim().toUpperCase()),
       ),
     [roles],
+  );
+
+  const isSelectedRoleAssignable = useMemo(
+    () =>
+      Boolean(
+        role &&
+          !NON_ASSIGNABLE_ROLE_NAMES.has(role.name.trim().toUpperCase()),
+      ),
+    [role],
   );
 
   const permissions = useMemo(
@@ -275,6 +299,25 @@ export function AssignRoleContent() {
     );
   };
 
+  if (isPermissionLoading) {
+    return <AdminListPageSkeleton />;
+  }
+
+  if (!canAccessPage) {
+    return (
+      <div className="space-y-6">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">
+            {t("pageTitle")}
+          </h1>
+        </div>
+        <div className="rounded-lg border bg-card p-12 text-center text-muted-foreground">
+          {t("noPermissionToAssign")}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -285,10 +328,10 @@ export function AssignRoleContent() {
           </h1>
           <p className="text-muted-foreground mt-1 text-sm">
             {t("pageSubtitle")}
-            {role ? t("selectedCount", { count: selectedIds.size }) : null}
+            {isSelectedRoleAssignable ? t("selectedCount", { count: selectedIds.size }) : null}
           </p>
         </div>
-        {selectedRoleId && role && canAssign && (
+        {selectedRoleId && isSelectedRoleAssignable && canAssign && (
           <Button
             type="button"
             onClick={handleSave}
@@ -315,7 +358,12 @@ export function AssignRoleContent() {
             {t("selectRole")}:
           </span>
           <Select
-            value={selectedRoleId ? String(selectedRoleId) : "none"}
+            value={
+              selectedRoleId &&
+              (!role || isSelectedRoleAssignable)
+                ? String(selectedRoleId)
+                : "none"
+            }
             onValueChange={selectRole}
             disabled={isRolesLoading || isRolesError}
           >
@@ -333,7 +381,7 @@ export function AssignRoleContent() {
           </Select>
         </div>
 
-        {selectedRoleId && role && (
+        {selectedRoleId && isSelectedRoleAssignable && (
           <div className="flex items-center gap-2">
             <Button
               type="button"
@@ -359,7 +407,7 @@ export function AssignRoleContent() {
         )}
       </div>
 
-      {selectedRoleId && (
+      {selectedRoleId && isSelectedRoleAssignable && (
         <div className="space-y-3">
           {/* Admin Scope Header */}
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border/50 bg-muted/60 p-2 dark:bg-muted/30">
@@ -451,6 +499,12 @@ export function AssignRoleContent() {
         <p className="text-sm text-muted-foreground py-12 text-center">
           {t("roleLoadFailed")}
         </p>
+      ) : role && !isSelectedRoleAssignable ? (
+        <div className="rounded-xl border bg-card/60 py-16 text-center text-sm text-muted-foreground">
+          {role.name.trim().toUpperCase() === RoleName.ADMIN.toUpperCase()
+            ? t("rootAdminHint")
+            : t("chooseRolePrompt")}
+        </div>
       ) : (
         <div className="space-y-4">
           {isRoleLoading || isPermissionsLoading ? (

@@ -1,9 +1,10 @@
 "use client";
 
-import { usePermissions } from "@/hooks/use-permission";
+import { useAllPermissions } from "@/hooks/use-permission";
 import { useActionPermission } from "@/hooks/use-action-permission";
 import {
   getPermissionFeatureGroup,
+  type FeatureGroupDefinition,
   SCOPE_DEFINITIONS,
 } from "@/lib/permission-scopes";
 import { getPermissionDisplayName } from "@/lib/permission-utils";
@@ -31,7 +32,7 @@ import { ArrowDown, ArrowUp, ArrowUpDown, Eye, Search, X } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   HttpMethodBadge,
   getMethodDotColor,
@@ -54,7 +55,7 @@ export function PermissionsTable() {
   const tCommon = useTranslations("adminCommon");
   const format = useFormatter();
   const locale = useLocale();
-  const { can } = useActionPermission();
+  const { can, isLoading: isPermissionLoading } = useActionPermission();
   const canViewList = can("GET", "/api/permissions");
   const canViewDetail = can("GET", "/api/permissions/:id");
 
@@ -80,21 +81,82 @@ export function PermissionsTable() {
     setSearchInput(searchParam);
   }, [searchParam]);
 
-  const { data, isLoading, isFetching, isError } = usePermissions({
-    page,
-    limit: PAGE_SIZE,
-    search: searchParam || undefined,
-    method,
-    module: moduleParam || undefined,
-    sortBy,
-    order,
-  });
+  const { data, isLoading, isFetching, isError } = useAllPermissions(
+    !isPermissionLoading && canViewList,
+  );
 
-  const permissions = data?.permissions ?? [];
-  const pagination = data?.pagination;
-  const modules = data?.modules ?? [];
-  const totalPages = pagination?.totalPages ?? 0;
-  const total = pagination?.total ?? 0;
+  const allPermissions = useMemo(
+    () => data?.permissions ?? [],
+    [data?.permissions],
+  );
+
+  const availableGroups = useMemo(() => {
+    const groupMap = new Map<string, FeatureGroupDefinition>();
+    for (const permission of allPermissions) {
+      const group = getPermissionFeatureGroup(permission);
+      if (!groupMap.has(group.key)) {
+        groupMap.set(group.key, group);
+      }
+    }
+    return Array.from(groupMap.values()).sort((a, b) => a.order - b.order);
+  }, [allPermissions]);
+
+  const filteredPermissions = useMemo(() => {
+    const q = searchParam.trim().toLowerCase();
+
+    const matched = allPermissions.filter((permission) => {
+      const group = getPermissionFeatureGroup(permission);
+
+      if (method && permission.method !== method) {
+        return false;
+      }
+
+      if (moduleParam) {
+        const matchesGroup = group.key === moduleParam;
+        const matchesRawModule =
+          permission.module?.toUpperCase() === moduleParam.toUpperCase();
+        if (!matchesGroup && !matchesRawModule) {
+          return false;
+        }
+      }
+
+      if (!q) return true;
+
+      const viName = getPermissionDisplayName(permission, "vi").toLowerCase();
+      const enName = getPermissionDisplayName(permission, "en").toLowerCase();
+
+      return (
+        viName.includes(q) ||
+        enName.includes(q) ||
+        permission.name.toLowerCase().includes(q) ||
+        permission.path.toLowerCase().includes(q) ||
+        group.titleVi.toLowerCase().includes(q) ||
+        group.titleEn.toLowerCase().includes(q) ||
+        group.code.toLowerCase().includes(q) ||
+        String(permission.id).includes(q)
+      );
+    });
+
+    return [...matched].sort((a, b) => {
+      const diff =
+        sortBy === "createdAt"
+          ? new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+          : a.id - b.id;
+      return order === "desc" ? -diff : diff;
+    });
+  }, [allPermissions, method, moduleParam, order, searchParam, sortBy]);
+
+  const total = filteredPermissions.length;
+  const totalPages = Math.ceil(total / PAGE_SIZE) || 0;
+  const currentPage = totalPages > 0 ? Math.min(page, totalPages) : 1;
+  const permissions = useMemo(
+    () =>
+      filteredPermissions.slice(
+        (currentPage - 1) * PAGE_SIZE,
+        currentPage * PAGE_SIZE,
+      ),
+    [currentPage, filteredPermissions],
+  );
 
   const updateParams = useCallback(
     (updates: Record<string, string | undefined>) => {
@@ -148,6 +210,21 @@ export function PermissionsTable() {
       <ArrowDown className="h-3.5 w-3.5" />
     );
   };
+
+  if (isPermissionLoading) {
+    return (
+      <div className="space-y-6">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">{t("title")}</h1>
+          <p className="text-muted-foreground mt-1">{t("subtitle")}</p>
+        </div>
+        <AdminTableSkeleton
+          columns={["w-16", "w-44", "w-24", "", "w-28", "w-28", "w-20"]}
+          rows={10}
+        />
+      </div>
+    );
+  }
 
   if (!canViewList) {
     return (
@@ -207,7 +284,7 @@ export function PermissionsTable() {
               })
             }
           >
-            <SelectTrigger className="w-[140px] h-9">
+            <SelectTrigger className="w-full sm:w-[150px] h-9">
               <SelectValue placeholder={t("allMethods")} />
             </SelectTrigger>
             <SelectContent>
@@ -234,14 +311,14 @@ export function PermissionsTable() {
               })
             }
           >
-            <SelectTrigger className="w-[180px] h-9">
+            <SelectTrigger className="w-full sm:w-[240px] h-9">
               <SelectValue placeholder={t("allModules")} />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">{t("allModules")}</SelectItem>
-              {modules.map((mod) => (
-                <SelectItem key={mod} value={mod}>
-                  {mod}
+              {availableGroups.map((group) => (
+                <SelectItem key={group.key} value={group.key}>
+                  {locale === "vi" ? group.titleVi : group.titleEn}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -398,7 +475,7 @@ export function PermissionsTable() {
 
           {totalPages > 1 && (
             <NumberedPagination
-              page={page}
+              page={currentPage}
               totalPages={totalPages}
               total={total}
             />

@@ -20,10 +20,11 @@ export const roleKeys = {
   detail: (id: number) => [...roleKeys.all, "detail", id] as const,
 };
 
-export function useRoles() {
+export function useRoles(enabled = true) {
   return useQuery({
     queryKey: roleKeys.lists(),
     queryFn: () => roleApiRequest.getRoles().then(extractData),
+    enabled,
     staleTime: 2 * 60 * 1000,
   });
 }

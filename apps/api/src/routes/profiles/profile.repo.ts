@@ -52,6 +52,7 @@ export type CvAnalysisConfirmInput = {
     description: string | null;
   }[];
   summary?: string | null;
+  overwriteBio?: boolean;
 };
 
 export function formatExperienceLine(item: {
@@ -459,6 +460,19 @@ export class ProfileRepository {
     return result.count > 0;
   }
 
+  async discardPendingCvAnalyses(freelancerProfileId: number) {
+    await this.prisma.cvAnalysis.updateMany({
+      where: {
+        freelancerProfileId,
+        status: CvAnalysisStatus.PENDING,
+      },
+      data: {
+        status: CvAnalysisStatus.DISCARDED,
+        discardedAt: new Date(),
+      },
+    });
+  }
+
   /**
    * Ghi dữ liệu bản nháp đã xác nhận vào hồ sơ: FreelancerSkill /
    * FreelancerExperience / FreelancerEducation / PortfolioItem, rồi đánh dấu
@@ -574,7 +588,9 @@ export class ProfileRepository {
 
       const rawSummary = (input.summary || '').trim();
       const updatedBio =
-        !profile.bio && rawSummary ? rawSummary.slice(0, 5000) : profile.bio;
+        rawSummary && (input.overwriteBio || !profile.bio)
+          ? rawSummary.slice(0, 5000)
+          : profile.bio;
 
       const profileCompletionPercent = calculateFreelancerProfileStrength({
         displayName: profile.displayName,

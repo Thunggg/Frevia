@@ -5,9 +5,15 @@ import { AuthMessage } from "../message/auth.message";
 import { ManageUserMessage } from "../message/manage-user.message";
 import { PaginationSchema } from "./forum-post.model";
 
+const normalizedEmailSchema = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .pipe(z.email(AuthMessage.INVALID_EMAIL).max(254));
+
 export const UserSchema = z.object({
   id: z.number(),
-  email: z.email(AuthMessage.INVALID_EMAIL).trim().toLowerCase().max(254),
+  email: normalizedEmailSchema,
   password: z
     .string()
     .min(8, AuthMessage.PASSWORD_TOO_SHORT)
@@ -23,7 +29,7 @@ export const UserSchema = z.object({
 
 export const EmailVerificationSchema = z.object({
   id: z.number(),
-  email: z.email(AuthMessage.INVALID_EMAIL).trim().toLowerCase(),
+  email: normalizedEmailSchema,
   code: z.string().regex(/^\d{6}$/, AuthMessage.OTP_CODE_INVALID_FORMAT),
   type: z.enum([
     TypeOfVerificationCode.EMAIL_VERIFICATION,
@@ -46,7 +52,7 @@ export const SessionSchema = z.object({
 
 export const RegisterBodySchema = z
   .object({
-    email: z.email(AuthMessage.INVALID_EMAIL).trim().toLowerCase().max(254),
+    email: normalizedEmailSchema,
     password: z
       .string()
       .nonempty(AuthMessage.PASSWORD_IS_REQUIRE)
@@ -96,8 +102,9 @@ export const SendOTPSchema = EmailVerificationSchema.pick({
 }).strict();
 
 export const LoginBodySchema = z.object({
-  email: z.email(AuthMessage.INVALID_EMAIL).trim().toLowerCase().max(254),
+  email: normalizedEmailSchema,
   password: z.string().min(1, AuthMessage.PASSWORD_IS_REQUIRE),
+  rememberMe: z.boolean().optional(),
 });
 
 export const LoginResSchema = z
@@ -117,7 +124,7 @@ export const LogoutBodySchema = SessionSchema.pick({
 
 export const ForgotPasswordBodySchema = z
   .object({
-    email: z.email(AuthMessage.INVALID_EMAIL),
+    email: normalizedEmailSchema,
     code: z.string().length(6).min(6, AuthMessage.OTP_CODE_INVALID_FORMAT),
     newPassword: z
       .string()

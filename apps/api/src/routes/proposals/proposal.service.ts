@@ -36,6 +36,7 @@ import {
   FailedToUpdateProposalException,
   ProposalForbiddenException,
   ProposalFreelancerOnlyException,
+  ProposalIdentityNotVerifiedException,
   ProposalJobExpiredException,
   ProposalJobNotFoundException,
   ProposalJobPositionsFilledException,
@@ -501,6 +502,10 @@ export class ProposalService {
     proposalId: number,
   ): Promise<ProposalType> {
     if (roleName !== RoleName.CLIENT) throw ProposalClientOnlyException();
+    const isVerified = await this.proposalRepository.isIdentityVerified(userId);
+    if (!isVerified) {
+      throw ProposalIdentityNotVerifiedException();
+    }
 
     await this.expireStaleProposals();
     const proposal =
@@ -587,6 +592,11 @@ export class ProposalService {
       await this.proposalRepository.findFreelancerStatus(userId);
     if (!freelancer || freelancer.isBanned || freelancer.deletedAt) {
       throw FreelancerBannedException();
+    }
+
+    const isVerified = await this.proposalRepository.isIdentityVerified(userId);
+    if (!isVerified) {
+      throw ProposalIdentityNotVerifiedException();
     }
 
     const job = await this.proposalRepository.findJobForProposal(jobId); // 3

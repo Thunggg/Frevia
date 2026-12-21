@@ -103,6 +103,7 @@ export const CvAnalysisSkillSchema = z.object({
   proficiencyLevel: z.number().int().min(1).max(10).nullable(),
   confidence: z.number().min(0).max(1).nullable(),
   evidence: z.string().max(200).nullable(),
+  inCatalog: z.boolean().optional(),
 });
 
 export const CvAnalysisExperienceSchema = z.object({
@@ -197,6 +198,7 @@ export const CvAnalysisConfirmProjectSchema = z.object({
 
 export const CvAnalysisConfirmSchema = z
   .object({
+    summary: z.string().trim().max(1500).nullable().optional(),
     skills: z.array(CvAnalysisConfirmSkillSchema).max(50).optional(),
     experience: z.array(CvAnalysisConfirmExperienceSchema).max(20).optional(),
     education: z.array(CvAnalysisConfirmEducationSchema).max(10).optional(),
@@ -207,6 +209,8 @@ export const CvAnalysisConfirmSchema = z
 export const CvAnalysisConfirmResultSchema = z.object({
   message: z.string(),
   status: CvAnalysisStatusEnum,
+  reviewRequired: z.boolean().optional(),
+  revisionId: z.number().optional(),
   counts: z.object({
     skills: z.number(),
     experience: z.number(),

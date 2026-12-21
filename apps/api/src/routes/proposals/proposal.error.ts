@@ -18,6 +18,11 @@ export const ProposalClientOnlyException = () =>
     { message: ManageProposalMessage.CLIENT_ONLY, path: '' },
   ]);
 
+export const ProposalIdentityNotVerifiedException = () =>
+  new ForbiddenException([
+    { message: ManageProposalMessage.IDENTITY_VERIFICATION_REQUIRED, path: '' },
+  ]);
+
 export const ProposalJobNotFoundException = () =>
   new NotFoundException([
     { message: ManageProposalMessage.JOB_NOT_FOUND, path: 'jobId' },

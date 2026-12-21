@@ -10,7 +10,7 @@ import {
   Search,
   X,
 } from "@/components/icons";
-import jobApiRequest from "@/apiRequests/job";
+import { profileApiRequest } from "@/apiRequests/profile";
 import { Checkbox } from "@repo/ui/components/shadcn/checkbox";
 import type { JobCategoryBrowseItemType } from "@shared/types";
 
@@ -193,7 +193,7 @@ export function SearchFiltersSidebar({
     const timeoutId = window.setTimeout(async () => {
       setIsSearchingSkills(true);
       try {
-        const res = await jobApiRequest.searchSkills(search);
+        const res = await profileApiRequest.searchSkillSuggestions(search);
         if (!cancelled && res.success && Array.isArray(res.data)) {
           setSkillOptions(res.data);
         }
@@ -668,10 +668,16 @@ export function SearchFiltersSidebar({
                 onKeyDown={(e) => {
                   if (e.key === "Enter") {
                     e.preventDefault();
-                    const trimmed = skillSearchText.trim();
-                    if (trimmed) {
-                      handleAddSkill(trimmed);
+                    const trimmed = skillSearchText.trim().toLowerCase();
+                    const exact = skillOptions.find(
+                      (opt) => opt.name.toLowerCase() === trimmed,
+                    );
+                    const pick = exact ?? skillOptions[0];
+                    if (pick) {
+                      handleAddSkill(pick.name);
                     }
+                  } else if (e.key === "Escape") {
+                    setIsSkillMenuOpen(false);
                   }
                 }}
                 className="w-full rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] py-2 pl-9 pr-8 text-xs text-[#090a0c] placeholder:text-[#686c72] outline-none transition-colors focus:border-[#0069d3] dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:placeholder:text-[#9a9fa5] dark:focus:border-[#388efa]"
@@ -689,30 +695,9 @@ export function SearchFiltersSidebar({
               ) : null}
             </div>
 
-            {/* Dropdown menu with search results & checkboxes */}
+            {/* Dropdown menu with official Skill catalog results & checkboxes */}
             {isSkillMenuOpen && (
               <div className="absolute left-0 right-0 top-full z-30 mt-1 max-h-56 space-y-0.5 overflow-y-auto rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-2 text-xs shadow-lg dark:border-white/12 dark:bg-[#121416]">
-                {/* Option to add custom skill if typed and not exactly matching */}
-                {skillSearchText.trim() &&
-                  !skillOptions.some(
-                    (s) =>
-                      s.name.toLowerCase() ===
-                      skillSearchText.trim().toLowerCase(),
-                  ) && (
-                    <button
-                      type="button"
-                      onClick={() => handleAddSkill(skillSearchText.trim())}
-                      className="flex w-full cursor-pointer items-center gap-2 rounded-none px-2.5 py-1.5 text-left text-xs font-medium text-[#0069d3] transition-colors hover:bg-[#f4f5f7] dark:text-[#388efa] dark:hover:bg-[#1a1d21]"
-                    >
-                      <span className="font-bold">+</span>
-                      <span className="truncate">
-                        {t("sidebar.addCustomSkill", {
-                          name: skillSearchText.trim(),
-                        })}
-                      </span>
-                    </button>
-                  )}
-
                 {skillOptions.length === 0 && !isSearchingSkills ? (
                   <p className="px-2 py-3 text-center text-xs text-[#686c72] dark:text-[#9a9fa5]">
                     {t("sidebar.noSkillsFound")}

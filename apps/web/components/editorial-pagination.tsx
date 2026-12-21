@@ -82,14 +82,18 @@ export function EditorialPagination({
 }: EditorialPaginationProps) {
   const t = useTranslations("findWork");
 
-  if (totalResults === 0 || totalPages <= 1) return null;
+  const canTogglePageSize = Boolean(onPageSizeChange) && totalResults > 10;
+  if (totalResults === 0 || (totalPages <= 1 && !canTogglePageSize)) {
+    return null;
+  }
 
-  const from = Math.min((currentPage - 1) * pageSize + 1, totalResults);
-  const to = Math.min(currentPage * pageSize, totalResults);
-  const paginationItems = getPaginationItems(currentPage, totalPages);
+  const safeCurrentPage = Math.max(1, Math.min(currentPage, Math.max(1, totalPages)));
+  const from = Math.min((safeCurrentPage - 1) * pageSize + 1, totalResults);
+  const to = Math.min(safeCurrentPage * pageSize, totalResults);
+  const paginationItems = getPaginationItems(safeCurrentPage, totalPages);
   const useLinks = Boolean(pageHrefTemplate) && !onPageChange;
-  const isFirstPage = currentPage <= 1;
-  const isLastPage = currentPage >= totalPages;
+  const isFirstPage = safeCurrentPage <= 1;
+  const isLastPage = safeCurrentPage >= totalPages;
 
   return (
     <nav
@@ -140,7 +144,8 @@ export function EditorialPagination({
         )}
 
         {/* Page numbers & Prev / Next */}
-        <div className="flex items-center gap-1">
+        {totalPages > 1 && (
+          <div className="flex items-center gap-1">
           {useLinks && !isFirstPage && !isLoading && pageHrefTemplate ? (
             <Button
               asChild
@@ -250,7 +255,8 @@ export function EditorialPagination({
               <ChevronRight className="size-3.5" />
             </Button>
           )}
-        </div>
+          </div>
+        )}
       </div>
     </nav>
   );

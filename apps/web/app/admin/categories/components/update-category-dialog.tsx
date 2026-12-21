@@ -62,7 +62,7 @@ export function UpdateCategoryDialog({
     try {
       await adminApiRequest.updateCategory(category.id, {
         name: name.trim(),
-        description: description.trim() || undefined,
+        description: description.trim() || null,
       });
 
       toastSuccess({ message: t("updatedToast") });
