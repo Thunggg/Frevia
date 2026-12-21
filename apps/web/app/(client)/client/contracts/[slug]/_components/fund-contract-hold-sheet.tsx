@@ -240,44 +240,44 @@ export function FundContractHoldSheet({
       <SheetContent
         side="right"
         closeLabel={tCommon("close")}
-        className="w-full sm:max-w-lg overflow-y-auto p-6 flex flex-col justify-between font-sans border-l border-border bg-background shadow-2xl z-50"
+        className="z-50 flex w-full flex-col justify-between overflow-y-auto border-l border-[#090a0c]/15 bg-[#ffffff] p-6 font-sans text-[#090a0c] dark:border-white/12 dark:bg-[#121416] dark:text-[#f0f2f5] sm:max-w-lg"
       >
         <div className="space-y-5">
-          <SheetHeader className="p-0 pb-4 border-b border-border/60">
-            <div className="flex items-center gap-2 text-[#0069D3]">
-              <div className="flex size-9 items-center justify-center rounded-xl bg-[#0069D3]/10">
+          <SheetHeader className="border-b border-[#090a0c]/12 p-0 pb-4 dark:border-white/10">
+            <div className="flex items-center gap-2 text-[#0069D3] dark:text-[#388efa]">
+              <div className="flex size-9 items-center justify-center rounded-none bg-[#0069D3]/10 dark:bg-[#388efa]/10">
                 <ShieldCheck className="size-5" />
               </div>
-              <SheetTitle className="text-lg font-bold text-foreground">
+              <SheetTitle className="text-lg font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("title")}
               </SheetTitle>
             </div>
-            <SheetDescription className="mt-1 text-xs text-muted-foreground">
+            <SheetDescription className="mt-1 text-xs text-[#686c72] dark:text-[#9a9fa5]">
               {t("description")}
             </SheetDescription>
           </SheetHeader>
 
           {/* Quick Selection Buttons */}
           <div className="flex items-center justify-between text-xs">
-            <span className="font-semibold text-foreground">
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
               {t("selectMilestones", {
                 selected: selectedIds.length,
                 total: pendingMilestones.length,
               })}
             </span>
-            <div className="flex gap-2">
+            <div className="flex gap-2 font-mono text-[11px]">
               <button
                 type="button"
                 onClick={selectFirstOnly}
-                className="text-[11px] font-medium text-[#0069D3] hover:underline cursor-pointer"
+                className="cursor-pointer font-medium text-[#0069D3] hover:underline dark:text-[#388efa]"
               >
                 {t("firstOnly")}
               </button>
-              <span className="text-muted-foreground">•</span>
+              <span className="text-[#686c72] dark:text-[#9a9fa5]">•</span>
               <button
                 type="button"
                 onClick={selectAllPending}
-                className="text-[11px] font-medium text-[#0069D3] hover:underline cursor-pointer"
+                className="cursor-pointer font-medium text-[#0069D3] hover:underline dark:text-[#388efa]"
               >
                 {t("selectAll")}
               </button>
@@ -285,34 +285,34 @@ export function FundContractHoldSheet({
           </div>
 
           {/* Milestone checklist */}
-          <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
+          <div className="max-h-56 space-y-2 overflow-y-auto pr-1">
             {pendingMilestones.map((m, index) => {
               const checked = selectedIds.includes(m.id);
               return (
                 <label
                   key={m.id}
-                  className={`flex items-center justify-between rounded-xl border p-3 cursor-pointer transition-colors ${
+                  className={`flex cursor-pointer items-center justify-between rounded-none border p-3 transition-colors ${
                     checked
-                      ? "border-[#0069D3] bg-[#0069D3]/5"
-                      : "border-border bg-card hover:bg-muted/40"
+                      ? "border-[#0069D3] bg-[#0069D3]/5 dark:border-[#388efa] dark:bg-[#388efa]/10"
+                      : "border-[#090a0c]/15 bg-[#ffffff] hover:bg-[#f4f5f7] dark:border-white/12 dark:bg-[#1a1d21] dark:hover:bg-[#23272c]"
                   }`}
                 >
-                  <div className="flex items-center gap-3 min-w-0">
+                  <div className="flex min-w-0 items-center gap-3">
                     <Checkbox
                       checked={checked}
                       onCheckedChange={() => toggleMilestone(m.id)}
-                      className="data-[state=checked]:bg-[#0069D3] data-[state=checked]:border-[#0069D3]"
+                      className="rounded-none data-[state=checked]:border-[#0069D3] data-[state=checked]:bg-[#0069D3]"
                     />
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold text-foreground truncate">
+                      <p className="truncate text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                         {m.title}
                       </p>
-                      <p className="text-[11px] text-muted-foreground">
+                      <p className="font-mono text-[10px] text-[#686c72] dark:text-[#9a9fa5]">
                         {t("milestoneIndex", { index: index + 1 })}
                       </p>
                     </div>
                   </div>
-                  <span className="text-xs font-bold text-foreground shrink-0 font-mono">
+                  <span className="shrink-0 font-mono text-xs font-bold text-[#090a0c] dark:text-[#f0f2f5]">
                     {formatMoney(Number(m.amount || 0))}
                   </span>
                 </label>
@@ -321,34 +321,34 @@ export function FundContractHoldSheet({
           </div>
 
           {/* Financial Breakdown */}
-          <div className="rounded-2xl border border-border/70 bg-muted/20 p-4 space-y-2 text-xs">
-            <div className="flex justify-between text-muted-foreground">
+          <div className="space-y-2 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] p-4 text-xs dark:border-white/10 dark:bg-[#1a1d21]">
+            <div className="flex justify-between text-[#686c72] dark:text-[#9a9fa5]">
               <span>{t("selectedMilestones", { count: selectedIds.length })}</span>
-              <span className="font-mono text-foreground">
+              <span className="font-mono text-[#090a0c] dark:text-[#f0f2f5]">
                 {formatMoney(milestonesSubtotal)}
               </span>
             </div>
-            <div className="flex justify-between text-muted-foreground">
+            <div className="flex justify-between text-[#686c72] dark:text-[#9a9fa5]">
               <span className="flex items-center gap-1">
                 {t("clientPlatformFee")}
               </span>
-              <span className="font-mono text-foreground">
+              <span className="font-mono text-[#090a0c] dark:text-[#f0f2f5]">
                 {formatMoney(clientFeeAmount)}
               </span>
             </div>
-            <div className="pt-2 border-t border-border/60 flex justify-between text-sm font-bold">
-              <span className="text-foreground">{t("totalHold")}</span>
-              <span className="font-mono text-[#0069D3]">
+            <div className="flex justify-between border-t border-[#090a0c]/12 pt-2 text-sm font-bold dark:border-white/10">
+              <span className="text-[#090a0c] dark:text-[#f0f2f5]">{t("totalHold")}</span>
+              <span className="font-mono text-[#0069D3] dark:text-[#388efa]">
                 {formatMoney(totalHoldAmount)}
               </span>
             </div>
           </div>
 
           {/* Authorization Explanation */}
-          <div className="rounded-xl border border-[#0069D3]/20 bg-[#0069D3]/5 p-3.5 flex gap-2.5 text-[11px] text-muted-foreground leading-relaxed">
-            <CheckCircle2 className="size-4 text-[#0069D3] shrink-0 mt-0.5" />
+          <div className="flex gap-2.5 rounded-none border border-[#0069D3]/25 bg-[#0069D3]/5 p-3.5 text-[11px] leading-relaxed text-[#4b5563] dark:border-[#388efa]/25 dark:bg-[#388efa]/10 dark:text-[#c7ccd2]">
+            <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#0069D3] dark:text-[#388efa]" />
             <div>
-              <p className="font-semibold text-foreground mb-0.5">
+              <p className="mb-0.5 font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("stripeExplainTitle")}
               </p>
               <p>{t("stripeExplainBody")}</p>
@@ -358,7 +358,7 @@ export function FundContractHoldSheet({
           {/* Saved Card Option if available */}
           {savedCards.length > 0 && (
             <div className="space-y-2 pt-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block">
+              <span className="block font-mono text-[10px] font-bold uppercase tracking-wider text-[#686c72] dark:text-[#9a9fa5]">
                 Saved Payment Method
               </span>
               <div className="flex flex-col gap-2">
@@ -369,28 +369,28 @@ export function FundContractHoldSheet({
                     <div
                       key={card.id}
                       onClick={() => setSelectedPmId(card.id)}
-                      className={`flex items-center justify-between rounded-xl border p-3 cursor-pointer text-xs transition-colors ${
+                      className={`flex cursor-pointer items-center justify-between rounded-none border p-3 text-xs transition-colors ${
                         isSelected
-                          ? "border-[#0069D3] bg-[#0069D3]/5"
-                          : "border-border hover:border-border/80"
+                          ? "border-[#0069D3] bg-[#0069D3]/5 dark:border-[#388efa] dark:bg-[#388efa]/10"
+                          : "border-[#090a0c]/15 hover:border-[#090a0c]/35 dark:border-white/12 dark:hover:border-white/30"
                       }`}
                     >
                       <div className="flex items-center gap-2.5">
-                        <CreditCard className="size-4 text-[#0069D3]" />
-                        <span className="font-medium text-foreground uppercase">
+                        <CreditCard className="size-4 text-[#0069D3] dark:text-[#388efa]" />
+                        <span className="font-mono font-medium uppercase text-[#090a0c] dark:text-[#f0f2f5]">
                           {card.brand} •••• {card.last4}
                         </span>
-                        <span className="text-[11px] text-muted-foreground font-mono">
+                        <span className="font-mono text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
                           {String(card.expMonth).padStart(2, "0")}/
                           {card.expYear}
                         </span>
                         {card.isDefault && (
-                          <span className="rounded-full bg-[#0069D3]/10 px-2 py-0.5 text-[10px] font-semibold text-[#0069D3]">
+                          <span className="rounded-none border border-[#0069d3]/30 bg-[#0069D3]/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.04em] text-[#0069D3] dark:text-[#388efa]">
                             Default
                           </span>
                         )}
                       </div>
-                      <span className="text-[11px] font-semibold text-[#0069D3]">
+                      <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.04em] text-[#0069D3] dark:text-[#388efa]">
                         {isSelected ? "Selected" : "Select"}
                       </span>
                     </div>
@@ -401,13 +401,13 @@ export function FundContractHoldSheet({
           )}
         </div>
 
-        <SheetFooter className="pt-6 border-t border-border/60 gap-2 sm:justify-end flex-wrap">
+        <SheetFooter className="flex-wrap gap-2 border-t border-[#090a0c]/12 pt-6 dark:border-white/10 sm:justify-end">
           <Button
             type="button"
             variant="outline"
             onClick={() => onOpenChange(false)}
             disabled={isRedirecting}
-            className="rounded-full text-xs cursor-pointer"
+            className="cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
           >
             {tCommon("cancel")}
           </Button>
@@ -420,7 +420,7 @@ export function FundContractHoldSheet({
                     variant="outline"
                     onClick={handleAuthorizeHold}
                     disabled={isRedirecting || selectedIds.length === 0}
-                    className="rounded-full text-xs px-4 gap-1.5 cursor-pointer"
+                    className="cursor-pointer gap-1.5 rounded-none border-[#090a0c]/15 px-4 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
                   >
                     <ExternalLink className="size-3.5" />
                     Stripe Checkout
@@ -429,12 +429,12 @@ export function FundContractHoldSheet({
                     type="button"
                     onClick={() => setIsConfirmOpen(true)}
                     disabled={isRedirecting || selectedIds.length === 0}
-                    className="rounded-full bg-[#0069D3] hover:bg-[#0055b3] text-white text-xs px-5 gap-1.5 cursor-pointer shadow-xs"
+                    className="cursor-pointer gap-1.5 rounded-none border border-[#090a0c] bg-[#090a0c] px-5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                   >
                     {isRedirecting ? (
                       <Loader2 className="size-3.5 animate-spin" />
                     ) : (
-                      <Zap className="size-3.5 text-amber-300" />
+                      <Zap className="size-3.5 text-amber-400" />
                     )}
                     {t("payWithSavedCard", {
                       amount: formatMoney(totalHoldAmount),
@@ -446,7 +446,7 @@ export function FundContractHoldSheet({
                   type="button"
                   onClick={handleAuthorizeHold}
                   disabled={isRedirecting || selectedIds.length === 0}
-                  className="rounded-full bg-[#0069D3] hover:bg-[#0055b3] text-white text-xs px-5 gap-1.5 cursor-pointer"
+                  className="cursor-pointer gap-1.5 rounded-none border border-[#090a0c] bg-[#090a0c] px-5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                 >
                   {isRedirecting ? (
                     <Loader2 className="size-3.5 animate-spin" />
@@ -464,7 +464,7 @@ export function FundContractHoldSheet({
       </SheetContent>
 
       <AlertDialog open={isConfirmOpen} onOpenChange={setIsConfirmOpen}>
-        <AlertDialogContent>
+        <AlertDialogContent className="rounded-none border border-[#090a0c]/15 bg-[#ffffff] dark:border-white/12 dark:bg-[#121416]">
           <AlertDialogHeader>
             <AlertDialogTitle>{t("confirmHoldTitle")}</AlertDialogTitle>
             <AlertDialogDescription>
@@ -476,7 +476,10 @@ export function FundContractHoldSheet({
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={isRedirecting}>
+            <AlertDialogCancel
+              disabled={isRedirecting}
+              className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
+            >
               {tCommon("cancel")}
             </AlertDialogCancel>
             <AlertDialogAction
@@ -486,7 +489,7 @@ export function FundContractHoldSheet({
                 setIsConfirmOpen(false);
                 void handleAuthorizeWithSavedCard(activeCard?.id);
               }}
-              className="bg-[#0069D3] hover:bg-[#0055b3] text-white"
+              className="rounded-none bg-[#0069D3] font-mono text-[11px] uppercase tracking-[0.06em] text-white hover:bg-[#0055b3] dark:bg-[#388efa] dark:text-[#090a0c]"
             >
               {isRedirecting ? (
                 <Loader2 className="mr-2 size-4 animate-spin" />

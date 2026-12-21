@@ -206,6 +206,21 @@ export class RolesService {
         throw InvalidPermissionIdsException();
       }
 
+      // Quyền phân xử tranh chấp (/api/expert/disputes*) chỉ được gán cho vai trò EXPERT.
+      if (
+        normalizedName !== RoleName.EXPERT.toLowerCase() &&
+        typeof this.rolesRepository.findExpertDisputePermissionIds ===
+          'function'
+      ) {
+        const expertDisputeIds =
+          await this.rolesRepository.findExpertDisputePermissionIds(
+            permissionIds,
+          );
+        if (expertDisputeIds.length > 0) {
+          throw InvalidPermissionIdsException();
+        }
+      }
+
       await this.rolesRepository.replaceRolePermissions(id, permissionIds);
       this.invalidateRoleCaches();
 

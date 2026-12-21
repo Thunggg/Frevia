@@ -1,4 +1,6 @@
 import type { JobStatusType } from "@shared/types";
+import { VerificationStatus } from "@shared/types";
+import accountProfileServerRequest from "@/apiRequests/account-profile.server";
 import jobServerRequest from "@/apiRequests/job.server";
 
 import { JobList } from "./_components/job-list";
@@ -40,6 +42,7 @@ export default async function ClientJobsPage({
     completedResult,
     draftResult,
     expiredResult,
+    identityStatus,
   ] = await Promise.all([
     jobServerRequest.getClientJobs({
       page,
@@ -56,7 +59,12 @@ export default async function ClientJobsPage({
       .catch(() => null),
     jobServerRequest.getClientJobs({ status: "DRAFT", limit: 1 }).catch(() => null),
     jobServerRequest.getClientJobs({ status: "EXPIRED", limit: 1 }).catch(() => null),
+    accountProfileServerRequest.getIdentityStatus().catch(() => null),
   ]);
+
+  const isIdentityVerified = identityStatus
+    ? identityStatus.status === VerificationStatus.APPROVED
+    : true;
 
   return (
     <JobList
@@ -73,6 +81,7 @@ export default async function ClientJobsPage({
       }}
       initialSearch={search?.trim() || ""}
       initialStatus={parsedStatus}
+      isIdentityVerified={isIdentityVerified}
     />
   );
 }

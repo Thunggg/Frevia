@@ -17,6 +17,7 @@ import {
 import { type UserRole } from "@/components/header";
 import { LegalHeader } from "@/components/legal-header";
 import { Footer } from "@/components/footer";
+import "@/app/components/home-landing.css";
 
 type Props = {
   headerRole: UserRole;
@@ -56,31 +57,31 @@ export function UserAgreementView({ headerRole }: Props) {
   ];
 
   const sectionHeading =
-    "text-xl sm:text-2xl font-bold tracking-tight text-foreground";
+    "display-head text-xl sm:text-2xl text-[var(--lp-fg)]";
 
   const sectionContent =
-    "space-y-3 text-sm sm:text-base leading-7 text-muted-foreground";
+    "space-y-3 text-sm sm:text-base leading-7 text-[var(--lp-fg-sub)]";
 
   const numberStyle =
-    "flex size-8 shrink-0 items-center justify-center rounded-md bg-muted text-sm font-semibold text-foreground";
+    "flex size-8 shrink-0 items-center justify-center rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] font-mono text-xs font-semibold tabular-nums text-[var(--lp-fg)]";
 
   return (
-    <div className="flex min-h-screen flex-col bg-background font-sans text-foreground transition-colors">
+    <div className="frevia-landing flex min-h-screen flex-col bg-[var(--lp-bg)] font-sans text-[var(--lp-fg)] transition-colors">
       <LegalHeader role={headerRole} />
 
       <main className="flex-1">
 
         {/* CONTENT */}
-        <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="mx-auto w-full max-w-[1440px] px-4 py-12 sm:px-8 sm:py-16 lg:px-[var(--lp-gutter)]">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
             {/* TABLE OF CONTENTS */}
             <aside className="lg:col-span-3">
-              <div className="lg:sticky lg:top-24">
-                <h3 className="mb-5 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+              <div className="border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-5 lg:sticky lg:top-24">
+                <h3 className="mono-label mb-4">
                   {t("tocTitle")}
                 </h3>
 
-                <nav className="flex flex-col gap-1">
+                <nav className="flex flex-col divide-y divide-[var(--lp-ring)] border-y border-[var(--lp-ring)]">
                   {sections.map((section, index) => {
                     const Icon = section.icon;
                     const isActive = activeSection === section.id;
@@ -90,16 +91,16 @@ export function UserAgreementView({ headerRole }: Props) {
                         key={section.id}
                         href={`#${section.id}`}
                         onClick={() => setActiveSection(section.id)}
-                        className={`flex items-center gap-3 rounded-md px-3 py-2.5 text-sm transition-colors ${isActive
-                          ? "bg-muted font-semibold text-foreground"
-                          : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
+                        className={`flex items-center gap-3 px-3 py-2.5 text-xs transition-colors ${isActive
+                          ? "border-l-2 border-l-[var(--lp-accent)] bg-[var(--lp-surface)] font-semibold text-[var(--lp-fg)]"
+                          : "text-[var(--lp-fg-muted)] hover:bg-[var(--lp-surface)] hover:text-[var(--lp-fg)]"
                           }`}
                       >
-                        <span className="w-5 text-xs tabular-nums text-muted-foreground">
+                        <span className="w-5 font-mono text-[11px] tabular-nums text-[var(--lp-fg-muted)]">
                           {String(index + 1).padStart(2, "0")}
                         </span>
 
-                        <Icon className="size-4 shrink-0" />
+                        <Icon className="size-3.5 shrink-0" />
 
                         <span className="truncate">{section.title}</span>
                       </a>
@@ -365,14 +366,14 @@ export function UserAgreementView({ headerRole }: Props) {
                   <div className="mt-5 flex flex-wrap gap-3">
                     <a
                       href="mailto:support@frevia.com"
-                      className="inline-flex items-center justify-center rounded-md bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-colors hover:opacity-85"
+                      className="btn-primary-themed"
                     >
                       {t("contactCard.contactSupport")}
                     </a>
 
                     <Link
                       href="/privacy-policy"
-                      className="inline-flex items-center justify-center rounded-md border border-border px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+                      className="inline-flex items-center justify-center rounded-none border border-[var(--lp-ring)] bg-[var(--lp-bg)] px-5 py-2.5 text-sm font-medium text-[var(--lp-fg)] transition-colors hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
                     >
                       {t("contactCard.viewPrivacyPolicy")}
                     </Link>
@@ -384,7 +385,7 @@ export function UserAgreementView({ headerRole }: Props) {
         </div>
       </main>
 
-      <Footer />
+      <Footer variant="landing" />
     </div>
   );
 }

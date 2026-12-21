@@ -159,6 +159,21 @@ export class RolesRepository {
     return permissions.map((item) => item.id);
   }
 
+  async findExpertDisputePermissionIds(ids: number[]): Promise<number[]> {
+    if (ids.length === 0) return [];
+
+    const permissions = await this.prisma.permission.findMany({
+      where: {
+        id: { in: ids },
+        deletedAt: null,
+        path: { startsWith: '/api/expert/disputes' },
+      },
+      select: { id: true },
+    });
+
+    return permissions.map((item) => item.id);
+  }
+
   async replaceRolePermissions(
     roleId: number,
     permissionIds: number[],

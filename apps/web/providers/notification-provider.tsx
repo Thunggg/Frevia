@@ -1,6 +1,7 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { io, type Socket } from "socket.io-client";
 import { useTranslations } from "next-intl";
@@ -10,8 +11,19 @@ import {
   conversationKeys,
   removeMessageFromConversationCaches,
 } from "@/hooks/use-conversation";
+import { useMe } from "@/hooks/use-auth";
 import { useNotificationText } from "@/hooks/use-notification-text";
 import { notificationKeys } from "@/hooks/use-notifications";
+import { profileApiRequest } from "@/apiRequests/profile";
+import recommendationApiRequest from "@/apiRequests/recommendation";
+import {
+  clearStoredJobProgress,
+  isCvPanelMounted,
+  listPersistedCvParseJobs,
+  subscribeAllActiveJobChanges,
+  writePersistedActiveJobId,
+} from "@/components/matching-progress-bar";
+import { ApiFail } from "@/lib/http";
 import { toast } from "@repo/ui/components/shadcn/sonner";
 import {
   AlertDialog,
@@ -57,6 +69,20 @@ function sortByLastMessage(items: GetConversationsResponseType) {
   });
 }
 
+function isJwtExpiringSoon(jwt: string | null, bufferSeconds = 30): boolean {
+  if (!jwt) return true;
+  try {
+    const parts = jwt.split(".");
+    if (parts.length < 2 || !parts[1]) return true;
+    const base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+    const decoded = JSON.parse(atob(base64)) as { exp?: number };
+    if (typeof decoded.exp !== "number") return false;
+    return decoded.exp * 1000 <= Date.now() + bufferSeconds * 1000;
+  } catch {
+    return true;
+  }
+}
+
 export function NotificationProvider({
   socketUrl,
   token,
@@ -70,8 +96,17 @@ export function NotificationProvider({
 }) {
   const t = useTranslations("auth.forceLogout");
   const tChat = useTranslations("chat");
+  const tNotifications = useTranslations("notifications");
+  const router = useRouter();
+  const routerRef = useRef(router);
+  routerRef.current = router;
   const notificationText = useNotificationText();
+  const notificationTextRef = useRef(notificationText);
+  notificationTextRef.current = notificationText;
   const queryClient = useQueryClient();
+  const { data: me } = useMe();
+  const effectiveUserId = me?.id ?? currentUserId;
+  const recentCvToastsRef = useRef<Map<string, number>>(new Map());
   const [connected, setConnected] = useState(false);
   const [conversationSocket, setConversationSocket] = useState<Socket | null>(
     null,
@@ -86,12 +121,176 @@ export function NotificationProvider({
   });
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
+  const shouldShowCvToast = (dedupeKey: string): boolean => {
+    const now = Date.now();
+    const map = recentCvToastsRef.current;
+    for (const [k, ts] of map.entries()) {
+      if (now - ts > 20_000) map.delete(k);
+    }
+    const prev = map.get(dedupeKey);
+    if (prev && now - prev < 20_000) {
+      return false;
+    }
+    map.set(dedupeKey, now);
+    return true;
+  };
+
+  // Global background CV analysis watcher: guarantees an instant toast notification
+  // when AI CV parsing finishes while the user is on ANY other page or tab,
+  // even if Socket.IO was reconnecting or missed the event.
   useEffect(() => {
-    if (!socketUrl || !currentUserId) return;
+    if (!effectiveUserId) return;
+
+    let cancelled = false;
+    let pollTimer: ReturnType<typeof setInterval> | null = null;
+    const inFlightJobs = new Set<string>();
+
+    const checkActiveCvJobs = async () => {
+      if (cancelled) return;
+      const jobs = listPersistedCvParseJobs();
+      if (jobs.length === 0) {
+        if (pollTimer) {
+          clearInterval(pollTimer);
+          pollTimer = null;
+        }
+        return;
+      }
+      // If user is currently viewing the CV section, MatchingProgressBar handles it directly.
+      if (isCvPanelMounted()) return;
+
+      for (const { profileId, storageKey, jobId } of jobs) {
+        if (cancelled || inFlightJobs.has(jobId)) continue;
+        inFlightJobs.add(jobId);
+        try {
+          const res = await recommendationApiRequest.getJobProgress(jobId);
+          const status = res.data?.status;
+          if (cancelled) return;
+
+          if (status === "READY") {
+            writePersistedActiveJobId(storageKey, null);
+            clearStoredJobProgress(jobId);
+            let fileName = "CV.pdf";
+            try {
+              const draftRes = await profileApiRequest.getCvAnalysis(
+                profileId,
+                jobId,
+              );
+              if (draftRes.data?.cvFileName) {
+                fileName = draftRes.data.cvFileName;
+              }
+            } catch {
+              // Best-effort hydration; user can still open the review dialog from notification
+            }
+            void queryClient.invalidateQueries({
+              queryKey: notificationKeys.all,
+            });
+            const dedupeKey = `CV_ANALYSIS_READY:${profileId}`;
+            if (!isCvPanelMounted() && shouldShowCvToast(dedupeKey)) {
+              const text = notificationTextRef.current(
+                {
+                  type: "SYSTEM_ANNOUNCEMENT",
+                  title: "AI CV analysis completed",
+                  message: `AI finished analyzing "${fileName}".`,
+                  data: {
+                    kind: "CV_ANALYSIS_READY",
+                    fileName,
+                    profileId,
+                    href: "/freelancer/profile?tab=professional&reviewCv=1",
+                  },
+                },
+                "AI CV analysis completed",
+              );
+              toast.success(text.title, {
+                description: text.message || undefined,
+                position: "top-right",
+                duration: 10_000,
+                action: {
+                  label: tNotifications("viewDetails"),
+                  onClick: () => {
+                    routerRef.current.push(
+                      "/freelancer/profile?tab=professional&reviewCv=1",
+                    );
+                  },
+                },
+              });
+            }
+          } else if (status === "FAILED") {
+            writePersistedActiveJobId(storageKey, null);
+            clearStoredJobProgress(jobId);
+            void queryClient.invalidateQueries({
+              queryKey: notificationKeys.all,
+            });
+            const dedupeKey = `CV_ANALYSIS_FAILED:${profileId}`;
+            if (!isCvPanelMounted() && shouldShowCvToast(dedupeKey)) {
+              const text = notificationTextRef.current(
+                {
+                  type: "SYSTEM_ANNOUNCEMENT",
+                  title: "AI CV analysis failed",
+                  message: "Unable to analyze CV.",
+                  data: {
+                    kind: "CV_ANALYSIS_FAILED",
+                    fileName: "CV.pdf",
+                    profileId,
+                    href: "/freelancer/profile?tab=professional",
+                  },
+                },
+                "AI CV analysis failed",
+              );
+              toast.error(text.title, {
+                description: text.message || undefined,
+                position: "top-right",
+                duration: 8_000,
+                action: {
+                  label: tNotifications("viewDetails"),
+                  onClick: () => {
+                    routerRef.current.push("/freelancer/profile?tab=professional");
+                  },
+                },
+              });
+            }
+          } else if (status === "CANCELLED") {
+            writePersistedActiveJobId(storageKey, null);
+            clearStoredJobProgress(jobId);
+          }
+        } catch (err) {
+          if (err instanceof ApiFail && err.status === 404) {
+            writePersistedActiveJobId(storageKey, null);
+            clearStoredJobProgress(jobId);
+          }
+        } finally {
+          inFlightJobs.delete(jobId);
+        }
+      }
+    };
+
+    const ensureWatching = () => {
+      if (cancelled) return;
+      if (listPersistedCvParseJobs().length === 0) return;
+      if (!pollTimer) {
+        void checkActiveCvJobs();
+        pollTimer = setInterval(() => void checkActiveCvJobs(), 2_500);
+      }
+    };
+
+    ensureWatching();
+    const unsubscribe = subscribeAllActiveJobChanges(ensureWatching);
+
+    return () => {
+      cancelled = true;
+      unsubscribe();
+      if (pollTimer) {
+        clearInterval(pollTimer);
+        pollTimer = null;
+      }
+    };
+  }, [effectiveUserId, queryClient, tNotifications]);
+
+  useEffect(() => {
+    if (!socketUrl || !effectiveUserId) return;
 
     let cancelled = false;
     let activeToken = token;
-    let refreshedOnReject = false;
+    let lastRefreshAt = 0;
 
     const socket = io(`${socketUrl}/conversations`, {
       transports: ["websocket", "polling"],
@@ -110,7 +309,14 @@ export function NotificationProvider({
     });
 
     const connectSockets = async (forceRefresh: boolean) => {
-      if (forceRefresh || !activeToken) {
+      const needsRefresh =
+        forceRefresh || !activeToken || isJwtExpiringSoon(activeToken);
+      if (needsRefresh) {
+        const now = Date.now();
+        if (forceRefresh && now - lastRefreshAt < 4_000) {
+          return;
+        }
+        lastRefreshAt = now;
         try {
           const response = await fetch("/api/auth/socket-token", {
             method: "GET",
@@ -136,20 +342,20 @@ export function NotificationProvider({
     };
 
     socket.on("connect", () => {
-      refreshedOnReject = false;
       setConnected(true);
     });
     socket.on("disconnect", (reason) => {
       setConnected(false);
-      if (reason === "io server disconnect" && !refreshedOnReject) {
-        refreshedOnReject = true;
+      if (reason === "io server disconnect" || isJwtExpiringSoon(activeToken)) {
         void connectSockets(true);
       }
     });
     socket.on("connect_error", () => {
       setConnected(false);
-      if (!refreshedOnReject) {
-        refreshedOnReject = true;
+      void connectSockets(true);
+    });
+    socket.io.on("reconnect_attempt", () => {
+      if (isJwtExpiringSoon(activeToken)) {
         void connectSockets(true);
       }
     });
@@ -158,7 +364,7 @@ export function NotificationProvider({
       queryClient.setQueryData<NotificationItemType[]>(
         notificationKeys.all,
         (old) => {
-          if (!old) return old;
+          if (!old) return [notification];
           return [
             notification,
             ...old.filter((item) => item.id !== notification.id),
@@ -167,15 +373,59 @@ export function NotificationProvider({
       );
       void queryClient.invalidateQueries({ queryKey: notificationKeys.all });
 
-      const text = notificationText(
+      const payload =
+        notification.data && typeof notification.data === "object"
+          ? (notification.data as Record<string, unknown>)
+          : null;
+      const kind = typeof payload?.kind === "string" ? payload.kind : null;
+      const profileIdNum =
+        typeof payload?.profileId === "number" ? payload.profileId : null;
+
+      if (kind === "CV_ANALYSIS_READY" || kind === "CV_ANALYSIS_FAILED") {
+        // User is already on the Professional tab — review dialog / inline error opens automatically.
+        if (isCvPanelMounted()) {
+          return;
+        }
+        if (profileIdNum) {
+          writePersistedActiveJobId(`frevia_cv_parse_job_${profileIdNum}`, null);
+          if (!shouldShowCvToast(`${kind}:${profileIdNum}`)) {
+            return;
+          }
+        }
+      }
+
+      const text = notificationTextRef.current(
         notification,
-        notification.title ?? "",
+        notification.title ?? "Notification",
       );
-      toast(text.title, {
-        description: text.message || undefined,
-        position: "top-right",
-        duration: 4000,
-      });
+      const href =
+        typeof payload?.href === "string" && payload.href.startsWith("/")
+          ? payload.href
+          : null;
+
+      const toastOptions = {
+        description: text.message || notification.message || undefined,
+        position: "top-right" as const,
+        duration: href ? 10_000 : 5_000,
+        ...(href
+          ? {
+              action: {
+                label: tNotifications("viewDetails"),
+                onClick: () => {
+                  routerRef.current.push(href);
+                },
+              },
+            }
+          : {}),
+      };
+      const title = text.title || notification.title || "Notification";
+      if (kind === "CV_ANALYSIS_READY") {
+        toast.success(title, toastOptions);
+      } else if (kind === "CV_ANALYSIS_FAILED") {
+        toast.error(title, toastOptions);
+      } else {
+        toast(title, toastOptions);
+      }
     });
 
     authSocket.on(
@@ -205,6 +455,11 @@ export function NotificationProvider({
         appendMessageToConversationCaches(queryClient, payload.message, [
           payload.conversationId,
         ]);
+        if (payload.message.senderId !== effectiveUserId) {
+          void queryClient.invalidateQueries({
+            queryKey: conversationKeys.list(),
+          });
+        }
       },
     );
 
@@ -225,41 +480,45 @@ export function NotificationProvider({
     socket.on(
       "conversation:updated",
       (item: ConversationListItemType) => {
+        const previousList =
+          queryClient.getQueryData<GetConversationsResponseType>(
+            conversationKeys.list(),
+          );
+        const previous = previousList?.find((c) => c.id === item.id);
+
         queryClient.setQueryData<GetConversationsResponseType>(
           conversationKeys.list(),
           (old) => {
-            if (!old) return old;
-            const previous = old.find((c) => c.id === item.id);
-            const exists = Boolean(previous);
+            if (!old) return [item];
+            const exists = old.some((c) => c.id === item.id);
             const next = exists
               ? old.map((c) => (c.id === item.id ? item : c))
               : [...old, item];
-
-            // Thông báo tin nhắn mới (recipient có unreadCount tăng)
-            if (
-              (item.unreadCount ?? 0) > (previous?.unreadCount ?? 0) &&
-              item.lastMessage?.senderId !== currentUserId
-            ) {
-              const senderName =
-                item.otherUser?.profile?.displayName ||
-                tChat("newMessageFallbackTitle");
-              toast(senderName, {
-                description:
-                  item.lastMessage?.message?.slice(0, 80) ||
-                  tChat("newMessageFallbackBody"),
-                position: "top-right",
-                duration: 4000,
-              });
-
-              // Có tin nhắn mới -> làm mới danh sách thông báo trên chuông/trang notifications
-              void queryClient.invalidateQueries({
-                queryKey: notificationKeys.all,
-              });
-            }
-
             return sortByLastMessage(next);
           },
         );
+
+        // Thông báo tin nhắn mới (recipient có unreadCount tăng) trên mọi trang
+        if (
+          (item.unreadCount ?? 0) > (previous?.unreadCount ?? 0) &&
+          item.lastMessage?.senderId !== effectiveUserId
+        ) {
+          const senderName =
+            item.otherUser?.profile?.displayName ||
+            tChat("newMessageFallbackTitle");
+          toast(senderName, {
+            description:
+              item.lastMessage?.message?.slice(0, 80) ||
+              tChat("newMessageFallbackBody"),
+            position: "top-right",
+            duration: 5000,
+          });
+
+          // Có tin nhắn mới -> làm mới danh sách thông báo trên chuông/trang notifications
+          void queryClient.invalidateQueries({
+            queryKey: notificationKeys.all,
+          });
+        }
 
         const keysToInvalidate = collectConversationMessageKeys(
           queryClient,
@@ -288,7 +547,7 @@ export function NotificationProvider({
     );
 
     setConversationSocket(socket);
-    void connectSockets(!activeToken);
+    void connectSockets(!activeToken || isJwtExpiringSoon(activeToken));
 
     return () => {
       cancelled = true;
@@ -297,7 +556,14 @@ export function NotificationProvider({
       setConversationSocket(null);
       setConnected(false);
     };
-  }, [socketUrl, token, currentUserId, queryClient, notificationText, tChat]);
+  }, [
+    socketUrl,
+    token,
+    effectiveUserId,
+    queryClient,
+    tChat,
+    tNotifications,
+  ]);
 
   const handleConfirmLogout = async () => {
     setIsLoggingOut(true);
@@ -330,35 +596,39 @@ export function NotificationProvider({
 
       <AlertDialog open={modalState.isOpen}>
         <AlertDialogContent
-          className="max-w-md border-border/80 p-6 shadow-2xl sm:max-w-md"
+          className="max-w-md rounded-none border-[#090a0c]/15 bg-[#ffffff] p-7 shadow-[0_24px_60px_-16px_rgba(9,10,12,0.2)] dark:border-white/12 dark:bg-[#121416] dark:shadow-[0_24px_60px_-16px_rgba(0,0,0,0.7)] sm:max-w-md"
           onEscapeKeyDown={(e) => e.preventDefault()}
         >
           <AlertDialogHeader className="flex flex-col items-center gap-3 text-center sm:items-center sm:text-center">
             <div
-              className={`flex size-14 items-center justify-center rounded-full ${
+              className={`flex size-12 items-center justify-center rounded-none border ${
                 modalState.type === "BANNED"
-                  ? "bg-destructive/15 text-destructive"
-                  : "bg-amber-500/15 text-amber-600 dark:text-amber-400"
+                  ? "border-[#e7000b]/25 bg-[#e7000b]/10 text-[#e7000b] dark:border-[#ff6467]/30 dark:bg-[#ff6467]/12 dark:text-[#ff6467]"
+                  : "border-amber-600/25 bg-amber-600/10 text-amber-700 dark:border-amber-400/30 dark:bg-amber-400/12 dark:text-amber-300"
               }`}
             >
               {modalState.type === "BANNED" ? (
-                <Lock className="size-7 stroke-[2.2]" />
+                <Lock className="size-5" />
               ) : (
-                <ShieldAlert className="size-7 stroke-[2.2]" />
+                <ShieldAlert className="size-5" />
               )}
             </div>
-            <AlertDialogTitle className="cursor-pointer text-xl font-bold tracking-tight text-foreground">
+            <AlertDialogTitle className="text-xl font-medium tracking-[-0.02em] text-[#090a0c] dark:text-[#f0f2f5]">
               {modalTitle}
             </AlertDialogTitle>
-            <AlertDialogDescription className="cursor-pointer text-sm leading-relaxed text-muted-foreground">
+            <AlertDialogDescription className="text-sm leading-relaxed text-[#686c72] dark:text-[#9a9fa5]">
               {modalDescription}
             </AlertDialogDescription>
           </AlertDialogHeader>
 
-          <AlertDialogFooter className="mt-4 sm:justify-center">
+          <AlertDialogFooter className="mt-5 sm:justify-center">
             <Button
               variant={modalState.type === "BANNED" ? "destructive" : "default"}
-              className="w-full sm:w-auto min-w-36 font-medium gap-2"
+              className={`h-10 w-full rounded-none font-medium gap-2 sm:w-auto min-w-40 ${
+                modalState.type === "BANNED"
+                  ? "bg-[#e7000b] text-white hover:bg-[#c80009] dark:bg-[#ff6467] dark:text-[#090a0c]"
+                  : "border border-[#090a0c] bg-[#090a0c] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+              }`}
               onClick={handleConfirmLogout}
               disabled={isLoggingOut}
             >

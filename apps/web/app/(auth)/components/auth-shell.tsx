@@ -32,95 +32,91 @@ export function AuthStageShell({ children }: { children: ReactNode }) {
   const showThumb = isLogin || isRegister;
 
   return (
-    <div className="relative flex min-h-[100svh] w-full items-center justify-center px-4 py-6 font-sans sm:py-10">
-      {/* Technical 24px Grid Backdrop */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none fixed inset-0 -z-10 ${styles.authBackdrop}`}
-      />
-
-      {/* Floating Framed Split-Card */}
+    <div className="min-h-[100svh] w-full bg-[#ffffff] font-sans dark:bg-[#121416] md:h-[100svh] md:overflow-hidden">
+      {/* Full-Screen Split Stage */}
       <main
-        className={`relative z-10 w-[92vw] max-w-[1000px] rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-[10px] shadow-[0_24px_80px_rgba(9,10,12,0.12)] dark:border-white/10 dark:bg-[#121416] dark:shadow-[0_24px_80px_rgba(0,0,0,0.65)] ${styles.reveal}`}
+        className={`relative min-h-[100svh] w-full md:h-[100svh] md:overflow-hidden ${styles.reveal}`}
       >
-        <div className="relative w-full overflow-hidden md:min-h-[620px]">
-          {/* Sliding Form Column (Right on Login, Left on Register) */}
+        <div className="relative min-h-[100svh] w-full overflow-hidden md:h-[100svh]">
+          {/* Sliding Form Column (Right on Login, Left on Register — Independently Scrollable) */}
           <div
-            className={`relative z-10 flex w-full flex-col bg-[#ffffff] p-6 transition-transform duration-[620ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-8 md:min-h-[620px] md:w-[56%] md:px-[40px] md:py-[32px] dark:bg-[#121416] ${
+            className={`relative z-10 flex min-h-[100svh] w-full flex-col bg-[#ffffff] p-6 transition-transform duration-[620ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-10 md:h-[100svh] md:w-[56%] md:overflow-y-auto md:px-14 md:py-10 dark:bg-[#121416] ${
               isRegister ? "md:translate-x-0" : "md:translate-x-[78.571429%]"
             }`}
           >
-            {/* Top Bar: Wordmark + Language & Theme Controls */}
-            <div className="flex items-center justify-between gap-4">
-              <Link
-                href="/"
-                className="inline-flex items-center text-[22px] leading-none tracking-[-0.04em] lowercase text-[#090a0c] transition-opacity hover:opacity-75 dark:text-[#fafafa]"
-                style={{
-                  fontFamily: '"Inter", var(--font-geist-sans), sans-serif',
-                  fontWeight: 600,
-                }}
-              >
-                frevia
-              </Link>
+            <div className="mx-auto flex w-full max-w-[460px] flex-1 flex-col">
+              {/* Top Bar: Wordmark + Language & Theme Controls */}
+              <div className="flex items-center justify-between gap-4">
+                <Link
+                  href="/"
+                  className="inline-flex items-center text-[22px] leading-none tracking-[-0.04em] lowercase text-[#090a0c] transition-opacity hover:opacity-75 dark:text-[#fafafa]"
+                  style={{
+                    fontFamily: '"Inter", var(--font-geist-sans), sans-serif',
+                    fontWeight: 600,
+                  }}
+                >
+                  frevia
+                </Link>
 
-              <div className="flex items-center gap-1.5">
-                <LanguageSwitcher variant="editorial" />
-                <ThemeToggle variant="editorial" />
+                <div className="flex items-center gap-1.5">
+                  <LanguageSwitcher variant="editorial" />
+                  <ThemeToggle variant="editorial" />
+                </div>
               </div>
-            </div>
 
-            {/* Mode Switcher: Log in <-> Sign up */}
-            <nav
-              aria-label={tShell("authModeNav")}
-              className="relative mt-5 grid grid-cols-2 border border-[#090a0c]/12 bg-[#f4f5f7] p-1 dark:border-white/12 dark:bg-[#1a1d21]"
-            >
-              {showThumb ? (
-                <span
-                  aria-hidden="true"
-                  className={`pointer-events-none absolute inset-y-1 left-1 w-[calc(50%-4px)] bg-[#090a0c] transition-transform duration-[460ms] ease-[cubic-bezier(0.22,1,0.36,1)] dark:bg-[#fafafa] ${
-                    isRegister ? "translate-x-full" : "translate-x-0"
-                  }`}
-                />
-              ) : null}
-
-              <Link
-                href="/login"
-                prefetch
-                className={`relative z-10 flex h-8 items-center justify-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors duration-200 ${
-                  isLogin
-                    ? "text-[#fafafa] dark:text-[#090a0c]"
-                    : "text-[#686c72] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#fafafa]"
-                }`}
+              {/* Mode Switcher: Log in <-> Sign up */}
+              <nav
+                aria-label={tShell("authModeNav")}
+                className="relative mt-6 grid grid-cols-2 border border-[#090a0c]/12 bg-[#f4f5f7] p-1 dark:border-white/12 dark:bg-[#1a1d21]"
               >
-                <span
-                  className={`size-1.5 rounded-full transition-colors ${
-                    isLogin ? "bg-[#388efa]" : "bg-transparent"
-                  }`}
-                />
-                <span>{tLogin("submit")}</span>
-              </Link>
+                {showThumb ? (
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-y-1 left-1 w-[calc(50%-4px)] bg-[#090a0c] transition-transform duration-[460ms] ease-[cubic-bezier(0.22,1,0.36,1)] dark:bg-[#fafafa] ${
+                      isRegister ? "translate-x-full" : "translate-x-0"
+                    }`}
+                  />
+                ) : null}
 
-              <Link
-                href="/register"
-                prefetch
-                className={`relative z-10 flex h-8 items-center justify-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors duration-200 ${
-                  isRegister
-                    ? "text-[#fafafa] dark:text-[#090a0c]"
-                    : "text-[#686c72] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#fafafa]"
-                }`}
-              >
-                <span
-                  className={`size-1.5 rounded-full transition-colors ${
-                    isRegister ? "bg-[#388efa]" : "bg-transparent"
+                <Link
+                  href="/login"
+                  prefetch
+                  className={`relative z-10 flex h-8 items-center justify-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors duration-200 ${
+                    isLogin
+                      ? "text-[#fafafa] dark:text-[#090a0c]"
+                      : "text-[#686c72] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#fafafa]"
                   }`}
-                />
-                <span>{tLogin("signUp")}</span>
-              </Link>
-            </nav>
+                >
+                  <span
+                    className={`size-1.5 rounded-full transition-colors ${
+                      isLogin ? "bg-[#388efa]" : "bg-transparent"
+                    }`}
+                  />
+                  <span>{tLogin("submit")}</span>
+                </Link>
 
-            {/* Route Content (Heading + Form) */}
-            <div key={pathname} className={`my-auto pt-6 ${styles.formSwap}`}>
-              {children}
+                <Link
+                  href="/register"
+                  prefetch
+                  className={`relative z-10 flex h-8 items-center justify-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors duration-200 ${
+                    isRegister
+                      ? "text-[#fafafa] dark:text-[#090a0c]"
+                      : "text-[#686c72] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#fafafa]"
+                  }`}
+                >
+                  <span
+                    className={`size-1.5 rounded-full transition-colors ${
+                      isRegister ? "bg-[#388efa]" : "bg-transparent"
+                    }`}
+                  />
+                  <span>{tLogin("signUp")}</span>
+                </Link>
+              </nav>
+
+              {/* Route Content (Heading + Form) */}
+              <div key={pathname} className={`my-auto pt-6 ${styles.formSwap}`}>
+                {children}
+              </div>
             </div>
           </div>
 

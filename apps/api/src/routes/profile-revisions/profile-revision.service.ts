@@ -19,7 +19,57 @@ import {
 } from './profile-revision.error';
 import { CacheService } from '../../shared/services/cache.service';
 import { AUTH_ME_CACHE_PREFIX } from '../auth/auth.service';
-import { ProfileRevisionRepository } from './profile-revision.repo';
+import { EmbeddingOutboxService } from '../recommendations/embedding-outbox.service';
+import {
+  type CvImportPayload,
+  ProfileRevisionRepository,
+} from './profile-revision.repo';
+
+const CvImportProposalSchema = z.object({
+  analysisId: z.number().int().positive(),
+  freelancerProfileId: z.number().int().positive(),
+  skills: z
+    .array(
+      z.object({
+        skillId: z.number().int().positive(),
+        skillName: z.string().trim().max(100).optional(),
+        proficiencyLevel: z.number().int().min(1).max(10),
+      }),
+    )
+    .max(50),
+  experience: z
+    .array(
+      z.object({
+        title: z.string().max(150).nullable(),
+        company: z.string().max(150).nullable(),
+        startDate: z.string().max(10).nullable(),
+        endDate: z.string().max(10).nullable(),
+        isCurrent: z.boolean(),
+        description: z.string().max(1000).nullable(),
+      }),
+    )
+    .max(20),
+  education: z
+    .array(
+      z.object({
+        degree: z.string().max(150).nullable(),
+        school: z.string().max(150).nullable(),
+        startYear: z.number().int().min(1950).max(2100).nullable(),
+        endYear: z.number().int().min(1950).max(2100).nullable(),
+        description: z.string().max(1000).nullable(),
+      }),
+    )
+    .max(10),
+  projects: z
+    .array(
+      z.object({
+        name: z.string().min(1).max(150),
+        technologies: z.array(z.string().max(60)).max(30),
+        description: z.string().max(1000).nullable(),
+      }),
+    )
+    .max(20),
+});
 
 @Injectable()
 export class ProfileRevisionService {
@@ -28,6 +78,7 @@ export class ProfileRevisionService {
   constructor(
     private readonly repository: ProfileRevisionRepository,
     @Optional() private readonly cacheService?: CacheService,
+    @Optional() private readonly embeddingOutbox?: EmbeddingOutboxService,
   ) {}
 
   requiresManualReview(profileStrength: number) {
@@ -88,6 +139,25 @@ export class ProfileRevisionService {
       proposedData,
       profileStrength,
     );
+  }
+
+  async submitCvImport(input: {
+    userId: number;
+    profileId: number;
+    freelancerProfileId: number;
+    analysisId: number;
+    skills: Array<{
+      skillId: number;
+      skillName: string;
+      proficiencyLevel: number;
+    }>;
+    experience: CvImportPayload['experience'];
+    education: CvImportPayload['education'];
+    projects: CvImportPayload['projects'];
+    summary?: string | null;
+    overwriteBio?: boolean;
+  }) {
+    return this.repository.submitCvImport(input);
   }
 
   async submitGeneral(
@@ -245,6 +315,9 @@ export class ProfileRevisionService {
         ? UpdateFreelancerProfileSchema.extend({
             displayName: z.string().trim().min(1).max(255).nullable(),
             title: z.string().trim().max(255).nullable(),
+            skills: z.array(z.string()).nullable().optional(),
+            projects: z.array(z.string()).nullable().optional(),
+            cvImport: CvImportProposalSchema.nullable().optional(),
           }).parse(revision.proposedData)
         : revision.profileType === ProfileRevisionType.CLIENT
           ? UpdateClientProfileSchema.extend({
@@ -268,6 +341,24 @@ export class ProfileRevisionService {
     if (!reviewed) throw ProfileRevisionAlreadyReviewedException();
     if (status === RevisionStatus.APPROVED) {
       this.cacheService?.del(`${AUTH_ME_CACHE_PREFIX}${revision.userId}`);
+      if (
+        revision.profileType === ProfileRevisionType.FREELANCER &&
+        this.embeddingOutbox
+      ) {
+        const snapshot = await this.repository
+          .findProfileForSnapshot(revision.userId, revision.profileId)
+          .catch(() => null);
+        const freelancerProfileId = snapshot?.freelancerProfile?.id;
+        if (freelancerProfileId) {
+          await this.embeddingOutbox
+            .enqueueAndProcess({
+              eventType: 'UPSERT',
+              documentType: 'CV',
+              documentId: freelancerProfileId,
+            })
+            .catch(() => undefined);
+        }
+      }
     }
     return reviewed;
   }

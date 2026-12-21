@@ -35,16 +35,23 @@ export async function getServerAccessToken(): Promise<string | undefined> {
 export function setAuthCookies(
   cookieStore: CookieStore,
   tokens: RefreshedTokens,
+  options: { rememberMe?: boolean } = {},
 ) {
+  const rememberMe = options.rememberMe ?? true;
   cookieStore.set(
     "accessToken",
     tokens.accessToken,
-    authCookieBaseOptions("access"),
+    authCookieBaseOptions("access", { rememberMe }),
   );
   cookieStore.set(
     "refreshToken",
     tokens.refreshToken,
-    authCookieBaseOptions("refresh"),
+    authCookieBaseOptions("refresh", { rememberMe }),
+  );
+  cookieStore.set(
+    "authPersist",
+    rememberMe ? "1" : "0",
+    authCookieBaseOptions("refresh", { rememberMe }),
   );
 }
 
@@ -52,21 +59,34 @@ export function setAuthCookies(
 export function clearAuthCookies(cookieStore: CookieStore) {
   cookieStore.delete("accessToken");
   cookieStore.delete("refreshToken");
+  cookieStore.delete("authPersist");
 }
 
 /** Cookie options dùng chung (Route Handler + middleware response). */
-export function authCookieBaseOptions(kind: "access" | "refresh") {
+export function authCookieBaseOptions(
+  kind: "access" | "refresh",
+  options: { rememberMe?: boolean } = {},
+) {
   const ttl = ms(
     (kind === "access"
       ? envConfig?.ACCESS_TOKEN_EXPIRES_IN
       : envConfig?.REFRESH_TOKEN_EXPIRES_IN) as StringValue,
   ) as number;
 
-  return {
+  const base = {
     httpOnly: true as const,
     secure: envConfig?.NODE_ENV === "production",
     sameSite: "lax" as const,
     path: "/",
+  };
+
+  // Khi Remember Me tắt: dùng session cookie (mất khi đóng trình duyệt).
+  if (options.rememberMe === false) {
+    return base;
+  }
+
+  return {
+    ...base,
     maxAge: Math.floor(ttl / 1000),
     expires: new Date(Date.now() + ttl),
   };
@@ -148,6 +168,7 @@ export async function refreshAuthTokens(
     return null;
   }
 
-  setAuthCookies(cookieStore, tokens);
+  const rememberMe = cookieStore.get("authPersist")?.value !== "0";
+  setAuthCookies(cookieStore, tokens, { rememberMe });
   return tokens;
 }

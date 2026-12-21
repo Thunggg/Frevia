@@ -379,13 +379,13 @@ export function MilestonesPageContent({
   ];
 
   return (
-    <div className="space-y-4 font-sans mx-auto pb-16">
+    <div className="mx-auto space-y-4 pb-16 font-sans">
       {/* ── Top Bar: Breadcrumb + Add Milestone (No big title, no progress bar) ── */}
-      <div className="flex items-center justify-between gap-4 pb-1">
-        <div className="flex items-center gap-2 text-xs text-muted-foreground">
+      <div className="flex items-center justify-between gap-4 border-b border-[#090a0c]/12 pb-3 dark:border-white/10">
+        <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
           <Link
             href={`${basePath}/contracts`}
-            className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
+            className="inline-flex items-center gap-1 transition-colors hover:text-[#090a0c] dark:hover:text-[#f0f2f5]"
           >
             <ChevronLeft className="size-4" />
             <span>{t("breadcrumb.contracts")}</span>
@@ -393,12 +393,12 @@ export function MilestonesPageContent({
           <span>/</span>
           <Link
             href={`${basePath}/contracts/${encodeURIComponent(contract.slug || String(contract.id))}`}
-            className="hover:text-foreground transition-colors"
+            className="transition-colors hover:text-[#090a0c] dark:hover:text-[#f0f2f5]"
           >
             {contract.slug || contractCode}
           </Link>
           <span>/</span>
-          <span className="text-foreground font-medium">
+          <span className="font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
             {t("breadcrumb.milestones")}
           </span>
         </div>
@@ -411,7 +411,7 @@ export function MilestonesPageContent({
               setMilestoneToEdit(null);
               setMilestoneModalOpen(true);
             }}
-            className="rounded-full bg-[#0069D3] hover:bg-[#0055b3] text-white text-xs font-normal h-8 px-3.5 cursor-pointer"
+            className="h-8 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
           >
             <Plus className="mr-1 size-3.5" />
             {t("list.addMilestone")}
@@ -420,9 +420,9 @@ export function MilestonesPageContent({
       </div>
 
       {/* ── Control Bar: Status Tabs & Search (Matching Contract List Reference Image) ── */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pt-1">
+      <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
         {/* Status Tabs Pill Bar */}
-        <div className="flex h-8 items-center gap-1 overflow-x-auto rounded-full bg-[#F1F0F5] p-1 text-xs dark:bg-muted scrollbar-none">
+        <div className="flex h-9 items-center gap-1 overflow-x-auto rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] p-1 text-xs dark:border-white/10 dark:bg-[#121416] scrollbar-none">
           {filterTabs.map((tab) => {
             const isActive = statusFilter === tab.key;
             return (
@@ -431,12 +431,12 @@ export function MilestonesPageContent({
                 type="button"
                 onClick={() => setStatusFilter(tab.key)}
                 className={`
-                  inline-flex h-6 cursor-pointer items-center gap-1.5
-                  whitespace-nowrap rounded-full px-3
-                  font-medium transition-all text-xs
+                  inline-flex h-7 cursor-pointer items-center gap-1.5
+                  whitespace-nowrap rounded-none px-3
+                  font-mono text-[11px] uppercase tracking-[0.05em] transition-all
                   ${isActive
-                    ? "bg-background font-semibold text-foreground shadow-xs"
-                    : "text-muted-foreground hover:text-foreground"
+                    ? "bg-[#ffffff] font-semibold text-[#090a0c] dark:bg-[#1a1d21] dark:text-[#f0f2f5]"
+                    : "text-[#686c72] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]"
                   }
                 `}
               >
@@ -444,10 +444,10 @@ export function MilestonesPageContent({
                 {tab.count > 0 && (
                   <span
                     className={`
-                      rounded-full px-1.5 py-0 text-[10px] font-semibold leading-tight
+                      rounded-none px-1.5 py-0 font-mono text-[10px] font-semibold leading-tight tabular-nums
                       ${isActive
-                        ? "bg-[#0069D3]/10 text-[#0069D3]"
-                        : "bg-muted-foreground/15 text-muted-foreground"
+                        ? "bg-[#0069D3]/10 text-[#0069D3] dark:bg-[#388efa]/15 dark:text-[#388efa]"
+                        : "bg-[#090a0c]/10 text-[#686c72] dark:bg-white/10 dark:text-[#9a9fa5]"
                       }
                     `}
                   >
@@ -460,24 +460,27 @@ export function MilestonesPageContent({
         </div>
 
         {/* Search Input (Matching Screenshot Height & Style) */}
-        <div className="relative w-full sm:w-64 shrink-0">
-          <Search className="absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+        <div className="relative w-full shrink-0 sm:w-64">
+          <Search className="absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-[#686c72] dark:text-[#9a9fa5]" />
           <input
             type="text"
             placeholder={t("list.searchPlaceholder")}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="
-              h-8 w-full rounded-full
-              border border-border
-              bg-background py-1
+              h-9 w-full rounded-none
+              border border-[#090a0c]/15
+              bg-[#ffffff] py-1
               pr-3 pl-8 text-xs
-              text-foreground
-              placeholder:text-muted-foreground/60
+              text-[#090a0c]
+              placeholder:text-[#686c72]/70
               focus:border-[#0069D3]
-              focus:ring-1
-              focus:ring-[#0069D3]
               focus:outline-none
+              dark:border-white/12
+              dark:bg-[#121416]
+              dark:text-[#f0f2f5]
+              dark:placeholder:text-[#9a9fa5]/70
+              dark:focus:border-[#388efa]
             "
           />
         </div>
@@ -597,7 +600,7 @@ export function MilestonesPageContent({
                 setMilestoneToEdit(null);
                 setMilestoneModalOpen(true);
               }}
-              className="rounded-full bg-[#0069D3] hover:bg-[#0055b3] text-white text-xs font-normal cursor-pointer mt-2"
+              className="mt-2 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
             >
               <Plus className="mr-1 size-3.5" />
               {t("list.addFirstMilestone")}
@@ -695,12 +698,12 @@ export function MilestonesPageContent({
           }
         }}
       >
-        <AlertDialogContent className="max-w-sm rounded-[24px] border border-border bg-background p-5 shadow-2xl font-sans">
+        <AlertDialogContent className="max-w-sm rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-5 font-sans shadow-none dark:border-white/12 dark:bg-[#121416]">
           <div className="flex flex-col gap-3">
-            <AlertDialogTitle className="text-base font-bold text-foreground">
+            <AlertDialogTitle className="text-base font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
               {t("toasts.deleteMilestoneTitle")}
             </AlertDialogTitle>
-            <AlertDialogDescription className="text-xs text-muted-foreground leading-relaxed">
+            <AlertDialogDescription className="text-xs leading-relaxed text-[#686c72] dark:text-[#9a9fa5]">
               {t("toasts.deleteMilestoneDesc", {
                 title: milestoneToDelete?.title ?? "",
               })}
@@ -710,7 +713,7 @@ export function MilestonesPageContent({
                 variant="destructive"
                 disabled={isDeletingMilestone}
                 onClick={() => void handleConfirmDeleteMilestone()}
-                className="w-full rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold cursor-pointer"
+                className="w-full cursor-pointer rounded-none bg-rose-600 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-white hover:bg-rose-700"
               >
                 {isDeletingMilestone ? (
                   <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -721,7 +724,7 @@ export function MilestonesPageContent({
               </Button>
               <AlertDialogCancel
                 disabled={isDeletingMilestone}
-                className="w-full rounded-full text-xs cursor-pointer"
+                className="w-full cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
               >
                 {tCommon("cancel")}
               </AlertDialogCancel>

@@ -22,6 +22,17 @@ export const FreelancerSkillDuplicateException = () =>
     { message: ProfileMessage.DUPLICATE_SKILL, path: 'skillName' },
   ]);
 
+export const CatalogSkillNotFoundException = (unknownSkills?: string[]) =>
+  new BadRequestException([
+    {
+      message:
+        unknownSkills && unknownSkills.length > 0
+          ? `Skill not found in the platform catalog: ${unknownSkills.join(', ')}. Please choose a skill from the suggested list.`
+          : 'Skill not found in the platform catalog. Please choose a skill from the suggested list.',
+      path: 'skillName',
+    },
+  ]);
+
 export const ProfileForbiddenException = () =>
   new ForbiddenException([
     { message: ProfileMessage.PROFILE_FORBIDDEN, path: 'userId' },
@@ -61,6 +72,15 @@ export const CvTextEmptyException = (detail?: string) =>
       message:
         detail ||
         'Không thể trích xuất văn bản từ CV. Vui lòng đảm bảo tệp PDF chứa văn bản có thể chọn/sao chép được (không phải hình ảnh quét/ảnh chụp).',
+      path: 'cv',
+    },
+  ]);
+
+export const CvNotValidException = () =>
+  new UnprocessableEntityException([
+    {
+      message:
+        'The uploaded file does not have a valid CV structure (missing skills, experience, and education).',
       path: 'cv',
     },
   ]);

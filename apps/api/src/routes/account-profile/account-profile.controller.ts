@@ -13,7 +13,11 @@ import {
   UploadedFiles,
   UseInterceptors,
 } from '@nestjs/common';
-import { FileInterceptor, AnyFilesInterceptor } from '@nestjs/platform-express';
+import {
+  FileInterceptor,
+  FileFieldsInterceptor,
+  AnyFilesInterceptor,
+} from '@nestjs/platform-express';
 import type {
   AddSocialLinkType,
   UpdateClientProfileType,
@@ -155,13 +159,27 @@ export class IdentityVerificationController {
   /** Proxy 1 khung webcam → AI /liveness/pose (poll thử thách người thật). */
   @Post('liveness-pose')
   @UseInterceptors(
-    FileInterceptor('file', { limits: { fileSize: 2 * 1024 * 1024 } }),
+    FileFieldsInterceptor(
+      [
+        { name: 'file', maxCount: 1 },
+        { name: 'reference', maxCount: 1 },
+      ],
+      { limits: { fileSize: 2 * 1024 * 1024 } },
+    ),
   )
   livenessPose(
     @UserActive('userId') userId: number,
-    @UploadedFile() file?: Express.Multer.File,
+    @UploadedFiles()
+    files?: {
+      file?: Express.Multer.File[];
+      reference?: Express.Multer.File[];
+    },
   ) {
-    return this.service.livenessPose(userId, file);
+    return this.service.livenessPose(
+      userId,
+      files?.file?.[0],
+      files?.reference?.[0],
+    );
   }
 
   @Get('status')

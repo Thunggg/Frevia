@@ -161,13 +161,13 @@ export function PaymentMethodCard() {
     : null;
 
   return (
-    <div className="h-full flex flex-col justify-between gap-4 rounded-sm border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+    <div className="flex h-full flex-col justify-between gap-4 rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 dark:border-white/10 dark:bg-[#121416]">
       <div className="flex items-center justify-between gap-2">
-        <h3 className="text-[15px] font-medium tracking-tight text-foreground">
+        <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
           {t("title")}
         </h3>
-        <span className="text-[11px] text-muted-foreground inline-flex items-center gap-1">
-          <ShieldCheck className="size-3.5 text-muted-foreground" />
+        <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.04em] text-[#686c72] dark:text-[#9a9fa5]">
+          <ShieldCheck className="size-3.5 text-[#0069d3] dark:text-[#388efa]" />
           {t("securedByStripe")}
         </span>
       </div>
@@ -175,28 +175,28 @@ export function PaymentMethodCard() {
       {isLoading ? (
         <VirtualPaymentCardSkeleton />
       ) : defaultCard ? (
-        <div className="relative flex min-h-[188px] w-full flex-col justify-between overflow-hidden rounded-xl bg-gradient-to-br from-[#242427] via-[#141416] to-[#09090B] p-5 text-white shadow-[0_10px_28px_-12px_rgba(0,0,0,0.55)] ring-1 ring-white/10">
+        <div className="relative flex min-h-[188px] w-full flex-col justify-between overflow-hidden rounded-none border border-white/15 bg-[#090a0c] p-5 text-white">
           {/* Subtle diagonal matte sheen matching the reference card */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_80%_at_18%_12%,rgba(255,255,255,0.12)_0%,rgba(255,255,255,0.02)_45%,transparent_72%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_80%_at_18%_12%,rgba(255,255,255,0.1)_0%,rgba(255,255,255,0.02)_45%,transparent_72%)]"
           />
 
           {/* Top Row */}
           <div className="relative flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <span className="text-[15px] font-normal tracking-wide text-white/90">
+              <span className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-white/90">
                 {t("virtualCard")}
               </span>
               {defaultCard.isDefault && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-blue-500/25 px-2 py-0.5 text-[10px] font-medium text-blue-200 border border-blue-400/30">
+                <span className="inline-flex items-center gap-1 rounded-none border border-[#388efa]/40 bg-[#388efa]/20 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.04em] text-blue-200">
                   <Check className="size-2.5" />
                   {t("defaultBadge")}
                 </span>
               )}
             </div>
             {formattedExpiry && (
-              <span className="text-xs font-mono text-white/55 tabular-nums">
+              <span className="font-mono text-xs tabular-nums text-white/60">
                 {formattedExpiry}
               </span>
             )}
@@ -204,7 +204,7 @@ export function PaymentMethodCard() {
 
           {/* Middle: Masked Card Number */}
           <div className="relative my-3">
-            <p className="font-mono text-[15px] sm:text-[17px] tracking-[0.2em] text-white/95 tabular-nums">
+            <p className="font-mono text-[15px] tracking-[0.2em] tabular-nums text-white/95 sm:text-[17px]">
               •••• &nbsp;•••• &nbsp;•••• &nbsp;{defaultCard.last4}
             </p>
           </div>
@@ -212,10 +212,10 @@ export function PaymentMethodCard() {
           {/* Bottom Row: Cardholder Name & Brand Mark */}
           <div className="relative flex items-end justify-between gap-3">
             <div className="min-w-0">
-              <span className="block text-[11px] text-white/45 mb-0.5">
+              <span className="mb-0.5 block font-mono text-[10px] uppercase tracking-[0.06em] text-white/45">
                 {t("nameLabel")}
               </span>
-              <p className="text-sm font-normal tracking-wide text-white/95 truncate">
+              <p className="truncate text-sm font-normal tracking-wide text-white/95">
                 {cardholderName}
               </p>
             </div>
@@ -225,35 +225,35 @@ export function PaymentMethodCard() {
           </div>
         </div>
       ) : (
-        <div className="relative flex min-h-[188px] w-full flex-col justify-between overflow-hidden rounded-sm bg-gradient-to-br from-[#232326] via-[#151517] to-[#0B0B0D] p-5 text-white ring-1 ring-white/10">
+        <div className="relative flex min-h-[188px] w-full flex-col justify-between overflow-hidden rounded-none border border-white/15 bg-[#090a0c] p-5 text-white">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_80%_at_18%_12%,rgba(255,255,255,0.08)_0%,transparent_65%)]"
           />
 
           <div className="relative flex items-center justify-between gap-2">
-            <span className="text-[15px] font-normal tracking-wide text-white/75">
+            <span className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-white/75">
               {t("virtualCard")}
             </span>
-            <span className="text-[11px] text-white/45">{t("noCardSaved")}</span>
+            <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-white/45">{t("noCardSaved")}</span>
           </div>
 
           <div className="relative my-3">
-            <p className="font-mono text-[15px] sm:text-[17px] tracking-[0.2em] text-white/35 tabular-nums">
+            <p className="font-mono text-[15px] tracking-[0.2em] tabular-nums text-white/35 sm:text-[17px]">
               •••• &nbsp;•••• &nbsp;•••• &nbsp;••••
             </p>
           </div>
 
           <div className="relative flex items-end justify-between gap-3">
             <div className="min-w-0">
-              <span className="block text-[11px] text-white/40 mb-0.5">
+              <span className="mb-0.5 block font-mono text-[10px] uppercase tracking-[0.06em] text-white/40">
                 {t("nameLabel")}
               </span>
-              <p className="text-xs text-white/60 truncate">
+              <p className="truncate text-xs text-white/60">
                 {t("savedAutomaticallyHint")}
               </p>
             </div>
-            <span className="text-lg font-black italic tracking-tight text-white/25 leading-none select-none shrink-0">
+            <span className="shrink-0 text-lg leading-none font-black tracking-tight text-white/25 italic select-none">
               VISA
             </span>
           </div>
@@ -262,16 +262,16 @@ export function PaymentMethodCard() {
 
       {/* Interactive Wallet Management Bar */}
       {paymentMethods.length > 0 && (
-        <div className="flex items-center justify-between pt-2 border-t border-zinc-100 dark:border-zinc-850">
-          <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-            <span className="font-semibold text-foreground">{paymentMethods.length}</span>
+        <div className="flex items-center justify-between border-t border-[#090a0c]/10 pt-2.5 dark:border-white/10">
+          <div className="flex items-center gap-1.5 font-mono text-xs text-[#686c72] dark:text-[#9a9fa5]">
+            <span className="font-semibold tabular-nums text-[#090a0c] dark:text-[#f0f2f5]">{paymentMethods.length}</span>
             <span>{paymentMethods.length > 1 ? "cards saved" : "card saved"}</span>
           </div>
           <Button
             type="button"
             variant="outline"
             size="sm"
-            className="h-7 text-xs font-medium gap-1.5"
+            className="h-8 cursor-pointer gap-1.5 rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
             onClick={() => setIsManageOpen(true)}
           >
             <CreditCard className="size-3.5" />
@@ -282,17 +282,17 @@ export function PaymentMethodCard() {
 
       {/* Manage Saved Payment Methods Dialog */}
       <Dialog open={isManageOpen} onOpenChange={setIsManageOpen}>
-        <DialogContent className="sm:max-w-[520px]">
+        <DialogContent className="rounded-none border-[#090a0c]/15 bg-[#ffffff] dark:border-white/12 dark:bg-[#121416] sm:max-w-[520px]">
           <DialogHeader>
-            <DialogTitle className="text-base font-semibold">
+            <DialogTitle className="font-mono text-xs font-semibold uppercase tracking-[0.08em]">
               {t("manageDialogTitle")}
             </DialogTitle>
-            <DialogDescription className="text-xs text-muted-foreground">
+            <DialogDescription className="text-xs text-[#686c72] dark:text-[#9a9fa5]">
               {t("manageDialogDesc")}
             </DialogDescription>
           </DialogHeader>
 
-          <div className="space-y-3 py-2 max-h-[60vh] overflow-y-auto">
+          <div className="max-h-[60vh] space-y-3 overflow-y-auto py-2">
             {paymentMethods.map((card) => {
               const isDefault = card.isDefault;
               const isUpdating = settingDefaultId === card.id;
@@ -300,31 +300,31 @@ export function PaymentMethodCard() {
               return (
                 <div
                   key={card.id}
-                  className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-lg border transition-all ${
+                  className={`flex flex-col justify-between gap-3 rounded-none border p-3.5 transition-colors sm:flex-row sm:items-center ${
                     isDefault
-                      ? "border-blue-500/50 bg-blue-50/40 dark:bg-blue-950/20"
-                      : "border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/40"
+                      ? "border-[#0069d3]/50 bg-[#0069d3]/5 dark:border-[#388efa]/50 dark:bg-[#388efa]/10"
+                      : "border-[#090a0c]/12 bg-[#f4f5f7] dark:border-white/10 dark:bg-[#1a1d21]"
                   }`}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-14 shrink-0 items-center justify-center rounded-md bg-zinc-900 text-white font-bold text-xs p-1 shadow-sm">
+                    <div className="flex h-10 w-14 shrink-0 items-center justify-center rounded-none bg-[#090a0c] p-1 text-xs font-bold text-white">
                       <CardBrandMark brand={card.brand} />
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-sm font-semibold text-foreground tracking-wider">
+                        <span className="font-mono text-sm font-semibold tracking-wider tabular-nums text-[#090a0c] dark:text-[#f0f2f5]">
                           •••• {card.last4}
                         </span>
                         {isDefault && (
                           <Badge
                             variant="default"
-                            className="bg-blue-600 hover:bg-blue-600 text-[10px] h-4 px-1.5 font-normal"
+                            className="h-4 rounded-none bg-[#0069d3] px-1.5 font-mono text-[10px] font-normal uppercase tracking-[0.04em] dark:bg-[#388efa] dark:text-[#090a0c]"
                           >
                             {t("defaultBadge")}
                           </Badge>
                         )}
                       </div>
-                      <p className="text-xs text-muted-foreground mt-0.5">
+                      <p className="mt-0.5 font-mono text-[11px] tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
                         Expires {String(card.expMonth).padStart(2, "0")}/
                         {String(card.expYear).slice(-2)}
                         {card.cardholderName ? ` • ${card.cardholderName}` : ""}
@@ -338,14 +338,14 @@ export function PaymentMethodCard() {
                         type="button"
                         variant="outline"
                         size="sm"
-                        className="h-8 text-xs font-medium text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 border-blue-200 dark:border-blue-900"
+                        className="h-8 cursor-pointer rounded-none border-[#0069d3]/30 font-mono text-[11px] uppercase tracking-[0.04em] text-[#0069d3] hover:bg-[#0069d3]/10 dark:border-[#388efa]/30 dark:text-[#388efa]"
                         disabled={isUpdating}
                         onClick={() => handleSetDefault(card.id)}
                       >
                         {isUpdating ? (
-                          <Loader2 className="size-3.5 animate-spin mr-1" />
+                          <Loader2 className="mr-1 size-3.5 animate-spin" />
                         ) : (
-                          <CheckCircle2 className="size-3.5 mr-1" />
+                          <CheckCircle2 className="mr-1 size-3.5" />
                         )}
                         {t("setDefault")}
                       </Button>
@@ -355,7 +355,7 @@ export function PaymentMethodCard() {
                       type="button"
                       variant="ghost"
                       size="sm"
-                      className="h-8 text-xs text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 hover:text-red-700"
+                      className="h-8 rounded-none text-xs text-destructive hover:bg-destructive/10 hover:text-destructive"
                       onClick={() => setCardToDelete(card)}
                       aria-label={t("removeCard")}
                     >
@@ -376,17 +376,17 @@ export function PaymentMethodCard() {
           if (!open && !isDeleting) setCardToDelete(null);
         }}
       >
-        <AlertDialogContent>
+        <AlertDialogContent className="rounded-none border-[#090a0c]/15 bg-[#ffffff] dark:border-white/12 dark:bg-[#121416]">
           <AlertDialogHeader>
-            <div className="flex items-center gap-2.5 text-red-600">
-              <div className="flex size-9 items-center justify-center rounded-full bg-red-100 dark:bg-red-950/50">
-                <Trash2 className="size-5 text-red-600 dark:text-red-400" />
+            <div className="flex items-center gap-2.5 text-destructive">
+              <div className="flex size-9 items-center justify-center rounded-none border border-destructive/30 bg-destructive/10">
+                <Trash2 className="size-4 text-destructive" />
               </div>
               <AlertDialogTitle className="text-base">
                 {t("removeDialogTitle")}
               </AlertDialogTitle>
             </div>
-            <AlertDialogDescription className="text-xs text-muted-foreground pt-2">
+            <AlertDialogDescription className="pt-2 text-xs text-[#686c72] dark:text-[#9a9fa5]">
               {cardToDelete
                 ? t("removeDialogDesc", {
                     brand: cardToDelete.brand.toUpperCase(),
@@ -396,7 +396,10 @@ export function PaymentMethodCard() {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="gap-2 sm:gap-0">
-            <AlertDialogCancel disabled={isDeleting} className="text-xs h-9">
+            <AlertDialogCancel
+              disabled={isDeleting}
+              className="h-9 rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
+            >
               {t("cancel")}
             </AlertDialogCancel>
             <AlertDialogAction
@@ -405,11 +408,11 @@ export function PaymentMethodCard() {
                 e.preventDefault();
                 handleRemove();
               }}
-              className="bg-red-600 hover:bg-red-700 text-white text-xs h-9"
+              className="h-9 rounded-none bg-destructive font-mono text-[11px] uppercase tracking-[0.06em] text-white hover:bg-destructive/90"
             >
               {isDeleting ? (
                 <>
-                  <Loader2 className="size-3.5 animate-spin mr-1.5" />
+                  <Loader2 className="mr-1.5 size-3.5 animate-spin" />
                   {t("removing")}
                 </>
               ) : (

@@ -153,12 +153,12 @@ export function MilestoneFilesTab({
   return (
     <div className="space-y-6 pt-2">
       {/* Top action bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/50 pb-3">
+      <div className="flex flex-col justify-between gap-3 border-b border-[#090a0c]/12 pb-3 dark:border-white/10 sm:flex-row sm:items-center">
         <div>
-          <h3 className="text-xs font-medium text-foreground">
+          <h3 className="text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
             {t("heading")}
           </h3>
-          <p className="text-[11px] text-muted-foreground mt-0.5">
+          <p className="mt-0.5 text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
             {t("subheading")}
           </p>
         </div>
@@ -176,7 +176,7 @@ export function MilestoneFilesTab({
               size="sm"
               disabled={uploading || isContractExpired}
               onClick={() => fileInputRef.current?.click()}
-              className="rounded-full bg-[#0069D3] hover:bg-[#0055b3] text-white text-xs font-semibold h-8 px-4 shadow-2xs cursor-pointer disabled:opacity-50"
+              className="h-8 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-4 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white disabled:opacity-50 dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
             >
               {uploading ? (
                 <>
@@ -195,27 +195,27 @@ export function MilestoneFilesTab({
       </div>
 
       {isContractExpired && (
-        <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-800 dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-300">
+        <div className="rounded-none border border-amber-500/30 bg-amber-50 p-3 text-xs text-amber-800 dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-300">
           {t("contractExpiredUploadDisabled")}
         </div>
       )}
 
       {files.length > 0 ? (
-        <div className="divide-y divide-border/40">
+        <div className="divide-y divide-[#090a0c]/10 border border-[#090a0c]/12 bg-[#ffffff] dark:divide-white/10 dark:border-white/10 dark:bg-[#121416]">
           {files.map((file) => (
             <div
               key={file.id}
-              className="py-3 flex items-center justify-between gap-3 hover:bg-muted/20 px-2 rounded-lg transition-colors"
+              className="flex items-center justify-between gap-3 rounded-none px-3 py-3 transition-colors hover:bg-[#f4f5f7] dark:hover:bg-[#1a1d21]"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <div className="flex size-8 items-center justify-center rounded-lg bg-blue-500/10 text-[#0069D3] shrink-0">
+                <div className="flex size-8 shrink-0 items-center justify-center rounded-none bg-[#0069d3]/10 text-[#0069D3] dark:bg-[#388efa]/10 dark:text-[#388efa]">
                   <FileText className="size-4" />
                 </div>
                 <div className="min-w-0">
-                  <span className="text-xs font-semibold text-foreground block truncate max-w-sm">
+                  <span className="block max-w-sm truncate text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                     {file.fileName || t("fileFallback", { id: file.id })}
                   </span>
-                  <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
+                  <div className="flex items-center gap-2 text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
                     {file.createdAt && (
                       <span>
                         {t("uploadedAt", { date: formatDate(file.createdAt) })}
@@ -225,9 +225,9 @@ export function MilestoneFilesTab({
                 </div>
               </div>
 
-              <div className="flex items-center gap-1.5 shrink-0">
+              <div className="flex shrink-0 items-center gap-1.5">
                 {file.isSubmitted && (
-                  <span className="inline-flex items-center gap-1 rounded bg-zinc-200/70 px-2 py-0.5 text-[10px] font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+                  <span className="inline-flex items-center gap-1 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-2 py-0.5 font-mono text-[10px] font-medium text-[#686c72] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
                     <Lock className="size-2.5" />
                     {t("submittedBadge")}
                   </span>
@@ -292,12 +292,12 @@ export function MilestoneFilesTab({
           }
         }}
       >
-        <AlertDialogContent className="max-w-sm rounded-[24px] border border-border bg-background p-5 shadow-2xl font-sans">
+        <AlertDialogContent className="max-w-sm rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-5 font-sans shadow-none dark:border-white/12 dark:bg-[#121416]">
           <div className="flex flex-col gap-3">
-            <AlertDialogTitle className="text-base font-bold text-foreground">
+            <AlertDialogTitle className="text-base font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
               {t("deleteTitle")}
             </AlertDialogTitle>
-            <AlertDialogDescription className="text-xs text-muted-foreground leading-relaxed">
+            <AlertDialogDescription className="text-xs leading-relaxed text-[#686c72] dark:text-[#9a9fa5]">
               {t("deleteHint", {
                 name: fileToDelete?.fileName || t("thisFile"),
               })}
@@ -307,7 +307,7 @@ export function MilestoneFilesTab({
                 variant="destructive"
                 disabled={deletingId !== null}
                 onClick={() => void handleConfirmDelete()}
-                className="w-full rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold cursor-pointer"
+                className="w-full cursor-pointer rounded-none bg-rose-600 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-white hover:bg-rose-700"
               >
                 {deletingId !== null ? (
                   <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -318,7 +318,7 @@ export function MilestoneFilesTab({
               </Button>
               <AlertDialogCancel
                 disabled={deletingId !== null}
-                className="w-full rounded-full text-xs cursor-pointer"
+                className="w-full cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
               >
                 {tCommon("cancel")}
               </AlertDialogCancel>

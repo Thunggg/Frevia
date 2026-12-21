@@ -1,6 +1,8 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Optional } from '@nestjs/common';
 import { existsSync } from 'fs';
-import { VerificationStatus } from '@prisma/client';
+import { NotificationType, VerificationStatus } from '@prisma/client';
+import { AppNotificationService } from '../../../shared/services/app-notification.service';
+import { EmailService } from '../../../shared/services/email.service';
 import { isAbsolute, relative, resolve } from 'path';
 import {
   IdentityVerificationAlreadyReviewedException,
@@ -17,20 +19,47 @@ type ReviewableStatus =
 export class IdentityVerificationsAdminService {
   constructor(
     private readonly repository: IdentityVerificationsAdminRepository,
+    @Optional() private readonly appNotification?: AppNotificationService,
+    @Optional() private readonly emailService?: EmailService,
   ) {}
 
   private presentFileUrl<
-    T extends { id: number; fileUrl: string; backFileUrl?: string | null },
+    T extends {
+      id: number;
+      fileUrl: string;
+      backFileUrl?: string | null;
+      aiSelfieSummary?: unknown;
+    },
   >(document: T) {
-    if (!document.fileUrl.startsWith('local://')) return document;
+    const selfieSummary =
+      document.aiSelfieSummary &&
+      typeof document.aiSelfieSummary === 'object' &&
+      !Array.isArray(document.aiSelfieSummary)
+        ? (document.aiSelfieSummary as Record<string, unknown>)
+        : null;
+    const rawSelfieUrl =
+      typeof selfieSummary?.fileUrl === 'string'
+        ? selfieSummary.fileUrl
+        : null;
+    const presentedSelfieSummary =
+      selfieSummary && rawSelfieUrl?.startsWith('local://')
+        ? {
+            ...selfieSummary,
+            fileUrl: `/api/backend/admin/identity-verifications/${document.id}/file?side=selfie`,
+          }
+        : document.aiSelfieSummary;
+
     return {
       ...document,
-      fileUrl: `/api/backend/admin/identity-verifications/${document.id}/file`,
+      fileUrl: document.fileUrl.startsWith('local://')
+        ? `/api/backend/admin/identity-verifications/${document.id}/file`
+        : document.fileUrl,
       backFileUrl:
         typeof document.backFileUrl === 'string' &&
         document.backFileUrl.startsWith('local://')
           ? `/api/backend/admin/identity-verifications/${document.id}/file?side=back`
           : (document.backFileUrl ?? null),
+      aiSelfieSummary: presentedSelfieSummary,
     };
   }
 
@@ -90,13 +119,56 @@ export class IdentityVerificationsAdminService {
       reviewNotes,
     );
     if (!reviewed) throw IdentityVerificationNotFoundException();
+    const isApproved = status === VerificationStatus.APPROVED;
+    await this.appNotification?.send({
+      userId: document.userId,
+      type: NotificationType.SYSTEM_ANNOUNCEMENT,
+      title: isApproved
+        ? 'Identity verification approved'
+        : 'Identity verification rejected',
+      message: isApproved
+        ? 'Your identity verification (CCCD) has been approved.'
+        : reviewNotes
+          ? `Your identity verification (CCCD) was rejected. Reason: ${reviewNotes}`
+          : 'Your identity verification (CCCD) was rejected.',
+      data: {
+        kind: isApproved ? 'IDENTITY_APPROVED' : 'IDENTITY_REJECTED',
+        documentId: reviewed.id,
+        ...(reviewNotes ? { reviewNotes } : {}),
+        href: '/freelancer/profile?tab=identity',
+      },
+    });
+    if (reviewed.user?.email) {
+      void this.emailService?.sendIdentityVerificationResult({
+        email: reviewed.user.email,
+        displayName: reviewed.user.profile?.displayName ?? null,
+        approved: isApproved,
+        reviewNotes,
+      });
+    }
     return this.presentFileUrl(reviewed);
   }
 
-  async getLocalFile(id: number, side: 'front' | 'back' = 'front') {
+  async getLocalFile(
+    id: number,
+    side: 'front' | 'back' | 'selfie' = 'front',
+  ) {
     const document = await this.repository.findDocumentRaw(id);
     if (!document) throw IdentityVerificationNotFoundException();
-    const source = side === 'back' ? document.backFileUrl : document.fileUrl;
+    const selfieSummary =
+      document.aiSelfieSummary &&
+      typeof document.aiSelfieSummary === 'object' &&
+      !Array.isArray(document.aiSelfieSummary)
+        ? (document.aiSelfieSummary as Record<string, unknown>)
+        : null;
+    const source =
+      side === 'back'
+        ? document.backFileUrl
+        : side === 'selfie'
+          ? (typeof selfieSummary?.fileUrl === 'string'
+              ? selfieSummary.fileUrl
+              : null)
+          : document.fileUrl;
     if (!source?.startsWith('local://')) {
       throw IdentityVerificationFileInvalidException();
     }

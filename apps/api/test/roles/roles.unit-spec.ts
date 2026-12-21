@@ -22,6 +22,7 @@ describe('Role Management (UF-42 to UF-47)', () => {
     softDeleteRole: jest.fn(),
     countAssignedUsers: jest.fn(),
     findActivePermissionIds: jest.fn(),
+    findExpertDisputePermissionIds: jest.fn(),
     replaceRolePermissions: jest.fn(),
   };
 
@@ -61,7 +62,10 @@ describe('Role Management (UF-42 to UF-47)', () => {
     Logger.overrideLogger(false);
   });
 
-  beforeEach(() => jest.clearAllMocks());
+  beforeEach(() => {
+    jest.clearAllMocks();
+    repository.findExpertDisputePermissionIds.mockResolvedValue([]);
+  });
 
   describe('UF-42 getRoles', () => {
     // UF-42: Trả về toàn bộ danh sách vai trò đang hoạt động từ repository.
@@ -527,6 +531,41 @@ describe('Role Management (UF-42 to UF-47)', () => {
       await expect(
         service.setRolePermissions(10, { permissionIds: [1] }),
       ).rejects.toBeInstanceOf(InternalServerErrorException);
+    });
+
+    it('rejects assigning expert dispute permissions to non-EXPERT roles such as Admin', async () => {
+      repository.findById.mockResolvedValue({
+        ...adminRoleItem,
+        permissions: [],
+      });
+      repository.findActivePermissionIds.mockResolvedValue([1, 99]);
+      repository.findExpertDisputePermissionIds.mockResolvedValue([99]);
+
+      await expect(
+        service.setRolePermissions(1, { permissionIds: [1, 99] }),
+      ).rejects.toBeInstanceOf(BadRequestException);
+      expect(repository.replaceRolePermissions).not.toHaveBeenCalled();
+    });
+
+    it('allows assigning expert dispute permissions to the EXPERT role', async () => {
+      const expertDetail = {
+        id: 4,
+        name: 'EXPERT',
+        description: 'Domain expert arbitrator',
+        createdAt,
+        permissions: [permissionItem],
+      };
+      repository.findById.mockResolvedValue(expertDetail);
+      repository.findActivePermissionIds.mockResolvedValue([99]);
+      repository.findExpertDisputePermissionIds.mockResolvedValue([99]);
+      repository.replaceRolePermissions.mockResolvedValue(undefined);
+
+      const result = await service.setRolePermissions(4, {
+        permissionIds: [99],
+      });
+
+      expect(repository.replaceRolePermissions).toHaveBeenCalledWith(4, [99]);
+      expect(result).toEqual(expertDetail);
     });
   });
 });

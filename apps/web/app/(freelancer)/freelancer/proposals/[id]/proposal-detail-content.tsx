@@ -10,7 +10,9 @@ import { useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Loader2 } from "@/components/icons";
 import { Controller, useForm } from "react-hook-form";
 
+import { accountProfileApi } from "@/apiRequests/account-profile";
 import { proposalApiRequest } from "@/apiRequests/proposal";
+import { DashboardPageHeader } from "@/components/dashboard-page-header";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { ContractLifecyclePanel } from "@/components/contract-lifecycle-panel";
@@ -42,10 +44,12 @@ import {
   CreateProposalBodySchema,
   ManageProposalMessage,
   SaveProposalDraftBodySchema,
+  VerificationStatus,
   type CreateProposalBodyType,
   type ProposalDetailType,
   type SaveProposalDraftBodyType,
 } from "@shared/types";
+import "@/app/components/home-landing.css";
 function isPast(value: string | Date | null) {
   return value !== null && new Date(value).getTime() <= Date.now();
 }
@@ -62,6 +66,7 @@ export function ProposalDetailContent({
   const router = useRouter();
   const queryClient = useQueryClient();
   const t = useTranslations("proposalDetail");
+  const tJobDetail = useTranslations("jobDetail");
   const tStatus = useTranslations("proposalStatus");
   const tList = useTranslations("proposals");
   const tCommon = useTranslations("common");
@@ -75,6 +80,20 @@ export function ProposalDetailContent({
     null,
   );
   const [withdrawOpen, setWithdrawOpen] = useState(false);
+  const [isKYCDialogOpen, setIsKYCDialogOpen] = useState(false);
+
+  const ensureIdentityVerified = async () => {
+    try {
+      const status = await accountProfileApi.getIdentityStatus();
+      if (status.data?.status !== VerificationStatus.APPROVED) {
+        setIsKYCDialogOpen(true);
+        return false;
+      }
+      return true;
+    } catch {
+      return true;
+    }
+  };
 
   const { can } = useActionPermission();
   const canUpdateDraft = can("PATCH", "/api/proposals/:id/draft");
@@ -211,6 +230,9 @@ export function ProposalDetailContent({
       return;
     }
 
+    const verified = await ensureIdentityVerified();
+    if (!verified) return;
+
     if (maxDaysFromDeadline && body.deliveryDays > maxDaysFromDeadline) {
       form.setError("deliveryDays", {
         type: "manual",
@@ -226,6 +248,15 @@ export function ProposalDetailContent({
       toastSuccess({ message: t("submitted") });
       router.refresh();
     } catch (error) {
+      if (error instanceof ApiFail && error.status === 403) {
+        const status = await accountProfileApi
+          .getIdentityStatus()
+          .catch(() => null);
+        if (status && status.data?.status !== VerificationStatus.APPROVED) {
+          setIsKYCDialogOpen(true);
+          return;
+        }
+      }
       handleApiError(error, t("submitFailed"));
     } finally {
       setAction(null);
@@ -252,52 +283,50 @@ export function ProposalDetailContent({
 
   return (
     <div
-      className={`flex flex-col bg-background font-sans ${embedded ? "min-h-0 flex-1" : "min-h-dvh"
-        }`}
+      className={`frevia-landing flex flex-col bg-[var(--lp-bg)] font-sans text-[var(--lp-fg)] ${
+        embedded ? "min-h-0 flex-1" : "min-h-dvh"
+      }`}
     >
-      {!embedded && <Header role="FREELANCER" />}
+      {!embedded && <Header role="FREELANCER" variant="landing" />}
       <main className="flex-1">
-        <section
-          className={
-            embedded
-              ? "border-b border-border bg-background"
-              : "border-b border-[#0069D3]/15 bg-[#D0E1F8]/30 dark:border-white/10 dark:bg-[#111c2e]"
-          }
-        >
-          <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
+        <DashboardPageHeader
+          breadcrumb={
             <Link
               href={effectiveBasePath}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground hover:text-[#0069D3] transition-colors"
+              className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg-muted)] transition-colors hover:text-[var(--lp-accent)]"
             >
-              <ArrowLeft className="size-4" />
+              <ArrowLeft className="size-3.5" />
               {t("backToList")}
             </Link>
-            <div className="mt-4 flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <Badge variant="secondary">
-                  {tStatus(proposal.status)}
-                </Badge>
-                <h1 className="mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                  {proposal.job.title}
-                </h1>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  {t("clientLabel", {
-                    name:
-                      proposal.client.profile?.displayName ??
-                      proposal.client.email,
-                  })}
-                </p>
-              </div>
-              <Link
-                href={`${jobBaseUrl}/${proposal.job.slug}`}
-                className="text-xs font-semibold text-[#0069D3] hover:underline"
-              >
-                {t("viewJob")}
-              </Link>
-            </div>
-          </div>
-        </section>
-        <div className="mx-auto grid max-w-5xl gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:px-8">
+          }
+          eyebrow={
+            <Badge
+              variant="secondary"
+              className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg)]"
+            >
+              {tStatus(proposal.status)}
+            </Badge>
+          }
+          title={proposal.job.title}
+          meta={
+            <p className="font-mono text-xs text-[var(--lp-fg-muted)]">
+              {t("clientLabel", {
+                name:
+                  proposal.client.profile?.displayName ??
+                  proposal.client.email,
+              })}
+            </p>
+          }
+          actions={
+            <Link
+              href={`${jobBaseUrl}/${proposal.job.slug}`}
+              className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--lp-accent)] hover:underline"
+            >
+              {t("viewJob")}
+            </Link>
+          }
+        />
+        <div className="mx-auto grid max-w-[1440px] gap-8 px-4 py-8 sm:px-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:px-10">
           {proposal.status === "HIRED" ? (
             <div className="lg:col-span-2">
               <ContractLifecyclePanel
@@ -306,8 +335,10 @@ export function ProposalDetailContent({
               />
             </div>
           ) : null}
-          <section>
-            <h2 className="text-xl font-semibold">{t("yourProposal")}</h2>
+          <section className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-6">
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[var(--lp-fg)]">
+              {t("yourProposal")}
+            </h2>
             <form onSubmit={submit} className="mt-5">
               <FieldGroup className="gap-5">
                 <Controller
@@ -315,7 +346,9 @@ export function ProposalDetailContent({
                   control={form.control}
                   render={({ field, fieldState }) => (
                     <Field data-invalid={fieldState.invalid}>
-                      <FieldLabel>{t("coverLetter")}</FieldLabel>
+                      <FieldLabel className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg)]">
+                        {t("coverLetter")}
+                      </FieldLabel>
                       <Textarea
                         {...field}
                         onChange={(e) => {
@@ -325,7 +358,7 @@ export function ProposalDetailContent({
                           }
                         }}
                         disabled={!canEditDraft || action !== null}
-                        className="min-h-52"
+                        className="min-h-52 rounded-none border-[var(--lp-ring)] bg-[var(--lp-surface)] shadow-none focus-visible:border-[var(--lp-accent)] focus-visible:ring-0"
                         maxLength={5000}
                         aria-invalid={fieldState.invalid}
                       />
@@ -342,9 +375,11 @@ export function ProposalDetailContent({
                     render={({ field, fieldState }) => (
                       <Field data-invalid={fieldState.invalid}>
                         <div className="flex flex-col gap-0.5">
-                          <FieldLabel>{t("yourBid")}</FieldLabel>
+                          <FieldLabel className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg)]">
+                            {t("yourBid")}
+                          </FieldLabel>
                           {budgetMin || budgetMax ? (
-                            <span className="text-xs text-muted-foreground">
+                            <span className="font-mono text-[11px] tabular-nums text-[var(--lp-fg-muted)]">
                               {t("budgetHint", {
                                 range:
                                   budgetMin && budgetMax
@@ -359,6 +394,7 @@ export function ProposalDetailContent({
                         <Input
                           type="text"
                           inputMode="decimal"
+                          className="h-10 rounded-none border-[var(--lp-ring)] bg-[var(--lp-surface)] font-mono tabular-nums shadow-none focus-visible:border-[var(--lp-accent)] focus-visible:ring-0"
                           disabled={!canEditDraft || action !== null}
                           value={field.value ?? ""}
                           onFocus={(e) => e.target.select()}
@@ -399,9 +435,11 @@ export function ProposalDetailContent({
                     render={({ field, fieldState }) => (
                       <Field data-invalid={fieldState.invalid}>
                         <div className="flex flex-col gap-0.5">
-                          <FieldLabel>{t("deliveryDaysInput")}</FieldLabel>
+                          <FieldLabel className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg)]">
+                            {t("deliveryDaysInput")}
+                          </FieldLabel>
                           {proposal.job.deadline && maxDaysFromDeadline ? (
-                            <span className="text-xs text-muted-foreground">
+                            <span className="font-mono text-[11px] tabular-nums text-[var(--lp-fg-muted)]">
                               {t("deadlineHint", {
                                 deadline: format.dateTime(
                                   new Date(proposal.job.deadline),
@@ -415,6 +453,7 @@ export function ProposalDetailContent({
                         <Input
                           type="text"
                           inputMode="numeric"
+                          className="h-10 rounded-none border-[var(--lp-ring)] bg-[var(--lp-surface)] font-mono tabular-nums shadow-none focus-visible:border-[var(--lp-accent)] focus-visible:ring-0"
                           disabled={!canEditDraft || action !== null}
                           value={field.value ?? ""}
                           onFocus={(e) => e.target.select()}
@@ -442,16 +481,17 @@ export function ProposalDetailContent({
                 </div>
               </FieldGroup>
               {canEditDraft ? (
-                <div className="mt-5 flex flex-wrap gap-3">
+                <div className="mt-6 flex flex-wrap gap-3">
                   {canUpdateDraft || canUpdate ? (
                     <Button
                       type="button"
                       variant="outline"
+                      className="h-10 cursor-pointer rounded-none border-[var(--lp-ring)] bg-transparent font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg)] hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
                       disabled={action !== null}
                       onClick={() => void saveDraft()}
                     >
                       {action === "save" ? (
-                        <Loader2 className="size-4 animate-spin" />
+                        <Loader2 className="mr-1.5 size-4 animate-spin" />
                       ) : null}
                       {t("saveDraft")}
                     </Button>
@@ -459,11 +499,11 @@ export function ProposalDetailContent({
                   {canSubmitDraft ? (
                     <Button
                       type="submit"
-                      className="bg-[#0069D3] text-white hover:bg-[#005bb8]"
+                      className="btn-primary-themed h-10 cursor-pointer rounded-none font-mono text-[11px] font-medium uppercase tracking-[0.06em]"
                       disabled={action !== null}
                     >
                       {action === "submit" ? (
-                        <Loader2 className="size-4 animate-spin" />
+                        <Loader2 className="mr-1.5 size-4 animate-spin" />
                       ) : null}
                       {t("submitProposal")}
                     </Button>
@@ -471,38 +511,42 @@ export function ProposalDetailContent({
                 </div>
               ) : null}
               {isDraft && !canEditDraft ? (
-                <p className="text-sm text-muted-foreground">
+                <p className="mt-4 text-sm text-[var(--lp-fg-muted)]">
                   {t("draftLocked")}
                 </p>
               ) : null}
             </form>
           </section>
-          <aside className="h-fit rounded-xl border border-border p-5">
-            <h2 className="font-semibold">{t("summaryTitle")}</h2>
-            <dl className="mt-4 space-y-4 text-sm">
-              <div>
-                <dt className="text-muted-foreground">{tList("bidLabel")}</dt>
-                <dd className="mt-1 font-medium">
+          <aside className="h-fit rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] p-6">
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[var(--lp-fg)]">
+              {t("summaryTitle")}
+            </h2>
+            <dl className="mt-4 divide-y divide-[var(--lp-ring)] border-t border-[var(--lp-ring)] text-sm">
+              <div className="py-3">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
+                  {tList("bidLabel")}
+                </dt>
+                <dd className="mt-1 font-mono font-semibold tabular-nums text-[var(--lp-fg)]">
                   {proposal.bidAmount === null
                     ? tCommon("notSet")
                     : `$${format.number(proposal.bidAmount)}`}
                 </dd>
               </div>
-              <div>
-                <dt className="text-muted-foreground">
+              <div className="py-3">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
                   {tList("deliveryLabel")}
                 </dt>
-                <dd className="mt-1 font-medium">
+                <dd className="mt-1 font-mono font-semibold tabular-nums text-[var(--lp-fg)]">
                   {proposal.deliveryDays
                     ? tList("deliveryDays", { count: proposal.deliveryDays })
                     : tCommon("notSet")}
                 </dd>
               </div>
-              <div>
-                <dt className="text-muted-foreground">
+              <div className="py-3">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
                   {t("submittedLabel")}
                 </dt>
-                <dd className="mt-1 font-medium">
+                <dd className="mt-1 font-mono font-semibold tabular-nums text-[var(--lp-fg)]">
                   {proposal.submittedAt
                     ? format.dateTime(new Date(proposal.submittedAt), {
                       day: "numeric",
@@ -516,7 +560,7 @@ export function ProposalDetailContent({
             {isActionable && canWithdraw ? (
               <Button
                 variant="outline"
-                className="mt-6 w-full text-destructive hover:text-destructive"
+                className="mt-5 h-10 w-full cursor-pointer rounded-none border-destructive/40 bg-transparent font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-destructive hover:bg-destructive/10 hover:text-destructive"
                 onClick={() => setWithdrawOpen(true)}
               >
                 {t("withdrawAction")}
@@ -526,20 +570,23 @@ export function ProposalDetailContent({
         </div>
       </main>
       <AlertDialog open={withdrawOpen} onOpenChange={setWithdrawOpen}>
-        <AlertDialogContent>
+        <AlertDialogContent className="rounded-none border-[#090a0c]/15 bg-[#ffffff] dark:border-white/12 dark:bg-[#121416]">
           <AlertDialogHeader>
-            <AlertDialogTitle>{t("withdrawTitle")}</AlertDialogTitle>
-            <AlertDialogDescription>
+            <AlertDialogTitle className="text-[#090a0c] dark:text-[#f0f2f5]">{t("withdrawTitle")}</AlertDialogTitle>
+            <AlertDialogDescription className="text-[#4b5563] dark:text-[#9a9fa5]">
               {t("withdrawHint")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={action === "withdraw"}>
+            <AlertDialogCancel
+              disabled={action === "withdraw"}
+              className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
+            >
               {tCommon("cancel")}
             </AlertDialogCancel>
             <AlertDialogAction
               disabled={action === "withdraw"}
-              className="bg-destructive text-white hover:bg-destructive/90"
+              className="rounded-none bg-destructive font-mono text-[11px] uppercase tracking-[0.06em] text-white hover:bg-destructive/90"
               onClick={(event) => {
                 event.preventDefault();
                 void withdraw();
@@ -550,7 +597,33 @@ export function ProposalDetailContent({
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-      {!embedded && <Footer />}
+      <AlertDialog open={isKYCDialogOpen} onOpenChange={setIsKYCDialogOpen}>
+        <AlertDialogContent className="rounded-none border-[#090a0c]/15 bg-[#ffffff] dark:border-white/12 dark:bg-[#121416]">
+          <AlertDialogHeader>
+            <AlertDialogTitle className="text-[#090a0c] dark:text-[#f0f2f5]">
+              {tJobDetail("kycDialog.title")}
+            </AlertDialogTitle>
+            <AlertDialogDescription className="text-[#4b5563] dark:text-[#9a9fa5]">
+              {tJobDetail("kycDialog.description")}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12">
+              {tJobDetail("kycDialog.cancel")}
+            </AlertDialogCancel>
+            <Button
+              className="rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+              onClick={() => {
+                setIsKYCDialogOpen(false);
+                router.push("/freelancer/profile?tab=identity");
+              }}
+            >
+              {tJobDetail("kycDialog.confirm")}
+            </Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+      {!embedded && <Footer variant="landing" />}
     </div>
   );
 }

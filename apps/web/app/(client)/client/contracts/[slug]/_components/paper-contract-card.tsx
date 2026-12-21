@@ -56,16 +56,16 @@ export function PaperContractCard({
     : null;
 
   return (
-    <div className="relative rounded-2xl border border-zinc-200 bg-white p-6 shadow-xs text-zinc-900 font-serif">
+    <div className="relative rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-6 font-serif text-[#090a0c] dark:border-white/12 dark:bg-[#121416] dark:text-[#f0f2f5]">
       {/* Paper aesthetic top stripe & header */}
-      <div className="border-b border-zinc-200 pb-4 text-center">
-        <span className="text-[10px] tracking-widest uppercase font-mono font-medium text-zinc-500 block">
+      <div className="border-b border-[#090a0c]/12 pb-4 text-center dark:border-white/10">
+        <span className="block font-mono text-[10px] font-medium uppercase tracking-widest text-[#686c72] dark:text-[#9a9fa5]">
           {t("serviceAgreementEyebrow")}
         </span>
-        <h4 className="text-base font-bold font-sans uppercase tracking-wide text-zinc-900 mt-1">
+        <h4 className="mt-1 font-sans text-base font-bold uppercase tracking-wide text-[#090a0c] dark:text-[#f0f2f5]">
           {t("electronicAgreementTitle")}
         </h4>
-        <div className="mt-1 flex items-center justify-center gap-2 font-mono text-[11px] text-zinc-500">
+        <div className="mt-1 flex items-center justify-center gap-2 font-mono text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
           <span>
             {t("contractIdPrefix", {
               code: contract.slug || `CTR-${contract.id}`,
@@ -79,49 +79,49 @@ export function PaperContractCard({
       {/* Contract Core Meta in Paper Table style */}
       <div className="my-4 space-y-3 font-sans text-xs">
         {/* Project Title */}
-        <div className="border-b border-zinc-100 pb-2">
-          <span className="text-[11px] text-zinc-500 block">
+        <div className="border-b border-[#090a0c]/10 pb-2 dark:border-white/10">
+          <span className="block text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
             {t("scopeOfWork")}
           </span>
-          <p className="font-semibold text-zinc-900 line-clamp-2">
+          <p className="line-clamp-2 font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
             {contract.job?.title || t("defaultProjectTitle")}
           </p>
         </div>
 
         {/* 2 Parties */}
-        <div className="grid grid-cols-2 gap-3 border-b border-zinc-100 pb-2">
+        <div className="grid grid-cols-2 gap-3 border-b border-[#090a0c]/10 pb-2 dark:border-white/10">
           <div>
-            <span className="text-[10px] text-zinc-500 uppercase tracking-wider block font-medium">
+            <span className="block font-mono text-[10px] font-medium uppercase tracking-wider text-[#686c72] dark:text-[#9a9fa5]">
               {t("partyAClient")}
             </span>
-            <p className="font-bold text-zinc-900 mt-0.5">{clientName}</p>
-            <span className="text-[10px] text-zinc-500">ID #{contract.clientId}</span>
+            <p className="mt-0.5 font-bold text-[#090a0c] dark:text-[#f0f2f5]">{clientName}</p>
+            <span className="font-mono text-[10px] text-[#686c72] dark:text-[#9a9fa5]">ID #{contract.clientId}</span>
           </div>
 
           <div>
-            <span className="text-[10px] text-zinc-500 uppercase tracking-wider block font-medium">
+            <span className="block font-mono text-[10px] font-medium uppercase tracking-wider text-[#686c72] dark:text-[#9a9fa5]">
               {t("partyBFreelancer")}
             </span>
-            <p className="font-bold text-zinc-900 mt-0.5">{freelancerName}</p>
-            <span className="text-[10px] text-zinc-500">ID #{contract.freelancerId}</span>
+            <p className="mt-0.5 font-bold text-[#090a0c] dark:text-[#f0f2f5]">{freelancerName}</p>
+            <span className="font-mono text-[10px] text-[#686c72] dark:text-[#9a9fa5]">ID #{contract.freelancerId}</span>
           </div>
         </div>
 
         {/* Financial info */}
-        <div className="grid grid-cols-2 gap-3 border-b border-zinc-100 pb-2">
+        <div className="grid grid-cols-2 gap-3 border-b border-[#090a0c]/10 pb-2 dark:border-white/10">
           <div>
-            <span className="text-[10px] text-zinc-500 uppercase tracking-wider block font-medium">
+            <span className="block font-mono text-[10px] font-medium uppercase tracking-wider text-[#686c72] dark:text-[#9a9fa5]">
               {t("totalContractValue")}
             </span>
-            <p className="text-sm font-bold text-zinc-900 font-mono">
+            <p className="font-mono text-sm font-bold text-[#090a0c] dark:text-[#f0f2f5]">
               ${totalAmount.toLocaleString("en-US", { minimumFractionDigits: 2 })} USD
             </p>
           </div>
           <div>
-            <span className="text-[10px] text-zinc-500 uppercase tracking-wider block font-medium">
+            <span className="block font-mono text-[10px] font-medium uppercase tracking-wider text-[#686c72] dark:text-[#9a9fa5]">
               {t("platformFeesShort")}
             </span>
-            <p className="text-xs font-semibold text-zinc-700 font-mono">
+            <p className="font-mono text-xs font-semibold text-[#4b5563] dark:text-[#c7ccd2]">
               {t("clientHoldNote", {
                 amount: `$${clientFee.toLocaleString("en-US", { minimumFractionDigits: 2 })}`,
               })}
@@ -131,47 +131,47 @@ export function PaperContractCard({
 
         {/* Execution & Signature Stamps */}
         <div className="pt-2">
-          <span className="text-[10px] text-zinc-500 uppercase tracking-wider block font-medium mb-2">
+          <span className="mb-2 block font-mono text-[10px] font-medium uppercase tracking-wider text-[#686c72] dark:text-[#9a9fa5]">
             {t("signaturesVerification")}
           </span>
           <div className="grid grid-cols-2 gap-2 text-center">
             {/* Client Signature Box */}
-            <div className="rounded-lg border border-dashed border-zinc-300 p-2.5 bg-zinc-50/50 flex flex-col items-center justify-center min-h-[70px]">
-              <span className="text-[10px] text-zinc-500 mb-1">
+            <div className="flex min-h-[70px] flex-col items-center justify-center rounded-none border border-dashed border-[#090a0c]/20 bg-[#f4f5f7]/60 p-2.5 dark:border-white/20 dark:bg-[#1a1d21]/60">
+              <span className="mb-1 text-[10px] text-[#686c72] dark:text-[#9a9fa5]">
                 {t("partyAShort")}
               </span>
               {contract.signedByClient ? (
-                <div className="flex flex-col items-center text-emerald-700">
-                  <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold border border-emerald-600/40 rounded px-1.5 py-0.5 bg-emerald-50">
+                <div className="flex flex-col items-center text-emerald-700 dark:text-emerald-400">
+                  <span className="inline-flex items-center gap-1 rounded-none border border-emerald-600/40 bg-emerald-50 px-1.5 py-0.5 font-mono text-[10px] font-bold dark:bg-emerald-950/40">
                     <CheckCircle2 className="size-3" /> {t("stampSigned")}
                   </span>
-                  <span className="text-[9px] text-zinc-400 mt-0.5">
+                  <span className="mt-0.5 font-mono text-[9px] text-[#686c72] dark:text-[#9a9fa5]">
                     {formatDate(contract.signedAt || contract.createdAt)}
                   </span>
                 </div>
               ) : (
-                <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-zinc-400 border border-zinc-200 rounded px-1.5 py-0.5 bg-white">
+                <span className="inline-flex items-center gap-1 rounded-none border border-[#090a0c]/12 bg-[#ffffff] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#686c72] dark:border-white/10 dark:bg-[#121416] dark:text-[#9a9fa5]">
                   <Clock className="size-3" /> {t("stampPending")}
                 </span>
               )}
             </div>
 
             {/* Freelancer Signature Box */}
-            <div className="rounded-lg border border-dashed border-zinc-300 p-2.5 bg-zinc-50/50 flex flex-col items-center justify-center min-h-[70px]">
-              <span className="text-[10px] text-zinc-500 mb-1">
+            <div className="flex min-h-[70px] flex-col items-center justify-center rounded-none border border-dashed border-[#090a0c]/20 bg-[#f4f5f7]/60 p-2.5 dark:border-white/20 dark:bg-[#1a1d21]/60">
+              <span className="mb-1 text-[10px] text-[#686c72] dark:text-[#9a9fa5]">
                 {t("partyBShort")}
               </span>
               {contract.signedByFreelancer ? (
-                <div className="flex flex-col items-center text-emerald-700">
-                  <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold border border-emerald-600/40 rounded px-1.5 py-0.5 bg-emerald-50">
+                <div className="flex flex-col items-center text-emerald-700 dark:text-emerald-400">
+                  <span className="inline-flex items-center gap-1 rounded-none border border-emerald-600/40 bg-emerald-50 px-1.5 py-0.5 font-mono text-[10px] font-bold dark:bg-emerald-950/40">
                     <CheckCircle2 className="size-3" /> {t("stampSigned")}
                   </span>
-                  <span className="text-[9px] text-zinc-400 mt-0.5">
+                  <span className="mt-0.5 font-mono text-[9px] text-[#686c72] dark:text-[#9a9fa5]">
                     {formatDate(contract.signedAt || contract.createdAt)}
                   </span>
                 </div>
               ) : (
-                <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-zinc-400 border border-zinc-200 rounded px-1.5 py-0.5 bg-white">
+                <span className="inline-flex items-center gap-1 rounded-none border border-[#090a0c]/12 bg-[#ffffff] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#686c72] dark:border-white/10 dark:bg-[#121416] dark:text-[#9a9fa5]">
                   <Clock className="size-3" /> {t("stampPending")}
                 </span>
               )}
@@ -181,16 +181,16 @@ export function PaperContractCard({
       </div>
 
       {/* Paper Footer Action: Download or View Agreement */}
-      <div className="mt-4 pt-3 border-t border-zinc-200 flex items-center justify-between gap-2 font-sans">
+      <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#090a0c]/12 pt-3 font-sans dark:border-white/10">
         {downloadUrl ? (
           <a
             href={downloadUrl}
             target="_blank"
             rel="noopener noreferrer"
             download
-            className="flex-1 inline-flex items-center justify-center rounded-xl border border-zinc-300 bg-white text-zinc-800 hover:bg-zinc-100 text-xs font-medium h-8 px-3 transition-colors"
+            className="inline-flex h-8 flex-1 items-center justify-center rounded-none border border-[#090a0c]/15 bg-transparent px-3 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-[#090a0c] transition-colors hover:bg-[#f4f5f7] dark:border-white/15 dark:text-[#f0f2f5] dark:hover:bg-[#1a1d21]"
           >
-            <Download className="mr-1.5 size-3.5 text-zinc-700" />
+            <Download className="mr-1.5 size-3.5" />
             {t("downloadPdfContract")}
           </a>
         ) : (
@@ -198,9 +198,9 @@ export function PaperContractCard({
             size="sm"
             onClick={onViewFullTerms}
             variant="outline"
-            className="flex-1 rounded-xl border-zinc-300 bg-white text-zinc-800 hover:bg-zinc-100 text-xs font-medium h-8"
+            className="h-8 flex-1 cursor-pointer rounded-none border-[#090a0c]/15 bg-transparent font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-[#090a0c] hover:bg-[#f4f5f7] dark:border-white/15 dark:text-[#f0f2f5] dark:hover:bg-[#1a1d21]"
           >
-            <FileText className="mr-1.5 size-3.5 text-zinc-700" />
+            <FileText className="mr-1.5 size-3.5" />
             {t("viewTermsConditions")}
           </Button>
         )}
@@ -210,7 +210,7 @@ export function PaperContractCard({
             size="sm"
             onClick={onViewFullTerms}
             variant="ghost"
-            className="rounded-xl text-zinc-600 hover:text-zinc-900 text-xs font-medium h-8 px-2.5"
+            className="h-8 cursor-pointer rounded-none px-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-[#686c72] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]"
           >
             {t("details")}
           </Button>

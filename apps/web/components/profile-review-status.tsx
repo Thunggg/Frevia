@@ -66,7 +66,7 @@ export function ProfileReviewStatus({
   return (
     <div
       role="status"
-      className={`flex items-start gap-3 rounded-xl border px-4 py-3 ${config.className}`}
+      className={`flex items-start gap-3 rounded-none border px-4 py-3 ${config.className}`}
     >
       <Icon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
       <div>

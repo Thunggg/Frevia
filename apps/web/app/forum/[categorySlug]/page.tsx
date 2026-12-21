@@ -8,6 +8,7 @@ import { extractIdFromSlug } from "@/lib/slug-utils";
 
 import { ForumPostListWrapper } from "./components/forum-post-list-wrapper";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import "@/app/components/home-landing.css";
 
 type ForumCategoryDetailPageProps = {
   params: Promise<{ categorySlug: string }>;
@@ -46,43 +47,37 @@ export default async function ForumCategoryDetailPage({
   };
 
   return (
-    <>
-      <section className="border-b border-border/40 bg-background">
-        <div className="w-full px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+    <div className="frevia-landing min-h-full bg-[var(--lp-bg)] text-[var(--lp-fg)]">
+      <section className="border-b border-[var(--lp-ring)] bg-[var(--lp-bg)]">
+        <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-8 lg:px-[var(--lp-gutter)] lg:py-12">
           <div className="flex items-center justify-between gap-4">
-            <nav className="text-[13px] text-muted-foreground/60">
+            <nav className="mono-label flex items-center gap-2">
               <Link
                 href="/forum"
-                className="transition-colors hover:text-[#0069D3]"
+                className="transition-colors hover:text-[var(--lp-accent)]"
               >
                 {tCommon("forum")}
               </Link>
-              <span className="mx-2 text-foreground/25">/</span>
-              <span className="max-w-[220px] truncate font-medium text-foreground/80">
+              <span className="text-[var(--lp-fg-dim)]">/</span>
+              <span className="max-w-[220px] truncate text-[var(--lp-fg)]">
                 {category.name}
               </span>
             </nav>
             <LanguageSwitcher />
           </div>
 
-          <h1 className="mt-5 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+          <h1 className="display-head mt-5 text-2xl sm:text-4xl">
             {category.name}
           </h1>
           {category.description ? (
-            <p className="mt-2.5 max-w-2xl text-[15px] leading-relaxed text-foreground/50 dark:text-foreground/60">
+            <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-[var(--lp-fg-sub)] sm:text-base">
               {category.description}
             </p>
           ) : null}
-          <p className="mt-3 text-sm text-foreground/50">
-            <span className="font-semibold text-foreground/70">
-              {category.postCount}
-            </span>{" "}
-            {tCommon("posts", { count: category.postCount })}
-          </p>
         </div>
       </section>
 
-      <div className="w-full px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+      <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-8 lg:px-[var(--lp-gutter)] lg:py-12">
         <ForumPostListWrapper
           filter={filter}
           categoryId={category.id}
@@ -93,6 +88,6 @@ export default async function ForumCategoryDetailPage({
           isMyPosts={myPosts === "1"}
         />
       </div>
-    </>
+    </div>
   );
 }

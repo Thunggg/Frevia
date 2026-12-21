@@ -13,7 +13,6 @@ import { NextResponse } from "next/server";
 //   - "/find-work"  : duyệt danh sách công việc   (GET /api/jobs public)
 //   - "/job"        : chi tiết công việc           (GET /api/jobs/:slug public)
 //   - "/forum"      : đọc diễn đàn (danh mục, bài viết, chi tiết) — các GET /api/forums public
-//   - "/clients"    : hồ sơ công khai của client    (GET /api/clients/:userId public)
 const AUTH_ROUTES = ["/login", "/register", "/forgot-password"];
 const PUBLIC_ROUTES = [
   "/",
@@ -21,7 +20,6 @@ const PUBLIC_ROUTES = [
   "/job",
   "/jobs",
   "/forum",
-  "/clients",
   "/user-agreement",
   "/privacy-policy",
 ];
@@ -38,22 +36,27 @@ const isPublicRoute = (pathname: string) =>
     (route) => pathname === route || pathname.startsWith(`${route}/`),
   );
 
-function applyAuthCookies(response: NextResponse, tokens: RefreshedTokens) {
+function applyAuthCookies(
+  response: NextResponse,
+  tokens: RefreshedTokens,
+  rememberMe: boolean,
+) {
   response.cookies.set(
     "accessToken",
     tokens.accessToken,
-    authCookieBaseOptions("access"),
+    authCookieBaseOptions("access", { rememberMe }),
   );
   response.cookies.set(
     "refreshToken",
     tokens.refreshToken,
-    authCookieBaseOptions("refresh"),
+    authCookieBaseOptions("refresh", { rememberMe }),
   );
 }
 
 function clearAuthCookiesOnResponse(response: NextResponse) {
   response.cookies.delete("accessToken");
   response.cookies.delete("refreshToken");
+  response.cookies.delete("authPersist");
 }
 
 export default async function proxy(request: NextRequest) {
@@ -98,11 +101,12 @@ export default async function proxy(request: NextRequest) {
       );
     }
     if (tokens) {
+      const rememberMe = request.cookies.get("authPersist")?.value !== "0";
       // Truyền token mới xuống Server Components trong cùng request để tránh refresh lần 2
       requestHeaders.set("x-refreshed-access-token", tokens.accessToken);
       response = NextResponse.next({ request: { headers: requestHeaders } });
       response.headers.set("x-pathname", pathname);
-      applyAuthCookies(response, tokens);
+      applyAuthCookies(response, tokens, rememberMe);
       hasSession = true;
     } else {
       clearAuthCookiesOnResponse(response);

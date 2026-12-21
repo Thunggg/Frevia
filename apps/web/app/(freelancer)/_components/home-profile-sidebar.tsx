@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import {
+  ArrowUpRight,
   ChevronDown,
   ChevronUp,
   Clock,
@@ -35,66 +36,70 @@ export function HomeProfileSidebar({
   const initial = displayName.charAt(0).toUpperCase();
 
   return (
-    <aside className="w-full lg:w-80 shrink-0 space-y-4 font-sans">
+    <aside className="w-full shrink-0 space-y-4 font-sans lg:w-80">
       {/* 1. Profile Summary Card */}
-      <div className="rounded-2xl border border-border bg-card p-5 shadow-xs space-y-4">
-        <div className="flex items-center gap-3">
-          <Avatar className="size-14 border border-border/80 shadow-xs">
+      <div className="space-y-4 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-5">
+        <div className="flex items-center gap-3.5">
+          <Avatar className="size-13 shrink-0 rounded-none border border-[var(--lp-ring)]">
             {avatarUrl ? (
-              <AvatarImage src={avatarUrl} alt={displayName} />
+              <AvatarImage
+                src={avatarUrl}
+                alt={displayName}
+                className="rounded-none object-cover"
+              />
             ) : null}
-            <AvatarFallback className="bg-[#D0E1F8] text-[#0069D3] font-bold text-lg dark:bg-[#0069D3]/30 dark:text-blue-200">
+            <AvatarFallback className="rounded-none bg-[var(--lp-inv-bg)] font-mono text-base font-semibold text-[var(--lp-inv-fg)]">
               {initial}
             </AvatarFallback>
           </Avatar>
           <div className="min-w-0 flex-1">
             <Link
               href="/freelancer/profile"
-              className="text-base font-bold text-foreground hover:text-[#0069D3] transition-colors truncate block"
+              className="block truncate text-base font-medium tracking-[-0.02em] text-[var(--lp-fg)] transition-colors hover:text-[var(--lp-accent)]"
             >
               {displayName}
             </Link>
-            <p className="text-xs text-muted-foreground font-medium">
+            <p className="mt-0.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-[var(--lp-accent)]">
               {t("defaultRoleBadge")}
             </p>
           </div>
         </div>
 
         {/* Profile Visibility */}
-        <div className="space-y-1.5 pt-2 border-t border-border/60">
+        <div className="space-y-1.5 border-t border-[var(--lp-ring)] pt-3">
           <div className="flex items-center justify-between text-xs">
-            <span className="text-muted-foreground font-normal">
+            <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
               {t("profileVisibility")}
             </span>
             <Link
               href="/freelancer/profile"
-              className="text-muted-foreground hover:text-foreground transition-colors"
+              className="text-[var(--lp-fg-muted)] transition-colors hover:text-[var(--lp-accent)]"
               title={t("editVisibilityTitle")}
             >
               <Pencil className="size-3.5" />
             </Link>
           </div>
-          <p className="text-xs font-semibold text-foreground">
+          <p className="text-xs font-medium text-[var(--lp-fg)]">
             {t("visibilityPublic")}
           </p>
         </div>
 
         {/* Complete your profile */}
-        <div className="space-y-2 pt-2 border-t border-border/60">
+        <div className="space-y-2 border-t border-[var(--lp-ring)] pt-3">
           <div className="flex items-center justify-between text-xs">
             <Link
               href="/freelancer/profile"
-              className="font-medium text-foreground hover:underline text-xs"
+              className="font-medium text-[var(--lp-fg)] transition-colors hover:text-[var(--lp-accent)]"
             >
               {t("completeProfile")}
             </Link>
-            <span className="text-xs font-bold text-foreground">
+            <span className="font-mono text-xs font-semibold tabular-nums text-[var(--lp-fg)]">
               {profileCompletionPercentage}%
             </span>
           </div>
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
+          <div className="h-1.5 w-full overflow-hidden rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)]">
             <div
-              className="h-full rounded-full bg-foreground transition-all duration-500"
+              className="h-full rounded-none bg-[var(--lp-accent)] transition-all duration-500"
               style={{ width: `${profileCompletionPercentage}%` }}
             />
           </div>
@@ -102,54 +107,53 @@ export function HomeProfileSidebar({
       </div>
 
       {/* 2. Identity Verification Card */}
-      <div className="rounded-2xl border border-border bg-card p-5 shadow-xs space-y-3">
-        <div className="flex items-center gap-2 text-foreground font-bold text-sm">
-          <ShieldCheck className="size-5 text-foreground" />
+      <div className="space-y-3 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] p-5">
+        <div className="flex items-center gap-2 text-sm font-medium tracking-[-0.01em] text-[var(--lp-fg)]">
+          <ShieldCheck className="size-4 text-[var(--lp-accent)]" />
           <span>{t("identityVerification")}</span>
         </div>
-        <p className="text-xs text-muted-foreground leading-relaxed">
+        <p className="text-xs leading-relaxed text-[var(--lp-fg-muted)]">
           {t("identityDescription")}
         </p>
         <Link
           href="/freelancer/profile?tab=identity"
-          className="inline-block text-xs font-semibold text-[#0069D3] dark:text-blue-400 hover:underline pt-1"
+          className="inline-flex items-center gap-1.5 pt-1 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-accent)] transition-opacity hover:opacity-80"
         >
-          {t("getIdvBadge")}
+          <span>{t("getIdvBadge")}</span>
+          <ArrowUpRight className="size-3.5" />
         </Link>
       </div>
 
       {/* 3. Reach More Clients Card */}
-      <div className="rounded-2xl border border-border bg-card p-5 shadow-xs space-y-3">
+      <div className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-5">
         <button
           type="button"
           onClick={() => setReachMoreOpen(!reachMoreOpen)}
-          className="flex w-full items-center justify-between text-left text-sm font-bold text-foreground cursor-pointer"
+          className="flex w-full cursor-pointer items-center justify-between text-left text-sm font-medium tracking-[-0.01em] text-[var(--lp-fg)]"
         >
           <span>{t("reachMoreClients")}</span>
           {reachMoreOpen ? (
-            <ChevronUp className="size-4 text-muted-foreground" />
+            <ChevronUp className="size-4 text-[var(--lp-fg-muted)]" />
           ) : (
-            <ChevronDown className="size-4 text-muted-foreground" />
+            <ChevronDown className="size-4 text-[var(--lp-fg-muted)]" />
           )}
         </button>
 
         {reachMoreOpen && (
-          <div className="space-y-3 pt-2 text-xs">
+          <div className="mt-3 divide-y divide-[var(--lp-ring)] border-t border-[var(--lp-ring)] text-xs">
             {/* Work Now */}
-            <div className="flex items-center justify-between py-1">
+            <div className="flex items-center justify-between py-2.5">
               <div className="flex items-center gap-2">
-                <Clock className="size-3.5 text-muted-foreground" />
-                <span className="font-normal text-foreground">
-                  {t("workNow")}
-                </span>
+                <Clock className="size-3.5 text-[var(--lp-fg-muted)]" />
+                <span className="text-[var(--lp-fg-sub)]">{t("workNow")}</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+                <span className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
                   {t("statusOff")}
                 </span>
                 <Link
                   href="/freelancer/profile"
-                  className="text-muted-foreground hover:text-foreground"
+                  className="text-[var(--lp-fg-muted)] transition-colors hover:text-[var(--lp-accent)]"
                 >
                   <Pencil className="size-3.5" />
                 </Link>
@@ -157,20 +161,20 @@ export function HomeProfileSidebar({
             </div>
 
             {/* Open for work */}
-            <div className="flex items-center justify-between py-1">
+            <div className="flex items-center justify-between py-2.5">
               <div className="flex items-center gap-1.5">
-                <span className="font-normal text-foreground">
+                <span className="text-[var(--lp-fg-sub)]">
                   {t("openForWork")}
                 </span>
-                <HelpCircle className="size-3 text-muted-foreground/70" />
+                <HelpCircle className="size-3 text-[var(--lp-fg-muted)]" />
               </div>
               <div className="flex items-center gap-2">
-                <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+                <span className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
                   {t("statusOff")}
                 </span>
                 <Link
                   href="/freelancer/profile"
-                  className="text-muted-foreground hover:text-foreground"
+                  className="text-[var(--lp-fg-muted)] transition-colors hover:text-[var(--lp-accent)]"
                 >
                   <Pencil className="size-3.5" />
                 </Link>
@@ -178,20 +182,20 @@ export function HomeProfileSidebar({
             </div>
 
             {/* Boost your profile */}
-            <div className="flex items-center justify-between py-1">
+            <div className="flex items-center justify-between pt-2.5">
               <div className="flex items-center gap-1.5">
-                <span className="font-normal text-foreground">
+                <span className="text-[var(--lp-fg-sub)]">
                   {t("boostProfile")}
                 </span>
-                <HelpCircle className="size-3 text-muted-foreground/70" />
+                <HelpCircle className="size-3 text-[var(--lp-fg-muted)]" />
               </div>
               <div className="flex items-center gap-2">
-                <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+                <span className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
                   {t("statusOff")}
                 </span>
                 <Link
                   href="/freelancer/profile"
-                  className="text-muted-foreground hover:text-foreground"
+                  className="text-[var(--lp-fg-muted)] transition-colors hover:text-[var(--lp-accent)]"
                 >
                   <Pencil className="size-3.5" />
                 </Link>
@@ -203,4 +207,3 @@ export function HomeProfileSidebar({
     </aside>
   );
 }
-

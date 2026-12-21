@@ -152,32 +152,32 @@ export function ConversationList({ currentUserId }: ConversationListProps) {
   }, [conversations, searchQuery, tCommon]);
 
   return (
-    <aside className="flex h-full w-full flex-col border-r border-border bg-background font-sans">
+    <aside className="flex h-full w-full flex-col border-r border-[#090a0c]/12 bg-[#ffffff] font-sans dark:border-white/10 dark:bg-[#090a0c]">
       {/* Header */}
-      <div className="flex flex-col gap-3 border-b border-border bg-background/80 backdrop-blur p-4">
+      <div className="flex flex-col gap-3 border-b border-[#090a0c]/12 bg-[#f4f5f7] p-4 dark:border-white/10 dark:bg-[#121416]">
         <div className="flex items-center justify-between">
-          <h2 className="text-xl font-bold tracking-tight text-foreground font-sans">
+          <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
             {t("messages")}
           </h2>
         </div>
 
         {/* Search inside conversation list */}
         <div className="relative flex items-center">
-          <Search className="pointer-events-none absolute left-3 size-3.5 text-muted-foreground" />
+          <Search className="pointer-events-none absolute left-3 size-3.5 text-[#686c72] dark:text-[#9a9fa5]" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t("searchChats")}
-            className="h-8 w-full rounded-full bg-[#F3F3F7] dark:bg-zinc-800/80 pl-8 pr-7 text-xs font-normal text-foreground placeholder:text-muted-foreground border border-black/5 dark:border-white/10 outline-none focus:ring-2 focus:ring-[#0069D3]/30 transition-all"
+            className="h-9 w-full rounded-none border border-[#090a0c]/15 bg-[#ffffff] pr-7 pl-8 text-xs font-normal text-[#090a0c] placeholder:text-[#686c72] outline-none transition-colors focus:border-[#0069d3] dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:placeholder:text-[#9a9fa5] dark:focus:border-[#388efa]"
           />
           {searchQuery ? (
             <button
               type="button"
               onClick={() => setSearchQuery("")}
-              className="absolute right-2.5 flex size-4 items-center justify-center rounded-full bg-muted text-muted-foreground hover:text-foreground cursor-pointer"
+              className="absolute right-2.5 flex size-4 cursor-pointer items-center justify-center rounded-none text-[#686c72] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]"
             >
-              <X className="size-2.5" />
+              <X className="size-3" />
             </button>
           ) : null}
         </div>
@@ -187,28 +187,28 @@ export function ConversationList({ currentUserId }: ConversationListProps) {
       <div className="flex-1 overflow-y-auto py-2">
         {!isPermissionLoading && !canViewConversations ? (
           <div className="px-6 py-14 text-center">
-            <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-[#F1F0F5] dark:bg-zinc-800 text-muted-foreground">
+            <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] text-[#686c72] dark:border-white/10 dark:bg-[#121416] dark:text-[#9a9fa5]">
               <MessageSquare className="size-5" />
             </div>
-            <p className="text-sm font-semibold text-foreground">
+            <p className="text-sm font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
               {t("noPermissionTitle")}
             </p>
-            <p className="mx-auto mt-1 max-w-xs text-xs text-muted-foreground">
+            <p className="mx-auto mt-1 max-w-xs text-xs text-[#686c72] dark:text-[#9a9fa5]">
               {t("noPermissionViewConversations")}
             </p>
           </div>
         ) : isPermissionLoading || isLoading ? (
-          <div className="space-y-0.5" role="status" aria-busy="true">
+          <div className="space-y-1" role="status" aria-busy="true">
             {Array.from({ length: 6 }).map((_, i) => (
               <div key={i} className="px-2">
-                <div className="flex items-center gap-3 rounded-2xl px-3 py-2.5">
-                  <Skeleton className="size-10 shrink-0 rounded-full" />
+                <div className="flex items-center gap-3 rounded-none px-3 py-2.5">
+                  <Skeleton className="size-10 shrink-0 rounded-none" />
                   <div className="min-w-0 flex-1 space-y-1.5 pr-6">
                     <div className="flex items-center justify-between gap-2">
-                      <Skeleton className="h-3.5 w-24 rounded-full" />
-                      <Skeleton className="h-2.5 w-10 rounded-full" />
+                      <Skeleton className="h-3.5 w-24 rounded-none" />
+                      <Skeleton className="h-2.5 w-10 rounded-none" />
                     </div>
-                    <Skeleton className="h-3 w-40 max-w-full rounded-full" />
+                    <Skeleton className="h-3 w-40 max-w-full rounded-none" />
                   </div>
                 </div>
               </div>
@@ -216,22 +216,22 @@ export function ConversationList({ currentUserId }: ConversationListProps) {
           </div>
         ) : !conversations || conversations.length === 0 ? (
           <div className="px-6 py-14 text-center">
-            <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-[#F1F0F5] dark:bg-zinc-800 text-muted-foreground">
+            <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] text-[#686c72] dark:border-white/10 dark:bg-[#121416] dark:text-[#9a9fa5]">
               <MessageSquare className="size-5" />
             </div>
-            <p className="text-sm font-semibold text-foreground">
+            <p className="text-sm font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
               {t("noConversations")}
             </p>
-            <p className="mx-auto mt-1 max-w-xs text-xs text-muted-foreground">
+            <p className="mx-auto mt-1 max-w-xs text-xs text-[#686c72] dark:text-[#9a9fa5]">
               {t("noConversationsHint")}
             </p>
           </div>
         ) : filteredConversations.length === 0 ? (
-          <div className="px-4 py-10 text-center text-xs text-muted-foreground">
+          <div className="px-4 py-10 text-center text-xs text-[#686c72] dark:text-[#9a9fa5]">
             {t("noChatsMatch", { query: searchQuery })}
           </div>
         ) : (
-          <ul className="space-y-0.5">
+          <ul className="divide-y divide-[#090a0c]/8 dark:divide-white/8">
             {filteredConversations.map((conversation) => {
               const displayName =
                 conversation.otherUser.profile?.displayName ??
@@ -245,50 +245,50 @@ export function ConversationList({ currentUserId }: ConversationListProps) {
               return (
                 <li
                   key={conversation.id}
-                  className="group relative px-2"
+                  className="group relative"
                 >
                   <Link
                     href={`${basePath}/${conversation.slug}`}
-                    className={`flex items-center gap-3 rounded-2xl px-3 py-2.5 transition-all duration-150 ${
+                    className={`flex items-center gap-3 border-l-2 px-4 py-3 transition-colors ${
                       isActive
-                        ? "bg-[#D0E1F8] dark:bg-[#0069D3]/25 text-[#0069D3] dark:text-blue-100 shadow-xs font-medium"
-                        : "text-muted-foreground hover:bg-[#D0E1F8]/40 dark:hover:bg-zinc-800/50 hover:text-foreground"
+                        ? "border-l-[#0069d3] bg-[#0069d3]/8 font-medium text-[#090a0c] dark:border-l-[#388efa] dark:bg-[#388efa]/12 dark:text-[#f0f2f5]"
+                        : "border-l-transparent text-[#686c72] hover:bg-[#f4f5f7] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:bg-[#121416] dark:hover:text-[#f0f2f5]"
                     }`}
                   >
                     <div className="relative shrink-0">
-                      <Avatar className="size-10 rounded-full">
+                      <Avatar className="size-10 rounded-none border border-[#090a0c]/12 dark:border-white/10">
                         <AvatarImage src={avatarUrl} alt={displayName} />
-                        <AvatarFallback className="bg-muted text-xs font-bold text-foreground">
+                        <AvatarFallback className="rounded-none bg-[#0069d3]/10 font-mono text-xs font-bold text-[#0069d3] dark:bg-[#388efa]/15 dark:text-[#388efa]">
                           {displayName.charAt(0).toUpperCase()}
                         </AvatarFallback>
                       </Avatar>
                       {conversation.unreadCount > 0 && (
-                        <span className="absolute -top-0.5 -right-0.5 flex size-2.5 rounded-full bg-[#0069D3] ring-2 ring-background" />
+                        <span className="absolute -top-0.5 -right-0.5 flex size-2.5 rounded-none bg-[#0069d3] ring-2 ring-[#ffffff] dark:bg-[#388efa] dark:ring-[#090a0c]" />
                       )}
                     </div>
 
                     <div className="min-w-0 flex-1 pr-6">
                       <div className="flex items-baseline justify-between gap-1.5">
-                        <p className="truncate text-xs sm:text-sm font-bold text-foreground font-sans flex items-center gap-1">
+                        <p className="flex items-center gap-1 truncate font-sans text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5] sm:text-sm">
                           {conversation.pinnedAt ? (
-                            <Pin className="size-3 text-[#0069D3] shrink-0" />
+                            <Pin className="size-3 shrink-0 text-[#0069d3] dark:text-[#388efa]" />
                           ) : null}
                           <span className="truncate">{displayName}</span>
                         </p>
                         {conversation.lastMessage ? (
-                          <span className="shrink-0 text-[10px] text-muted-foreground font-normal">
+                          <span className="shrink-0 font-mono text-[10px] font-normal tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
                             {formatTime(conversation.lastMessage.createdAt)}
                           </span>
                         ) : null}
                       </div>
 
                       <div className="mt-0.5 flex items-center justify-between gap-2">
-                        <p className="min-w-0 flex-1 truncate text-xs text-muted-foreground font-normal">
+                        <p className="min-w-0 flex-1 truncate text-xs font-normal text-[#686c72] dark:text-[#9a9fa5]">
                           {conversation.lastMessage ? (
                             <>
                               {conversation.lastMessage.senderId ===
                                 currentUserId && (
-                                <span className="font-semibold text-foreground/70">
+                                <span className="font-semibold text-[#090a0c]/80 dark:text-[#f0f2f5]/80">
                                   {t("youPrefix")}{" "}
                                 </span>
                               )}
@@ -307,7 +307,7 @@ export function ConversationList({ currentUserId }: ConversationListProps) {
                           )}
                         </p>
                         {conversation.unreadCount > 0 && (
-                          <span className="shrink-0 rounded-full bg-[#0069D3] px-1.5 py-0.2 text-[10px] font-bold text-white">
+                          <span className="rounded-none bg-[#0069d3] px-1.5 py-0.5 font-mono text-[10px] font-bold tabular-nums text-white dark:bg-[#388efa] dark:text-[#090a0c]">
                             {conversation.unreadCount}
                           </span>
                         )}
@@ -321,7 +321,7 @@ export function ConversationList({ currentUserId }: ConversationListProps) {
                       <DropdownMenuTrigger asChild>
                         <button
                           type="button"
-                          className="absolute right-3.5 top-1/2 -translate-y-1/2 flex size-7 items-center justify-center rounded-full bg-background/80 hover:bg-[#F1F0F5] dark:hover:bg-zinc-700 text-muted-foreground hover:text-foreground opacity-0 transition-opacity group-hover:opacity-100 focus:opacity-100 cursor-pointer shadow-xs"
+                          className="absolute top-1/2 right-3.5 flex size-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-none border border-[#090a0c]/12 bg-[#ffffff] text-[#686c72] opacity-0 transition-opacity group-hover:opacity-100 hover:border-[#0069d3] hover:text-[#090a0c] focus:opacity-100 dark:border-white/10 dark:bg-[#121416] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]"
                           onClick={(e) => {
                             e.preventDefault();
                             e.stopPropagation();
@@ -334,12 +334,12 @@ export function ConversationList({ currentUserId }: ConversationListProps) {
                       <DropdownMenuContent
                         align="end"
                         sideOffset={4}
-                        className="w-44 rounded-[22px] border border-black/5 dark:border-white/10 bg-white dark:bg-zinc-900 p-1.5 shadow-2xl flex flex-col gap-1 font-sans"
+                        className="flex w-44 flex-col gap-1 rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-1 font-sans shadow-lg dark:border-white/12 dark:bg-[#121416]"
                       >
                         {canPinConversation && (
                           <DropdownMenuItem
                             disabled={pinConversation.isPending}
-                            className="rounded-full px-3 py-1.5 text-xs font-medium cursor-pointer"
+                            className="cursor-pointer rounded-none px-3 py-1.5 text-xs font-medium"
                             onSelect={() =>
                               handleTogglePin(
                                 conversation.id,
@@ -348,9 +348,9 @@ export function ConversationList({ currentUserId }: ConversationListProps) {
                             }
                           >
                             {conversation.pinnedAt ? (
-                              <PinOff className="size-3.5 mr-2" />
+                              <PinOff className="mr-2 size-3.5" />
                             ) : (
-                              <Pin className="size-3.5 mr-2" />
+                              <Pin className="mr-2 size-3.5" />
                             )}
                             {conversation.pinnedAt ? t("unpinChat") : t("pinChat")}
                           </DropdownMenuItem>
@@ -360,17 +360,17 @@ export function ConversationList({ currentUserId }: ConversationListProps) {
                             disabled={
                               conversation.unreadCount === 0 || markRead.isPending
                             }
-                            className="rounded-full px-3 py-1.5 text-xs font-medium cursor-pointer"
+                            className="cursor-pointer rounded-none px-3 py-1.5 text-xs font-medium"
                             onSelect={() => handleMarkAsRead(conversation.id)}
                           >
-                            <CheckCheck className="size-3.5 mr-2" />
+                            <CheckCheck className="mr-2 size-3.5" />
                             {t("markAsRead")}
                           </DropdownMenuItem>
                         )}
                         {canHideConversation && (
                           <DropdownMenuItem
                             disabled={deleting}
-                            className="rounded-full px-3 py-1.5 text-xs font-medium cursor-pointer text-red-600 dark:text-red-400 focus:bg-red-50 dark:focus:bg-red-950/40 focus:text-red-600"
+                            className="cursor-pointer rounded-none px-3 py-1.5 text-xs font-medium text-destructive focus:bg-destructive/10 focus:text-destructive"
                             onSelect={() =>
                               setConversationToDelete({
                                 id: conversation.id,
@@ -378,7 +378,7 @@ export function ConversationList({ currentUserId }: ConversationListProps) {
                               })
                             }
                           >
-                            <Trash2 className="size-3.5 mr-2" />
+                            <Trash2 className="mr-2 size-3.5" />
                             {t("deleteChat")}
                           </DropdownMenuItem>
                         )}
@@ -392,20 +392,20 @@ export function ConversationList({ currentUserId }: ConversationListProps) {
         )}
       </div>
 
-      {/* Modern Capsule Delete Dialog */}
+      {/* Sharp Editorial Delete Dialog */}
       <AlertDialog
         open={conversationToDelete != null}
         onOpenChange={(open) => {
           if (!open) setConversationToDelete(null);
         }}
       >
-        <AlertDialogContent className="max-w-sm rounded-[26px] border border-black/5 dark:border-white/10 bg-white dark:bg-zinc-900 p-5 shadow-2xl font-sans">
+        <AlertDialogContent className="max-w-sm rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-5 font-sans shadow-2xl dark:border-white/12 dark:bg-[#121416]">
           <div className="flex flex-col gap-3">
             <div className="px-1">
-              <AlertDialogTitle className="text-base font-bold text-foreground font-sans">
+              <AlertDialogTitle className="font-sans text-base font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("deleteConversation")}
               </AlertDialogTitle>
-              <AlertDialogDescription className="mt-1 text-xs text-muted-foreground leading-normal font-sans">
+              <AlertDialogDescription className="mt-1 font-sans text-xs leading-normal text-[#686c72] dark:text-[#9a9fa5]">
                 {t("deleteConversationHint")}
               </AlertDialogDescription>
             </div>
@@ -415,32 +415,32 @@ export function ConversationList({ currentUserId }: ConversationListProps) {
                 type="button"
                 disabled={deleting}
                 onClick={handleDelete}
-                className="group flex w-full items-center justify-between rounded-full px-3.5 py-2.5 bg-red-50 hover:bg-red-100 dark:bg-red-950/40 dark:hover:bg-red-900/50 text-red-600 dark:text-red-400 cursor-pointer transition-all duration-200 outline-none disabled:opacity-50"
+                className="group flex w-full cursor-pointer items-center justify-between rounded-none border border-destructive/30 bg-destructive/10 px-3.5 py-2.5 text-destructive transition-colors outline-none hover:bg-destructive/15 disabled:opacity-50"
               >
                 <div className="flex items-center gap-2.5">
-                  <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-red-100 dark:bg-red-900/60 text-red-600 dark:text-red-400 shadow-xs transition-transform group-hover:scale-105">
+                  <div className="flex size-7 shrink-0 items-center justify-center rounded-none bg-destructive/15 text-destructive">
                     {deleting ? (
                       <Loader2 className="size-3.5 animate-spin" />
                     ) : (
                       <Trash2 className="size-3.5" />
                     )}
                   </div>
-                  <span className="text-xs font-semibold">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em]">
                     {t("deleteChat")}
                   </span>
                 </div>
-                <ChevronRight className="size-3.5 text-red-400 group-hover:text-red-600 group-hover:translate-x-0.5 transition-all" />
+                <ChevronRight className="size-3.5 text-destructive transition-transform group-hover:translate-x-0.5" />
               </button>
 
-              <AlertDialogCancel disabled={deleting} className="group flex w-full items-center justify-between rounded-full px-3.5 py-2.5 bg-[#F1F0F5] hover:bg-[#EAE9F0] dark:bg-zinc-800/80 dark:hover:bg-zinc-800 text-foreground cursor-pointer transition-all duration-200 outline-none border-0 m-0 disabled:opacity-50 h-auto"><div className="flex items-center gap-2.5">
-                    <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-white dark:bg-zinc-700 text-muted-foreground shadow-xs transition-transform group-hover:scale-105">
+              <AlertDialogCancel disabled={deleting} className="group m-0 flex h-auto w-full cursor-pointer items-center justify-between rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-3.5 py-2.5 text-[#090a0c] transition-colors outline-none hover:bg-[#e9ebee] disabled:opacity-50 dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:hover:bg-[#23272c]"><div className="flex items-center gap-2.5">
+                    <div className="flex size-7 shrink-0 items-center justify-center rounded-none border border-[#090a0c]/12 bg-[#ffffff] text-[#686c72] dark:border-white/10 dark:bg-[#121416] dark:text-[#9a9fa5]">
                       <X className="size-3.5" />
                     </div>
-                    <span className="text-xs font-medium">
+                    <span className="font-mono text-[11px] font-medium uppercase tracking-[0.06em]">
                       {tCommon("cancel")}
                     </span>
                   </div>
-                  <ChevronRight className="size-3.5 text-muted-foreground/50 group-hover:text-foreground group-hover:translate-x-0.5 transition-all" /></AlertDialogCancel>
+                  <ChevronRight className="size-3.5 text-[#686c72] transition-transform group-hover:translate-x-0.5 dark:text-[#9a9fa5]" /></AlertDialogCancel>
             </div>
           </div>
         </AlertDialogContent>

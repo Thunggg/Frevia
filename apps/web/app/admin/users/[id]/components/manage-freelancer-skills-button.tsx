@@ -5,6 +5,7 @@ import {
   useSkillCatalog,
 } from "@/hooks/use-admin-user";
 import { useActionPermission } from "@/hooks/use-action-permission";
+import { useBackendMessage } from "@/hooks/use-backend-message";
 import { ApiFail } from "@/lib/http";
 import { Button } from "@repo/ui/components/shadcn/button";
 import {
@@ -61,6 +62,7 @@ export function ManageFreelancerSkillsButton({
   );
   const router = useRouter();
   const t = useTranslations("adminUserProfileEdit");
+  const translateMessage = useBackendMessage();
   const [open, setOpen] = useState(false);
   const [rows, setRows] = useState<SkillRow[]>([]); // Đây là danh sách skills đang được chỉnh sửa trên UI.
   const [nextKey, setNextKey] = useState(0); // Dùng để tạo key riêng cho mỗi row mới.
@@ -168,7 +170,9 @@ export function ManageFreelancerSkillsButton({
         r.proficiencyLevel > 10,
     );
     if (hasBadLevel) {
-      toastError({ message: ManageUserMessage.SKILL_LEVEL_INVALID });
+      toastError({
+        message: translateMessage(ManageUserMessage.SKILL_LEVEL_INVALID),
+      });
       return;
     }
     if (!hasChanges) {

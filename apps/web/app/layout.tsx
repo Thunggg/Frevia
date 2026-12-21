@@ -11,15 +11,6 @@ import { NotificationProvider } from "@/providers/notification-provider";
 import "./globals.css";
 import QueryProvider from "@/providers/query-provider";
 
-const beVietnamPro = localFont({
-  src: "./fonts/be-vietnam-pro-latin-300-normal.ttf",
-  variable: "--font-geist-sans",
-});
-const geistMono = localFont({
-  src: "./fonts/Poppins-SemiBold.ttf",
-  variable: "--font-geist-mono",
-});
-
 const chunkFive = localFont({
   src: "./fonts/chunk-five-latin-800-normal.ttf",
   variable: "--font-aquire",
@@ -63,7 +54,7 @@ export default async function RootLayout({
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
         />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
@@ -73,7 +64,7 @@ export default async function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className={`${beVietnamPro.variable} ${geistMono.variable} ${chunkFive.variable} font-sans antialiased`}
+        className={`${chunkFive.variable} font-sans antialiased`}
       >
         <ThemeProvider
           attribute="class"

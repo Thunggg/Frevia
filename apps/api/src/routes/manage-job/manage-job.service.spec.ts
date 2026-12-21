@@ -137,7 +137,7 @@ describe('ManageJobService', () => {
         } as never),
       ).rejects.toThrow();
     });
-    it('queues an upsert after creating a job', async () => {
+    it('queues an upsert after creating an OPEN job', async () => {
       await service.createJob(1, RoleName.CLIENT, {} as never);
 
       expect(embeddingOutbox.enqueueAndProcess).toHaveBeenCalledWith({
@@ -145,6 +145,13 @@ describe('ManageJobService', () => {
         documentType: 'JOB',
         documentId: 5,
       });
+    });
+    it('does NOT enqueue embedding outbox when creating a DRAFT job', async () => {
+      repository.createJob.mockResolvedValueOnce({ ...mockJob, status: 'DRAFT' });
+
+      await service.createJob(1, RoleName.CLIENT, {} as never);
+
+      expect(embeddingOutbox.enqueueAndProcess).not.toHaveBeenCalled();
     });
   });
 
@@ -154,7 +161,7 @@ describe('ManageJobService', () => {
         service.updateJob(1, RoleName.FREELANCER, 5, {} as never),
       ).rejects.toThrow(JobOnlyForClientException());
     });
-    it('queues an upsert after updating a job', async () => {
+    it('queues an upsert after updating an OPEN job', async () => {
       await service.updateJob(1, RoleName.CLIENT, 5, {} as never);
 
       expect(embeddingOutbox.enqueueAndProcess).toHaveBeenCalledWith({
@@ -162,6 +169,13 @@ describe('ManageJobService', () => {
         documentType: 'JOB',
         documentId: 5,
       });
+    });
+    it('does NOT enqueue embedding outbox when updating a DRAFT job', async () => {
+      repository.updateJob.mockResolvedValueOnce({ ...mockJob, status: 'DRAFT' });
+
+      await service.updateJob(1, RoleName.CLIENT, 5, {} as never);
+
+      expect(embeddingOutbox.enqueueAndProcess).not.toHaveBeenCalled();
     });
     it('notifies active applicants when a job is updated', async () => {
       const sendMany = jest.fn().mockResolvedValue([]);
@@ -713,6 +727,26 @@ describe('ManageJobService', () => {
       ).resolves.toBeUndefined();
 
       expect(repository.removeBookmark).toHaveBeenCalledWith(1, 10);
+    });
+  });
+
+  describe('eKYC enforcement on publishJob and reopenJob', () => {
+    it('throws ClientIdentityNotVerifiedException when publishing job without eKYC', async () => {
+      repository.isIdentityVerified.mockResolvedValueOnce(false);
+
+      await expect(
+        service.publishJob(1, RoleName.CLIENT, 10),
+      ).rejects.toThrow(ClientIdentityNotVerifiedException());
+      expect(repository.publishJob).not.toHaveBeenCalled();
+    });
+
+    it('throws ClientIdentityNotVerifiedException when reopening job without eKYC', async () => {
+      repository.isIdentityVerified.mockResolvedValueOnce(false);
+
+      await expect(
+        service.reopenJob(1, RoleName.CLIENT, 10),
+      ).rejects.toThrow(ClientIdentityNotVerifiedException());
+      expect(repository.reopenJob).not.toHaveBeenCalled();
     });
   });
 });

@@ -7,7 +7,7 @@ export async function JobDetail({ job }: { job: ViewJobDetailResType }) {
   const user = await authServerRequest.getMe();
 
   return (
-    <div className="pb-[calc(5rem+env(safe-area-inset-bottom))]">
+    <div className="bg-[#ffffff] pb-[calc(5rem+env(safe-area-inset-bottom))] dark:bg-[#090a0c]">
       <JobDetailContent
         job={job}
         role="CLIENT"
@@ -17,7 +17,7 @@ export async function JobDetail({ job }: { job: ViewJobDetailResType }) {
         basePath="/client/jobs"
         currentUserId={user?.id}
       />
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-6">
+      <div className="mx-auto mt-6 max-w-[1440px] px-4 sm:px-8 lg:px-10">
         <RecommendedFreelancersSection
           jobId={job.id}
           jobTitle={job.title}

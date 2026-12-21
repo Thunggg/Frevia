@@ -3,15 +3,16 @@
 import { useState, type FormEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
-import Link from "next/link";
 import { accountProfileApi } from "@/apiRequests/account-profile";
-import { Search, ChevronRight } from "@/components/icons";
+import { ArrowUpRight, Search } from "@/components/icons";
+import { ClientProfileSheet } from "@/components/profile/client-profile-sheet";
 import {
   Avatar,
   AvatarFallback,
   AvatarImage,
 } from "@repo/ui/components/shadcn/avatar";
 import { Button } from "@repo/ui/components/shadcn/button";
+import { EditorialPagination } from "@/components/editorial-pagination";
 import { ClientDirectoryGridSkeleton } from "../../_components/freelancer-browse-skeletons";
 
 export function ClientDirectory() {
@@ -19,6 +20,7 @@ export function ClientDirectory() {
   const [draft, setDraft] = useState("");
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
+  const [selectedClientId, setSelectedClientId] = useState<number | null>(null);
   const query = useQuery({
     queryKey: ["client-directory", search, page],
     queryFn: async () =>
@@ -34,13 +36,21 @@ export function ClientDirectory() {
 
   return (
     <section className="space-y-5" aria-label={t("title")}>
-      <div>
-        <h2 className="text-lg font-semibold text-foreground">{t("title")}</h2>
-        <p className="mt-1 text-sm text-muted-foreground">{t("description")}</p>
+      <div className="border-b border-[var(--lp-ring)] pb-4">
+        <h2 className="text-xl font-medium tracking-[-0.02em] text-[var(--lp-fg)]">
+          {t("title")}
+        </h2>
+        <p className="mt-1 text-xs sm:text-sm text-[var(--lp-fg-muted)]">
+          {t("description")}
+        </p>
       </div>
-      <form onSubmit={submit} className="flex gap-2">
+
+      <form
+        onSubmit={submit}
+        className="flex flex-col gap-2 border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-2.5 sm:flex-row sm:items-center"
+      >
         <div className="relative min-w-0 flex-1">
-          <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-[var(--lp-fg-muted)]" />
           <label htmlFor="client-search" className="sr-only">
             {t("searchLabel")}
           </label>
@@ -50,12 +60,12 @@ export function ClientDirectory() {
             onChange={(event) => setDraft(event.target.value)}
             maxLength={100}
             placeholder={t("searchPlaceholder")}
-            className="h-11 w-full rounded-full border border-border bg-card pl-11 pr-4 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+            className="h-10 w-full rounded-none border border-[var(--lp-ring)] bg-[var(--lp-bg)] pr-4 pl-10 text-xs text-[var(--lp-fg)] placeholder:text-[var(--lp-fg-muted)] focus:border-[var(--lp-accent)] focus:outline-none sm:text-sm"
           />
         </div>
         <Button
           type="submit"
-          className="h-11 rounded-full bg-emerald-600 px-5 text-white hover:bg-emerald-700"
+          className="h-10 shrink-0 cursor-pointer rounded-none border border-[var(--lp-inv-bg)] bg-[var(--lp-inv-bg)] px-5 font-mono text-xs uppercase tracking-[0.08em] text-[var(--lp-inv-fg)] shadow-none transition-colors hover:border-[var(--lp-accent)] hover:bg-[var(--lp-accent)] hover:text-white"
         >
           {t("search")}
         </Button>
@@ -66,28 +76,32 @@ export function ClientDirectory() {
       ) : query.isError ? (
         <div
           role="alert"
-          className="rounded-2xl border border-border bg-card p-8 text-center"
+          className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] p-8 text-center"
         >
-          <p className="text-sm text-muted-foreground">{t("loadError")}</p>
+          <p className="text-sm text-[var(--lp-fg-muted)]">{t("loadError")}</p>
           <Button
             variant="outline"
-            className="mt-4 rounded-full"
+            className="mt-4 h-9 cursor-pointer rounded-none border-[var(--lp-ring)] font-mono text-xs uppercase tracking-[0.06em] shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
             onClick={() => void query.refetch()}
           >
             {t("retry")}
           </Button>
         </div>
       ) : query.data.data.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-border p-10 text-center">
-          <Search className="mx-auto mb-3 size-7 text-muted-foreground" />
-          <h3 className="font-semibold">{t("emptyTitle")}</h3>
-          <p className="mt-2 text-sm text-muted-foreground">
+        <div className="rounded-none border border-dashed border-[var(--lp-ring)] bg-[var(--lp-surface)] p-10 text-center">
+          <div className="mx-auto mb-3 flex size-11 items-center justify-center border border-[var(--lp-ring)] bg-[var(--lp-bg)] text-[var(--lp-fg-muted)]">
+            <Search className="size-5" />
+          </div>
+          <h3 className="text-base font-medium text-[var(--lp-fg)]">
+            {t("emptyTitle")}
+          </h3>
+          <p className="mt-1.5 text-xs text-[var(--lp-fg-muted)]">
             {t("emptyDescription")}
           </p>
           {search && (
             <Button
               variant="outline"
-              className="mt-4 rounded-full"
+              className="mt-4 h-9 cursor-pointer rounded-none border-[var(--lp-ring)] font-mono text-xs uppercase tracking-[0.06em] shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
               onClick={() => {
                 setDraft("");
                 setSearch("");
@@ -100,7 +114,10 @@ export function ClientDirectory() {
         </div>
       ) : (
         <>
-          <p className="text-sm text-muted-foreground" aria-live="polite">
+          <p
+            className="font-mono text-[11px] uppercase tracking-[0.06em] tabular-nums text-[var(--lp-fg-muted)]"
+            aria-live="polite"
+          >
             {t("results", { count: query.data.total })}
           </p>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -110,73 +127,65 @@ export function ClientDirectory() {
                 client.displayName?.trim() ||
                 t("unnamed");
               return (
-                <Link
+                <button
                   key={client.userId}
-                  href={`/clients/${client.userId}`}
-                  className="group flex flex-col rounded-2xl border border-border bg-card p-5 transition-colors hover:border-emerald-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                  type="button"
+                  onClick={() => setSelectedClientId(client.userId)}
+                  className="group flex cursor-pointer flex-col rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-5 text-left transition-colors hover:border-[var(--lp-accent)] hover:bg-[var(--lp-bg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--lp-accent)]"
                 >
-                  <div className="flex items-center gap-3">
-                    <Avatar className="size-12 shrink-0">
+                  <div className="flex items-center gap-3.5">
+                    <Avatar className="size-12 shrink-0 rounded-none border border-[var(--lp-ring)]">
                       <AvatarImage
                         src={client.avatarUrl ?? undefined}
                         alt={name}
+                        className="rounded-none object-cover"
                       />
-                      <AvatarFallback>
+                      <AvatarFallback className="rounded-none bg-[var(--lp-surface)] font-mono text-xs font-semibold text-[var(--lp-fg)]">
                         {name.slice(0, 2).toUpperCase()}
                       </AvatarFallback>
                     </Avatar>
                     <div className="min-w-0">
-                      <h3 className="break-words font-semibold text-foreground">
+                      <h3 className="break-words text-sm font-semibold text-[var(--lp-fg)] transition-colors group-hover:text-[var(--lp-accent)]">
                         {name}
                       </h3>
                       {client.displayName && client.displayName !== name && (
-                        <p className="truncate text-xs text-muted-foreground">
+                        <p className="truncate font-mono text-[11px] text-[var(--lp-fg-muted)]">
                           {client.displayName}
                         </p>
                       )}
                     </div>
                   </div>
-                  <p className="mb-5 mt-4 line-clamp-3 text-sm text-muted-foreground">
+                  <p className="mt-4 mb-5 line-clamp-3 text-xs leading-relaxed text-[var(--lp-fg-muted)] sm:text-sm">
                     {client.companyDescription?.trim() ||
                       client.bio?.trim() ||
                       t("noDescription")}
                   </p>
-                  <span className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-emerald-600 dark:text-emerald-400">
-                    {t("viewProfile")}
-                    <ChevronRight className="size-4" />
+                  <span className="mt-auto inline-flex w-full items-center justify-between border-t border-[var(--lp-ring)] pt-3 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--lp-fg-sub)] transition-colors group-hover:text-[var(--lp-accent)]">
+                    <span>{t("viewProfile")}</span>
+                    <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </span>
-                </Link>
+                </button>
               );
             })}
           </div>
-          {query.data.totalPages > 1 && (
-            <nav
-              aria-label={t("pagination")}
-              className="flex items-center justify-between gap-3 border-t border-border pt-4"
-            >
-              <Button
-                variant="outline"
-                className="rounded-full"
-                disabled={page === 1 || query.isFetching}
-                onClick={() => setPage((value) => value - 1)}
-              >
-                {t("previous")}
-              </Button>
-              <span className="text-sm text-muted-foreground">
-                {t("page", { page, total: query.data.totalPages })}
-              </span>
-              <Button
-                variant="outline"
-                className="rounded-full"
-                disabled={page >= query.data.totalPages || query.isFetching}
-                onClick={() => setPage((value) => value + 1)}
-              >
-                {t("next")}
-              </Button>
-            </nav>
-          )}
+          <EditorialPagination
+            currentPage={page}
+            totalPages={query.data.totalPages}
+            totalResults={query.data.total}
+            pageSize={12}
+            onPageChange={setPage}
+            isLoading={query.isFetching}
+            className="mt-4 border-t border-[var(--lp-ring)] pt-5"
+          />
         </>
       )}
+      <ClientProfileSheet
+        userId={selectedClientId}
+        open={selectedClientId !== null}
+        onOpenChange={(open) => {
+          if (!open) setSelectedClientId(null);
+        }}
+      />
     </section>
   );
 }

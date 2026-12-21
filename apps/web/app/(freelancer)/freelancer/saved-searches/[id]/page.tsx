@@ -1,7 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, Search, SlidersHorizontal } from "@/components/icons";
+import { ArrowLeft, Search } from "@/components/icons";
+import { DashboardPageHeader } from "@/components/dashboard-page-header";
 
 import savedSearchServerRequest from "@/apiRequests/saved-search.server";
 import {
@@ -92,66 +93,66 @@ export default async function FreelancerSavedSearchDetailPage({
   const filters = Object.entries(savedSearch.searchParams);
 
   return (
-    <div className="flex flex-1 flex-col bg-background font-sans min-h-0">
+    <div className="flex min-h-0 flex-1 flex-col bg-[#ffffff] font-sans text-[#090a0c] dark:bg-[#090a0c] dark:text-[#f0f2f5]">
       <main className="flex-1">
-        <section className="border-b border-border bg-background">
-          <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6 lg:px-8">
+        <DashboardPageHeader
+          containerClassName="max-w-3xl sm:px-6 lg:px-8"
+          breadcrumb={
             <Button
               asChild
               variant="ghost"
-              className="-ml-3 gap-2 text-foreground/70 hover:text-foreground"
+              className="-ml-3 gap-2 rounded-none font-mono text-xs uppercase tracking-[0.06em] text-[#686c72] hover:bg-transparent hover:text-[#0069d3] dark:text-[#9a9fa5] dark:hover:text-[#388efa]"
             >
               <Link href="/freelancer/saved-searches">
                 <ArrowLeft className="size-4" />
                 {t("breadcrumb")}
               </Link>
             </Button>
-            <div className="mt-4 flex items-start gap-4">
-              <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#0069D3] text-white">
-                <SlidersHorizontal className="size-6" />
-              </div>
-              <div>
-                <p className="text-xs font-medium text-[#0069D3]">
-                  {t("detailBadge")}
-                </p>
-                <h1 className="mt-1 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                  {savedSearch.name}
-                </h1>
-              </div>
-            </div>
-          </div>
-        </section>
+          }
+          eyebrow={
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#0069d3] dark:text-[#388efa]">
+              {t("detailBadge")}
+            </p>
+          }
+          title={savedSearch.name}
+        />
 
         <section className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
-          <div className="rounded-xl border border-border bg-card p-5 sm:p-6 shadow-xs">
-            <h2 className="text-base font-semibold text-foreground">
+          <div className="rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 sm:p-6 dark:border-white/10 dark:bg-[#121416]">
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#686c72] dark:text-[#9a9fa5]">
               {t("filtersTitle")}
             </h2>
             {filters.length ? (
               <dl className="mt-5 grid gap-3 sm:grid-cols-2">
                 {filters.map(([key, value]) => (
-                  <div key={key} className="rounded-lg bg-muted/60 px-4 py-3">
-                    <dt className="text-xs font-medium text-muted-foreground">
+                  <div
+                    key={key}
+                    className="rounded-none border border-[#090a0c]/10 bg-[#f4f5f7] px-4 py-3 dark:border-white/10 dark:bg-[#1a1d21]"
+                  >
+                    <dt className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
                       {filterName(key)}
                     </dt>
-                    <dd className="mt-1 break-words text-sm font-medium text-foreground">
+                    <dd className="mt-1 break-words text-sm font-medium">
                       {filterValue(key, value)}
                     </dd>
                   </div>
                 ))}
               </dl>
             ) : (
-              <div className="mt-5 rounded-lg bg-muted/60 px-4 py-5 text-sm text-muted-foreground">
+              <div className="mt-5 rounded-none border border-[#090a0c]/10 bg-[#f4f5f7] px-4 py-5 text-sm text-[#686c72] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
                 {t("allProjectsDefault")}
               </div>
             )}
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <Badge variant="secondary" className="w-fit font-normal">
+            <div className="mt-6 flex flex-col gap-3 border-t border-[#090a0c]/10 pt-5 sm:flex-row sm:items-center sm:justify-between dark:border-white/10">
+              <Badge
+                variant="secondary"
+                className="w-fit rounded-none border border-[#090a0c]/10 bg-[#f4f5f7] font-mono text-[11px] font-normal text-[#686c72] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#9a9fa5]"
+              >
                 {t("detailIdBadge", { id: savedSearch.id })}
               </Badge>
               <Button
                 asChild
-                className="bg-[#0069D3] text-white hover:bg-[#005bb8]"
+                className="h-10 rounded-none border border-[#090a0c] bg-[#090a0c] px-5 text-xs font-medium text-[#fafafa] shadow-none hover:border-[#0069d3] hover:bg-[#0069d3] dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
               >
                 <Link href={toFindWorkHref(savedSearch.searchParams)}>
                   <Search className="mr-2 size-4" />

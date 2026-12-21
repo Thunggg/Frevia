@@ -5,6 +5,7 @@ import authServerRequest from "@/apiRequests/auth.server";
 import contractServerRequest from "@/apiRequests/contract.server";
 import { ContractDetail } from "@/app/(client)/client/contracts/[slug]/_components/contract-detail";
 import { getBrowserSocketUrl } from "@/configs/validate-env";
+import "@/app/components/home-landing.css";
 
 export async function generateMetadata({
   params,
@@ -48,8 +49,8 @@ export default async function FreelancerContractDetailPage({
   const user = await authServerRequest.getMe();
 
   return (
-    <div className="min-h-full bg-background font-sans">
-      <div className="px-6 py-8 lg:px-8 max-w-7xl mx-auto">
+    <div className="frevia-landing min-h-full bg-[var(--lp-bg)] font-sans text-[var(--lp-fg)]">
+      <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-8 lg:px-10">
         <ContractDetail
           initialContract={contract}
           initialSharedFiles={sharedFiles}

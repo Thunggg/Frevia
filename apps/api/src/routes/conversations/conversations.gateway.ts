@@ -59,11 +59,23 @@ const TypingPayloadSchema = z.object({
 
 type SocketPayloadUser = { userId: number };
 
+const buildSocketCorsOrigins = (): string | string[] => {
+  const configured = envConfig.NEXT_URL?.trim();
+  if (!configured) return '*';
+  const origins = new Set<string>([configured]);
+  if (configured.includes('://localhost')) {
+    origins.add(configured.replace('://localhost', '://127.0.0.1'));
+  } else if (configured.includes('://127.0.0.1')) {
+    origins.add(configured.replace('://127.0.0.1', '://localhost'));
+  }
+  return Array.from(origins);
+};
+
 @Injectable()
 @WebSocketGateway({
   namespace: 'conversations',
   cors: {
-    origin: envConfig.NEXT_URL,
+    origin: buildSocketCorsOrigins(),
     credentials: true,
   },
 })

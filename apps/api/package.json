@@ -23,7 +23,7 @@
     "test:unit": "cross-env NODE_OPTIONS=--experimental-vm-modules jest --config ./test/jest-unit.json",
     "test:report": "node ./test/export-test-report.mjs",
     "seed": "infisical run --env=dev --path=/api --project-config-dir=../.. -- tsx ./src/seed-datas/index.ts",
-    "seed:permissions": "infisical run --env=dev --path=/api --project-config-dir=../.. -- tsx ./src/seed-datas/seed-permissions.ts",
+    "seed:permissions": "nest build && infisical run --env=dev --path=/api --project-config-dir=../.. -- node ./dist/src/seed-datas/seed-permissions.js",
     "seed:profile-demo": "infisical run --env=dev --path=/api --project-config-dir=../.. -- tsx ./src/seed-datas/seed-profile-demo.ts",
     "seed:account-profile-demo": "infisical run --env=dev --path=/api --project-config-dir=../.. -- tsx ./src/seed-datas/seed-account-profile-demo.ts",
     "seed:relationships-demo": "infisical run --env=dev --path=/api --project-config-dir=../.. -- tsx ./src/seed-datas/seed-relationships-demo.ts",

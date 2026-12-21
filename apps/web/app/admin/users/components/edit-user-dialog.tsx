@@ -39,10 +39,10 @@ import { useBackendMessage } from "@/hooks/use-backend-message";
 
 const EditUserFormSchema = z.object({
   email: z
-    .email(AuthMessage.INVALID_EMAIL)
+    .string()
     .trim()
     .toLowerCase()
-    .max(254, AuthMessage.INVALID_EMAIL),
+    .pipe(z.email(AuthMessage.INVALID_EMAIL).max(254)),
   fullName: z.string().trim().max(100, AuthMessage.FULLNAME_TOO_LONG),
   isBanned: z.boolean(),
 });

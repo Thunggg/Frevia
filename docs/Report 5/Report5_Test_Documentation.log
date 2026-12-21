@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  1 DEC 2026 17:59
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.28)  11 DEC 2026 15:40
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -618,6 +618,13 @@ Package tocloft Info: The document has section divisions on input line 64.
 \cfttabindent=\skip88
 \cfttabnumwidth=\skip89
 )
+(C:\Program Files\MiKTeX\tex/latex/xurl\xurl.sty
+Package: xurl 2022/01/09 v 0.10 modify URL breaks
+
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
+\Urlmuskip=\muskip17
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+))
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
 Package: hyperref 2025-07-12 v7.01o Hypertext links for LaTeX
 
@@ -694,11 +701,6 @@ Package hyperref Info: Backreferencing OFF on input line 4215.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4462.
 \c@Hy@tempcnt=\count303
-
-(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
-\Urlmuskip=\muskip17
-Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
-)
 LaTeX Info: Redefining \url on input line 4801.
 \XeTeXLinkMargin=\dimen184
 
@@ -763,12 +765,79 @@ Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
 \f@nch@widthR=\skip104
 \@temptokenb=\toks27
 )
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
+Package: amsmath 2025/07/09 v2.17z AMS math features
+\@mathmargin=\skip105
+
+For additional information on amsmath, use the `?' option.
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
+Package: amstext 2024/11/17 v2.01 AMS text
+
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks28
+\ex@=\dimen187
+))
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen188
+)
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count310
+LaTeX Info: Redefining \frac on input line 233.
+\uproot@=\count311
+\leftroot@=\count312
+LaTeX Info: Redefining \overline on input line 398.
+LaTeX Info: Redefining \colon on input line 409.
+\classnum@=\count313
+\DOTSCASE@=\count314
+LaTeX Info: Redefining \ldots on input line 495.
+LaTeX Info: Redefining \dots on input line 498.
+LaTeX Info: Redefining \cdots on input line 619.
+\Mathstrutbox@=\box57
+\strutbox@=\box58
+LaTeX Info: Redefining \big on input line 721.
+LaTeX Info: Redefining \Big on input line 722.
+LaTeX Info: Redefining \bigg on input line 723.
+LaTeX Info: Redefining \Bigg on input line 724.
+\big@size=\dimen189
+LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
+\macc@depth=\count315
+LaTeX Info: Redefining \bmod on input line 904.
+LaTeX Info: Redefining \pmod on input line 909.
+LaTeX Info: Redefining \smash on input line 939.
+LaTeX Info: Redefining \relbar on input line 969.
+LaTeX Info: Redefining \Relbar on input line 970.
+\c@MaxMatrixCols=\count316
+\dotsspace@=\muskip18
+\c@parentequation=\count317
+\dspbrk@lvl=\count318
+\tag@help=\toks29
+\row@=\count319
+\column@=\count320
+\maxfields@=\count321
+\andhelp@=\toks30
+\eqnshift@=\dimen190
+\alignsep@=\dimen191
+\tagshift@=\dimen192
+\tagwidth@=\dimen193
+\totwidth@=\dimen194
+\lineht@=\dimen195
+\@envbody=\toks31
+\multlinegap=\skip106
+\multlinetaggap=\skip107
+\mathdisplay@stack=\toks32
+LaTeX Info: Redefining \[ on input line 2950.
+LaTeX Info: Redefining \] on input line 2951.
+)
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty
 Package: amssymb 2013/01/14 v3.01 AMS font symbols
 
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty
 Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
-\@emptytoks=\toks28
 \symAMSa=\mathgroup6
 \symAMSb=\mathgroup7
 LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
@@ -776,53 +845,196 @@ LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 ))
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty
 Package: float 2001/11/08 v1.3d Float enhancements (AL)
-\c@float@type=\count310
-\float@exts=\toks29
-\float@box=\box57
-\@float@everytoks=\toks30
-\@floatcapt=\box58
+\c@float@type=\count322
+\float@exts=\toks33
+\float@box=\box59
+\@float@everytoks=\toks34
+\@floatcapt=\box60
 )
-Package hyperref Info: Option `colorlinks' set `true' on input line 29.
-LaTeX Font Info:    Trying to load font information for T1+ptm on input line 88
-.
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/mdframed\mdframed.sty
+Package: mdframed 2013/07/01 1.9b: mdframed
+
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/l3packages/xparse\xparse
+.sty (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/l3kernel\expl3.sty
+Package: expl3 2025-12-24 L3 programming layer (loader) 
+
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdft
+ex.def
+File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count323
+))
+Package: xparse 2025-10-09 L3 Experimental document command parser
+)
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/zref\zref-abspage.sty
+Package: zref-abspage 2026-09-16 v2.38 Module abspage for zref (HO)
+
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/zref\zref-base.sty
+Package: zref-base 2026-09-16 v2.38 Module base for zref (HO)
+
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/etexcmds\etexcmds.sty
+Package: etexcmds 2019/12/15 v1.7 Avoid name clashes with e-TeX commands (HO)
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/auxhook\auxhook.sty
+Package: auxhook 2019-12-17 v1.6 Hooks for auxiliary files (HO)
+)
+Package zref Info: New property list: main on input line 772.
+Package zref Info: New property: default on input line 773.
+Package zref Info: New property: page on input line 774.
+)
+\c@abspage=\count324
+Package zref Info: New property: abspage on input line 68.
+)
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/needspace\needspace.sty
+Package: needspace 2026/10/13 v1.3f reserve vertical space
+)
+\mdf@templength=\skip108
+\c@mdf@globalstyle@cnt=\count325
+\mdf@skipabove@length=\skip109
+\mdf@skipbelow@length=\skip110
+\mdf@leftmargin@length=\skip111
+\mdf@rightmargin@length=\skip112
+\mdf@innerleftmargin@length=\skip113
+\mdf@innerrightmargin@length=\skip114
+\mdf@innertopmargin@length=\skip115
+\mdf@innerbottommargin@length=\skip116
+\mdf@splittopskip@length=\skip117
+\mdf@splitbottomskip@length=\skip118
+\mdf@outermargin@length=\skip119
+\mdf@innermargin@length=\skip120
+\mdf@linewidth@length=\skip121
+\mdf@innerlinewidth@length=\skip122
+\mdf@middlelinewidth@length=\skip123
+\mdf@outerlinewidth@length=\skip124
+\mdf@roundcorner@length=\skip125
+\mdf@footenotedistance@length=\skip126
+\mdf@userdefinedwidth@length=\skip127
+\mdf@needspace@length=\skip128
+\mdf@frametitleaboveskip@length=\skip129
+\mdf@frametitlebelowskip@length=\skip130
+\mdf@frametitlerulewidth@length=\skip131
+\mdf@frametitleleftmargin@length=\skip132
+\mdf@frametitlerightmargin@length=\skip133
+\mdf@shadowsize@length=\skip134
+\mdf@extratopheight@length=\skip135
+\mdf@subtitleabovelinewidth@length=\skip136
+\mdf@subtitlebelowlinewidth@length=\skip137
+\mdf@subtitleaboveskip@length=\skip138
+\mdf@subtitlebelowskip@length=\skip139
+\mdf@subtitleinneraboveskip@length=\skip140
+\mdf@subtitleinnerbelowskip@length=\skip141
+\mdf@subsubtitleabovelinewidth@length=\skip142
+\mdf@subsubtitlebelowlinewidth@length=\skip143
+\mdf@subsubtitleaboveskip@length=\skip144
+\mdf@subsubtitlebelowskip@length=\skip145
+\mdf@subsubtitleinneraboveskip@length=\skip146
+\mdf@subsubtitleinnerbelowskip@length=\skip147
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/mdframed\md-frame-0.mdf
+File: md-frame-0.mdf 2013/07/01\ 1.9b: md-frame-0
+)
+\mdf@frametitlebox=\box61
+\mdf@footnotebox=\box62
+\mdf@splitbox@one=\box63
+\mdf@splitbox@two=\box64
+\mdf@splitbox@save=\box65
+\mdfsplitboxwidth=\skip148
+\mdfsplitboxtotalwidth=\skip149
+\mdfsplitboxheight=\skip150
+\mdfsplitboxdepth=\skip151
+\mdfsplitboxtotalheight=\skip152
+\mdfframetitleboxwidth=\skip153
+\mdfframetitleboxtotalwidth=\skip154
+\mdfframetitleboxheight=\skip155
+\mdfframetitleboxdepth=\skip156
+\mdfframetitleboxtotalheight=\skip157
+\mdffootnoteboxwidth=\skip158
+\mdffootnoteboxtotalwidth=\skip159
+\mdffootnoteboxheight=\skip160
+\mdffootnoteboxdepth=\skip161
+\mdffootnoteboxtotalheight=\skip162
+\mdftotallinewidth=\skip163
+\mdfboundingboxwidth=\skip164
+\mdfboundingboxtotalwidth=\skip165
+\mdfboundingboxheight=\skip166
+\mdfboundingboxdepth=\skip167
+\mdfboundingboxtotalheight=\skip168
+\mdf@freevspace@length=\skip169
+\mdf@horizontalwidthofbox@length=\skip170
+\mdf@verticalmarginwhole@length=\skip171
+\mdf@horizontalspaceofbox=\skip172
+\mdfsubtitleheight=\skip173
+\mdfsubsubtitleheight=\skip174
+\c@mdfcountframes=\count326
+
+****** mdframed patching \endmdf@trivlist
+
+****** -- success******
+
+\mdf@envdepth=\count327
+\c@mdf@env@i=\count328
+\c@mdf@env@ii=\count329
+\c@mdf@zref@counter=\count330
+Package zref Info: New property: mdf@pagevalue on input line 895.
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/soul\soul.sty
+Package: soul 2026-03-06 v3.2 Permit use of UTF-8 characters in soul (HO)
+
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/soul\soul-ori.sty
+Package: soul-ori 2026-03-06 v3.2 letterspacing/underlining (mf)
+\SOUL@word=\toks35
+\SOUL@lasttoken=\toks36
+\SOUL@syllable=\toks37
+\SOUL@cmds=\toks38
+\SOUL@buffer=\toks39
+\SOUL@token=\toks40
+\SOUL@syllgoal=\dimen196
+\SOUL@syllwidth=\dimen197
+\SOUL@charkern=\dimen198
+\SOUL@hyphkern=\dimen199
+\SOUL@dimen=\dimen256
+\SOUL@dimeni=\dimen257
+\SOUL@minus=\count331
+\SOUL@comma=\count332
+\SOUL@apo=\count333
+\SOUL@grave=\count334
+\SOUL@spaceskip=\skip175
+\SOUL@ttwidth=\dimen258
+\SOUL@uldp=\dimen259
+\SOUL@ulht=\dimen260
+))
+Package hyperref Info: Option `colorlinks' set `true' on input line 48.
+LaTeX Font Info:    Trying to load font information for T1+ptm on input line 10
+7.
 
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1ptm.fd
 File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
 )
-(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdft
-ex.def
-File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count311
-) (Report5_Test_Documentation.aux)
+(Report5_Test_Documentation.aux)
 \openout1 = `Report5_Test_Documentation.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 88.
-LaTeX Font Info:    ... okay on input line 88.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 88.
-LaTeX Font Info:    ... okay on input line 88.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 88.
-LaTeX Font Info:    ... okay on input line 88.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 88.
-LaTeX Font Info:    ... okay on input line 88.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 88.
-LaTeX Font Info:    ... okay on input line 88.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 88.
-LaTeX Font Info:    ... okay on input line 88.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 88.
-LaTeX Font Info:    ... okay on input line 88.
-LaTeX Font Info:    Checking defaults for T5/cmr/m/n on input line 88.
-LaTeX Font Info:    Trying to load font information for T5+cmr on input line 88
-.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 107.
+LaTeX Font Info:    ... okay on input line 107.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 107.
+LaTeX Font Info:    ... okay on input line 107.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 107.
+LaTeX Font Info:    ... okay on input line 107.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 107.
+LaTeX Font Info:    ... okay on input line 107.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 107.
+LaTeX Font Info:    ... okay on input line 107.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 107.
+LaTeX Font Info:    ... okay on input line 107.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 107.
+LaTeX Font Info:    ... okay on input line 107.
+LaTeX Font Info:    Checking defaults for T5/cmr/m/n on input line 107.
+LaTeX Font Info:    Trying to load font information for T5+cmr on input line 10
+7.
 
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/vntex\t5cmr.fd
 File: t5cmr.fd 1999/05/25 v2.5h Standard LaTeX font definitions
 )
-LaTeX Font Info:    ... okay on input line 88.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 88.
-LaTeX Font Info:    ... okay on input line 88.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 88.
-LaTeX Font Info:    ... okay on input line 88.
-\big@size=\dimen187
+LaTeX Font Info:    ... okay on input line 107.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 107.
+LaTeX Font Info:    ... okay on input line 107.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 107.
+LaTeX Font Info:    ... okay on input line 107.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -862,17 +1074,17 @@ LaTeX Font Info:    ... okay on input line 88.
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mki
 i
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count312
-\scratchdimen=\dimen188
-\scratchbox=\box59
-\nofMPsegments=\count313
-\nofMParguments=\count314
-\everyMPshowfont=\toks31
-\MPscratchCnt=\count315
-\MPscratchDim=\dimen189
-\MPnumerator=\count316
-\makeMPintoPDFobject=\count317
-\everyMPtoPDFconversion=\toks32
+\scratchcounter=\count335
+\scratchdimen=\dimen261
+\scratchbox=\box66
+\nofMPsegments=\count336
+\nofMParguments=\count337
+\everyMPshowfont=\toks41
+\MPscratchCnt=\count338
+\MPscratchDim=\dimen262
+\MPnumerator=\count339
+\makeMPintoPDFobject=\count340
+\everyMPtoPDFconversion=\toks42
 )
 (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-ba
 se.sty
@@ -888,15 +1100,15 @@ Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: float package is loaded.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring ON on input line 88.
+Package hyperref Info: Link coloring ON on input line 107.
  (Report5_Test_Documentation.out) (Report5_Test_Documentation.out)
 \@outlinefile=\write3
 \openout3 = `Report5_Test_Documentation.out'.
 
-<fpt_logo.png, id=85, 1284.8pt x 500.87125pt>
+<fpt_logo.png, id=89, 1284.8pt x 500.87125pt>
 File: fpt_logo.png Graphic file (type png)
 <use fpt_logo.png>
-Package pdftex.def Info: fpt_logo.png  used on input line 95.
+Package pdftex.def Info: fpt_logo.png  used on input line 114.
 (pdftex.def)             Requested size: 204.85846pt x 79.85825pt.
  [1
 
@@ -948,115 +1160,181 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.104 \newpage
-               [1] (Report5_Test_Documentation.lot)
+l.123 \newpage
+               [1] (Report5_Test_Documentation.lot
+Underfull \hbox (badness 2680) in paragraph at lines 14--14
+ \T1/cmtt/m/n/12 resume-job-description-fit \T1/ptm/m/n/12 judged pool (ex-act 
+same 61 pos-i-tive 
+ []
+
+)
 \tf@lot=\write5
 \openout5 = `Report5_Test_Documentation.lot'.
 
  [2] [3] [4] [5]
-Overfull \hbox (6.40157pt too wide) in paragraph at lines 224--225
-\T1/ptm/m/n/12 ment zones, to-gether with bilin-gual lo-cal-iza-tion (\T1/cmtt/
-m/n/12 en\T1/ptm/m/n/12 /\T1/cmtt/m/n/12 vi\T1/ptm/m/n/12 ) and re-spon-sive li
-ght/dark themes. 
+Underfull \hbox (badness 1028) in paragraph at lines 247--248
+\T1/ptm/m/n/12 ci-sion re-view es-ca-la-tion, ex-pert ar-bi-tra-tion with split
+ pay-outs, and post-contract
  []
 
 
-Overfull \hbox (4.46881pt too wide) in paragraph at lines 248--249
-[]\T1/ptm/b/n/12 In-charge: \T1/ptm/m/n/12 All De-vel-op-ers (\T1/cmtt/m/n/12 N
-guyen Tien Thuan\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 Vo Nhut Tin\T1/ptm/m/n/12 , \T
-1/cmtt/m/n/12 Tran Phat Tai\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 Nguyen
+Underfull \hbox (badness 4429) in paragraph at lines 269--270
+[]\T1/ptm/b/n/12 Native Mo-bile Clients and Multi-Replica Clus-ter-ing (LI-09, 
+LI-13): \T1/ptm/m/n/12 Na-tive
+ []
+
+
+Underfull \hbox (badness 1540) in paragraph at lines 269--270
+\T1/ptm/m/n/12 iOS/Android mo-bile ap-pli-ca-tions, multi-node hor-i-zon-tal lo
+ad bal-anc-ing, sticky ses-
  []
 
 [6]
-Underfull \hbox (badness 10000) in paragraph at lines 252--252
+Underfull \hbox (badness 2050) in paragraph at lines 281--282
+[]\T1/ptm/b/n/12 In-charge: \T1/ptm/m/n/12 All De-vel-op-ers (\T1/cmtt/m/n/12 N
+guyen Tien Thuan\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 Vo Nhut Tin\T1/ptm/m/n/12 , \T
+1/cmtt/m/n/12 Tran Phat Tai\T1/ptm/m/n/12 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 285--285
 \T1/cmtt/m/n/12 ForumPostsService\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 IdentityVerif
 icationsAdminService\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 AuthService\T1/ptm/m/n/12 
 ,
  []
 
 
-Underfull \hbox (badness 1675) in paragraph at lines 252--252
+Underfull \hbox (badness 1675) in paragraph at lines 285--285
 \T1/cmtt/m/n/12 UsersService\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 ExpertProfileServi
 ce\T1/ptm/m/n/12 , \T1/cmtt/m/n/12 BannersAdminService\T1/ptm/m/n/12 , \T1/cmtt
 /m/n/12 SkillsAdmin
  []
 
-
-Overfull \hbox (27.52284pt too wide) in paragraph at lines 260--261
-\T1/ptm/m/n/12 cov-er-age), sup-ple-mented by the live back-end Jest run (\T1/c
-mtt/m/n/12 Report5_Unit_Test_Backend.html\T1/ptm/m/n/12 :
- []
-
-
-Overfull \hbox (1.02023pt too wide) in paragraph at lines 270--271
-[]\T1/ptm/b/n/12 Infrastructure: \T1/ptm/m/n/12 Docker Com-pose stack run-ning 
-NestJS 11 API (\T1/cmtt/m/n/12 localhost:3002\T1/ptm/m/n/12 ), Next.js
- []
-
-
-Underfull \hbox (badness 1924) in paragraph at lines 273--273
+[7]
+Underfull \hbox (badness 1924) in paragraph at lines 306--306
 \T1/ptm/m/n/12 unique con-straints, soft-delete fil-ter-ing (\T1/cmtt/m/n/12 de
 letedAt\T1/ptm/m/n/12 ), and trans-ac-tional roll-back
  []
 
-[7] [8] [9] [10]
-Overfull \hbox (2.64377pt too wide) in paragraph at lines 388--389
+[8] [9] [10]
+Underfull \hbox (badness 7468) in paragraph at lines 421--422
 []\T1/ptm/b/n/12 Localization & Cross-Browser Test-ing: \T1/ptm/m/n/12 Run-ning
- au-to-mated i18n checks (\T1/cmtt/m/n/12 check-i18n
+ au-to-mated i18n checks
  []
 
 
-Overfull \hbox (8.32957pt too wide) in paragraph at lines 392--393
+Underfull \hbox (badness 2922) in paragraph at lines 425--426
 []\T1/ptm/m/n/12 100% of unau-tho-rized re-quests are blocked with \T1/cmtt/m/n
-/12 401 Unauthorized \T1/ptm/m/n/12 or \T1/cmtt/m/n/12 403 Forbidden\T1/ptm/m/n
-/12 . 
+/12 401 Unauthorized \T1/ptm/m/n/12 or \T1/cmtt/m/n/12 403
  []
 
 [11] [12] [13] [14] [15] [16]
-Overfull \hbox (8.06311pt too wide) in paragraph at lines 514--515
-\T1/ptm/m/it/12 Note: Unit and Sys-tem Test-ing to-tals match \T1/cmtt/m/it/12 
-Report5_Unit Test.xls \T1/ptm/m/it/12 (v2.4) and \T1/cmtt/m/it/12 Report5_Test
- []
+Overfull \vbox (38.8406pt too high) has occurred while \output is active []
+
 
 [17]
-Overfull \hbox (1.5469pt too wide) in paragraph at lines 540--541
-[]\T1/ptm/m/n/12 Based on the recorded test re-sults across 2,005 unit test cas
-es (1,972 passed, 33 untested),
+Underfull \hbox (badness 4108) in paragraph at lines 548--549
+\T1/ptm/m/it/12 Note: Unit and Sys-tem Test-ing to-tals match \T1/cmtt/m/it/12 
+Report5_Unit Test.xls \T1/ptm/m/it/12 (v2.5) and
  []
 
-[18] (Report5_Test_Documentation.aux)
+[18]
+Underfull \hbox (badness 3872) in paragraph at lines 579--581
+[]\T1/ptm/m/n/12 Face ver-i-fi-ca-tion ex-tracts L2-normalized 512-dimensional 
+Ar-c-Face em-bed-dings
+ []
+
+
+Package caption Warning: The option `hypcap=true' will be ignored for this
+(caption)                particular \caption on input line 586.
+See the caption package documentation for explanation.
+
+
+Package caption Warning: The option `hypcap=true' will be ignored for this
+(caption)                particular \caption on input line 599.
+See the caption package documentation for explanation.
+
+
+Package caption Warning: The option `hypcap=true' will be ignored for this
+(caption)                particular \caption on input line 616.
+See the caption package documentation for explanation.
+
+LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <12> not available
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 631.
+
+Underfull \hbox (badness 4713) in paragraph at lines 632--633
+[]\T1/ptm/b/n/12 Per-Field CCCD OCR & QR Cross-Validation (\T1/cmtt/m/n/12 OCRS
+ervice \T1/ptm/b/n/12 [Rapi-dOCR] +
+ []
+
+
+Package caption Warning: The option `hypcap=true' will be ignored for this
+(caption)                particular \caption on input line 636.
+See the caption package documentation for explanation.
+
+LaTeX Font Info:    Font shape `T1/cmtt/bx/it' in size <12> not available
+(Font)              Font shape `T1/cmtt/m/it' tried instead on input line 652.
+
+Package caption Warning: The option `hypcap=true' will be ignored for this
+(caption)                particular \caption on input line 665.
+See the caption package documentation for explanation.
+
+
+Underfull \hbox (badness 1147) in paragraph at lines 684--685
+[]\T1/ptm/m/n/12 The de-ployed mul-ti-lin-gual \T1/cmtt/m/n/12 AIModerationCont
+ent \T1/ptm/m/n/12 pipeline routes in-com-ing text
+ []
+
+
+Package caption Warning: The option `hypcap=true' will be ignored for this
+(caption)                particular \caption on input line 688.
+See the caption package documentation for explanation.
+
+
+Package caption Warning: The option `hypcap=true' will be ignored for this
+(caption)                particular \caption on input line 706.
+See the caption package documentation for explanation.
+
+[19] [20] [21]
+Package mdframed Info: Box was splittet wrong
+ starting loop to iterate the splitting point
+(mdframed)              on input line 727.
+ [22] [23] [24] [25] [26] [27] (Report5_Test_Documentation.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
 Package rerunfilecheck Info: File `Report5_Test_Documentation.out' has not chan
 ged.
-(rerunfilecheck)             Checksum: 10F2A7BC29B0635A2CD107B8877CE157;2884.
+(rerunfilecheck)             Checksum: FEE1A248B209DF9F591A0C66C0665401;3091.
  ) 
 Here is how much of TeX's memory you used:
- 15227 strings out of 467871
- 243403 string characters out of 5418860
- 685317 words of memory out of 5000000
- 43810 multiletter control sequences out of 15000+600000
- 706945 words of font info for 152 fonts, out of 8000000 for 9000
+ 17190 strings out of 467871
+ 277974 string characters out of 5418860
+ 864302 words of memory out of 5000000
+ 45666 multiletter control sequences out of 15000+600000
+ 722722 words of font info for 178 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,17n,83p,926b,701s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 76i,17n,83p,1432b,716s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecit1
-200.pk> <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\
-ectt0800.pk> <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dp
-i600\ectt1000.pk> <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/
-ec/dpi600\ectt1200.pk> <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jkna
-ppen/ec/dpi600\ectt1095.pk><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/t
-ype1/public/amsfonts/cm/cmmi10.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX
-/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/ASUS/AppData/Local/Program
-s/MiKTeX/fonts/type1/public/amsfonts/symbols/msam10.pfb><C:/Users/ASUS/AppData/
-Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/ASUS/AppData/L
-ocal/Programs/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/Users/ASUS/AppData/L
-ocal/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/ASUS/AppData/Lo
-cal/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on Report5_Test_Documentation.pdf (19 pages, 261504 bytes).
+000.pk> <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\
+ecit1200.pk> <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dp
+i600\ectt0800.pk> <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/
+ec/dpi600\ectt1000.pk> <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jkna
+ppen/ec/dpi600\ectt1095.pk> <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour
+/jknappen/ec/dpi600\ectt1200.pk><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fo
+nts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/ASUS/AppData/Local/Programs/M
+iKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/ASUS/AppData/Local/Pro
+grams/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/ASUS/AppData/L
+ocal/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msam10.pfb><C:/Users/A
+SUS/AppData/Local/Programs/MiKTeX/fonts/type1/urw/symbol/usyr.pfb><C:/Users/ASU
+S/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/ASUS
+/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/Users/ASUS
+/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/ASUS/
+AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
+Output written on Report5_Test_Documentation.pdf (28 pages, 350170 bytes).
 PDF statistics:
- 441 PDF objects out of 1000 (max. 8388607)
- 55 named destinations out of 1000 (max. 500000)
- 174 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 617 PDF objects out of 1000 (max. 8388607)
+ 78 named destinations out of 1000 (max. 500000)
+ 182 words of extra memory for PDF output out of 10000 (max. 10000000)
 

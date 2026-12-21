@@ -55,8 +55,8 @@ export function ContractCard({
           {/* White Contract Paper */}
           <div className="
             relative h-full w-[68%] max-w-[190px]
-            overflow-hidden bg-white
-            px-3 py-2.5 shadow-xs
+            overflow-hidden border border-[#090a0c]/10 bg-white
+            px-3 py-2.5
             transition-transform duration-300
             group-hover:scale-[1.03]
           ">
@@ -185,11 +185,12 @@ export function ContractCard({
         delay: Math.min(index * 0.04, 0.25),
       }}
       className="
-        group overflow-hidden rounded-md
-        border border-border/70 bg-card
-        shadow-xs transition-all duration-200
-        hover:-translate-y-0.5
-        hover:shadow-md
+        group overflow-hidden rounded-none
+        border border-[#090a0c]/12 bg-[#ffffff]
+        transition-colors duration-150
+        hover:border-[#0069d3]
+        dark:border-white/10 dark:bg-[#121416]
+        dark:hover:border-[#388efa]
       "
     >
       {canViewDetail ? (

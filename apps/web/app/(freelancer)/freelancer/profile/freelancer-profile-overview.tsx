@@ -38,7 +38,7 @@ export type FreelancerProfileOverviewProps = {
 };
 
 const panelClassName =
-  "min-w-0 rounded-2xl border border-border bg-card p-5 sm:p-7";
+  "min-w-0 rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 dark:border-white/10 dark:bg-[#121416] sm:p-7";
 
 function OverviewSection({
   title,
@@ -51,8 +51,8 @@ function OverviewSection({
 }) {
   return (
     <section className={panelClassName}>
-      <h3 className="mb-5 flex items-center gap-2.5 text-base font-semibold text-foreground">
-        <span className="text-muted-foreground" aria-hidden="true">
+      <h3 className="mb-5 flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
+        <span className="text-[#686c72] dark:text-[#9a9fa5]" aria-hidden="true">
           {icon}
         </span>
         {title}
@@ -117,18 +117,18 @@ export function FreelancerProfileOverview({
 
   const list = (values: string[] | null | undefined, empty: string) =>
     values?.length ? (
-      <ul className="divide-y divide-border">
+      <ul className="divide-y divide-[#090a0c]/10 dark:divide-white/10">
         {values.map((value, index) => (
           <li
             key={`${index}-${value}`}
-            className="whitespace-pre-line break-words py-4 text-sm leading-relaxed first:pt-0 last:pb-0"
+            className="whitespace-pre-line break-words py-4 text-sm leading-relaxed text-[#4b5563] first:pt-0 last:pb-0 dark:text-[#c7ccd2]"
           >
             {value}
           </li>
         ))}
       </ul>
     ) : (
-      <p className="text-sm leading-relaxed text-muted-foreground">{empty}</p>
+      <p className="text-sm leading-relaxed text-[#686c72] dark:text-[#9a9fa5]">{empty}</p>
     );
 
   return (
@@ -138,9 +138,9 @@ export function FreelancerProfileOverview({
         aria-label={t("profileSummary")}
       >
         <div className="flex items-start justify-between gap-4">
-          <Avatar className="size-24 border border-border">
+          <Avatar className="size-24 rounded-none border border-[#090a0c]/12 dark:border-white/10">
             <AvatarImage src={account.avatarUrl ?? undefined} alt={name} />
-            <AvatarFallback className="bg-primary/10 text-3xl font-semibold text-primary">
+            <AvatarFallback className="rounded-none bg-[#0069d3]/10 font-mono text-3xl font-semibold text-[#0069d3] dark:bg-[#388efa]/15 dark:text-[#388efa]">
               {name.slice(0, 1).toUpperCase()}
             </AvatarFallback>
           </Avatar>
@@ -148,6 +148,7 @@ export function FreelancerProfileOverview({
             <Button
               size="icon"
               variant="outline"
+              className="rounded-none border-[#090a0c]/15 bg-transparent hover:border-[#0069d3] hover:text-[#0069d3] dark:border-white/12 dark:hover:border-[#388efa] dark:hover:text-[#388efa]"
               onClick={onEditPersonal}
               aria-label={t("editPersonal")}
             >
@@ -156,17 +157,17 @@ export function FreelancerProfileOverview({
           )}
         </div>
         <div>
-          <h2 className="break-words text-2xl font-semibold tracking-tight text-foreground">
+          <h2 className="break-words text-2xl font-semibold tracking-tight text-[#090a0c] dark:text-[#f0f2f5]">
             {name}
           </h2>
           {isPending ? (
-            <Skeleton className="mt-2 h-4 w-40" />
+            <Skeleton className="mt-2 h-4 w-40 rounded-none" />
           ) : (
-            <p className="mt-2 break-words text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-2 break-words text-sm leading-relaxed text-[#4b5563] dark:text-[#c7ccd2]">
               {professional?.title || t("headlineEmpty")}
             </p>
           )}
-          <p className="mt-2 break-all text-xs text-muted-foreground">
+          <p className="mt-2 break-all font-mono text-xs text-[#686c72] dark:text-[#9a9fa5]">
             {account.email}
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
@@ -176,8 +177,8 @@ export function FreelancerProfileOverview({
                 variant="secondary"
                 className={
                   role.isPrimary
-                    ? "bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-200"
-                    : undefined
+                    ? "rounded-none border border-[#0069d3]/30 bg-[#0069d3]/10 font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-[#0069d3] dark:border-[#388efa]/30 dark:bg-[#388efa]/15 dark:text-[#388efa]"
+                    : "rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-[#4b5563] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#9a9fa5]"
                 }
               >
                 {tRole.has(role.name) ? tRole(role.name) : role.name}
@@ -193,7 +194,7 @@ export function FreelancerProfileOverview({
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-2 text-xs font-medium transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="inline-flex items-center gap-1.5 rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-2.5 py-2 font-mono text-[11px] font-medium text-[#090a0c] transition-colors hover:border-[#0069d3] hover:text-[#0069d3] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#0069d3] dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:hover:border-[#388efa] dark:hover:text-[#388efa]"
               >
                 <ExternalLink className="size-3.5" aria-hidden="true" />
                 {tPlatform.has(link.platform)
@@ -206,7 +207,7 @@ export function FreelancerProfileOverview({
         {canEditSocial && !links.length && (
           <Button
             variant="link"
-            className="h-auto p-0 text-sm text-[#0069D3] dark:text-blue-300"
+            className="h-auto p-0 font-mono text-xs uppercase tracking-[0.06em] text-[#0069d3] dark:text-[#388efa]"
             onClick={onEditSocial}
           >
             {t("addSocialLinks")}{" "}
@@ -216,16 +217,16 @@ export function FreelancerProfileOverview({
         {canDownloadCv && professional?.cvFileName && (
           <a
             href={`/api/backend/profiles/${profileId}/cv/file`}
-            className="flex min-w-0 items-center gap-2 text-sm font-medium underline underline-offset-4 hover:text-[#0069D3] dark:hover:text-blue-300"
+            className="flex min-w-0 items-center gap-2 font-mono text-xs font-medium underline underline-offset-4 hover:text-[#0069d3] dark:hover:text-[#388efa]"
           >
             <FileText className="size-4 shrink-0" aria-hidden="true" />
             <span>{t("viewCv")}</span>
           </a>
         )}
-        <div className="space-y-3 border-t border-border pt-6">
-          <div className="flex justify-between gap-3 text-xs font-medium">
-            <span className="text-muted-foreground">{t("completion")}</span>
-            <span className="tabular-nums">{completion}%</span>
+        <div className="space-y-3 border-t border-[#090a0c]/12 pt-6 dark:border-white/10">
+          <div className="flex justify-between gap-3 font-mono text-[11px] font-medium uppercase tracking-[0.06em]">
+            <span className="text-[#686c72] dark:text-[#9a9fa5]">{t("completion")}</span>
+            <span className="tabular-nums text-[#090a0c] dark:text-[#f0f2f5]">{completion}%</span>
           </div>
           <div
             role="progressbar"
@@ -233,20 +234,20 @@ export function FreelancerProfileOverview({
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={completion}
-            className="h-1.5 overflow-hidden rounded-full bg-muted"
+            className="h-1.5 overflow-hidden rounded-none bg-[#f4f5f7] dark:bg-[#1a1d21]"
           >
             <div
-              className="h-full rounded-full bg-[#0069D3] dark:bg-blue-400"
+              className="h-full rounded-none bg-[#0069d3] dark:bg-[#388efa]"
               style={{ width: `${completion}%` }}
             />
           </div>
-          <p className="text-xs leading-relaxed text-muted-foreground">
+          <p className="text-xs leading-relaxed text-[#686c72] dark:text-[#9a9fa5]">
             {t("completionHint")}
           </p>
           {canEditProfessional && (
             <Button
               variant="outline"
-              className="mt-1 w-full"
+              className="mt-1 h-9 w-full cursor-pointer rounded-none border-[#090a0c]/15 bg-transparent font-mono text-[11px] font-medium uppercase tracking-[0.06em] hover:border-[#0069d3] hover:text-[#0069d3] dark:border-white/12 dark:hover:border-[#388efa] dark:hover:text-[#388efa]"
               onClick={onEditProfessional}
             >
               {t("editProfessional")}{" "}
@@ -263,17 +264,17 @@ export function FreelancerProfileOverview({
             role="status"
             aria-label={t("loading")}
           >
-            <Skeleton className="h-5 w-28" />
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-4/5" />
-            <Skeleton className="h-4 w-2/3" />
+            <Skeleton className="h-5 w-28 rounded-none" />
+            <Skeleton className="h-4 w-full rounded-none" />
+            <Skeleton className="h-4 w-4/5 rounded-none" />
+            <Skeleton className="h-4 w-2/3 rounded-none" />
           </div>
         ) : isError ? (
           <div className={panelClassName} role="alert">
             <p className="text-sm text-destructive">{t("loadFailed")}</p>
             <Button
               variant="outline"
-              className="mt-4"
+              className="mt-4 h-9 rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
               onClick={() => void refetch()}
               disabled={isFetching}
             >
@@ -292,17 +293,18 @@ export function FreelancerProfileOverview({
               />
             )}
             {data.failed && (
-              <p className="text-sm text-muted-foreground" role="status">
+              <p className="text-sm text-[#686c72] dark:text-[#9a9fa5]" role="status">
                 {t("reviewUnavailable")}
               </p>
             )}
             <section className={`${panelClassName} space-y-5`}>
               <div className="flex items-center justify-between gap-4">
-                <h3 className="text-base font-semibold">{t("about")}</h3>
+                <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">{t("about")}</h3>
                 {canEditProfessional && (
                   <Button
                     size="sm"
                     variant="ghost"
+                    className="h-8 rounded-none font-mono text-[11px] uppercase tracking-[0.06em]"
                     onClick={onEditProfessional}
                   >
                     <Pencil className="size-3.5" aria-hidden="true" />{" "}
@@ -310,11 +312,11 @@ export function FreelancerProfileOverview({
                   </Button>
                 )}
               </div>
-              <p className="whitespace-pre-line break-words text-sm leading-7 text-muted-foreground">
+              <p className="whitespace-pre-line break-words text-sm leading-7 text-[#4b5563] dark:text-[#c7ccd2]">
                 {account.bio || t("aboutEmpty")}
               </p>
               {availability && (
-                <div className="flex items-center gap-2 border-t border-border pt-4 text-xs text-muted-foreground">
+                <div className="flex items-center gap-2 border-t border-[#090a0c]/10 pt-4 font-mono text-xs text-[#686c72] dark:border-white/10 dark:text-[#9a9fa5]">
                   <BriefcaseBusiness className="size-4" aria-hidden="true" />
                   {tAvailability(availability)}
                 </div>
@@ -331,11 +333,12 @@ export function FreelancerProfileOverview({
               icon={<Award className="size-4" />}
             >
               {data.skills === null ? (
-                <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+                <div className="flex flex-wrap items-center gap-3 text-sm text-[#686c72] dark:text-[#9a9fa5]">
                   {t("skillsFailed")}
                   <Button
                     size="sm"
                     variant="outline"
+                    className="h-8 rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
                     disabled={isFetching}
                     onClick={() => void refetch()}
                   >
@@ -348,7 +351,7 @@ export function FreelancerProfileOverview({
                     <li key={item.id} className="min-w-0 max-w-full">
                       <Badge
                         variant="outline"
-                        className="max-w-full whitespace-normal break-words rounded-full px-3 py-1.5 text-sm font-normal"
+                        className="max-w-full whitespace-normal break-words rounded-none border-[#090a0c]/15 bg-[#f4f5f7] px-3 py-1.5 font-mono text-xs font-medium text-[#090a0c] dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#f0f2f5]"
                       >
                         {item.skill.name}
                       </Badge>
@@ -356,7 +359,7 @@ export function FreelancerProfileOverview({
                   ))}
                 </ul>
               ) : (
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-[#686c72] dark:text-[#9a9fa5]">
                   {t("skillsEmpty")}
                 </p>
               )}

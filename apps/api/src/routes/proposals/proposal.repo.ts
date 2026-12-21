@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Optional } from '@nestjs/common';
 import {
   HiringType,
   JobStatus,
@@ -6,6 +6,7 @@ import {
   NotificationType,
   Prisma,
   ProposalStatus,
+  VerificationStatus,
 } from '@prisma/client';
 import {
   CreateProposalBodyType,
@@ -22,6 +23,7 @@ import {
 } from '@shared/types';
 
 import { PrismaService } from '../../shared/services/prisma.service';
+import { NotificationRealtimeService } from '../../shared/services/notification-realtime.service';
 import {
   ProposalJobPositionsFilledException,
   ProposalNotSubmittedException,
@@ -78,13 +80,18 @@ const proposalDetailSelect = {
 
 @Injectable()
 export class ProposalRepository {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    @Optional() private readonly realtime?: NotificationRealtimeService,
+  ) {}
 
   async findJobForProposal(jobId: number) {
     return this.prisma.job.findUnique({
       where: { id: jobId },
       select: {
         id: true,
+        title: true,
+        slug: true,
         clientId: true,
         status: true,
         budgetMin: true,
@@ -103,8 +110,26 @@ export class ProposalRepository {
   async findFreelancerStatus(userId: number) {
     return this.prisma.user.findUnique({
       where: { id: userId },
-      select: { isBanned: true, deletedAt: true },
+      select: {
+        isBanned: true,
+        deletedAt: true,
+        email: true,
+        profile: { select: { displayName: true } },
+      },
     });
+  }
+
+  async isIdentityVerified(userId: number): Promise<boolean> {
+    const approvedDocument = await this.prisma.idVerificationDocument.findFirst(
+      {
+        where: {
+          userId,
+          status: VerificationStatus.APPROVED,
+        },
+        select: { id: true },
+      },
+    );
+    return Boolean(approvedDocument);
   }
 
   async countProposalsByFreelancerAndJob(
@@ -581,7 +606,7 @@ export class ProposalRepository {
         },
       });
 
-      await tx.notification.create({
+      const notification = await tx.notification.create({
         data: {
           userId: freelancerId,
           type: NotificationType.PROPOSAL_ACCEPTED,
@@ -602,7 +627,21 @@ export class ProposalRepository {
         select: proposalSelect,
       });
 
-      return this.normalize(proposal);
+      return { normalized: this.normalize(proposal), notification };
+    }).then(({ normalized, notification }) => {
+      if (notification) {
+        this.realtime?.emit(notification.userId, {
+          id: notification.id,
+          userId: notification.userId,
+          type: notification.type,
+          title: notification.title,
+          message: notification.message,
+          data: notification.data,
+          isRead: notification.isRead,
+          createdAt: notification.createdAt,
+        });
+      }
+      return normalized;
     });
   }
 

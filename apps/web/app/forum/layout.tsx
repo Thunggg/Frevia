@@ -27,11 +27,11 @@ export default async function ForumLayout({
   // Guest & Admin/Staff: public site header/footer (khong dung Client/Freelancer sidebar)
   if (role === 'GUEST' || role === 'STAFF') {
     return (
-      <div className="flex min-h-dvh flex-col bg-background font-sans">
+      <div className="flex min-h-dvh flex-col bg-white text-[#090a0c] dark:bg-[#090a0c] dark:text-[#f0f2f5] font-sans">
         <ForumTheme />
-        <Header role={role} />
+        <Header role={role} variant="landing" />
         <main className="flex-1">{children}</main>
-        <Footer />
+        <Footer variant="landing" />
       </div>
     );
   }
@@ -42,7 +42,7 @@ export default async function ForumLayout({
     <>
       <style>{`html, body { overflow: hidden; }`}</style>
       <ForumTheme />
-      <div className="flex h-dvh overflow-hidden bg-background font-sans">
+      <div className="flex h-dvh flex-col overflow-hidden bg-[#ffffff] font-sans text-[#090a0c] md:flex-row dark:bg-[#090a0c] dark:text-[#f0f2f5]">
         <Sidebar />
         <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
           <main className="flex min-h-0 flex-1 flex-col overflow-y-auto">

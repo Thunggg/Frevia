@@ -5,7 +5,7 @@ import { envConfig } from "@/configs/validate-env";
 import type { RecommendedJobResponseType } from "@shared/types";
 
 export const recommendationServerRequest = {
-  async getRecommendedJobs(limit: number = 10): Promise<RecommendedJobResponseType | null> {
+  async getRecommendedJobs(limit: number = 5): Promise<RecommendedJobResponseType | null> {
     const baseUrl = envConfig?.NESTJS_API_URL;
     if (!baseUrl) return null;
 

@@ -5,6 +5,7 @@ import {
 import { RoleName } from '@shared/types';
 import { ProfileRepository } from './profile.repo';
 import { ProfileService } from './profile.service';
+import { AppNotificationService } from '../../shared/services/app-notification.service';
 import { CloudinaryService } from '../../shared/services/cloudinary.service';
 import { AiCvAnalyzerService } from '../../shared/services/ai-cv-analyzer.service';
 import { SkillResolverService } from '../../shared/services/skill-resolver.service';
@@ -139,23 +140,35 @@ describe('ProfileService CV', () => {
     findPendingCvAnalysis: jest.Mock;
     findCvAnalysisById: jest.Mock;
     discardCvAnalysis: jest.Mock;
+    discardPendingCvAnalyses: jest.Mock;
     confirmCvAnalysis: jest.Mock;
   };
   let cloudinary: {
     isConfigured: jest.Mock;
     uploadFile: jest.Mock;
+    uploadAuthenticatedFile: jest.Mock;
+    getSignedAuthenticatedUrl: jest.Mock;
     deleteFile: jest.Mock;
   };
   let cvAnalyzer: {
     analyze: jest.Mock;
     extractSkills: jest.Mock;
+    enqueueParseJob: jest.Mock;
+    getParseJobStatus: jest.Mock;
+    cancelParseJob: jest.Mock;
   };
   let skillResolver: {
     resolveSkills: jest.Mock;
     resolveSkillEntries: jest.Mock;
   };
+  let profileRevisionService: {
+    submitCvImport: jest.Mock;
+  };
   let recommendationIndex: {
     enqueueAndProcess: jest.Mock;
+  };
+  let appNotification: {
+    send: jest.Mock;
   };
   let service: ProfileService;
 
@@ -172,31 +185,49 @@ describe('ProfileService CV', () => {
       findPendingCvAnalysis: jest.fn(),
       findCvAnalysisById: jest.fn(),
       discardCvAnalysis: jest.fn(),
+      discardPendingCvAnalyses: jest.fn().mockResolvedValue(undefined),
       confirmCvAnalysis: jest.fn(),
     };
     cloudinary = {
       isConfigured: jest.fn().mockReturnValue(false),
       uploadFile: jest.fn(),
+      uploadAuthenticatedFile: jest.fn(),
+      getSignedAuthenticatedUrl: jest.fn().mockReturnValue({
+        url: 'https://api.cloudinary.com/v1_1/example/raw/download?signature=sig&expires_at=9999999999',
+        expiresAt: '2026-12-08T00:05:00.000Z',
+        expiresInSeconds: 300,
+      }),
       deleteFile: jest.fn().mockResolvedValue(undefined),
     };
     cvAnalyzer = {
       analyze: jest.fn(),
       extractSkills: jest.fn(),
+      enqueueParseJob: jest.fn(),
+      getParseJobStatus: jest.fn(),
+      cancelParseJob: jest.fn().mockResolvedValue(undefined),
     };
     skillResolver = {
       resolveSkills: jest.fn().mockResolvedValue([]),
       resolveSkillEntries: jest.fn().mockResolvedValue([]),
     };
+    profileRevisionService = {
+      submitCvImport: jest.fn(),
+    };
     recommendationIndex = {
       enqueueAndProcess: jest.fn().mockResolvedValue(undefined),
+    };
+    appNotification = {
+      send: jest.fn().mockResolvedValue(null),
     };
     service = new ProfileService(
       repository as unknown as ProfileRepository,
       cloudinary as unknown as CloudinaryService,
       cvAnalyzer as unknown as AiCvAnalyzerService,
       skillResolver as unknown as SkillResolverService,
-      {} as ProfileRevisionService,
+      profileRevisionService as unknown as ProfileRevisionService,
       recommendationIndex as unknown as EmbeddingOutboxService,
+      undefined,
+      appNotification as unknown as AppNotificationService,
     );
   });
 
@@ -307,30 +338,34 @@ describe('ProfileService CV', () => {
       });
     });
 
-    it('uploads to Cloudinary and deletes the replaced file when configured', async () => {
+    it('uploads to Cloudinary as an authenticated asset and deletes the replaced file when configured', async () => {
       cloudinary.isConfigured.mockReturnValue(true);
-      cloudinary.uploadFile.mockResolvedValue({
-        secure_url: 'https://res.cloudinary.com/example/frevia/cvs/10/new.pdf',
-        public_id: 'frevia/cvs/10/new',
+      cloudinary.uploadAuthenticatedFile.mockResolvedValue({
+        secure_url:
+          'https://res.cloudinary.com/example/raw/authenticated/s--sig--/frevia/cvs/10/new.pdf',
+        public_id: 'frevia/cvs/10/new.pdf',
       });
       repository.findFreelancerProfileById.mockResolvedValue(
         freelancerProfile({ cvPublicId: 'frevia/cvs/10/old' }),
       );
       repository.updateCv.mockResolvedValue({
-        cvUrl: 'https://res.cloudinary.com/example/frevia/cvs/10/new.pdf',
+        cvUrl: 'cloudinary-auth://frevia/cvs/10/new.pdf',
         cvFileName: 'resume.pdf',
       });
 
       const result = await service.uploadCv(5, 10, pdfFile());
 
-      expect(cloudinary.uploadFile).toHaveBeenCalledWith(
+      expect(cloudinary.uploadAuthenticatedFile).toHaveBeenCalledWith(
         expect.anything(),
         'frevia/cvs/10',
       );
+      expect(repository.updateCv).toHaveBeenCalledWith(5, {
+        cvUrl: 'cloudinary-auth://frevia/cvs/10/new.pdf',
+        cvFileName: 'resume.pdf',
+        cvPublicId: 'frevia/cvs/10/new.pdf',
+      });
       expect(cloudinary.deleteFile).toHaveBeenCalledWith('frevia/cvs/10/old');
-      expect(result.cvUrl).toBe(
-        'https://res.cloudinary.com/example/frevia/cvs/10/new.pdf',
-      );
+      expect(result.cvUrl).toBe('/api/backend/profiles/5/cv/file');
     });
 
     it('deletes the replaced local file from disk', async () => {
@@ -424,7 +459,31 @@ describe('ProfileService CV', () => {
       );
     });
 
-    it('returns the remote URL for a Cloudinary-stored CV', async () => {
+    it('returns a short-lived Signed URL for an authenticated Cloudinary CV', async () => {
+      repository.findFreelancerProfileById.mockResolvedValue(
+        freelancerProfile({
+          cvUrl: 'cloudinary-auth://frevia/cvs/10/cv.pdf',
+          cvPublicId: 'frevia/cvs/10/cv.pdf',
+          cvFileName: 'resume.pdf',
+        }),
+      );
+
+      const res = await service.getCvFile(5, 10);
+
+      expect(cloudinary.getSignedAuthenticatedUrl).toHaveBeenCalledWith(
+        'frevia/cvs/10/cv.pdf',
+        { ttlSeconds: 300 },
+      );
+      expect(res).toEqual({
+        remoteUrl:
+          'https://api.cloudinary.com/v1_1/example/raw/download?signature=sig&expires_at=9999999999',
+        expiresAt: '2026-12-08T00:05:00.000Z',
+        expiresInSeconds: 300,
+        fileName: 'resume.pdf',
+      });
+    });
+
+    it('returns the remote URL for a legacy Cloudinary-stored CV', async () => {
       repository.findFreelancerProfileById.mockResolvedValue(
         freelancerProfile({
           cvUrl: 'https://res.cloudinary.com/example/frevia/cvs/10/cv.pdf',
@@ -709,27 +768,34 @@ describe('ProfileService CV', () => {
       ).rejects.toEqual(CvAnalysisStaleException());
     });
 
-    it('writes the confirmed data, recomputes strength and syncs the index', async () => {
+    it('submits confirmed CV data to Admin ProfileRevision queue instead of writing directly', async () => {
       repository.findFreelancerProfileById.mockResolvedValue(
         freelancerProfile({ cvUrl: CV_URL }),
       );
       repository.findCvAnalysisById.mockResolvedValue(cvAnalysisWithProfile());
       repository.findSkillsByProfileId.mockResolvedValue([]);
-      repository.findOrCreateCatalogSkill.mockResolvedValue({
-        id: 42,
-        name: 'React',
-        slug: 'react',
-      });
-      repository.confirmCvAnalysis.mockResolvedValue({
+      skillResolver.resolveSkillEntries.mockResolvedValue([
+        {
+          name: 'React',
+          skill: { id: 42, name: 'React', slug: 'react' },
+        },
+      ]);
+      profileRevisionService.submitCvImport.mockResolvedValue({
+        revision: { id: 301, status: 'PENDING' },
         profileCompletionPercent: 57,
       });
 
       const result = await service.confirmCvAnalysis(5, 10, 7, confirmedDto);
 
-      expect(repository.confirmCvAnalysis).toHaveBeenCalledWith({
-        analysisId: 7,
+      expect(repository.findOrCreateCatalogSkill).not.toHaveBeenCalled();
+      expect(repository.confirmCvAnalysis).not.toHaveBeenCalled();
+      expect(recommendationIndex.enqueueAndProcess).not.toHaveBeenCalled();
+      expect(profileRevisionService.submitCvImport).toHaveBeenCalledWith({
+        userId: 10,
+        profileId: 5,
         freelancerProfileId: 5,
-        skills: [{ skillId: 42, proficiencyLevel: 8 }],
+        analysisId: 7,
+        skills: [{ skillId: 42, skillName: 'React', proficiencyLevel: 8 }],
         experience: [
           {
             title: 'Frontend Developer',
@@ -743,17 +809,87 @@ describe('ProfileService CV', () => {
         education: [],
         projects: [],
       });
-      expect(recommendationIndex.enqueueAndProcess).toHaveBeenCalledWith({
-        eventType: 'UPSERT',
-        documentType: 'CV',
-        documentId: 5,
-      });
       expect(result).toEqual({
-        message: 'Success.CvAnalysisConfirmed',
+        message: 'Success.ProfileRevisionSubmitted',
         status: 'CONFIRMED',
+        reviewRequired: true,
+        revisionId: 301,
         counts: { skills: 1, experience: 1, education: 0, projects: 0 },
         profileCompletionPercent: 57,
       });
+    });
+
+    it('rejects confirming a skill that is not in the shared Skill catalog (strict mode)', async () => {
+      repository.findFreelancerProfileById.mockResolvedValue(
+        freelancerProfile({ cvUrl: CV_URL }),
+      );
+      repository.findCvAnalysisById.mockResolvedValue(cvAnalysisWithProfile());
+      repository.findSkillsByProfileId.mockResolvedValue([]);
+      skillResolver.resolveSkillEntries.mockResolvedValue([
+        { name: 'Unknown Custom Skill', skill: null },
+      ]);
+
+      await expect(
+        service.confirmCvAnalysis(5, 10, 7, {
+          skills: [{ skillName: 'Unknown Custom Skill', proficiencyLevel: 6 }],
+          experience: [],
+          education: [],
+          projects: [],
+        }),
+      ).rejects.toThrow();
+      expect(repository.findOrCreateCatalogSkill).not.toHaveBeenCalled();
+      expect(profileRevisionService.submitCvImport).not.toHaveBeenCalled();
+    });
+
+    it('forwards user-edited summary with overwriteBio=true and respects summary=null opt-out', async () => {
+      repository.findFreelancerProfileById.mockResolvedValue(
+        freelancerProfile({ cvUrl: CV_URL }),
+      );
+      repository.findCvAnalysisById.mockResolvedValue(
+        cvAnalysisWithProfile({
+          payload: {
+            skills: [],
+            experience: [],
+            education: [],
+            projects: [],
+            summary: 'Original AI summary',
+          },
+        }),
+      );
+      repository.findSkillsByProfileId.mockResolvedValue([]);
+      profileRevisionService.submitCvImport.mockResolvedValue({
+        revision: { id: 302, status: 'PENDING' },
+        profileCompletionPercent: 60,
+      });
+
+      await service.confirmCvAnalysis(5, 10, 7, {
+        summary: 'Edited summary by freelancer',
+        skills: [],
+        experience: [],
+      });
+
+      expect(profileRevisionService.submitCvImport).toHaveBeenCalledWith(
+        expect.objectContaining({
+          summary: 'Edited summary by freelancer',
+          overwriteBio: true,
+        }),
+      );
+
+      profileRevisionService.submitCvImport.mockClear();
+      await service.confirmCvAnalysis(5, 10, 7, {
+        summary: null,
+        skills: [],
+        experience: [],
+      });
+
+      expect(profileRevisionService.submitCvImport).toHaveBeenCalledWith(
+        expect.objectContaining({
+          summary: null,
+        }),
+      );
+      expect(profileRevisionService.submitCvImport).not.toHaveBeenCalledWith(
+        expect.objectContaining({ overwriteBio: true }),
+      );
     });
 
     it('throws when the optimistic claim fails (already processed)', async () => {
@@ -762,7 +898,7 @@ describe('ProfileService CV', () => {
       );
       repository.findCvAnalysisById.mockResolvedValue(cvAnalysisWithProfile());
       repository.findSkillsByProfileId.mockResolvedValue([]);
-      repository.confirmCvAnalysis.mockResolvedValue(null);
+      profileRevisionService.submitCvImport.mockResolvedValue(null);
 
       await expect(
         service.confirmCvAnalysis(5, 10, 7, { skills: [], experience: [] }),
@@ -794,6 +930,279 @@ describe('ProfileService CV', () => {
       await expect(service.discardCvAnalysis(5, 10, 7)).rejects.toEqual(
         CvAnalysisNotPendingException(),
       );
+    });
+  });
+
+  describe('enqueueAnalyzeCv notifications', () => {
+    it('sends a CV_ANALYSIS_READY notification after background analysis finishes', async () => {
+      const fetchMock = jest.fn().mockResolvedValue({
+        ok: true,
+        arrayBuffer: jest.fn().mockResolvedValue(Buffer.from('%PDF-1.7')),
+      });
+      global.fetch = fetchMock as unknown as typeof fetch;
+
+      repository.findFreelancerProfileById.mockResolvedValue(
+        freelancerProfile({ cvUrl: CV_URL, cvFileName: 'Ken.pdf' }),
+      );
+      cvAnalyzer.enqueueParseJob.mockResolvedValue({
+        jobId: 'job-ready-1',
+        status: 'QUEUED',
+        deduplicated: false,
+      });
+      cvAnalyzer.getParseJobStatus.mockResolvedValue({
+        status: 'READY',
+        analysis: {
+          skills: [{ name: 'NestJS', proficiencyLevel: 4 }],
+          experience: [],
+          education: [],
+          projects: [],
+          summary: 'Backend dev',
+          meta: {
+            source: 'pdf_text',
+            pages: 1,
+            chars: 200,
+            truncated: false,
+            ocrUsed: false,
+            model: 'gemini-3.5-flash',
+            durationMs: 1200,
+            warnings: [],
+          },
+        },
+      });
+      repository.createCvAnalysis.mockResolvedValue({ id: 99 });
+
+      await service.enqueueAnalyzeCv(5, 10);
+      await new Promise((resolve) => setTimeout(resolve, 20));
+
+      expect(repository.createCvAnalysis).toHaveBeenCalled();
+      expect(appNotification.send).toHaveBeenCalledWith(
+        expect.objectContaining({
+          userId: 10,
+          type: 'SYSTEM_ANNOUNCEMENT',
+          data: expect.objectContaining({
+            kind: 'CV_ANALYSIS_READY',
+            fileName: 'Ken.pdf',
+            profileId: 5,
+            href: '/freelancer/profile?tab=professional&reviewCv=1',
+          }),
+        }),
+      );
+    });
+
+    it('sends a CV_ANALYSIS_FAILED notification when background analysis fails', async () => {
+      const fetchMock = jest.fn().mockResolvedValue({
+        ok: true,
+        arrayBuffer: jest.fn().mockResolvedValue(Buffer.from('%PDF-1.7')),
+      });
+      global.fetch = fetchMock as unknown as typeof fetch;
+
+      repository.findFreelancerProfileById.mockResolvedValue(
+        freelancerProfile({ cvUrl: CV_URL, cvFileName: 'Invoice.pdf' }),
+      );
+      cvAnalyzer.enqueueParseJob.mockResolvedValue({
+        jobId: 'job-fail-1',
+        status: 'QUEUED',
+        deduplicated: false,
+      });
+      cvAnalyzer.getParseJobStatus.mockResolvedValue({
+        status: 'FAILED',
+        lastError: 'CV_NOT_VALID',
+      });
+
+      await service.enqueueAnalyzeCv(5, 10);
+      await new Promise((resolve) => setTimeout(resolve, 20));
+
+      expect(appNotification.send).toHaveBeenCalledWith(
+        expect.objectContaining({
+          userId: 10,
+          type: 'SYSTEM_ANNOUNCEMENT',
+          data: expect.objectContaining({
+            kind: 'CV_ANALYSIS_FAILED',
+            fileName: 'Invoice.pdf',
+            profileId: 5,
+            href: '/freelancer/profile?tab=professional',
+          }),
+        }),
+      );
+    });
+
+    it('recovers a completed FastAPI CV parse job in getCvAnalysis when Prisma draft is missing', async () => {
+      repository.findFreelancerProfileById.mockResolvedValue(
+        freelancerProfile({ cvUrl: CV_URL, cvFileName: 'Ken.pdf' }),
+      );
+      repository.findPendingCvAnalysis.mockResolvedValue(null);
+      cvAnalyzer.getParseJobStatus.mockResolvedValue({
+        jobId: 'job-recovered-1',
+        status: 'READY',
+        step: 'FINALIZING',
+        progress: 100,
+        lastError: null,
+        analysis: {
+          skills: [{ name: 'React', proficiencyLevel: 5 }],
+          experience: [],
+          education: [],
+          projects: [],
+          summary: 'Frontend dev',
+          meta: {
+            source: 'pdf_text',
+            pages: 1,
+            chars: 250,
+            truncated: false,
+            ocrUsed: false,
+            model: 'gemini-3.5-flash',
+            durationMs: 1500,
+            warnings: [],
+          },
+        },
+      });
+      skillResolver.resolveSkillEntries.mockResolvedValue([
+        {
+          name: 'React',
+          skill: { id: 1, name: 'React', slug: 'react' },
+        },
+      ]);
+      repository.createCvAnalysis.mockResolvedValue({
+        id: 77,
+        status: 'PENDING',
+        cvUrl: CV_URL,
+        cvFileName: 'Ken.pdf',
+        cvUploadedAt: new Date('2026-12-08T00:00:00Z'),
+        source: 'PDF_TEXT',
+        pages: 1,
+        chars: 250,
+        truncated: false,
+        ocrUsed: false,
+        model: 'gemini-3.5-flash',
+        durationMs: 1500,
+        warnings: [],
+        payload: {
+          skills: [{ name: 'React', proficiencyLevel: 5, inCatalog: true }],
+          experience: [],
+          education: [],
+          projects: [],
+          summary: 'Frontend dev',
+        },
+        createdAt: new Date('2026-12-08T00:01:00Z'),
+      });
+
+      const draft = await service.getCvAnalysis(5, 10, 'job-recovered-1');
+
+      expect(cvAnalyzer.getParseJobStatus).toHaveBeenCalledWith(
+        'job-recovered-1',
+      );
+      expect(repository.createCvAnalysis).toHaveBeenCalled();
+      expect(draft.id).toBe(77);
+      expect(draft.payload.skills).toEqual([
+        { name: 'React', proficiencyLevel: 5, inCatalog: true },
+      ]);
+    });
+
+    it('passes cvUrl to enqueueParseJob and cancels previous tracked job when CV is replaced', async () => {
+      const fetchMock = jest.fn().mockResolvedValue({
+        ok: true,
+        arrayBuffer: jest.fn().mockResolvedValue(Buffer.from('%PDF-1.7')),
+      });
+      global.fetch = fetchMock as unknown as typeof fetch;
+
+      repository.findFreelancerProfileById.mockResolvedValue(
+        freelancerProfile({ cvUrl: CV_URL, cvFileName: 'old.pdf' }),
+      );
+      cvAnalyzer.enqueueParseJob.mockResolvedValue({
+        jobId: 'job-old-cv',
+        status: 'PENDING',
+        deduplicated: false,
+      });
+      cvAnalyzer.getParseJobStatus.mockResolvedValue({
+        status: 'PENDING',
+        step: 'RECEIVED',
+        progress: 5,
+      });
+
+      await service.enqueueAnalyzeCv(5, 10);
+      expect(cvAnalyzer.enqueueParseJob).toHaveBeenCalledWith(
+        expect.any(Buffer),
+        'old.pdf',
+        { profileId: 5, userId: 10, cvUrl: CV_URL },
+      );
+
+      repository.updateCv.mockResolvedValue({
+        id: 5,
+        cvUrl: 'local://cvs/10/new-cv.pdf',
+        cvFileName: 'new.pdf',
+      });
+      await service.uploadCv(5, 10, pdfFile({ originalname: 'new.pdf' }));
+
+      expect(cvAnalyzer.cancelParseJob).toHaveBeenCalledWith('job-old-cv');
+      expect(repository.discardPendingCvAnalyses).toHaveBeenCalledWith(5);
+    });
+
+    it('replaces a stale pending draft in getCvAnalysis when the completed job belongs to the new CV', async () => {
+      const NEW_CV_URL = 'local://cvs/10/brand-new.pdf';
+      repository.findFreelancerProfileById.mockResolvedValue(
+        freelancerProfile({ cvUrl: NEW_CV_URL, cvFileName: 'new.pdf' }),
+      );
+      // Simulate an old PENDING draft still sitting in DB with the earlier cvUrl
+      repository.findPendingCvAnalysis.mockResolvedValue(
+        cvAnalysisRow({ id: 7, cvUrl: CV_URL, cvFileName: 'old.pdf' }),
+      );
+      cvAnalyzer.getParseJobStatus.mockResolvedValue({
+        jobId: 'job-new-cv',
+        documentId: null,
+        status: 'READY',
+        step: 'FINALIZING',
+        progress: 100,
+        lastError: null,
+        finishedAt: null,
+        analysis: {
+          skills: [{ name: 'PostgreSQL', proficiencyLevel: 7 }],
+          experience: [],
+          education: [],
+          projects: [],
+          summary: 'New CV summary',
+          meta: {
+            source: 'pdf_text',
+            pages: 1,
+            chars: 300,
+            truncated: false,
+            ocrUsed: false,
+            model: 'gemini-2.5-flash',
+            durationMs: 900,
+            warnings: [],
+          },
+        },
+      });
+      skillResolver.resolveSkillEntries.mockResolvedValue([
+        {
+          name: 'PostgreSQL',
+          skill: { id: 9, name: 'PostgreSQL', slug: 'postgresql' },
+        },
+      ]);
+      repository.createCvAnalysis.mockResolvedValue(
+        cvAnalysisRow({
+          id: 88,
+          cvUrl: NEW_CV_URL,
+          cvFileName: 'new.pdf',
+          payload: {
+            skills: [{ name: 'PostgreSQL', proficiencyLevel: 7, inCatalog: true }],
+            experience: [],
+            education: [],
+            projects: [],
+            summary: 'New CV summary',
+          },
+        }),
+      );
+
+      const draft = await service.getCvAnalysis(5, 10, 'job-new-cv');
+
+      expect(repository.createCvAnalysis).toHaveBeenCalledWith(
+        expect.objectContaining({
+          cvUrl: NEW_CV_URL,
+          cvFileName: 'new.pdf',
+        }),
+      );
+      expect(draft.id).toBe(88);
+      expect(draft.isStale).toBe(false);
+      expect(draft.payload.summary).toBe('New CV summary');
     });
   });
 });

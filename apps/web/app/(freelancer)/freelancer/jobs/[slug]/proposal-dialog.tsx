@@ -223,10 +223,12 @@ export function ProposalDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-xl">
+      <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-none border-[#090a0c]/15 bg-[#ffffff] dark:border-white/12 dark:bg-[#121416] sm:max-w-xl">
         <DialogHeader>
-          <DialogTitle>{t("title")}</DialogTitle>
-          <DialogDescription>
+          <DialogTitle className="text-lg font-semibold tracking-tight text-[#090a0c] dark:text-[#f0f2f5]">
+            {t("title")}
+          </DialogTitle>
+          <DialogDescription className="text-xs text-[#686c72] dark:text-[#9a9fa5]">
             {t("description", { jobTitle })}
           </DialogDescription>
         </DialogHeader>
@@ -237,7 +239,9 @@ export function ProposalDialog({
               control={form.control}
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel>{t("coverLetter")}</FieldLabel>
+                  <FieldLabel className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
+                    {t("coverLetter")}
+                  </FieldLabel>
                   <Textarea
                     {...field}
                     onChange={(e) => {
@@ -246,7 +250,7 @@ export function ProposalDialog({
                         form.clearErrors("coverLetter");
                       }
                     }}
-                    className="min-h-40 resize-y"
+                    className="min-h-40 resize-y rounded-none border-[#090a0c]/15 bg-[#f4f5f7] shadow-none focus-visible:border-[#0069d3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21] dark:focus-visible:border-[#388efa]"
                     placeholder={t("coverLetterPlaceholder")}
                     maxLength={5000}
                     aria-invalid={fieldState.invalid}
@@ -264,9 +268,11 @@ export function ProposalDialog({
                 render={({ field, fieldState }) => (
                   <Field data-invalid={fieldState.invalid}>
                     <div className="flex flex-col gap-0.5">
-                      <FieldLabel>{t("bid")}</FieldLabel>
+                      <FieldLabel className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
+                        {t("bid")}
+                      </FieldLabel>
                       {budgetMin || budgetMax ? (
-                        <span className="text-xs text-muted-foreground">
+                        <span className="font-mono text-[11px] tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
                           {t("budgetHint", {
                             range:
                               budgetMin && budgetMax
@@ -281,6 +287,7 @@ export function ProposalDialog({
                     <Input
                       type="text"
                       inputMode="decimal"
+                      className="h-10 rounded-none border-[#090a0c]/15 bg-[#f4f5f7] font-mono tabular-nums shadow-none focus-visible:border-[#0069d3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21] dark:focus-visible:border-[#388efa]"
                       value={field.value ?? ""}
                       onFocus={(e) => e.target.select()}
                       onChange={(event) => {
@@ -321,9 +328,11 @@ export function ProposalDialog({
                 render={({ field, fieldState }) => (
                   <Field data-invalid={fieldState.invalid}>
                     <div className="flex flex-col gap-0.5">
-                      <FieldLabel>{t("deliveryDays")}</FieldLabel>
+                      <FieldLabel className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
+                        {t("deliveryDays")}
+                      </FieldLabel>
                       {deadline && maxDaysFromDeadline ? (
-                        <span className="text-xs text-muted-foreground">
+                        <span className="font-mono text-[11px] tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
                           {t("deadlineHint", {
                             deadline: format.dateTime(new Date(deadline), {
                               dateStyle: "medium",
@@ -336,6 +345,7 @@ export function ProposalDialog({
                     <Input
                       type="text"
                       inputMode="numeric"
+                      className="h-10 rounded-none border-[#090a0c]/15 bg-[#f4f5f7] font-mono tabular-nums shadow-none focus-visible:border-[#0069d3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21] dark:focus-visible:border-[#388efa]"
                       value={field.value ?? ""}
                       onFocus={(e) => e.target.select()}
                       onChange={(event) => {
@@ -367,11 +377,12 @@ export function ProposalDialog({
               <Button
                 type="button"
                 variant="outline"
+                className="h-10 cursor-pointer rounded-none border-[#090a0c]/15 bg-transparent font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#090a0c] hover:border-[#0069d3] hover:text-[#0069d3] dark:border-white/12 dark:text-[#f0f2f5] dark:hover:border-[#388efa] dark:hover:text-[#388efa]"
                 disabled={action !== null}
                 onClick={() => void saveDraft()}
               >
                 {action === "draft" ? (
-                  <Loader2 className="size-4 animate-spin" />
+                  <Loader2 className="mr-1.5 size-4 animate-spin" />
                 ) : null}
                 {t("saveDraft")}
               </Button>
@@ -379,11 +390,11 @@ export function ProposalDialog({
             {canCreate ? (
               <Button
                 type="submit"
-                className="bg-[#0069D3] text-white hover:bg-[#005bb8]"
+                className="h-10 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                 disabled={action !== null}
               >
                 {action === "submit" ? (
-                  <Loader2 className="size-4 animate-spin" />
+                  <Loader2 className="mr-1.5 size-4 animate-spin" />
                 ) : null}
                 {t("submit")}
               </Button>

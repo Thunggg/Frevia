@@ -70,7 +70,8 @@ export function ClientProfileOverview({
   const website = /^https?:\/\//i.test(company.website)
     ? company.website
     : null;
-  const panel = "min-w-0 rounded-2xl border border-border bg-card p-5 sm:p-7";
+  const panel =
+    "min-w-0 rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 sm:p-7 dark:border-white/10 dark:bg-[#121416]";
 
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[320px_minmax(0,1fr)]">
@@ -79,9 +80,9 @@ export function ClientProfileOverview({
         aria-label={tProfile("profileSummary")}
       >
         <div className="flex items-start justify-between gap-4">
-          <Avatar className="size-24 border border-border">
+          <Avatar className="size-24 rounded-none border border-[#090a0c]/15 dark:border-white/12">
             <AvatarImage src={account.avatarUrl ?? undefined} alt={name} />
-            <AvatarFallback className="bg-primary/10 text-3xl font-semibold text-primary">
+            <AvatarFallback className="rounded-none bg-[#0069d3]/10 font-mono text-3xl font-semibold text-[#0069d3] dark:bg-[#388efa]/15 dark:text-[#388efa]">
               {name.slice(0, 1).toUpperCase()}
             </AvatarFallback>
           </Avatar>
@@ -91,21 +92,22 @@ export function ClientProfileOverview({
               variant="outline"
               onClick={onEditPersonal}
               aria-label={tProfile("editPersonal")}
+              className="cursor-pointer rounded-none border-[#090a0c]/15 hover:bg-[#f4f5f7] dark:border-white/15 dark:hover:bg-[#1a1d21]"
             >
               <Pencil className="size-4" aria-hidden="true" />
             </Button>
           )}
         </div>
         <div>
-          <h2 className="break-words text-2xl font-semibold tracking-tight">
+          <h2 className="break-words text-2xl font-semibold tracking-tight text-[#090a0c] dark:text-[#f0f2f5]">
             {name}
           </h2>
           {!!company.companyName && !companyError && (
-            <p className="mt-2 break-words text-sm text-muted-foreground">
+            <p className="mt-2 break-words text-sm text-[#4b5563] dark:text-[#c7ccd2]">
               {company.companyName}
             </p>
           )}
-          <p className="mt-2 break-all text-xs text-muted-foreground">
+          <p className="mt-2 break-all font-mono text-xs text-[#686c72] dark:text-[#9a9fa5]">
             {account.email}
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
@@ -115,8 +117,8 @@ export function ClientProfileOverview({
                 variant="secondary"
                 className={
                   role.isPrimary
-                    ? "bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-200"
-                    : undefined
+                    ? "rounded-none border border-[#0069d3]/30 bg-[#0069d3]/10 font-mono text-[10px] uppercase tracking-[0.06em] text-[#0069d3] dark:border-[#388efa]/30 dark:bg-[#388efa]/15 dark:text-[#388efa]"
+                    : "rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] font-mono text-[10px] uppercase tracking-[0.06em] text-[#686c72] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#9a9fa5]"
                 }
               >
                 {tRole.has(role.name) ? tRole(role.name) : role.name}
@@ -132,7 +134,7 @@ export function ClientProfileOverview({
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-2 text-xs font-medium transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="inline-flex items-center gap-1.5 rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-2.5 py-2 font-mono text-[11px] font-medium text-[#090a0c] transition-colors hover:border-[#0069d3] hover:text-[#0069d3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:hover:border-[#388efa] dark:hover:text-[#388efa]"
               >
                 <ExternalLink className="size-3.5" aria-hidden="true" />
                 {tPlatform.has(link.platform)
@@ -144,19 +146,19 @@ export function ClientProfileOverview({
         ) : canViewSocial ? (
           <Button
             variant="link"
-            className="h-auto p-0 text-sm text-[#0069D3] dark:text-blue-300"
+            className="h-auto cursor-pointer p-0 text-sm text-[#0069D3] dark:text-[#388efa]"
             onClick={onEditSocial}
           >
             {tProfile("addSocialLinks")}{" "}
             <ArrowUpRight className="size-3.5" aria-hidden="true" />
           </Button>
         ) : null}
-        <div className="space-y-3 border-t border-border pt-6">
-          <div className="flex justify-between gap-3 text-xs font-medium">
-            <span className="text-muted-foreground">
+        <div className="space-y-3 border-t border-[#090a0c]/12 pt-6 dark:border-white/10">
+          <div className="flex justify-between gap-3 font-mono text-xs font-medium">
+            <span className="uppercase tracking-[0.06em] text-[#686c72] dark:text-[#9a9fa5]">
               {tProfile("completion")}
             </span>
-            <span className="tabular-nums">{completion}%</span>
+            <span className="tabular-nums text-[#090a0c] dark:text-[#f0f2f5]">{completion}%</span>
           </div>
           <div
             role="progressbar"
@@ -164,20 +166,20 @@ export function ClientProfileOverview({
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={completion}
-            className="h-1.5 overflow-hidden rounded-full bg-muted"
+            className="h-1.5 overflow-hidden rounded-none bg-[#090a0c]/10 dark:bg-white/10"
           >
             <div
-              className="h-full rounded-full bg-[#0069D3] dark:bg-blue-400"
+              className="h-full rounded-none bg-[#0069D3] dark:bg-[#388efa]"
               style={{ width: `${completion}%` }}
             />
           </div>
-          <p className="text-xs leading-relaxed text-muted-foreground">
+          <p className="text-xs leading-relaxed text-[#686c72] dark:text-[#9a9fa5]">
             {t("completionHint")}
           </p>
           {canEditCompany && (
             <Button
               variant="outline"
-              className="mt-1 w-full"
+              className="mt-1 w-full cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] hover:bg-[#f4f5f7] dark:border-white/15 dark:hover:bg-[#1a1d21]"
               onClick={onEditCompany}
             >
               {t("editCompany")}{" "}
@@ -196,29 +198,41 @@ export function ClientProfileOverview({
         )}
         <section className={`${panel} space-y-5`}>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h3 className="text-base font-semibold">{tProfile("about")}</h3>
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
+              {tProfile("about")}
+            </h3>
             {canEditPersonal && (
-              <Button size="sm" variant="ghost" onClick={onEditPersonal}>
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={onEditPersonal}
+                className="cursor-pointer rounded-none font-mono text-[11px] uppercase tracking-[0.06em]"
+              >
                 <Pencil className="size-3.5" aria-hidden="true" />
                 {tProfile("edit")}
               </Button>
             )}
           </div>
-          <p className="whitespace-pre-line break-words text-sm leading-7 text-muted-foreground">
+          <p className="whitespace-pre-line break-words text-sm leading-7 text-[#4b5563] dark:text-[#c7ccd2]">
             {account.bio || t("aboutEmpty")}
           </p>
         </section>
         <section className={`${panel} space-y-5`}>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h3 className="flex items-center gap-2.5 text-base font-semibold">
+            <h3 className="flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
               <Building2
-                className="size-4 text-muted-foreground"
+                className="size-4 text-[#0069d3] dark:text-[#388efa]"
                 aria-hidden="true"
               />
               {t("companyTitle")}
             </h3>
             {canEditCompany && (
-              <Button size="sm" variant="ghost" onClick={onEditCompany}>
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={onEditCompany}
+                className="cursor-pointer rounded-none font-mono text-[11px] uppercase tracking-[0.06em]"
+              >
                 <Pencil className="size-3.5" aria-hidden="true" />
                 {tProfile("edit")}
               </Button>

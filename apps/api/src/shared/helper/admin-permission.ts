@@ -186,7 +186,8 @@ export function isHardcodedMarketplaceAllowed(
       (normalized === '/api/manage-jobs' ||
         normalized.startsWith('/api/manage-jobs/')) &&
       !normalized.includes('/bookmark') &&
-      !normalized.includes('/check-language')
+      !normalized.includes('/check-language') &&
+      !(method.toUpperCase() === 'GET' && normalized === '/api/manage-jobs/skills')
     ) {
       return false;
     }

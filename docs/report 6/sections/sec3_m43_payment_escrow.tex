@@ -49,7 +49,7 @@ The Payments \& Stripe Escrow module manages PCI-compliant card storage, Stripe 
 \end{figure}
 \Needspace{6\baselineskip}\paragraph{Step-by-Step User Guide:}
 \begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
-  \item \rbadge{1} \textbf{Verify Status \& Refresh Capabilities:} Check the blue \textbf{Verified} badge beside \textit{Stripe Payout Account} and click the circular refresh icon to trigger \texttt{GET /api/payments/connect/status} if you just completed Stripe verification.
+  \item \rbadge{1} \textbf{Verify Status \& Refresh Capabilities:} Check the blue \textbf{Verified} badge beside \textit{Stripe Payout Account} and click the circular refresh icon to trigger \texttt{GET /api/\allowbreak{}payments/\allowbreak{}connect/\allowbreak{}status} if you just completed Stripe verification.
   \item \rbadge{2} \textbf{Confirm Stripe Express Active Status:} Ensure the status card reads \textit{``Stripe Express Active -- Account is enabled for milestone payouts''}.
   \item \rbadge{3} \textbf{Audit Released Payout Ledger:} Confirm incoming \textit{Milestone Payout} and \textit{Platform Fee} records show \textit{Paid} status below.
 \end{enumerate}

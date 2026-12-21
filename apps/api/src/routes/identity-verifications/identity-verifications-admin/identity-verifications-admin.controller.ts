@@ -50,10 +50,9 @@ export class IdentityVerificationsAdminController {
     @Query('side') side: string | undefined,
     @Res({ passthrough: true }) response: Response,
   ) {
-    const file = await this.service.getLocalFile(
-      id,
-      side === 'back' ? 'back' : 'front',
-    );
+    const resolvedSide =
+      side === 'back' ? 'back' : side === 'selfie' ? 'selfie' : 'front';
+    const file = await this.service.getLocalFile(id, resolvedSide);
     response.setHeader(
       'Content-Disposition',
       `inline; filename="${file.fileName.replace(/"/g, '')}"`,

@@ -8,36 +8,36 @@ export function DisputeCardSkeletonList({ count = 4 }: { count?: number }) {
       {Array.from({ length: count }).map((_, index) => (
         <div
           key={index}
-          className="rounded-xl border border-border bg-card p-5 space-y-3.5"
+          className="space-y-3.5 rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 dark:border-white/10 dark:bg-[#121416]"
         >
           {/* Row 1: Case badges & Escrow amount */}
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
-              <Skeleton className="h-5 w-20 rounded-md" />
-              <Skeleton className="h-5 w-28 rounded-full" />
-              <Skeleton className="h-5 w-24 rounded-md" />
-              <Skeleton className="h-4 w-20" />
+              <Skeleton className="h-5 w-20 rounded-none" />
+              <Skeleton className="h-5 w-28 rounded-none" />
+              <Skeleton className="h-5 w-24 rounded-none" />
+              <Skeleton className="h-4 w-20 rounded-none" />
             </div>
             <div className="flex flex-col items-end gap-1">
-              <Skeleton className="h-5 w-20" />
-              <Skeleton className="h-3 w-24" />
+              <Skeleton className="h-5 w-20 rounded-none" />
+              <Skeleton className="h-3 w-24 rounded-none" />
             </div>
           </div>
 
           {/* Row 2: Milestone title & Description */}
           <div className="space-y-2">
-            <Skeleton className="h-5 w-1/2" />
-            <Skeleton className="h-4 w-5/6" />
+            <Skeleton className="h-5 w-1/2 rounded-none" />
+            <Skeleton className="h-4 w-5/6 rounded-none" />
           </div>
 
           {/* Row 3: Clean Metadata Footer & Details button */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#090a0c]/10 pt-3 dark:border-white/10">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-              <Skeleton className="h-3.5 w-40" />
-              <Skeleton className="h-3.5 w-28" />
-              <Skeleton className="h-3.5 w-24" />
+              <Skeleton className="h-3.5 w-40 rounded-none" />
+              <Skeleton className="h-3.5 w-28 rounded-none" />
+              <Skeleton className="h-3.5 w-24 rounded-none" />
             </div>
-            <Skeleton className="h-8 w-20 rounded-lg" />
+            <Skeleton className="h-8 w-20 rounded-none" />
           </div>
         </div>
       ))}
@@ -47,17 +47,17 @@ export function DisputeCardSkeletonList({ count = 4 }: { count?: number }) {
 
 export function ResolutionCenterPageSkeleton() {
   return (
-    <div className="min-h-full bg-background font-sans">
-      <div className="px-6 py-8 lg:px-8 max-w-7xl mx-auto space-y-5">
+    <div className="min-h-full bg-[#ffffff] font-sans dark:bg-[#090a0c]">
+      <div className="mx-auto max-w-[1440px] space-y-5 px-4 py-8 sm:px-8 lg:px-10">
         {/* Page Header Skeleton */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border pb-5">
+        <div className="flex flex-col justify-between gap-4 border-b border-[#090a0c]/12 pb-5 dark:border-white/10 sm:flex-row sm:items-end">
           <div className="space-y-2">
-            <Skeleton className="h-3.5 w-44" />
-            <Skeleton className="h-8 w-64 sm:h-9" />
+            <Skeleton className="h-3.5 w-44 rounded-none" />
+            <Skeleton className="h-8 w-64 rounded-none sm:h-9" />
           </div>
           <div className="flex items-center gap-2">
-            <Skeleton className="h-7 w-20 rounded-md" />
-            <Skeleton className="size-8 rounded-lg" />
+            <Skeleton className="h-8 w-20 rounded-none" />
+            <Skeleton className="size-8 rounded-none" />
           </div>
         </div>
 
@@ -67,11 +67,11 @@ export function ResolutionCenterPageSkeleton() {
             {DISPUTE_TAB_WIDTHS.map((widthClass, idx) => (
               <Skeleton
                 key={idx}
-                className={`h-8 ${widthClass} rounded-lg shrink-0`}
+                className={`h-8 ${widthClass} shrink-0 rounded-none`}
               />
             ))}
           </div>
-          <Skeleton className="h-9 w-full lg:w-72 rounded-lg shrink-0" />
+          <Skeleton className="h-9 w-full shrink-0 rounded-none lg:w-72" />
         </div>
 
         <DisputeCardSkeletonList count={4} />

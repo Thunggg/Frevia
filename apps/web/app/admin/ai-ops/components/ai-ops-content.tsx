@@ -1,29 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { recommendationApiRequest } from "@/apiRequests/recommendation";
+import {
+  recommendationApiRequest,
+  type AiFeatureFlagItem,
+} from "@/apiRequests/recommendation";
 import { useActionPermission } from "@/hooks/use-action-permission";
 import { Button } from "@repo/ui/components/shadcn/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@repo/ui/components/shadcn/card";
-import { Badge } from "@repo/ui/components/shadcn/badge";
+import { Input } from "@repo/ui/components/shadcn/input";
 import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
-import {
-  Sparkles,
-  Database,
-  RefreshCw,
-  Cpu,
-  Lock,
-  CheckCircle2,
-  AlertTriangle,
-} from "lucide-react";
+import { AlertTriangle, Loader2, Power, RefreshCw } from "lucide-react";
 
 export function AiOpsContent() {
   const t = useTranslations("adminAiOps");
@@ -32,18 +19,63 @@ export function AiOpsContent() {
   const canReindex = can("POST", "/api/recommendations/reindex");
   const canProcessOutbox = can("POST", "/api/recommendations/outbox/process");
 
-  const [isReindexing, setIsReindexing] = useState(false);
-  const [reindexResult, setReindexResult] = useState<{ indexed: number } | null>(
-    null,
-  );
+  const [loading, setLoading] = useState(false);
+  const [aiOffline, setAiOffline] = useState(false);
+  const [offlineMessage, setOfflineMessage] = useState<string | null>(null);
 
-  const [isProcessingOutbox, setIsProcessingOutbox] = useState(false);
-  const [outboxResult, setOutboxResult] = useState<{
-    processed: number;
-    failed: number;
-  } | null>(null);
+  // UC-51.01 Feature Flags (AI Feature Kill Switch)
+  const [flags, setFlags] = useState<AiFeatureFlagItem[]>([]);
+  const [reasonDrafts, setReasonDrafts] = useState<Record<string, string>>({});
+  const [togglingKey, setTogglingKey] = useState<string | null>(null);
 
-  // Không có bất kỳ quyền nào trong module Vận hành gợi ý AI
+  // Anti-spam cooldown locks per action key
+  const [cooldowns, setCooldowns] = useState<Record<string, boolean>>({});
+  const cooldownTimersRef = useRef<
+    Record<string, ReturnType<typeof setTimeout>>
+  >({});
+  const inFlightRef = useRef<Set<string>>(new Set());
+
+  const startCooldown = useCallback((key: string, ms: number) => {
+    const existing = cooldownTimersRef.current[key];
+    if (existing) clearTimeout(existing);
+    setCooldowns((prev) => ({ ...prev, [key]: true }));
+    cooldownTimersRef.current[key] = setTimeout(() => {
+      delete cooldownTimersRef.current[key];
+      setCooldowns((prev) => {
+        if (!prev[key]) return prev;
+        const next = { ...prev };
+        delete next[key];
+        return next;
+      });
+    }, ms);
+  }, []);
+
+  useEffect(() => {
+    const timers = cooldownTimersRef.current;
+    return () => {
+      Object.values(timers).forEach(clearTimeout);
+    };
+  }, []);
+
+  const loadFlags = useCallback(async () => {
+    setLoading(true);
+    try {
+      const res = await recommendationApiRequest.adminGetFeatureFlags();
+      setFlags(res.data.flags ?? []);
+      setAiOffline(false);
+      setOfflineMessage(null);
+    } catch {
+      setAiOffline(true);
+      setOfflineMessage(t("offlineDesc"));
+    } finally {
+      setLoading(false);
+    }
+  }, [t]);
+
+  useEffect(() => {
+    void loadFlags();
+  }, [loadFlags]);
+
   if (!canReindex && !canProcessOutbox) {
     return (
       <div className="space-y-6">
@@ -58,179 +90,150 @@ export function AiOpsContent() {
     );
   }
 
-  const handleReindex = async () => {
-    if (!canReindex) {
-      toastError({ message: t("noPermissionAction") });
+  const handleToggleFlag = async (flag: AiFeatureFlagItem) => {
+    const lockKey = `flag:${flag.feature_key}`;
+    if (inFlightRef.current.has(lockKey) || cooldowns[lockKey]) {
       return;
     }
-
-    setIsReindexing(true);
+    inFlightRef.current.add(lockKey);
+    setTogglingKey(flag.feature_key);
     try {
-      const response = await recommendationApiRequest.reindex();
-      setReindexResult(response.data);
+      const nextEnabled = !flag.is_enabled;
+      const reason = reasonDrafts[flag.feature_key] ?? flag.reason ?? undefined;
+      const res = await recommendationApiRequest.adminUpdateFeatureFlag(
+        flag.feature_key,
+        nextEnabled,
+        reason,
+      );
+      setFlags((prev) =>
+        prev.map((item) =>
+          item.feature_key === flag.feature_key ? res.data.flag : item,
+        ),
+      );
       toastSuccess({
-        message: `${t("reindexSuccess")} (${response.data.indexed} items)`,
+        message: t("flagToggleSuccess", {
+          name: flag.display_name,
+          state: nextEnabled ? t("flagEnabled") : t("flagDisabled"),
+        }),
       });
+      startCooldown(lockKey, 2_500);
     } catch {
-      toastError({ message: t("reindexFailed") });
+      toastError({ message: t("flagToggleFailed") });
+      startCooldown(lockKey, 2_500);
     } finally {
-      setIsReindexing(false);
-    }
-  };
-
-  const handleProcessOutbox = async () => {
-    if (!canProcessOutbox) {
-      toastError({ message: t("noPermissionAction") });
-      return;
-    }
-
-    setIsProcessingOutbox(true);
-    try {
-      const response = await recommendationApiRequest.processOutbox();
-      setOutboxResult(response.data);
-      toastSuccess({
-        message: `${t("outboxSuccess")} (${response.data.processed} processed, ${response.data.failed} failed)`,
-      });
-    } catch {
-      toastError({ message: t("outboxFailed") });
-    } finally {
-      setIsProcessingOutbox(false);
+      inFlightRef.current.delete(lockKey);
+      setTogglingKey(null);
     }
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+    <div className="space-y-6 font-sans">
+      {/* Header */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <div className="flex items-center gap-2">
-            <Sparkles className="size-6 text-primary" />
-            <h1 className="text-3xl font-bold tracking-tight">{t("title")}</h1>
-          </div>
-          <p className="text-muted-foreground mt-1">{t("subtitle")}</p>
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+            {t("title")}
+          </h1>
+          <p className="text-sm text-muted-foreground mt-1">{t("subtitle")}</p>
         </div>
+
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={loading}
+          onClick={() => void loadFlags()}
+          className="h-8 gap-1.5 text-xs self-start sm:self-auto"
+        >
+          <RefreshCw className={`size-3.5 ${loading ? "animate-spin" : ""}`} />
+          {t("refresh")}
+        </Button>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Card 1: Reindex Recommendations (#566) */}
-        <Card className="flex flex-col justify-between">
-          <div>
-            <CardHeader>
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <div className="rounded-lg bg-primary/10 p-2 text-primary">
-                    <Database className="size-5" />
-                  </div>
-                  <CardTitle className="text-lg">{t("reindexTitle")}</CardTitle>
-                </div>
-                <Badge variant="outline" className="font-mono text-xs">
-                  POST /api/recommendations/reindex
-                </Badge>
-              </div>
-              <CardDescription className="pt-2">{t("reindexDesc")}</CardDescription>
-            </CardHeader>
+      {/* Offline notice */}
+      {aiOffline && (
+        <div className="rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 flex items-start gap-3 text-sm text-destructive">
+          <AlertTriangle className="size-4 shrink-0 mt-0.5" />
+          <div className="space-y-0.5">
+            <p className="font-medium text-xs sm:text-sm">{t("offlineTitle")}</p>
+            <p className="text-xs text-destructive/80">
+              {offlineMessage || t("offlineDesc")}
+            </p>
+          </div>
+        </div>
+      )}
 
-            {reindexResult && (
-              <CardContent>
-                <div className="flex items-center gap-2 rounded-md bg-muted/60 p-3 text-sm">
-                  <CheckCircle2 className="size-4 text-green-600 dark:text-green-400 shrink-0" />
-                  <span>
-                    {t("indexedItemsLabel")} <strong>{reindexResult.indexed}</strong>{" "}
-                    {t("itemsUnit")}
+      {/* Feature Controls */}
+      <div className="space-y-5">
+        {/* Feature Flags List */}
+        <div className="rounded-lg border border-border bg-card divide-y divide-border">
+          {flags.map((flag) => (
+            <div
+              key={flag.feature_key}
+              className="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+            >
+              <div className="space-y-1 min-w-0">
+                <div className="flex items-center gap-2.5">
+                  <span
+                    className={`size-2 rounded-full shrink-0 ${
+                      flag.is_enabled ? "bg-emerald-500" : "bg-destructive"
+                    }`}
+                  />
+                  <span className="text-sm font-semibold text-foreground">
+                    {flag.display_name}
+                  </span>
+                  <span className="text-[11px] font-medium text-muted-foreground">
+                    {flag.is_enabled ? t("flagEnabled") : t("flagDisabled")}
                   </span>
                 </div>
-              </CardContent>
-            )}
-          </div>
-
-          <CardFooter className="border-t pt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            {!canReindex ? (
-              <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                <Lock className="size-3.5" />
-                <span>{t("noPermissionAction")}</span>
+                <p className="text-xs text-muted-foreground">
+                  {flag.updated_at
+                    ? t("flagUpdatedAt", {
+                        time: new Date(flag.updated_at).toLocaleString(),
+                      })
+                    : t("flagDefault")}
+                </p>
               </div>
-            ) : (
-              <span className="text-xs text-muted-foreground">
-                {t("reindexHint")}
-              </span>
-            )}
-            <Button
-              onClick={handleReindex}
-              disabled={isReindexing || !canReindex}
-              className="w-full sm:w-auto"
-            >
-              <RefreshCw
-                className={`mr-2 size-4 ${isReindexing ? "animate-spin" : ""}`}
-              />
-              {t("reindexBtn")}
-            </Button>
-          </CardFooter>
-        </Card>
 
-        {/* Card 2: Process Outbox (#567) */}
-        <Card className="flex flex-col justify-between">
-          <div>
-            <CardHeader>
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <div className="rounded-lg bg-primary/10 p-2 text-primary">
-                    <Cpu className="size-5" />
-                  </div>
-                  <CardTitle className="text-lg">{t("outboxTitle")}</CardTitle>
-                </div>
-                <Badge variant="outline" className="font-mono text-xs">
-                  POST /api/recommendations/outbox/process
-                </Badge>
-              </div>
-              <CardDescription className="pt-2">{t("outboxDesc")}</CardDescription>
-            </CardHeader>
-
-            {outboxResult && (
-              <CardContent>
-                <div className="flex items-center gap-3 rounded-md bg-muted/60 p-3 text-sm">
-                  <div className="flex items-center gap-1.5 text-green-600 dark:text-green-400">
-                    <CheckCircle2 className="size-4 shrink-0" />
-                    <span>
-                      {t("processedLabel")} {outboxResult.processed}
-                    </span>
-                  </div>
-                  {outboxResult.failed > 0 && (
-                    <div className="flex items-center gap-1.5 text-destructive">
-                      <AlertTriangle className="size-4 shrink-0" />
-                      <span>
-                        {t("failedLabel")} {outboxResult.failed}
-                      </span>
-                    </div>
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 lg:w-[440px]">
+                <Input
+                  type="text"
+                  placeholder={t("flagReasonPlaceholder")}
+                  value={reasonDrafts[flag.feature_key] ?? flag.reason ?? ""}
+                  onChange={(e) =>
+                    setReasonDrafts((prev) => ({
+                      ...prev,
+                      [flag.feature_key]: e.target.value,
+                    }))
+                  }
+                  className="h-8 text-xs flex-1"
+                />
+                <Button
+                  size="sm"
+                  variant="outline"
+                  disabled={
+                    aiOffline ||
+                    togglingKey === flag.feature_key ||
+                    Boolean(cooldowns[`flag:${flag.feature_key}`])
+                  }
+                  onClick={() => void handleToggleFlag(flag)}
+                  className={`h-8 text-xs gap-1.5 shrink-0 ${
+                    flag.is_enabled
+                      ? "text-destructive border-destructive/30 hover:bg-destructive/10 hover:text-destructive"
+                      : "text-emerald-700 dark:text-emerald-300 border-emerald-500/30 hover:bg-emerald-500/10"
+                  }`}
+                >
+                  {togglingKey === flag.feature_key ? (
+                    <Loader2 className="size-3.5 animate-spin" />
+                  ) : (
+                    <Power className="size-3.5" />
                   )}
-                </div>
-              </CardContent>
-            )}
-          </div>
-
-          <CardFooter className="border-t pt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            {!canProcessOutbox ? (
-              <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                <Lock className="size-3.5" />
-                <span>{t("noPermissionAction")}</span>
+                  {flag.is_enabled ? t("flagDisableBtn") : t("flagEnableBtn")}
+                </Button>
               </div>
-            ) : (
-              <span className="text-xs text-muted-foreground">
-                {t("outboxHint")}
-              </span>
-            )}
-            <Button
-              onClick={handleProcessOutbox}
-              disabled={isProcessingOutbox || !canProcessOutbox}
-              className="w-full sm:w-auto"
-            >
-              <Cpu
-                className={`mr-2 size-4 ${isProcessingOutbox ? "animate-spin" : ""}`}
-              />
-              {t("outboxBtn")}
-            </Button>
-          </CardFooter>
-        </Card>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
 }
-

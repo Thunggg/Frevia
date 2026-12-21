@@ -80,14 +80,14 @@ export function ForumCategorySearch({
           placeholder={t("searchCategoriesPlaceholder")}
           autoComplete="off"
           enterKeyHint="search"
-          className="h-11 rounded-full border-border bg-background pl-10 pr-10 text-sm focus:border-[#0069D3] focus:ring-2 focus:ring-[#0069D3]/20"
+          className="h-11 rounded-none border-[#090a0c]/15 bg-[#ffffff] pl-10 pr-10 text-sm focus:border-[#0069d3] focus:outline-none dark:border-white/12 dark:bg-[#1a1d21]"
         />
         {value ? (
           <button
             type="button"
             onClick={clearSearch}
             aria-label={t("clearSearch")}
-            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-sm text-[#0069D3] transition-colors hover:text-[#0069D3]/80"
+            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-none text-[#0069D3] transition-colors hover:text-[#0069D3]/80"
           >
             <X className="size-3.5" />
           </button>
@@ -95,7 +95,7 @@ export function ForumCategorySearch({
       </div>
       <Button
         type="submit"
-        className="h-11 gap-2 rounded-full bg-[#0069D3] px-5 text-white shadow-sm hover:bg-blue-600 dark:bg-[#0069D3] dark:hover:bg-blue-500"
+        className="h-11 cursor-pointer gap-2 rounded-none border border-[#090a0c] bg-[#090a0c] px-5 font-mono text-xs uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
       >
         <Search className="size-4" />
         {t("search")}

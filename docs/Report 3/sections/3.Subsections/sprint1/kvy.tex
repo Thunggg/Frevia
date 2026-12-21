@@ -45,74 +45,61 @@ reach an ongoing discussion in one click and can immediately see which topics ar
 
 \sublabel{Interface}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
-      \item Community Forum page at \texttt{/forum}. Guests see the public header and
+      \item Talks Forum page at \texttt{/forum}. Guests see the public header and
             footer; a signed-in member sees the dashboard shell with the sidebar of their
             role (Client or Freelancer).
-      \item Hero section with the breadcrumb ``Forum'', the language switcher, the title
-            ``Community Forum'' and the description ``Ask questions, share tips, and learn
-            from freelancers and clients on Frevia.''.
-      \item Category search form with the placeholder ``Search categories\ldots'', a search
-            icon, a clear button and a ``Search'' action. The search is applied
-            automatically after a short pause and can also be submitted with Enter.
-      \item List of category rows; each row shows a message icon, the category name, its
-            description and the number of posts, and opens the category detail screen.
-      \item ``Most Active'' panel listing the three categories with the largest number of posts.
-      \item ``Top Contributors'' panel listing the five members with the largest number of posts,
-            with their avatar, display name, post counter and comment counter.
-      \item Result summary ``Showing x--y of z categories'' followed by numbered pagination
-            with ellipsis; the list displays five categories per page.
-      \item Empty-state panel with the title ``No categories yet'' or ``No categories
-            found'' depending on whether a search is active; the no-result state offers a
-            ``Clear search'' action.
+      \item Header section with the title ``Talks'' and the ``+ Create new talk'' action
+            button at the top-right for creating a new discussion across any category.
+      \item Four discussion filter tabs: ``Active'', ``Recent'', ``Unanswered'', and
+            ``Popular'' to switch sorting and filtering of threads.
+      \item Main discussion feed listing threads with author avatar, title, author name,
+            publication date, reply count, category badge link, and participant avatars or
+            a ``0 COMMENTS'' badge.
+      \item Right-hand ``Categories'' panel displaying the active category count and
+            clickable links to each category detail page.
+      \item Right-hand ``Top Contributors'' panel ranking members by discussion count with
+            their rank, avatar, display name, and post counter.
+      \item Empty-state panel displayed when no discussions or categories match the active
+            filter.
 \end{itemize}
 
 \sublabel{Data Processing Overview}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
-      \item The server component of the page reads the optional \texttt{search},
-            \texttt{page} and \texttt{limit} parameters from the query string.
-      \item The page requests \texttt{GET /\allowbreak{}api/\allowbreak{}forums/\allowbreak{}categories} and \texttt{GET /\allowbreak{}api/\allowbreak{}forums/\allowbreak{}users/\allowbreak{}top?\allowbreak{}limit=5} in parallel, adding the access token when the
-            visitor is signed in.
-      \item The API keeps only the categories whose \texttt{deletedAt} is null, orders the
-            result by \texttt{name} in ascending order, and counts only the posts that are
-            not soft deleted and whose \texttt{moderationStatus} is \texttt{APPROVED}.
-      \item When a search term is present, the page filters the categories by name or by
-            description without case sensitivity before computing the pagination; the API
-            receives no search parameter for categories.
-      \item The page applies the page size locally: the default is five categories per
-            page, the page number is clamped between 1 and the last page, and the summary
-            reports the displayed range and the filtered total.
-      \item The ``Most Active'' panel is computed from the complete category list by
-            sorting it by \texttt{postCount} in descending order and taking the first three
-            entries; it does not issue a separate request.
-      \item The ``Top Contributors'' panel uses the second response: the API selects the
-            users that are neither deleted nor banned, counts their approved posts and
-            their non-deleted comments, and orders them by post count in descending order.
-      \item A category without a description is rendered with the fallback text ``No
-            description provided.''; an empty result set is rendered as ``No categories
-            yet'' or ``No categories found'' when a search is active.
+      \item The server component (\texttt{ForumPage}) reads the optional \texttt{page},
+            \texttt{search} and \texttt{limit} (default \texttt{20}) parameters from the
+            query string.
+      \item The page requests \texttt{GET /\allowbreak{}api/\allowbreak{}forums/\allowbreak{}categories},
+            \texttt{GET /\allowbreak{}api/\allowbreak{}forums/\allowbreak{}posts?\allowbreak{}page=\ldots\&limit=\ldots\&search=\ldots},
+            \texttt{GET /\allowbreak{}api/\allowbreak{}forums/\allowbreak{}users/\allowbreak{}top?\allowbreak{}limit=10} and
+            the current user profile in parallel.
+      \item The API keeps only categories whose \texttt{deletedAt} is null, orders them
+            by \texttt{name} ascending, and returns approved, non-deleted posts with
+            pagination metadata.
+      \item \texttt{ForumTalksView} renders the discussion feed and applies the selected
+            tab (\texttt{Active}, \texttt{Recent} sorted by \texttt{createdAt},
+            \texttt{Unanswered} filtered to \texttt{commentCount === 0}, or
+            \texttt{Popular} sorted by \texttt{commentCount + likeCount}).
+      \item The ``Categories'' panel maps each category to its detail route
+            \texttt{/forum/\{slug\}-\{id\}}, while the ``Top Contributors'' panel ranks
+            members by post/discussion activity from \texttt{topUsers}.
 \end{itemize}
 
 \fnhead{Screen Layout (Mock-up Description)}
-\screenfigure[0.95]{image/screenshot/sprint1/kvy/ViewCategoriesList.png}{Forum category list screen}
+\screenfigure[0.95]{image/screenshot/sprint1/kvy/ViewCategoriesList.png}{Forum Talks home screen with categories and top contributors}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
-      \item The hero states the title ``Community Forum'' and a short description of the
-            area, which introduces the forum to first-time visitors; the breadcrumb and the
-            language switcher sit on the same line.
-      \item The main area is split into two columns on large screens: the category list
-            occupies the left column and the two ranking panels occupy the right column.
-      \item Each category row is a link to the category detail screen. It displays a round
-            message icon, the category name, the description limited to two lines and, on
-            the right, the post counter with the word ``posts''.
-      \item The search form sits above the list. The clear button appears only when the
-            field contains text, and the result summary and the pagination sit below the
-            list.
-      \item The ``Most Active'' panel ranks categories by post volume and gives a shortcut
-            to the busiest discussions.
-      \item The ``Top Contributors'' panel shows the avatar, the display name, the post
-            count and the comment count of the most active members.
-      \item When the list is empty, the placeholder explains that categories will appear
-            once they are created; when a search returns nothing, the placeholder invites
-            the visitor to try another keyword or to clear the search.
+      \item The header displays the title ``Talks'' and the primary ``+ Create new talk''
+            button, which opens the \texttt{CreateTalkDialog} modal for any category.
+      \item Directly below the header sit the four discussion tabs: ``Active'',
+            ``Recent'', ``Unanswered'' and ``Popular''.
+      \item The main area is split into two columns on large screens: the discussion
+            feed occupies the left column and the ``Categories'' and ``Top Contributors''
+            panels occupy the right column.
+      \item Each discussion row links to the post detail page and displays the author
+            avatar, title, author name, date, reply count, clickable category badge, and
+            participant avatars or ``0 COMMENTS'' indicator.
+      \item The ``Categories'' panel lists active categories with their total count and
+            direct navigation arrows; the ``Top Contributors'' panel lists ranked members
+            with avatar, display name and discussion count.
 \end{itemize}
 
 \fnhead{Function Details}

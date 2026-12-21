@@ -91,35 +91,35 @@ export function StripeConnectCard({ returnPath }: StripeConnectCardProps) {
   }
 
   return (
-    <div className="h-full flex flex-col gap-3.5 rounded-sm border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+    <div className="flex h-full flex-col gap-3.5 rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-5 dark:border-white/10 dark:bg-[#121416]">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <h3 className="text-[15px] font-semibold tracking-tight text-foreground">
+          <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#090a0c] dark:text-[#f0f2f5]">
             {t("title")}
           </h3>
           {!isLoading && (
             <span
-              className={`inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-bold ${isVerified
-                ? "text-blue-500 dark:bg-emerald-950/60 dark:text-emerald-300"
+              className={`inline-flex items-center gap-1 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] ${isVerified
+                ? "text-[#0069d3] dark:text-[#34d399]"
                 : isPartiallyConnected
-                  ? "text-amber-500 dark:bg-amber-950/60 dark:text-amber-300"
-                  : "text-zinc-500 dark:bg-zinc-800 dark:text-zinc-300"
+                  ? "text-amber-600 dark:text-amber-300"
+                  : "text-[#686c72] dark:text-[#9a9fa5]"
                 }`}
             >
               <span className="inline-flex items-center gap-1.5">
                 {isVerified ? (
                   <>
-                    <CheckCircle2 className="w-4 h-4 text-blue-500" />
+                    <CheckCircle2 className="size-3.5 text-[#0069d3] dark:text-[#34d399]" />
                     <span>{t("verified")}</span>
                   </>
                 ) : isPartiallyConnected ? (
                   <>
-                    <AlertCircle className="w-4 h-4 text-yellow-500" />
+                    <AlertCircle className="size-3.5 text-amber-500" />
                     <span>{t("incomplete")}</span>
                   </>
                 ) : (
                   <>
-                    <XCircle className="w-4 h-4 text-red-500" />
+                    <XCircle className="size-3.5 text-destructive" />
                     <span>{t("notConnected")}</span>
                   </>
                 )}
@@ -133,7 +133,7 @@ export function StripeConnectCard({ returnPath }: StripeConnectCardProps) {
           onClick={() => void refetch()}
           disabled={isLoading || isRefetching}
           aria-label={t("refreshAria")}
-          className="inline-flex size-7 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+          className="inline-flex size-7 cursor-pointer items-center justify-center rounded-none text-[#686c72] transition-colors hover:bg-[#f4f5f7] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:bg-[#1a1d21] dark:hover:text-[#f0f2f5]"
         >
           <RefreshCw
             className={`size-3.5 ${isLoading || isRefetching ? "animate-spin" : ""}`}
@@ -142,17 +142,17 @@ export function StripeConnectCard({ returnPath }: StripeConnectCardProps) {
       </div>
 
       {isLoading ? (
-        <div className="rounded-sm border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 px-3.5 py-4 flex items-center gap-2 text-xs text-muted-foreground">
-          <Loader2 className="size-4 animate-spin text-[#0069D3]" />
+        <div className="flex items-center gap-2 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-3.5 py-4 font-mono text-xs text-[#686c72] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
+          <Loader2 className="size-4 animate-spin text-[#0069d3] dark:text-[#388efa]" />
           <span>{t("checkingStatus")}</span>
         </div>
       ) : (
-        <div className="rounded-sm border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 p-3.5 space-y-3">
+        <div className="space-y-3 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] p-3.5 dark:border-white/10 dark:bg-[#1a1d21]">
           <div className="flex items-start gap-3">
             <div
-              className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${isVerified
-                ? "bg-blue-50 text-blue-500 dark:bg-emerald-950/60 dark:text-emerald-400"
-                : "bg-[#635BFF]/10 text-[#635BFF] dark:text-indigo-300"
+              className={`flex size-9 shrink-0 items-center justify-center rounded-none border ${isVerified
+                ? "border-[#0069d3]/30 bg-[#0069d3]/10 text-[#0069d3] dark:border-[#34d399]/30 dark:bg-[#34d399]/10 dark:text-[#34d399]"
+                : "border-[#090a0c]/15 bg-[#ffffff] text-[#090a0c] dark:border-white/12 dark:bg-[#121416] dark:text-[#f0f2f5]"
                 }`}
             >
               {isVerified ? (
@@ -162,14 +162,14 @@ export function StripeConnectCard({ returnPath }: StripeConnectCardProps) {
               )}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-[13px] font-semibold text-foreground">
+              <p className="text-[13px] font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                 {isVerified
                   ? t("activeTitle")
                   : isPartiallyConnected
                     ? t("finishVerificationTitle")
                     : t("connectBankTitle")}
               </p>
-              <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">
+              <p className="mt-0.5 text-xs leading-relaxed text-[#686c72] dark:text-[#9a9fa5]">
                 {isVerified && connectStatus?.stripeAccountId
                   ? t("activeDesc")
                   : isPartiallyConnected
@@ -186,9 +186,9 @@ export function StripeConnectCard({ returnPath }: StripeConnectCardProps) {
               variant={isVerified ? "outline" : "default"}
               onClick={() => void handleStartOnboarding()}
               disabled={onboardingLoading}
-              className={`w-full rounded-sm text-xs h-8.5 cursor-pointer ${isVerified
-                ? "border-zinc-200/90 dark:border-zinc-700 bg-white dark:bg-zinc-900"
-                : "bg-[#0069D3] hover:bg-blue-400 text-white"
+              className={`h-9 w-full cursor-pointer rounded-none font-mono text-[11px] font-medium uppercase tracking-[0.06em] ${isVerified
+                ? "border-[#090a0c]/15 bg-[#ffffff] text-[#090a0c] hover:border-[#0069d3] hover:text-[#0069d3] dark:border-white/12 dark:bg-[#121416] dark:text-[#f0f2f5] dark:hover:border-[#388efa] dark:hover:text-[#388efa]"
+                : "border border-[#090a0c] bg-[#090a0c] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                 }`}
             >
               {onboardingLoading ? (

@@ -34,7 +34,7 @@ export function ProjectHeroBanner() {
   const linkUrl = banner?.linkUrl;
 
   const content = (
-    <div className="relative w-full h-36 sm:h-52 md:h-60 overflow-hidden rounded-2xl border border-border/80 bg-muted shadow-xs transition-shadow hover:shadow-md">
+    <div className="relative h-36 w-full overflow-hidden rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] sm:h-52 md:h-60">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={imageUrl}

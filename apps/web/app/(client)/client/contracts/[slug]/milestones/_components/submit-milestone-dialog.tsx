@@ -299,19 +299,19 @@ export function SubmitMilestoneDialog({
       <SheetContent
         side="right"
         closeLabel={tCommon("close")}
-        className="w-full sm:max-w-md overflow-y-auto p-6 flex flex-col justify-between font-sans border-l border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 shadow-2xl z-50"
+        className="z-50 flex w-full flex-col justify-between overflow-y-auto border-l border-[#090a0c]/15 bg-[#ffffff] p-6 font-sans text-[#090a0c] dark:border-white/12 dark:bg-[#121416] dark:text-[#f0f2f5] sm:max-w-md"
       >
         <div>
-          <SheetHeader className="p-0 pb-4 border-b border-zinc-100 dark:border-zinc-800/80">
-            <div className="flex items-center gap-2.5 text-[#0069D3]">
-              <div className="flex size-9 items-center justify-center rounded-lg bg-[#0069D3]/10">
+          <SheetHeader className="border-b border-[#090a0c]/12 p-0 pb-4 dark:border-white/10">
+            <div className="flex items-center gap-2.5 text-[#0069D3] dark:text-[#388efa]">
+              <div className="flex size-9 items-center justify-center rounded-none bg-[#0069D3]/10 dark:bg-[#388efa]/10">
                 <Upload className="size-4" />
               </div>
               <div>
-                <SheetTitle className="text-base font-bold text-zinc-950 dark:text-zinc-50">
+                <SheetTitle className="text-base font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                   {isResubmission ? t("titleResubmit") : t("titleSubmit")}
                 </SheetTitle>
-                <SheetDescription className="text-xs text-zinc-400 mt-0.5">
+                <SheetDescription className="mt-0.5 text-xs text-[#686c72] dark:text-[#9a9fa5]">
                   {t("milestoneSummary", {
                     title: milestone.title,
                     amount: `$${Number(milestone.amount).toLocaleString("en-US", {
@@ -324,7 +324,7 @@ export function SubmitMilestoneDialog({
           </SheetHeader>
 
           {isContractExpired && (
-            <div className="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-800 dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-300">
+            <div className="mt-4 rounded-none border border-amber-500/30 bg-amber-50 p-3 text-xs text-amber-800 dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-300">
               {t("contractExpiredWarning")}
             </div>
           )}
@@ -332,7 +332,7 @@ export function SubmitMilestoneDialog({
           <form id="submit-milestone-form" onSubmit={handleSubmit} className="space-y-4 pt-4">
             {/* Notes / Message */}
             <div>
-              <label className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 block mb-1.5">
+              <label className="mb-1.5 block text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("notesLabel")}
               </label>
               <textarea
@@ -340,18 +340,18 @@ export function SubmitMilestoneDialog({
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder={t("notesPlaceholder")}
-                className="w-full rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3 text-xs text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:border-[#0069D3] focus:outline-hidden resize-none leading-relaxed"
+                className="w-full resize-none rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-3 text-xs leading-relaxed text-[#090a0c] placeholder:text-[#686c72]/70 focus:border-[#0069D3] focus:outline-hidden dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:placeholder:text-[#9a9fa5]/70 dark:focus:border-[#388efa]"
               />
             </div>
 
             {/* External Links */}
             <div className="space-y-2">
-              <label className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 block">
+              <label className="block text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("linksLabel")}
               </label>
               <div className="flex items-center gap-2">
                 <div className="relative flex-1">
-                  <Link2 className="absolute left-2.5 top-2.5 size-3.5 text-zinc-400" />
+                  <Link2 className="absolute top-2.5 left-2.5 size-3.5 text-[#686c72] dark:text-[#9a9fa5]" />
                   <input
                     type="text"
                     value={linkInput}
@@ -363,7 +363,7 @@ export function SubmitMilestoneDialog({
                         handleAddLink();
                       }
                     }}
-                    className="w-full rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 py-1.5 pl-8 pr-3 text-xs text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:border-[#0069D3] focus:outline-hidden"
+                    className="w-full rounded-none border border-[#090a0c]/15 bg-[#ffffff] py-1.5 pr-3 pl-8 text-xs text-[#090a0c] placeholder:text-[#686c72]/70 focus:border-[#0069D3] focus:outline-hidden dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#f0f2f5] dark:placeholder:text-[#9a9fa5]/70 dark:focus:border-[#388efa]"
                   />
                 </div>
                 <Button
@@ -371,7 +371,7 @@ export function SubmitMilestoneDialog({
                   variant="outline"
                   size="sm"
                   onClick={handleAddLink}
-                  className="rounded-lg text-xs shrink-0 cursor-pointer h-8 px-2.5 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900"
+                  className="h-8 shrink-0 cursor-pointer rounded-none border-[#090a0c]/15 bg-transparent px-2.5 font-mono text-[11px] uppercase tracking-[0.05em] hover:bg-[#f4f5f7] dark:border-white/15 dark:hover:bg-[#1a1d21]"
                 >
                   <Plus className="mr-1 size-3" />
                   {t("addLink")}
@@ -383,20 +383,20 @@ export function SubmitMilestoneDialog({
                   {links.map((link, idx) => (
                     <div
                       key={idx}
-                      className="flex items-center justify-between rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 px-3 py-1.5 text-xs text-zinc-800 dark:text-zinc-200"
+                      className="flex items-center justify-between rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-3 py-1.5 text-xs text-[#090a0c] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#f0f2f5]"
                     >
                       <a
                         href={link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="truncate max-w-[280px] text-[#0069D3] hover:underline"
+                        className="max-w-[280px] truncate text-[#0069D3] hover:underline dark:text-[#388efa]"
                       >
                         {link}
                       </a>
                       <button
                         type="button"
                         onClick={() => handleRemoveLink(idx)}
-                        className="text-zinc-400 hover:text-rose-500 cursor-pointer p-0.5"
+                        className="cursor-pointer p-0.5 text-[#686c72] hover:text-rose-500 dark:text-[#9a9fa5]"
                         title={t("removeLink")}
                       >
                         <X className="size-3.5" />
@@ -410,7 +410,7 @@ export function SubmitMilestoneDialog({
             {/* Attached Files */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 block">
+                <label className="block text-xs font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                   {t("filesLabel")}
                 </label>
                 {canUploadFile && (
@@ -429,7 +429,7 @@ export function SubmitMilestoneDialog({
                       size="sm"
                       disabled={isUploadingFile || isContractExpired}
                       onClick={() => fileInputRef.current?.click()}
-                      className="rounded-lg text-xs flex items-center gap-1.5 border-dashed border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 cursor-pointer h-7 px-2"
+                      className="flex h-7 cursor-pointer items-center gap-1.5 rounded-none border-dashed border-[#090a0c]/20 bg-transparent px-2 text-xs hover:bg-[#f4f5f7] dark:border-white/20 dark:hover:bg-[#1a1d21]"
                     >
                       {isUploadingFile ? (
                         <Loader2 className="size-3 animate-spin" />
@@ -443,13 +443,13 @@ export function SubmitMilestoneDialog({
               </div>
 
               {isLoadingFiles ? (
-                <div className="py-3 text-center text-xs text-muted-foreground flex items-center justify-center gap-1.5">
+                <div className="flex items-center justify-center gap-1.5 py-3 text-center text-xs text-[#686c72] dark:text-[#9a9fa5]">
                   <Loader2 className="size-3.5 animate-spin" />
                   <span>Loading files...</span>
                 </div>
               ) : milestoneFiles.length > 0 ? (
                 <div className="space-y-1.5 pt-1">
-                  <p className="text-[11px] text-muted-foreground">
+                  <p className="text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
                     {t("selectFilesHint")}
                   </p>
                   {milestoneFiles.map((f) => {
@@ -458,12 +458,12 @@ export function SubmitMilestoneDialog({
                     return (
                       <div
                         key={f.id}
-                        className={`flex items-center justify-between rounded-lg border px-3 py-2 text-xs transition-colors ${isSelected
-                          ? "border-[#0069D3]/40 bg-blue-50/40 dark:border-blue-900/40 dark:bg-blue-950/20"
-                          : "border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900/60"
+                        className={`flex items-center justify-between rounded-none border px-3 py-2 text-xs transition-colors ${isSelected
+                          ? "border-[#0069D3]/40 bg-[#0069d3]/5 dark:border-[#388efa]/40 dark:bg-[#388efa]/10"
+                          : "border-[#090a0c]/12 bg-[#f4f5f7] dark:border-white/10 dark:bg-[#1a1d21]"
                           }`}
                       >
-                        <label className="flex items-center gap-2.5 truncate max-w-[270px] cursor-pointer">
+                        <label className="flex max-w-[270px] cursor-pointer items-center gap-2.5 truncate">
                           <input
                             type="checkbox"
                             checked={isSelected}
@@ -476,17 +476,17 @@ export function SubmitMilestoneDialog({
                                 );
                               }
                             }}
-                            className="size-3.5 rounded border-zinc-300 text-[#0069D3] focus:ring-0 cursor-pointer"
+                            className="size-3.5 cursor-pointer rounded-none border-[#090a0c]/30 text-[#0069D3] focus:ring-0"
                           />
-                          <FileText className="size-3.5 text-zinc-400 shrink-0" />
-                          <span className="truncate font-medium text-foreground">
+                          <FileText className="size-3.5 shrink-0 text-[#686c72] dark:text-[#9a9fa5]" />
+                          <span className="truncate font-medium text-[#090a0c] dark:text-[#f0f2f5]">
                             {f.fileName}
                           </span>
                         </label>
 
-                        <div className="flex items-center gap-1.5 shrink-0 ml-2">
+                        <div className="ml-2 flex shrink-0 items-center gap-1.5">
                           {isSubmitted ? (
-                            <span className="inline-flex items-center gap-1 rounded bg-zinc-200/70 px-1.5 py-0.5 text-[10px] font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+                            <span className="inline-flex items-center gap-1 rounded-none border border-[#090a0c]/15 bg-[#ffffff] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#686c72] dark:border-white/10 dark:bg-[#121416] dark:text-[#9a9fa5]">
                               <Lock className="size-2.5" />
                               {t("submittedBadge")}
                             </span>
@@ -494,7 +494,7 @@ export function SubmitMilestoneDialog({
                             <button
                               type="button"
                               onClick={() => setFileToRemove(f)}
-                              className="text-zinc-400 hover:text-rose-500 cursor-pointer p-0.5"
+                              className="cursor-pointer p-0.5 text-[#686c72] hover:text-rose-500 dark:text-[#9a9fa5]"
                               title={t("removeFile")}
                             >
                               <Trash2 className="size-3.5" />
@@ -506,7 +506,7 @@ export function SubmitMilestoneDialog({
                   })}
                 </div>
               ) : (
-                <p className="text-xs text-muted-foreground italic py-1">
+                <p className="py-1 text-xs italic text-[#686c72] dark:text-[#9a9fa5]">
                   {t("noUploadedFiles")}
                 </p>
               )}
@@ -514,14 +514,14 @@ export function SubmitMilestoneDialog({
           </form>
         </div>
 
-        <SheetFooter className="pt-4 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-end gap-2">
+        <SheetFooter className="flex items-center justify-end gap-2 border-t border-[#090a0c]/12 pt-4 dark:border-white/10">
           <Button
             type="button"
             variant="outline"
             size="sm"
             onClick={() => onOpenChange(false)}
             disabled={isSubmitting || isUploadingFile}
-            className="rounded-lg text-xs h-8 px-3 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 cursor-pointer"
+            className="h-8 cursor-pointer rounded-none border-[#090a0c]/15 bg-transparent px-3 font-mono text-[11px] uppercase tracking-[0.06em] hover:bg-[#f4f5f7] dark:border-white/15 dark:hover:bg-[#1a1d21]"
           >
             {tCommon("cancel")}
           </Button>
@@ -531,7 +531,7 @@ export function SubmitMilestoneDialog({
               form="submit-milestone-form"
               size="sm"
               disabled={isSubmitting || isUploadingFile || isContractExpired}
-              className="rounded-lg bg-[#0069D3] hover:bg-[#0055b3] text-white text-xs font-semibold h-8 px-4 cursor-pointer disabled:opacity-50"
+              className="h-8 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-4 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white disabled:opacity-50 dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
             >
               {isSubmitting ? (
                 <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -552,12 +552,12 @@ export function SubmitMilestoneDialog({
             }
           }}
         >
-          <AlertDialogContent className="max-w-sm rounded-[24px] border border-border bg-background p-5 shadow-2xl font-sans">
+          <AlertDialogContent className="max-w-sm rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-5 font-sans shadow-none dark:border-white/12 dark:bg-[#121416]">
             <div className="flex flex-col gap-3">
-              <AlertDialogTitle className="text-base font-bold text-foreground">
+              <AlertDialogTitle className="text-base font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("removeFileTitle")}
               </AlertDialogTitle>
-              <AlertDialogDescription className="text-xs text-muted-foreground leading-relaxed">
+              <AlertDialogDescription className="text-xs leading-relaxed text-[#686c72] dark:text-[#9a9fa5]">
                 {t("removeFileHint", {
                   name: fileToRemove?.fileName ?? "",
                 })}
@@ -567,7 +567,7 @@ export function SubmitMilestoneDialog({
                   variant="destructive"
                   disabled={isRemovingFile}
                   onClick={() => void handleConfirmRemoveFile()}
-                  className="w-full rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold cursor-pointer"
+                  className="w-full cursor-pointer rounded-none bg-rose-600 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-white hover:bg-rose-700"
                 >
                   {isRemovingFile ? (
                     <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -578,7 +578,7 @@ export function SubmitMilestoneDialog({
                 </Button>
                 <AlertDialogCancel
                   disabled={isRemovingFile}
-                  className="w-full rounded-full text-xs cursor-pointer"
+                  className="w-full cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
                 >
                   {tCommon("cancel")}
                 </AlertDialogCancel>

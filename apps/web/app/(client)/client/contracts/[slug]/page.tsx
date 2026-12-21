@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import authServerRequest from "@/apiRequests/auth.server";
 import contractServerRequest from "@/apiRequests/contract.server";
 import { getBrowserSocketUrl } from "@/configs/validate-env";
+import "@/app/components/home-landing.css";
 import { ContractDetail } from "./_components/contract-detail";
 
 export async function generateMetadata({
@@ -47,8 +48,8 @@ export default async function ClientContractDetailPage({
   const user = await authServerRequest.getMe();
 
   return (
-    <div className="min-h-full bg-background font-sans">
-      <div className="px-6 py-8 lg:px-8 max-w-7xl mx-auto">
+    <div className="frevia-landing min-h-full bg-[var(--lp-bg)] font-sans text-[var(--lp-fg)]">
+      <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-8 lg:px-10">
         <ContractDetail
           initialContract={contract}
           initialSharedFiles={sharedFiles}

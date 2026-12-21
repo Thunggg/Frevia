@@ -26,12 +26,20 @@ export const authApiRequest = {
   forgotPassword: (body: ForgotPasswordBodyType) =>
     http.post<MessageResType>("/api/auth/forgot-password", body),
 
-  getGoogleLink: (role?: string) =>
-    http.get<GetAuthorizationUrlResType>(
-      role
-        ? `/api/auth/google-link?role=${encodeURIComponent(role)}`
-        : "/api/auth/google-link",
-    ),
+  getGoogleLink: (input?: string | { role?: string; redirect?: string }) => {
+    const options = typeof input === "string" ? { role: input } : input;
+    const params = new URLSearchParams();
+    if (options?.role) {
+      params.set("role", options.role);
+    }
+    if (options?.redirect) {
+      params.set("redirect", options.redirect);
+    }
+    const qs = params.toString();
+    return http.get<GetAuthorizationUrlResType>(
+      qs ? `/api/auth/google-link?${qs}` : "/api/auth/google-link",
+    );
+  },
 
   me: () => http.get<GetMeResType>("/api/auth/me"),
 

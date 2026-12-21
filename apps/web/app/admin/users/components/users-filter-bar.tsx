@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useActionPermission } from "@/hooks/use-action-permission";
 import { useRoles } from "@/hooks/use-role";
 import { useTranslations } from "next-intl";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -22,7 +23,9 @@ export function UsersFilterBar() {
 
   const [search, setSearch] = useState(searchParams.get("search") || "");
   const currentRole = searchParams.get("role") || "all";
-  const { data: roles } = useRoles();
+  const { can, isLoading: isPermissionLoading } = useActionPermission();
+  const canViewRoles = can("GET", "/api/roles");
+  const { data: roles } = useRoles(!isPermissionLoading && canViewRoles);
   const customRoles =
     roles?.filter(
       (r) =>

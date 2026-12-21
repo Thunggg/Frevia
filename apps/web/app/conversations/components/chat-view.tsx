@@ -431,8 +431,8 @@ export function ChatView({
 
   if (!isPermissionLoading && !canViewConversation) {
     return (
-      <div className="flex h-full flex-col items-center justify-center p-6 text-center text-muted-foreground font-sans">
-        <p className="text-sm font-semibold text-foreground">
+      <div className="flex h-full flex-col items-center justify-center bg-[#ffffff] p-6 text-center font-sans text-[#686c72] dark:bg-[#090a0c] dark:text-[#9a9fa5]">
+        <p className="text-sm font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
           {t("noPermissionTitle")}
         </p>
         <p className="mt-1 text-xs">
@@ -443,24 +443,24 @@ export function ChatView({
   }
 
   return (
-    <div className="flex h-full flex-col bg-background font-sans">
+    <div className="flex h-full flex-col bg-[#ffffff] font-sans dark:bg-[#090a0c]">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-border bg-background/80 backdrop-blur px-4 py-3 sm:px-6">
-        <div className="flex items-center gap-3 min-w-0">
+      <div className="flex items-center justify-between border-b border-[#090a0c]/12 bg-[#f4f5f7] px-4 py-3 dark:border-white/10 dark:bg-[#121416] sm:px-6">
+        <div className="flex min-w-0 items-center gap-3">
           <Link
             href={basePath}
-            className="flex size-8 items-center justify-center rounded-full bg-[#F1F0F5] dark:bg-zinc-800 text-muted-foreground hover:text-foreground md:hidden shrink-0 cursor-pointer"
+            className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-none border border-[#090a0c]/15 bg-[#ffffff] text-[#686c72] hover:border-[#0069d3] hover:text-[#090a0c] dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5] md:hidden"
           >
             <ArrowLeft className="size-4" />
           </Link>
-          <Avatar className="size-10 shrink-0">
+          <Avatar className="size-10 shrink-0 rounded-none border border-[#090a0c]/12 dark:border-white/10">
             <AvatarImage src={avatarUrl} alt={displayName} />
-            <AvatarFallback className="bg-muted text-xs font-bold text-foreground">
+            <AvatarFallback className="rounded-none bg-[#0069d3]/10 font-mono text-xs font-bold text-[#0069d3] dark:bg-[#388efa]/15 dark:text-[#388efa]">
               {displayName.charAt(0).toUpperCase()}
             </AvatarFallback>
           </Avatar>
           <div className="min-w-0">
-            <h3 className="truncate text-sm font-bold text-foreground font-sans">
+            <h3 className="truncate font-sans text-sm font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
               {displayName}
             </h3>
           </div>
@@ -470,7 +470,7 @@ export function ChatView({
       {/* Messages Stream */}
       <div className="flex-1 space-y-3 overflow-y-auto p-4 sm:p-6">
         {!isPermissionLoading && !canViewMessages ? (
-          <div className="flex h-full flex-col items-center justify-center text-center p-6 text-muted-foreground">
+          <div className="flex h-full flex-col items-center justify-center p-6 text-center text-[#686c72] dark:text-[#9a9fa5]">
             <p className="text-sm font-medium">
               {t("noPermissionViewMessages")}
             </p>
@@ -479,18 +479,18 @@ export function ChatView({
           <ChatMessagesSkeleton />
         ) : !messages || messages.length === 0 ? (
           <div className="flex h-full flex-col items-center justify-center text-center">
-            <div className="size-12 rounded-full bg-[#F1F0F5] dark:bg-zinc-800 flex items-center justify-center mb-2">
-              <Avatar className="size-10">
+            <div className="mb-3 flex size-12 items-center justify-center rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] dark:border-white/10 dark:bg-[#121416]">
+              <Avatar className="size-10 rounded-none">
                 <AvatarImage src={avatarUrl} alt={displayName} />
-                <AvatarFallback className="bg-transparent text-xs font-bold text-foreground">
+                <AvatarFallback className="rounded-none bg-transparent font-mono text-xs font-bold text-[#090a0c] dark:text-[#f0f2f5]">
                   {displayName.charAt(0).toUpperCase()}
                 </AvatarFallback>
               </Avatar>
             </div>
-            <p className="text-sm font-semibold text-foreground font-sans">
+            <p className="font-sans text-sm font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
               {t("sayHello", { name: displayName })}
             </p>
-            <p className="mt-0.5 text-xs text-muted-foreground max-w-xs">
+            <p className="mt-0.5 max-w-xs text-xs text-[#686c72] dark:text-[#9a9fa5]">
               {t("historyStart")}
             </p>
           </div>
@@ -507,25 +507,25 @@ export function ChatView({
                 }`}
               >
                 {!isMine && (
-                  <Avatar className="size-7 shrink-0 mb-1">
+                  <Avatar className="mb-1 size-7 shrink-0 rounded-none border border-[#090a0c]/12 dark:border-white/10">
                     <AvatarImage src={avatarUrl} alt={displayName} />
-                    <AvatarFallback className="bg-muted text-[10px] font-bold text-foreground">
+                    <AvatarFallback className="rounded-none bg-[#f4f5f7] font-mono text-[10px] font-bold text-[#090a0c] dark:bg-[#121416] dark:text-[#f0f2f5]">
                       {displayName.charAt(0).toUpperCase()}
                     </AvatarFallback>
                   </Avatar>
                 )}
 
                 <div
-                  className={`flex flex-col max-w-[82%] sm:max-w-[70%] ${
+                  className={`flex max-w-[82%] flex-col sm:max-w-[70%] ${
                     isMine ? "items-end" : "items-start"
                   }`}
                 >
                   {hasFile ? (
                     <div
-                      className={`overflow-hidden transition-all ${
+                      className={`overflow-hidden rounded-none border p-2.5 transition-colors ${
                         isMine
-                          ? "rounded-[20px] rounded-br-[4px] bg-[#0069D3] text-white p-2.5 shadow-xs"
-                          : "rounded-[20px] rounded-bl-[4px] bg-[#F1F0F5] dark:bg-zinc-800 text-foreground p-2.5 shadow-xs"
+                          ? "border-[#0069d3] bg-[#0069d3] text-white dark:border-[#388efa] dark:bg-[#388efa] dark:text-[#090a0c]"
+                          : "border-[#090a0c]/12 bg-[#f4f5f7] text-[#090a0c] dark:border-white/10 dark:bg-[#121416] dark:text-[#f0f2f5]"
                       }`}
                     >
                       {isImageType(message.fileType) ? (
@@ -533,7 +533,7 @@ export function ChatView({
                           href={message.fileUrl ?? "#"}
                           target="_blank"
                           rel="noreferrer"
-                          className="block overflow-hidden rounded-xl"
+                          className="block overflow-hidden rounded-none"
                         >
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
@@ -547,15 +547,15 @@ export function ChatView({
                           href={message.fileUrl ?? "#"}
                           target="_blank"
                           rel="noreferrer"
-                          className={`flex items-center gap-3 rounded-xl p-2 transition-colors ${
+                          className={`flex items-center gap-3 rounded-none p-2 transition-colors ${
                             isMine
-                              ? "bg-white/10 hover:bg-white/20 text-white"
-                              : "bg-background/80 hover:bg-background text-foreground"
+                              ? "bg-black/15 text-white hover:bg-black/25 dark:text-[#090a0c]"
+                              : "bg-[#ffffff] text-[#090a0c] hover:bg-[#e9ebee] dark:bg-[#1a1d21] dark:text-[#f0f2f5]"
                           }`}
                         >
                           <span
-                            className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${
-                              isMine ? "bg-white/20" : "bg-muted"
+                            className={`flex size-9 shrink-0 items-center justify-center rounded-none ${
+                              isMine ? "bg-black/20" : "border border-[#090a0c]/12 bg-[#f4f5f7] dark:border-white/10 dark:bg-[#121416]"
                             }`}
                           >
                             <FileText className="size-4" />
@@ -564,7 +564,7 @@ export function ChatView({
                             <span className="block max-w-[180px] truncate text-xs font-semibold">
                               {message.fileName ?? tCommon("attachment")}
                             </span>
-                            <span className="block text-[10px] opacity-75">
+                            <span className="block font-mono text-[10px] opacity-75">
                               {formatFileSize(message.fileSize)}
                             </span>
                           </span>
@@ -572,21 +572,21 @@ export function ChatView({
                         </a>
                       )}
                       {message.message ? (
-                        <p className="mt-2 text-xs leading-relaxed whitespace-pre-wrap px-1">
+                        <p className="mt-2 px-1 text-xs leading-relaxed whitespace-pre-wrap">
                           {message.message}
                         </p>
                       ) : null}
                     </div>
                   ) : isEmojiOnly(message.message) ? (
-                    <span className="select-none text-4xl leading-none py-1">
+                    <span className="py-1 text-4xl leading-none select-none">
                       {message.message.trim()}
                     </span>
                   ) : (
                     <div
-                      className={`px-4 py-2.5 text-xs sm:text-sm font-sans leading-relaxed shadow-xs transition-all ${
+                      className={`rounded-none border px-4 py-2.5 font-sans text-xs leading-relaxed transition-colors sm:text-sm ${
                         isMine
-                          ? "rounded-[22px] rounded-br-[4px] bg-[#0069D3] text-white"
-                          : "rounded-[22px] rounded-bl-[4px] bg-[#F1F0F5] dark:bg-zinc-800 text-foreground"
+                          ? "border-[#0069d3] bg-[#0069d3] text-white dark:border-[#388efa] dark:bg-[#388efa] dark:text-[#090a0c]"
+                          : "border-[#090a0c]/12 bg-[#f4f5f7] text-[#090a0c] dark:border-white/10 dark:bg-[#121416] dark:text-[#f0f2f5]"
                       }`}
                     >
                       <p className="whitespace-pre-wrap">{message.message}</p>
@@ -595,7 +595,7 @@ export function ChatView({
 
                   {/* Message timestamp & status footer */}
                   <div
-                    className={`mt-1 flex items-center gap-1.5 text-[10px] text-muted-foreground px-1 ${
+                    className={`mt-1 flex items-center gap-1.5 px-1 font-mono text-[10px] tabular-nums text-[#686c72] dark:text-[#9a9fa5] ${
                       isMine ? "flex-row-reverse" : ""
                     }`}
                   >
@@ -603,9 +603,9 @@ export function ChatView({
                     {isMine && (
                       <span className="inline-flex items-center gap-0.5">
                         {message.isRead ? (
-                          <CheckCheck className="size-3 text-[#0069D3]" />
+                          <CheckCheck className="size-3 text-[#0069d3] dark:text-[#388efa]" />
                         ) : (
-                          <Check className="size-3 text-muted-foreground/60" />
+                          <Check className="size-3 opacity-60" />
                         )}
                       </span>
                     )}
@@ -614,7 +614,7 @@ export function ChatView({
                         type="button"
                         onClick={() => handleDeleteMessage(message.id)}
                         aria-label={t("deleteMessage")}
-                        className="opacity-0 transition-opacity group-hover:opacity-100 text-muted-foreground hover:text-red-500 cursor-pointer ml-1"
+                        className="ml-1 cursor-pointer text-[#686c72] opacity-0 transition-opacity group-hover:opacity-100 hover:text-destructive dark:text-[#9a9fa5]"
                         title={t("deleteMessage")}
                       >
                         <Trash2 className="size-3" />
@@ -631,27 +631,27 @@ export function ChatView({
 
       {/* Typing indicator */}
       {otherTyping && (
-        <div className="flex items-center gap-2 px-4 sm:px-6 py-1">
-          <div className="flex items-center gap-1.5 rounded-full bg-[#F1F0F5] dark:bg-zinc-800 px-3.5 py-1 text-xs text-muted-foreground">
+        <div className="flex items-center gap-2 px-4 py-1 sm:px-6">
+          <div className="flex items-center gap-1.5 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-3 py-1 font-mono text-[11px] text-[#686c72] dark:border-white/10 dark:bg-[#121416] dark:text-[#9a9fa5]">
             {t.rich("typing", {
               name: displayName,
               strong: (chunks) => (
-                <span className="font-semibold text-foreground">{chunks}</span>
+                <span className="font-semibold text-[#090a0c] dark:text-[#f0f2f5]">{chunks}</span>
               ),
             })}
-            <span className="flex items-center gap-0.5 ml-1">
-              <span className="size-1 rounded-full bg-[#0069D3] animate-bounce" />
-              <span className="size-1 rounded-full bg-[#0069D3] animate-bounce [animation-delay:0.2s]" />
-              <span className="size-1 rounded-full bg-[#0069D3] animate-bounce [animation-delay:0.4s]" />
+            <span className="ml-1 flex items-center gap-0.5">
+              <span className="size-1 animate-bounce bg-[#0069d3] dark:bg-[#388efa]" />
+              <span className="size-1 animate-bounce bg-[#0069d3] [animation-delay:0.2s] dark:bg-[#388efa]" />
+              <span className="size-1 animate-bounce bg-[#0069d3] [animation-delay:0.4s] dark:bg-[#388efa]" />
             </span>
           </div>
         </div>
       )}
 
-      {/* Modern Capsule Input Bar */}
-      <div className="border-t border-border bg-background/95 backdrop-blur p-3 sm:p-4">
+      {/* Sharp Editorial Input Bar */}
+      <div className="border-t border-[#090a0c]/12 bg-[#ffffff] p-3 dark:border-white/10 dark:bg-[#090a0c] sm:p-4">
         {!isPermissionLoading && !canSendMessage ? (
-          <div className="flex items-center justify-center rounded-xl bg-muted/40 p-3 text-xs text-muted-foreground">
+          <div className="flex items-center justify-center rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] p-3 text-xs text-[#686c72] dark:border-white/10 dark:bg-[#121416] dark:text-[#9a9fa5]">
             {t("noPermissionSendMessage")}
           </div>
         ) : (
@@ -660,7 +660,7 @@ export function ChatView({
               e.preventDefault();
               handleSend();
             }}
-            className="flex items-center gap-2 rounded-full border border-black/5 dark:border-white/10 bg-[#F3F3F7] dark:bg-zinc-800/80 px-3 py-1.5 focus-within:ring-2 focus-within:ring-[#0069D3]/30 transition-all"
+            className="flex items-center gap-2 rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-3 py-1.5 transition-colors focus-within:border-[#0069d3] dark:border-white/12 dark:bg-[#121416] dark:focus-within:border-[#388efa]"
           >
             {/* File upload button */}
             {canUploadFile && (
@@ -669,7 +669,7 @@ export function ChatView({
                   type="button"
                   disabled={uploading}
                   onClick={() => fileInputRef.current?.click()}
-                  className="flex size-8 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:text-foreground hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer outline-none"
+                  className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-none text-[#686c72] transition-colors outline-none hover:bg-[#090a0c]/5 hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:bg-white/10 dark:hover:text-[#f0f2f5]"
                   title={t("attachFile")}
                 >
                   {uploading ? (
@@ -712,14 +712,14 @@ export function ChatView({
                   handleSend();
                 }
               }}
-              className="flex-1 bg-transparent border-0 outline-none text-xs sm:text-sm font-sans text-foreground placeholder:text-muted-foreground px-2 py-1"
+              className="flex-1 border-0 bg-transparent px-2 py-1 font-sans text-xs text-[#090a0c] placeholder:text-[#686c72] outline-none dark:text-[#f0f2f5] dark:placeholder:text-[#9a9fa5] sm:text-sm"
             />
 
             {/* Send button */}
             <button
               type="submit"
               disabled={!input.trim()}
-              className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#0069D3] text-white hover:bg-[#0058b3] disabled:opacity-30 disabled:hover:bg-[#0069D3] transition-all cursor-pointer shadow-xs outline-none"
+              className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-none border border-[#090a0c] bg-[#090a0c] text-[#fafafa] transition-colors outline-none hover:border-[#0069d3] hover:bg-[#0069d3] disabled:opacity-30 dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
               title={t("sendMessage")}
             >
               <Send className="size-3.5" />

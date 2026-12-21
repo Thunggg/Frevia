@@ -402,25 +402,25 @@ export function ContractDetail({
   return (
     <div className="space-y-6 font-sans">
       {/* ── Breadcrumb & Top Bar ── */}
-      <div className="flex items-center justify-between border-b border-border/60 pb-3 text-xs">
-        <div className="flex items-center gap-2">
+      <div className="flex items-center justify-between border-b border-[#090a0c]/12 pb-3 text-xs dark:border-white/10">
+        <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em]">
           <Link
             href={`${basePath}/contracts`}
-            className="inline-flex items-center gap-1 font-medium text-muted-foreground hover:text-foreground transition-colors"
+            className="inline-flex items-center gap-1 font-medium text-[#686c72] transition-colors hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]"
           >
             <ChevronLeft className="size-4" />
             <span>{tWorkspace("breadcrumbContracts")}</span>
           </Link>
-          <span className="text-muted-foreground/60">/</span>
-          <span className="font-semibold text-foreground">
+          <span className="text-[#686c72]/60 dark:text-[#9a9fa5]/60">/</span>
+          <span className="font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
             {contract.slug || `#CON-${contract.id}`}
           </span>
           {canViewMilestones && (
             <>
-              <span className="text-muted-foreground/60">/</span>
+              <span className="text-[#686c72]/60 dark:text-[#9a9fa5]/60">/</span>
               <Link
                 href={`${basePath}/contracts/${encodeURIComponent(contract.slug || String(contract.id))}/milestones`}
-                className="font-medium text-muted-foreground hover:text-[#0069D3] transition-colors"
+                className="font-medium text-[#686c72] transition-colors hover:text-[#0069D3] dark:text-[#9a9fa5] dark:hover:text-[#388efa]"
               >
                 {tWorkspace("breadcrumbMilestone")}
               </Link>

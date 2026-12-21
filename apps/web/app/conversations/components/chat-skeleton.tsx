@@ -17,12 +17,12 @@ export function ChatMessagesSkeleton() {
           return (
             <div key={index} className="flex justify-start">
               <div className="flex max-w-[78%] items-end gap-2 sm:max-w-[68%]">
-                <Skeleton className="mb-1 size-7 shrink-0 rounded-full" />
+                <Skeleton className="mb-1 size-7 shrink-0 rounded-none" />
                 <div className="space-y-1.5">
                   <Skeleton
-                    className={`${item.bubbleClass} rounded-[22px] rounded-bl-[4px]`}
+                    className={`${item.bubbleClass} rounded-none`}
                   />
-                  <Skeleton className="ml-1 h-2.5 w-10 rounded-full opacity-60" />
+                  <Skeleton className="ml-1 h-2.5 w-10 rounded-none opacity-60" />
                 </div>
               </div>
             </div>
@@ -33,9 +33,9 @@ export function ChatMessagesSkeleton() {
           <div key={index} className="flex justify-end">
             <div className="flex max-w-[78%] flex-col items-end space-y-1.5 sm:max-w-[68%]">
               <Skeleton
-                className={`${item.bubbleClass} rounded-[22px] rounded-br-[4px]`}
+                className={`${item.bubbleClass} rounded-none`}
               />
-              <Skeleton className="mr-1 h-2.5 w-10 rounded-full opacity-60" />
+              <Skeleton className="mr-1 h-2.5 w-10 rounded-none opacity-60" />
             </div>
           </div>
         );
@@ -46,14 +46,14 @@ export function ChatMessagesSkeleton() {
 
 export function ChatViewSkeleton() {
   return (
-    <div className="flex h-full flex-col bg-background">
-      <div className="flex items-center justify-between border-b border-border bg-background/80 px-4 py-3 backdrop-blur sm:px-6">
+    <div className="flex h-full flex-col bg-[#ffffff] dark:bg-[#090a0c]">
+      <div className="flex items-center justify-between border-b border-[#090a0c]/12 bg-[#f4f5f7] px-4 py-3 dark:border-white/10 dark:bg-[#121416] sm:px-6">
         <div className="flex items-center gap-3">
-          <Skeleton className="size-8 shrink-0 rounded-full md:hidden" />
-          <Skeleton className="size-10 shrink-0 rounded-full" />
+          <Skeleton className="size-8 shrink-0 rounded-none md:hidden" />
+          <Skeleton className="size-10 shrink-0 rounded-none" />
           <div className="space-y-1.5">
-            <Skeleton className="h-4 w-32 rounded-full" />
-            <Skeleton className="h-3 w-20 rounded-full opacity-70" />
+            <Skeleton className="h-4 w-32 rounded-none" />
+            <Skeleton className="h-3 w-20 rounded-none opacity-70" />
           </div>
         </div>
       </div>
@@ -62,12 +62,12 @@ export function ChatViewSkeleton() {
         <ChatMessagesSkeleton />
       </div>
 
-      <div className="border-t border-border bg-background/95 p-3 sm:p-4">
-        <div className="flex items-center gap-2 rounded-full border border-border/60 bg-[#F3F3F7] px-3 py-1.5 dark:bg-zinc-800/80">
-          <Skeleton className="size-8 shrink-0 rounded-full" />
-          <Skeleton className="size-8 shrink-0 rounded-full" />
-          <Skeleton className="h-4 flex-1 rounded-full" />
-          <Skeleton className="size-8 shrink-0 rounded-full" />
+      <div className="border-t border-[#090a0c]/12 bg-[#ffffff] p-3 dark:border-white/10 dark:bg-[#090a0c] sm:p-4">
+        <div className="flex items-center gap-2 rounded-none border border-[#090a0c]/15 bg-[#f4f5f7] px-3 py-1.5 dark:border-white/12 dark:bg-[#121416]">
+          <Skeleton className="size-8 shrink-0 rounded-none" />
+          <Skeleton className="size-8 shrink-0 rounded-none" />
+          <Skeleton className="h-4 flex-1 rounded-none" />
+          <Skeleton className="size-8 shrink-0 rounded-none" />
         </div>
       </div>
     </div>

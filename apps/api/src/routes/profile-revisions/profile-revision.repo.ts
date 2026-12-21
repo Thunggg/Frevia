@@ -1,12 +1,19 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Optional } from '@nestjs/common';
 import {
   AvailabilityStatus,
+  CvAnalysisStatus,
   NotificationType,
   Prisma,
+  ProfileContentSource,
   ProfileRevisionType,
   RevisionStatus,
 } from '@prisma/client';
+import {
+  formatEducationLine,
+  formatExperienceLine,
+} from '../profiles/profile.repo';
 import { PrismaService } from '../../shared/services/prisma.service';
+import { NotificationRealtimeService } from '../../shared/services/notification-realtime.service';
 import { RoleName } from '@shared/types';
 import {
   calculateClientProfileStrength,
@@ -43,6 +50,36 @@ const revisionSelect = {
   },
 } as const;
 
+export type CvImportPayload = {
+  analysisId: number;
+  freelancerProfileId: number;
+  skills: Array<{
+    skillId: number;
+    skillName?: string;
+    proficiencyLevel: number;
+  }>;
+  experience: Array<{
+    title: string | null;
+    company: string | null;
+    startDate: string | null;
+    endDate: string | null;
+    isCurrent: boolean;
+    description: string | null;
+  }>;
+  education: Array<{
+    degree: string | null;
+    school: string | null;
+    startYear: number | null;
+    endYear: number | null;
+    description: string | null;
+  }>;
+  projects: Array<{
+    name: string;
+    technologies: string[];
+    description: string | null;
+  }>;
+};
+
 type FreelancerProposal = {
   displayName: string | null;
   title: string | null;
@@ -52,6 +89,9 @@ type FreelancerProposal = {
   certifications?: string[] | null;
   languages?: string[] | null;
   experience?: string[] | null;
+  skills?: string[] | null;
+  projects?: string[] | null;
+  cvImport?: CvImportPayload | null;
 };
 
 type ClientProposal = {
@@ -75,7 +115,10 @@ type ExpertProposal = {
 
 @Injectable()
 export class ProfileRevisionRepository {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    @Optional() private readonly realtime?: NotificationRealtimeService,
+  ) {}
 
   findProfileForSnapshot(userId: number, profileId: number) {
     return this.prisma.profile.findFirst({
@@ -104,16 +147,43 @@ export class ProfileRevisionRepository {
           status: RevisionStatus.PENDING,
         },
         orderBy: { createdAt: 'desc' },
-        select: { id: true },
+        select: { id: true, proposedData: true },
       });
 
       if (pending) {
+        let mergedProposedData: Prisma.InputJsonValue = proposedData;
+        if (
+          profileType === ProfileRevisionType.FREELANCER &&
+          pending.proposedData &&
+          typeof pending.proposedData === 'object' &&
+          !Array.isArray(pending.proposedData) &&
+          proposedData &&
+          typeof proposedData === 'object' &&
+          !Array.isArray(proposedData)
+        ) {
+          const prevProposed = pending.proposedData as Record<string, unknown>;
+          const nextProposed = proposedData as Record<string, unknown>;
+          if (prevProposed.cvImport && !nextProposed.cvImport) {
+            mergedProposedData = {
+              ...nextProposed,
+              ...(prevProposed.skills !== undefined &&
+              nextProposed.skills === undefined
+                ? { skills: prevProposed.skills }
+                : {}),
+              ...(prevProposed.projects !== undefined &&
+              nextProposed.projects === undefined
+                ? { projects: prevProposed.projects }
+                : {}),
+              cvImport: prevProposed.cvImport,
+            } as Prisma.InputJsonValue;
+          }
+        }
         return transaction.profileRevision.update({
           where: { id: pending.id },
           data: {
             profileId,
             currentData,
-            proposedData,
+            proposedData: mergedProposedData,
             profileStrength,
             adminId: null,
             reviewNotes: null,
@@ -134,6 +204,263 @@ export class ProfileRevisionRepository {
         },
         select: revisionSelect,
       });
+    });
+  }
+
+  /**
+   * Claim a PENDING CvAnalysis draft and submit its selected changes into
+   * the Admin `ProfileRevision` review queue in a single transaction.
+   * Returns `null` if the CvAnalysis draft is no longer PENDING.
+   */
+  async submitCvImport(input: {
+    userId: number;
+    profileId: number;
+    freelancerProfileId: number;
+    analysisId: number;
+    skills: Array<{
+      skillId: number;
+      skillName: string;
+      proficiencyLevel: number;
+    }>;
+    experience: CvImportPayload['experience'];
+    education: CvImportPayload['education'];
+    projects: CvImportPayload['projects'];
+    summary?: string | null;
+    overwriteBio?: boolean;
+  }) {
+    return this.prisma.$transaction(async (transaction) => {
+      const claimed = await transaction.cvAnalysis.updateMany({
+        where: { id: input.analysisId, status: CvAnalysisStatus.PENDING },
+        data: {
+          status: CvAnalysisStatus.CONFIRMED,
+          confirmedAt: new Date(),
+        },
+      });
+      if (claimed.count === 0) return null;
+
+      const profile = await transaction.profile.findUniqueOrThrow({
+        where: { id: input.profileId },
+        include: {
+          freelancerProfile: {
+            include: {
+              skills: {
+                where: { skill: { deletedAt: null } },
+                include: { skill: { select: { name: true } } },
+                orderBy: { skill: { name: 'asc' } },
+              },
+              portfolioItems: {
+                where: { deletedAt: null },
+                orderBy: { createdAt: 'desc' },
+                select: { title: true, technologies: true },
+              },
+            },
+          },
+        },
+      });
+
+      const fp = profile.freelancerProfile;
+      const existingExp = fp?.experience ?? [];
+      const newExpLines = input.experience
+        .map(formatExperienceLine)
+        .filter((line) => line.length > 0);
+      const mergedExperience = Array.from(
+        new Set([...existingExp, ...newExpLines]),
+      ).slice(0, 20);
+
+      const existingEdu = fp?.education ?? [];
+      const newEduLines = input.education
+        .map(formatEducationLine)
+        .filter((line) => line.length > 0);
+      const mergedEducation = Array.from(
+        new Set([...existingEdu, ...newEduLines]),
+      ).slice(0, 20);
+
+      const suggestedTitle =
+        !fp?.title && input.experience.length > 0
+          ? input.experience.find((e) => e.title?.trim())?.title?.trim() || null
+          : null;
+      const nextTitle = (suggestedTitle ?? fp?.title ?? null)?.slice(0, 255) ?? null;
+
+      const rawSummary = (input.summary || '').trim();
+      const nextBio =
+        rawSummary && (input.overwriteBio || !profile.bio)
+          ? rawSummary.slice(0, 5000)
+          : profile.bio;
+
+      const existingSkillLabels = (fp?.skills ?? []).map(
+        (s) => `${s.skill.name} (${s.proficiencyLevel}/10)`,
+      );
+      const newSkillLabels = input.skills.map(
+        (s) => `${s.skillName} (${s.proficiencyLevel}/10)`,
+      );
+      const mergedSkillLabels = Array.from(
+        new Set([...existingSkillLabels, ...newSkillLabels]),
+      );
+
+      const existingProjectLabels = (fp?.portfolioItems ?? []).map((p) =>
+        p.technologies.length
+          ? `${p.title} (${p.technologies.join(', ')})`
+          : p.title,
+      );
+      const newProjectLabels = input.projects.map((p) =>
+        p.technologies.length
+          ? `${p.name} (${p.technologies.join(', ')})`
+          : p.name,
+      );
+      const mergedProjectLabels = Array.from(
+        new Set([...existingProjectLabels, ...newProjectLabels]),
+      );
+
+      const currentData = {
+        displayName: profile.displayName,
+        title: fp?.title ?? null,
+        bio: profile.bio,
+        availabilityStatus: profile.availabilityStatus,
+        education: existingEdu,
+        certifications: fp?.certifications ?? [],
+        languages: fp?.languages ?? [],
+        experience: existingExp,
+        skills: existingSkillLabels,
+        projects: existingProjectLabels,
+      };
+
+      const cvImport: CvImportPayload = {
+        analysisId: input.analysisId,
+        freelancerProfileId: input.freelancerProfileId,
+        skills: input.skills,
+        experience: input.experience,
+        education: input.education,
+        projects: input.projects,
+      };
+
+      const proposedData = {
+        ...currentData,
+        title: nextTitle,
+        bio: nextBio,
+        education: mergedEducation,
+        experience: mergedExperience,
+        skills: mergedSkillLabels,
+        projects: mergedProjectLabels,
+        cvImport,
+      };
+
+      const pending = await transaction.profileRevision.findFirst({
+        where: {
+          userId: input.userId,
+          profileType: ProfileRevisionType.FREELANCER,
+          status: RevisionStatus.PENDING,
+        },
+        orderBy: { createdAt: 'desc' },
+        select: { id: true, proposedData: true },
+      });
+
+      let finalProposedData: Record<string, unknown> = proposedData;
+      if (
+        pending?.proposedData &&
+        typeof pending.proposedData === 'object' &&
+        !Array.isArray(pending.proposedData)
+      ) {
+        const prev = pending.proposedData as Partial<FreelancerProposal>;
+        const prevCvImport = prev.cvImport ?? null;
+        const mergedSkillsById = new Map<
+          number,
+          { skillId: number; skillName?: string; proficiencyLevel: number }
+        >();
+        for (const s of prevCvImport?.skills ?? []) {
+          mergedSkillsById.set(s.skillId, s);
+        }
+        for (const s of cvImport.skills) {
+          mergedSkillsById.set(s.skillId, s);
+        }
+        const mergedCvImport: CvImportPayload = prevCvImport
+          ? {
+              analysisId: cvImport.analysisId,
+              freelancerProfileId: cvImport.freelancerProfileId,
+              skills: Array.from(mergedSkillsById.values()).slice(0, 50),
+              experience: [...prevCvImport.experience, ...cvImport.experience].slice(
+                0,
+                20,
+              ),
+              education: [...prevCvImport.education, ...cvImport.education].slice(
+                0,
+                10,
+              ),
+              projects: [...prevCvImport.projects, ...cvImport.projects].slice(
+                0,
+                20,
+              ),
+            }
+          : cvImport;
+
+        const prevExpLines = Array.isArray(prev.experience)
+          ? prev.experience
+          : [];
+        const prevEduLines = Array.isArray(prev.education)
+          ? prev.education
+          : [];
+        const prevSkillLabels = Array.isArray(prev.skills) ? prev.skills : [];
+        const prevProjectLabels = Array.isArray(prev.projects)
+          ? prev.projects
+          : [];
+
+        finalProposedData = {
+          ...currentData,
+          displayName: prev.displayName ?? currentData.displayName,
+          availabilityStatus:
+            prev.availabilityStatus ?? currentData.availabilityStatus,
+          certifications: prev.certifications ?? currentData.certifications,
+          languages: prev.languages ?? currentData.languages,
+          title: prev.title || nextTitle,
+          bio:
+            rawSummary && (input.overwriteBio || !prev.bio)
+              ? rawSummary.slice(0, 5000)
+              : (prev.bio ?? nextBio),
+          education: Array.from(
+            new Set([...prevEduLines, ...mergedEducation]),
+          ).slice(0, 20),
+          experience: Array.from(
+            new Set([...prevExpLines, ...mergedExperience]),
+          ).slice(0, 20),
+          skills: Array.from(
+            new Set([...prevSkillLabels, ...mergedSkillLabels]),
+          ),
+          projects: Array.from(
+            new Set([...prevProjectLabels, ...mergedProjectLabels]),
+          ),
+          cvImport: mergedCvImport,
+        };
+      }
+
+      const revision = pending
+        ? await transaction.profileRevision.update({
+            where: { id: pending.id },
+            data: {
+              profileId: input.profileId,
+              currentData: currentData as Prisma.InputJsonValue,
+              proposedData: finalProposedData as Prisma.InputJsonValue,
+              profileStrength: profile.profileCompletionPercent,
+              adminId: null,
+              reviewNotes: null,
+              reviewedAt: null,
+            },
+            select: revisionSelect,
+          })
+        : await transaction.profileRevision.create({
+            data: {
+              userId: input.userId,
+              profileId: input.profileId,
+              profileType: ProfileRevisionType.FREELANCER,
+              currentData: currentData as Prisma.InputJsonValue,
+              proposedData: finalProposedData as Prisma.InputJsonValue,
+              profileStrength: profile.profileCompletionPercent,
+            },
+            select: revisionSelect,
+          });
+
+      return {
+        revision,
+        profileCompletionPercent: profile.profileCompletionPercent,
+      };
     });
   }
 
@@ -324,7 +651,7 @@ export class ProfileRevisionRepository {
               availabilityStatus: data.availabilityStatus,
             },
           });
-          await transaction.freelancerProfile.upsert({
+          const upsertedFp = await transaction.freelancerProfile.upsert({
             where: { profileId: revision.profileId },
             update: {
               title: data.title,
@@ -344,7 +671,133 @@ export class ProfileRevisionRepository {
               languages: data.languages ?? [],
               experience: data.experience ?? [],
             },
+            select: { id: true },
           });
+
+          const cvImport = data.cvImport;
+          if (cvImport) {
+            const targetFpId = upsertedFp.id;
+            if (cvImport.skills.length > 0) {
+              await transaction.freelancerSkill.createMany({
+                data: cvImport.skills.map((skill) => ({
+                  freelancerProfileId: targetFpId,
+                  skillId: skill.skillId,
+                  proficiencyLevel: skill.proficiencyLevel,
+                })),
+                skipDuplicates: true,
+              });
+            }
+            if (cvImport.experience.length > 0) {
+              const existingExperiences =
+                await transaction.freelancerExperience.findMany({
+                  where: { freelancerProfileId: targetFpId },
+                  select: {
+                    title: true,
+                    company: true,
+                    startDate: true,
+                    endDate: true,
+                    isCurrent: true,
+                  },
+                });
+              const expKey = (item: {
+                title: string | null;
+                company: string | null;
+                startDate: string | null;
+                endDate: string | null;
+                isCurrent: boolean;
+              }) =>
+                [
+                  (item.title ?? '').trim().toLowerCase(),
+                  (item.company ?? '').trim().toLowerCase(),
+                  (item.startDate ?? '').trim().toLowerCase(),
+                  (item.endDate ?? '').trim().toLowerCase(),
+                  item.isCurrent ? '1' : '0',
+                ].join('|');
+              const existingExpKeys = new Set(existingExperiences.map(expKey));
+              const freshExperiences = cvImport.experience.filter((item) => {
+                const key = expKey(item);
+                if (existingExpKeys.has(key)) return false;
+                existingExpKeys.add(key);
+                return true;
+              });
+              if (freshExperiences.length > 0) {
+                await transaction.freelancerExperience.createMany({
+                  data: freshExperiences.map((experience) => ({
+                    freelancerProfileId: targetFpId,
+                    ...experience,
+                    source: ProfileContentSource.CV_IMPORT,
+                  })),
+                });
+              }
+            }
+            if (cvImport.education.length > 0) {
+              const existingEducations =
+                await transaction.freelancerEducation.findMany({
+                  where: { freelancerProfileId: targetFpId },
+                  select: {
+                    degree: true,
+                    school: true,
+                    startYear: true,
+                    endYear: true,
+                  },
+                });
+              const eduKey = (item: {
+                degree: string | null;
+                school: string | null;
+                startYear: number | null;
+                endYear: number | null;
+              }) =>
+                [
+                  (item.degree ?? '').trim().toLowerCase(),
+                  (item.school ?? '').trim().toLowerCase(),
+                  String(item.startYear ?? ''),
+                  String(item.endYear ?? ''),
+                ].join('|');
+              const existingEduKeys = new Set(existingEducations.map(eduKey));
+              const freshEducations = cvImport.education.filter((item) => {
+                const key = eduKey(item);
+                if (existingEduKeys.has(key)) return false;
+                existingEduKeys.add(key);
+                return true;
+              });
+              if (freshEducations.length > 0) {
+                await transaction.freelancerEducation.createMany({
+                  data: freshEducations.map((education) => ({
+                    freelancerProfileId: targetFpId,
+                    ...education,
+                    source: ProfileContentSource.CV_IMPORT,
+                  })),
+                });
+              }
+            }
+            if (cvImport.projects.length > 0) {
+              const existingPortfolios =
+                await transaction.portfolioItem.findMany({
+                  where: { freelancerProfileId: targetFpId, deletedAt: null },
+                  select: { title: true },
+                });
+              const existingProjectTitles = new Set(
+                existingPortfolios.map((p) => p.title.trim().toLowerCase()),
+              );
+              const freshProjects = cvImport.projects.filter((project) => {
+                const key = project.name.trim().toLowerCase();
+                if (!key || existingProjectTitles.has(key)) return false;
+                existingProjectTitles.add(key);
+                return true;
+              });
+              if (freshProjects.length > 0) {
+                await transaction.portfolioItem.createMany({
+                  data: freshProjects.map((project) => ({
+                    freelancerProfileId: targetFpId,
+                    title: project.name,
+                    technologies: project.technologies,
+                    description: project.description,
+                    source: ProfileContentSource.CV_IMPORT,
+                  })),
+                });
+              }
+            }
+          }
         } else if (profileType === ProfileRevisionType.CLIENT) {
           const data = proposedData as ClientProposal;
           await transaction.profile.update({
@@ -459,7 +912,7 @@ export class ProfileRevisionRepository {
       }
 
       const approved = status === RevisionStatus.APPROVED;
-      await transaction.notification.create({
+      const notification = await transaction.notification.create({
         data: {
           userId: revision.userId,
           type: NotificationType.SYSTEM_ANNOUNCEMENT,
@@ -483,10 +936,28 @@ export class ProfileRevisionRepository {
         },
       });
 
-      return transaction.profileRevision.findUnique({
+      const updatedRevision = await transaction.profileRevision.findUnique({
         where: { id },
         select: revisionSelect,
       });
+
+      return { updatedRevision, notification };
+    }).then((result) => {
+      if (!result) return null;
+      const { updatedRevision, notification } = result;
+      if (notification) {
+        this.realtime?.emit(notification.userId, {
+          id: notification.id,
+          userId: notification.userId,
+          type: notification.type,
+          title: notification.title,
+          message: notification.message,
+          data: notification.data,
+          isRead: notification.isRead,
+          createdAt: notification.createdAt,
+        });
+      }
+      return updatedRevision;
     });
   }
 }

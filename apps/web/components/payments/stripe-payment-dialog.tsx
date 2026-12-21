@@ -106,37 +106,37 @@ function PaymentForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5 pt-2">
-      <div className="rounded-xl border border-border/80 bg-zinc-50 dark:bg-zinc-900/50 p-4 space-y-3">
-        <div className="flex items-center justify-between text-xs text-muted-foreground border-b border-border/60 pb-2.5">
-          <span>{t("amountDue")}</span>
-          <span className="text-base font-bold text-foreground">
+      <div className="space-y-3 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] p-4 dark:border-white/10 dark:bg-[#1a1d21]">
+        <div className="flex items-center justify-between border-b border-[#090a0c]/10 pb-2.5 text-xs text-[#686c72] dark:border-white/10 dark:text-[#9a9fa5]">
+          <span className="font-mono text-[11px] uppercase tracking-[0.06em]">{t("amountDue")}</span>
+          <span className="font-mono text-base font-bold tabular-nums text-[#090a0c] dark:text-[#f0f2f5]">
             {money(amount, currency)}
           </span>
         </div>
-        <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
-          <ShieldCheck className="size-4 text-emerald-600 shrink-0" />
+        <div className="flex items-center gap-2 text-[11px] text-[#686c72] dark:text-[#9a9fa5]">
+          <ShieldCheck className="size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
           <span>{t("escrowNotice")}</span>
         </div>
       </div>
 
       <div className="space-y-2">
-        <label className="text-xs font-semibold text-foreground block">
+        <label className="block font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
           {t("paymentMethodLabel")}
         </label>
-        <div className="min-h-[140px] rounded-xl border border-input p-3 bg-white dark:bg-zinc-950">
+        <div className="min-h-[140px] rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-3 dark:border-white/12 dark:bg-[#090a0c]">
           <PaymentElement />
         </div>
       </div>
 
       {errorMessage && (
-        <div className="rounded-lg bg-red-500/10 border border-red-500/20 p-3 text-xs text-red-600 dark:text-red-400">
+        <div className="rounded-none border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive">
           {errorMessage}
         </div>
       )}
 
       <div className="flex items-center justify-between pt-2">
-        <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
-          <Lock className="size-3 text-muted-foreground/70" />
+        <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.04em] text-[#686c72] dark:text-[#9a9fa5]">
+          <Lock className="size-3" />
           <span>{t("encryptionBadge")}</span>
         </div>
         <div className="flex items-center gap-2.5">
@@ -146,7 +146,7 @@ function PaymentForm({
             size="sm"
             onClick={onClose}
             disabled={submitting}
-            className="rounded-full text-xs h-9 px-4"
+            className="h-9 cursor-pointer rounded-none border-[#090a0c]/15 px-4 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
           >
             {t("cancel")}
           </Button>
@@ -154,7 +154,7 @@ function PaymentForm({
             type="submit"
             size="sm"
             disabled={!stripe || submitting}
-            className="rounded-full bg-[#0069D3] hover:bg-[#005bb8] text-white text-xs font-semibold h-9 px-5 shadow-sm"
+            className="h-9 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
           >
             {submitting
               ? t("processing")
@@ -192,18 +192,18 @@ export function StripePaymentDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md rounded-2xl p-6 border border-border shadow-2xl bg-white dark:bg-zinc-950 font-sans">
-        <DialogHeader className="text-left space-y-1">
+      <DialogContent className="rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-6 font-sans shadow-2xl dark:border-white/12 dark:bg-[#121416] sm:max-w-md">
+        <DialogHeader className="space-y-1 text-left">
           <div className="flex items-center gap-2">
-            <div className="flex size-7 items-center justify-center rounded-full bg-blue-50 dark:bg-blue-950/40 text-[#0069D3]">
+            <div className="flex size-7 items-center justify-center rounded-none border border-[#0069d3]/25 bg-[#0069d3]/10 text-[#0069d3] dark:border-[#388efa]/25 dark:bg-[#388efa]/15 dark:text-[#388efa]">
               <Lock className="size-3.5" />
             </div>
-            <DialogTitle className="text-base font-bold tracking-tight">
+            <DialogTitle className="font-mono text-xs font-semibold uppercase tracking-[0.08em]">
               {title}
             </DialogTitle>
           </div>
           {description && (
-            <DialogDescription className="text-xs text-muted-foreground leading-relaxed pt-1">
+            <DialogDescription className="pt-1 text-xs leading-relaxed text-[#686c72] dark:text-[#9a9fa5]">
               {description}
             </DialogDescription>
           )}
@@ -218,7 +218,7 @@ export function StripePaymentDialog({
                 theme: "stripe",
                 variables: {
                   colorPrimary: "#0069D3",
-                  borderRadius: "8px",
+                  borderRadius: "0px",
                   fontSizeBase: "14px",
                 },
               },
@@ -232,8 +232,8 @@ export function StripePaymentDialog({
             />
           </Elements>
         ) : (
-          <div className="py-8 text-center text-xs text-muted-foreground flex flex-col items-center justify-center gap-2">
-            <div className="size-5 border-2 border-[#0069D3] border-t-transparent rounded-full animate-spin" />
+          <div className="flex flex-col items-center justify-center gap-2 py-8 text-center font-mono text-xs text-[#686c72] dark:text-[#9a9fa5]">
+            <div className="size-5 animate-spin rounded-full border-2 border-[#0069d3] border-t-transparent" />
             <span>{t("preparingSession")}</span>
           </div>
         )}

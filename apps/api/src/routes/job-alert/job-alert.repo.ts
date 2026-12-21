@@ -67,8 +67,11 @@ export class JobAlertRepository {
     const targetSkillsStr = sortedSkills.join(',');
     const found = alerts.find((alert) => {
       const alertKeyword = alert.keywords?.trim().toLowerCase() || null;
-      const alertSkillsStr = [...alert.skills]
-        .map((s) => s.trim().toLowerCase())
+      const alertSkillsStr = Array.from(
+        new Set(
+          alert.skills.map((s) => s.trim().toLowerCase()).filter(Boolean),
+        ),
+      )
         .sort()
         .join(',');
       return (
@@ -143,15 +146,13 @@ export class JobAlertRepository {
     keywords: string | null,
     skills: string[],
     limit = 5,
+    createdAfter?: Date,
   ): Promise<MatchingJobItemType[]> {
-    const where: Prisma.JobWhereInput = {
-      status: 'OPEN',
-      deletedAt: null,
-      OR: [{ expiryDate: null }, { expiryDate: { gt: new Date() } }],
-      clientId: { not: userId },
-      client: { isBanned: false },
-      proposals: { none: { freelancerId: userId } },
-    };
+    const now = new Date();
+    const andConditions: Prisma.JobWhereInput[] = [
+      { OR: [{ expiryDate: null }, { expiryDate: { gt: now } }] },
+      { OR: [{ deadline: null }, { deadline: { gt: now } }] },
+    ];
 
     const matchConditions: Prisma.JobWhereInput[] = [];
 
@@ -178,12 +179,22 @@ export class JobAlertRepository {
     }
 
     if (matchConditions.length > 0) {
-      where.AND = [{ OR: matchConditions }];
+      andConditions.push({ OR: matchConditions });
     }
+
+    const where: Prisma.JobWhereInput = {
+      status: 'OPEN',
+      deletedAt: null,
+      ...(createdAfter ? { createdAt: { gt: createdAfter } } : {}),
+      clientId: { not: userId },
+      client: { isBanned: false, deletedAt: null },
+      proposals: { none: { freelancerId: userId } },
+      AND: andConditions,
+    };
 
     const jobs = await this.prisma.job.findMany({
       where,
-      take: limit,
+      take: limit * 3,
       orderBy: { createdAt: 'desc' },
       select: {
         id: true,
@@ -192,18 +203,121 @@ export class JobAlertRepository {
         budgetMin: true,
         budgetMax: true,
         budgetType: true,
+        positionsFilled: true,
+        positionsRequired: true,
         createdAt: true,
       },
     });
 
-    return jobs.map((job) => ({
+    return jobs
+      .filter((job) => job.positionsFilled < job.positionsRequired)
+      .slice(0, limit)
+      .map((job) => ({
+        id: job.id,
+        title: job.title,
+        slug: job.slug,
+        budgetMin: job.budgetMin === null ? null : Number(job.budgetMin),
+        budgetMax: job.budgetMax === null ? null : Number(job.budgetMax),
+        budgetType: job.budgetType,
+        createdAt: job.createdAt,
+      }));
+  }
+
+  async findJobSnapshotForDispatch(jobId: number) {
+    const now = new Date();
+    const job = await this.prisma.job.findFirst({
+      where: {
+        id: jobId,
+        status: 'OPEN',
+        deletedAt: null,
+        client: { isBanned: false, deletedAt: null },
+        AND: [
+          { OR: [{ expiryDate: null }, { expiryDate: { gt: now } }] },
+          { OR: [{ deadline: null }, { deadline: { gt: now } }] },
+        ],
+      },
+      select: {
+        id: true,
+        title: true,
+        slug: true,
+        description: true,
+        clientId: true,
+        budgetMin: true,
+        budgetMax: true,
+        budgetType: true,
+        positionsFilled: true,
+        positionsRequired: true,
+        createdAt: true,
+        skills: {
+          select: {
+            skill: { select: { name: true } },
+          },
+        },
+      },
+    });
+
+    if (!job || job.positionsFilled >= job.positionsRequired) {
+      return null;
+    }
+
+    return {
       id: job.id,
       title: job.title,
       slug: job.slug,
+      description: job.description,
+      clientId: job.clientId,
       budgetMin: job.budgetMin === null ? null : Number(job.budgetMin),
       budgetMax: job.budgetMax === null ? null : Number(job.budgetMax),
       budgetType: job.budgetType,
       createdAt: job.createdAt,
-    }));
+      skills: job.skills.map((item) => item.skill.name),
+    };
+  }
+
+  async findActiveInstantAlerts(excludeUserId: number) {
+    return this.prisma.jobAlert.findMany({
+      where: {
+        isActive: true,
+        frequency: 'INSTANT',
+        userId: { not: excludeUserId },
+        user: { isBanned: false, deletedAt: null },
+      },
+      select: {
+        ...jobAlertSelect,
+        user: {
+          select: {
+            email: true,
+            profile: { select: { displayName: true } },
+          },
+        },
+      },
+    });
+  }
+
+  async findActiveDigestAlerts() {
+    return this.prisma.jobAlert.findMany({
+      where: {
+        isActive: true,
+        frequency: { in: ['DAILY', 'WEEKLY'] },
+        user: { isBanned: false, deletedAt: null },
+      },
+      select: {
+        ...jobAlertSelect,
+        user: {
+          select: {
+            email: true,
+            profile: { select: { displayName: true } },
+          },
+        },
+      },
+    });
+  }
+
+  async markAlertsSent(alertIds: number[], sentAt = new Date()): Promise<void> {
+    if (alertIds.length === 0) return;
+    await this.prisma.jobAlert.updateMany({
+      where: { id: { in: alertIds } },
+      data: { lastSentAt: sentAt },
+    });
   }
 }

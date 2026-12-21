@@ -205,19 +205,19 @@ export function ReviewSubmissionDialog({
       <SheetContent
         side="right"
         closeLabel={tCommon("close")}
-        className="w-full sm:max-w-lg md:max-w-xl overflow-y-auto p-6 flex flex-col justify-between font-sans border-l border-border bg-background shadow-2xl z-50"
+        className="z-50 flex w-full flex-col justify-between overflow-y-auto border-l border-[#090a0c]/15 bg-[#ffffff] p-6 font-sans text-[#090a0c] dark:border-white/12 dark:bg-[#121416] dark:text-[#f0f2f5] sm:max-w-lg md:max-w-xl"
       >
         <div>
-          <SheetHeader className="p-0 pb-4 border-b border-border/60">
-            <div className="flex items-center gap-2 text-[#0069D3]">
-              <div className="flex size-9 items-center justify-center rounded-xl bg-[#0069D3]/10">
+          <SheetHeader className="border-b border-[#090a0c]/12 p-0 pb-4 dark:border-white/10">
+            <div className="flex items-center gap-2 text-[#0069D3] dark:text-[#388efa]">
+              <div className="flex size-9 items-center justify-center rounded-none bg-[#0069D3]/10 dark:bg-[#388efa]/10">
                 <FileCheck className="size-5" />
               </div>
-              <SheetTitle className="text-lg font-bold text-foreground">
+              <SheetTitle className="text-lg font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("title")}
               </SheetTitle>
             </div>
-            <SheetDescription className="text-xs text-muted-foreground mt-1">
+            <SheetDescription className="mt-1 text-xs text-[#686c72] dark:text-[#9a9fa5]">
               {t("milestoneSummary", {
                 title: milestoneTitle,
                 amount: `$${milestoneAmount.toLocaleString("en-US", { minimumFractionDigits: 2 })}`,
@@ -225,10 +225,10 @@ export function ReviewSubmissionDialog({
             </SheetDescription>
           </SheetHeader>
 
-          <div className="mt-5 space-y-5 text-xs text-foreground">
+          <div className="mt-5 space-y-5 text-xs text-[#090a0c] dark:text-[#f0f2f5]">
             {/* Submission Time Info */}
-            <div className="flex items-center gap-2 rounded-xl bg-muted/40 p-3 text-muted-foreground">
-              <Calendar className="size-4 shrink-0 text-[#0069D3]" />
+            <div className="flex items-center gap-2 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] p-3 font-mono text-[11px] text-[#686c72] dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#9a9fa5]">
+              <Calendar className="size-4 shrink-0 text-[#0069D3] dark:text-[#388efa]" />
               <span>
                 {t("submittedOn", { date: formatDate(submission.submittedAt) })}
               </span>
@@ -236,10 +236,10 @@ export function ReviewSubmissionDialog({
 
             {/* Freelancer Notes */}
             <div className="space-y-1.5">
-              <h4 className="font-bold uppercase tracking-wider text-muted-foreground text-[11px]">
+              <h4 className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#686c72] dark:text-[#9a9fa5]">
                 {t("notesHeading")}
               </h4>
-              <div className="rounded-xl border border-border/70 bg-card p-4 leading-relaxed whitespace-pre-wrap">
+              <div className="whitespace-pre-wrap rounded-none border border-[#090a0c]/12 bg-[#f4f5f7]/50 p-4 leading-relaxed dark:border-white/10 dark:bg-[#1a1d21]/50">
                 {submission.message || t("noNotes")}
               </div>
             </div>
@@ -247,7 +247,7 @@ export function ReviewSubmissionDialog({
             {/* Links */}
             {submission.links && submission.links.length > 0 && (
               <div className="space-y-1.5">
-                <h4 className="font-bold uppercase tracking-wider text-muted-foreground text-[11px]">
+                <h4 className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#686c72] dark:text-[#9a9fa5]">
                   {t("linksHeading")}
                 </h4>
                 <div className="space-y-2">
@@ -257,10 +257,10 @@ export function ReviewSubmissionDialog({
                       href={link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between rounded-xl border border-border/70 bg-card p-3 text-xs text-[#0069D3] hover:underline"
+                      className="flex items-center justify-between rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-3 text-xs text-[#0069D3] hover:underline dark:border-white/10 dark:bg-[#1a1d21] dark:text-[#388efa]"
                     >
-                      <span className="truncate max-w-[380px]">{link}</span>
-                      <ExternalLink className="size-3.5 shrink-0 ml-2" />
+                      <span className="max-w-[380px] truncate">{link}</span>
+                      <ExternalLink className="ml-2 size-3.5 shrink-0" />
                     </a>
                   ))}
                 </div>
@@ -270,17 +270,17 @@ export function ReviewSubmissionDialog({
             {/* Files */}
             {submission.files && submission.files.length > 0 && (
               <div className="space-y-1.5">
-                <h4 className="font-bold uppercase tracking-wider text-muted-foreground text-[11px]">
+                <h4 className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#686c72] dark:text-[#9a9fa5]">
                   {t("filesHeading")}
                 </h4>
                 <div className="space-y-2">
                   {submission.files.map((item) => (
                     <div
                       key={item.fileId}
-                      className="flex items-center justify-between rounded-xl border border-border/70 bg-card p-3 text-xs"
+                      className="flex items-center justify-between rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-3 text-xs dark:border-white/10 dark:bg-[#1a1d21]"
                     >
-                      <div className="flex items-center gap-2 min-w-0 flex-1">
-                        <FileText className="size-4 text-muted-foreground shrink-0" />
+                      <div className="flex min-w-0 flex-1 items-center gap-2">
+                        <FileText className="size-4 shrink-0 text-[#686c72] dark:text-[#9a9fa5]" />
                         <span className="truncate font-medium">
                           {item.file?.fileName ||
                             t("fileFallback", { id: item.fileId })}
@@ -291,7 +291,7 @@ export function ReviewSubmissionDialog({
                           href={item.file.fileUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="text-[#0069D3] hover:underline p-1 ml-2 shrink-0 inline-flex items-center gap-1"
+                          className="ml-2 inline-flex shrink-0 items-center gap-1 p-1 text-[#0069D3] hover:underline dark:text-[#388efa]"
                           title={t("downloadTitle")}
                         >
                           <Download className="size-3.5" />
@@ -306,9 +306,9 @@ export function ReviewSubmissionDialog({
 
             {/* Changes Request Form */}
             {showChangesForm && (
-              <form onSubmit={handleRequestChanges} className="space-y-3 pt-3 border-t border-border">
+              <form onSubmit={handleRequestChanges} className="space-y-3 border-t border-[#090a0c]/12 pt-3 dark:border-white/10">
                 <div>
-                  <label className="text-xs font-semibold text-foreground block">
+                  <label className="block font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
                     {t("changesLabel")} <span className="text-rose-500">*</span>
                   </label>
                   <textarea
@@ -317,12 +317,12 @@ export function ReviewSubmissionDialog({
                     value={changeRequestMessage}
                     onChange={(e) => setChangeRequestMessage(e.target.value)}
                     placeholder={t("changesPlaceholder")}
-                    className="mt-1.5 w-full rounded-xl border border-border bg-background p-3 text-xs text-foreground placeholder:text-muted-foreground/60 focus:border-[#0069D3] focus:outline-none focus:ring-1 focus:ring-[#0069D3] resize-none leading-relaxed"
+                    className="mt-1.5 w-full resize-none rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-3 text-xs leading-relaxed text-[#090a0c] placeholder:text-[#686c72]/60 focus:border-[#0069D3] focus:outline-none dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#f0f2f5]"
                   />
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-foreground block">
+                  <label className="block font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">
                     {t("dueDateLabel")}
                   </label>
                   <input
@@ -330,7 +330,7 @@ export function ReviewSubmissionDialog({
                     min={new Date(Date.now() + 86400000).toISOString().split("T")[0]}
                     value={changeRequestDueDate}
                     onChange={(e) => setChangeRequestDueDate(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-border bg-background p-2.5 text-xs text-foreground focus:border-[#0069D3] focus:outline-none focus:ring-1 focus:ring-[#0069D3]"
+                    className="mt-1.5 w-full rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-2.5 font-mono text-xs text-[#090a0c] focus:border-[#0069D3] focus:outline-none dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#f0f2f5]"
                   />
                 </div>
 
@@ -340,7 +340,7 @@ export function ReviewSubmissionDialog({
                     variant="outline"
                     size="sm"
                     onClick={() => setShowChangesForm(false)}
-                    className="rounded-xl text-xs cursor-pointer"
+                    className="cursor-pointer rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/15"
                   >
                     {t("back")}
                   </Button>
@@ -348,7 +348,7 @@ export function ReviewSubmissionDialog({
                     type="submit"
                     size="sm"
                     disabled={isRequestingChanges}
-                    className="rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold cursor-pointer"
+                    className="cursor-pointer rounded-none bg-amber-600 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-white hover:bg-amber-700"
                   >
                     {isRequestingChanges ? (
                       <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -365,24 +365,24 @@ export function ReviewSubmissionDialog({
 
         {!showChangesForm && (
           <div className="mt-6 space-y-4">
-            <div className="rounded-xl border border-border/80 bg-muted/20 p-3.5 space-y-1.5 text-xs">
+            <div className="space-y-1.5 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] p-3.5 text-xs dark:border-white/10 dark:bg-[#1a1d21]">
               <div className="flex items-center justify-between">
-                <span className="text-muted-foreground">
+                <span className="text-[#686c72] dark:text-[#9a9fa5]">
                   {t("grossMilestone")}
                 </span>
-                <span className="font-mono font-semibold text-foreground">
+                <span className="font-mono font-semibold text-[#090a0c] dark:text-[#f0f2f5]">
                   ${milestoneAmount.toLocaleString("en-US", { minimumFractionDigits: 2 })}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-muted-foreground">
+                <span className="text-[#686c72] dark:text-[#9a9fa5]">
                   {t("freelancerFee")}
                 </span>
-                <span className="font-mono text-muted-foreground">
+                <span className="font-mono text-[#686c72] dark:text-[#9a9fa5]">
                   -${freelancerFee.toLocaleString("en-US", { minimumFractionDigits: 2 })}
                 </span>
               </div>
-              <div className="pt-1.5 border-t border-border/60 flex items-center justify-between font-bold">
+              <div className="flex items-center justify-between border-t border-[#090a0c]/12 pt-1.5 font-bold dark:border-white/10">
                 <span>{t("netRelease")}</span>
                 <span className="font-mono text-emerald-600 dark:text-emerald-400">
                   ${freelancerNetPayout.toLocaleString("en-US", { minimumFractionDigits: 2 })}
@@ -390,13 +390,13 @@ export function ReviewSubmissionDialog({
               </div>
             </div>
 
-            <SheetFooter className="pt-4 border-t border-border flex flex-col sm:flex-row items-center justify-end gap-2">
+            <SheetFooter className="flex flex-col items-center justify-end gap-2 border-t border-[#090a0c]/12 pt-4 dark:border-white/10 sm:flex-row">
               {canRequestChanges && (
                 <Button
                   type="button"
                   variant="outline"
                   onClick={() => setShowChangesForm(true)}
-                  className="w-full sm:w-auto rounded-xl text-xs border-amber-300 text-amber-700 hover:bg-amber-50 dark:border-amber-800 dark:text-amber-400 dark:hover:bg-amber-950/30 cursor-pointer"
+                  className="w-full cursor-pointer rounded-none border-amber-500/40 font-mono text-[11px] uppercase tracking-[0.06em] text-amber-700 hover:bg-amber-50 dark:border-amber-800 dark:text-amber-400 dark:hover:bg-amber-950/30 sm:w-auto"
                 >
                   <RotateCcw className="mr-1.5 size-3.5" />
                   {t("requestChanges")}
@@ -408,7 +408,7 @@ export function ReviewSubmissionDialog({
                   type="button"
                   disabled={isApproving}
                   onClick={() => void handleApprove()}
-                  className="w-full sm:w-auto rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer"
+                  className="w-full cursor-pointer rounded-none bg-emerald-600 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-white hover:bg-emerald-700 sm:w-auto"
                 >
                   {isApproving ? (
                     <Loader2 className="mr-1.5 size-3.5 animate-spin" />

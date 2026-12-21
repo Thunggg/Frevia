@@ -38,6 +38,7 @@ import { EmbeddingOutboxService } from '../recommendations/embedding-outbox.serv
 import { FastTextService } from '../../shared/services/fasttext.service';
 import { CacheService } from '../../shared/services/cache.service';
 import { AppNotificationService } from '../../shared/services/app-notification.service';
+import { JobAlertDispatcherService } from '../job-alert/job-alert-dispatcher.service';
 
 @Injectable()
 export class ManageJobService {
@@ -47,6 +48,8 @@ export class ManageJobService {
     private readonly fastTextService: FastTextService,
     @Optional() private readonly cacheService?: CacheService,
     @Optional() private readonly notificationService?: AppNotificationService,
+    @Optional()
+    private readonly jobAlertDispatcher?: JobAlertDispatcherService,
   ) {}
 
   private invalidateJobCategoryCache(): void {
@@ -333,11 +336,14 @@ export class ManageJobService {
     try {
       const job = await this.manageJobRepository.createJob(userId, body);
       this.invalidateJobCategoryCache();
-      await this.embeddingOutbox.enqueueAndProcess({
-        eventType: 'UPSERT',
-        documentType: 'JOB',
-        documentId: job.id,
-      });
+      if (job.status === 'OPEN') {
+        await this.embeddingOutbox.enqueueAndProcess({
+          eventType: 'UPSERT',
+          documentType: 'JOB',
+          documentId: job.id,
+        });
+        void this.jobAlertDispatcher?.dispatchForOpenJob(job.id);
+      }
       return job;
     } catch (error) {
       if (error instanceof PrismaClientKnownRequestError) {
@@ -360,11 +366,13 @@ export class ManageJobService {
     try {
       const job = await this.manageJobRepository.updateJob(userId, jobId, body);
       this.invalidateJobCategoryCache();
-      await this.embeddingOutbox.enqueueAndProcess({
-        eventType: 'UPSERT',
-        documentType: 'JOB',
-        documentId: job.id,
-      });
+      if (job.status === 'OPEN') {
+        await this.embeddingOutbox.enqueueAndProcess({
+          eventType: 'UPSERT',
+          documentType: 'JOB',
+          documentId: job.id,
+        });
+      }
       await this.notifyApplicantsOnJobUpdate(job);
       return job;
     } catch (error) {
@@ -405,6 +413,11 @@ export class ManageJobService {
     jobId: number,
   ): Promise<JobType> {
     this.assertClientRole(roleName);
+    const isVerified =
+      await this.manageJobRepository.isIdentityVerified(userId);
+    if (!isVerified) {
+      throw ClientIdentityNotVerifiedException();
+    }
 
     const jobDetail = await this.manageJobRepository.getClientJobDetail(
       userId,
@@ -426,6 +439,7 @@ export class ManageJobService {
         documentType: 'JOB',
         documentId: job.id,
       });
+      void this.jobAlertDispatcher?.dispatchForOpenJob(job.id);
       return job;
     } catch (error) {
       if (error instanceof PrismaClientKnownRequestError) {
@@ -467,6 +481,11 @@ export class ManageJobService {
     jobId: number,
   ): Promise<JobType> {
     this.assertClientRole(roleName);
+    const isVerified =
+      await this.manageJobRepository.isIdentityVerified(userId);
+    if (!isVerified) {
+      throw ClientIdentityNotVerifiedException();
+    }
 
     try {
       const job = await this.manageJobRepository.reopenJob(userId, jobId);
@@ -476,6 +495,7 @@ export class ManageJobService {
         documentType: 'JOB',
         documentId: job.id,
       });
+      void this.jobAlertDispatcher?.dispatchForOpenJob(job.id);
       return job;
     } catch (error) {
       if (error instanceof PrismaClientKnownRequestError) {

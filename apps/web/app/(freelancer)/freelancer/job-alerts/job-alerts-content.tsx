@@ -1,10 +1,11 @@
 "use client";
 
 import { useFormatter, useTranslations } from "next-intl";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Bell,
   Eye,
+  Loader2,
   Pencil,
   Plus,
   Search,
@@ -12,8 +13,12 @@ import {
   X,
 } from "@/components/icons";
 
+import { profileApiRequest } from "@/apiRequests/profile";
 import jobAlertApiRequest from "@/apiRequests/job-alert";
+import { DashboardPageHeader } from "@/components/dashboard-page-header";
 import { useActionPermission } from "@/hooks/use-action-permission";
+import { useBackendMessage } from "@/hooks/use-backend-message";
+import { ApiFail } from "@/lib/http";
 import { Badge } from "@repo/ui/components/shadcn/badge";
 import { Button } from "@repo/ui/components/shadcn/button";
 import { Checkbox } from "@repo/ui/components/shadcn/checkbox";
@@ -29,14 +34,16 @@ import { Input } from "@repo/ui/components/shadcn/input";
 import { Label } from "@repo/ui/components/shadcn/label";
 import { Switch } from "@repo/ui/components/shadcn/switch";
 import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
-import type {
-  CreateJobAlertBodyType,
-  JobAlertFrequencyType,
-  JobAlertType,
-  NotificationChannelType,
+import {
+  ManageJobAlertMessage,
+  type CreateJobAlertBodyType,
+  type JobAlertFrequencyType,
+  type JobAlertType,
+  type NotificationChannelType,
 } from "@shared/types";
 
 import { JobAlertDetailDialog } from "./job-alert-detail-dialog";
+import "@/app/components/home-landing.css";
 
 type JobAlertsContentProps = {
   initialJobAlerts: JobAlertType[];
@@ -47,6 +54,7 @@ export function JobAlertsContent({
 }: JobAlertsContentProps) {
   const t = useTranslations("jobAlerts");
   const format = useFormatter();
+  const translateMessage = useBackendMessage();
 
   const { can } = useActionPermission();
   const canViewJobAlerts = can("GET", "/api/job-alerts");
@@ -68,8 +76,19 @@ export function JobAlertsContent({
   const [keywords, setKeywords] = useState("");
   const [skillInput, setSkillInput] = useState("");
   const [skills, setSkills] = useState<string[]>([]);
+  const [skillOptions, setSkillOptions] = useState<
+    Array<{ id: number; name: string }>
+  >([]);
+  const [isSkillMenuOpen, setIsSkillMenuOpen] = useState(false);
+  const [isSearchingSkills, setIsSearchingSkills] = useState(false);
+  const skillPickerRef = useRef<HTMLDivElement>(null);
   const [frequency, setFrequency] = useState<JobAlertFrequencyType>("DAILY");
   const [channels, setChannels] = useState<NotificationChannelType[]>(["IN_APP"]);
+  const [formErrors, setFormErrors] = useState<{
+    criteria?: string;
+    skills?: string;
+    channels?: string;
+  }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Delete & Detail Dialog State
@@ -97,6 +116,55 @@ export function JobAlertsContent({
     });
   }, [alerts, searchQuery]);
 
+  // Close skill dropdown on outside click
+  useEffect(() => {
+    if (!isSkillMenuOpen) return;
+    const closeOnOutsideClick = (event: MouseEvent) => {
+      if (!skillPickerRef.current?.contains(event.target as Node)) {
+        setIsSkillMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", closeOnOutsideClick);
+    return () => document.removeEventListener("mousedown", closeOnOutsideClick);
+  }, [isSkillMenuOpen]);
+
+  // Search official Skill catalog (same API & UX as Create Job)
+  useEffect(() => {
+    if (!isDialogOpen || !isSkillMenuOpen) return;
+    const search = skillInput.trim();
+    let cancelled = false;
+    const timeoutId = window.setTimeout(
+      async () => {
+        setIsSearchingSkills(true);
+        try {
+          const response = await profileApiRequest.searchSkillSuggestions(search);
+          if (!cancelled && response.success && Array.isArray(response.data)) {
+            setSkillOptions(response.data);
+          }
+        } catch {
+          if (!cancelled) setSkillOptions([]);
+        } finally {
+          if (!cancelled) setIsSearchingSkills(false);
+        }
+      },
+      search ? 250 : 0,
+    );
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timeoutId);
+    };
+  }, [isDialogOpen, isSkillMenuOpen, skillInput]);
+
+  const availableSkillOptions = useMemo(
+    () =>
+      skillOptions.filter(
+        (opt) =>
+          !skills.some((s) => s.toLowerCase() === opt.name.toLowerCase()),
+      ),
+    [skillOptions, skills],
+  );
+
   // Open Create Dialog
   const handleOpenCreate = () => {
     if (!canCreateJobAlert) return;
@@ -105,8 +173,10 @@ export function JobAlertsContent({
     setKeywords("");
     setSkillInput("");
     setSkills([]);
+    setIsSkillMenuOpen(false);
     setFrequency("DAILY");
     setChannels(["IN_APP"]);
+    setFormErrors({});
     setIsDialogOpen(true);
   };
 
@@ -118,25 +188,33 @@ export function JobAlertsContent({
     setKeywords(alert.keywords ?? "");
     setSkillInput("");
     setSkills(alert.skills ?? []);
+    setIsSkillMenuOpen(false);
     setFrequency(alert.frequency);
     setChannels(alert.channels ?? ["IN_APP"]);
+    setFormErrors({});
     setIsDialogOpen(true);
   };
 
-  // Add skill tag
-  const handleAddSkill = () => {
-    const trimmed = skillInput.trim();
+  // Select canonical skill from catalog dropdown
+  const handleSelectSkill = (skillName: string) => {
+    const trimmed = skillName.trim();
     if (!trimmed) return;
-    if (skills.length >= 20) return;
-    if (!skills.includes(trimmed)) {
-      setSkills([...skills, trimmed]);
+    if (skills.length >= 20) {
+      setFormErrors((prev) => ({ ...prev, skills: t("maxSkillsReached") }));
+      return;
     }
+    if (!skills.some((s) => s.toLowerCase() === trimmed.toLowerCase())) {
+      setSkills((prev) => [...prev, trimmed]);
+    }
+    setFormErrors((prev) => ({ ...prev, criteria: undefined, skills: undefined }));
     setSkillInput("");
+    setIsSkillMenuOpen(false);
   };
 
   // Remove skill tag
   const handleRemoveSkill = (skillToRemove: string) => {
-    setSkills(skills.filter((s) => s !== skillToRemove));
+    setSkills((prev) => prev.filter((s) => s !== skillToRemove));
+    setFormErrors((prev) => ({ ...prev, skills: undefined }));
   };
 
   // Toggle active state
@@ -166,20 +244,40 @@ export function JobAlertsContent({
     e.preventDefault();
     if (editingAlert && !canUpdateJobAlert) return;
     if (!editingAlert && !canCreateJobAlert) return;
+
+    const nextErrors: {
+      criteria?: string;
+      skills?: string;
+      channels?: string;
+    } = {};
+
     if (!keywords.trim() && skills.length === 0) {
-      toastError({ message: t("keywordsLabel") });
-      return;
+      nextErrors.criteria = translateMessage(
+        ManageJobAlertMessage.KEYWORD_OR_SKILL_REQUIRED,
+      );
+    }
+    if (skills.length > 20) {
+      nextErrors.skills = t("maxSkillsReached");
     }
     if (channels.length === 0) {
-      toastError({ message: t("channelsLabel") });
+      nextErrors.channels = t("channelsRequired");
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
+      setFormErrors(nextErrors);
+      toastError({
+        message:
+          nextErrors.criteria || nextErrors.skills || nextErrors.channels || "",
+      });
       return;
     }
 
+    setFormErrors({});
     setIsSubmitting(true);
     try {
       if (editingAlert) {
         const updatePayload = {
-          name: name.trim() || undefined,
+          name: name.trim() || null,
           keywords: keywords.trim() || null,
           skills,
           frequency,
@@ -209,8 +307,13 @@ export function JobAlertsContent({
       }
       setIsDialogOpen(false);
     } catch (err: unknown) {
-      const msg = (err as { message?: string })?.message;
-      toastError({ message: msg || (editingAlert ? t("updateFailed") : t("createFailed")) });
+      const msg =
+        err instanceof ApiFail
+          ? (err.response?.error?.message ?? err.message)
+          : (err as { message?: string })?.message;
+      toastError({
+        message: msg || (editingAlert ? t("updateFailed") : t("createFailed")),
+      });
     } finally {
       setIsSubmitting(false);
     }
@@ -245,60 +348,51 @@ export function JobAlertsContent({
   };
 
   return (
-    <div className="flex flex-1 flex-col bg-background font-sans min-h-0">
+    <div className="frevia-landing flex min-h-0 flex-1 flex-col bg-[var(--lp-bg)] font-sans text-[var(--lp-fg)]">
       {/* Header Banner */}
-      <section className="border-b border-border bg-background">
-        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h1 className="flex items-center gap-2.5 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                <Bell className="size-6 text-[#0069D3]" />
-                {t("title")}
-              </h1>
-              <p className="mt-1 text-xs font-normal text-muted-foreground max-w-xl">
-                {t("subtitle")}
-              </p>
-            </div>
-            <div className="flex items-center gap-3">
-              {canViewJobAlerts && (
-                <span className="rounded-full bg-black/5 dark:bg-white/10 px-3 py-1 text-xs font-semibold text-foreground">
-                  {t("limitIndicator", { count: alerts.length })}
-                </span>
-              )}
-              {canCreateJobAlert && (
-                <Button
-                  onClick={handleOpenCreate}
-                  disabled={isLimitReached}
-                  className="rounded-full bg-[#0069D3] text-white hover:bg-[#005bb8] text-xs font-semibold h-10 px-4 gap-1.5"
-                >
-                  <Plus className="size-4" />
-                  {t("createAlert")}
-                </Button>
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
+      <DashboardPageHeader
+        title={t("title")}
+        description={t("subtitle")}
+        actions={
+          <>
+            {canViewJobAlerts && (
+              <span className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] tabular-nums text-[var(--lp-fg-muted)]">
+                {t("limitIndicator", { count: alerts.length })}
+              </span>
+            )}
+            {canCreateJobAlert && (
+              <Button
+                onClick={handleOpenCreate}
+                disabled={isLimitReached}
+                className="h-10 cursor-pointer gap-1.5 rounded-none border border-[var(--lp-inv-bg)] bg-[var(--lp-inv-bg)] px-4 text-xs font-medium text-[var(--lp-inv-fg)] shadow-none transition-colors hover:border-[var(--lp-accent)] hover:bg-[var(--lp-accent)] hover:text-white"
+              >
+                <Plus className="size-4" />
+                {t("createAlert")}
+              </Button>
+            )}
+          </>
+        }
+      />
 
       {/* Main Content */}
-      <section className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8 flex-1">
+      <section className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-8 sm:px-8 lg:px-10">
         {/* Controls: Search */}
         {alerts.length > 0 && (
           <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="relative flex-1 max-w-md">
-              <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <div className="relative max-w-md flex-1">
+              <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-[var(--lp-fg-muted)]" />
               <Input
                 type="text"
                 placeholder={t("searchPlaceholder")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-9 pr-9 h-10 rounded-full border-border bg-card"
+                className="h-10 rounded-none border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] pr-9 pl-10 text-sm shadow-none focus-visible:border-[var(--lp-accent)] focus-visible:ring-0"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                  className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-[var(--lp-fg-muted)] hover:text-[var(--lp-fg)]"
                 >
                   <X className="size-4" />
                 </button>
@@ -309,55 +403,55 @@ export function JobAlertsContent({
 
         {/* List Content */}
         {!canViewJobAlerts ? (
-          <div className="rounded-xl border border-dashed border-border px-6 py-16 text-center">
-            <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-muted text-muted-foreground">
-              <Bell className="size-7" />
+          <div className="rounded-none border border-dashed border-[var(--lp-ring)] bg-[var(--lp-surface)] px-6 py-16 text-center">
+            <div className="mx-auto mb-4 flex size-12 items-center justify-center border border-[var(--lp-ring)] bg-[var(--lp-bg)] text-[var(--lp-fg-muted)]">
+              <Bell className="size-6" />
             </div>
-            <h2 className="text-lg font-medium text-foreground">
+            <h2 className="text-lg font-medium text-[var(--lp-fg)]">
               {t("emptyTitle")}
             </h2>
-            <p className="mx-auto mt-2 max-w-sm text-sm text-muted-foreground">
+            <p className="mx-auto mt-2 max-w-sm text-sm text-[var(--lp-fg-muted)]">
               {t("emptyHint")}
             </p>
           </div>
         ) : alerts.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-border px-6 py-16 text-center">
-            <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-[#D0E1F8] text-[#0069D3] dark:bg-blue-950/60 dark:text-blue-300">
-              <Bell className="size-7" />
+          <div className="rounded-none border border-dashed border-[var(--lp-ring)] bg-[var(--lp-surface)] px-6 py-16 text-center">
+            <div className="mx-auto mb-4 flex size-12 items-center justify-center border border-[var(--lp-accent)]/25 bg-[var(--lp-accent-glow)] text-[var(--lp-accent)]">
+              <Bell className="size-6" />
             </div>
-            <h2 className="text-lg font-medium text-foreground">
+            <h2 className="text-lg font-medium text-[var(--lp-fg)]">
               {t("emptyTitle")}
             </h2>
-            <p className="mx-auto mt-2 max-w-sm text-sm text-muted-foreground">
+            <p className="mx-auto mt-2 max-w-sm text-sm text-[var(--lp-fg-muted)]">
               {t("emptyHint")}
             </p>
             {canCreateJobAlert && (
               <Button
                 onClick={handleOpenCreate}
-                className="mt-6 rounded-full bg-[#0069D3] text-white hover:bg-[#005bb8] text-xs font-semibold"
+                className="mt-6 h-10 cursor-pointer rounded-none border border-[var(--lp-inv-bg)] bg-[var(--lp-inv-bg)] px-5 text-xs font-medium text-[var(--lp-inv-fg)] shadow-none hover:border-[var(--lp-accent)] hover:bg-[var(--lp-accent)] hover:text-white"
               >
-                <Plus className="size-4 mr-1.5" />
+                <Plus className="mr-1.5 size-4" />
                 {t("createAlert")}
               </Button>
             )}
           </div>
         ) : filteredAlerts.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-border px-6 py-12 text-center">
-            <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-muted text-muted-foreground">
-              <Search className="size-6" />
+          <div className="rounded-none border border-dashed border-[var(--lp-ring)] bg-[var(--lp-surface)] px-6 py-12 text-center">
+            <div className="mx-auto mb-3 flex size-11 items-center justify-center border border-[var(--lp-ring)] bg-[var(--lp-bg)] text-[var(--lp-fg-muted)]">
+              <Search className="size-5" />
             </div>
-            <h3 className="text-base font-medium text-foreground">
+            <h3 className="text-base font-medium text-[var(--lp-fg)]">
               {t("noResults")}
             </h3>
-            <p className="mt-1 text-xs text-muted-foreground">
+            <p className="mt-1 text-xs text-[var(--lp-fg-muted)]">
               &ldquo;{searchQuery}&rdquo;
             </p>
             <Button
               variant="outline"
-              className="mt-4 rounded-full"
+              className="mt-4 h-9 cursor-pointer rounded-none border-[var(--lp-ring)] font-mono text-xs uppercase tracking-[0.06em] shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
               onClick={() => setSearchQuery("")}
             >
-              <X className="size-3.5 mr-1.5" />
+              <X className="mr-1.5 size-3.5" />
               {t("resetFilter")}
             </Button>
           </div>
@@ -366,26 +460,30 @@ export function JobAlertsContent({
             {filteredAlerts.map((alert) => (
               <article
                 key={alert.id}
-                className="group flex min-h-60 flex-col rounded-xl border border-border bg-card p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0069D3]/40 hover:shadow-md"
+                className="group flex min-h-60 flex-col rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface-alt)] p-5 transition-colors duration-150 hover:border-[var(--lp-accent)] hover:bg-[var(--lp-bg)]"
               >
                 {/* Header: Title & Switch */}
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2 mb-1.5">
+                    <div className="mb-1.5 flex items-center gap-2">
                       <span
-                        className={`inline-block size-2 rounded-full ${
-                          alert.isActive ? "bg-[#0069D3]" : "bg-muted-foreground/40"
+                        className={`inline-block size-2 rounded-none ${
+                          alert.isActive
+                            ? "bg-[var(--lp-accent)]"
+                            : "bg-[var(--lp-fg-muted)]/40"
                         }`}
                       />
-                      <span className="text-[11px] font-medium text-muted-foreground">
+                      <span className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[var(--lp-fg-muted)]">
                         {alert.isActive ? t("statusActive") : t("statusPaused")}
                       </span>
-                      <span className="text-[11px] text-muted-foreground/60">•</span>
-                      <span className="text-[11px] text-muted-foreground">
+                      <span className="text-[11px] text-[var(--lp-fg-muted)]/50">
+                        •
+                      </span>
+                      <span className="font-mono text-[10.5px] text-[var(--lp-fg-muted)]">
                         {t("createdAt", { date: formatDate(alert.createdAt) })}
                       </span>
                     </div>
-                    <h2 className="text-base font-semibold tracking-tight text-foreground line-clamp-1">
+                    <h2 className="line-clamp-1 text-base font-medium tracking-[-0.01em] text-[var(--lp-fg)]">
                       {getAlertTitle(alert)}
                     </h2>
                   </div>
@@ -393,15 +491,17 @@ export function JobAlertsContent({
                     checked={alert.isActive}
                     disabled={!canUpdateJobAlert}
                     onCheckedChange={() => handleToggleActive(alert)}
-                    aria-label={alert.isActive ? t("togglePaused") : t("toggleActive")}
+                    aria-label={
+                      alert.isActive ? t("togglePaused") : t("toggleActive")
+                    }
                   />
                 </div>
 
                 {/* Criteria: Keywords & Skills */}
-                <div className="mt-3 space-y-2 flex-1">
+                <div className="mt-3 flex-1 space-y-2">
                   {alert.keywords && (
-                    <p className="text-xs text-muted-foreground">
-                      <span className="font-semibold text-foreground">
+                    <p className="text-xs text-[var(--lp-fg-muted)]">
+                      <span className="font-medium text-[var(--lp-fg)]">
                         {t("keywordsLabel")}:{" "}
                       </span>
                       {alert.keywords}
@@ -413,7 +513,7 @@ export function JobAlertsContent({
                         <Badge
                           key={skill}
                           variant="secondary"
-                          className="text-[11px] font-normal"
+                          className="rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] font-mono text-[10.5px] font-normal text-[var(--lp-fg-sub)]"
                         >
                           {skill}
                         </Badge>
@@ -423,8 +523,8 @@ export function JobAlertsContent({
                 </div>
 
                 {/* Configuration Meta */}
-                <div className="mt-4 pt-3 border-t border-border/60 flex items-center justify-between text-[11px] text-muted-foreground">
-                  <span className="capitalize">
+                <div className="mt-4 flex items-center justify-between border-t border-[var(--lp-ring)] pt-3 text-[11px] text-[var(--lp-fg-muted)]">
+                  <span className="font-mono uppercase tracking-[0.06em]">
                     {alert.frequency === "INSTANT"
                       ? t("frequencyInstant")
                       : alert.frequency === "WEEKLY"
@@ -433,12 +533,18 @@ export function JobAlertsContent({
                   </span>
                   <div className="flex gap-1.5">
                     {alert.channels?.includes("IN_APP") && (
-                      <Badge variant="outline" className="text-[10px] px-1.5 py-0">
+                      <Badge
+                        variant="outline"
+                        className="rounded-none border-[var(--lp-ring)] px-1.5 py-0 font-mono text-[10px] uppercase"
+                      >
                         In-App
                       </Badge>
                     )}
                     {alert.channels?.includes("EMAIL") && (
-                      <Badge variant="outline" className="text-[10px] px-1.5 py-0">
+                      <Badge
+                        variant="outline"
+                        className="rounded-none border-[var(--lp-ring)] px-1.5 py-0 font-mono text-[10px] uppercase"
+                      >
                         Email
                       </Badge>
                     )}
@@ -446,16 +552,18 @@ export function JobAlertsContent({
                 </div>
 
                 {/* Action Buttons */}
-                <div className="mt-4 pt-2 flex items-center justify-between gap-2">
+                <div className="mt-4 flex items-center justify-between gap-2 pt-1">
                   {(canViewMatchingJobs || canViewJobAlertDetail) && (
                     <Button
                       type="button"
                       variant="outline"
                       onClick={() => setViewingAlert(alert)}
-                      className="flex-1 rounded-lg text-xs font-semibold h-8 cursor-pointer"
+                      className="h-8 flex-1 cursor-pointer rounded-none border-[var(--lp-ring)] bg-transparent text-xs font-medium shadow-none hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
                     >
-                      <Eye className="size-3.5 mr-1.5" />
-                      {canViewMatchingJobs ? t("viewMatchingJobs") : t("viewDetails")}
+                      <Eye className="mr-1.5 size-3.5" />
+                      {canViewMatchingJobs
+                        ? t("viewMatchingJobs")
+                        : t("viewDetails")}
                     </Button>
                   )}
                   {canUpdateJobAlert && (
@@ -463,7 +571,7 @@ export function JobAlertsContent({
                       type="button"
                       variant="ghost"
                       size="icon"
-                      className="size-8 text-muted-foreground hover:text-foreground"
+                      className="size-8 cursor-pointer rounded-none text-[var(--lp-fg-muted)] hover:bg-[var(--lp-surface)] hover:text-[var(--lp-fg)]"
                       aria-label={t("editAlert")}
                       onClick={() => handleOpenEdit(alert)}
                     >
@@ -475,7 +583,7 @@ export function JobAlertsContent({
                       type="button"
                       variant="ghost"
                       size="icon"
-                      className="size-8 text-destructive/70 hover:bg-destructive/10 hover:text-destructive"
+                      className="size-8 cursor-pointer rounded-none text-[var(--lp-error)]/75 hover:bg-[var(--lp-error)]/10 hover:text-[var(--lp-error)]"
                       aria-label={t("deleteAlert")}
                       onClick={() => setDeletingAlert(alert)}
                     >
@@ -491,12 +599,12 @@ export function JobAlertsContent({
 
       {/* Create / Edit Dialog */}
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-        <DialogContent className="sm:max-w-lg rounded-[26px] border border-border bg-card p-6 shadow-2xl font-sans">
+        <DialogContent className="rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-6 font-sans shadow-2xl sm:max-w-lg dark:border-white/12 dark:bg-[#121416]">
           <DialogHeader>
-            <DialogTitle className="text-lg font-bold text-foreground">
+            <DialogTitle className="text-lg font-medium tracking-[-0.02em] text-[#090a0c] dark:text-[#f0f2f5]">
               {editingAlert ? t("editAlert") : t("createAlert")}
             </DialogTitle>
-            <DialogDescription className="text-xs text-muted-foreground">
+            <DialogDescription className="text-xs text-[#686c72] dark:text-[#9a9fa5]">
               {t("subtitle")}
             </DialogDescription>
           </DialogHeader>
@@ -504,75 +612,130 @@ export function JobAlertsContent({
           <form onSubmit={handleSubmit} className="mt-4 space-y-4">
             {/* Alert Name */}
             <div className="space-y-1.5">
-              <Label htmlFor="alert-name" className="text-xs font-semibold">
-                {t("nameLabel")}
-              </Label>
+              <div className="flex items-center justify-between">
+                <Label htmlFor="alert-name" className="text-xs font-medium">
+                  {t("nameLabel")}
+                </Label>
+                <span className="font-mono text-[10px] tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
+                  {name.length}/100
+                </span>
+              </div>
               <Input
                 id="alert-name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder={t("namePlaceholder")}
                 maxLength={100}
-                className="rounded-full bg-background text-sm"
+                className="h-10 rounded-none border-[#090a0c]/15 bg-[#f4f5f7] text-sm shadow-none focus-visible:border-[#0069d3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21]"
               />
             </div>
 
             {/* Keywords */}
             <div className="space-y-1.5">
-              <Label htmlFor="alert-keywords" className="text-xs font-semibold">
-                {t("keywordsLabel")}
-              </Label>
+              <div className="flex items-center justify-between">
+                <Label htmlFor="alert-keywords" className="text-xs font-medium">
+                  {t("keywordsLabel")}
+                </Label>
+                <span className="font-mono text-[10px] tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
+                  {keywords.length}/200
+                </span>
+              </div>
               <Input
                 id="alert-keywords"
                 value={keywords}
-                onChange={(e) => setKeywords(e.target.value)}
+                onChange={(e) => {
+                  setKeywords(e.target.value);
+                  if (formErrors.criteria) {
+                    setFormErrors((prev) => ({ ...prev, criteria: undefined }));
+                  }
+                }}
                 placeholder={t("keywordsPlaceholder")}
                 maxLength={200}
-                className="rounded-full bg-background text-sm"
+                aria-invalid={Boolean(formErrors.criteria)}
+                className="h-10 rounded-none border-[#090a0c]/15 bg-[#f4f5f7] text-sm shadow-none focus-visible:border-[#0069d3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21]"
               />
             </div>
 
-            {/* Skills Tags Input */}
+            {/* Skills Picker (Official Skill Catalog — same as Create Job) */}
             <div className="space-y-1.5">
-              <Label htmlFor="skill-input" className="text-xs font-semibold">
-                {t("skillsLabel")}
-              </Label>
-              <div className="flex gap-2">
+              <div className="flex items-center justify-between">
+                <Label htmlFor="skill-input" className="text-xs font-medium">
+                  {t("skillsLabel")}
+                </Label>
+                <span className="font-mono text-[10px] tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
+                  {skills.length}/20
+                </span>
+              </div>
+              <div ref={skillPickerRef} className="relative">
                 <Input
                   id="skill-input"
                   value={skillInput}
-                  onChange={(e) => setSkillInput(e.target.value)}
+                  disabled={skills.length >= 20}
+                  onFocus={() => setIsSkillMenuOpen(true)}
+                  onChange={(e) => {
+                    setSkillInput(e.target.value);
+                    setIsSkillMenuOpen(true);
+                  }}
                   onKeyDown={(e) => {
                     if (e.key === "Enter") {
                       e.preventDefault();
-                      handleAddSkill();
+                      const exact = availableSkillOptions.find(
+                        (opt) =>
+                          opt.name.toLowerCase() ===
+                          skillInput.trim().toLowerCase(),
+                      );
+                      const pick = exact ?? availableSkillOptions[0];
+                      if (pick) handleSelectSkill(pick.name);
+                    } else if (e.key === "Escape") {
+                      setIsSkillMenuOpen(false);
                     }
                   }}
-                  placeholder={t("skillsPlaceholder")}
+                  placeholder={
+                    skills.length >= 20
+                      ? t("maxSkillsReached")
+                      : t("skillSearchPlaceholder")
+                  }
                   maxLength={100}
-                  className="rounded-full bg-background text-sm flex-1"
+                  aria-invalid={Boolean(formErrors.criteria || formErrors.skills)}
+                  className="h-10 rounded-none border-[#090a0c]/15 bg-[#f4f5f7] text-sm shadow-none focus-visible:border-[#0069d3] focus-visible:ring-0 dark:border-white/12 dark:bg-[#1a1d21]"
                 />
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={handleAddSkill}
-                  className="rounded-full text-xs font-semibold px-4"
-                >
-                  <Plus className="size-3.5 mr-1" /> {t("addSkillBtn")}
-                </Button>
+                {isSkillMenuOpen && skills.length < 20 && (
+                  <div className="absolute z-20 mt-1 max-h-52 w-full overflow-y-auto rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-1.5 shadow-lg dark:border-white/12 dark:bg-[#121416]">
+                    {isSearchingSkills ? (
+                      <div className="flex items-center justify-center py-3 text-xs text-[#686c72] dark:text-[#9a9fa5]">
+                        <Loader2 className="size-4 animate-spin" />
+                      </div>
+                    ) : availableSkillOptions.length === 0 ? (
+                      <div className="px-2.5 py-2 text-xs text-[#686c72] dark:text-[#9a9fa5]">
+                        {t("noSkillFound")}
+                      </div>
+                    ) : (
+                      availableSkillOptions.map((skill) => (
+                        <button
+                          key={skill.id}
+                          type="button"
+                          onClick={() => handleSelectSkill(skill.name)}
+                          className="flex w-full cursor-pointer items-center justify-between px-2.5 py-1.5 text-left text-xs text-[#090a0c] transition-colors hover:bg-[#f4f5f7] hover:text-[#0069d3] dark:text-[#f0f2f5] dark:hover:bg-[#1a1d21] dark:hover:text-[#388efa]"
+                        >
+                          <span>{skill.name}</span>
+                        </button>
+                      ))
+                    )}
+                  </div>
+                )}
               </div>
               {skills.length > 0 && (
                 <div className="flex flex-wrap gap-1.5 pt-2">
                   {skills.map((skill) => (
                     <span
                       key={skill}
-                      className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-foreground"
+                      className="inline-flex items-center gap-1 rounded-none border border-[#090a0c]/12 bg-[#f4f5f7] px-2.5 py-1 font-mono text-[11px] text-[#090a0c] dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#f0f2f5]"
                     >
                       {skill}
                       <button
                         type="button"
                         onClick={() => handleRemoveSkill(skill)}
-                        className="text-muted-foreground hover:text-foreground"
+                        className="cursor-pointer text-[#686c72] hover:text-[#090a0c] dark:text-[#9a9fa5] dark:hover:text-[#f0f2f5]"
                       >
                         <X className="size-3" />
                       </button>
@@ -580,11 +743,16 @@ export function JobAlertsContent({
                   ))}
                 </div>
               )}
+              {(formErrors.criteria || formErrors.skills) && (
+                <p className="text-xs text-[#e7000b] dark:text-[#ff6467]">
+                  {formErrors.skills || formErrors.criteria}
+                </p>
+              )}
             </div>
 
             {/* Frequency Selection */}
             <div className="space-y-1.5">
-              <Label className="text-xs font-semibold">{t("frequencyLabel")}</Label>
+              <Label className="text-xs font-medium">{t("frequencyLabel")}</Label>
               <div className="grid grid-cols-3 gap-2">
                 {[
                   { value: "INSTANT" as const, label: t("frequencyInstant") },
@@ -595,10 +763,10 @@ export function JobAlertsContent({
                     key={opt.value}
                     type="button"
                     onClick={() => setFrequency(opt.value)}
-                    className={`rounded-xl border p-2.5 text-center text-xs font-medium transition-all ${
+                    className={`cursor-pointer rounded-none border p-2.5 text-center font-mono text-[11px] uppercase tracking-[0.06em] transition-colors ${
                       frequency === opt.value
-                        ? "border-[#0069D3] bg-[#D0E1F8]/40 text-[#0069D3] font-semibold dark:bg-blue-950/40 dark:text-blue-300"
-                        : "border-border bg-background text-muted-foreground hover:border-foreground/30"
+                        ? "border-[#0069d3] bg-[#0069d3]/10 font-semibold text-[#0069d3] dark:border-[#388efa] dark:bg-[#388efa]/15 dark:text-[#388efa]"
+                        : "border-[#090a0c]/12 bg-[#f4f5f7] text-[#686c72] hover:border-[#090a0c]/30 dark:border-white/12 dark:bg-[#1a1d21] dark:text-[#9a9fa5]"
                     }`}
                   >
                     {opt.label}
@@ -609,42 +777,59 @@ export function JobAlertsContent({
 
             {/* Channels Selection */}
             <div className="space-y-1.5">
-              <Label className="text-xs font-semibold">{t("channelsLabel")}</Label>
+              <Label className="text-xs font-medium">{t("channelsLabel")}</Label>
               <div className="flex gap-4 pt-1">
-                <label className="flex items-center gap-2 text-xs text-foreground cursor-pointer">
+                <label className="flex cursor-pointer items-center gap-2 text-xs text-[#090a0c] dark:text-[#f0f2f5]">
                   <Checkbox
                     checked={channels.includes("IN_APP")}
                     onCheckedChange={(checked) => {
                       if (checked) {
-                        setChannels([...channels, "IN_APP"]);
+                        setChannels((prev) =>
+                          prev.includes("IN_APP") ? prev : [...prev, "IN_APP"],
+                        );
+                        setFormErrors((prev) => ({
+                          ...prev,
+                          channels: undefined,
+                        }));
                       } else {
-                        setChannels(channels.filter((c) => c !== "IN_APP"));
+                        setChannels((prev) => prev.filter((c) => c !== "IN_APP"));
                       }
                     }}
                   />
                   {t("channelInApp")}
                 </label>
-                <label className="flex items-center gap-2 text-xs text-foreground cursor-pointer">
+                <label className="flex cursor-pointer items-center gap-2 text-xs text-[#090a0c] dark:text-[#f0f2f5]">
                   <Checkbox
                     checked={channels.includes("EMAIL")}
                     onCheckedChange={(checked) => {
                       if (checked) {
-                        setChannels([...channels, "EMAIL"]);
+                        setChannels((prev) =>
+                          prev.includes("EMAIL") ? prev : [...prev, "EMAIL"],
+                        );
+                        setFormErrors((prev) => ({
+                          ...prev,
+                          channels: undefined,
+                        }));
                       } else {
-                        setChannels(channels.filter((c) => c !== "EMAIL"));
+                        setChannels((prev) => prev.filter((c) => c !== "EMAIL"));
                       }
                     }}
                   />
                   {t("channelEmail")}
                 </label>
               </div>
+              {formErrors.channels && (
+                <p className="text-xs text-[#e7000b] dark:text-[#ff6467]">
+                  {formErrors.channels}
+                </p>
+              )}
             </div>
 
-            <DialogFooter className="mt-6 flex gap-2">
+            <DialogFooter className="mt-6 flex gap-2 border-t border-[#090a0c]/10 pt-4 dark:border-white/10">
               <Button
                 type="button"
-                variant="ghost"
-                className="rounded-full"
+                variant="outline"
+                className="h-9 cursor-pointer rounded-none border-[#090a0c]/15 text-xs shadow-none dark:border-white/15"
                 disabled={isSubmitting}
                 onClick={() => setIsDialogOpen(false)}
               >
@@ -652,7 +837,7 @@ export function JobAlertsContent({
               </Button>
               <Button
                 type="submit"
-                className="rounded-full bg-[#0069D3] text-white hover:bg-[#005bb8] text-xs font-semibold"
+                className="h-9 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-5 text-xs font-medium text-[#fafafa] shadow-none hover:border-[#0069d3] hover:bg-[#0069d3] dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                 disabled={isSubmitting}
               >
                 {isSubmitting ? t("saving") : t("save")}
@@ -673,19 +858,19 @@ export function JobAlertsContent({
       {/* Delete Confirmation Dialog */}
       {deletingAlert && (
         <Dialog open onOpenChange={(open) => !open && setDeletingAlert(null)}>
-          <DialogContent className="sm:max-w-sm rounded-[24px] border border-border bg-card p-6 shadow-xl font-sans">
+          <DialogContent className="rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-6 font-sans shadow-xl sm:max-w-sm dark:border-white/12 dark:bg-[#121416]">
             <DialogHeader>
-              <DialogTitle className="text-lg font-bold text-foreground">
+              <DialogTitle className="text-lg font-medium tracking-[-0.02em] text-[#090a0c] dark:text-[#f0f2f5]">
                 {t("deleteTitle")}
               </DialogTitle>
-              <DialogDescription className="text-xs text-muted-foreground">
+              <DialogDescription className="text-xs text-[#686c72] dark:text-[#9a9fa5]">
                 {t("deleteHint", { name: getAlertTitle(deletingAlert) })}
               </DialogDescription>
             </DialogHeader>
             <DialogFooter className="mt-4 flex gap-2">
               <Button
-                variant="ghost"
-                className="rounded-full text-xs"
+                variant="outline"
+                className="h-9 cursor-pointer rounded-none border-[#090a0c]/15 text-xs shadow-none dark:border-white/15"
                 disabled={isSubmitting}
                 onClick={() => setDeletingAlert(null)}
               >
@@ -693,7 +878,7 @@ export function JobAlertsContent({
               </Button>
               <Button
                 variant="destructive"
-                className="rounded-full text-xs font-semibold"
+                className="h-9 cursor-pointer rounded-none bg-[#e7000b] text-xs font-medium text-white shadow-none hover:bg-[#c80009]"
                 disabled={isSubmitting}
                 onClick={handleDeleteConfirm}
               >

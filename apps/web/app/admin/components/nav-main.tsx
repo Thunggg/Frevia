@@ -24,6 +24,7 @@ export type NavChildItem = {
   titleKey: string;
   href: string;
   requiredPermissions?: string[];
+  requiredRoles?: string[];
 };
 
 export type NavItem = {
@@ -32,6 +33,7 @@ export type NavItem = {
   href?: string;
   icon?: LucideIcon;
   requiredPermissions?: string[];
+  requiredRoles?: string[];
   children?: NavChildItem[];
 };
 

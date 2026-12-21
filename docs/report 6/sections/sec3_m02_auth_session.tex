@@ -7,14 +7,14 @@
 
 \subsection{Overview of the Application \& System Actors}
 
-\textbf{Frevia} is an enterprise-grade, \textbf{AI-Powered Freelance Marketplace and Professional Community Platform} engineered to bridge businesses and elite freelance professionals through explainable AI-assisted talent matching, Stripe Connect milestone-governed escrow payments, and real-time collaboration tools. Built on a resilient \textbf{Role-Based Access Control (RBAC)} architecture, system capabilities and operational permissions are distributed across five primary actor groups:
+\textbf{Frevia} (\hlname{Frevia: Intelligent Freelance Marketplace Platform}) is an enterprise-grade freelance marketplace and professional community platform \revtext{currently focused on the Vietnamese market}. It is engineered to bridge businesses and freelance professionals in Vietnam through Vietnamese Citizen Identity Card (CCCD) AI eKYC verification, bilingual Vietnamese--English AI content moderation, \colorbox{revBg}{transparent, evidence-grounded AI talent matching}, Stripe Connect milestone-governed escrow payments, and real-time collaboration tools (with an architecture extensible to wider regions). Built on a resilient \textbf{Role-Based Access Control (RBAC)} architecture, system capabilities and operational permissions are distributed across five primary actor groups:
 
 \begin{itemize}[leftmargin=1.5em,itemsep=3pt]
   \item \textbf{Guest (Unauthenticated Visitor):} Explores public job postings, reviews top-rated freelancer and expert portfolios, browses open community discussions, and executes self-service onboarding or sign-in flows.
   \item \textbf{Freelancer (Independent Talent):} Curates comprehensive multi-faceted profiles, uploads resumes for AI parsing, completes eKYC identity verification, submits bids on posted jobs, negotiates milestone contracts, submits deliverables, and receives payments via Stripe Connect.
   \item \textbf{Client (Employer / Enterprise Buyer):} Manages organization profiles, authors detailed job requisitions, evaluates incoming freelancer proposals, enters into binding milestone contracts, deposits escrow funds, approves deliverables, and submits ratings.
   \item \textbf{Expert (Specialist Consultant):} Uses the consultant portal (\texttt{/admin/\allowbreak{}disputes}, \texttt{/admin/\allowbreak{}profile}) to review escalated milestone disputes in their domain and issue final binding rulings.
-  \item \textbf{Administrator (System Governor):} Exercises unrestricted governance across the dedicated \texttt{/admin} portal: orchestrating dynamic RBAC role-permission assignments, administering multi-profile user directories, maintaining system-wide master catalogs (Skills, Job Categories, Forum Categories), moderating community content, approving eKYC submissions, and mediating milestone dispute arbitrations.
+  \item \textbf{Administrator (System Governor):} \revtext{Exercises governance across the dedicated \texttt{/admin} portal: orchestrating dynamic RBAC role-permission assignments, administering multi-profile user directories, maintaining system-wide master catalogs (Skills, Job Categories, Forum Categories), moderating community content, and approving eKYC submissions and profile revisions.}
 \end{itemize}
 
 \newpage
@@ -118,13 +118,12 @@ The Authentication and Session Management module delivers defense-in-depth secur
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.90\textwidth]{images/auth/m02_03_google_oauth.png}
-  \caption{Google OAuth 2.0 Single Sign-On button and registration link on the login screen}
+  \caption{Google OAuth 2.0 Single Sign-On button on the login screen}
 \end{figure}
 
 \paragraph{Step-by-Step User Instructions:}
 \begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
-  \item \rbadge{1} \textbf{Click Google Sign-In Button (\textit{Google}):} Click the \textbf{Google} button beneath \textit{OR CONTINUE WITH} to initiate federated authentication via the Google OAuth 2.0 consent flow.
-  \item \rbadge{2} \textbf{Registration Navigation Link (\textit{Sign up}):} Alternatively, if the user does not yet have an account, click \textbf{Sign up} to navigate to \texttt{/register} (which also supports Google OAuth role selection).
+  \item \rbadge{1} \textbf{Click Google Sign-In Button (\textit{Google}):} Click the \textbf{Google} button beneath \textit{OR CONTINUE WITH} to open the Google OAuth 2.0 account chooser and consent screen.
 \end{enumerate}
 
 \paragraph{Expected Output \& Exception Handling:}
@@ -254,5 +253,5 @@ The Authentication and Session Management module delivers defense-in-depth secur
 
 \paragraph{Expected Output \& Exception Handling:}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-  \item \textbf{What Happens Next:} The application dispatches an HTTP POST request to \texttt{/api/auth/logout}, expires client \texttt{HttpOnly} cookies, purges cached application state from TanStack Query, and redirects the browser cleanly to \texttt{/login}.
+  \item \textbf{What Happens Next:} The application dispatches an HTTP POST request to \texttt{/api/\allowbreak{}auth/\allowbreak{}logout}, expires client \texttt{HttpOnly} cookies, purges cached application state from TanStack Query, and redirects the browser cleanly to \texttt{/login}.
 \end{itemize}

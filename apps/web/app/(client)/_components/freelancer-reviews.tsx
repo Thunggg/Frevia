@@ -70,21 +70,21 @@ export function FreelancerReviews({ userId }: { userId: number }) {
         return (
           <article
             key={review.id}
-            className="rounded-xl border border-border p-4 space-y-3"
+            className="space-y-3 rounded-none border border-[#090a0c]/12 bg-[#ffffff] p-4 dark:border-white/10 dark:bg-[#121416]"
           >
             <div className="flex items-start gap-3">
-              <Avatar className="size-9">
+              <Avatar className="size-9 rounded-none">
                 <AvatarImage
                   src={review.reviewer?.avatarUrl || undefined}
                   alt={name}
                 />
-                <AvatarFallback>{name.charAt(0).toUpperCase()}</AvatarFallback>
+                <AvatarFallback className="rounded-none">{name.charAt(0).toUpperCase()}</AvatarFallback>
               </Avatar>
               <div className="min-w-0 flex-1">
-                <p className="break-words text-sm font-semibold">{name}</p>
+                <p className="break-words text-sm font-semibold text-[#090a0c] dark:text-[#f0f2f5]">{name}</p>
                 <time
                   dateTime={new Date(review.createdAt).toISOString()}
-                  className="text-xs text-muted-foreground"
+                  className="font-mono text-xs text-[#686c72] dark:text-[#9a9fa5]"
                 >
                   {format.dateTime(new Date(review.createdAt), {
                     year: "numeric",
@@ -94,7 +94,7 @@ export function FreelancerReviews({ userId }: { userId: number }) {
                 </time>
               </div>
               <span
-                className="flex shrink-0 items-center gap-1 text-sm"
+                className="flex shrink-0 items-center gap-1 font-mono text-sm text-[#090a0c] dark:text-[#f0f2f5]"
                 aria-label={t("rating", { rating: review.overallRating })}
               >
                 <Star
@@ -105,14 +105,14 @@ export function FreelancerReviews({ userId }: { userId: number }) {
               </span>
             </div>
             {review.comment ? (
-              <p className="whitespace-pre-wrap break-words text-sm leading-relaxed">
+              <p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-[#4b5563] dark:text-[#c7ccd2]">
                 {review.comment}
               </p>
             ) : null}
             {review.response ? (
-              <div className="rounded-lg bg-muted/50 p-3">
-                <p className="mb-1 text-xs font-semibold">{t("response")}</p>
-                <p className="whitespace-pre-wrap break-words text-sm leading-relaxed">
+              <div className="rounded-none border-l-2 border-[#0069d3] bg-[#f4f5f7] p-3 dark:border-[#388efa] dark:bg-[#1a1d21]">
+                <p className="mb-1 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#090a0c] dark:text-[#f0f2f5]">{t("response")}</p>
+                <p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-[#4b5563] dark:text-[#c7ccd2]">
                   {review.response.responseText}
                 </p>
               </div>

@@ -17,6 +17,13 @@ export const IdentityVerificationAdminListItemSchema = z.object({
   reviewNotes: z.string().nullable(),
   createdAt: DateTimeSchema,
   reviewedAt: DateTimeSchema.nullable(),
+  aiStatus: z.string().nullable().optional(),
+  aiScore: z.number().nullable().optional(),
+  aiError: z.string().nullable().optional(),
+  aiScannedAt: DateTimeSchema.nullable().optional(),
+  identityNumber: z.string().nullable().optional(),
+  aiSummary: z.unknown().nullable().optional(),
+  aiSelfieSummary: z.unknown().nullable().optional(),
   user: z.object({
     id: z.number(),
     email: z.string(),

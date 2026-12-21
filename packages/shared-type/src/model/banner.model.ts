@@ -45,6 +45,15 @@ export const BannerAdminListResponseSchema = z.object({
 
 export const BannerAdminDetailResponseSchema = BannerAdminItemSchema;
 
+const bannerImageUrlSchema = z
+  .string()
+  .trim()
+  .max(500, BannerMessage.BANNER_IMAGE_URL_TOO_LONG)
+  .refine(
+    (value) => value.startsWith("/api/") || z.url().safeParse(value).success,
+    "Error.InvalidUrl",
+  );
+
 // --- Admin: Create Banner ---
 export const BannerCreateBodySchema = z.object({
   title: z
@@ -52,12 +61,7 @@ export const BannerCreateBodySchema = z.object({
     .trim()
     .min(1, BannerMessage.BANNER_TITLE_REQUIRED)
     .max(255, BannerMessage.BANNER_TITLE_TOO_LONG),
-  imageUrl: z
-    .string()
-    .url()
-    .max(500, BannerMessage.BANNER_IMAGE_URL_TOO_LONG)
-    .optional()
-    .nullable(),
+  imageUrl: bannerImageUrlSchema.optional().nullable(),
   linkUrl: z
     .string()
     .url()
@@ -87,12 +91,7 @@ export const BannerUpdateBodySchema = z
       .min(1, BannerMessage.BANNER_TITLE_REQUIRED)
       .max(255, BannerMessage.BANNER_TITLE_TOO_LONG)
       .optional(),
-    imageUrl: z
-      .string()
-      .url()
-      .max(500, BannerMessage.BANNER_IMAGE_URL_TOO_LONG)
-      .optional()
-      .nullable(),
+  imageUrl: bannerImageUrlSchema.optional().nullable(),
     linkUrl: z
       .string()
       .url()

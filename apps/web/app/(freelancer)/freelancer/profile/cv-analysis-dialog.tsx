@@ -39,7 +39,12 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+type SkillOption = {
+  id: number;
+  name: string;
+};
 
 type SkillRow = {
   selected: boolean;
@@ -47,6 +52,7 @@ type SkillRow = {
   proficiencyLevel: number;
   confidence: number | null;
   evidence: string | null;
+  inCatalog: boolean;
 };
 
 type ExperienceRow = {
@@ -84,6 +90,7 @@ type Props = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onConfirmed: (percent: number) => void;
+  onDiscarded?: () => void;
 };
 
 function messageFrom(error: unknown, fallback: string) {
@@ -99,6 +106,7 @@ export function CvAnalysisDialog({
   open,
   onOpenChange,
   onConfirmed,
+  onDiscarded,
 }: Props) {
   const t = useTranslations("cvAnalysis");
   const tCommon = useTranslations("common");
@@ -112,6 +120,7 @@ export function CvAnalysisDialog({
     "POST",
     "/api/profiles/:id/cv/analysis/:analysisId/discard",
   );
+  const canSuggestSkills = can("GET", "/api/profiles/skills/suggestions");
 
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [discardOpen, setDiscardOpen] = useState(false);
@@ -120,22 +129,46 @@ export function CvAnalysisDialog({
     null,
   );
 
+  const [summarySelected, setSummarySelected] = useState(false);
+  const [summaryText, setSummaryText] = useState("");
   const [skills, setSkills] = useState<SkillRow[]>([]);
+  const [activeSkillIdx, setActiveSkillIdx] = useState<number | null>(null);
+  const [skillOptions, setSkillOptions] = useState<SkillOption[]>([]);
+  const [loadingSkillOptions, setLoadingSkillOptions] = useState(false);
+  const skillComboContainerRef = useRef<HTMLDivElement>(null);
   const [experience, setExperience] = useState<ExperienceRow[]>([]);
   const [education, setEducation] = useState<EducationRow[]>([]);
   const [projects, setProjects] = useState<ProjectRow[]>([]);
 
+  const getProficiencyLabel = (level: number) => {
+    if (level >= 8) return t("proficiencyExpert");
+    if (level >= 4) return t("proficiencyIntermediate");
+    return t("proficiencyBeginner");
+  };
+
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      setActiveSkillIdx(null);
+      setSkillOptions([]);
+      return;
+    }
+
+    const initialSummary = draft.payload.summary?.trim() ?? "";
+    setSummaryText(initialSummary);
+    setSummarySelected(Boolean(initialSummary));
 
     setSkills(
-      draft.payload.skills.map((s) => ({
-        selected: s.confidence === null || s.confidence >= 0.5,
-        name: s.name,
-        proficiencyLevel: s.proficiencyLevel ?? 5,
-        confidence: s.confidence,
-        evidence: s.evidence,
-      })),
+      draft.payload.skills.map((s) => {
+        const inCatalog = s.inCatalog !== false;
+        return {
+          selected: inCatalog && (s.confidence === null || s.confidence >= 0.5),
+          name: s.name,
+          proficiencyLevel: s.proficiencyLevel ?? 5,
+          confidence: s.confidence,
+          evidence: s.evidence,
+          inCatalog,
+        };
+      }),
     );
     setExperience(
       draft.payload.experience.map((e) => ({
@@ -162,7 +195,9 @@ export function CvAnalysisDialog({
     );
     setProjects(
       draft.payload.projects.map((p) => ({
-        selected: p.confidence === null || p.confidence >= 0.5,
+        selected:
+          Boolean(p.name?.trim()) &&
+          (p.confidence === null || p.confidence >= 0.5),
         name: p.name ?? "",
         technologies: (p.technologies || []).join(", "),
         description: p.description ?? "",
@@ -170,6 +205,44 @@ export function CvAnalysisDialog({
       })),
     );
   }, [open, draft]);
+
+  const activeSkillQuery =
+    activeSkillIdx !== null ? (skills[activeSkillIdx]?.name ?? "") : "";
+
+  useEffect(() => {
+    if (!open || activeSkillIdx === null || !canSuggestSkills) return;
+    let ignore = false;
+    setLoadingSkillOptions(true);
+    const timeout = setTimeout(async () => {
+      try {
+        const res = await profileApiRequest.searchSkillSuggestions(
+          activeSkillQuery.trim(),
+        );
+        if (!ignore && res.success) {
+          setSkillOptions(res.data);
+        }
+      } catch {
+        if (!ignore) setSkillOptions([]);
+      } finally {
+        if (!ignore) setLoadingSkillOptions(false);
+      }
+    }, activeSkillQuery.trim() ? 200 : 0);
+
+    return () => {
+      ignore = true;
+      clearTimeout(timeout);
+    };
+  }, [open, activeSkillIdx, activeSkillQuery, canSuggestSkills]);
+
+  useEffect(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (!skillComboContainerRef.current?.contains(e.target as Node)) {
+        setActiveSkillIdx(null);
+      }
+    };
+    document.addEventListener("mousedown", handleOutside);
+    return () => document.removeEventListener("mousedown", handleOutside);
+  }, []);
 
   const hasWarnings = draft.meta.warnings.length > 0 || draft.meta.ocrUsed;
   const hasOcrNote =
@@ -179,82 +252,144 @@ export function CvAnalysisDialog({
       w.toLowerCase().includes("ocr"),
     );
 
+  const parseEducationYear = (
+    raw: string,
+  ): { valid: boolean; value: number | null } => {
+    const trimmed = raw.trim();
+    if (!trimmed) return { valid: true, value: null };
+    if (!/^\d{4}$/.test(trimmed)) return { valid: false, value: null };
+    const parsed = Number(trimmed);
+    if (!Number.isInteger(parsed) || parsed < 1950 || parsed > 2100) {
+      return { valid: false, value: null };
+    }
+    return { valid: true, value: parsed };
+  };
+
   const handleConfirm = async () => {
     if (!canConfirm) return;
+    const hasInvalidCatalogSkill = skills.some(
+      (s) => s.selected && s.name.trim() && !s.inCatalog,
+    );
+    if (hasInvalidCatalogSkill) {
+      setConfirmOpen(false);
+      toastError({ message: t("selectCatalogSkillsWarning") });
+      return;
+    }
+
+    const hasUnnamedSelectedProject = projects.some(
+      (p) => p.selected && !p.name.trim(),
+    );
+    if (hasUnnamedSelectedProject) {
+      setConfirmOpen(false);
+      toastError({ message: t("projectNameRequired") });
+      return;
+    }
+
+    const parsedEducation: NonNullable<CvAnalysisConfirmType["education"]> = [];
+    for (const ed of education) {
+      if (!ed.selected) continue;
+      const hasContent = Boolean(
+        ed.degree.trim() ||
+          ed.school.trim() ||
+          ed.startYear.trim() ||
+          ed.endYear.trim() ||
+          ed.description.trim(),
+      );
+      if (!hasContent) continue;
+
+      const start = parseEducationYear(ed.startYear);
+      const end = parseEducationYear(ed.endYear);
+      if (!start.valid || !end.valid) {
+        setConfirmOpen(false);
+        toastError({ message: t("invalidEducationYear") });
+        return;
+      }
+      if (
+        start.value !== null &&
+        end.value !== null &&
+        start.value > end.value
+      ) {
+        setConfirmOpen(false);
+        toastError({ message: t("educationYearOrderError") });
+        return;
+      }
+      parsedEducation.push({
+        degree: ed.degree.trim().slice(0, 150) || null,
+        school: ed.school.trim().slice(0, 150) || null,
+        startYear: start.value,
+        endYear: end.value,
+        description: ed.description.trim().slice(0, 1000) || null,
+      });
+    }
+
+    const payload: CvAnalysisConfirmType = {
+      summary:
+        summarySelected && summaryText.trim()
+          ? summaryText.trim().slice(0, 1500)
+          : null,
+      skills: skills
+        .filter((s) => s.selected && s.name.trim())
+        .map((s) => ({
+          skillName: s.name.trim().slice(0, 100),
+          proficiencyLevel: Math.max(1, Math.min(10, s.proficiencyLevel)),
+        })),
+      experience: experience
+        .filter(
+          (e) =>
+            e.selected &&
+            (e.title.trim() ||
+              e.company.trim() ||
+              e.startDate.trim() ||
+              e.endDate.trim() ||
+              e.description.trim()),
+        )
+        .map((e) => ({
+          title: e.title.trim().slice(0, 150) || null,
+          company: e.company.trim().slice(0, 150) || null,
+          startDate: e.startDate.trim().slice(0, 10) || null,
+          endDate: e.isCurrent ? null : e.endDate.trim().slice(0, 10) || null,
+          isCurrent: e.isCurrent,
+          description: e.description.trim().slice(0, 1000) || null,
+        })),
+      education: parsedEducation,
+      projects: projects
+        .filter((p) => p.selected && p.name.trim())
+        .map((p) => ({
+          name: p.name.trim().slice(0, 150),
+          technologies: p.technologies
+            .split(",")
+            .map((tech) => tech.trim().slice(0, 60))
+            .filter(Boolean)
+            .slice(0, 30),
+          description: p.description.trim().slice(0, 1000) || null,
+        })),
+    };
+
+    const effectiveCount =
+      (payload.summary ? 1 : 0) +
+      (payload.skills?.length ?? 0) +
+      (payload.experience?.length ?? 0) +
+      (payload.education?.length ?? 0) +
+      (payload.projects?.length ?? 0);
+    if (effectiveCount === 0) {
+      setConfirmOpen(false);
+      toastError({ message: t("nothingSelected") });
+      return;
+    }
+
     setSubmitting(true);
     setPendingAction("confirm");
     try {
-      const payload: CvAnalysisConfirmType = {
-        skills: skills
-          .filter((s) => s.selected && s.name.trim())
-          .map((s) => ({
-            skillName: s.name.trim(),
-            proficiencyLevel: Math.max(
-              1,
-              Math.min(10, s.proficiencyLevel),
-            ),
-          })),
-        experience: experience
-          .filter(
-            (e) =>
-              e.selected &&
-              (e.title.trim() ||
-                e.company.trim() ||
-                e.startDate.trim() ||
-                e.endDate.trim() ||
-                e.description.trim()),
-          )
-          .map((e) => ({
-            title: e.title.trim() || null,
-            company: e.company.trim() || null,
-            startDate: e.startDate.trim() || null,
-            endDate: e.endDate.trim() || null,
-            isCurrent: e.isCurrent,
-            description: e.description.trim() || null,
-          })),
-        education: education
-          .filter(
-            (ed) =>
-              ed.selected &&
-              (ed.degree.trim() ||
-                ed.school.trim() ||
-                ed.startYear.trim() ||
-                ed.endYear.trim() ||
-                ed.description.trim()),
-          )
-          .map((ed) => {
-            const startYear = ed.startYear.trim()
-              ? Number(ed.startYear.trim())
-              : null;
-            const endYear = ed.endYear.trim()
-              ? Number(ed.endYear.trim())
-              : null;
-            return {
-              degree: ed.degree.trim() || null,
-              school: ed.school.trim() || null,
-              startYear: isNaN(startYear as number) ? null : startYear,
-              endYear: isNaN(endYear as number) ? null : endYear,
-              description: ed.description.trim() || null,
-            };
-          }),
-        projects: projects
-          .filter((p) => p.selected && p.name.trim())
-          .map((p) => ({
-            name: p.name.trim(),
-            technologies: p.technologies
-              .split(",")
-              .map((t) => t.trim())
-              .filter(Boolean),
-            description: p.description.trim() || null,
-          })),
-      };
-
       const res = await profileApiRequest.confirmCvAnalysis(
         profileId,
         draft.id,
         payload,
       );
-      toastSuccess({ message: t("confirmedToast") });
+      toastSuccess({
+        message: res.data.reviewRequired
+          ? t("submittedForReviewToast")
+          : t("confirmedToast"),
+      });
       onOpenChange(false);
       onConfirmed(res.data.profileCompletionPercent);
     } catch (error) {
@@ -275,6 +410,7 @@ export function CvAnalysisDialog({
     try {
       await profileApiRequest.discardCvAnalysis(profileId, draft.id);
       toastSuccess({ message: t("discardedToast") });
+      onDiscarded?.();
       onOpenChange(false);
     } catch (error) {
       toastError({
@@ -288,6 +424,7 @@ export function CvAnalysisDialog({
   };
 
   const selectedCount =
+    (summarySelected && summaryText.trim() ? 1 : 0) +
     skills.filter((s) => s.selected).length +
     experience.filter((e) => e.selected).length +
     education.filter((ed) => ed.selected).length +
@@ -296,44 +433,54 @@ export function CvAnalysisDialog({
   return (
     <>
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-3xl">
+        <DialogContent className="max-h-[90vh] overflow-y-auto rounded-none border-[#090a0c]/15 bg-[#ffffff] dark:border-white/12 dark:bg-[#121416] sm:max-w-3xl">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <Sparkles className="size-5 text-[#0069D3]" />
+            <DialogTitle className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.08em]">
+              <Sparkles className="size-4 text-[#0069d3] dark:text-[#388efa]" />
               {t("dialogTitle")}
             </DialogTitle>
-            <DialogDescription>{t("dialogDescription")}</DialogDescription>
+            <DialogDescription className="text-xs text-[#686c72] dark:text-[#9a9fa5]">{t("dialogDescription")}</DialogDescription>
           </DialogHeader>
 
           <div className="space-y-4">
             {draft.isStale && (
-              <div className="flex gap-2 rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-950 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100">
+              <div className="flex gap-2 rounded-none border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-900 dark:text-amber-200">
                 <AlertTriangle className="mt-0.5 size-4 shrink-0" />
                 <span>{t("staleNotice")}</span>
               </div>
             )}
             {hasWarnings && (
-              <div className="flex gap-2 rounded-lg border border-blue-300 bg-blue-50 p-3 text-xs text-blue-950 dark:border-blue-900 dark:bg-blue-950/30 dark:text-blue-100">
+              <div className="flex gap-2 rounded-none border border-[#0069d3]/30 bg-[#0069d3]/10 p-3 text-xs text-[#0069d3] dark:border-[#388efa]/30 dark:bg-[#388efa]/10 dark:text-[#388efa]">
                 <AlertTriangle className="mt-0.5 size-4 shrink-0" />
                 <div className="space-y-1">
                   {hasOcrNote && <p>{t("ocrNote")}</p>}
-                  {draft.meta.truncated && <p>{t("warningTruncated")}</p>}
-                  {draft.meta.warnings.map((w, i) => {
-                    const key = w.startsWith("EMPTY_SECTION:")
-                      ? "warningEmptySection"
-                      : w.includes("OCR")
-                        ? "warningOcrLowQuality"
-                        : w.includes("FIELD")
-                          ? "warningUnknownFieldDropped"
-                          : w.includes("DATE")
-                            ? "warningDateUnparsed"
-                            : "warningGeneric";
-                    return <p key={i}>{t(key)}</p>;
-                  })}
+                  {(draft.meta.truncated ||
+                    draft.meta.warnings.includes("TRUNCATED")) && (
+                    <p>{t("warningTruncated")}</p>
+                  )}
+                  {Array.from(
+                    new Set(
+                      draft.meta.warnings
+                        .filter((w) => w !== "TRUNCATED")
+                        .map((w) =>
+                          w.startsWith("EMPTY_SECTION:")
+                            ? "warningEmptySection"
+                            : w.includes("OCR")
+                              ? "warningOcrLowQuality"
+                              : w.includes("FIELD")
+                                ? "warningUnknownFieldDropped"
+                                : w.includes("DATE")
+                                  ? "warningDateUnparsed"
+                                  : "warningGeneric",
+                        ),
+                    ),
+                  ).map((key) => (
+                    <p key={key}>{t(key)}</p>
+                  ))}
                 </div>
               </div>
             )}
-            <div className="text-xs text-muted-foreground">
+            <div className="font-mono text-[11px] tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
               {t("metaSummary", {
                 pages: draft.meta.pages,
                 chars: draft.meta.chars,
@@ -342,30 +489,53 @@ export function CvAnalysisDialog({
 
             {draft.payload.summary && (
               <section className="space-y-2">
-                <h3 className="text-sm font-semibold">{t("summaryTitle")}</h3>
-                <p className="rounded-lg border border-border bg-muted/30 p-3 text-sm leading-relaxed">
-                  {draft.payload.summary}
-                </p>
+                <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em]">
+                  {t("summaryTitle")}
+                </h3>
+                <div
+                  className={`rounded-none border p-3 ${summarySelected ? "border-[#0069d3]/40 bg-[#0069d3]/5 dark:border-[#388efa]/40 dark:bg-[#388efa]/10" : "border-[#090a0c]/12 bg-[#f4f5f7] dark:border-white/10 dark:bg-[#1a1d21]"}`}
+                >
+                  <div className="flex items-start gap-3">
+                    <Checkbox
+                      checked={summarySelected}
+                      onCheckedChange={(v) => setSummarySelected(Boolean(v))}
+                      className="mt-2"
+                    />
+                    <div className="flex-1 space-y-1.5">
+                      <Textarea
+                        className="rounded-none border-[#090a0c]/15 bg-[#ffffff] text-sm leading-relaxed shadow-none dark:border-white/12 dark:bg-[#121416]"
+                        value={summaryText}
+                        onChange={(e) => setSummaryText(e.target.value)}
+                        placeholder={t("summaryPlaceholder")}
+                        maxLength={1500}
+                        rows={3}
+                      />
+                      <p className="text-xs text-[#686c72] dark:text-[#9a9fa5]">
+                        {t("summaryApplyHint")}
+                      </p>
+                    </div>
+                  </div>
+                </div>
               </section>
             )}
 
             <section className="space-y-2">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-semibold">{t("skillsTitle")}</h3>
-                <span className="text-xs text-muted-foreground">
+                <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em]">{t("skillsTitle")}</h3>
+                <span className="font-mono text-xs tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
                   {skills.length}
                 </span>
               </div>
               {skills.length === 0 ? (
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-[#686c72] dark:text-[#9a9fa5]">
                   {t("emptySection")}
                 </p>
               ) : (
-                <div className="space-y-2">
+                <div className="space-y-2" ref={skillComboContainerRef}>
                   {skills.map((s, idx) => (
                     <div
                       key={idx}
-                      className={`rounded-lg border p-3 ${s.selected ? "border-[#0069D3]/40 bg-[#0069D3]/5" : "border-border bg-card/30"}`}
+                      className={`rounded-none border p-3 ${s.selected ? "border-[#0069d3]/40 bg-[#0069d3]/5 dark:border-[#388efa]/40 dark:bg-[#388efa]/10" : "border-[#090a0c]/12 bg-[#f4f5f7] dark:border-white/10 dark:bg-[#1a1d21]"}`}
                     >
                       <div className="flex items-start gap-3">
                         <Checkbox
@@ -383,17 +553,74 @@ export function CvAnalysisDialog({
                         />
                         <div className="flex-1 space-y-2">
                           <div className="grid gap-2 sm:grid-cols-2">
-                            <Input
-                              value={s.name}
-                              onChange={(e) =>
-                                setSkills((prev) =>
-                                  prev.map((x, i) =>
-                                    i === idx ? { ...x, name: e.target.value } : x,
-                                  ),
-                                )
-                              }
-                              placeholder={t("skillName")}
-                            />
+                            <div className="relative">
+                              <Input
+                                autoComplete="off"
+                                className={`h-9 rounded-none bg-[#ffffff] shadow-none dark:bg-[#121416] ${
+                                  s.inCatalog
+                                    ? "border-[#090a0c]/15 dark:border-white/12"
+                                    : "border-amber-500/60 dark:border-amber-400/50"
+                                }`}
+                                value={s.name}
+                                onFocus={() => setActiveSkillIdx(idx)}
+                                onChange={(e) => {
+                                  const nextVal = e.target.value;
+                                  setActiveSkillIdx(idx);
+                                  setSkills((prev) =>
+                                    prev.map((x, i) =>
+                                      i === idx
+                                        ? {
+                                            ...x,
+                                            name: nextVal,
+                                            inCatalog: false,
+                                          }
+                                        : x,
+                                    ),
+                                  );
+                                }}
+                                placeholder={t("skillCatalogHint")}
+                              />
+                              {activeSkillIdx === idx && canSuggestSkills && (
+                                <div className="absolute left-0 right-0 top-full z-50 mt-1 max-h-44 overflow-y-auto rounded-none border border-[#090a0c]/15 bg-[#ffffff] p-1 shadow-lg dark:border-white/15 dark:bg-[#121416]">
+                                  {loadingSkillOptions ? (
+                                    <div className="flex items-center gap-2 px-2.5 py-1.5 text-xs text-[#686c72] dark:text-[#9a9fa5]">
+                                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                                      <span>...</span>
+                                    </div>
+                                  ) : skillOptions.length > 0 ? (
+                                    skillOptions.map((opt) => (
+                                      <button
+                                        key={opt.id}
+                                        type="button"
+                                        className="w-full px-2.5 py-1.5 text-left text-xs text-foreground hover:bg-[#0069d3]/10 dark:hover:bg-[#388efa]/15"
+                                        onMouseDown={(e) => e.preventDefault()}
+                                        onClick={() => {
+                                          setSkills((prev) =>
+                                            prev.map((x, i) =>
+                                              i === idx
+                                                ? {
+                                                    ...x,
+                                                    name: opt.name,
+                                                    inCatalog: true,
+                                                    selected: true,
+                                                  }
+                                                : x,
+                                            ),
+                                          );
+                                          setActiveSkillIdx(null);
+                                        }}
+                                      >
+                                        {opt.name}
+                                      </button>
+                                    ))
+                                  ) : (
+                                    <div className="px-2.5 py-1.5 text-xs text-[#686c72] dark:text-[#9a9fa5]">
+                                      {t("noCatalogMatch")}
+                                    </div>
+                                  )}
+                                </div>
+                              )}
+                            </div>
                             <select
                               value={s.proficiencyLevel}
                               onChange={(e) =>
@@ -405,22 +632,35 @@ export function CvAnalysisDialog({
                                   ),
                                 )
                               }
-                              className="flex h-9 rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                              className="flex h-9 rounded-none border border-[#090a0c]/15 bg-[#ffffff] px-3 py-1 font-mono text-sm shadow-none transition-colors focus-visible:border-[#0069d3] focus-visible:outline-none dark:border-white/12 dark:bg-[#121416]"
                             >
                               {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
                                 <option key={n} value={n}>
-                                  {n}
+                                  {n}/10 · {getProficiencyLabel(n)}
                                 </option>
                               ))}
                             </select>
                           </div>
-                          {s.confidence !== null && s.confidence < 0.5 && (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">
-                              {t("lowConfidence")}
-                            </span>
-                          )}
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            {s.inCatalog ? (
+                              <span className="inline-flex items-center gap-1 rounded-none border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.04em] text-emerald-700 dark:text-emerald-300">
+                                <Check className="h-3 w-3" />
+                                {t("inCatalogBadge")}
+                              </span>
+                            ) : (
+                              <span className="inline-flex items-center gap-1 rounded-none border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.04em] text-amber-700 dark:text-amber-300">
+                                <AlertTriangle className="h-3 w-3" />
+                                {t("notInCatalogBadge")}
+                              </span>
+                            )}
+                            {s.confidence !== null && s.confidence < 0.5 && (
+                              <span className="inline-flex items-center gap-1 rounded-none border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.04em] text-amber-700 dark:text-amber-300">
+                                {t("lowConfidence")}
+                              </span>
+                            )}
+                          </div>
                           {s.evidence && (
-                            <p className="text-xs text-muted-foreground">
+                            <p className="text-xs text-[#686c72] dark:text-[#9a9fa5]">
                               <span className="font-medium">{t("evidence")}:</span>{" "}
                               {s.evidence}
                             </p>
@@ -435,15 +675,15 @@ export function CvAnalysisDialog({
 
             <section className="space-y-2">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-semibold">
+                <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em]">
                   {t("experienceTitleSection")}
                 </h3>
-                <span className="text-xs text-muted-foreground">
+                <span className="font-mono text-xs tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
                   {experience.length}
                 </span>
               </div>
               {experience.length === 0 ? (
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-[#686c72] dark:text-[#9a9fa5]">
                   {t("emptySection")}
                 </p>
               ) : (
@@ -451,7 +691,7 @@ export function CvAnalysisDialog({
                   {experience.map((e, idx) => (
                     <div
                       key={idx}
-                      className={`rounded-lg border p-3 ${e.selected ? "border-[#0069D3]/40 bg-[#0069D3]/5" : "border-border bg-card/30"}`}
+                      className={`rounded-none border p-3 ${e.selected ? "border-[#0069d3]/40 bg-[#0069d3]/5 dark:border-[#388efa]/40 dark:bg-[#388efa]/10" : "border-[#090a0c]/12 bg-[#f4f5f7] dark:border-white/10 dark:bg-[#1a1d21]"}`}
                     >
                       <div className="flex items-start gap-3">
                         <Checkbox
@@ -469,7 +709,9 @@ export function CvAnalysisDialog({
                         />
                         <div className="flex-1 space-y-2">
                           <Input
+                            className="h-9 rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                             value={e.title}
+                            maxLength={150}
                             onChange={(ev) =>
                               setExperience((prev) =>
                                 prev.map((x, i) =>
@@ -482,7 +724,9 @@ export function CvAnalysisDialog({
                             placeholder={t("title")}
                           />
                           <Input
+                            className="h-9 rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                             value={e.company}
+                            maxLength={150}
                             onChange={(ev) =>
                               setExperience((prev) =>
                                 prev.map((x, i) =>
@@ -496,7 +740,9 @@ export function CvAnalysisDialog({
                           />
                           <div className="grid gap-2 sm:grid-cols-3">
                             <Input
+                              className="h-9 rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                               value={e.startDate}
+                              maxLength={10}
                               onChange={(ev) =>
                                 setExperience((prev) =>
                                   prev.map((x, i) =>
@@ -509,7 +755,9 @@ export function CvAnalysisDialog({
                               placeholder={t("startDate")}
                             />
                             <Input
+                              className="h-9 rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                               value={e.endDate}
+                              maxLength={10}
                               onChange={(ev) =>
                                 setExperience((prev) =>
                                   prev.map((x, i) =>
@@ -545,7 +793,9 @@ export function CvAnalysisDialog({
                             </label>
                           </div>
                           <Textarea
+                            className="rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                             value={e.description}
+                            maxLength={1000}
                             onChange={(ev) =>
                               setExperience((prev) =>
                                 prev.map((x, i) =>
@@ -559,7 +809,7 @@ export function CvAnalysisDialog({
                             rows={2}
                           />
                           {e.confidence !== null && e.confidence < 0.5 && (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">
+                            <span className="inline-flex items-center gap-1 rounded-none border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.04em] text-amber-700 dark:text-amber-300">
                               {t("lowConfidence")}
                             </span>
                           )}
@@ -573,15 +823,15 @@ export function CvAnalysisDialog({
 
             <section className="space-y-2">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-semibold">
+                <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em]">
                   {t("educationTitleSection")}
                 </h3>
-                <span className="text-xs text-muted-foreground">
+                <span className="font-mono text-xs tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
                   {education.length}
                 </span>
               </div>
               {education.length === 0 ? (
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-[#686c72] dark:text-[#9a9fa5]">
                   {t("emptySection")}
                 </p>
               ) : (
@@ -589,7 +839,7 @@ export function CvAnalysisDialog({
                   {education.map((ed, idx) => (
                     <div
                       key={idx}
-                      className={`rounded-lg border p-3 ${ed.selected ? "border-[#0069D3]/40 bg-[#0069D3]/5" : "border-border bg-card/30"}`}
+                      className={`rounded-none border p-3 ${ed.selected ? "border-[#0069d3]/40 bg-[#0069d3]/5 dark:border-[#388efa]/40 dark:bg-[#388efa]/10" : "border-[#090a0c]/12 bg-[#f4f5f7] dark:border-white/10 dark:bg-[#1a1d21]"}`}
                     >
                       <div className="flex items-start gap-3">
                         <Checkbox
@@ -607,7 +857,9 @@ export function CvAnalysisDialog({
                         />
                         <div className="flex-1 space-y-2">
                           <Input
+                            className="h-9 rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                             value={ed.degree}
+                            maxLength={150}
                             onChange={(ev) =>
                               setEducation((prev) =>
                                 prev.map((x, i) =>
@@ -620,7 +872,9 @@ export function CvAnalysisDialog({
                             placeholder={t("degree")}
                           />
                           <Input
+                            className="h-9 rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                             value={ed.school}
+                            maxLength={150}
                             onChange={(ev) =>
                               setEducation((prev) =>
                                 prev.map((x, i) =>
@@ -634,7 +888,10 @@ export function CvAnalysisDialog({
                           />
                           <div className="grid gap-2 sm:grid-cols-2">
                             <Input
+                              className="h-9 rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                               value={ed.startYear}
+                              inputMode="numeric"
+                              maxLength={4}
                               onChange={(ev) =>
                                 setEducation((prev) =>
                                   prev.map((x, i) =>
@@ -647,7 +904,10 @@ export function CvAnalysisDialog({
                               placeholder={t("startYear")}
                             />
                             <Input
+                              className="h-9 rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                               value={ed.endYear}
+                              inputMode="numeric"
+                              maxLength={4}
                               onChange={(ev) =>
                                 setEducation((prev) =>
                                   prev.map((x, i) =>
@@ -661,7 +921,9 @@ export function CvAnalysisDialog({
                             />
                           </div>
                           <Textarea
+                            className="rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                             value={ed.description}
+                            maxLength={1000}
                             onChange={(ev) =>
                               setEducation((prev) =>
                                 prev.map((x, i) =>
@@ -675,7 +937,7 @@ export function CvAnalysisDialog({
                             rows={2}
                           />
                           {ed.confidence !== null && ed.confidence < 0.5 && (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">
+                            <span className="inline-flex items-center gap-1 rounded-none border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.04em] text-amber-700 dark:text-amber-300">
                               {t("lowConfidence")}
                             </span>
                           )}
@@ -689,15 +951,15 @@ export function CvAnalysisDialog({
 
             <section className="space-y-2">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-semibold">
+                <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em]">
                   {t("projectsTitleSection")}
                 </h3>
-                <span className="text-xs text-muted-foreground">
+                <span className="font-mono text-xs tabular-nums text-[#686c72] dark:text-[#9a9fa5]">
                   {projects.length}
                 </span>
               </div>
               {projects.length === 0 ? (
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-[#686c72] dark:text-[#9a9fa5]">
                   {t("emptySection")}
                 </p>
               ) : (
@@ -705,7 +967,7 @@ export function CvAnalysisDialog({
                   {projects.map((p, idx) => (
                     <div
                       key={idx}
-                      className={`rounded-lg border p-3 ${p.selected ? "border-[#0069D3]/40 bg-[#0069D3]/5" : "border-border bg-card/30"}`}
+                      className={`rounded-none border p-3 ${p.selected ? "border-[#0069d3]/40 bg-[#0069d3]/5 dark:border-[#388efa]/40 dark:bg-[#388efa]/10" : "border-[#090a0c]/12 bg-[#f4f5f7] dark:border-white/10 dark:bg-[#1a1d21]"}`}
                     >
                       <div className="flex items-start gap-3">
                         <Checkbox
@@ -723,7 +985,9 @@ export function CvAnalysisDialog({
                         />
                         <div className="flex-1 space-y-2">
                           <Input
+                            className="h-9 rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                             value={p.name}
+                            maxLength={150}
                             onChange={(ev) =>
                               setProjects((prev) =>
                                 prev.map((x, i) =>
@@ -736,6 +1000,7 @@ export function CvAnalysisDialog({
                             placeholder={t("projectName")}
                           />
                           <Input
+                            className="h-9 rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                             value={p.technologies}
                             onChange={(ev) =>
                               setProjects((prev) =>
@@ -748,11 +1013,13 @@ export function CvAnalysisDialog({
                             }
                             placeholder={t("technologies")}
                           />
-                          <p className="text-xs text-muted-foreground">
+                          <p className="text-xs text-[#686c72] dark:text-[#9a9fa5]">
                             {t("technologiesHint")}
                           </p>
                           <Textarea
+                            className="rounded-none border-[#090a0c]/15 bg-[#ffffff] shadow-none dark:border-white/12 dark:bg-[#121416]"
                             value={p.description}
+                            maxLength={1000}
                             onChange={(ev) =>
                               setProjects((prev) =>
                                 prev.map((x, i) =>
@@ -766,7 +1033,7 @@ export function CvAnalysisDialog({
                             rows={2}
                           />
                           {p.confidence !== null && p.confidence < 0.5 && (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">
+                            <span className="inline-flex items-center gap-1 rounded-none border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.04em] text-amber-700 dark:text-amber-300">
                               {t("lowConfidence")}
                             </span>
                           )}
@@ -788,6 +1055,7 @@ export function CvAnalysisDialog({
               <Button
                 type="button"
                 variant="destructive"
+                className="h-9 rounded-none font-mono text-[11px] uppercase tracking-[0.06em]"
                 onClick={() => setDiscardOpen(true)}
                 disabled={submitting}
               >
@@ -803,6 +1071,7 @@ export function CvAnalysisDialog({
               <Button
                 type="button"
                 variant="outline"
+                className="h-9 rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
                 onClick={() => onOpenChange(false)}
                 disabled={submitting}
               >
@@ -812,6 +1081,7 @@ export function CvAnalysisDialog({
               {canConfirm && (
                 <Button
                   type="button"
+                  className="h-9 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                   onClick={() => setConfirmOpen(true)}
                   disabled={submitting || selectedCount === 0}
                 >
@@ -829,18 +1099,25 @@ export function CvAnalysisDialog({
       </Dialog>
 
       <AlertDialog open={confirmOpen} onOpenChange={setConfirmOpen}>
-        <AlertDialogContent>
+        <AlertDialogContent className="rounded-none border-[#090a0c]/15 bg-[#ffffff] dark:border-white/12 dark:bg-[#121416]">
           <AlertDialogHeader>
             <AlertDialogTitle>{t("confirmAction")}</AlertDialogTitle>
             <AlertDialogDescription>
-              {selectedCount} items will be added to your profile. Continue?
+              {t("confirmReviewDescription", { count: selectedCount })}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={submitting}>
+            <AlertDialogCancel
+              disabled={submitting}
+              className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
+            >
               {tCommon("cancel")}
             </AlertDialogCancel>
-            <AlertDialogAction onClick={handleConfirm} disabled={submitting}>
+            <AlertDialogAction
+              className="rounded-none border border-[#090a0c] bg-[#090a0c] font-mono text-[11px] uppercase tracking-[0.06em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
+              onClick={handleConfirm}
+              disabled={submitting}
+            >
               {pendingAction === "confirm" && submitting && (
                 <Loader2 className="animate-spin" />
               )}
@@ -851,7 +1128,7 @@ export function CvAnalysisDialog({
       </AlertDialog>
 
       <AlertDialog open={discardOpen} onOpenChange={setDiscardOpen}>
-        <AlertDialogContent>
+        <AlertDialogContent className="rounded-none border-[#090a0c]/15 bg-[#ffffff] dark:border-white/12 dark:bg-[#121416]">
           <AlertDialogHeader>
             <AlertDialogTitle>{t("discardTitle")}</AlertDialogTitle>
             <AlertDialogDescription>
@@ -859,11 +1136,14 @@ export function CvAnalysisDialog({
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={submitting}>
+            <AlertDialogCancel
+              disabled={submitting}
+              className="rounded-none border-[#090a0c]/15 font-mono text-[11px] uppercase tracking-[0.06em] dark:border-white/12"
+            >
               {tCommon("cancel")}
             </AlertDialogCancel>
             <AlertDialogAction
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              className="rounded-none bg-destructive font-mono text-[11px] uppercase tracking-[0.06em] text-destructive-foreground hover:bg-destructive/90"
               onClick={handleDiscard}
               disabled={submitting}
             >
