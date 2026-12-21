@@ -21,6 +21,7 @@ services:
       HF_HUB_DISABLE_XET: "1"
     volumes:
       - ai_moderation_hf_cache:/home/user/.cache/huggingface
+      - ../AIModerationContent/data/processed/lexicon:/app/data/processed/lexicon:ro
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8000/health || exit 1"]
       interval: 30s
@@ -29,6 +30,11 @@ services:
       start_period: 120s
     networks:
       - frevia-net
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
 
   id-verification:
     build:
@@ -53,6 +59,11 @@ services:
       start_period: 120s
     networks:
       - frevia-net
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
 
   cv-matching:
     build:
@@ -92,10 +103,15 @@ services:
       test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8002/healthz || exit 1"]
       interval: 20s
       timeout: 10s
-      retries: 6
-      start_period: 180s
+      retries: 10
+      start_period: 600s
     networks:
       - frevia-net
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
 
   frevia-backend:
     build:
@@ -156,6 +172,11 @@ services:
       start_period: 30s
     networks:
       - frevia-net
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
 
   frevia-frontend:
     build:
@@ -192,6 +213,11 @@ services:
       start_period: 30s
     networks:
       - frevia-net
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
 
   frevia-ollama:
     image: ollama/ollama:latest
@@ -212,6 +238,11 @@ services:
       start_period: 60s
     networks:
       - frevia-net
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
 
 networks:
   frevia-net:
