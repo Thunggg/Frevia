@@ -85,7 +85,7 @@
 \definecolor{fptTocBlue}{RGB}{46,116,181}
 % Table headers of this report use one shared name.
 \definecolor{headerbg}{RGB}{255,232,225}
-\definecolor{revBg}{HTML}{FFF3A8}
+\definecolor{revBg}{HTML}{FFFFFF}
 \definecolor{revFg}{HTML}{9A3412}
 \newcommand{\revtag}[1][UPDATED]{\colorbox{revBg}{\textbf{\scriptsize\textcolor{revFg}{#1}}}}
 \usepackage{soul}
@@ -99,10 +99,10 @@
 \soulregister\allowbreak0
 \soulregister\revtext1
 \sethlcolor{revBg}
-\DeclareRobustCommand{\revtext}[1]{{\color{black}\hl{#1}}}
+\DeclareRobustCommand{\revtext}[1]{#1}
 \AtBeginDocument{\pdfstringdefDisableCommands{\def\revtext#1{#1}}}
 \usepackage{mdframed}
-\newmdenv[backgroundcolor=revBg,hidealllines=true,innerleftmargin=6pt,innerrightmargin=6pt,innertopmargin=4pt,innerbottommargin=4pt,skipabove=4pt,skipbelow=4pt]{yellowhl}
+\newmdenv[backgroundcolor=white,hidealllines=true,innerleftmargin=0pt,innerrightmargin=0pt,innertopmargin=0pt,innerbottommargin=0pt,skipabove=0pt,skipbelow=0pt]{yellowhl}
 
 %====================================================
 % SECTION FORMAT
@@ -324,7 +324,7 @@
   \begin{figure}[H]
     \centering
     \setlength{\fboxrule}{1.2pt}\setlength{\fboxsep}{5pt}%
-    \fcolorbox{yellow!80!orange}{yellow!30}{\includegraphics[width=#1\linewidth,height=0.70\textheight,keepaspectratio]{#2}}%
+    \setlength{\fboxrule}{0.4pt}\setlength{\fboxsep}{2pt}\fcolorbox{black!20}{white}{\includegraphics[width=#1\linewidth,height=0.70\textheight,keepaspectratio]{#2}}%
     \setlength{\fboxrule}{\ringwidth}%
     \caption{#3}
   \end{figure}}

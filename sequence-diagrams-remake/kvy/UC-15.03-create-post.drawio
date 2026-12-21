@@ -379,7 +379,7 @@
             <mxPoint x="305" y="2725" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="m_e13381" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=none;" value="13.2.9.6. Show message &quot;Create post success&quot;,&lt;br&gt;post is pending moderation (PENDING),&lt;br&gt;and refresh post list">
+        <mxCell id="m_e13381" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;labelBackgroundColor=none;" value="13.2.9.6. Display outcome by moderationStatus:&lt;br&gt;APPROVED (live) | PENDING (admin queue)&lt;br&gt;| REJECTED (trash) &amp; refresh list">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="295" y="2820" as="sourcePoint" />
             <mxPoint x="105" y="2820" as="targetPoint" />

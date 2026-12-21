@@ -6,6 +6,7 @@ import {
   useUpdatePortfolioItem,
 } from "@/hooks/use-admin-user";
 import { useActionPermission } from "@/hooks/use-action-permission";
+import { useBackendMessage } from "@/hooks/use-backend-message";
 import { ApiFail } from "@/lib/http";
 import { Badge } from "@repo/ui/components/shadcn/badge";
 import { Button } from "@repo/ui/components/shadcn/button";
@@ -93,6 +94,7 @@ export function ManageFreelancerPortfolioButton({
   );
   const router = useRouter();
   const t = useTranslations("adminUserProfileEdit");
+  const translateMessage = useBackendMessage();
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState<"list" | "form">("list");
   const [formState, setFormState] = useState<FormState>(EMPTY_FORM);
@@ -142,7 +144,9 @@ export function ManageFreelancerPortfolioButton({
   function onSave() {
     const title = formState.title.trim();
     if (!title) {
-      toastError({ message: ManageUserMessage.PORTFOLIO_TITLE_REQUIRED });
+      toastError({
+        message: translateMessage(ManageUserMessage.PORTFOLIO_TITLE_REQUIRED),
+      });
       return;
     }
     const description =
@@ -151,7 +155,9 @@ export function ManageFreelancerPortfolioButton({
     const projectUrl =
       formState.projectUrl.trim() === "" ? null : formState.projectUrl.trim();
     if (projectUrl && !isValidUrl(projectUrl)) {
-      toastError({ message: ManageUserMessage.INVALID_URL });
+      toastError({
+        message: translateMessage(ManageUserMessage.INVALID_URL),
+      });
       return;
     }
 
@@ -252,12 +258,21 @@ export function ManageFreelancerPortfolioButton({
     );
   }
 
+  function handleOpenChange(nextOpen: boolean) {
+    setOpen(nextOpen);
+    if (!nextOpen) {
+      setMode("list");
+      setFormState(EMPTY_FORM);
+      setPendingDelete(null);
+    }
+  }
+
   if (!canCreateItem && !canUpdateItem && !canDeleteItem) {
     return null;
   }
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
         <Button
           size="sm"
@@ -439,7 +454,7 @@ export function ManageFreelancerPortfolioButton({
           <Button
             type="button"
             variant="outline"
-            onClick={() => setOpen(false)}
+            onClick={() => handleOpenChange(false)}
           >
             {t("portfolioClose")}
           </Button>

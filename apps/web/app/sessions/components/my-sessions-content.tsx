@@ -143,7 +143,7 @@ export function MySessionsContent({
       sortBy,
       order,
     },
-    canViewSessions,
+    !isPermissionLoading && canViewSessions,
   );
 
   const sessions = (data?.sessions ?? []).filter(
@@ -398,7 +398,7 @@ export function MySessionsContent({
             {t("loadFailed")}
           </p>
         </div>
-      ) : isLoading ? (
+      ) : isPermissionLoading || isLoading ? (
         <SessionsTableSkeleton />
       ) : (
         <div

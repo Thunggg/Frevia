@@ -59,10 +59,16 @@ import { AuthRepository } from './auth.repo';
 
 export const AUTH_ME_CACHE_PREFIX = 'auth:me:';
 const AUTH_ME_CACHE_TTL_SECONDS = 45;
+const OTP_VERIFY_FAIL_PREFIX = 'auth:otp-fail:';
+const MAX_OTP_VERIFY_ATTEMPTS = 5;
 
 @Injectable()
 export class AuthService {
   private readonly logger = new Logger(AuthService.name);
+  private readonly otpVerifyFailures = new Map<
+    string,
+    { count: number; expiresAt: number }
+  >();
   public oauth2Client: OAuth2Client;
 
   constructor(
@@ -90,8 +96,8 @@ export class AuthService {
 
       this.logger.log(`Register attempt for email: ${email}`);
 
-      // 1. Kiểm tra xem user đã tồn tại hay chưa
-      const existingUser = await this.authRepository.findUserByEmail(email);
+      // 1. Kiểm tra xem user đã tồn tại (kể cả đã xóa mềm) hay chưa
+      const existingUser = await this.findExistingUserByEmail(email);
 
       if (existingUser?.isBanned) {
         this.logger.warn(`Banned user attempted to register: ${email}`);
@@ -132,6 +138,7 @@ export class AuthService {
           password: hashedPassword,
           fullName,
           roleId,
+          roleName: role,
         },
       );
 
@@ -164,8 +171,16 @@ export class AuthService {
         this.authRepository.findVerificationCodeByEmailAndType(email, type),
       ]);
 
-      if (type === TypeOfVerificationCode.EMAIL_VERIFICATION && user) {
-        throw EmailAlreadyExistsException();
+      if (type === TypeOfVerificationCode.EMAIL_VERIFICATION) {
+        const existingEmailUser =
+          user ??
+          (await this.authRepository.findUserByEmailIncludingDeleted?.(email));
+        if (existingEmailUser?.isBanned) {
+          throw UserBannedException();
+        }
+        if (existingEmailUser) {
+          throw EmailAlreadyExistsException();
+        }
       }
 
       if (type === TypeOfVerificationCode.PASSWORD_RESET && !user) {
@@ -195,6 +210,9 @@ export class AuthService {
       );
       const newAttempts = !record || windowExpired ? 1 : record.attempts + 1;
 
+      // Gửi email trước khi lưu DB: nếu SMTP thất bại thì không ghi mã OTP hay cộng attempts oan.
+      await this.emailService.sendOTP({ email, code });
+
       await this.authRepository.upsertVerificationCode({
         email,
         type,
@@ -203,7 +221,7 @@ export class AuthService {
         attempts: newAttempts,
       });
 
-      await this.emailService.sendOTP({ email, code });
+      this.clearOtpVerifyFailures(email, type);
 
       this.logger.log(`OTP sent successfully to: ${email}`);
       return { message: 'OTP sent successfully' };
@@ -477,6 +495,63 @@ export class AuthService {
     };
   }
 
+  private async findExistingUserByEmail(email: string) {
+    const activeUser = await this.authRepository.findUserByEmail(email);
+    if (activeUser) {
+      return activeUser;
+    }
+    return this.authRepository.findUserByEmailIncludingDeleted?.(email) ?? null;
+  }
+
+  private otpFailKey(email: string, type: TypeOfVerificationCode): string {
+    return `${OTP_VERIFY_FAIL_PREFIX}${type}:${email.trim().toLowerCase()}`;
+  }
+
+  private getOtpVerifyFailures(
+    email: string,
+    type: TypeOfVerificationCode,
+  ): number {
+    const key = this.otpFailKey(email, type);
+    if (this.cacheService) {
+      return this.cacheService.get<number>(key) ?? 0;
+    }
+    const entry = this.otpVerifyFailures.get(key);
+    if (!entry || Date.now() > entry.expiresAt) {
+      this.otpVerifyFailures.delete(key);
+      return 0;
+    }
+    return entry.count;
+  }
+
+  private incrementOtpVerifyFailures(
+    email: string,
+    type: TypeOfVerificationCode,
+  ): number {
+    const key = this.otpFailKey(email, type);
+    const nextCount = this.getOtpVerifyFailures(email, type) + 1;
+    const ttlMs = ms(envConfig.OTP_EXPIRES_IN as StringValue) as number;
+    const ttlSeconds = Math.max(60, Math.ceil(ttlMs / 1000));
+
+    if (this.cacheService) {
+      this.cacheService.set(key, nextCount, ttlSeconds);
+    } else {
+      this.otpVerifyFailures.set(key, {
+        count: nextCount,
+        expiresAt: Date.now() + ttlSeconds * 1000,
+      });
+    }
+    return nextCount;
+  }
+
+  private clearOtpVerifyFailures(
+    email: string,
+    type: TypeOfVerificationCode,
+  ): void {
+    const key = this.otpFailKey(email, type);
+    this.cacheService?.del(key);
+    this.otpVerifyFailures.delete(key);
+  }
+
   async validateVerificationCode(uniqueValue: {
     email: string;
     code: string;
@@ -487,6 +562,13 @@ export class AuthService {
       'id' | 'attempts' | 'code' | 'type' | 'expiresAt' | 'createdAt'
     >
   > {
+    if (
+      this.getOtpVerifyFailures(uniqueValue.email, uniqueValue.type) >=
+      MAX_OTP_VERIFY_ATTEMPTS
+    ) {
+      throw TooManyAttemptsException();
+    }
+
     const verifycationOTP = await this.authRepository.findVerificationCode({
       email: uniqueValue.email,
       code: uniqueValue.code,
@@ -494,6 +576,19 @@ export class AuthService {
     });
 
     if (!verifycationOTP) {
+      const failCount = this.incrementOtpVerifyFailures(
+        uniqueValue.email,
+        uniqueValue.type,
+      );
+      if (failCount >= MAX_OTP_VERIFY_ATTEMPTS) {
+        await this.authRepository
+          .deleteVerifycationCode({
+            email: uniqueValue.email,
+            type: uniqueValue.type,
+          })
+          .catch(() => null);
+        throw TooManyAttemptsException();
+      }
       throw InvalidVerificationCodeException();
     }
 
@@ -501,6 +596,7 @@ export class AuthService {
       throw OTPExpiredException();
     }
 
+    this.clearOtpVerifyFailures(uniqueValue.email, uniqueValue.type);
     return verifycationOTP;
   }
 
@@ -717,12 +813,28 @@ export class AuthService {
     }
   }
 
+  private sanitizeRedirectPath(redirect?: string): string | undefined {
+    if (
+      redirect &&
+      redirect.length <= 500 &&
+      redirect.startsWith('/') &&
+      !redirect.startsWith('//') &&
+      !redirect.startsWith('/login') &&
+      !redirect.startsWith('/register')
+    ) {
+      return redirect;
+    }
+    return undefined;
+  }
+
   getAuthorizationUrl(payload: {
     userAgent: string;
     ip: string;
     role?: string;
+    redirect?: string;
   }): GetAuthorizationUrlResType {
     const { userAgent, ip, role } = payload;
+    const safeRedirect = this.sanitizeRedirectPath(payload.redirect);
 
     const scopes = [
       'https://www.googleapis.com/auth/userinfo.profile',
@@ -730,7 +842,12 @@ export class AuthService {
     ];
 
     const state = Buffer.from(
-      JSON.stringify({ userAgent, ip, ...(role ? { role } : {}) }),
+      JSON.stringify({
+        userAgent,
+        ip,
+        ...(role ? { role } : {}),
+        ...(safeRedirect ? { redirect: safeRedirect } : {}),
+      }),
     ).toString('base64url');
 
     const authorizationUrl = this.oauth2Client.generateAuthUrl({
@@ -751,6 +868,7 @@ export class AuthService {
   async googleCallback(payload: { code: string; state: string }): Promise<{
     accessToken: string;
     refreshToken: string;
+    redirect?: string;
   }> {
     const { code } = payload;
 
@@ -758,6 +876,7 @@ export class AuthService {
     let ip = 'Unknown';
     let selectedRole: (typeof RoleName)[keyof typeof RoleName] =
       RoleName.CLIENT;
+    let safeRedirect: string | undefined;
 
     try {
       const clientInfor = JSON.parse(
@@ -772,6 +891,11 @@ export class AuthService {
       ) {
         selectedRole = clientInfor.role;
       }
+      safeRedirect = this.sanitizeRedirectPath(
+        typeof clientInfor.redirect === 'string'
+          ? clientInfor.redirect
+          : undefined,
+      );
     } catch (error) {
       this.logger.error('Error parsing client information', error);
     }
@@ -788,27 +912,38 @@ export class AuthService {
       throw EmailNotFoundException();
     }
 
-    let user = await this.authRepository.findUserByEmailIncludeRole(
-      data.email as string,
-    );
+    const googleEmail = (data.email as string).trim().toLowerCase();
 
-    // Nếu user không tồn tại thì tạo mới user
+    let user =
+      await this.authRepository.findUserByEmailIncludeRole(googleEmail);
+
+    // Nếu user không tồn tại (active) -> kiểm tra email từng xóa mềm trước khi tạo mới trong transaction
     if (!user) {
+      const deletedUser =
+        await this.authRepository.findUserByEmailIncludingDeleted?.(
+          googleEmail,
+        );
+      if (deletedUser?.isBanned) {
+        this.logger.warn(
+          `Banned deleted user attempted to login via Google: ${googleEmail}`,
+        );
+        throw UserBannedException();
+      }
+      if (deletedUser) {
+        throw EmailAlreadyExistsException();
+      }
+
       const roleId =
         selectedRole === RoleName.FREELANCER
           ? await this.sharedRoleRepository.getFreelancerRoleId()
           : await this.sharedRoleRepository.getClientRoleId();
 
-      // Tạo user mới
+      // Tạo user mới cùng OauthAccount atomically trong transaction
       user = await this.authRepository.createUserAndRegisterGoogle({
-        email: data.email as string,
+        email: googleEmail,
         fullName: data.name as string,
         roleId,
-      });
-
-      // Tạo oauth account
-      await this.authRepository.createOauthAccount({
-        userId: user.id,
+        roleName: selectedRole,
         provider: OauthProvider.GOOGLE,
         providerUserId: data.id as string,
       });
@@ -835,6 +970,10 @@ export class AuthService {
         ipAddress: ip,
       });
 
-    return { accessToken, refreshToken };
+    return {
+      accessToken,
+      refreshToken,
+      ...(safeRedirect ? { redirect: safeRedirect } : {}),
+    };
   }
 }

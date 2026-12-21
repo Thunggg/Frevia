@@ -48,8 +48,8 @@ Backend Developer &
 Implements the NestJS modules: controllers, services, repositories, validation schemas, guards, and the database migrations that support them.
 \\ \hline
 
-AI Integration Developer &
-Integrates the \revtext{internal AI microservices} that the platform depends on -- curriculum vitae analysis and identity document verification. Defines the request contract, the timeout and error behaviour, the validation of returned data, and the manual fallback used by administrators when a service is unavailable. No model is trained in this project.
+\rowcolor{revBg}AI Integration Developer &
+Integrates the internal AI services and external LLM provider that the platform depends on -- \texttt{id-verification} (eKYC OCR, face match, and liveness), \texttt{cv-matching} (\texttt{BAAI/bge-m3} + PostgreSQL \texttt{pgvector} semantic matching and CV parsing via Google Gemini API using API key as primary, with optional local Ollama \texttt{qwen3:4b} fallback), and \texttt{ai-moderation} (port 8000). Defines request contracts, timeouts, exponential-backoff retries, quota/error handling, fail-open moderation, and manual administrative fallback workflows.
 \\ \hline
 
 Payment Integration Developer &

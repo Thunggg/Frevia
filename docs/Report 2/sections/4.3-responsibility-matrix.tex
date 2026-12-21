@@ -98,7 +98,7 @@ The matrix assigns every report section and project deliverable to the members o
 1. System Design & & & & & \\ \hline
 \quad 1.1. Architecture \& Component Design & R & D & S & D & S \\ \hline
 \quad 1.2. Monorepo, Docker \& AI Service Boundaries & R & D & & S & S \\ \hline
-2. Database Design (39 Entities \& Migrations) & R & D & D & D & D \\ \hline
+\rowcolor{revBg}2. Database Design (71 Models, 42 Enums \& 73 Migrations) & R & D & D & D & D \\ \hline
 3. Detailed Design (Sprints 1--5) & & & & & \\ \hline
 \quad 3.1. Authentication, RBAC, Users \& Catalogs & R & D & & I & \\ \hline
 \quad 3.2. Profiles, eKYC, Expert \& Notifications & R & & & I & D \\ \hline
@@ -109,10 +109,12 @@ The matrix assigns every report section and project deliverable to the members o
 % ========== REPORT V ==========
 \textbf{Report V: Software Test Documentation} & & & & & \\ \hline
 1. Test Plan \& Strategy & DR & S & S & S & S \\ \hline
-2. Unit Testing (UF-01--UF-84) & & & & & \\ \hline
+\rowcolor{revBg}2. Unit Testing (UF-01--UF-258; 2,033 cases) & & & & & \\ \hline
 \quad 2.1. Forum, Conversation, Moderation \& eKYC & D & & & S & R \\ \hline
 \quad 2.2. Auth, Roles, Permissions, Users \& Catalogs & R & D & & S & \\ \hline
-\quad 2.3. Jobs, Bookmarks, Proposals \& Hiring & R & & D & & S \\ \hline
+\quad 2.3. Jobs, Bookmarks, Proposals \& AI Matching & R & & D & & S \\ \hline
+\rowcolor{revBg}\quad 2.4. Contracts, Milestones, Disputes \& Stripe Escrow & R & S & & D & \\ \hline
+\rowcolor{revBg}\quad 2.5. Profiles, eKYC Upload, Reviews \& AI CV Parsing & R & & S & & D \\ \hline
 3. Integration \& Security Testing (Stripe, Disputes, AI) & R & S & S & D & S \\ \hline
 4. System, Real-time \& Localisation UI Testing & R & S & S & S & D \\ \hline
 5. Test Execution Metrics \& Defect Summary & DR & S & S & S & S \\ \hline
@@ -137,7 +139,7 @@ The matrix assigns every report section and project deliverable to the members o
 \textbf{Technical Implementation \& Testing} & & & & & \\ \hline
 Front-end Development & D, I & D & D & D & D \\ \hline
 Back-end Development & D, I & D & D & D & D \\ \hline
-AI Integration & D & D & D & & \\ \hline
+\rowcolor{revBg}AI Integration (eKYC, Moderation, Matching \& CV Parsing) & D & & D & & D \\ \hline
 Payment Integration (Stripe) & R & & & D & \\ \hline
 Test Execution & D, I & D & D & D & D \\ \hline
 

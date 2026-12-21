@@ -108,7 +108,7 @@
 \begin{itemize}[leftmargin=1.6em,topsep=2pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
     \item \textbf{Auto-Approved ($\text{match\_score} \ge 0.55$, AI \texttt{VERIFIED}, no duplicate ID):} Because empirical evaluation on LFW shows a genuine median cosine similarity of $0.606$ versus a maximum impostor score of $0.2362$ ($0\%$ FAR at $0.30$), a score $\ge 55\%$ provides high confidence of a genuine match. The backend automatically saves the record with status \texttt{APPROVED} and \texttt{reviewedAt}, updates \texttt{freelancerProfile.idVerified = true} inside a single Prisma transaction, and dispatches an approval email via Gmail SMTP without requiring manual administrator review.
     \item \textbf{Pending Admin Review ($0.30 \le \text{match\_score} < 0.55$, AI \texttt{VERIFIED}, no duplicate ID):} Borderline genuine scores (such as older ID card portraits or harsh lighting) are marked green ($\ge 30\%$) and saved as \texttt{PENDING} so an administrator can visually verify them using the cropped Side-by-Side Face Comparison modal, OCR/QR metadata, and AI Scorecard.
-    \item \textbf{Rejected ($\text{match\_score} < 0.30$, AI \texttt{REJECTED}/\texttt{RETRY}, or duplicate ID):} If AI rejects the submission or an extracted \texttt{document\_number} matches another account's already-approved record, the submission is rejected (storing \texttt{duplicateOfId} when duplicated) with an actionable error message for the user to retake.
+    \item \textbf{Rejected ($\text{match\_score} < 0.30$, AI \texttt{REJECTED}/\texttt{RETRY}, or duplicate ID):} If AI rejects the submission or an extracted \texttt{document\_number} matches another account's already-approved record, the backend immediately throws \texttt{IdentityAiRejectedException} before persisting files or creating an \texttt{IdVerificationDocument} row, returning an actionable error message so the user can retake cleanly.
 \end{itemize}
 \end{yellowhl}
 
@@ -146,15 +146,15 @@
         \begin{itemize}[leftmargin=2.2em,topsep=2pt,itemsep=3pt,parsep=0pt,label=$\circ$]
             \item \textbf{Missing Required File}: When the front image, the selfie or the liveness frames are missing, the submission is rejected and the form asks the user to complete them.
             \item \textbf{Unsupported File}: When an uploaded file is not an accepted image type or is too large (above 10 MB), the form or backend rejects it and no AI scan runs.
-            \item \textbf{AI Rejects or Requests Retry}: When the AI returns \texttt{REJECTED} or \texttt{RETRY}, the backend stores the document with status \texttt{REJECTED} and returns the rejection reason so the user can resubmit clearer photos.
-            \item \textbf{Duplicate Detected}: When the extracted document number matches another account's approved record, the submission is recorded with status \texttt{REJECTED} and \texttt{duplicateOfId} referencing the matched record.
+            \item \textbf{AI Rejects or Requests Retry}: \revtext{When the AI returns \texttt{REJECTED} or \texttt{RETRY} (or score $< 0.30$), the backend immediately throws \texttt{IdentityAiRejectedException} without persisting a document row and returns the rejection reason so the user can resubmit clearer photos.}
+            \item \textbf{Duplicate Detected}: \revtext{When the extracted document number matches another account's approved record, the backend throws \texttt{IdentityAiRejectedException} immediately without persisting a \texttt{REJECTED} row, returning a duplicate-identity error message.}
             \item \textbf{AI Service Unavailable}: When the AI service cannot be reached (HTTP 503/504), no verification document is created in PostgreSQL and the user is asked to try again later.
         \end{itemize}
     \item \detailhead{Postconditions}
         \begin{itemize}[leftmargin=2.2em,topsep=2pt,itemsep=3pt,parsep=0pt,label=$\circ$]
             \item On AI \texttt{VERIFIED} with $\text{match\_score} \ge 0.55$ and no duplicates, the record is auto-approved (\texttt{APPROVED}), \texttt{freelancerProfile.idVerified} is enabled immediately, and a confirmation email is sent to the user.
             \item On AI \texttt{VERIFIED} with $0.30 \le \text{match\_score} < 0.55$ and no duplicates, the record is stored with status \texttt{PENDING} alongside \texttt{aiSummary} and \texttt{aiSelfieSummary} (including normalized face crop boxes) for administrator review.
-            \item On AI \texttt{REJECTED}/\texttt{RETRY} or duplicate detection, a verification record is stored with status \texttt{REJECTED} (and \texttt{duplicateOfId} when applicable).
+            \item \revtext{On AI \texttt{REJECTED}/\texttt{RETRY} or duplicate detection, the backend throws \texttt{IdentityAiRejectedException} without persisting a \texttt{REJECTED} record, allowing the user to immediately correct and retake.}
             \item The administrator can review, approve or reject pending requests from the identity verification screen.
             \item The user can see the current status of the request from the Identity tab.
         \end{itemize}

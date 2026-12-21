@@ -18,7 +18,10 @@ export const permissionKeys = {
   detail: (id: number) => [...permissionKeys.all, "detail", id] as const,
 };
 
-export function usePermissions(filter: Partial<PermissionFilterType> = {}) {
+export function usePermissions(
+  filter: Partial<PermissionFilterType> = {},
+  enabled = true,
+) {
   const normalized: Partial<PermissionFilterType> = {
     page: filter.page ?? 1,
     limit: filter.limit ?? 10,
@@ -33,6 +36,7 @@ export function usePermissions(filter: Partial<PermissionFilterType> = {}) {
     queryKey: permissionKeys.list(normalized),
     queryFn: () =>
       permissionApiRequest.getPermissions(normalized).then(extractData),
+    enabled,
     placeholderData: keepPreviousData,
     staleTime: 2 * 60 * 1000,
   });

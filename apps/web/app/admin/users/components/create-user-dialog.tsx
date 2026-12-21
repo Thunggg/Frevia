@@ -54,8 +54,9 @@ const ROLE_FIELD_PATHS = new Set([
 // Tạo tài khoản mới: họ tên / email / password (kèm confirm) + chọn 1 role khởi tạo
 // (Client | Freelancer | custom role — không cho chọn Admin).
 export function CreateUserDialog() {
-  const { can } = useActionPermission();
+  const { can, isLoading: isPermissionLoading } = useActionPermission();
   const canCreate = can("POST", "/api/users");
+  const canViewRoles = can("GET", "/api/roles");
   const router = useRouter();
   const t = useTranslations("adminUsers");
   const tCommon = useTranslations("adminCommon");
@@ -68,7 +69,7 @@ export function CreateUserDialog() {
     data: roles = [],
     isLoading: isRolesLoading,
     isError: isRolesError,
-  } = useRoles();
+  } = useRoles(open && !isPermissionLoading && canViewRoles);
 
   const form = useForm<AdminCreateUserBodyType>({
     resolver: useTranslatedResolver<AdminCreateUserBodyType>(

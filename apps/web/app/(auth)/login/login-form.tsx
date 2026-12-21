@@ -56,12 +56,25 @@ export function LoginForm({
   const loginMutation = useLogin();
   const googleLinkMutation = useGoogleLink();
 
+  const safeRedirect =
+    redirectTo &&
+    redirectTo.startsWith("/") &&
+    !redirectTo.startsWith("//") &&
+    !redirectTo.startsWith("/login") &&
+    !redirectTo.startsWith("/register")
+      ? redirectTo
+      : null;
+
   useEffect(() => {
-    if (oauthError === "google") {
-      toastError({
-        message: t("googleFailed"),
-        duration: 4000,
-      });
+    if (!oauthError) return;
+    if (oauthError === "google_cancelled") {
+      toastError({ message: t("googleCancelled"), duration: 4000 });
+    } else if (oauthError === "google_banned") {
+      toastError({ message: t("googleBanned"), duration: 4000 });
+    } else if (oauthError === "google_unavailable") {
+      toastError({ message: t("googleUnavailable"), duration: 4000 });
+    } else if (oauthError === "google") {
+      toastError({ message: t("googleFailed"), duration: 4000 });
     }
   }, [oauthError, t]);
 
@@ -71,6 +84,7 @@ export function LoginForm({
     defaultValues: {
       email: "",
       password: "",
+      rememberMe: false,
     },
   });
 
@@ -88,14 +102,6 @@ export function LoginForm({
             const primaryRole = meRes.success
               ? meRes.data?.roles?.find((r) => r.isPrimary)?.name
               : null;
-            const safeRedirect =
-              redirectTo &&
-              redirectTo.startsWith("/") &&
-              !redirectTo.startsWith("//") &&
-              !redirectTo.startsWith("/login") &&
-              !redirectTo.startsWith("/register")
-                ? redirectTo
-                : null;
 
             if (safeRedirect) {
               router.push(safeRedirect);
@@ -135,16 +141,19 @@ export function LoginForm({
   }
 
   function clickGoogleLogin() {
-    googleLinkMutation.mutate(undefined, {
-      onSuccess: (response) => {
-        if (response.success) {
-          window.location.href = response.data.url;
-        }
+    googleLinkMutation.mutate(
+      safeRedirect ? { redirect: safeRedirect } : undefined,
+      {
+        onSuccess: (response) => {
+          if (response.success) {
+            window.location.href = response.data.url;
+          }
+        },
+        onError: () => {
+          toastError({ message: t("googleLinkFailed"), duration: 3000 });
+        },
       },
-      onError: () => {
-        toastError({ message: t("googleLinkFailed"), duration: 3000 });
-      },
-    });
+    );
   }
 
   return (
@@ -218,15 +227,28 @@ export function LoginForm({
           />
 
           <div className="flex items-center justify-between gap-3 pt-0.5">
-            <div className="flex items-center gap-2">
-              <Checkbox id="remember" className={EDITORIAL_CHECKBOX_CLASS} />
-              <Label
-                htmlFor="remember"
-                className="cursor-pointer text-[13px] font-normal text-[#686c72] dark:text-[#9a9fa5]"
-              >
-                {t("rememberMe")}
-              </Label>
-            </div>
+            <Controller
+              name="rememberMe"
+              control={form.control}
+              render={({ field }) => (
+                <div className="flex items-center gap-2">
+                  <Checkbox
+                    id="remember"
+                    checked={Boolean(field.value)}
+                    onCheckedChange={(checked) =>
+                      field.onChange(checked === true)
+                    }
+                    className={EDITORIAL_CHECKBOX_CLASS}
+                  />
+                  <Label
+                    htmlFor="remember"
+                    className="cursor-pointer text-[13px] font-normal text-[#686c72] dark:text-[#9a9fa5]"
+                  >
+                    {t("rememberMe")}
+                  </Label>
+                </div>
+              )}
+            />
             <Link
               href="/forgot-password"
               className={`text-[13px] ${EDITORIAL_LINK_CLASS}`}

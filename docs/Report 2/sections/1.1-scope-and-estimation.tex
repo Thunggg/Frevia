@@ -28,7 +28,7 @@ C{2.3cm}|}
 
 \hline\hline
 \endlastfoot
-% ========== SPRINT 1: IDENTITY, ACCESS, PROFILES, JOBS ==========
+% ========== SPRINT 1: AUTH, ROLES, FREELANCER PROFILES, JOBS, CONTRACTS, FORUM FOUNDATION (UC-01--UC-16) ==========
 
  & \textbf{Authentication} &  & -- & -- \\
 1.1 & Register with email one-time-code verification & Sprint 1 & Medium & 3 \\
@@ -41,339 +41,343 @@ C{2.3cm}|}
 1.8 & Account profile with avatar and cover upload & Sprint 1 & Medium & 3 \\
 \hline
 
- & \textbf{Authorization and Administration} &  & -- & -- \\
+ & \textbf{Authorization \& Role Foundation} &  & -- & -- \\
 1.9 & Permission model bound to method, path and module & Sprint 1 & Medium & 3 \\
 1.10 & Permission guard and public route decorator & Sprint 1 & Medium & 3 \\
-1.11 & Administrative role management & Sprint 1 & Medium & 2 \\
-1.12 & Administrative permission assignment & Sprint 1 & Medium & 2 \\
-1.13 & Administrative user creation and update & Sprint 1 & Medium & 2 \\
-1.14 & Account ban and unban & Sprint 1 & Low & 1 \\
-1.15 & Session listing, detail and revocation & Sprint 1 & Medium & 2 \\
+1.11 & Administrative role management (CRUD \& role bindings) & Sprint 1 & Medium & 2 \\
 \hline
 
- & \textbf{Profile and Portfolio} &  & -- & -- \\
-1.16 & Freelancer profile with education and certifications & Sprint 1 & Medium & 3 \\
-1.17 & Work experience entries with dates and description & Sprint 1 & Low & 2 \\
-1.18 & Client profile with company information & Sprint 1 & Low & 1 \\
-1.19 & Skills with proficiency level and suggestions & Sprint 1 & Medium & 2 \\
-1.20 & Portfolio items with technologies and cover image & Sprint 1 & Medium & 3 \\
-1.21 & Social link management & Sprint 1 & Low & 1 \\
-1.22 & Profile completion and strength scoring & Sprint 1 & Medium & 2 \\
-1.23 & Profile revision submission and approval & Sprint 1 & Medium & 3 \\
+ & \textbf{Freelancer Profile \& Portfolio} &  & -- & -- \\
+1.12 & Freelancer profile with education and certifications & Sprint 1 & Medium & 3 \\
+1.13 & Work experience entries with dates and description & Sprint 1 & Low & 2 \\
+1.14 & Freelancer skills with proficiency level and suggestions & Sprint 1 & Medium & 2 \\
+1.15 & Portfolio items with technologies and cover image & Sprint 1 & Medium & 3 \\
+1.16 & Profile completion and strength scoring & Sprint 1 & Medium & 2 \\
 \hline
 
- & \textbf{Job Marketplace} &  & -- & -- \\
-1.24 & Job creation with budget, deadline, skills and categories & Sprint 1 & Medium & 3 \\
-1.25 & Job editing and deletion with ownership validation & Sprint 1 & Medium & 2 \\
-1.26 & Job status lifecycle & Sprint 1 & Medium & 2 \\
-1.27 & Client job list and detail & Sprint 1 & Medium & 2 \\
-1.28 & Public job search with keyword matching & Sprint 1 & Medium & 2 \\
-1.29 & Public job filters by category, skill and budget range & Sprint 1 & Medium & 3 \\
-1.30 & Job detail page with contextual actions & Sprint 1 & Medium & 2 \\
-1.31 & Job category browsing & Sprint 1 & Low & 1 \\
-1.32 & Unique, stable slug generated for every published job & Sprint 1 & Low & 2 \\
+ & \textbf{Job Marketplace \& Bookmarks} &  & -- & -- \\
+1.17 & Job creation with budget, deadline, skills and categories & Sprint 1 & Medium & 3 \\
+1.18 & Job editing and deletion with ownership validation & Sprint 1 & Medium & 2 \\
+1.19 & Job status lifecycle (draft, publish, close, reopen) & Sprint 1 & Medium & 2 \\
+1.20 & Client job list and detail & Sprint 1 & Medium & 2 \\
+1.21 & Public job search with keyword matching & Sprint 1 & Medium & 2 \\
+1.22 & Public job filters by category, skill and budget range & Sprint 1 & Medium & 3 \\
+1.23 & Job detail page with contextual actions & Sprint 1 & Medium & 2 \\
+1.24 & Job category browsing & Sprint 1 & Low & 1 \\
+1.25 & Unique, stable slug generated for every published job & Sprint 1 & Low & 2 \\
+\rowcolor{revBg}1.26 & Job bookmark save, remove and status & Sprint 1 & Low & 1 \\
+\rowcolor{revBg}1.27 & Bookmarked job list & Sprint 1 & Low & 1 \\
 \hline
 
  & \textbf{Contract Management} &  & -- & -- \\*
-1.33 & Contract generation with agreed terms, budget and deposit rate & Sprint 1 & Medium & 3 \\
-1.34 & Contract terms and scope revision before signing & Sprint 1 & Medium & 2 \\
-1.35 & Contract completion upon full milestone settlement & Sprint 1 & Medium & 2 \\
-1.36 & Contract listing with role-based status and date filters & Sprint 1 & Low & 1 \\
-1.37 & Contract detail view with terms, milestones and signatures & Sprint 1 & Low & 1 \\
-1.38 & Dual digital contract signing by client and freelancer & Sprint 1 & Medium & 3 \\
-1.39 & Contract PDF generation and export for offline archival & Sprint 1 & Medium & 2 \\
-1.40 & Contract cancellation with mandatory reason logging & Sprint 1 & Medium & 2 \\
-1.41 & Shared contract workspace file listing & Sprint 1 & Low & 1 \\
-1.42 & Shared contract document and deliverable upload & Sprint 1 & Medium & 2 \\
-1.43 & Shared contract file removal and deletion audit & Sprint 1 & Low & 1 \\
-1.44 & Contract offer rejection with decline reason & Sprint 1 & Low & 1 \\
+\rowcolor{revBg}1.28 & Contract generation with agreed terms, budget and platform fee & Sprint 1 & Medium & 3 \\
+1.29 & Contract terms and scope revision before activation & Sprint 1 & Medium & 2 \\
+1.30 & Contract completion upon full milestone settlement & Sprint 1 & Medium & 2 \\
+1.31 & Contract listing with role-based status filters & Sprint 1 & Low & 1 \\
+1.32 & Contract detail view with terms, milestones and signatures & Sprint 1 & Low & 1 \\
+1.33 & Dual digital contract signing by client and freelancer & Sprint 1 & Medium & 3 \\
+1.34 & Contract PDF generation and export for offline archival & Sprint 1 & Medium & 2 \\
+\rowcolor{revBg}1.35 & Contract cancellation with escrow settlement handling & Sprint 1 & Medium & 2 \\
+1.36 & Shared contract workspace file listing & Sprint 1 & Low & 1 \\
+1.37 & Shared contract document and deliverable upload & Sprint 1 & Medium & 2 \\
+1.38 & Shared contract file removal with time-window guard & Sprint 1 & Low & 1 \\
+1.39 & Contract offer rejection with optional decline reason & Sprint 1 & Low & 1 \\
 \hline
 
-% ========== SPRINT 2: CATALOGUES, PROPOSALS, HIRING, VERIFICATION, MILESTONES ==========
-
- & \textbf{Skill Catalogue} &  & -- & -- \\
-2.1 & Skill creation & Sprint 2 & Low & 1 \\
-2.2 & Skill listing and search & Sprint 2 & Low & 1 \\
-2.3 & Skill editing & Sprint 2 & Low & 1 \\
-2.4 & Skill soft deletion & Sprint 2 & Low & 1 \\
-2.5 & Skill restore & Sprint 2 & Low & 1 \\
+\rowcolor{revBg} & \textbf{Community Forum Foundation (UC-14--UC-16)} &  & -- & -- \\
+\rowcolor{revBg}1.40 & Forum category creation & Sprint 1 & Low & 1 \\
+\rowcolor{revBg}1.41 & Forum category listing and search & Sprint 1 & Low & 1 \\
+\rowcolor{revBg}1.42 & Forum category editing & Sprint 1 & Low & 1 \\
+\rowcolor{revBg}1.43 & Forum category deletion & Sprint 1 & Low & 1 \\
+\rowcolor{revBg}1.44 & Forum category public browsing & Sprint 1 & Low & 1 \\
+\rowcolor{revBg}1.45 & Forum post creation with rich text and tags & Sprint 1 & Medium & 3 \\
+\rowcolor{revBg}1.46 & Forum post listing, search and detail & Sprint 1 & Medium & 2 \\
+\rowcolor{revBg}1.47 & Forum comments, likes and content reporting & Sprint 1 & Medium & 3 \\
+\rowcolor{revBg}1.48 & Administrative approval of pending forum posts & Sprint 1 & Low & 1 \\
 \hline
 
- & \textbf{Job Categories} &  & -- & -- \\
-2.6 & Category creation & Sprint 2 & Low & 1 \\
-2.7 & Category listing and search & Sprint 2 & Low & 1 \\
-2.8 & Category editing & Sprint 2 & Low & 1 \\
-2.9 & Category soft deletion & Sprint 2 & Low & 1 \\
-2.10 & Category restore and status toggle & Sprint 2 & Low & 1 \\
+% ========== SPRINT 2: PERMISSIONS, SESSIONS, ID UPLOAD, CLIENT PROFILES, ALERTS, MILESTONES, MESSAGING (UC-17--UC-29) ==========
+
+\rowcolor{revBg} & \textbf{Permission Administration (UC-17)} &  & -- & -- \\
+\rowcolor{revBg}2.1 & Permission creation & Sprint 2 & Medium & 2 \\
+\rowcolor{revBg}2.2 & Permission listing and editing & Sprint 2 & Low & 1 \\
+\rowcolor{revBg}2.3 & Permission deletion and role binding review & Sprint 2 & Low & 1 \\
 \hline
 
- & \textbf{Bookmarks and Saved Search} &  & -- & -- \\
-2.11 & Job bookmark save, remove and status & Sprint 2 & Low & 1 \\
-2.12 & Bookmarked job list & Sprint 2 & Low & 1 \\
-2.13 & Saved search creation and listing & Sprint 2 & Medium & 2 \\
-2.14 & Saved search update and deletion & Sprint 2 & Medium & 2 \\
-\hline
-
- & \textbf{Saved Search Refinement} &  & -- & -- \\
-2.15 & Saved search filters by category and budget & Sprint 2 & Low & 1 \\
-2.16 & Saved search order and pagination & Sprint 2 & Low & 1 \\
-2.17 & Saved search naming and rename & Sprint 2 & Low & 1 \\
-2.18 & Saved search application to the job search screen & Sprint 2 & Low & 1 \\
-\hline
-
- & \textbf{Proposal Management} &  & -- & -- \\
-2.19 & Proposal creation with bid, duration and cover letter & Sprint 2 & Medium & 2 \\
-2.20 & Proposal attachments & Sprint 2 & Low & 1 \\
-2.21 & Save proposal as draft & Sprint 2 & Medium & 2 \\
-2.22 & Proposal editing & Sprint 2 & Medium & 2 \\
-2.23 & Proposal withdrawal & Sprint 2 & Low & 1 \\
-2.24 & Proposal expiry handling & Sprint 2 & Medium & 2 \\
-2.25 & Freelancer proposal list and filters & Sprint 2 & Low & 2 \\
-2.26 & Client proposal list for a job & Sprint 2 & Low & 2 \\
-2.27 & Proposal detail with applicant profile & Sprint 2 & Low & 1 \\
-\hline
-
- & \textbf{Hiring Decision} &  & -- & -- \\
-2.28 & Accept proposal and create contract & Sprint 2 & Medium & 3 \\
-2.29 & Reject proposal & Sprint 2 & Low & 1 \\
-2.30 & Position count enforcement for multiple hiring & Sprint 2 & Medium & 2 \\
+\rowcolor{revBg} & \textbf{Session Management (UC-18)} &  & -- & -- \\
+\rowcolor{revBg}2.4 & Active session list with device and IP address & Sprint 2 & Medium & 2 \\
+\rowcolor{revBg}2.5 & Session detail & Sprint 2 & Low & 1 \\
+\rowcolor{revBg}2.6 & Session revocation & Sprint 2 & Low & 1 \\
 \hline
 
  & \textbf{Identity Verification Capture} &  & -- & -- \\
-2.31 & Identity document upload with front and back images & Sprint 2 & Medium & 3 \\
-2.32 & Selfie capture and liveness frame submission & Sprint 2 & Medium & 3 \\
-2.33 & AI verification request, timeout and result handling & Sprint 2 & High & 5 \\
-2.34 & Verification status display & Sprint 2 & Medium & 2 \\
+2.7 & Identity document upload with front and back images & Sprint 2 & Medium & 3 \\
+2.8 & Selfie capture and liveness frame submission & Sprint 2 & Medium & 3 \\
+2.9 & Verification status display & Sprint 2 & Medium & 2 \\
+\hline
+
+\rowcolor{revBg} & \textbf{Client Profile \& Social Links} &  & -- & -- \\
+\rowcolor{revBg}2.10 & Client profile with company information & Sprint 2 & Low & 1 \\
+\rowcolor{revBg}2.11 & Social link management & Sprint 2 & Low & 1 \\
+\hline
+
+\rowcolor{revBg} & \textbf{Saved Searches \& Job Alerts} &  & -- & -- \\
+2.12 & Saved search creation and listing & Sprint 2 & Medium & 2 \\
+2.13 & Saved search update and deletion & Sprint 2 & Medium & 2 \\
+\rowcolor{revBg}2.14 & Job alert rule creation from saved filters & Sprint 2 & Low & 1 \\
+\rowcolor{revBg}2.15 & Job alert listing, pagination and status toggle & Sprint 2 & Low & 1 \\
+\rowcolor{revBg}2.16 & Job alert matching evaluation against newly published jobs & Sprint 2 & Low & 1 \\
+\rowcolor{revBg}2.17 & Job alert notification dispatch and deletion & Sprint 2 & Low & 1 \\
 \hline
 
  & \textbf{Milestone Management} &  & -- & -- \\
-2.35 & Milestone listing with delivery deadlines and escrow status & Sprint 2 & Low & 1 \\
-2.36 & Milestone detail view with deliverables, requirements and history & Sprint 2 & Low & 1 \\
-2.37 & Milestone creation with title, description, budget and due date & Sprint 2 & Medium & 2 \\
-2.38 & Milestone editing and requirement updates before activation & Sprint 2 & Medium & 2 \\
-2.39 & Milestone deletion for unfunded draft milestones & Sprint 2 & Low & 1 \\
-2.40 & Milestone progress status update and in-progress transition & Sprint 2 & Low & 1 \\
+2.18 & Milestone listing with delivery deadlines and escrow status & Sprint 2 & Low & 1 \\
+2.19 & Milestone detail view with deliverables, requirements and history & Sprint 2 & Low & 1 \\
+2.20 & Milestone creation with title, description, budget and due date & Sprint 2 & Medium & 2 \\
+2.21 & Milestone editing and requirement updates before activation & Sprint 2 & Medium & 2 \\
+2.22 & Milestone deletion for unfunded draft milestones & Sprint 2 & Low & 1 \\
+2.23 & Milestone progress status update and in-progress transition & Sprint 2 & Low & 1 \\
 \hline
 
  & \textbf{Milestone Files} &  & -- & -- \\
-2.41 & Milestone deliverable file listing and download & Sprint 2 & Low & 1 \\
-2.42 & Milestone deliverable file upload with format and size validation & Sprint 2 & Medium & 2 \\
-2.43 & Milestone deliverable file removal before final submission & Sprint 2 & Low & 1 \\
+2.24 & Milestone deliverable file listing and download & Sprint 2 & Low & 1 \\
+2.25 & Milestone deliverable file upload with format and size validation & Sprint 2 & Medium & 2 \\
+2.26 & Milestone deliverable file removal before final submission & Sprint 2 & Low & 1 \\
 \hline
 
  & \textbf{Milestone Submissions} &  & -- & -- \\
-2.44 & Milestone work submission with deliverable links and completion note & Sprint 2 & Medium & 2 \\
-2.45 & Milestone submission history and revision iteration list & Sprint 2 & Low & 1 \\
-2.46 & Milestone submission detail with attachments and review status & Sprint 2 & Low & 1 \\
-2.47 & Change request with specific revision feedback and due date & Sprint 2 & Medium & 2 \\
-2.48 & Submission approval and milestone completion trigger & Sprint 2 & Medium & 3 \\
+2.27 & Milestone work submission with deliverable links and completion note & Sprint 2 & Medium & 2 \\
+2.28 & Milestone submission history and revision iteration list & Sprint 2 & Low & 1 \\
+2.29 & Milestone submission detail with attachments and review status & Sprint 2 & Low & 1 \\
+2.30 & Change request with specific revision feedback and due date & Sprint 2 & Medium & 2 \\
+2.31 & Submission approval and milestone completion trigger & Sprint 2 & Medium & 3 \\
 \hline
 
-% ========== SPRINT 3: MESSAGING, NOTIFICATIONS, ADMINISTRATION, DISPUTES ==========
+\rowcolor{revBg} & \textbf{Real-time Messaging (Conversations)} &  & -- & -- \\
+\rowcolor{revBg}2.32 & Conversation model and conversation list & Sprint 2 & Medium & 2 \\
+\rowcolor{revBg}2.33 & Starting a conversation & Sprint 2 & Medium & 2 \\
+\rowcolor{revBg}2.34 & Socket authentication and gateway setup & Sprint 2 & Medium & 3 \\
+\rowcolor{revBg}2.35 & Sending text messages & Sprint 2 & Medium & 2 \\
+\rowcolor{revBg}2.36 & File attachment messages & Sprint 2 & Medium & 2 \\
+\rowcolor{revBg}2.37 & Read receipts & Sprint 2 & Low & 1 \\
+\rowcolor{revBg}2.38 & Typing indicator & Sprint 2 & Low & 1 \\
+\rowcolor{revBg}2.39 & Message deletion & Sprint 2 & Low & 1 \\
+\rowcolor{revBg}2.40 & Conversation pinning, hiding and unread count & Sprint 2 & Medium & 2 \\
+\hline
 
- & \textbf{Real-time Messaging} &  & -- & -- \\
-3.1 & Conversation model and conversation list & Sprint 3 & Medium & 2 \\
-3.2 & Starting a conversation & Sprint 3 & Medium & 2 \\
-3.3 & Socket authentication and gateway setup & Sprint 3 & Medium & 3 \\
-3.4 & Sending text messages & Sprint 3 & Medium & 2 \\
-3.5 & File attachment messages & Sprint 3 & Medium & 2 \\
-3.6 & Read receipts & Sprint 3 & Low & 1 \\
-3.7 & Typing indicator & Sprint 3 & Low & 1 \\
-3.8 & Message deletion & Sprint 3 & Low & 1 \\
-3.9 & Conversation pinning, hiding and unread count & Sprint 3 & Medium & 2 \\
+% ========== SPRINT 3: USERS, NOTIFICATIONS, PROFILE REVISION, PROPOSALS, DISPUTES, MODERATION, ID REVIEW (UC-30--UC-38) ==========
+
+ & \textbf{User Administration} &  & -- & -- \\
+3.1 & Administrative user list with search and filters & Sprint 3 & Medium & 2 \\
+3.2 & Administrative user detail & Sprint 3 & Low & 1 \\
+3.3 & Administrative user creation & Sprint 3 & Medium & 2 \\
+3.4 & Administrative user update & Sprint 3 & Medium & 2 \\
+3.5 & Ban and unban accounts & Sprint 3 & Low & 1 \\
+3.6 & Administrative client profile editing & Sprint 3 & Low & 1 \\
+3.7 & Administrative freelancer profile editing & Sprint 3 & Low & 1 \\
+3.8 & Skill catalogue lookup for administrative forms & Sprint 3 & Low & 1 \\
 \hline
 
  & \textbf{Notification Centre} &  & -- & -- \\
-3.10 & Notification creation from domain events & Sprint 3 & Medium & 2 \\
-3.11 & Notification list with typed entries & Sprint 3 & Medium & 2 \\
-3.12 & Unread count and badge & Sprint 3 & Low & 1 \\
-3.13 & Mark as read and mark all as read & Sprint 3 & Low & 1 \\
-3.14 & Notification deletion & Sprint 3 & Low & 1 \\
-\hline
-
- & \textbf{Session Management} &  & -- & -- \\
-3.15 & Active session list with device and IP address & Sprint 3 & Medium & 2 \\
-3.16 & Session detail & Sprint 3 & Low & 1 \\
-3.17 & Session revocation & Sprint 3 & Low & 1 \\
-\hline
-
- & \textbf{Permission Administration} &  & -- & -- \\
-3.18 & Permission creation & Sprint 3 & Medium & 2 \\
-3.19 & Permission listing and editing & Sprint 3 & Low & 1 \\
-3.20 & Permission deletion and role binding review & Sprint 3 & Low & 1 \\
-\hline
-
- & \textbf{User Administration} &  & -- & -- \\
-3.21 & Administrative user list with search and filters & Sprint 3 & Medium & 2 \\
-3.22 & Administrative user detail & Sprint 3 & Low & 1 \\
-3.23 & Administrative user creation & Sprint 3 & Medium & 2 \\
-3.24 & Administrative user update & Sprint 3 & Medium & 2 \\
-3.25 & Ban and unban accounts & Sprint 3 & Low & 1 \\
-3.26 & Administrative client profile editing & Sprint 3 & Low & 1 \\
-3.27 & Administrative freelancer profile editing & Sprint 3 & Low & 1 \\
-3.28 & Skill catalogue lookup for administrative forms & Sprint 3 & Low & 1 \\
+3.9 & Notification creation and real-time Socket.IO push & Sprint 3 & Medium & 2 \\
+3.10 & Notification list with typed entries & Sprint 3 & Medium & 2 \\
+3.11 & Unread count and badge & Sprint 3 & Low & 1 \\
+3.12 & Mark as read and mark all as read & Sprint 3 & Low & 1 \\
+3.13 & Notification deletion & Sprint 3 & Low & 1 \\
 \hline
 
  & \textbf{Profile Revision Review} &  & -- & -- \\
-3.29 & Revision queue with pending and approved filters & Sprint 3 & Medium & 2 \\
-3.30 & Comparison of proposed and current profile data & Sprint 3 & Medium & 2 \\
-3.31 & Approve or reject a revision & Sprint 3 & Low & 1 \\
+\rowcolor{revBg}3.14 & Profile revision submission for low-strength and expert edits & Sprint 3 & Medium & 3 \\
+3.15 & Revision queue with pending and approved filters & Sprint 3 & Medium & 2 \\
+3.16 & Comparison of proposed and current profile data & Sprint 3 & Medium & 2 \\
+3.17 & Approve or reject a revision & Sprint 3 & Low & 1 \\
+\hline
+
+\rowcolor{revBg} & \textbf{Proposal Management \& Hiring (UC-32)} &  & -- & -- \\
+\rowcolor{revBg}3.18 & Proposal creation with bid, duration and cover letter & Sprint 3 & Medium & 2 \\
+\rowcolor{revBg}3.19 & Proposal attachments & Sprint 3 & Low & 1 \\
+\rowcolor{revBg}3.20 & Save proposal as draft & Sprint 3 & Medium & 2 \\
+\rowcolor{revBg}3.21 & Proposal editing & Sprint 3 & Medium & 2 \\
+\rowcolor{revBg}3.22 & Proposal withdrawal & Sprint 3 & Low & 1 \\
+\rowcolor{revBg}3.23 & Proposal expiry handling & Sprint 3 & Medium & 2 \\
+\rowcolor{revBg}3.24 & Freelancer proposal list and filters & Sprint 3 & Low & 2 \\
+\rowcolor{revBg}3.25 & Client proposal list for a job & Sprint 3 & Low & 2 \\
+\rowcolor{revBg}3.26 & Proposal detail with applicant profile & Sprint 3 & Low & 1 \\
+\rowcolor{revBg}3.27 & Accept proposal and initiate contract & Sprint 3 & Medium & 3 \\
+\rowcolor{revBg}3.28 & Reject proposal & Sprint 3 & Low & 1 \\
+\rowcolor{revBg}3.29 & Position count enforcement for multiple hiring & Sprint 3 & Medium & 2 \\
+\hline
+
+ & \textbf{Dispute Management \& Expert Arbitration} &  & -- & -- \\
+3.30 & Dispute creation on funded milestone with claim evidence & Sprint 3 & Medium & 3 \\
+3.31 & Dispute case listing with stage badges and response countdowns & Sprint 3 & Low & 1 \\
+3.32 & Dispute detail with claims, evidence timeline and escrow audit & Sprint 3 & Low & 1 \\
+3.33 & Milestone dispute state inspection and contextual dispute banner & Sprint 3 & Low & 1 \\
+3.34 & Dispute rebuttal submission with counter-evidence and defense notes & Sprint 3 & Medium & 2 \\
+3.35 & Dispute withdrawal by the initiating claimant before ruling & Sprint 3 & Low & 1 \\
+3.36 & Dispute escalation to specialized industry expert for arbitration & Sprint 3 & Medium & 2 \\
+3.37 & Expert arbitration queue with category filtering and priority ordering & Sprint 3 & Low & 1 \\
+3.38 & Expert case review console with symmetric evidence inspection & Sprint 3 & Low & 1 \\
+3.39 & Expert arbitration decision with fund split and written reasoning & Sprint 3 & High & 3 \\
+3.40 & Standalone dispute evidence file upload and attachment validation & Sprint 3 & Low & 1 \\
+\hline
+
+\rowcolor{revBg} & \textbf{Forum Moderation \& Trash (UC-34--UC-35)} &  & -- & -- \\
+\rowcolor{revBg}3.41 & Moderation queue with risk filters & Sprint 3 & Medium & 2 \\
+\rowcolor{revBg}3.42 & Approve and reject actions from the moderation queue & Sprint 3 & Low & 1 \\
+\rowcolor{revBg}3.43 & Forum report handling and resolution & Sprint 3 & Low & 1 \\
+\rowcolor{revBg}3.44 & Forum trash and soft-delete restoration & Sprint 3 & Low & 1 \\
 \hline
 
  & \textbf{Identity Verification Review} &  & -- & -- \\
-3.32 & Verification review queue & Sprint 3 & Medium & 2 \\
-3.33 & Document viewer with access control & Sprint 3 & Low & 1 \\
-3.34 & Verification decision and badge publication & Sprint 3 & Medium & 2 \\
+3.45 & Verification review queue & Sprint 3 & Medium & 2 \\
+3.46 & Document viewer with access control & Sprint 3 & Low & 1 \\
+3.47 & Verification decision and badge publication & Sprint 3 & Medium & 2 \\
 \hline
 
- & \textbf{Dispute Management} &  & -- & -- \\
-3.35 & Dispute creation on funded milestone with claim evidence & Sprint 3 & Medium & 3 \\
-3.36 & Dispute case listing with stage badges and response countdowns & Sprint 3 & Low & 1 \\
-3.37 & Dispute detail with claims, evidence timeline and deposit audit & Sprint 3 & Low & 1 \\
-3.38 & Milestone dispute state inspection and contextual dispute banner & Sprint 3 & Low & 1 \\
-3.39 & Dispute rebuttal submission with counter-evidence and defense notes & Sprint 3 & Medium & 2 \\
-3.40 & Dispute withdrawal by the initiating claimant before ruling & Sprint 3 & Low & 1 \\
-3.41 & Dispute escalation to specialized industry expert for arbitration & Sprint 3 & Medium & 2 \\
-3.42 & Expert arbitration queue with category filtering and priority ordering & Sprint 3 & Low & 1 \\
-3.43 & Expert case review console with symmetric evidence inspection & Sprint 3 & Low & 1 \\
-3.44 & Expert arbitration decision with fund split and legal reasoning & Sprint 3 & High & 3 \\
-3.45 & Standalone dispute evidence file upload and attachment validation & Sprint 3 & Low & 1 \\
-\hline
-
-% ========== SPRINT 4: PAYMENTS, FORUM, BANNERS ==========
-
- & \textbf{Payment Management} &  & -- & -- \\
-4.1 & Stripe Connect Express onboarding link generation for freelancers & Sprint 4 & Medium & 3 \\
-4.2 & Stripe Connect verification and payout readiness synchronization & Sprint 4 & Medium & 2 \\
-4.3 & Saved payment method listing with brand, last4 and expiry display & Sprint 4 & Low & 1 \\
-4.4 & Default payment method selection for recurring client billing & Sprint 4 & Low & 1 \\
-4.5 & Detachment and removal of obsolete saved payment cards & Sprint 4 & Low & 1 \\
-4.6 & Contract hold deposit authorization via Stripe PaymentIntent & Sprint 4 & Medium & 3 \\
-4.7 & Hosted Stripe Checkout Session for milestone escrow funding & Sprint 4 & Medium & 3 \\
-4.8 & Direct milestone escrow funding using customer saved payment method & Sprint 4 & Medium & 2 \\
-4.9 & Escrow fund release to freelancer connected account via Stripe transfer & Sprint 4 & High & 4 \\
-4.10 & Financial transaction ledger with filterable entry types and audit status & Sprint 4 & Medium & 2 \\
-4.11 & PaymentIntent status reconciliation endpoint for pending authorizations & Sprint 4 & Medium & 2 \\
-4.12 & Checkout Session verification and escrow state reconciliation & Sprint 4 & Medium & 2 \\
-4.13 & Signature-verified Stripe webhook handler with idempotent event processing & Sprint 4 & High & 3 \\
-\hline
-
- & \textbf{Community Forum Foundation} &  & -- & -- \\
-4.14 & Forum category listing & Sprint 4 & Low & 1 \\
-4.15 & Forum post creation with rich text and tags & Sprint 4 & Medium & 3 \\
-4.16 & Forum post listing, search and detail & Sprint 4 & Medium & 2 \\
-4.17 & Comments, likes and reporting & Sprint 4 & Medium & 3 \\
-4.18 & Administrative approval of pending posts & Sprint 4 & Low & 1 \\
-\hline
-
- & \textbf{Forum Categories} &  & -- & -- \\
-4.19 & Forum category creation & Sprint 4 & Low & 1 \\
-4.20 & Forum category listing and search & Sprint 4 & Low & 1 \\
-4.21 & Forum category editing & Sprint 4 & Low & 1 \\
-4.22 & Forum category deletion & Sprint 4 & Low & 1 \\
-\hline
-
- & \textbf{Forum Moderation} &  & -- & -- \\
-4.23 & AI moderation payload ingestion & Sprint 4 & Medium & 2 \\
-4.24 & Moderation queue with risk filters & Sprint 4 & Medium & 2 \\
-4.25 & Approve and reject actions from the queue & Sprint 4 & Low & 1 \\
-4.26 & Report handling and resolution & Sprint 4 & Low & 1 \\
-4.27 & Forum trash and restore & Sprint 4 & Low & 1 \\
-\hline
+% ========== SPRINT 4: BANNERS, SKILLS, REVIEWS, PAYMENTS, BASELINE AI MATCHING, AI MODERATION, AI FACE SCAN (UC-39--UC-47) ==========
 
  & \textbf{Advertisement Banners} &  & -- & -- \\
-4.28 & Banner creation & Sprint 4 & Low & 1 \\
-4.29 & Banner listing & Sprint 4 & Low & 1 \\
-4.30 & Banner editing & Sprint 4 & Low & 1 \\
-4.31 & Banner deletion and activation window & Sprint 4 & Low & 1 \\
-4.32 & Public banner display by placement position & Sprint 4 & Low & 1 \\
+4.1 & Banner creation & Sprint 4 & Low & 1 \\
+4.2 & Banner listing & Sprint 4 & Low & 1 \\
+4.3 & Banner editing & Sprint 4 & Low & 1 \\
+4.4 & Banner deletion and activation window & Sprint 4 & Low & 1 \\
+4.5 & Public banner display by placement position & Sprint 4 & Low & 1 \\
+\hline
+
+\rowcolor{revBg} & \textbf{Skill Catalogue Administration (UC-40)} &  & -- & -- \\
+\rowcolor{revBg}4.6 & Skill creation & Sprint 4 & Low & 1 \\
+\rowcolor{revBg}4.7 & Skill listing and search & Sprint 4 & Low & 1 \\
+\rowcolor{revBg}4.8 & Skill editing & Sprint 4 & Low & 1 \\
+\rowcolor{revBg}4.9 & Skill soft deletion & Sprint 4 & Low & 1 \\
+\rowcolor{revBg}4.10 & Skill restore & Sprint 4 & Low & 1 \\
+\hline
+
+\rowcolor{revBg} & \textbf{Review and Rating (UC-41--UC-42)} &  & -- & -- \\
+\rowcolor{revBg}4.11 & Contract review with overall rating and breakdown & Sprint 4 & Medium & 3 \\
+\rowcolor{revBg}4.12 & Review editing and deletion & Sprint 4 & Low & 1 \\
+\rowcolor{revBg}4.13 & Contract review listing & Sprint 4 & Low & 1 \\
+\rowcolor{revBg}4.14 & Review detail & Sprint 4 & Low & 1 \\
+\rowcolor{revBg}4.15 & Review response creation & Sprint 4 & Low & 1 \\
+\rowcolor{revBg}4.16 & Review response update and deletion & Sprint 4 & Low & 1 \\
+\hline
+
+ & \textbf{Payment Management \& Stripe Escrow} &  & -- & -- \\
+4.17 & Stripe Connect onboarding link generation for freelancers & Sprint 4 & Medium & 3 \\
+4.18 & Stripe Connect verification and payout readiness synchronization & Sprint 4 & Medium & 2 \\
+4.19 & Saved payment method listing with brand, last4 and expiry display & Sprint 4 & Low & 1 \\
+4.20 & Default payment method selection for recurring client billing & Sprint 4 & Low & 1 \\
+4.21 & Detachment and removal of obsolete saved payment cards & Sprint 4 & Low & 1 \\
+4.22 & Contract hold deposit authorization via Stripe PaymentIntent & Sprint 4 & Medium & 3 \\
+4.23 & Hosted Stripe Checkout Session for milestone escrow funding & Sprint 4 & Medium & 3 \\
+4.24 & Direct milestone escrow funding using customer saved payment method & Sprint 4 & Medium & 2 \\
+4.25 & Escrow fund release to freelancer connected account via Stripe transfer & Sprint 4 & High & 4 \\
+4.26 & Financial transaction ledger with filterable entry types and audit status & Sprint 4 & Medium & 2 \\
+4.27 & PaymentIntent status reconciliation endpoint for pending authorizations & Sprint 4 & Medium & 2 \\
+4.28 & Checkout Session verification and escrow state reconciliation & Sprint 4 & Medium & 2 \\
+4.29 & Signature-verified Stripe webhook handler with idempotent event processing & Sprint 4 & High & 3 \\
+\hline
+
+\rowcolor{revBg} & \textbf{Baseline AI Matching, AI Moderation \& AI Face Scan (UC-44--UC-47)} &  & -- & -- \\
+\rowcolor{revBg}4.30 & Two-stage \texttt{BAAI/bge-m3} + PostgreSQL \texttt{pgvector} semantic retrieval & Sprint 4 & High & 2 \\
+\rowcolor{revBg}4.31 & Deterministic multi-factor \texttt{finalScore} hybrid ranking & Sprint 4 & Medium & 2 \\
+\rowcolor{revBg}4.32 & Freelancer Best Matches (Top 5) \& Recommended Freelancers (Top 10) with 24h cache & Sprint 4 & Medium & 2 \\
+\rowcolor{revBg}4.33 & Recommendation dismissal and manual refresh cooldown controls & Sprint 4 & Low & 1 \\
+\rowcolor{revBg}4.34 & AI content moderation integration (\texttt{ai-moderation}, port 8000) with fail-open fallback & Sprint 4 & Medium & 2 \\
+\rowcolor{revBg}4.35 & AI eKYC OCR, face matching \& liveness pipeline (\texttt{id-verification}) with threshold gating & Sprint 4 & High & 5 \\
 \hline
 
  & \textbf{Trust Indicators} &  & -- & -- \\
-4.33 & Verified badge rendering on public profiles & Sprint 4 & Low & 1 \\
-4.34 & Availability and online status display & Sprint 4 & Low & 1 \\
-4.35 & Profile completion indicator in navigation & Sprint 4 & Low & 1 \\
-4.36 & Verification status messaging and error states & Sprint 4 & Low & 1 \\
+4.36 & Verified badge rendering on public profiles & Sprint 4 & Low & 1 \\
+4.37 & Availability and online status display & Sprint 4 & Low & 1 \\
+4.38 & Profile completion indicator in navigation & Sprint 4 & Low & 1 \\
+4.39 & Verification status messaging and error states & Sprint 4 & Low & 1 \\
 \hline
 
-% ========== SPRINT 5: REVIEWS, AI ANALYSIS, SOCIAL, QUALITY HARDENING ==========
+% ========== SPRINT 5: JOB CATEGORIES, CV & AI EXTRACTION, EXPERT, SOCIAL, HARDENING (UC-48--UC-50, UC-07.03--UC-07.06) ==========
 
- & \textbf{Review and Rating} &  & -- & -- \\
-5.1 & Contract review with overall rating and breakdown & Sprint 5 & Medium & 3 \\
-5.2 & Review editing and deletion & Sprint 5 & Low & 1 \\
-5.3 & Contract review listing & Sprint 5 & Low & 1 \\
-5.4 & Review detail & Sprint 5 & Low & 1 \\
-5.5 & Review response creation & Sprint 5 & Low & 1 \\
-5.6 & Review response update and deletion & Sprint 5 & Low & 1 \\
+\rowcolor{revBg} & \textbf{Job Categories Administration (UC-48--UC-50)} &  & -- & -- \\
+\rowcolor{revBg}5.1 & Category creation & Sprint 5 & Low & 1 \\
+\rowcolor{revBg}5.2 & Category listing and search & Sprint 5 & Low & 1 \\
+\rowcolor{revBg}5.3 & Category editing & Sprint 5 & Low & 1 \\
+\rowcolor{revBg}5.4 & Category soft deletion & Sprint 5 & Low & 1 \\
+\rowcolor{revBg}5.5 & Category restore and status toggle & Sprint 5 & Low & 1 \\
 \hline
 
- & \textbf{Curriculum Vitae Handling} &  & -- & -- \\
-5.7 & CV upload and secure storage & Sprint 5 & Medium & 2 \\
-5.8 & CV preview and download & Sprint 5 & Low & 1 \\
-5.9 & CV replacement and deletion & Sprint 5 & Low & 1 \\
-\hline
-
- & \textbf{AI Curriculum Vitae Analysis} &  & -- & -- \\
-5.10 & AI service client with timeout and retry policy & Sprint 5 & Medium & 3 \\
-5.11 & Skill suggestion parsing and validation & Sprint 5 & Medium & 2 \\
-5.12 & Suggested skill review interface & Sprint 5 & Medium & 2 \\
-5.13 & Graceful degradation when the AI service is unavailable & Sprint 5 & Low & 1 \\
+ & \textbf{Curriculum Vitae Handling \& AI Extraction} &  & -- & -- \\
+5.6 & CV upload and secure storage & Sprint 5 & Medium & 2 \\
+5.7 & CV preview and download & Sprint 5 & Low & 1 \\
+5.8 & CV replacement and deletion & Sprint 5 & Low & 1 \\
+5.9 & AI CV service client with timeout and retry policy & Sprint 5 & Medium & 3 \\
+5.10 & Structured CV parsing and validation (Gemini API primary / optional Ollama) & Sprint 5 & Medium & 2 \\
+5.11 & Suggested profile draft review interface & Sprint 5 & Medium & 2 \\
+5.12 & Graceful degradation when the AI service is unavailable & Sprint 5 & Low & 1 \\
 \hline
 
  & \textbf{Expert Directory} &  & -- & -- \\
-5.14 & Expert profile editing with revision approval & Sprint 5 & Medium & 2 \\
-5.15 & Public expert list with filters & Sprint 5 & Low & 1 \\
-5.16 & Public expert detail & Sprint 5 & Low & 1 \\
-5.17 & Administrative expert profile editing & Sprint 5 & Medium & 2 \\
+5.13 & Expert profile editing with revision approval & Sprint 5 & Medium & 2 \\
+5.14 & Public expert list with filters & Sprint 5 & Low & 1 \\
+5.15 & Public expert detail & Sprint 5 & Low & 1 \\
+5.16 & Administrative expert profile editing & Sprint 5 & Medium & 2 \\
 \hline
 
  & \textbf{Social Features} &  & -- & -- \\
-5.18 & Follow and unfollow a freelancer & Sprint 5 & Low & 1 \\
-5.19 & Follower and following lists & Sprint 5 & Low & 1 \\
-5.20 & Freelancer discovery with filters & Sprint 5 & Medium & 2 \\
-5.21 & Favourite freelancer toggle & Sprint 5 & Low & 1 \\
-5.22 & Favourite freelancer list & Sprint 5 & Low & 1 \\
-5.23 & Public freelancer profile page with skills, portfolio and experience & Sprint 5 & Low & 1 \\
+5.17 & Follow and unfollow a freelancer & Sprint 5 & Low & 1 \\
+5.18 & Follower and following lists & Sprint 5 & Low & 1 \\
+5.19 & Freelancer discovery with filters & Sprint 5 & Medium & 2 \\
+5.20 & Favourite freelancer toggle & Sprint 5 & Low & 1 \\
+5.21 & Favourite freelancer list & Sprint 5 & Low & 1 \\
+5.22 & Public freelancer profile page with skills, portfolio and experience & Sprint 5 & Low & 1 \\
 \hline
 
  & \textbf{Localisation and Presentation} &  & -- & -- \\
-5.24 & Bilingual message catalogue for all screens & Sprint 5 & Medium & 4 \\
-5.25 & Locale switcher with cookie persistence & Sprint 5 & Low & 1 \\
-5.26 & Light and dark theme switcher & Sprint 5 & Low & 1 \\
-5.27 & Responsive layout adjustments & Sprint 5 & Medium & 2 \\
-5.28 & Public banner and announcement placement & Sprint 5 & Low & 1 \\
+5.23 & Bilingual message catalogue for all screens & Sprint 5 & Medium & 4 \\
+5.24 & Locale switcher with cookie persistence & Sprint 5 & Low & 1 \\
+5.25 & Light and dark theme switcher & Sprint 5 & Low & 1 \\
+5.26 & Responsive layout adjustments & Sprint 5 & Medium & 2 \\
+5.27 & Public banner and announcement placement & Sprint 5 & Low & 1 \\
 \hline
 
  & \textbf{Administrative Dashboards} &  & -- & -- \\
-5.29 & Identity verification dashboard & Sprint 5 & Medium & 2 \\
-5.30 & Profile revision dashboard & Sprint 5 & Medium & 2 \\
-5.31 & Moderation dashboard & Sprint 5 & Medium & 2 \\
-5.32 & Report detail view & Sprint 5 & Low & 1 \\
+5.28 & Identity verification dashboard & Sprint 5 & Medium & 2 \\
+5.29 & Profile revision dashboard & Sprint 5 & Medium & 2 \\
+5.30 & Moderation dashboard & Sprint 5 & Medium & 2 \\
+5.31 & Report detail view & Sprint 5 & Low & 1 \\
 \hline
 
  & \textbf{Quality Hardening} &  & -- & -- \\
-5.33 & Shared validation schemas for all endpoints & Sprint 5 & Medium & 2 \\
-5.34 & Response envelope and global exception filter & Sprint 5 & Medium & 2 \\
-5.35 & Guard and shared-service test coverage & Sprint 5 & Medium & 2 \\
-5.36 & Repository and service unit tests & Sprint 5 & Medium & 2 \\
-5.37 & API bootstrap end-to-end test & Sprint 5 & Medium & 2 \\
-5.38 & File upload validation and size limits & Sprint 5 & Low & 1 \\
-5.39 & Environment configuration validation & Sprint 5 & Low & 1 \\
-5.40 & Docker Compose for the API and web client & Sprint 5 & Medium & 2 \\
-5.41 & Database migration and seed scripts & Sprint 5 & Low & 1 \\
-5.42 & Demo accounts and sample data for acceptance testing & Sprint 5 & Low & 1 \\
+5.32 & Shared validation schemas for all endpoints & Sprint 5 & Medium & 2 \\
+5.33 & Response envelope and global exception filter & Sprint 5 & Medium & 2 \\
+5.34 & Guard and shared-service test coverage & Sprint 5 & Medium & 2 \\
+5.35 & Repository and service unit tests & Sprint 5 & Medium & 2 \\
+5.36 & API bootstrap end-to-end test & Sprint 5 & Medium & 2 \\
+5.37 & File upload validation and size limits & Sprint 5 & Low & 1 \\
+5.38 & Environment configuration validation & Sprint 5 & Low & 1 \\
+5.39 & Docker Compose for the API and web client & Sprint 5 & Medium & 2 \\
+5.40 & Database migration and seed scripts & Sprint 5 & Low & 1 \\
+5.41 & Demo accounts and sample data for acceptance testing & Sprint 5 & Low & 1 \\
 \hline
 
  & \textbf{Documentation and Acceptance} &  & -- & -- \\
-5.43 & API reference and onboarding guide & Sprint 5 & Medium & 2 \\
-5.44 & Deployment and environment guide & Sprint 5 & Low & 1 \\
-5.45 & User acceptance testing and defect fixes & Sprint 5 & Medium & 3 \\
-5.46 & Final stabilisation and release preparation & Sprint 5 & High & 4 \\
+5.42 & API reference and onboarding guide & Sprint 5 & Medium & 2 \\
+5.43 & Deployment and environment guide & Sprint 5 & Low & 1 \\
+5.44 & User acceptance testing and defect fixes & Sprint 5 & Medium & 3 \\
+5.45 & Final stabilisation and release preparation & Sprint 5 & High & 4 \\
 \hline
-\multicolumn{4}{|r|}{\textbf{Total Estimated Effort (man days)}} & \textbf{370} \\
+\multicolumn{4}{|r|}{\textbf{Baseline Subtotal (Sprints 1--5, 219 items)}} & \textbf{370} \\
+\hline
+
+% ========== POST-REVIEW REFINEMENT (01/12--09/12/2026) ==========
+\rowcolor{revBg} & \textbf{Post-Review Refinement (01/12--09/12/2026)} &  & -- & -- \\
+\rowcolor{revBg}PR.1 & Expanded AI Matching (\texttt{UC-44.01}--\texttt{UC-44.07}): evidence-grounded explanations via Gemini API (primary) / optional Ollama (\texttt{qwen3:4b}) & Post-Review & High & 3 \\
+\rowcolor{revBg}PR.2 & Admin AI Matching Management \& transactional outbox auto-indexing (\texttt{UC-51.01}--\texttt{UC-51.02}) & Post-Review & Medium & 2 \\
+\rowcolor{revBg}PR.3 & Async AI CV Parsing (\texttt{UC-07.07}) with active-job recovery, CV-structure validation \& selective apply & Post-Review & High & 3 \\
+\rowcolor{revBg}PR.4 & Regression re-testing (06/12/2026) \& full Reports 1--7 synchronization & Post-Review & Medium & 2 \\
+\hline
+\rowcolor{revBg}\multicolumn{4}{|r|}{\textbf{Total Estimated Effort (223 items including Post-Review)}} & \textbf{380} \\
 \hline
 \end{longtable}
 \endgroup
 
 \Needspace{6\baselineskip}
-All five development sprints (20/09/2026 -- 27/11/2026) maintain a bounded effort envelope (59--92 man-days across the five-member team). Sprint 1 delivers project setup, authentication, role-based access foundations, profiles, the job marketplace, and contract management. Sprint 2 covers skill and job catalogues, bookmarks, saved searches, proposals, hiring decisions, eKYC capture, and milestones (including files and submissions). Sprint 3 delivers real-time messaging, notifications, platform administration including identity review, and dispute management with evidence uploads and expert arbitration. Sprint 4 focuses on Stripe escrow payments, community forum, advertisement banners, and trust indicators. Sprint 5 delivers reviews and ratings, curriculum vitae handling with AI analysis, expert directory, social features, localisation, dashboards, quality hardening, and acceptance testing.
+\revtext{All five baseline development sprints (20/09/2026 -- 27/11/2026, 219 items / 370 man-days) maintain a bounded effort envelope (63--96 man-days across the five-member team), aligned directly with Section~2.1, Section~3, and Report~7. Sprint~1 delivers authentication, RBAC role foundation, freelancer profiles/portfolios, job marketplace/bookmarks, contract management, and community forum foundation. Sprint~2 covers permission administration, session management, identity document upload, client profiles/social links, saved searches/job alerts, milestones/files/submissions, and real-time messaging. Sprint~3 delivers user administration, notifications, profile revision review, proposals and hiring, dispute management with expert arbitration, forum moderation/trash, and identity verification review. Sprint~4 focuses on advertisement banners, skill catalogue administration, bilateral reviews, Stripe escrow payments, baseline AI matching, AI content moderation, AI face liveness scan, and trust indicators. Sprint~5 delivers job category administration, CV handling and AI extraction, expert directory, social features, localisation, admin dashboards, quality hardening, and acceptance testing. Finally, the Post-Review Refinement pass (01/12--09/12/2026, 4 items / 10 man-days; 380 man-days cumulative, within the 389 man-day ceiling) upgrades AI Matching, Admin AI Operations, and async AI CV Parsing on PostgreSQL \texttt{pgvector} and Google Gemini API (via API key, primary) with optional local Ollama (\texttt{qwen3:4b}) fallback.}

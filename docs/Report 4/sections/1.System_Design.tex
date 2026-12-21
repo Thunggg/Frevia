@@ -8,7 +8,7 @@
 
 \subsection{System Architecture}
 
-The Frevia system follows an N-layer architecture, separating the client applications, presentation layer, business logic layer, data access layer, shared library layer, \revtext{internal AI microservices}, and external integration systems (\revtext{Figure~\ref{fig:arch:overall}}). The system also natively integrates with PostgreSQL, Cloudinary, Stripe, Google OAuth 2.0, Nodemailer, Infisical, and local Python FastAPI AI microservices backed by Ollama LLM.
+The Frevia system follows an N-layer architecture, separating the client applications, presentation layer, business logic layer, data access layer, shared library layer, \revtext{internal AI microservices}, and external integration systems (\revtext{Figure~\ref{fig:arch:overall}}). The system also natively integrates with PostgreSQL, Cloudinary, Stripe, Google OAuth 2.0, Nodemailer, Infisical, \revtext{Google Gemini API (via API key, primary), and internal Python FastAPI AI microservices (with optional local Ollama \texttt{qwen3:4b} fallback)}.
 
 \kfig{0.95\textwidth}{images/architecture/frevia-overall-architecture}{System Architecture Diagram}{fig:arch:overall}
 
@@ -19,16 +19,16 @@ Frevia delivers a unified, responsive web application catering to five actor rol
     \begin{itemize}[leftmargin=*]
         \item \textit{Pages and Screens:} Built with React Server Components (RSC) for optimal search engine indexing and rapid initial page loads, complemented by Client Components for interactive user interfaces. Styled using TailwindCSS 4 and the \texttt{@repo/ui} component library (based on shadcn/ui), and localized into English and Vietnamese via \texttt{next-intl}.
         \item \textit{Hooks and State Management:} Driven by TanStack Query (React Query) for server state caching, background revalidation, and optimistic mutations. Client-side form validation is managed via \texttt{react-hook-form} paired with Zod schemas.
-        \item \textit{API Services (\texttt{apiRequests/}):} A typed HTTP client layer encapsulating \texttt{lib/http.ts}. It automatically binds JWT access tokens to request headers, transparently handles token refreshes upon expiration, and interfaces with the Socket.io client for real-time messaging and notifications.
+        \item \textit{API Services (\texttt{apiRequests/}):} \revtext{A typed HTTP client layer encapsulating \texttt{lib/http.ts}. It automatically binds JWT access tokens to request headers and transparently handles token refreshes upon expiration, while real-time Socket.io WebSocket and SSE streams are managed in dedicated client hooks and providers (\texttt{hooks/}, \texttt{providers/}, \texttt{components/}).}
     \end{itemize}
 \end{itemize}
-The client application transmits requests exclusively over HTTPS REST APIs and displays returned responses. It contains no direct database access logic and enforces no authoritative business rules.
+\revtext{The client application communicates with the backend over HTTPS REST APIs, Socket.io WebSockets, and Server-Sent Events (SSE), and displays returned responses.} It contains no direct database access logic and enforces no authoritative business rules.
 
 \subsubsection*{Presentation Layer}
 The Presentation Layer is implemented within the NestJS 11 Web Server Application (\texttt{apps/api}). It serves as the entry boundary for incoming client requests and real-time events:
 \begin{itemize}[leftmargin=*]
     \item \textbf{Controllers:} Expose structured RESTful API endpoints (mounted under \texttt{/api}), receive client requests, bind validated request payloads, and delegate processing to domain services.
-    \item {\sloppy \textbf{Authentication and Authorization Guards:} Intercept requests to verify JWT tokens (\texttt{Access\allowbreak{}Token\allowbreak{}Guard}) and enforce role and fine-grained permission checks (\texttt{Permission\allowbreak{}Guard}).\par}
+    \item {\sloppy \textbf{Authentication and Authorization Guards:} Intercept requests to verify JWT tokens (\revtext{\texttt{AuthGuard}}) and enforce role and fine-grained permission checks (\texttt{Permission\allowbreak{}Guard}).\par}
     \item \textbf{Validation and Serialization:} Validates incoming request payloads using shared Zod DTOs and sanitizes outgoing responses using the global \texttt{ZodSerializerInterceptor}.
     \item \textbf{Socket.io Gateway:} Manages real-time bidirectional WebSocket connections for peer-to-peer conversations and immediate notification pushes.
 \end{itemize}
@@ -40,9 +40,9 @@ The Business Logic Layer represents the core of the Frevia platform, encapsulati
     \item \textbf{User and Profile Management Module:} Handles administrator user accounts, account profiles, freelancer professional portfolios, CV uploads, and expert consultation profiles.
     \item \textbf{Job and Proposal Management Module:} Governs client job postings, faceted job browsing, bookmarking, freelancer proposal submissions, and proposal acceptance/rejection workflows.
     \item \textbf{Contract and Milestone Module:} Enforces contract lifecycle transitions (awaiting payment, pending signature, active, completion, cancellation, rejection) and sequential milestone workflows.
-    \item \textbf{Payment and Escrow Module:} Integrates Stripe Checkout for milestone escrow funding, platform fee collections, dispute fee handling, and automated Stripe Connect payouts to freelancer bank accounts.
+    \item \textbf{Payment and Escrow Module:} \revtext{Integrates Stripe Checkout and off-session saved cards for contract hold deposits and milestone escrow funding, platform fee collections (3\% client / 5\% freelancer), and automated Stripe Connect payouts to freelancer bank accounts.}
     \item \textbf{Communication and Community Module:} Facilitates real-time direct messaging, multi-category discussion forums, post interactions, and automated user notification feeds.
-    \item \textbf{Dispute Arbitration Module:} Provides formal dispute filing, evidence attachment, and \revtext{expert arbitration workflows}.
+    \item \textbf{Dispute Arbitration Module:} \revtext{Provides formal 2-tier milestone dispute filing, locked evidence attachment, counterparty response, expert escalation, and binding arbitration split rulings.}
 \end{itemize}
 
 \subsubsection*{Data Access Layer}
@@ -61,7 +61,7 @@ The Shared Library Layer provides shared definitions and cross-cutting utilities
 
 \subsubsection*{Data Storage}
 \begin{itemize}[leftmargin=*]
-    \item \textbf{PostgreSQL Database:} Stores all persistent platform data across \revtext{71 relational domain models} and 43 enumerations, maintaining relational integrity with foreign keys, compound indexes, and audit timestamps.
+    \item \textbf{PostgreSQL Database:} Stores all persistent platform data across \revtext{71 relational domain models and 42 enumerations} (plus the \texttt{ai.*} \texttt{pgvector} schema), maintaining relational integrity with foreign keys, compound indexes, and audit timestamps.
     \item \textbf{Cloudinary Object Storage:} Dedicated cloud repository storing binary multimedia files, including user profile avatars, citizen identity document photographs (CCCD), candidate resumes, and contract deliverable archives.
 \end{itemize}
 
@@ -70,22 +70,22 @@ The Shared Library Layer provides shared definitions and cross-cutting utilities
     \item \textbf{\revtext{Internal AI Microservices (FastAPI \& Python, inside \texttt{Frevia System}):}} \revtext{Deployed as containerized internal services within the Frevia deployment stack, communicating with the NestJS backend over internal server-to-server HTTP calls:}
     \begin{itemize}[leftmargin=*]
         \item \textit{eKYC ID Verification (\texttt{id-verification}, port 8001):} Employs RapidOCR for card text extraction, UltraFace and ArcFace (ONNX Runtime) for facial detection and biometric embeddings, and MediaPipe for liveness detection to detect fraudulent identity documents.
-        \item \colorbox{revBg}{\textit{Section-Aware CV and Job Matching (\texttt{cv-matching}, port 8003):}} \revtext{Computes 1024-dimensional dense semantic embeddings via \texttt{BAAI/bge-m3} stored in PostgreSQL \texttt{pgvector} (HNSW cosine index under the \texttt{ai} schema), executes two-stage hybrid retrieval and scoring (\texttt{hybrid-2.0.0-pgvector}) with a 25\% minimum match threshold and 24-hour cache-first lookups, applies PII masking and SHA-256 content hashing for monotonic outbox indexing, validates CV structure (\texttt{CV\_NOT\_VALID}), runs decoupled background CV-parse and explanation tasks with active-job recovery and SSE heartbeats, and invokes a configurable LLM provider---local Ollama (\texttt{qwen3:4b}) or Google Gemini API---for structured CV parsing (\texttt{UC-07.07}) and grounded match explanations (\texttt{UC-44.05}).}
-        \item \textit{AI Content Moderation (\texttt{ai-moderation}, port 8002):} \revtext{FastAPI moderation service invoked when \texttt{AI\_\allowbreak{}MODERATION\_\allowbreak{}URL} is set to score forum posts and comments, falling back to \texttt{APPROVED} when unavailable.}
+        \item \colorbox{revBg}{\textit{Section-Aware CV and Job Matching (\texttt{cv-matching}, port 8003):}} \revtext{Computes 1024-dimensional dense semantic embeddings via \texttt{BAAI/bge-m3} stored in PostgreSQL \texttt{pgvector} (HNSW cosine index under the \texttt{ai} schema), executes two-stage hybrid retrieval and scoring (\texttt{hybrid-2.0.0-pgvector}) with a 25\% minimum match threshold and 24-hour cache-first lookups, applies PII masking and SHA-256 content hashing for monotonic outbox indexing, validates CV structure (\texttt{CV\_NOT\_VALID}), runs decoupled background CV-parse and explanation tasks with active-job recovery and SSE heartbeats, and invokes a configurable LLM provider---Google Gemini API (via API key, \texttt{gemini-3.5-flash-lite}, primary) with optional local Ollama (\texttt{qwen3:4b}) fallback---for structured CV parsing (\texttt{UC-07.07}) and grounded match explanations (\texttt{UC-44.05}).}
+        \item \textit{AI Content Moderation (\texttt{ai-moderation}, \revtext{port 8000}):} \revtext{FastAPI moderation service invoked when \texttt{AI\_\allowbreak{}MODERATION\_\allowbreak{}URL} is set to score forum posts and comments, falling back to \texttt{APPROVED} when unavailable.}
     \end{itemize}
 \end{itemize}
 
 \subsubsection*{\revtext{External Systems}}
 \begin{itemize}[leftmargin=*]
     \item \textbf{Google OAuth 2.0:} Facilitates federated single sign-on. The frontend retrieves a Google authorization credential, which the backend verifies to establish an authenticated Frevia session.
-    \item \textbf{Stripe:} Processes online financial transactions, managing escrow funding via Stripe Checkout, platform fee collection, dispute deposits, and automated freelancer payouts via Stripe Connect. Status updates are synchronized securely via cryptographic webhooks.
+    \item \textbf{Stripe:} Processes online financial transactions, managing \revtext{contract hold deposits, milestone escrow funding via Stripe Checkout and saved cards, platform fee collection (3\% client / 5\% freelancer), dispute settlements, and automated freelancer payouts via Stripe Connect}. Status updates are synchronized securely via cryptographic webhooks.
     \item \textbf{\revtext{Cloudinary:}} \revtext{Provides cloud object storage and CDN delivery for avatars, portfolios, job/dispute attachments, and KYC documents via signed URLs.}
     \item \textbf{SMTP Mail Service (Nodemailer):} Delivers transactional notifications, one-time passwords (OTP), and contract status alerts.
     \item \textbf{Infisical:} Secure secrets manager that injects environment variables and credentials into application containers at startup.
 \end{itemize}
 
 \subsubsection*{Request-Response Data Flow}
-A typical user request originates on a Next.js Page or Screen, triggers a TanStack Query hook, and invokes a typed API method in \texttt{apiRequests/}. The service binds the JWT access token and issues an HTTPS REST call to the NestJS backend. The request passes through the \texttt{AccessTokenGuard}, \texttt{PermissionGuard}, and Zod DTO validation before reaching the appropriate Controller. The Controller delegates execution to the Service Layer, which validates business rules and state machines, then commands the Repository to execute queries through Prisma 7 to PostgreSQL. The resulting entity follows the reverse path, is sanitized by the Zod serializer interceptor, and is returned as a uniform JSON response to update the client-side cache and re-render the user interface. Real-time events follow an asynchronous parallel path via the Socket.io Gateway.
+A typical user request originates on a Next.js Page or Screen, triggers a TanStack Query hook, and invokes a typed API method in \texttt{apiRequests/}. The service binds the JWT access token and issues an HTTPS REST call to the NestJS backend. The request passes through the \revtext{\texttt{AuthGuard}}, \texttt{PermissionGuard}, and Zod DTO validation before reaching the appropriate Controller. The Controller delegates execution to the Service Layer, which validates business rules and state machines, then commands the Repository to execute queries through Prisma 7 to PostgreSQL. The resulting entity follows the reverse path, is sanitized by the Zod serializer interceptor, and is returned as a uniform JSON response to update the client-side cache and re-render the user interface. Real-time events follow an asynchronous parallel path via the Socket.io Gateway.
 
 \subsection{Package Diagram}
 \label{subsec:package-diagram}
@@ -98,9 +98,9 @@ The Frevia repository is organized as a high-cohesion monorepo managed with \tex
 The monorepo enforces four key architectural rules illustrated in Figure~\ref{fig:arch:packages}:
 \begin{enumerate}[leftmargin=*]
     \item \textbf{Strict Downward Dependencies:} Applications (\texttt{apps/web} and \texttt{apps/api}) depend on shared packages (\texttt{packages/*}); a shared package never imports code or types from an application.
-    \item \textbf{Module Isolation:} Domain route modules inside \texttt{apps/api/src/routes/} are strictly decoupled and never import controllers, services, or repositories from sibling modules. Cross-module data flows exclusively through database relationships at the Prisma ORM schema level.
+    \item \textbf{Module Boundaries:} \revtext{Domain route modules inside \texttt{apps/api/src/routes/} maintain clear feature boundaries and coordinate cross-domain workflows through explicit NestJS module service exports (such as \texttt{PaymentService} and \texttt{EmbeddingOutboxService}) alongside shared Prisma ORM relationships.}
     \item \textbf{Universal Configuration:} Common configurations for linting (\texttt{@repo/eslint-config}) and TypeScript compilation (\texttt{@repo/typescript-config}) are inherited by all workspaces to guarantee uniform code quality.
-    \item \textbf{Independent AI Service Boundaries:} Containerized Python-based AI microservices (\texttt{id-\allowbreak{}verification}, \texttt{cv-\allowbreak{}matching} backed by Ollama\revtext{, and \texttt{ai-\allowbreak{}moderation}}) \revtext{operate as internal AI services} and communicate with the backend via standard HTTP REST calls, maintaining complete independence from the TypeScript pnpm workspaces.
+    \item \textbf{Independent AI Service Boundaries:} Containerized Python-based AI microservices (\texttt{id-\allowbreak{}verification}, \texttt{cv-\allowbreak{}matching} \revtext{using Google Gemini API via API key as primary with optional local Ollama \texttt{qwen3:4b} fallback, and \texttt{ai-\allowbreak{}moderation}}) \revtext{operate as internal AI services} and communicate with the backend via standard HTTP REST calls, maintaining complete independence from the TypeScript pnpm workspaces.
 \end{enumerate}
 
 \subsubsection*{Package Descriptions}
@@ -126,7 +126,7 @@ Tables~\ref{tab:pkg:frontend}, \ref{tab:pkg:backend}, \ref{tab:pkg:shared}, and 
 05 & \texttt{i18n} & Internationalization configuration and localization message catalogues (\texttt{messages/en.json}, \texttt{messages/vi.json}) powered by \texttt{next-intl}. \\ \hline
 06 & \texttt{hooks} & Custom React hooks for server state caching (TanStack Query), form management, debouncing, and authentication monitoring. \\ \hline
 07 & \texttt{configs} & Client application environment configuration variables, API endpoints, and system runtime constants. \\ \hline
-08 & \texttt{providers} & Application-wide React context providers, including \texttt{QueryClientProvider}, \texttt{NextIntlClientProvider}, and theme state providers. \\ \hline
+\rowcolor{revBg}08 & \texttt{providers} & Application-wide React context providers (\texttt{QueryProvider} and \texttt{NotificationProvider}; \texttt{ThemeProvider} lives in \texttt{components/} and \texttt{NextIntlClientProvider} is configured in \texttt{app/layout.tsx}). \\ \hline
 \end{longtable}
 }
 
@@ -162,16 +162,16 @@ Tables~\ref{tab:pkg:frontend}, \ref{tab:pkg:backend}, \ref{tab:pkg:shared}, and 
 17 & \texttt{src/routes/}\newline\texttt{reviews} & Bilateral post-contract rating reviews, score aggregations, and public responses. \\ \hline
 18 & \texttt{src/routes/}\newline\texttt{conversations} & Direct real-time messaging, conversation threads, and message history persistence. \\ \hline
 19 & \texttt{src/routes/}\newline\texttt{notifications} & User notification feed generation, unread status tracking, and push alerts. \\ \hline
-20 & \texttt{src/routes/}\newline\texttt{forums}, \newline\texttt{src/routes/}\newline\texttt{forums-admin} & Public discussion forums, posts, comments, likes, reports, AI moderation queues, and soft-delete trash recovery. \\ \hline
+\rowcolor{revBg}20 & \texttt{src/routes/}\newline\texttt{forums} & Public discussion forums and nested submodules (\texttt{forums-admin}, \texttt{forums-post}, \texttt{forums-comment}, \texttt{forums-like}, \texttt{forums-reports}), AI moderation queues, and soft-delete trash recovery. \\ \hline
 21 & \texttt{src/routes/}\newline\texttt{saved-search}, \newline\texttt{src/routes/}\newline\texttt{job-alert} & Saved job filter criteria and user-configured job alert criteria with matching-job queries. \\ \hline
 \rowcolor{revBg}22 & \texttt{src/routes/}\newline\texttt{recommendations} & AI job and freelancer recommendations, real-time SSE progress and explanation streaming, recommendation dismissal, administrative AI feature kill switches, and transactional outbox vector indexing. \\ \hline
 23 & \texttt{src/routes/}\newline\texttt{banners}, \newline\texttt{src/routes/}\newline\texttt{banners-admin} & Promotional banner delivery, placement targeting, and administrative banner management. \\ \hline
-24 & \texttt{src/shared/}\newline\texttt{guards} & JWT authentication (\texttt{AccessTokenGuard}) and route permission (\texttt{PermissionGuard}) guards. \\ \hline
+\rowcolor{revBg}24 & \texttt{src/shared/}\newline\texttt{guards} & JWT authentication (\texttt{AuthGuard}) and route permission (\texttt{PermissionGuard}) guards. \\ \hline
 25 & \texttt{src/shared/}\newline\texttt{filters} & Global exception filter converting internal exceptions into standard JSON error bodies. \\ \hline
-26 & \texttt{src/shared/}\newline\texttt{interceptors} & Zod response serialization and transformation interceptor. \\ \hline
+\rowcolor{revBg}26 & \texttt{src/shared/}\newline\texttt{interceptors} & Global response envelope interceptor (\texttt{ApiResponseInterceptor} wrapping \texttt{\{success, data, timestamp\}}; \texttt{ZodSerializerInterceptor} is imported from \texttt{nestjs-zod}). \\ \hline
 27 & \texttt{src/shared/}\newline\texttt{services} & Cross-cutting infrastructure services including Cloudinary media storage, Nodemailer email dispatch, and AI moderation client. \\ \hline
 28 & \texttt{src/shared/}\newline\texttt{repositories} & Base repository definitions and database query execution helpers. \\ \hline
-29 & \texttt{prisma} & Prisma 7 ORM persistence configuration, \texttt{schema.prisma} (\revtext{71 models}, 43 enums), database migrations, and seed scripts. \\ \hline
+\rowcolor{revBg}29 & \texttt{prisma} & Prisma 7 ORM persistence configuration, \texttt{schema.prisma} (71 models, 42 enums), database migrations, and seed scripts. \\ \hline
 \end{longtable}
 }
 
@@ -209,9 +209,9 @@ Tables~\ref{tab:pkg:frontend}, \ref{tab:pkg:backend}, \ref{tab:pkg:shared}, and 
 \hline\endfoot
 \hline\endlastfoot
 01 & \texttt{id-verification} & FastAPI microservice (port 8001) performing Vietnamese citizen identity card (CCCD) OCR via RapidOCR, facial detection and biometric embedding via UltraFace and ArcFace (ONNX Runtime), and anti-spoofing liveness verification via MediaPipe. \\ \hline
-\rowcolor{revBg}02 & \texttt{cv-matching} & FastAPI microservice (port 8003) performing section-aware candidate CV parsing with structure validation (\texttt{CV\_NOT\_VALID}), PII masking, dense 1024-dim vector embedding with \texttt{BAAI/bge-m3}, PostgreSQL \texttt{pgvector} HNSW indexing, two-stage hybrid matching (\texttt{hybrid-2.0.0-pgvector}), transactional auto-indexing and background task queue (\texttt{ai.processing\_jobs}) with active-job recovery and SSE heartbeats, feature kill switches, and grounded LLM explanations/extraction via local Ollama (\texttt{qwen3:4b}) or Google Gemini API. \\ \hline
-03 & \texttt{ollama} & Containerized local Large Language Model runtime (port 11434) running instruction-tuned models (default \texttt{qwen3:4b}) for structured CV extraction and grounded match explanations when \texttt{LLM\_PROVIDER=ollama} (optionally switchable to Google Gemini API). \\ \hline
-04 & \texttt{ai-moderation} & \revtext{Configurable internal/host-mounted} FastAPI microservice (port 8002 via \texttt{AI\_MODERATION\_URL}) providing automated toxic content classification and moderation scoring with fail-open \texttt{APPROVED} fallback in \texttt{AIModerationService}. \\ \hline
+\rowcolor{revBg}02 & \texttt{cv-matching} & FastAPI microservice (port 8003) performing section-aware candidate CV parsing with structure validation (\texttt{CV\_NOT\_VALID}), PII masking, dense 1024-dim vector embedding with \texttt{BAAI/bge-m3}, PostgreSQL \texttt{pgvector} HNSW indexing, two-stage hybrid matching (\texttt{hybrid-2.0.0-pgvector}), transactional auto-indexing and background task queue (\texttt{ai.processing\_jobs}) with active-job recovery and SSE heartbeats, feature kill switches, and grounded LLM explanations/extraction via Google Gemini API (via API key, \texttt{gemini-3.5-flash-lite}, primary) with optional local Ollama (\texttt{qwen3:4b}) fallback. \\ \hline
+\rowcolor{revBg}03 & \texttt{ollama} & Optional containerized local Large Language Model runtime (port 11434, \texttt{qwen3:4b}) serving as an offline fallback when Google Gemini API is not used. \\ \hline
+\rowcolor{revBg}04 & \texttt{ai-moderation} & Configurable internal/host-mounted FastAPI microservice (port 8000 via \texttt{AI\_MODERATION\_URL}) providing automated toxic content classification and moderation scoring with fail-open \texttt{APPROVED} fallback in \texttt{AIModerationService}. \\ \hline
 \end{longtable}
 }
 

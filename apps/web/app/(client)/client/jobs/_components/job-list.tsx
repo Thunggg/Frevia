@@ -6,8 +6,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import "@/app/components/home-landing.css";
 import {
-  Bookmark,
-  BookmarkCheck,
   Briefcase,
   CheckCircle2,
   Edit2,
@@ -120,9 +118,6 @@ export function JobList({
   const [searchQuery, setSearchQuery] = useState(initialSearch);
   const [debouncedSearch, setDebouncedSearch] = useState(initialSearch);
   const [isSearching, setIsSearching] = useState(false);
-  const [bookmarkedJobIds, setBookmarkedJobIds] = useState<Set<number>>(
-    new Set(),
-  );
 
   const isFirstMount = useRef(true);
   const searchParamsRef = useRef(searchParams);
@@ -292,33 +287,40 @@ export function JobList({
   const [isKYCDialogOpen, setIsKYCDialogOpen] = useState(false);
   const [isCheckingKyc, setIsCheckingKyc] = useState(false);
 
-  const handleCreateJobClick = async () => {
-    if (isCheckingKyc) return;
+  const ensureClientIdentityVerified = async () => {
+    if (isCheckingKyc) return false;
     setIsCheckingKyc(true);
     try {
       const status = await accountProfileApi.getIdentityStatus();
       if (status.data?.status !== VerificationStatus.APPROVED) {
         setIsKYCDialogOpen(true);
-        return;
+        return false;
       }
+      return true;
     } catch {
-      // Fail-open nếu backend lỗi; POST /manage-jobs vẫn chặn ở server.
+      // Fail-open nếu backend lỗi; API vẫn chặn ở server.
+      return true;
     } finally {
       setIsCheckingKyc(false);
     }
+  };
+
+  const handleCreateJobClick = async () => {
+    const verified = await ensureClientIdentityVerified();
+    if (!verified) return;
     router.push("/client/jobs/new");
   };
 
-  const toggleBookmark = (jobId: number) => {
-    setBookmarkedJobIds((prev) => {
-      const next = new Set(prev);
-      if (next.has(jobId)) {
-        next.delete(jobId);
-      } else {
-        next.add(jobId);
-      }
-      return next;
-    });
+  const handlePublishJobClick = async (jobId: number) => {
+    const verified = await ensureClientIdentityVerified();
+    if (!verified) return;
+    setPendingPublishJobId(jobId);
+  };
+
+  const handleReopenJobClick = async (jobId: number) => {
+    const verified = await ensureClientIdentityVerified();
+    if (!verified) return;
+    setPendingReopenJobId(jobId);
   };
 
   const handleClearSearch = () => {
@@ -354,6 +356,56 @@ export function JobList({
   const inProgressCount = overviewCounts?.inProgress ?? 0;
   const completedCount = overviewCounts?.completed ?? 0;
   const expiredCount = overviewCounts?.expired ?? 0;
+
+  const [isExpiredNoticeVisible, setIsExpiredNoticeVisible] = useState(false);
+
+  const dismissExpiredNotice = () => {
+    setIsExpiredNoticeVisible(false);
+    try {
+      sessionStorage.setItem(
+        "frevia:dismissed-expired-jobs-count",
+        String(expiredCount),
+      );
+    } catch {
+      // Ignore storage errors in restricted browsing contexts.
+    }
+  };
+
+  useEffect(() => {
+    if (expiredCount <= 0 || activeTab === "EXPIRED") {
+      setIsExpiredNoticeVisible(false);
+      return;
+    }
+
+    let dismissedCount = 0;
+    try {
+      dismissedCount = Number(
+        sessionStorage.getItem("frevia:dismissed-expired-jobs-count") ?? "0",
+      );
+    } catch {
+      dismissedCount = 0;
+    }
+
+    if (Number.isFinite(dismissedCount) && dismissedCount >= expiredCount) {
+      setIsExpiredNoticeVisible(false);
+      return;
+    }
+
+    setIsExpiredNoticeVisible(true);
+    const timer = setTimeout(() => {
+      setIsExpiredNoticeVisible(false);
+      try {
+        sessionStorage.setItem(
+          "frevia:dismissed-expired-jobs-count",
+          String(expiredCount),
+        );
+      } catch {
+        // Ignore storage errors.
+      }
+    }, 10_000);
+
+    return () => clearTimeout(timer);
+  }, [expiredCount, activeTab]);
 
   // Filtered jobs based on tab and search
   const filteredJobs = useMemo(() => {
@@ -415,6 +467,16 @@ export function JobList({
       setPendingPublishJobId(null);
       router.refresh();
     } catch (error) {
+      if (error instanceof ApiFail && error.status === 403) {
+        const status = await accountProfileApi
+          .getIdentityStatus()
+          .catch(() => null);
+        if (status && status.data?.status !== VerificationStatus.APPROVED) {
+          setPendingPublishJobId(null);
+          setIsKYCDialogOpen(true);
+          return;
+        }
+      }
       const message =
         error instanceof ApiFail
           ? (error.response?.error?.message ?? error.message)
@@ -468,7 +530,17 @@ export function JobList({
       toastSuccess({ message: t("reopened") });
       setPendingReopenJobId(null);
       router.refresh();
-    } catch {
+    } catch (error) {
+      if (error instanceof ApiFail && error.status === 403) {
+        const status = await accountProfileApi
+          .getIdentityStatus()
+          .catch(() => null);
+        if (status && status.data?.status !== VerificationStatus.APPROVED) {
+          setPendingReopenJobId(null);
+          setIsKYCDialogOpen(true);
+          return;
+        }
+      }
       toastError({ message: t("reopenFailed") });
     } finally {
       setIsReopening(false);
@@ -618,20 +690,35 @@ export function JobList({
         </div>
 
         {/* ── Expired Jobs Notice (when Client opens My Jobs) ── */}
-        {expiredCount > 0 && activeTab !== "EXPIRED" && (
+        {isExpiredNoticeVisible && (
           <div className="mt-5 flex flex-col justify-between gap-3 rounded-none border border-[var(--lp-ring)] bg-[var(--lp-surface)] px-4 py-3 text-xs sm:flex-row sm:items-center">
             <p className="text-[var(--lp-fg)]">
               {t("expiredJobsNotice", { count: expiredCount })}
             </p>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => handleTabChange("EXPIRED")}
-              className="h-8 shrink-0 cursor-pointer self-start rounded-none border-[var(--lp-ring)] px-3 font-mono text-[11px] font-medium uppercase tracking-[0.05em] sm:self-auto"
-            >
-              {t("viewExpiredJobs")}
-            </Button>
+            <div className="flex shrink-0 items-center gap-2 self-start sm:self-auto">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  dismissExpiredNotice();
+                  handleTabChange("EXPIRED");
+                }}
+                className="h-8 cursor-pointer rounded-none border-[var(--lp-ring)] px-3 font-mono text-[11px] font-medium uppercase tracking-[0.05em]"
+              >
+                {t("viewExpiredJobs")}
+              </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                aria-label="Dismiss expired jobs notice"
+                onClick={dismissExpiredNotice}
+                className="size-8 cursor-pointer rounded-none text-[var(--lp-fg-muted)] hover:bg-[var(--lp-bg)] hover:text-[var(--lp-fg)]"
+              >
+                <X className="size-4" />
+              </Button>
+            </div>
           </div>
         )}
 
@@ -718,7 +805,6 @@ export function JobList({
                 job.status === "EXPIRED" ||
                 job.status === "CANCELLED";
 
-              const isBookmarked = bookmarkedJobIds.has(job.id);
               const relativeDate = formatRelativeDays(job.createdAt);
 
               const statusTextColor =
@@ -778,19 +864,6 @@ export function JobList({
                     </div>
 
                     <div className="flex items-center gap-1">
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={() => toggleBookmark(job.id)}
-                        className="size-8 cursor-pointer rounded-none text-[var(--lp-fg-muted)] hover:text-[var(--lp-fg)]"
-                      >
-                        {isBookmarked ? (
-                          <BookmarkCheck className="size-4 text-[var(--lp-accent)]" />
-                        ) : (
-                          <Bookmark className="size-4" />
-                        )}
-                      </Button>
-
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                           <Button
@@ -817,7 +890,7 @@ export function JobList({
 
                           {isDraft && canPublish && (
                             <DropdownMenuItem
-                              onClick={() => setPendingPublishJobId(job.id)}
+                              onClick={() => void handlePublishJobClick(job.id)}
                               className="flex items-center gap-2 text-xs font-medium text-[#0069D3] cursor-pointer"
                             >
                               <TrendingUp className="size-3.5" />
@@ -837,7 +910,7 @@ export function JobList({
 
                           {isClosed && canReopen && (
                             <DropdownMenuItem
-                              onClick={() => setPendingReopenJobId(job.id)}
+                              onClick={() => void handleReopenJobClick(job.id)}
                               className="flex items-center gap-2 text-xs font-medium text-[#0069D3] cursor-pointer"
                             >
                               <CheckCircle2 className="size-3.5" />
@@ -966,7 +1039,7 @@ export function JobList({
                       {isDraft && canPublish && (
                         <Button
                           size="sm"
-                          onClick={() => setPendingPublishJobId(job.id)}
+                          onClick={() => void handlePublishJobClick(job.id)}
                           className="h-8 cursor-pointer rounded-none border border-[#090a0c] bg-[#090a0c] px-4 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-[#fafafa] hover:border-[#0069d3] hover:bg-[#0069d3] hover:text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#090a0c] dark:hover:border-[#388efa] dark:hover:bg-[#388efa] dark:hover:text-[#fafafa]"
                         >
                           <span>{t("publish")}</span>

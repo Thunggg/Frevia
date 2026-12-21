@@ -5,6 +5,7 @@ import { useActionPermission } from "@/hooks/use-action-permission";
 import { ApiFail } from "@/lib/http";
 import { handleErrorApi } from "@/lib/utils";
 import { useTranslatedResolver } from "@/lib/form-resolver";
+import { isSystemRole } from "./role-utils";
 import { Button } from "@repo/ui/components/shadcn/button";
 import {
   Dialog,
@@ -57,6 +58,14 @@ export function CreateRoleDialog() {
   }
 
   function onSubmit(payload: CreateRoleBodyType) {
+    if (isSystemRole(payload.name)) {
+      form.setError("name", {
+        type: "manual",
+        message: t("systemRoleNameError"),
+      });
+      return;
+    }
+
     createRole.mutate(
       {
         name: payload.name,
@@ -69,6 +78,17 @@ export function CreateRoleDialog() {
         },
         onError: (error) => {
           if (error instanceof ApiFail) {
+            const isSystemRoleError = error.response.error.details?.some(
+              (detail) => detail.message === "Error.CannotModifySystemRole",
+            );
+            if (isSystemRoleError) {
+              form.setError("name", {
+                type: "server",
+                message: t("systemRoleNameError"),
+              });
+              return;
+            }
+
             handleErrorApi({
               error: error.response,
               setError: form.setError,

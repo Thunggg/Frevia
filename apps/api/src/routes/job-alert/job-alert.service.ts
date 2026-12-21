@@ -15,6 +15,7 @@ import {
   FailedToLoadJobAlertException,
   FailedToUpdateJobAlertException,
   JobAlertDuplicateCriteriaException,
+  JobAlertKeywordOrSkillRequiredException,
   JobAlertLimitExceededException,
   JobAlertNotFoundException,
   JobAlertOnlyForFreelancerException,
@@ -31,11 +32,27 @@ export class JobAlertService {
     }
   }
 
+  private deduplicateSkills(skills?: string[]): string[] {
+    const seen = new Set<string>();
+    const result: string[] = [];
+    for (const raw of skills ?? []) {
+      const trimmed = raw.trim();
+      if (!trimmed) continue;
+      const key = trimmed.toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      result.push(trimmed);
+    }
+    return result;
+  }
+
   private normalizeCriteria(keywords?: string | null, skills?: string[]) {
     const normalizedKeyword = keywords?.trim().toLowerCase() || null;
-    const sortedSkills = [...(skills ?? [])]
-      .map((s) => s.trim().toLowerCase())
-      .sort();
+    const sortedSkills = Array.from(
+      new Set(
+        (skills ?? []).map((s) => s.trim().toLowerCase()).filter(Boolean),
+      ),
+    ).sort();
     return { normalizedKeyword, sortedSkills };
   }
 
@@ -88,10 +105,13 @@ export class JobAlertService {
       throw JobAlertLimitExceededException();
     }
 
+    const cleanedSkills = this.deduplicateSkills(body.skills);
+    const cleanedChannels = Array.from(new Set(body.channels ?? ['IN_APP']));
+
     // BR-JA02: Chống trùng lặp tiêu chí
     const { normalizedKeyword, sortedSkills } = this.normalizeCriteria(
       body.keywords,
-      body.skills,
+      cleanedSkills,
     );
     const duplicate = await this.jobAlertRepository.findDuplicate(
       userId,
@@ -103,7 +123,11 @@ export class JobAlertService {
     }
 
     try {
-      return await this.jobAlertRepository.create(userId, body);
+      return await this.jobAlertRepository.create(userId, {
+        ...body,
+        skills: cleanedSkills,
+        channels: cleanedChannels,
+      });
     } catch (error) {
       if (error instanceof PrismaClientKnownRequestError) {
         throw FailedToCreateJobAlertException();
@@ -126,17 +150,37 @@ export class JobAlertService {
     );
     if (!existing) throw JobAlertNotFoundException();
 
-    // Nếu có cập nhật tiêu chí tìm kiếm, kiểm tra xem có trùng với alert khác không
-    if (body.keywords !== undefined || body.skills !== undefined) {
+    const sanitizedBody: UpdateJobAlertBodyType = {
+      ...body,
+      ...(body.skills !== undefined
+        ? { skills: this.deduplicateSkills(body.skills) }
+        : {}),
+      ...(body.channels !== undefined
+        ? { channels: Array.from(new Set(body.channels)) }
+        : {}),
+    };
+
+    // Nếu có cập nhật tiêu chí tìm kiếm, kiểm tra toàn vẹn tiêu chí (BR-JA-07) và chống trùng lặp
+    if (
+      sanitizedBody.keywords !== undefined ||
+      sanitizedBody.skills !== undefined
+    ) {
       const targetKeywords =
-        body.keywords !== undefined ? body.keywords : existing.keywords;
+        sanitizedBody.keywords !== undefined
+          ? sanitizedBody.keywords
+          : existing.keywords;
       const targetSkills =
-        body.skills !== undefined ? body.skills : existing.skills;
+        sanitizedBody.skills !== undefined
+          ? sanitizedBody.skills
+          : existing.skills;
 
       const { normalizedKeyword, sortedSkills } = this.normalizeCriteria(
         targetKeywords,
         targetSkills,
       );
+      if (!normalizedKeyword && sortedSkills.length === 0) {
+        throw JobAlertKeywordOrSkillRequiredException();
+      }
       const duplicate = await this.jobAlertRepository.findDuplicate(
         userId,
         normalizedKeyword,
@@ -149,7 +193,11 @@ export class JobAlertService {
     }
 
     try {
-      const jobAlert = await this.jobAlertRepository.update(id, userId, body);
+      const jobAlert = await this.jobAlertRepository.update(
+        id,
+        userId,
+        sanitizedBody,
+      );
       if (!jobAlert) throw JobAlertNotFoundException();
       return jobAlert;
     } catch (error) {

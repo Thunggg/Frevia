@@ -209,9 +209,9 @@
 
 % Nhuy -- Sprint 1--5 scoped rules
 BR-NH-18-01 & Only an authenticated Client or Freelancer submits or reads their own verification status. \\ \hline
-BR-NH-18-02 & Approved accounts cannot create duplicate AI eKYC submissions; submissions with a duplicate verified \texttt{identityNumber} are automatically recorded as \texttt{REJECTED}. \\ \hline
+\rowcolor{revBg}BR-NH-18-02 & Approved accounts cannot create duplicate AI eKYC submissions; submissions whose extracted \texttt{identityNumber} matches another account's approved record are rejected immediately by \texttt{ai-check} (\texttt{IdentityAiRejectedException}) without persisting a \texttt{REJECTED} row. \\ \hline
 BR-NH-18-03 & Documents are confidential; storage delivery and file endpoints must enforce authorization. \\ \hline
-BR-NH-18-04 & AI \texttt{VERIFIED} without duplicates creates \texttt{PENDING} for administrator review; AI \texttt{REJECTED}/\texttt{RETRY} records \texttt{REJECTED} with notes. AI transport failure (503/504) throws an error without creating a document. \\ \hline
+\rowcolor{revBg}BR-NH-18-04 & AI \texttt{VERIFIED} without duplicates auto-approves (\texttt{APPROVED}, sets \texttt{idVerified=true}, sends email) when biometric similarity $\ge 0.55$ and creates \texttt{PENDING} for administrator review when $0.30 \le \text{score} < 0.55$; AI \texttt{REJECTED}/\texttt{RETRY} or score $< 0.30$ throws \texttt{IdentityAiRejectedException} without persisting a row so the user can retake, and AI transport failure (503/504) throws an error without creating a document. \\ \hline
 BR-NH-18-05 & Rejected users may resubmit after correcting the stated problem. NOT\_SUBMITTED is displayed when API status is null. \\ \hline
 BR-NH-19-01 & Public client output contains approved company and profile fields, never password hashes, payment tokens or private identity documents. \\ \hline
 BR-NH-19-02 & Only the authenticated Client updates their own company; the server derives the user ID from authentication. \\ \hline
@@ -314,7 +314,7 @@ BR-NH-CV-05 & Deleting a CV clears its metadata and triggers a search-index upda
     BR-UA-13 & Passwords must be hashed with bcrypt prior to persistence. \\ \hline
     BR-UA-14 & OTP codes expire after the configured \texttt{OTP\_EXPIRES\_IN} duration and are deleted once verified. \\ \hline
     BR-UA-15 & Forgot password validates that the email exists (\texttt{EmailNotFoundException} 422 if absent) before issuing an OTP. \\ \hline
-    BR-UA-16 & Resetting a password validates the 6-digit \texttt{FORGOT\_PASSWORD} OTP before consumption and deletion. \\ \hline
+    \rowcolor{revBg}BR-UA-16 & Resetting a password validates the 6-digit \texttt{PASSWORD\_RESET} OTP before consumption and deletion. \\ \hline
     BR-UA-17 & Resetting a password updates \texttt{User.password} without automatically revoking existing device sessions. \\ \hline
     BR-RM-01 & Role management is strictly restricted to authenticated Administrators. \\ \hline
     BR-RM-02 & Soft-deleted roles shall be excluded from the active list. \\ \hline

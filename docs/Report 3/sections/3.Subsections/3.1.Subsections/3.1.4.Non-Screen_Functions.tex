@@ -127,7 +127,7 @@ Monitors job and freelancer profile/CV lifecycle events, masks sensitive PII, sk
 \textbf{AI Job \& Freelancer Recommendation Engine} &
 \texttt{AiRecommendationService}, \texttt{PgVectorStore} \newline
 Trigger: Recommendation query / refresh (\texttt{hybrid-2.0.0-pgvector}) &
-Executes 2-stage retrieval: (1) SQL hard filters (open/unexpired jobs, KYC-verified available freelancers, applied/dismissed exclusions) + pgvector cosine Top-100 pool; (2) section-aware \texttt{BAAI/bge-m3} + structured hybrid reranking (\texttt{skills}, \texttt{experience\_projects}, \texttt{role\_domain}, \texttt{credentials}) with minimum 25\% match score threshold, 24-hour cache-first serving, detached background refresh completion, and on-demand decoupled LLM explanations (local Ollama \texttt{qwen3:4b} or Google Gemini API) featuring evidence grounding and SSE streaming heartbeats.
+Executes 2-stage retrieval: (1) SQL hard filters (open/unexpired jobs, KYC-verified available freelancers, applied/dismissed exclusions) + pgvector cosine Top-100 pool; (2) section-aware \texttt{BAAI/bge-m3} + structured hybrid reranking (\texttt{skills}, \texttt{experience\_projects}, \texttt{role\_domain}, \texttt{credentials}) with minimum 25\% match score threshold, 24-hour cache-first serving, detached background refresh completion, and on-demand decoupled LLM explanations (Google Gemini API via API key as primary, with optional local Ollama \texttt{qwen3:4b} fallback) featuring evidence grounding and SSE streaming heartbeats.
 \\ \hline
 
 15 &
@@ -148,7 +148,7 @@ Extracts citizen identity fields via RapidOCR, computes facial embeddings and ma
 \textbf{AI CV Parsing \& Profile Extraction Pipeline (UC-07.07)} &
 \texttt{AiCvAnalyzerService}, \texttt{ProfileService.\allowbreak{}analyzeCv()}, \texttt{ProfileService.\allowbreak{}enqueueAnalyzeCv()} \newline
 Trigger: Freelancer CV upload / analyze action (\texttt{[POST] /api/\allowbreak{}profiles/\allowbreak{}:id/\allowbreak{}cv/\allowbreak{}analyze}, \texttt{[GET] /api/\allowbreak{}profiles/\allowbreak{}:id/\allowbreak{}cv/\allowbreak{}analyze/\allowbreak{}active}) &
-Extracts text via PyMuPDF/\texttt{pypdf} (with RapidOCR fallback for scanned PDFs), validates CV structure (rejecting non-CV files with \texttt{CV\_NOT\_VALID}), and executes asynchronous background extraction in \texttt{ai.processing\_jobs} via the configured LLM provider (local Ollama \texttt{qwen3:4b} or Google Gemini API) to stage normalized skills, work experience, education, portfolio projects, and summary into a reviewable \texttt{CvAnalysis} draft with active-job recovery and cross-page completion notifications; applies only user-confirmed items to the freelancer profile (never altering KYC identity fields) before queueing embedding updates.
+Extracts text via PyMuPDF/\texttt{pypdf} (with RapidOCR fallback for scanned PDFs), validates CV structure (rejecting non-CV files with \texttt{CV\_NOT\_VALID}), and executes asynchronous background extraction in \texttt{ai.processing\_jobs} via the configured LLM provider (Google Gemini API via API key as primary, with optional local Ollama \texttt{qwen3:4b} fallback) to stage normalized skills, work experience, education, portfolio projects, and summary into a reviewable \texttt{CvAnalysis} draft with active-job recovery and cross-page completion notifications; applies only user-confirmed items to the freelancer profile (never altering KYC identity fields) before queueing embedding updates.
 \\ \hline
 
 18 &

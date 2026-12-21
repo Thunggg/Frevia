@@ -128,6 +128,7 @@ describe('JobCategoriesRepository', () => {
             },
           },
         ],
+        _count: { proposals: 4 },
       },
     ]);
     const countJobs = jest.fn().mockResolvedValue(1);
@@ -146,15 +147,30 @@ describe('JobCategoriesRepository', () => {
       10,
     );
 
-    // Chỉ lấy job đang mở, chưa xoá, của khách hàng hợp lệ và thuộc danh mục này.
+    // Chỉ lấy job đang mở, chưa hết hạn, chưa xoá, của khách hàng hợp lệ và thuộc danh mục này.
     expect(findManyJobs).toHaveBeenCalledWith(
       expect.objectContaining({
         where: {
           status: JobStatus.OPEN,
           deletedAt: null,
           client: { isBanned: false, deletedAt: null },
+          OR: [{ expiryDate: null }, { expiryDate: { gt: expect.any(Date) } }],
           jobCategories: { some: { categoryId: 1 } },
         },
+        select: expect.objectContaining({
+          skills: expect.objectContaining({
+            where: { skill: { deletedAt: null } },
+          }),
+          jobCategories: expect.objectContaining({
+            where: {
+              category: {
+                status: JobCategoryStatus.ACTIVE,
+                deletedAt: null,
+              },
+            },
+          }),
+          _count: { select: { proposals: true } },
+        }),
         orderBy: { createdAt: 'desc' },
         skip: 0,
         take: 10,
@@ -171,6 +187,7 @@ describe('JobCategoriesRepository', () => {
     expect(result.jobs).toHaveLength(1);
     expect(result.jobs[0].budgetMin).toBe(100.5);
     expect(result.jobs[0].budgetMax).toBeNull();
+    expect(result.jobs[0].proposalsCount).toBe(4);
     expect(result.jobs[0].jobCategories).toEqual([
       { id: 1, name: 'Web Development', slug: 'web-development' },
     ]);

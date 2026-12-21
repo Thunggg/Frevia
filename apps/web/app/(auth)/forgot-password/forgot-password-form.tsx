@@ -98,7 +98,10 @@ export function ForgotPasswordForm() {
     });
   }
 
-  function sendOtp() {
+  async function sendOtp() {
+    const isEmailValid = await form.trigger("email");
+    if (!isEmailValid) return;
+
     sendOtpMutation.mutate(
       {
         email: form.getValues("email"),
@@ -292,7 +295,12 @@ export function ForgotPasswordForm() {
           type="button"
           variant="outline"
           className={`${EDITORIAL_OUTLINE_BUTTON_CLASS} sm:w-auto sm:min-w-[108px]`}
-          onClick={() => form.reset()}
+          onClick={() => {
+            form.reset();
+            setCountdown(0);
+            setShowNewPassword(false);
+            setShowConfirmPassword(false);
+          }}
         >
           {tAction("reset")}
         </Button>

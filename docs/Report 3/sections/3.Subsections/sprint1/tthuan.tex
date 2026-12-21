@@ -489,13 +489,13 @@ A user clicks ``Forgot password?'' on the login screen and submits their email a
 \sublabel{Validation Rules}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]
     \item \texttt{email} must be a registered valid email string.
-    \item \texttt{code} must be exactly 6 characters and match a non-expired \texttt{FORGOT\_PASSWORD} OTP in \texttt{VerificationCode}.
+    \item \texttt{code} must be exactly 6 characters and match a non-expired \revtext{\texttt{PASSWORD\_RESET}} OTP in \texttt{VerificationCode}.
     \item \texttt{newPassword} must be 8--32 characters with at least one uppercase letter and one number, matching \texttt{confirmNewPassword}.
 \end{itemize}
 
 \sublabel{Business Rules}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]\brrulelist
-    \item BR-UA-15: Password recovery requires validating a 6-digit \texttt{FORGOT\_PASSWORD} OTP delivered to the account's registered email.
+    \item BR-UA-15: Password recovery requires validating a 6-digit \revtext{\texttt{PASSWORD\_RESET}} OTP delivered to the account's registered email.
     \item BR-UA-16: OTP codes expire after the configured \texttt{OTP\_EXPIRES\_IN} duration and are deleted upon consumption.
     \item BR-UA-17: Existing device sessions remain intact after password reset unless revoked individually via Session Management.
 \end{itemize}
@@ -520,7 +520,7 @@ A6 & Mail server failure during email dispatch or database failure during update
 
 \sublabel{Output Data}
 \begin{specdatatable}{Data Name}{Description}
-Email Dispatch & Email containing the 6-digit \texttt{FORGOT\_PASSWORD} OTP.\\ \hline
+\rowcolor{revBg}Email Dispatch & Email containing the 6-digit \texttt{PASSWORD\_RESET} OTP.\\ \hline
 Response Payload & JSON message confirming OTP sent or password changed successfully.\\ \hline
 \end{specdatatable}
 

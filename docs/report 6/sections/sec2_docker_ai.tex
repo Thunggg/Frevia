@@ -18,10 +18,10 @@ When operating the complete system on a local host or cloud virtual machine, the
 \rowcolor{hdrfill}\hd{Service Name} & \hd{Container Name} & \hd{Port} & \hd{Endpoint URL \& Functional Role} \\ \hline
 \textbf{Frontend Web} & \texttt{frevia-frontend} & \texttt{3003} & \url{http://localhost:3003} -- Next.js 16 Client Portal and Admin Management Console. \\ \hline
 \textbf{Backend API} & \texttt{frevia-backend} & \texttt{3002} & \url{http://localhost:3002} -- NestJS 11 RESTful API (\texttt{/api}) and Socket.IO WebSocket gateway. \\ \hline
-\rowcolor{revBg}\textbf{CV Matching AI} & \texttt{frevia-cv-matching} & \texttt{8003} & \url{http://localhost:8003} -- FastAPI service for CV extraction, PostgreSQL \texttt{pgvector} indexing, and hybrid matching. \\ \hline
+\rowcolor{revBg}\textbf{CV Matching AI} & \texttt{frevia-cv-matching} & \texttt{8003} & \url{http://localhost:8003} -- FastAPI service for CV extraction, PostgreSQL \texttt{pgvector} indexing, and hybrid matching (Google Gemini API via API key as primary LLM, with optional local Ollama \texttt{qwen3:4b} fallback). \\ \hline
 \textbf{ID Verification AI} & \texttt{frevia-\allowbreak{}id-\allowbreak{}verification} & \texttt{8001} & \url{http://localhost:8001} -- FastAPI eKYC service (RapidOCR, UltraFace/ArcFace ONNX, MediaPipe). \\ \hline
-\textbf{Ollama LLM} & \texttt{frevia-ollama} & \texttt{11434} & \url{http://localhost:11434} -- Local LLM runtime serving \texttt{qwen3:4b} for \texttt{cv-matching}. \\ \hline
-\textbf{\revtext{AI Moderation (Optional)}} & \revtext{Configurable internal/host service} & \texttt{8002} & \url{http://host.docker.internal:8002/api/v1} -- \revtext{Configurable content moderation service} (\texttt{AI\_MODERATION\_URL}); auto-approves fallback when unreachable. \\ \hline
+\rowcolor{revBg}\textbf{Ollama LLM} & \texttt{frevia-ollama} & \texttt{11434} & \url{http://localhost:11434} -- Optional local LLM fallback runtime serving \texttt{qwen3:4b} for \texttt{cv-matching} when Google Gemini API is not used. \\ \hline
+\rowcolor{revBg}\textbf{AI Moderation (Optional)} & Configurable internal/host service & \texttt{8000} & \url{http://host.docker.internal:8000/api/v1} -- Configurable content moderation service (\texttt{AI\_MODERATION\_URL}); auto-approves fallback when unreachable. \\ \hline
 \textbf{PostgreSQL DB} & Local / External & \texttt{5432} & \texttt{localhost:5432} -- Primary relational database configured via \texttt{DIRECT\_URL} / \texttt{DATABASE\_URL}. \\ \hline
 \end{tabular}
 \end{table}

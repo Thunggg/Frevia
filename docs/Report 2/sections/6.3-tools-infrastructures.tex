@@ -36,9 +36,9 @@ Data access & Client and migration tool generating every schema change from the 
 \rowcolor{revBg}Database & Relational and vector database supporting transactional workflows, indexes, and semantic embeddings & PostgreSQL 16 (\texttt{pgvector}) [7] \\ \hline
 Shared contracts & Shared package containing the validation schemas and the types used by both applications & TypeScript, Zod \\ \hline
 Payments & Escrow funding, release, refunds, dispute settlement, and a signature-verified webhook, all in test mode & Stripe (Connect Express, PaymentIntent, Checkout Session) \\ \hline
-Media storage & Profile and portfolio images; identity documents stored on the application's own storage & Cloudinary \\ \hline
+\rowcolor{revBg}Media storage & Profile, portfolio, and identity verification documents (Cloudinary primary with local disk fallback) & Cloudinary \\ \hline
 Email & One-time verification and password reset codes & SMTP, Nodemailer \\ \hline
-AI services & Curriculum vitae extraction, semantic job--candidate matching, identity verification, and optional forum moderation via internal HTTP endpoints & FastAPI services (\texttt{cv-matching}, \texttt{id-verification}), Ollama (\texttt{qwen3:4b}) \\ \hline
+\rowcolor{revBg}AI services & Curriculum vitae parsing, semantic job--candidate matching, identity verification, and forum content moderation & FastAPI (\texttt{id-verification}: 8001, \texttt{cv-matching}: 8003 with \texttt{BAAI/bge-m3} + \texttt{pgvector}, \texttt{ai-moderation}: 8000); Google Gemini API (via API key, primary) with optional local Ollama (\texttt{qwen3:4b}) fallback \\ \hline
 Testing & Unit, integration, and end-to-end tests, plus exploratory API checks & Jest 30, Postman \\ \hline
 Quality tooling & Linting, formatting, and strict type checking & ESLint 9, Prettier, TypeScript strict mode \\ \hline
 Secret management & Environment variables injected at start-up; no secret stored in the repository & Infisical \\ \hline

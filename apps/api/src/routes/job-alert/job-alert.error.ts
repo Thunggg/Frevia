@@ -26,6 +26,14 @@ export const JobAlertDuplicateCriteriaException = () =>
     { message: ManageJobAlertMessage.DUPLICATE_CRITERIA, path: 'keywords' },
   ]);
 
+export const JobAlertKeywordOrSkillRequiredException = () =>
+  new BadRequestException([
+    {
+      message: ManageJobAlertMessage.KEYWORD_OR_SKILL_REQUIRED,
+      path: 'keywords',
+    },
+  ]);
+
 export const FailedToCreateJobAlertException = () =>
   new InternalServerErrorException([
     { message: ManageJobAlertMessage.FAILED_TO_CREATE, path: '' },

@@ -43,7 +43,7 @@ export const CreateJobAlertBodySchema = z
 
 export const UpdateJobAlertBodySchema = z
   .object({
-    name: z.string().trim().min(1).max(100).optional(),
+    name: z.string().trim().min(1).max(100).nullable().optional(),
     keywords: z.string().trim().max(200).nullable().optional(),
     skills: z.array(z.string().trim().min(1).max(100)).max(20).optional(),
     frequency: JobAlertFrequencySchema.optional(),
@@ -53,7 +53,7 @@ export const UpdateJobAlertBodySchema = z
   .strict()
   .refine(
     (data) => {
-      if (data.keywords === undefined && data.skills === undefined) {
+      if (data.keywords === undefined || data.skills === undefined) {
         return true;
       }
       const hasKeywords = Boolean(

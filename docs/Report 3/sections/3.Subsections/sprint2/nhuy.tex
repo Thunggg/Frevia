@@ -70,9 +70,9 @@ document file & Manual-path JPEG, PNG, or PDF; maximum 10 MB under \texttt{Accou
 \sublabel{Business Rules}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]\brrulelist
     \item BR-1801-01: Only an authenticated Client or Freelancer submits or reads their own verification status.
-    \item BR-1801-02: Approved accounts cannot submit another AI verification; duplicate verified \texttt{identityNumber} records are saved as \texttt{REJECTED}.
+    \item BR-1801-02: \revtext{Approved accounts cannot submit another AI verification; submissions with a duplicate verified \texttt{identityNumber} are rejected immediately by \texttt{ai-check} (\texttt{IdentityAiRejectedException}) without persisting a \texttt{REJECTED} row.}
     \item BR-1801-03: Documents are confidential; storage delivery and file endpoints must enforce authorization.
-    \item BR-1801-04: AI \texttt{VERIFIED} without duplicates creates \texttt{PENDING} for administrator review; AI \texttt{REJECTED}/\texttt{RETRY} records \texttt{REJECTED} with a reason. AI transport failure throws an error without creating a row.
+    \item BR-1801-04: \revtext{AI \texttt{VERIFIED} without duplicates auto-approves (\texttt{APPROVED}) when biometric similarity $\ge 0.55$ and creates \texttt{PENDING} for administrator review when $0.30 \le \text{score} < 0.55$; AI \texttt{REJECTED}/\texttt{RETRY} or score $< 0.30$ throws \texttt{IdentityAiRejectedException} without persisting a row so the user can retake. AI transport failure throws an error without creating a row.}
 \end{itemize}
 
 \sublabel{Normal Flow}
@@ -166,9 +166,9 @@ Identifier & Authenticated user context; no other user ID can replace it.\\ \hli
 \sublabel{Business Rules}
 \begin{itemize}[leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt,label=$\bullet$]\brrulelist
     \item BR-1802-01: Only an authenticated Client or Freelancer submits or reads their own verification status.
-    \item BR-1802-02: Approved accounts cannot submit another AI verification; duplicate verified \texttt{identityNumber} records are saved as \texttt{REJECTED}.
+    \item BR-1802-02: \revtext{Approved accounts cannot submit another AI verification; submissions with a duplicate verified \texttt{identityNumber} are rejected immediately by \texttt{ai-check} (\texttt{IdentityAiRejectedException}) without persisting a \texttt{REJECTED} row.}
     \item BR-1802-03: Documents are confidential; storage delivery and file endpoints must enforce authorization.
-    \item BR-1802-04: AI \texttt{VERIFIED} without duplicates creates \texttt{PENDING} for administrator review; AI \texttt{REJECTED}/\texttt{RETRY} records \texttt{REJECTED} with a reason. AI transport failure throws an error without creating a row.
+    \item BR-1802-04: \revtext{AI \texttt{VERIFIED} without duplicates auto-approves (\texttt{APPROVED}) when biometric similarity $\ge 0.55$ and creates \texttt{PENDING} for administrator review when $0.30 \le \text{score} < 0.55$; AI \texttt{REJECTED}/\texttt{RETRY} or score $< 0.30$ throws \texttt{IdentityAiRejectedException} without persisting a row so the user can retake. AI transport failure throws an error without creating a row.}
 \end{itemize}
 
 \sublabel{Normal Flow}
