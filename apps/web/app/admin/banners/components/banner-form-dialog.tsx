@@ -25,17 +25,19 @@ import {
   SelectValue,
 } from "@repo/ui/components/shadcn/select";
 import { toastError, toastSuccess } from "@repo/ui/components/shadcn/toast";
-import type {
-  BannerAdminItemType,
-  BannerCreateBodyType,
-  BannerPosition,
-  BannerUpdateBodyType,
+import {
+  BannerMessage,
+  type BannerAdminItemType,
+  type BannerCreateBodyType,
+  type BannerPosition,
+  type BannerUpdateBodyType,
 } from "@shared/types";
 import { ImageIcon, Loader2, Pencil, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useActionPermission } from "@/hooks/use-action-permission";
+import { useBackendMessage } from "@/hooks/use-backend-message";
 import { BANNER_POSITIONS } from "../constants";
 
 interface BannerFormDialogProps {
@@ -58,6 +60,7 @@ export function BannerFormDialog({
 }: BannerFormDialogProps) {
   const t = useTranslations("adminBanners");
   const tCommon = useTranslations("adminCommon");
+  const translateMessage = useBackendMessage();
   const router = useRouter();
   const { can } = useActionPermission();
   const isEdit = !!banner;
@@ -158,7 +161,11 @@ export function BannerFormDialog({
   const toastUploadError = (err: unknown) => {
     if (err instanceof ApiFail) {
       const detailMessage = err.response?.error?.details?.[0]?.message;
-      toastError({ message: detailMessage ?? t("uploadFailed") });
+      toastError({
+        message: detailMessage
+          ? translateMessage(detailMessage)
+          : t("uploadFailed"),
+      });
     } else {
       toastError({ message: t("uploadFailed") });
     }
@@ -167,6 +174,31 @@ export function BannerFormDialog({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!title.trim()) return;
+
+    const trimmedLinkUrl = linkUrl.trim();
+    if (trimmedLinkUrl) {
+      if (trimmedLinkUrl.length > 500) {
+        toastError({
+          message: translateMessage(BannerMessage.BANNER_LINK_URL_TOO_LONG),
+        });
+        return;
+      }
+      try {
+        new URL(trimmedLinkUrl);
+      } catch {
+        toastError({ message: translateMessage("Error.InvalidUrl") });
+        return;
+      }
+    }
+
+    const parsedStartDate = startDate ? new Date(startDate) : null;
+    const parsedEndDate = endDate ? new Date(endDate) : null;
+    if (parsedStartDate && parsedEndDate && parsedStartDate > parsedEndDate) {
+      toastError({
+        message: translateMessage(BannerMessage.BANNER_INVALID_DATE_RANGE),
+      });
+      return;
+    }
 
     setLoading(true);
     try {
@@ -191,10 +223,10 @@ export function BannerFormDialog({
       const common = {
         title: title.trim(),
         imageUrl: finalImageUrl,
-        linkUrl: linkUrl.trim() || null,
+        linkUrl: trimmedLinkUrl || null,
         position,
-        startDate: startDate ? new Date(startDate) : null,
-        endDate: endDate ? new Date(endDate) : null,
+        startDate: parsedStartDate,
+        endDate: parsedEndDate,
       };
 
       if (isEdit && banner) {
@@ -219,7 +251,7 @@ export function BannerFormDialog({
       if (err instanceof ApiFail) {
         const detailMessage = err.response?.error?.details?.[0]?.message;
         toastError({
-          message: detailMessage ?? fallback,
+          message: detailMessage ? translateMessage(detailMessage) : fallback,
         });
       } else {
         toastError({ message: fallback });
