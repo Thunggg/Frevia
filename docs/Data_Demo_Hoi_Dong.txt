@@ -1,0 +1,141 @@
+================================================================================
+FREVIA - BO DU LIEU DEMO TRUC TIEP TRUOC HOI DONG (COPY-PASTE SAN)
+================================================================================
+
+--------------------------------------------------------------------------------
+0. TAI KHOAN DEMO DA DUYET eKYC & THU MUC CV TEST
+--------------------------------------------------------------------------------
+- Client           : client@gmail.com           (Daniel Tran - eKYC APPROVED)
+- Freelancer chinh : freelancer@gmail.com       (Alex Nguyen - Full-stack Web - eKYC APPROVED)
+                     Skills: TypeScript, React, Next.js, Node.js, PostgreSQL
+                     Job Alert #2 dang bat (INSTANT, IN_APP):
+                       Keywords: Machine Learning Python Vector
+                       Skills  : Python, PostgreSQL, Docker
+- Freelancer phu   : phamkhavycm2004@gmail.com  (Pham Kha Vy - DevOps/PHP - eKYC APPROVED)
+- Admin            : admin@gmail.com            (Duyet Profile Revision sau khi Apply CV)
+
+- Thu muc CV tPhần mềm đã cài trên Windows nhưng không có file cài đặt.est  : D:\Documents\Book\Do_an\data-test
+  + 01_React_Developer.pdf / 01_React_Developer_VI.pdf   -> Khop Job 2
+  + 02_Data_Science.pdf    / 02_Data_Science_VI.pdf      -> Khop Job 1
+  + 03_Graphic_Designer.pdf / 03_Graphic_Designer_VI.pdf -> Khop Job 3
+
+================================================================================
+1. TEST CHOT CHAN TIENG ANH (FASTTEXT WEBASSEMBLY) KHI TAO JOB
+================================================================================
+[Case 1 - Tieng Viet pha tieng Anh -> BI CHAN NGAY]
+Tuyển Senior React Next.js TypeScript Developer làm việc remote
+
+[Case 2 - Tieng Viet khong dau -> BI CHAN BOI FASTTEXT]
+Tuyen lap trinh vien React Nextjs lam he thong quan ly ban hang
+
+================================================================================
+2. JOB 1 - KHOP JOB ALERT #2 (INSTANT) -> BAM PUBLISH LA NO CHUONG NGAY
+   (Cung khop AI Matching neu doi sang CV 02_Data_Science.pdf)
+================================================================================
+[THONG TIN TAO JOB - dang nhap client@gmail.com]
+- Title:
+Machine Learning Python Vector Search Pipeline Developer
+
+- Description:
+We are looking for a Machine Learning Python Vector Search specialist to build an end-to-end semantic retrieval service using Python, PostgreSQL with pgvector, and Docker. Responsibilities include embedding generation, hybrid reranking evaluation, containerization, and performance benchmarking for production workloads.
+
+- Category       : Machine Learning & AI
+- Skills         : Python, PostgreSQL, Docker
+- Budget Type    : FIXED_PRICE
+- Budget Min/Max : 1500 / 3000
+- Hiring Type    : SINGLE (1 vi tri)
+- Expiry Date    : 2027-01-12
+- Deadline       : 2027-01-31
+
+[PROPOSAL CHO JOB 1 - dang nhap freelancer@gmail.com (sau khi bam vao chuong Alert)]
+- Bid Amount     : 2200
+- Delivery Days  : 15
+- Cover Letter:
+Hello Daniel, I saw your job alert for the Machine Learning Python Vector Search pipeline and I am very excited to apply. I have hands-on experience building semantic search services with Python, PostgreSQL pgvector, and Docker, including multilingual embedding pipelines and hybrid reranking evaluation. I can deliver a clean, containerized production-ready solution within 15 days.
+
+================================================================================
+3. JOB 2 - PHU HOP CUC CAO VOI FREELANCER (freelancer@gmail.com) TREN AI MATCHING
+   (Khong gan PostgreSQL/Python/Docker de tach bach: chi top AI Matching, khong no nham Alert #2)
+================================================================================
+[THONG TIN TAO JOB - dang nhap client@gmail.com]
+- Title:
+Senior Full-Stack React Next.js and Node.js Web Application Developer
+
+- Description:
+We need a Senior Full-Stack Web Developer proficient in TypeScript, React, Next.js, and Node.js to build a responsive SaaS web platform from scratch. You will implement reusable frontend components, design clean REST APIs with Node.js, handle authentication and role-based permissions, and optimize page performance for production deployment.
+
+- Category       : Fullstack Development
+- Skills         : TypeScript, React, Next.js, Node.js
+- Budget Type    : FIXED_PRICE
+- Budget Min/Max : 1200 / 2400
+- Hiring Type    : SINGLE (1 vi tri)
+- Expiry Date    : 2027-01-15
+- Deadline       : 2027-02-02
+
+[TEST RAO CHAN PROPOSAL TREN JOB 2 (Budget 1200 - 2400, Deadline 2027-02-02)]
+- Test pha gia cuc doan (< budgetMin / 10 = 120) : nhap Bid = 100   -> BI CHAN
+- Test thoi gia cuc doan (> budgetMax * 10 = 24000): nhap Bid = 30000 -> BI CHAN
+- Test vuot deadline du an                       : nhap Days = 60   -> BI CHAN
+
+[PROPOSAL 2A - freelancer@gmail.com (Alex Nguyen) nop vao Job 2 -> Client bam ACCEPT]
+- Bid Amount     : 1800
+- Delivery Days  : 18
+- Cover Letter:
+Hello Daniel, I am Alex Nguyen, a Full-Stack Web Developer specializing in TypeScript, React, Next.js, and Node.js. I have built multiple SaaS web applications with reusable UI architectures, secure REST APIs, role-based access control, and performance optimization. I can deliver well-tested production code in 18 days within your budget and am ready to start immediately.
+
+- Sau khi Client bam Accept / Hire Proposal 2A:
+  + Job 2 tu chuyen OPEN -> IN_PROGRESS
+  + Tu sinh Contract (totalAmount = $1,800, phi nen tang Client 3% = $54)
+  + Tu sinh Milestone 1 (PENDING = $1,800)
+  + Chuong thong bao Freelancer rung ngay (PROPOSAL_ACCEPTED)
+
+[PROPOSAL 2B - phamkhavycm2004@gmail.com (TUY CHON: demo 2 ung vien canh tranh tren Job SINGLE)]
+- Bid Amount     : 1650
+- Delivery Days  : 20
+- Cover Letter:
+Hello Daniel, I am a full-stack and backend engineer with strong experience in Node.js API development, system integration, and production deployment. I can deliver the web platform and backend services reliably within 20 days. Looking forward to collaborating with your team.
+
+- Ghi chu: Khi Client bam Accept Alex Nguyen (Proposal 2A), Proposal 2B se TU DONG chuyen sang REJECTED trong cung transaction!
+
+================================================================================
+4. JOB 3 - KHONG PHU HOP VOI FREELANCER (freelancer@gmail.com) & KHONG KHOP ALERT
+   (Khac han nganh nghe - trung 0 ky nang voi Alex Nguyen & 0 tieu chi voi Alert #2, #3)
+   (Neu upload CV 03_Graphic_Designer.pdf va Admin duyet -> Job 3 se nhay len Top AI Matching!)
+================================================================================
+[THONG TIN TAO JOB - dang nhap client@gmail.com]
+- Title:
+Luxury Cosmetics Brand Identity and Packaging Graphic Designer
+
+- Description:
+We are seeking a creative Graphic Designer to craft a complete visual brand identity, logo suite, color palette, typography guide, and print-ready cosmetic box packaging. Deliverables must be provided in editable Adobe Photoshop and Figma source files with 3D packaging mockups ready for manufacturing.
+
+- Category       : Graphic Design
+- Skills         : Graphic Design, Figma, Adobe Photoshop
+- Budget Type    : FIXED_PRICE
+- Budget Min/Max : 400 / 900
+- Hiring Type    : SINGLE (1 vi tri)
+- Expiry Date    : 2027-01-15
+- Deadline       : 2027-02-02
+
+[PROPOSAL CHO JOB 3 - dung neu sau do test nop ho so sau khi doi CV Graphic Designer]
+- Bid Amount     : 650
+- Delivery Days  : 10
+- Cover Letter:
+Hello Daniel, I am a Graphic Designer experienced in luxury brand identity, typography systems, and print-ready cosmetic packaging design. I will deliver the complete logo suite, color palette, print dielines, and 3D mockups in editable Figma and Adobe Photoshop files within 10 days, including two rounds of revisions.
+
+================================================================================
+5. DU LIEU TAO MOI JOB ALERT & SAVED SEARCH (NEU HOI DONG YEU CAU TAO MOI)
+================================================================================
+[Tao Job Alert moi - freelancer@gmail.com (khop ngay voi Job 2 o muc 3)]
+- Name      : Full-Stack Next.js & Node.js Roles
+- Keywords  : Next.js Node.js SaaS
+- Skills    : TypeScript, React, Next.js, Node.js
+- Frequency : INSTANT
+- Channels  : IN_APP (va EMAIL neu muon)
+
+[Tao Saved Search moi - trang /freelancer/search/jobs]
+- Keyword   : Next.js
+- Skills    : TypeScript, React
+- Budget    : $1,000 - $5,000
+- Save Name : Next.js TypeScript High-Budget
+================================================================================
