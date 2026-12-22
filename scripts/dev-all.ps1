@@ -2,7 +2,9 @@ param(
   # Only start AI services + watchdog, skip turbo dev (used for testing).
   [switch]$NoDev,
   # Stop all 3 AI services and the background watchdog.
-  [switch]$StopAi
+  [switch]$StopAi,
+  # Run Web + API + CVMatching against local PostgreSQL 17 (127.0.0.1:5432/frevia) instead of Supabase.
+  [switch]$LocalDb
 )
 
 $ErrorActionPreference = 'Stop'
@@ -163,18 +165,61 @@ function Get-InfisicalDbUrl {
   return ""
 }
 
+function Load-EnvFileIntoMap {
+  param([string]$FilePath)
+  $map = [ordered]@{}
+  if (-not (Test-Path $FilePath)) { return $map }
+  foreach ($line in (Get-Content $FilePath)) {
+    if (-not $line) { continue }
+    $trimmed = $line.Trim()
+    if (-not $trimmed -or $trimmed.StartsWith('#')) { continue }
+    $idx = $trimmed.IndexOf('=')
+    if ($idx -le 0) { continue }
+    $k = $trimmed.Substring(0, $idx).Trim()
+    $v = $trimmed.Substring($idx + 1).Trim()
+    if (($v.StartsWith("'") -and $v.EndsWith("'")) -or ($v.StartsWith('"') -and $v.EndsWith('"'))) {
+      if ($v.Length -ge 2) { $v = $v.Substring(1, $v.Length - 2) }
+    }
+    $map[$k] = $v
+  }
+  return $map
+}
+
+function Get-LocalPgUrl {
+  $envDockerPath = Join-Path $workspaceRoot ".env.docker"
+  $dockerMap = Load-EnvFileIntoMap -FilePath $envDockerPath
+  foreach ($key in @("DATABASE_URL", "DIRECT_URL")) {
+    if ($dockerMap.Contains($key) -and $dockerMap[$key] -match 'host\.docker\.internal|127\.0\.0\.1|localhost') {
+      return ($dockerMap[$key] -replace 'host\.docker\.internal', '127.0.0.1')
+    }
+  }
+  return "postgresql://postgres:1233@127.0.0.1:5432/frevia"
+}
+
 # Keep Ollama models hot in RAM/VRAM indefinitely so idle gaps never cause unload timeouts
 $env:OLLAMA_KEEP_ALIVE = "-1"
 
-# Resolve shared Supabase/Postgres URL for CVMatching pgvector retrieval if not set in apps/ai/.env
+# Resolve PostgreSQL URL for CVMatching pgvector retrieval
 $cvEnv = @{ PORT = "8002"; PYTHONPATH = $cvSrc; OLLAMA_KEEP_ALIVE = "-1"; HF_HUB_DISABLE_XET = "1" }
-$cvEnvFile = Join-Path $cvDir ".env"
-$hasCvDb = (Test-Path $cvEnvFile) -and ((Select-String -Path $cvEnvFile -Pattern '^\s*(DATABASE_URL|DIRECT_URL)\s*=\s*\S+' -Quiet) -eq $true)
-if (-not $hasCvDb) {
-  $infDbUrl = Get-InfisicalDbUrl
-  if ($infDbUrl) {
-    $cvEnv["DATABASE_URL"] = $infDbUrl
-    Write-Host "[dev:all] Injected shared PostgreSQL pgvector DATABASE_URL for CVMatching." -ForegroundColor DarkCyan
+if ($LocalDb) {
+  $localPgUrl = Get-LocalPgUrl
+  $cvEnv["DATABASE_URL"] = $localPgUrl
+  $dockerEnvMap = Load-EnvFileIntoMap -FilePath (Join-Path $workspaceRoot ".env.docker")
+  foreach ($k in @("LLM_PROVIDER", "GEMINI_API_KEY", "GEMINI_MODEL", "OLLAMA_MODEL")) {
+    if ($dockerEnvMap.Contains($k) -and $dockerEnvMap[$k]) {
+      $cvEnv[$k] = $dockerEnvMap[$k]
+    }
+  }
+  Write-Host "[dev:all] Using LOCAL PostgreSQL 17 for CVMatching (127.0.0.1:5432/frevia)." -ForegroundColor Green
+} else {
+  $cvEnvFile = Join-Path $cvDir ".env"
+  $hasCvDb = (Test-Path $cvEnvFile) -and ((Select-String -Path $cvEnvFile -Pattern '^\s*(DATABASE_URL|DIRECT_URL)\s*=\s*\S+' -Quiet) -eq $true)
+  if (-not $hasCvDb) {
+    $infDbUrl = Get-InfisicalDbUrl
+    if ($infDbUrl) {
+      $cvEnv["DATABASE_URL"] = $infDbUrl
+      Write-Host "[dev:all] Injected shared PostgreSQL pgvector DATABASE_URL for CVMatching." -ForegroundColor DarkCyan
+    }
   }
 }
 
@@ -211,8 +256,10 @@ Ensure-AiService `
 # Start background keep-alive & auto-restart watchdog so idle services stay warm and self-heal
 $watchdogScript = Join-Path $PSScriptRoot "ai-watchdog.ps1"
 if (Test-Path $watchdogScript) {
+  $wdArgs = @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", $watchdogScript, "-IntervalSeconds", "30")
+  if ($LocalDb) { $wdArgs += "-LocalDb" }
   Start-Process -FilePath "powershell" `
-    -ArgumentList @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", $watchdogScript, "-IntervalSeconds", "30") `
+    -ArgumentList $wdArgs `
     -WorkingDirectory $freviaRoot `
     -WindowStyle Hidden
   Write-Host "[dev:all] AI keep-alive & auto-restart watchdog active (30s interval)." -ForegroundColor Green
@@ -230,6 +277,48 @@ $env:FREVIA_AI_URL = "http://127.0.0.1:8002"
 $env:FREVIA_LOCAL_AI_MODERATION_URL = "http://127.0.0.1:8000/api/v1"
 $env:FREVIA_LOCAL_AI_SERVICE_URL = "http://127.0.0.1:8001"
 $env:FREVIA_LOCAL_AI_MATCHING_URL = "http://127.0.0.1:8002"
+
+if ($LocalDb) {
+  # Load non-DB secrets from .env.docker (or Infisical fallback), then force local PostgreSQL 17
+  $envDockerPath = Join-Path $workspaceRoot ".env.docker"
+  $localEnvMap = Load-EnvFileIntoMap -FilePath $envDockerPath
+  if ($localEnvMap.Count -eq 0) {
+    $prevEap = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    $rawApi = & cmd /c "cd /d `"$freviaRoot`" && infisical export --env=dev --path=/api --format=dotenv 2>nul"
+    $rawWeb = & cmd /c "cd /d `"$freviaRoot`" && infisical export --env=dev --path=/web --format=dotenv 2>nul"
+    $ErrorActionPreference = $prevEap
+    foreach ($line in @($rawApi) + @($rawWeb)) {
+      if (-not $line -or $line.Trim().StartsWith('#')) { continue }
+      $idx = $line.IndexOf('=')
+      if ($idx -le 0) { continue }
+      $k = $line.Substring(0, $idx).Trim()
+      $v = $line.Substring($idx + 1).Trim().Trim("'").Trim('"')
+      $localEnvMap[$k] = $v
+    }
+  }
+  foreach ($k in $localEnvMap.Keys) {
+    [System.Environment]::SetEnvironmentVariable($k, $localEnvMap[$k], "Process")
+  }
+
+  $localPgUrl = Get-LocalPgUrl
+  $env:DATABASE_URL = $localPgUrl
+  $env:DIRECT_URL = $localPgUrl
+  $env:PORT = "3002"
+  $env:NODE_ENV = "development"
+  $env:APP_URL = "http://localhost:3001"
+  $env:NEXT_URL = "http://localhost:3001"
+  $env:NESTJS_API_URL = "http://localhost:3002"
+  $env:NEXT_PUBLIC_SOCKET_URL = "http://localhost:3002"
+  $env:AI_MODERATION_URL = "http://127.0.0.1:8000/api/v1"
+  $env:AI_SERVICE_URL = "http://127.0.0.1:8001"
+  $env:FREVIA_AI_MATCHING_URL = "http://127.0.0.1:8002"
+  $env:FREVIA_AI_URL = "http://127.0.0.1:8002"
+
+  Write-Host "[dev:all] Starting turbo dev:local (web :3001 + api :3002) with LOCAL PostgreSQL 17..." -ForegroundColor Green
+  pnpm exec turbo run dev:local
+  exit $LASTEXITCODE
+}
 
 Write-Host "[dev:all] Starting turbo dev (web + api)..." -ForegroundColor Cyan
 pnpm run dev

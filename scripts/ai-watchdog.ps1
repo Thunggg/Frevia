@@ -1,5 +1,6 @@
 param(
-  [int]$IntervalSeconds = 30
+  [int]$IntervalSeconds = 30,
+  [switch]$LocalDb
 )
 
 $ErrorActionPreference = 'Continue'
@@ -45,23 +46,40 @@ $cvDir = Join-Path $cvRepo "apps\ai"
 $cvSrc = Join-Path $cvRepo "src"
 
 $cvExtraEnv = @{ PORT = "8002"; PYTHONPATH = $cvSrc; OLLAMA_KEEP_ALIVE = "-1"; HF_HUB_DISABLE_XET = "1" }
-$cvEnvFile = Join-Path $cvDir ".env"
-$hasCvDb = (Test-Path $cvEnvFile) -and ((Select-String -Path $cvEnvFile -Pattern '^\s*(DATABASE_URL|DIRECT_URL)\s*=\s*\S+' -Quiet) -eq $true)
-if (-not $hasCvDb) {
-  try {
-    # Use cmd /c with `2>nul` so PowerShell 5.1 neither swallows `--` nor fails on Infisical stderr banners.
-    $rawDb = & cmd /c "cd /d `"$freviaRoot`" && infisical export --env=dev --path=/api --format=dotenv 2>nul"
-    foreach ($key in @("DATABASE_URL", "DIRECT_URL")) {
-      $match = ($rawDb | Where-Object { $_ -match "^$key=.+" } | Select-Object -First 1)
-      if ($match) {
-        $val = ($match -replace "^$key=", "").Trim().Trim("'").Trim('"')
-        if ($val -match '^postgres') {
-          $cvExtraEnv["DATABASE_URL"] = $val
+if ($LocalDb) {
+  $localPgUrl = "postgresql://postgres:1233@127.0.0.1:5432/frevia"
+  $envDockerPath = Join-Path $workspaceRoot ".env.docker"
+  if (Test-Path $envDockerPath) {
+    foreach ($line in (Get-Content $envDockerPath)) {
+      if ($line -match '^\s*(DATABASE_URL|DIRECT_URL)\s*=\s*(.+)$') {
+        $val = $Matches[2].Trim().Trim("'").Trim('"')
+        if ($val -match 'host\.docker\.internal|127\.0\.0\.1|localhost') {
+          $localPgUrl = $val -replace 'host\.docker\.internal', '127.0.0.1'
           break
         }
       }
     }
-  } catch {}
+  }
+  $cvExtraEnv["DATABASE_URL"] = $localPgUrl
+} else {
+  $cvEnvFile = Join-Path $cvDir ".env"
+  $hasCvDb = (Test-Path $cvEnvFile) -and ((Select-String -Path $cvEnvFile -Pattern '^\s*(DATABASE_URL|DIRECT_URL)\s*=\s*\S+' -Quiet) -eq $true)
+  if (-not $hasCvDb) {
+    try {
+      # Use cmd /c with `2>nul` so PowerShell 5.1 neither swallows `--` nor fails on Infisical stderr banners.
+      $rawDb = & cmd /c "cd /d `"$freviaRoot`" && infisical export --env=dev --path=/api --format=dotenv 2>nul"
+      foreach ($key in @("DATABASE_URL", "DIRECT_URL")) {
+        $match = ($rawDb | Where-Object { $_ -match "^$key=.+" } | Select-Object -First 1)
+        if ($match) {
+          $val = ($match -replace "^$key=", "").Trim().Trim("'").Trim('"')
+          if ($val -match '^postgres') {
+            $cvExtraEnv["DATABASE_URL"] = $val
+            break
+          }
+        }
+      }
+    } catch {}
+  }
 }
 
 $now = Get-Date

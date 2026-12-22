@@ -1,13 +1,17 @@
 C:\Users\Lenovo\AppData\Local\Programs\Python\Python311\Lib\site-packages\peft\import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
   warnings.warn(
 INFO:app.main:LLM provider=gemini model=gemini-3.5-flash-lite
-INFO:     Started server process [27532]
+INFO:     Started server process [13216]
 INFO:     Waiting for application startup.
+Fetching 30 files:   0%|          | 0/30 [00:00<?, ?it/s]C:\Users\Lenovo\AppData\Local\Programs\Python\Python311\Lib\site-packages\huggingface_hub\file_download.py:143: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\Lenovo\.cache\huggingface\hub\models--BAAI--bge-m3. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+Fetching 30 files:   3%|3         | 1/30 [00:00<00:26,  1.09it/s]Fetching 30 files:  13%|#3        | 4/30 [00:01<00:11,  2.22it/s]Fetching 30 files:  60%|######    | 18/30 [00:02<00:01,  8.90it/s]Fetching 30 files:  60%|######    | 18/30 [00:20<00:01,  8.90it/s]Fetching 30 files:  63%|######3   | 19/30 [02:42<02:20, 12.74s/it]Fetching 30 files:  80%|########  | 24/30 [03:43<01:15, 12.55s/it]Fetching 30 files: 100%|##########| 30/30 [03:43<00:00,  7.44s/it]
 INFO:sentence_transformers.SentenceTransformer:Load pretrained SentenceTransformer: C:\Users\Lenovo\.cache\huggingface\hub\models--BAAI--bge-m3\snapshots\5617a9f61b028005a4858fdac845db406aefb181
 INFO:app.main:warmed up embedding model BAAI/bge-m3
 INFO:app.processing:processing worker started (poll=1.0s, max_attempts=3)
 INFO:     Application startup complete.
 INFO:     Uvicorn running on http://127.0.0.1:8002 (Press CTRL+C to quit)
-INFO:app.pg_vector_store:preloaded 344 pgvector section_embeddings into memory cache
+INFO:app.pg_vector_store:preloaded 342 pgvector section_embeddings into memory cache
 WARNING:app.security:INTERNAL_API_KEY ch\u01b0a c\u1ea5u hình: /internal/* \u0111ang m\u1edf (ch\u1ec9 dùng cho dev).
 INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"

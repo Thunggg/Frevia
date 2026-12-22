@@ -34,6 +34,12 @@
       "cache": false,
       "persistent": true,
       "envMode": "loose"
+    },
+    "dev:local": {
+      "dependsOn": ["^build"],
+      "cache": false,
+      "persistent": true,
+      "envMode": "loose"
     }
   }
 }
