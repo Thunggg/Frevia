@@ -1,0 +1,106 @@
+% =============================================================================
+% PART B - FREELANCER PORTFOLIO MANAGEMENT & NOTIFICATION CENTER
+% =============================================================================
+
+\newpage
+\subsection{Freelancer Portfolio Management \& Notification Center}
+
+This section documents how Freelancers maintain their showcased portfolio projects under the Professional Profile tab, and how Freelancers and Clients open, review, filter, mark as read, and delete in-app alerts inside the Notification Center.
+
+% -----------------------------------------------------------------------------
+\subsubsection{M4.01 -- Manage Freelancer Portfolio (Create, Edit, Ordering, and Delete)}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Screen Name \& Route Path:}\newline Professional Settings Tab -- \texttt{/freelancer/profile?tab=professional}.
+  \item \textbf{Target Actor:} Freelancer.
+  \item \textbf{Preconditions:} Signed in with the \texttt{FREELANCER} active role and profile permissions (\texttt{POST /api/profiles/:id/portfolios}, \texttt{PUT /api/profiles/portfolios/:id}, \texttt{DELETE /api/profiles/portfolios/:id}).
+  \item \textbf{Purpose:} Showcase completed work samples, descriptions, technology stacks, and live project links in the Freelancer profile.
+\end{itemize}
+\guide{Release note: Portfolio items are ordered automatically in reverse chronological creation order (\texttt{createdAt DESC}), with newly created projects appearing first in the grid. Manual drag-and-drop or custom display-order sorting is not available in the current application release.}
+\paragraph{Screen-Transition Workflow:} Freelancer Profile (\texttt{/freelancer/profile}) $\rightarrow$ \textbf{Professional} tab $\rightarrow$ \textbf{Portfolio} section $\rightarrow$ \textbf{Add portfolio} / \textbf{Edit} / Delete modal $\rightarrow$ updated grid and profile strength.
+
+\begin{figure}[H]\centering
+  \includegraphics[width=0.90\textwidth]{images/freelancer/m4_01_portfolio_section.png}
+  \caption{Portfolio management panel at \texttt{/freelancer/profile?tab=professional} with Create, Edit, and Delete controls}
+  \label{fig:r6_m4_01_portfolio_section}
+\end{figure}
+
+\begin{figure}[H]\centering
+  \includegraphics[width=0.86\textwidth]{images/freelancer/m4_01b_portfolio_add_edit_modal.png}
+  \caption{Add/Edit portfolio dialog with Project title, Description, Technologies, and Project URL fields}
+  \label{fig:r6_m4_01b_portfolio_modal}
+\end{figure}
+
+\begin{figure}[H]\centering
+  \includegraphics[width=0.82\textwidth]{images/freelancer/m4_01c_portfolio_delete_dialog.png}
+  \caption{Delete portfolio confirmation dialog (\textit{Delete this portfolio?})}
+  \label{fig:r6_m4_01c_portfolio_delete}
+\end{figure}
+
+\paragraph{Step-by-Step User Instructions:}
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \rbadge{1} \textbf{Open the Portfolio Modal (\textit{Add portfolio}):} Navigate to \texttt{/freelancer/profile}, switch to the \textbf{Professional} tab (\texttt{?tab=professional}), scroll to the \textbf{Portfolio} panel, and click \textbf{+ Add portfolio} (Figure~\ref{fig:r6_m4_01_portfolio_section}).
+  \item \rbadge{2} \textbf{Fill Project Details and Create (\textit{Add portfolio} dialog):} As shown in Figure~\ref{fig:r6_m4_01b_portfolio_modal}, enter the required \textbf{Project title} (\rbadge{1}), optional \textbf{Description} (\rbadge{2}), comma-separated \textbf{Technologies} up to 20 items (\rbadge{3}), and optional \textbf{Project URL} (\rbadge{4}), then click \textbf{Save changes} (\rbadge{5}). The created project is placed at the top of the two-column grid (\rbadge{2} in Figure~\ref{fig:r6_m4_01_portfolio_section}) and updates \textbf{Profile strength}.
+  \item \rbadge{3} \textbf{Edit an Existing Project (\textit{Edit}):} Click \textbf{Edit} on the target portfolio card (Figure~\ref{fig:r6_m4_01_portfolio_section}, \rbadge{3}) to reopen the dialog pre-filled with saved values, update any fields, and click \textbf{Save changes}.
+  \item \rbadge{4} \textbf{Portfolio Ordering (\textit{Sort Order}):} Items are displayed automatically from newest to oldest creation time (\texttt{createdAt DESC}, Figure~\ref{fig:r6_m4_01_portfolio_section}, \rbadge{2}). Manual drag-and-drop or custom display-order controls are not supported in the current release.
+  \item \rbadge{5} \textbf{Delete a Portfolio Project (\textit{Trash icon}):} Click the red trash icon button on the target card (Figure~\ref{fig:r6_m4_01_portfolio_section}, \rbadge{4}). In the \textit{Delete this portfolio?} confirmation dialog (Figure~\ref{fig:r6_m4_01c_portfolio_delete}), verify the item title (\rbadge{1}) and click \textbf{Confirm delete} (\rbadge{2}) to remove it (or click \textbf{Cancel} to keep it).
+\end{enumerate}
+
+\paragraph{Expected Output \& Exception Handling:}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Expected result:} Created, updated, and deleted items synchronize immediately in the portfolio grid and trigger toast feedback (\textit{"Portfolio created successfully."}, \textit{"Portfolio updated successfully."}, \textit{"Portfolio deleted."}).
+  \item \textbf{Troubleshooting \& Common Messages:}
+    \begin{itemize}
+      \item Submitting without a title displays \textit{"Portfolio title is required."} and blocks submission.
+      \item Non-freelancer profiles or unauthorized accounts cannot modify another Freelancer's portfolio items.
+    \end{itemize}
+\end{itemize}
+
+% -----------------------------------------------------------------------------
+\newpage
+\subsubsection{M4.02 -- Notification Center (Open, Review, Mark Read, and Delete)}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Screen Name \& Route Path:}\newline Notification Center -- \texttt{/freelancer/notifications}, \texttt{/client/notifications}, or \texttt{/notifications} (auto-redirects by active role).
+  \item \textbf{Target Actor:} Freelancer or Client.
+  \item \textbf{Preconditions:} Signed in with the \texttt{FREELANCER} or \texttt{CLIENT} role and notification permissions (\texttt{GET /api/notifications}, \texttt{PATCH /api/notifications/:id/read}, \texttt{PATCH /api/notifications/read-all}, \texttt{DELETE /api/notifications/:id}).
+  \item \textbf{Purpose:} Open system alerts, review and filter unread vs.\ read history, mark alerts as read individually or in bulk, and remove obsolete notifications.
+\end{itemize}
+\guide{Access boundary note: \texttt{ADMIN}, \texttt{EXPERT}, and custom staff roles are redirected to \texttt{/access-denied} when accessing \texttt{/notifications}. Unauthenticated visitors are redirected to \texttt{/login?redirect=/notifications}.}
+\paragraph{Screen-Transition Workflow:} Sidebar \textbf{Notifications} menu $\rightarrow$ Notification Center (\textbf{All} / \textbf{Unread} / \textbf{Read} tabs) $\rightarrow$ \textbf{View details} / \textbf{Mark all read} / \textbf{Select} \& \textbf{Delete} confirmation.
+
+\begin{figure}[H]\centering
+  \includegraphics[width=0.90\textwidth]{images/freelancer/m4_02_notification_center.png}
+  \caption{Notification Center inbox at \texttt{/freelancer/notifications} showing sidebar entry, filter tabs, Mark all read, View details, and Delete actions}
+  \label{fig:r6_m4_02_notification_center}
+\end{figure}
+
+\begin{figure}[H]\centering
+  \includegraphics[width=0.90\textwidth]{images/freelancer/m4_02b_notification_select_mode.png}
+  \caption{Notification Center batch selection toolbar with Select all, Delete (N), and Cancel controls}
+  \label{fig:r6_m4_02b_notification_select}
+\end{figure}
+
+\paragraph{Step-by-Step User Instructions:}
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \rbadge{1} \textbf{Open the Notification Center:} Click \textbf{Notifications} in the left workspace sidebar (showing the live unread badge count; Figure~\ref{fig:r6_m4_02_notification_center}, \rbadge{1}) to open \texttt{/freelancer/notifications} or \texttt{/client/notifications}, or visit \texttt{/notifications} to redirect automatically based on your active role.
+  \item \rbadge{2} \textbf{Review and Filter Notifications:} Switch between the \textbf{All}, \textbf{Unread}, and \textbf{Read} tabs (Figure~\ref{fig:r6_m4_02_notification_center}, \rbadge{2}) to inspect unread counts, event icons, \textbf{New} badges, message summaries, and timestamps. Click \textbf{View details} (\rbadge{4}) on any row that carries a resource link to jump directly to the related job, proposal, contract, milestone, or conversation.
+  \item \rbadge{3} \textbf{Mark Notifications as Read:}
+    \begin{itemize}
+      \item \textbf{Single notification:} Click anywhere on an unread notification row or click its \textbf{View details} link (Figure~\ref{fig:r6_m4_02_notification_center}, \rbadge{4}) to mark that alert as read (\texttt{PATCH /api/notifications/:id/read}).
+      \item \textbf{All notifications:} Click \textbf{Mark all read} in the top-right header (Figure~\ref{fig:r6_m4_02_notification_center}, \rbadge{3}) when unread alerts exist to mark every notification read (\texttt{PATCH /api/notifications/read-all}).
+    \end{itemize}
+  \item \rbadge{4} \textbf{Delete Notifications:}
+    \begin{itemize}
+      \item \textbf{Single notification:} Click the trash icon button on the right side of any notification row (Figure~\ref{fig:r6_m4_02_notification_center}, \rbadge{5}) to remove it immediately (\texttt{DELETE /api/notifications/:id}).
+      \item \textbf{Batch delete:} Click \textbf{Select} above the feed to activate selection mode (Figure~\ref{fig:r6_m4_02b_notification_select}). Use \textbf{Select all} (\rbadge{1}) or check individual notifications (\rbadge{2}), click \textbf{Delete (N)} (\rbadge{3}), and confirm inside the \textit{Delete selected notifications?} dialog (or click \textbf{Cancel} (\rbadge{4}) to exit selection mode without deleting).
+    \end{itemize}
+\end{enumerate}
+
+\paragraph{Expected Output \& Exception Handling:}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Expected result:} Unread sidebar badges, tab counters, and list rows update immediately; marking all read displays \textit{"All notifications marked read."}; empty tabs render \textit{"All caught up!"}, \textit{"No read notifications"}, or \textit{"No notifications yet"}.
+  \item \textbf{Troubleshooting \& Common Messages:}
+    \begin{itemize}
+      \item If loading fails, the panel renders \textit{"Notifications could not be loaded"} with a retry button.
+      \item If batch deletion encounters partial failures, an error toast notifies you without hiding undeleted items.
+    \end{itemize}
+\end{itemize}
