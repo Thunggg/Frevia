@@ -1,4 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
+import { fetchAiWithRetry } from './ai-http.util';
 
 export interface ModerationRequest {
   text: string;
@@ -33,7 +34,9 @@ export class AIModerationService {
 
   constructor() {
     const rawUrl = (
-      process.env.AI_MODERATION_URL || 'http://127.0.0.1:8000/api/v1'
+      process.env.FREVIA_LOCAL_AI_MODERATION_URL ||
+      process.env.AI_MODERATION_URL ||
+      'http://127.0.0.1:8000/api/v1'
     ).replace(/\/+$/, '');
     this.baseUrl = rawUrl.endsWith('/api/v1') ? rawUrl : `${rawUrl}/api/v1`;
     this.timeout = parseInt(
@@ -52,14 +55,14 @@ export class AIModerationService {
     request: ModerationRequest,
   ): Promise<ModerationResponse> {
     try {
-      const response = await fetch(`${this.baseUrl}/moderate`, {
+      const response = await fetchAiWithRetry(`${this.baseUrl}/moderate`, () => ({
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(request),
         signal: AbortSignal.timeout(this.timeout),
-      });
+      }));
 
       if (!response.ok) {
         throw new Error(
@@ -92,14 +95,17 @@ export class AIModerationService {
     requests: ModerationRequest[],
   ): Promise<ModerationResponse[]> {
     try {
-      const response = await fetch(`${this.baseUrl}/moderate/batch`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ items: requests }),
-        signal: AbortSignal.timeout(this.timeout * 2),
-      });
+      const response = await fetchAiWithRetry(
+        `${this.baseUrl}/moderate/batch`,
+        () => ({
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ items: requests }),
+          signal: AbortSignal.timeout(this.timeout * 2),
+        }),
+      );
 
       if (!response.ok) {
         throw new Error(

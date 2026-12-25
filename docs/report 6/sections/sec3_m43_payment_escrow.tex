@@ -1,5 +1,5 @@
 % =============================================================================
-% PART B - MODULE 43: PAYMENTS, STRIPE ESCROW & CONNECT PAYOUTS (UC-45.01 - 45.13)
+% PART B - MODULE 43: PAYMENTS, STRIPE ESCROW & CONNECT PAYOUTS (UC-45.01 - 45.10)
 % In Charge: Vo Nhut Tin (CE180619)
 % =============================================================================
 
@@ -156,7 +156,7 @@ The Payments \& Stripe Escrow module manages PCI-compliant card storage, Stripe 
 \end{enumerate}
 \Needspace{6\baselineskip}\paragraph{After You Submit (Result \& Troubleshooting):}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-  \item \textbf{What Happens Next:} Upon Checkout/Intent completion and automatic PaymentIntent sync (\texttt{UC-45.11}), the contract transitions to \texttt{PENDING\_SIGN}. If the Freelancer declines or the contract expires, the hold auto-releases with \$0 refund fee.
+  \item \textbf{What Happens Next:} Upon Checkout/Intent completion and automatic backend PaymentIntent sync (safeguarding \texttt{UC-45.06}), the contract transitions to \texttt{PENDING\_SIGN}. If the Freelancer declines or the contract expires, the hold auto-releases with \$0 refund fee.
   \item \textbf{Troubleshooting \& Common Messages:} At least one milestone must remain selected before Checkout initiation is permitted.
 \end{itemize}
 
@@ -182,7 +182,7 @@ The Payments \& Stripe Escrow module manages PCI-compliant card storage, Stripe 
 \end{enumerate}
 \Needspace{6\baselineskip}\paragraph{After You Submit (Result \& Troubleshooting):}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-  \item \textbf{What Happens Next:} Both return-URL Checkout Session Sync (\texttt{UC-45.12}) and Stripe Webhook verification (\texttt{UC-45.13}) reconcile payment state immediately, transitioning the milestone to \texttt{FUNDED} (\textit{Escrow Funded}).
+  \item \textbf{What Happens Next:} Both return-URL Checkout Session Sync and Stripe Webhook verification (automated backend safeguards for \texttt{UC-45.07}) reconcile payment state immediately, transitioning the milestone to \texttt{FUNDED} (\textit{Escrow Funded}).
   \item \textbf{Troubleshooting \& Common Messages:} In sandbox testing, use Stripe test cards (e.g., \texttt{4242~4242...}); declined cards stay on Checkout for retry without altering escrow balances.
 \end{itemize}
 
@@ -209,7 +209,7 @@ The Payments \& Stripe Escrow module manages PCI-compliant card storage, Stripe 
 \Needspace{6\baselineskip}\paragraph{After You Submit (Result \& Troubleshooting):}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{What Happens Next:} Funds lock safely inside platform Escrow, unlocking \textbf{Start Work} for the Freelancer and recording a \textit{DEPOSIT} ledger entry.
-  \item \textbf{Troubleshooting \& Common Messages:} If 3D Secure authentication is required by the card issuer, PaymentIntent Sync (\texttt{UC-45.11}) reconciles completion immediately upon modal dismissal.
+  \item \textbf{Troubleshooting \& Common Messages:} If 3D Secure authentication is required by the card issuer, automated PaymentIntent Sync (safeguarding \texttt{UC-45.08}) reconciles completion immediately upon modal dismissal.
 \end{itemize}
 
 % -----------------------------------------------------------------------------
@@ -240,7 +240,7 @@ The Payments \& Stripe Escrow module manages PCI-compliant card storage, Stripe 
 
 % -----------------------------------------------------------------------------
 \newpage
-\subsubsection[M43.10 -- Payment History & Sync (UC-45.10--45.13)]{M43.10 -- View Payment Transactions History \& Automated Sync (UC-45.10 to UC-45.13)}
+\subsubsection[M43.10 -- Payment History \& Sync (UC-45.10)]{M43.10 -- View Payment Transactions History \& Automated Sync (UC-45.10)}
 
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{Screen Name \& Route Path:} Billing \& Payments Ledger -- \texttt{/client/\allowbreak{}payments} or \texttt{/freelancer/\allowbreak{}payments}.
@@ -261,6 +261,6 @@ The Payments \& Stripe Escrow module manages PCI-compliant card storage, Stripe 
 \end{enumerate}
 \Needspace{6\baselineskip}\paragraph{After You Submit (Result \& Troubleshooting):}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-  \item \textbf{What Happens Next:} All ledger movements synchronize reliably via three automated backend safeguards: \textbf{Sync Payment Intent Status (\texttt{UC-45.11})} after 3DS verification, \textbf{Sync Checkout Session Status (\texttt{UC-45.12})} on Stripe return redirects, and \textbf{Stripe Webhook Events (\texttt{UC-45.13})} verifying \texttt{stripe-signature} HMAC SHA-256 events server-to-server.
+  \item \textbf{What Happens Next:} All ledger movements (\texttt{UC-45.10}) synchronize reliably via three automated backend safeguards supporting \texttt{UC-45.06}--\texttt{UC-45.09}: \textbf{Sync Payment Intent Status} after 3DS verification, \textbf{Sync Checkout Session Status} on Stripe return redirects, and \textbf{Stripe Webhook Events} verifying \texttt{stripe-signature} HMAC SHA-256 events server-to-server.
   \item \textbf{Troubleshooting \& Common Messages:} If a payment appears briefly pending immediately after returning from Stripe Checkout, wait a few seconds or reload the Billing/Contract view to trigger fallback session reconciliation automatically.
 \end{itemize}

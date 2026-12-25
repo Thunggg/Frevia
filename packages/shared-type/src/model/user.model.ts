@@ -156,6 +156,7 @@ export const GetMeProfileSchema = z.object({
   id: z.number(),
   displayName: z.string().nullable(),
   avatarUrl: z.string().nullable(),
+  profileCompletionPercent: z.number().min(0).max(100).default(0),
 });
 
 export const GetMeRoleSchema = z.object({

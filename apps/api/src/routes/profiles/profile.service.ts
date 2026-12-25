@@ -151,6 +151,7 @@ export class ProfileService {
       documentType: 'CV',
       documentId: freelancerDocId,
     });
+    this.cacheService?.del(`${AUTH_ME_CACHE_PREFIX}${userId}`);
     const isProtectedUrl =
       cv.cvUrl?.startsWith('local://') ||
       cv.cvUrl?.startsWith('cloudinary-auth://');
@@ -899,6 +900,8 @@ export class ProfileService {
     });
     if (!result) throw CvAnalysisNotPendingException();
 
+    this.cacheService?.del(`${AUTH_ME_CACHE_PREFIX}${userId}`);
+
     return {
       message: ProfileMessage.PROFILE_REVISION_SUBMITTED,
       status: 'CONFIRMED' as const,
@@ -1183,6 +1186,7 @@ export class ProfileService {
       documentType: 'CV',
       documentId: profile.freelancerProfile?.id ?? profile.id,
     });
+    this.cacheService?.del(`${AUTH_ME_CACHE_PREFIX}${currentUserId}`);
     return result;
   }
 
@@ -1202,6 +1206,7 @@ export class ProfileService {
       documentType: 'CV',
       documentId: skill.freelancerProfile.id ?? skill.freelancerProfile.profile.id,
     });
+    this.cacheService?.del(`${AUTH_ME_CACHE_PREFIX}${currentUserId}`);
     return result;
   }
 }
