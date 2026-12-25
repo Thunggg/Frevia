@@ -49,6 +49,73 @@ Here, $S_{\text{semantic}}$ blends full-document cosine similarity (40\%) with a
 \end{tabularx}
 \end{table}
 
+\begin{newhl}
+\paragraph*{d. Detailed Weight Justification: AHP Cold-Start Derivation, Design Inequalities, and Boundary Verification}
+Because the initial release operates in a cold-start regime without historical click-through or hire telemetry, the deployed weights ($0.40/0.35/0.15/0.05/0.05$) are established through a three-part methodological justification rather than ad-hoc assignment: (i)~parameter-level marketplace rationale and algebraic dominance inequalities, (ii)~structured Analytic Hierarchy Process (AHP) consistency verification (Saaty, 1980), and (iii)~policy-invariant boundary verification against alternative weight vectors (complemented by leak-free benchmark sensitivity sweeps and Learning-to-Rank cross-checks in Report~5, Section~5.4).
+
+\textbf{1. Parameter-by-Parameter Rationale and Algebraic Design Constraints:}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Semantic ($0.40$, highest):} Receives the largest share because \texttt{BAAI/bge-m3} section-aware cosine similarity captures cross-lingual Vietnamese--English equivalence, project domain context, and implicit competencies even when explicit skill tags are incomplete or phrased differently.
+  \item \textbf{Skills ($0.35$, second highest):} Complements semantic embeddings with deterministic technical precision (80\% required / 20\% optional, plus \texttt{must\_have\_penalty} when fewer than 50\% of required skills match). Pure embedding similarity can assign high cosine scores to adjacent but non-interchangeable stacks (e.g., React vs.\ Vue); explicit skill coverage prevents such false positives.
+  \item \textbf{Experience ($0.15$, moderate):} Separates seniority (Junior/Mid/Senior) among technically matched candidates without overpowering core stack fit, ensuring strong mid-level freelancers with exact project experience are not outranked by senior candidates from a mismatched stack.
+  \item \textbf{Budget ($0.05$) and Preferences ($0.05$, commercial tie-breakers):} Kept minimal because fixed-price milestone budgets are routinely renegotiated during proposal submission and work-mode preferences are frequently flexible or omitted (automatically dropped via \texttt{renormalize\_missing=True}).
+\end{itemize}
+Collectively, the weights satisfy three strict algebraic design invariants:
+{\small
+\begin{align*}
+  w_{\text{semantic}} + w_{\text{skills}} &= 0.75 \gg w_{\text{experience}} + w_{\text{budget}} + w_{\text{preferences}} = 0.25 && \text{(technical dominance)}, \\
+  w_{\text{experience}} &= 0.15 > w_{\text{budget}} + w_{\text{preferences}} = 0.10 && \text{(seniority $>$ commercial)}, \\
+  w_{\text{budget}} &= 0.05 > 0,\quad w_{\text{preferences}} = 0.05 > 0 && \text{(non-zero tie-breaking)}.
+\end{align*}
+}
+
+\textbf{2. Structured AHP Cold-Start Elicitation and Consistency Check:}
+To formalize domain-prior preferences without internal contradictions, the five criteria were structured as a $5 \times 5$ pairwise comparison matrix on Saaty's integer 1--9 scale (Table~\ref{tab:ptai-ahp-matrix}). Computing the principal eigenvector yields $[0.3994, 0.3493, 0.1514, 0.0499, 0.0499]$, which rounds cleanly to the deployed production vector $[0.40, 0.35, 0.15, 0.05, 0.05]$ (maximum rounding deviation $\le 0.0014$) with $\lambda_{\max} = 5.0110$, Consistency Index $CI = 0.0028$, Random Index $RI_{5} = 1.12$, and Consistency Ratio $CR = CI/RI_{5} = \mathbf{0.0025} \ll 0.10$, confirming high logical consistency. Applying the same AHP verification to the four inner semantic sections (Skills, Experience \& Projects, Role \& Domain, Credentials) produces eigenvector weights $[0.3862, 0.3113, 0.2508, 0.0517] \approx [0.40, 0.30, 0.25, 0.05]$ with $\lambda_{\max} = 4.0419$, $CI = 0.0140$, $RI_{4} = 0.90$, and $CR = \mathbf{0.0155} \ll 0.10$.
+\end{newhl}
+
+\begin{table}[H]
+\centering
+\caption{AHP Pairwise Comparison Matrix (Saaty 1--9 Scale) and Derived \texttt{finalScore} Weights}\label{tab:ptai-ahp-matrix}
+\small
+\renewcommand{\arraystretch}{1.20}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{|L{2.8cm}|C{1.15cm}|C{1.15cm}|C{1.15cm}|C{1.15cm}|C{1.15cm}|C{1.75cm}|Y|}
+\hline
+\rowcolor{tableHeaderOrange}\textbf{Criterion} & \textbf{Sem.} & \textbf{Ski.} & \textbf{Exp.} & \textbf{Bud.} & \textbf{Pref.} & \textbf{AHP Eig.} & \textbf{Deployed} \\ \hline
+\rowcolor{newRevBg}Semantic & 1 & 1 & 3 & 8 & 8 & \textbf{0.3994} & \textbf{0.40} \\ \hline
+\rowcolor{newRevBg}Skills & 1 & 1 & 2 & 7 & 7 & \textbf{0.3493} & \textbf{0.35} \\ \hline
+\rowcolor{newRevBg}Experience & 1/3 & 1/2 & 1 & 3 & 3 & \textbf{0.1514} & \textbf{0.15} \\ \hline
+\rowcolor{newRevBg}Budget & 1/8 & 1/7 & 1/3 & 1 & 1 & \textbf{0.0499} & \textbf{0.05} \\ \hline
+\rowcolor{newRevBg}Preferences & 1/8 & 1/7 & 1/3 & 1 & 1 & \textbf{0.0499} & \textbf{0.05} \\ \hline
+\rowcolor{newRevBg}\multicolumn{8}{|l|}{\footnotesize \textit{Consistency check: $\lambda_{\max} = 5.0110$, $CI = 0.0028$, $RI_{n=5} = 1.12$, $\mathbf{CR = 0.0025 \ll 0.10}$ (consistent).}} \\ \hline
+\end{tabularx}
+\par\vspace{2pt}{\footnotesize\textit{Note: Entry $a_{ij}$ indicates the relative importance of row $i$ over column $j$ on Saaty's scale ($1 =$ equal, $2$--$3 =$ slight/moderate, $7$--$8 =$ very strong); lower-triangular entries satisfy $a_{ji} = 1/a_{ij}$. \textbf{AHP Eig.} is the normalized principal eigenvector (summing to $1.00$); \textbf{Deployed} is the production vector in \texttt{configs/base.yaml} (max rounding delta $\le 0.0014$).}}
+\end{table}
+
+\begin{newhl}
+\textbf{3. Policy-Invariant Boundary Verification (25 Counterfactual Pairs):}
+Because public resume--JD benchmarks omit freelance budget and work-mode fields, the production \texttt{hybrid\_score()} function was verified against five alternative weight configurations across 25 controlled counterfactual pairs encoding five marketplace policy invariants (Table~\ref{tab:ptai-boundary-verify}): \textbf{G1}~(Core Tech $>$ Budget), \textbf{G2}~(Core Tech $>$ Budget + Preferences), \textbf{G3}~(Core Tech $>$ Seniority alone), \textbf{G4}~(Seniority $>$ Budget at equal technical fit), and \textbf{G5}~(Commercial tie-breaking at equal technical fit and seniority). Raising budget/preferences to $0.20$--$0.25$ violates G1, G2, and G4 ($0/5$ each) by ranking cheaper stack-mismatched candidates above qualified specialists; inflating experience to $0.45$ fails G3 ($1/5$); zeroing commercial weights fails G5 ($0/5$). Only Frevia's deployed vector satisfies all $25/25$ invariants ($100.0\%$, minimum positive margin $+0.0250$). All weights remain externalized in \texttt{configs/base.yaml} for data-driven recalibration via Learning-to-Rank once live marketplace logs accumulate.
+\end{newhl}
+
+\begin{table}[H]
+\centering
+\caption{Policy-Invariant Boundary Verification Across Weight Profiles (25 Controlled Counterfactual Pairs via \texttt{hybrid\_score()})}\label{tab:ptai-boundary-verify}
+\small
+\renewcommand{\arraystretch}{1.20}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{|Y|C{1.35cm}|C{0.75cm}|C{0.75cm}|C{0.75cm}|C{0.75cm}|C{0.75cm}|C{1.45cm}|}
+\hline
+\rowcolor{tableHeaderOrange}\textbf{Weight Profile (Sem/Ski/Exp/Bud/Pref)} & \textbf{Pass} & \textbf{G1} & \textbf{G2} & \textbf{G3} & \textbf{G4} & \textbf{G5} & \textbf{Min Margin} \\ \hline
+\rowcolor{newRevBg}\textbf{Frevia Deployed (0.40/0.35/0.15/0.05/0.05)} & \textbf{25/25} & \textbf{5/5} & \textbf{5/5} & \textbf{5/5} & \textbf{5/5} & \textbf{5/5} & \textbf{+0.0250} \\ \hline
+\rowcolor{newRevBg}Experience-Heavy (0.25/0.20/0.45/0.05/0.05) & 21/25 & 5/5 & 5/5 & 1/5 & 5/5 & 5/5 & $-0.1400$ \\ \hline
+\rowcolor{newRevBg}No Tie-Breaker (0.50/0.35/0.15/0.00/0.00) & 20/25 & 5/5 & 5/5 & 5/5 & 5/5 & 0/5 & $0.0000$ \\ \hline
+\rowcolor{newRevBg}Semantic Only (1.00/0.00/0.00/0.00/0.00) & 15/25 & 5/5 & 5/5 & 5/5 & 0/5 & 0/5 & $0.0000$ \\ \hline
+\rowcolor{newRevBg}Commercial-Heavy (0.25/0.25/0.15/0.25/0.10) & 10/25 & 0/5 & 0/5 & 5/5 & 0/5 & 5/5 & $-0.2275$ \\ \hline
+\rowcolor{newRevBg}Equal Weights (0.20/0.20/0.20/0.20/0.20) & 8/25 & 0/5 & 0/5 & 3/5 & 0/5 & 5/5 & $-0.3020$ \\ \hline
+\end{tabularx}
+\par\vspace{2pt}{\footnotesize\textit{Note: Five policy invariants (5 pairs each): \textbf{G1} Core Tech $>$ Budget; \textbf{G2} Core Tech $>$ Budget + Preferences; \textbf{G3} Core Tech $>$ Seniority alone; \textbf{G4} Seniority $>$ Budget at equal technical fit; \textbf{G5} Commercial tie-breaking at equal technical fit and seniority. \textbf{Min Margin} $= \min(\text{finalScore}_{\text{preferred}} - \text{finalScore}_{\text{inferior}})$ across all 25 pairs: $>0$ indicates strict correct ordering, $=0$ indicates an unresolved tie, and $<0$ indicates an inverted (policy-violating) rank.}}
+\end{table}
+
 \begin{yellowhl}
 \subsubsection{UC-44.02 -- Refresh Best Matches}
 \end{yellowhl}
