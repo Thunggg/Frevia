@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1798227122.5903 "Report6_Software_User_Guides.tex" "Report6_Software_User_Guides.pdf" "Report6_Software_User_Guides" 1798227131.23461 0
+["pdflatex"] 1798227607.23267 "Report6_Software_User_Guides.tex" "Report6_Software_User_Guides.pdf" "Report6_Software_User_Guides" 1798227616.15757 0
   "C:/Program Files/MiKTeX/tex/latex/xurl/xurl.sty" 1641733940 4675 e4b8c405820368c2dfb03526e16d725a ""
   "C:/Users/ASUS/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1796826226 195305 37f765246b3c456718999cd8698f42eb ""
   "C:/Users/ASUS/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/ecit1200.pk" 1794258399 33276 c50cab67d0d236436a8fbe5992c5a9e7 ""
@@ -133,12 +133,12 @@
   "C:/Users/ASUS/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
   "C:/Users/ASUS/AppData/Local/Programs/MiKTeX/tex/latex/zref/zref-abspage.sty" 1790507212 2294 840ca847edaf2be963de3005b9031aad ""
   "C:/Users/ASUS/AppData/Local/Programs/MiKTeX/tex/latex/zref/zref-base.sty" 1790507212 21018 955548352792464694c40798885ec82e ""
-  "Report6_Software_User_Guides.aux" 1798227129 132935 16a772f712fc19ba208e337335d071f8 "pdflatex"
-  "Report6_Software_User_Guides.lof" 1798227129 28682 2da74e69af74a2f22a8209199dea6d22 "pdflatex"
-  "Report6_Software_User_Guides.lot" 1798227129 625 98400da0848b2183f6b9a8f38f81cbb9 "pdflatex"
-  "Report6_Software_User_Guides.out" 1798227129 8645 5ce75aa705b8fb90377de9b24ffad1ce "pdflatex"
-  "Report6_Software_User_Guides.tex" 1796978178 13379 881becf50e97452bbc122a4d5fce9e69 ""
-  "Report6_Software_User_Guides.toc" 1798227129 53991 2713e4b5d1fd94ccbe951100bd354e3f "pdflatex"
+  "Report6_Software_User_Guides.aux" 1798227614 134233 8ac9dfd4c58f09a727407dddb23a411a "pdflatex"
+  "Report6_Software_User_Guides.lof" 1798227614 28685 ce342e5d57664732cebe903c20f8e2a7 "pdflatex"
+  "Report6_Software_User_Guides.lot" 1798227614 625 98400da0848b2183f6b9a8f38f81cbb9 "pdflatex"
+  "Report6_Software_User_Guides.out" 1798227614 8965 0460dc7d82ea60bcb38bdf572b9b64af "pdflatex"
+  "Report6_Software_User_Guides.tex" 1798227589 13432 f3a2c3869aab9605baf44bd661d4e953 ""
+  "Report6_Software_User_Guides.toc" 1798227614 54915 3d5ccd0af0d09dfd582026daef0511b8 "pdflatex"
   "fpt_logo_r6.png" 1793461283 49905 18f9ff4ddaedefe3838a076d0858c042 ""
   "images/admin/identity/m35_01_guide.png" 1796976406 114328 12f933c50293fc46b4aa20a73b9b3d0b ""
   "images/admin/identity/m35_02_id_review_guide.png" 1796976406 236910 75128669ff8edc44ce547639aa927532 ""
@@ -346,6 +346,7 @@
   "sections/sec3_m34_moderation_management.tex" 1796978178 16786 f4e20f24a163c825ffd58f97b6b16755 ""
   "sections/sec3_m43_payment_escrow.tex" 1796976406 20881 ab9772f272f4bf339176924e7885add5 ""
   "sections/sec3_m44_ai_features.tex" 1796978178 5868 6ce2356f9175ca227ac1aaec5ca9c0e6 ""
+  "sections/sec3_portfolio_notifications.tex" 1798227589 2912 eaabcb6f3f6a699298b832bd2a711e4e ""
   (generated)
   "Report6_Software_User_Guides.aux"
   "Report6_Software_User_Guides.lof"
