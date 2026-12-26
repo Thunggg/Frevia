@@ -157,9 +157,10 @@ Key verification outcomes confirm system readiness for release:
 \rowcolor{newRevBg}$80 : 20$ ($0.60 / 0.15$) & 0.7050 & 0.7207 & 0.8159 & 0.7266 \\ \hline
 \rowcolor{newRevBg}Semantic Only ($0.75 / 0.00$, no skill gate) & 0.7117 & 0.7208 & 0.8475 & 0.7382 \\ \hline
 \end{tabularx}
-\par\vspace{2pt}{\footnotesize\textit{Note: Evaluated strictly on the 205/233 skill-bearing train queries ($w_{\mathrm{exp}}=0.15$, $w_{\mathrm{bud}}=0.05$, $w_{\mathrm{pref}}=0.05$; technical budget $= 0.75$). When \texttt{budget}/\texttt{preferences} are absent in \texttt{train.csv}, \texttt{renormalize\_missing=True} rescales $0.40/0.35$ to $53.3\% / 46.7\%$ (ratio $53:47$). Higher values are better ($\uparrow$).}}
+\par\vspace{3pt}{\raggedright\footnotesize\textit{Note: Evaluated strictly on the 205/233 skill-bearing train queries ($w_{\mathrm{exp}}=0.15$, $w_{\mathrm{bud}}=0.05$, $w_{\mathrm{pref}}=0.05$; technical budget $= 0.75$). When \texttt{budget}/\texttt{preferences} are absent in \texttt{train.csv}, \texttt{renormalize\_missing=True} rescales $0.40/0.35$ to $53.3\% / 46.7\%$ (ratio $53:47$). Higher values are better ($\uparrow$).}\par}
 \end{table}
 
+\vspace{4pt}
 \begin{newhl}
 \noindent\textbf{Multi-Objective Selection (Why Deployed Weights Outperform Marginally Higher Single-Metric Proxy Alternatives):}
 Rather than overfitting to $+0.0001$--$+0.0011$ fluctuations on an English corporate-resume proxy, Frevia selects the Pareto-balanced operating point satisfying four joint criteria:

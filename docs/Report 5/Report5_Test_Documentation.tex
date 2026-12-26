@@ -24,8 +24,8 @@
 \usepackage{float}
 \usepackage{mdframed}
 \newmdenv[backgroundcolor=white,hidealllines=true,innerleftmargin=0pt,innerrightmargin=0pt,innertopmargin=0pt,innerbottommargin=0pt,skipabove=0pt,skipbelow=0pt]{yellowhl}
-\definecolor{newRevBg}{HTML}{FFF9C4}
-\newmdenv[backgroundcolor=newRevBg,hidealllines=true,innerleftmargin=4pt,innerrightmargin=4pt,innertopmargin=3pt,innerbottommargin=3pt,skipabove=4pt,skipbelow=4pt]{newhl}
+\definecolor{newRevBg}{HTML}{FFFFFF}
+\newenvironment{newhl}{}{}
 
 \definecolor{fptred}{RGB}{192,0,0}
 \definecolor{fptTocBlue}{RGB}{0,112,192}
@@ -681,8 +681,7 @@ BGE-M3 Section-Aware ($S_{\mathrm{semantic}}$) & 0.6654 & 0.7005 & \textbf{0.554
 \end{minipage}\par\vspace{6pt}
 
 \noindent\textbf{Weight Basis \& Layer Progression:} The composite weights ($0.40/0.35/0.15/0.05/0.05$) are domain-initialized priors tailored to short-term fixed-price freelance hiring: semantic context ($0.40$) and explicit skill coverage ($0.35$) together carry $75\%$ of the score because technical competence is the primary prerequisite, experience ($0.15$) differentiates seniority, and budget ($0.05$) and work preferences ($0.05$) act as light tie-breakers because fixed-price rates are typically negotiated during proposal submission. All weights are externalized in \texttt{configs/base.yaml} so they can be recalibrated without code changes once live user-interaction telemetry accumulates. Empirically (Table~\ref{tab:r5-match-jd2cv}), each layer improves top-rank quality on the held-out test set: BGE-M3 Section-Aware lifts \texttt{MRR} ($+0.0245$) and \texttt{MAP} ($+0.0210$) over Single-Vector Flat, and full production \texttt{finalScore} (\texttt{must\_have\_penalty=True}) reaches \texttt{NDCG@5} $= 0.6901$ ($+0.0247$), \texttt{NDCG@10} $= 0.7176$ ($+0.0171$ over $S_{\mathrm{semantic}}$ only; $+0.0441$ over $S_{\mathrm{skills}}$ only), \texttt{MRR} $= 0.8211$, and \texttt{MAP} $= 0.7400$ (disabling \texttt{must\_have\_penalty} yields nearly identical \texttt{NDCG@10} $= 0.7178$, confirming stability while preserving the core-skill safeguard).
-\end{yellowhl}
-
+\par\vspace{6pt}
 \begin{newhl}
 \noindent\textbf{Leak-Free Train-Split Weight Sensitivity Analysis, Statistical Significance \& LTR Cross-Check:}
 To substantiate why the deployed configuration ($0.40/0.35/0.15/0.05/0.05$ outer; $0.40/0.30/0.25/0.05$ inner 4-section) was selected over competing alternatives without leaking held-out test labels, two sensitivity sweeps were executed strictly on the \texttt{train.csv} split of \texttt{cnamuangtoun/\allowbreak{}resume-job-\allowbreak{}description-fit} using \texttt{BAAI/bge-m3} and the production \texttt{hybrid\_score()} engine (Tables~\ref{tab:r5-inner-4sec-sweep} and~\ref{tab:r5-outer-ratio-sweep}):
@@ -710,8 +709,8 @@ To substantiate why the deployed configuration ($0.40/0.35/0.15/0.05/0.05$ outer
 \rowcolor{newRevBg}Role-Heavy (0.15 / 0.15 / 0.65 / 0.05) & 0.7052 & 0.7149 & 0.8081 & 0.7253 \\ \hline
 \rowcolor{newRevBg}Credentials-Heavy (0.15 / 0.15 / 0.15 / 0.55) & 0.7244 & 0.7284 & 0.8208 & 0.7359 \\ \hline
 \end{tabularx}
-\par\vspace{2pt}{\footnotesize\textit{Note: Evaluated strictly on the \texttt{train.csv} split (233 positive queries with $\ge 5$ candidates/query, zero test leakage) using $S_{\mathrm{semantic}} = 0.60\,S_{\text{4-section}} + 0.40\,S_{\text{full-doc}}$. Higher values indicate better ranking quality ($\uparrow$); \textbf{MRR} reflects Rank-1 accuracy critical for Top-5 Best Matches.}}
-\end{minipage}\par\vspace{6pt}
+\par\vspace{3pt}{\raggedright\footnotesize\textit{Note: Evaluated strictly on the \texttt{train.csv} split (233 positive queries with $\ge 5$ candidates/query, zero test leakage) using $S_{\mathrm{semantic}} = 0.60\,S_{\text{4-section}} + 0.40\,S_{\text{full-doc}}$. Higher values indicate better ranking quality ($\uparrow$); \textbf{MRR} reflects Rank-1 accuracy critical for Top-5 Best Matches.}\par}
+\end{minipage}\par\vspace{8pt}
 
 \noindent\begin{minipage}{\linewidth}
 \centering
@@ -731,8 +730,8 @@ To substantiate why the deployed configuration ($0.40/0.35/0.15/0.05/0.05$ outer
 \rowcolor{newRevBg}$80 : 20$ ($0.60 / 0.15$) & 0.7050 & 0.7207 & 0.8159 & 0.7266 \\ \hline
 \rowcolor{newRevBg}Semantic Only ($0.75 / 0.00$, no skill gate) & 0.7117 & 0.7208 & 0.8475 & 0.7382 \\ \hline
 \end{tabularx}
-\par\vspace{2pt}{\footnotesize\textit{Note: Evaluated on the 205/233 skill-bearing train queries while holding non-technical priors fixed ($w_{\mathrm{exp}}=0.15$, $w_{\mathrm{bud}}=0.05$, $w_{\mathrm{pref}}=0.05$; technical budget $= 0.75$). Because \texttt{budget} and \texttt{preferences} are absent in \texttt{train.csv}, \texttt{renormalize\_missing=True} rescales the deployed $0.40 / 0.35$ pair to $0.40/0.75 = 53.3\%$ vs.\ $0.35/0.75 = 46.7\%$ (ratio $53:47$). Higher values are better ($\uparrow$).}}
-\end{minipage}\par\vspace{6pt}
+\par\vspace{3pt}{\raggedright\footnotesize\textit{Note: Evaluated on the 205/233 skill-bearing train queries while holding non-technical priors fixed ($w_{\mathrm{exp}}=0.15$, $w_{\mathrm{bud}}=0.05$, $w_{\mathrm{pref}}=0.05$; technical budget $= 0.75$). Because \texttt{budget} and \texttt{preferences} are absent in \texttt{train.csv}, \texttt{renormalize\_missing=True} rescales the deployed $0.40 / 0.35$ pair to $0.40/0.75 = 53.3\%$ vs.\ $0.35/0.75 = 46.7\%$ (ratio $53:47$). Higher values are better ($\uparrow$).}\par}
+\end{minipage}\par\vspace{8pt}
 
 \begin{newhl}
 \noindent\textbf{Multi-Objective Selection: Why Deployed Weights Are Chosen Over Marginally Higher Single-Metric Proxy Alternatives:}
@@ -744,7 +743,6 @@ Because \texttt{resume-job-description-fit} is an English-only corporate-resume 
 \end{itemize}
 \end{newhl}
 
-\begin{yellowhl}
 \subsubsection{AI Content Moderation Evaluation (Full Multilingual System)}
 The deployed multilingual \texttt{AIModeration\allowbreak{}Content} pipeline routes incoming text through a language detector (\texttt{FastText} / \texttt{langid}), applies language-specific Lexicon/Rule engines alongside Vietnamese (\texttt{sensitiveai-\allowbreak{}vi-custom}, \texttt{mDeBERTa-v3-base}) and English (\texttt{sensitiveai-\allowbreak{}en-stage2}, \texttt{Davidson et al.}) transformer classifiers, and fuses scores via per-channel thresholds ($< 0.30$ \texttt{ALLOW}; $0.30$--$0.50$ \texttt{REVIEW}; $\ge 0.50$ \texttt{BLOCK}). Tables~\ref{tab:r5-mod-components} and~\ref{tab:r5-mod-e2e} summarize the measured component-level and full multilingual system results across all evaluated datasets.
 
