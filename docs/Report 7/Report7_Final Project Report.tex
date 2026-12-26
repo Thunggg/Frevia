@@ -41,6 +41,7 @@
 \usepackage{longtable}
 \usepackage{tabularx}
 \usepackage{array}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \usepackage{multirow}
 \usepackage{makecell}
 \usepackage{caption}
@@ -110,6 +111,8 @@
 \AtBeginDocument{\pdfstringdefDisableCommands{\def\revtext#1{#1}\def\revurlpart#1#2{#2}}}
 \usepackage{mdframed}
 \newmdenv[backgroundcolor=white,hidealllines=true,innerleftmargin=0pt,innerrightmargin=0pt,innertopmargin=0pt,innerbottommargin=0pt,skipabove=0pt,skipbelow=0pt]{yellowhl}
+\definecolor{newRevBg}{HTML}{FFFFFF}
+\newenvironment{newhl}{}{}
 
 %====================================================
 % SECTION NUMBERING & FORMATTING

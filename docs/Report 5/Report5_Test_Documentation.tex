@@ -24,6 +24,8 @@
 \usepackage{float}
 \usepackage{mdframed}
 \newmdenv[backgroundcolor=white,hidealllines=true,innerleftmargin=0pt,innerrightmargin=0pt,innertopmargin=0pt,innerbottommargin=0pt,skipabove=0pt,skipbelow=0pt]{yellowhl}
+\definecolor{newRevBg}{HTML}{FFFFFF}
+\newenvironment{newhl}{}{}
 
 \definecolor{fptred}{RGB}{192,0,0}
 \definecolor{fptTocBlue}{RGB}{0,112,192}
@@ -679,6 +681,67 @@ BGE-M3 Section-Aware ($S_{\mathrm{semantic}}$) & 0.6654 & 0.7005 & \textbf{0.554
 \end{minipage}\par\vspace{6pt}
 
 \noindent\textbf{Weight Basis \& Layer Progression:} The composite weights ($0.40/0.35/0.15/0.05/0.05$) are domain-initialized priors tailored to short-term fixed-price freelance hiring: semantic context ($0.40$) and explicit skill coverage ($0.35$) together carry $75\%$ of the score because technical competence is the primary prerequisite, experience ($0.15$) differentiates seniority, and budget ($0.05$) and work preferences ($0.05$) act as light tie-breakers because fixed-price rates are typically negotiated during proposal submission. All weights are externalized in \texttt{configs/base.yaml} so they can be recalibrated without code changes once live user-interaction telemetry accumulates. Empirically (Table~\ref{tab:r5-match-jd2cv}), each layer improves top-rank quality on the held-out test set: BGE-M3 Section-Aware lifts \texttt{MRR} ($+0.0245$) and \texttt{MAP} ($+0.0210$) over Single-Vector Flat, and full production \texttt{finalScore} (\texttt{must\_have\_penalty=True}) reaches \texttt{NDCG@5} $= 0.6901$ ($+0.0247$), \texttt{NDCG@10} $= 0.7176$ ($+0.0171$ over $S_{\mathrm{semantic}}$ only; $+0.0441$ over $S_{\mathrm{skills}}$ only), \texttt{MRR} $= 0.8211$, and \texttt{MAP} $= 0.7400$ (disabling \texttt{must\_have\_penalty} yields nearly identical \texttt{NDCG@10} $= 0.7178$, confirming stability while preserving the core-skill safeguard).
+\par\vspace{6pt}
+\begin{newhl}
+\noindent\textbf{Leak-Free Train-Split Weight Sensitivity Analysis, Statistical Significance \& LTR Cross-Check:}
+To substantiate why the deployed configuration ($0.40/0.35/0.15/0.05/0.05$ outer; $0.40/0.30/0.25/0.05$ inner 4-section) was selected over competing alternatives without leaking held-out test labels, two sensitivity sweeps were executed strictly on the \texttt{train.csv} split of \texttt{cnamuangtoun/\allowbreak{}resume-job-\allowbreak{}description-fit} using \texttt{BAAI/bge-m3} and the production \texttt{hybrid\_score()} engine (Tables~\ref{tab:r5-inner-4sec-sweep} and~\ref{tab:r5-outer-ratio-sweep}):
+\begin{itemize}
+  \item \textbf{Inner 4-Section Sub-Weights (233 Positive Train Queries, Table~\ref{tab:r5-inner-4sec-sweep}):} Section-aware scoring ($0.40/0.30/0.25/0.05$) outperforms Single-Vector Flat across all metrics ($+0.0140$ \texttt{NDCG@5}, $+0.0102$ \texttt{NDCG@10}, $+0.0311$ \texttt{MRR}, $+0.0202$ \texttt{MAP}) and achieves the \textbf{highest \texttt{MRR} ($0.8492$)} among all tested configurations---critical for Top-5 Best Matches where top-rank precision governs user trust. Over-weighting Role/Summary ($0.65$) degrades \texttt{NDCG@10} below Flat ($0.7149 < 0.7228$), and over-weighting Credentials ($0.55$) drops \texttt{MRR} by $-0.0284$, validating the lightweight $0.05$ credentials weight.
+  \item \textbf{Outer $w_{\mathrm{semantic}} : w_{\mathrm{skills}}$ Ratio Sweep (205 Skill-Bearing Train Queries, Table~\ref{tab:r5-outer-ratio-sweep}):} Filtering to the $205/233$ train JDs with extracted skills reveals a clean concave plateau across the balanced $40:60$--$60:40$ band (\texttt{NDCG@10} $= 0.7217$--$0.7218$), outperforming both extremes (\texttt{Skills Only} $0.6740$, $20:80$ $0.7212$, $80:20$ $0.7207$, \texttt{Semantic Only} $0.7208$, and \texttt{Flat} $0.7093$). The deployed $0.40 : 0.35$ ($53:47$) split sits squarely inside this low-sensitivity plateau, avoiding brittle hyperparameter overfitting.
+  \item \textbf{Paired Statistical Significance \& Supervised LTR Cross-Check (All on \texttt{BAAI/bge-m3}):} On the 205 skill-bearing train queries, Frevia's deployed formula significantly outperforms \texttt{Skills Only} by $+0.0478$ \texttt{NDCG@10} ($95\%$ bootstrap CI $[+0.0334, +0.0628]$, paired $t$-test and Wilcoxon $p < 0.0001$). On the 61 held-out test queries (512-token \texttt{BAAI/bge-m3} controlled run), gains over \texttt{Skills Only} remain statistically significant on both \texttt{NDCG@10} ($+0.0386$, paired $t$-test $p = 0.0211$, Wilcoxon $p = 0.0094$) and \texttt{NDCG@5} ($+0.0419$, paired $t$-test $p = 0.0437$, Wilcoxon $p = 0.0337$). Furthermore, cross-checking against supervised Learning-to-Rank trained strictly on the same \texttt{BAAI/bge-m3} \texttt{train.csv} embeddings (280 JDs, 6,234 pairs) and evaluated on the 61 held-out test queries confirms that Frevia's zero-training domain priors (\texttt{NDCG@10} $= 0.7085$, \texttt{MRR} $= 0.7914$) \textbf{outperform} both 5-fold monotonic \texttt{LTR-LambdaMART} ($0.6960$ / $0.7686$, $-0.0124$ \texttt{NDCG@10}, $p = 0.5798$)---which overfits the small 280-JD training split---and a direct 2-factor simplex LTR over $(S_{\mathrm{semantic}}, S_{\mathrm{skills}})$ ($0.7084$ / $0.7787$, $p = 0.9965$), which collapses to degenerate $[1.00, 0.00]$ on noisy raw CSV skills. Even against full 16-feature \texttt{LTR-Ensemble} ($0.7155$, $+0.0071$, $95\%$ CI $[-0.0331, +0.0471]$, paired $t$-test $p = 0.7276$, Wilcoxon $p = 0.4497$) and 16-feature \texttt{LTR-Linear Simplex} ($0.7318$, $+0.0233$, $95\%$ CI $[-0.0177, +0.0626]$, $p = 0.2603$, Wilcoxon $p = 0.1039$---which rely on query-relative min-max BM25/RRF normalization incompatible with Frevia's absolute $25\%$ floor), all differences remain statistically indistinguishable from zero.
+  \item \textbf{AHP Derivation \& Commercial Policy-Invariant Verification:} Full AHP consistency validation ($CR = 0.0025 \ll 0.10$ for the 5 outer weights; $CR = 0.0155 \ll 0.10$ for the 4 inner sections) and 25-pair counterfactual boundary verification confirming that only $0.40/0.35/0.15/0.05/0.05$ satisfies $25/25$ ($100\%$, min margin $+0.0250$) marketplace invariants (vs.\ $8/25$ Equal Weights, $10/25$ Commercial-Heavy, $20/25$ No Tie-Breaker, $21/25$ Experience-Heavy) are documented in Report~4 (Section~3.41).
+\end{itemize}
+\end{newhl}
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\captionof{table}{Leak-free train-split sensitivity sweep for inner 4-section sub-weights (\texttt{BAAI/bge-m3}, 233 positive queries, $\ge 5$ candidates/query)}
+\label{tab:r5-inner-4sec-sweep}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{|Y|c|c|c|c|}
+\hline
+\rowcolor{headerbg}\hd{4-Section Weight Profile (Skills / Exp / Role / Cred)} & \hd{NDCG@5} & \hd{NDCG@10} & \hd{MRR} & \hd{MAP} \\ \hline
+\rowcolor{newRevBg}Single-Vector Flat (No Sections) & 0.7086 & 0.7228 & 0.8181 & 0.7282 \\ \hline
+\rowcolor{newRevBg}\textbf{Frevia Deployed (0.40 / 0.30 / 0.25 / 0.05)} & \textbf{0.7226} & \textbf{0.7330} & \textbf{0.8492} & \textbf{0.7484} \\ \hline
+\rowcolor{newRevBg}Equal (0.25 / 0.25 / 0.25 / 0.25) & 0.7288 & 0.7341 & 0.8325 & 0.7471 \\ \hline
+\rowcolor{newRevBg}Skills-Heavy (0.60 / 0.20 / 0.15 / 0.05) & 0.7222 & 0.7306 & 0.8391 & 0.7445 \\ \hline
+\rowcolor{newRevBg}Experience-Heavy (0.20 / 0.55 / 0.20 / 0.05) & 0.7265 & 0.7316 & 0.8401 & 0.7567 \\ \hline
+\rowcolor{newRevBg}Role-Heavy (0.15 / 0.15 / 0.65 / 0.05) & 0.7052 & 0.7149 & 0.8081 & 0.7253 \\ \hline
+\rowcolor{newRevBg}Credentials-Heavy (0.15 / 0.15 / 0.15 / 0.55) & 0.7244 & 0.7284 & 0.8208 & 0.7359 \\ \hline
+\end{tabularx}
+\par\vspace{3pt}{\raggedright\footnotesize\textit{Note: Evaluated strictly on the \texttt{train.csv} split (233 positive queries with $\ge 5$ candidates/query, zero test leakage) using $S_{\mathrm{semantic}} = 0.60\,S_{\text{4-section}} + 0.40\,S_{\text{full-doc}}$. Higher values indicate better ranking quality ($\uparrow$); \textbf{MRR} reflects Rank-1 accuracy critical for Top-5 Best Matches.}\par}
+\end{minipage}\par\vspace{8pt}
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\captionof{table}{Leak-free train-split sensitivity sweep for outer $w_{\mathrm{semantic}} : w_{\mathrm{skills}}$ ratio on 205 skill-bearing positive queries (\texttt{BAAI/bge-m3}, \texttt{renormalize\_missing=True}, \texttt{must\_have\_penalty=True})}
+\label{tab:r5-outer-ratio-sweep}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{|Y|c|c|c|c|}
+\hline
+\rowcolor{headerbg}\hd{Outer Ratio ($w_{\mathrm{semantic}} / w_{\mathrm{skills}}$ within $0.75$ tech budget)} & \hd{NDCG@5} & \hd{NDCG@10} & \hd{MRR} & \hd{MAP} \\ \hline
+\rowcolor{newRevBg}Skills Only ($0.00 / 0.75$) & 0.6567 & 0.6740 & 0.7697 & 0.6720 \\ \hline
+\rowcolor{newRevBg}BGE-M3 Single-Vector (Flat) & 0.6957 & 0.7093 & 0.8139 & 0.7170 \\ \hline
+\rowcolor{newRevBg}$20 : 80$ ($0.15 / 0.60$) & 0.7073 & 0.7212 & 0.8184 & 0.7271 \\ \hline
+\rowcolor{newRevBg}$40 : 60$ ($0.30 / 0.45$) & 0.7068 & 0.7218 & 0.8184 & 0.7272 \\ \hline
+\rowcolor{newRevBg}$50 : 50$ ($0.375 / 0.375$) & 0.7062 & 0.7218 & 0.8159 & 0.7271 \\ \hline
+\rowcolor{newRevBg}\textbf{Frevia Deployed $53 : 47$ ($0.40 / 0.35$)} & \textbf{0.7062} & \textbf{0.7217} & \textbf{0.8159} & \textbf{0.7270} \\ \hline
+\rowcolor{newRevBg}$60 : 40$ ($0.45 / 0.30$) & 0.7064 & 0.7218 & 0.8159 & 0.7270 \\ \hline
+\rowcolor{newRevBg}$80 : 20$ ($0.60 / 0.15$) & 0.7050 & 0.7207 & 0.8159 & 0.7266 \\ \hline
+\rowcolor{newRevBg}Semantic Only ($0.75 / 0.00$, no skill gate) & 0.7117 & 0.7208 & 0.8475 & 0.7382 \\ \hline
+\end{tabularx}
+\par\vspace{3pt}{\raggedright\footnotesize\textit{Note: Evaluated on the 205/233 skill-bearing train queries while holding non-technical priors fixed ($w_{\mathrm{exp}}=0.15$, $w_{\mathrm{bud}}=0.05$, $w_{\mathrm{pref}}=0.05$; technical budget $= 0.75$). Because \texttt{budget} and \texttt{preferences} are absent in \texttt{train.csv}, \texttt{renormalize\_missing=True} rescales the deployed $0.40 / 0.35$ pair to $0.40/0.75 = 53.3\%$ vs.\ $0.35/0.75 = 46.7\%$ (ratio $53:47$). Higher values are better ($\uparrow$).}\par}
+\end{minipage}\par\vspace{8pt}
+
+\begin{newhl}
+\noindent\textbf{Multi-Objective Selection: Why Deployed Weights Are Chosen Over Marginally Higher Single-Metric Proxy Alternatives:}
+Because \texttt{resume-job-description-fit} is an English-only corporate-resume proxy lacking structured freelance skills, budgets, and work preferences, chasing $+0.0001$--$+0.0011$ single-metric noise on \texttt{train.csv} risks overfitting to the proxy dataset. Instead, Frevia selects a Pareto-balanced operating point that simultaneously satisfies statistical optimality, held-out generalization, AHP consistency, and $100\%$ marketplace policy compliance:
+\begin{itemize}
+  \item \textbf{Why $0.40/0.30/0.25/0.05$ over Equal $0.25\times 4$ (Table~\ref{tab:r5-inner-4sec-sweep}):} Although Equal edges out Frevia on train \texttt{NDCG@10} by $+0.0011$ ($0.7341$ vs.\ $0.7330$), paired significance testing across all 233 queries shows the gap is purely statistical noise (paired $t$-test $p = 0.8009$, Wilcoxon $p = 0.6709$). Crucially, Equal assigns $25\%$ weight to Credentials/Education---matching Skills at $25\%$---which biases corporate resumes with dense degree blocks against self-taught or portfolio-driven freelancers, whereas Frevia achieves a $+0.0167$ higher \texttt{MRR} ($0.8492$ vs.\ $0.8325$, $p = 0.0890$), placing the best match at Rank~1 for Top-5 Best Matches.
+  \item \textbf{Why $0.40 : 0.35$ ($53:47$) over $40:60$, $50:50$, or $60:40$ (Table~\ref{tab:r5-outer-ratio-sweep}):} The $0.0001$ difference between $0.7217$ and $0.7218$ affects at most $3$--$6$ of $205$ queries and is statistically indistinguishable across the entire plateau (Frevia vs.\ $40:60$: $p = 0.8198$ / Wilcoxon $p = 1.0000$; vs.\ $50:50$: $p = 0.3576$ / $0.7500$; vs.\ $60:40$: $p = 0.1019$ / $0.0938$). Within this flat optimum, $0.40 : 0.35$ is chosen because it directly matches the consistent AHP eigenvector ($[0.3994, 0.3493]$, $CR = 0.0025$), rounds cleanly to $5\%$ increments for transparent UI score breakdowns (\texttt{UC-44.05}), and retains a slight semantic lead ($0.40 > 0.35$) to tolerate sparse tagging in bilingual VI/EN profiles.
+  \item \textbf{Why Keep Skills ($0.35$) Despite Higher Raw-Train \texttt{MRR} for \texttt{Semantic Only} ($0.8475$ vs.\ $0.8159$):} On unstructured CSV training text, automatic skill extraction occasionally misses implicit skills, causing \texttt{must\_have\_penalty} to attenuate a few Top-1 candidates---an artifact absent in production Frevia where Clients and Freelancers select canonical skills directly from PostgreSQL \texttt{public."Skill"}. Decisively, on the unseen \textbf{held-out test split} (61 positive queries, Table~\ref{tab:r5-match-jd2cv}), deployed \texttt{finalScore} outperforms \texttt{Semantic Only} on \textbf{every} metric (\texttt{NDCG@5} $+0.0247$, \texttt{NDCG@10} $+0.0171$, \texttt{MRR} $+0.0231$, \texttt{MAP} $+0.0019$), while \texttt{Semantic Only} fails $10/25$ marketplace invariants ($15/25 = 60\%$, Report~4 Table~9) by ignoring seniority, commercial tie-breaking, and mandatory stack boundaries.
+\end{itemize}
+\end{newhl}
 
 \subsubsection{AI Content Moderation Evaluation (Full Multilingual System)}
 The deployed multilingual \texttt{AIModeration\allowbreak{}Content} pipeline routes incoming text through a language detector (\texttt{FastText} / \texttt{langid}), applies language-specific Lexicon/Rule engines alongside Vietnamese (\texttt{sensitiveai-\allowbreak{}vi-custom}, \texttt{mDeBERTa-v3-base}) and English (\texttt{sensitiveai-\allowbreak{}en-stage2}, \texttt{Davidson et al.}) transformer classifiers, and fuses scores via per-channel thresholds ($< 0.30$ \texttt{ALLOW}; $0.30$--$0.50$ \texttt{REVIEW}; $\ge 0.50$ \texttt{BLOCK}). Tables~\ref{tab:r5-mod-components} and~\ref{tab:r5-mod-e2e} summarize the measured component-level and full multilingual system results across all evaluated datasets.
