@@ -722,6 +722,7 @@ export class AuthService {
             id: user.profile.id,
             displayName: user.profile.displayName,
             avatarUrl: user.profile.avatarUrl,
+            profileCompletionPercent: user.profile.profileCompletionPercent ?? 0,
           }
         : null,
       roles,

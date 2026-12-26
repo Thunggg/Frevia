@@ -1,12 +1,15 @@
 import { createHash } from 'crypto';
 import { Injectable } from '@nestjs/common';
+import '../config/validate-env';
 
 import { aiInternalAuthHeaders } from './ai-internal-auth';
+import { fetchAiWithRetry } from './ai-http.util';
 
 const FREVIA_AI_MATCHING_URL = (
+  process.env.FREVIA_LOCAL_AI_MATCHING_URL ??
   process.env.FREVIA_AI_MATCHING_URL ??
   process.env.FREVIA_AI_URL ??
-  'http://127.0.0.1:8003'
+  'http://127.0.0.1:8002'
 ).replace(/\/+$/, '');
 const ANALYZE_TIMEOUT_MS = 300_000;
 
@@ -219,21 +222,27 @@ export class AiCvAnalyzerService {
    * runs the local Qwen model through Ollama and returns a CVAnalysisResponse.
    */
   async analyze(fileBuffer: Buffer, fileName: string): Promise<AiCvAnalysis> {
-    const form = new FormData();
-    form.append(
-      'file',
-      new Blob([new Uint8Array(fileBuffer)], { type: 'application/pdf' }),
-      fileName || 'cv.pdf',
-    );
+    const buildForm = () => {
+      const form = new FormData();
+      form.append(
+        'file',
+        new Blob([new Uint8Array(fileBuffer)], { type: 'application/pdf' }),
+        fileName || 'cv.pdf',
+      );
+      return form;
+    };
 
     let response: Response;
     try {
-      response = await fetch(`${FREVIA_AI_MATCHING_URL}/api/v1/ai/analyze-cv`, {
-        method: 'POST',
-        headers: aiInternalAuthHeaders(),
-        body: form,
-        signal: AbortSignal.timeout(ANALYZE_TIMEOUT_MS),
-      });
+      response = await fetchAiWithRetry(
+        `${FREVIA_AI_MATCHING_URL}/api/v1/ai/analyze-cv`,
+        () => ({
+          method: 'POST',
+          headers: aiInternalAuthHeaders(),
+          body: buildForm(),
+          signal: AbortSignal.timeout(ANALYZE_TIMEOUT_MS),
+        }),
+      );
     } catch (err) {
       throw new Error(
         `AI CV analysis service is unreachable. ${err instanceof Error ? err.message : String(err)}`,
@@ -286,35 +295,41 @@ export class AiCvAnalyzerService {
     fileName: string,
     opts: { profileId: number; userId: number; cvUrl?: string },
   ): Promise<{ jobId: string; status: string; deduplicated: boolean }> {
-    const form = new FormData();
-    const blob = new Blob([new Uint8Array(fileBuffer)], {
-      type: 'application/pdf',
-    });
-    form.append('document_type', 'cv');
-    form.append(
-      'document_id',
-      this.buildCvParseDocumentId(opts.profileId, opts.cvUrl),
+    const versionStr = String(
+      Math.max(1, Math.floor(Date.now() / 1000) % 999999),
     );
-    form.append(
-      'version',
-      String(Math.max(1, Math.floor(Date.now() / 1000) % 999999)),
-    );
-    form.append('owner_id', String(opts.userId));
-    form.append('visibility', 'private');
-    form.append('job_type', 'parse_cv');
-    form.append('file', blob, fileName || 'cv.pdf');
+    const buildForm = () => {
+      const form = new FormData();
+      const blob = new Blob([new Uint8Array(fileBuffer)], {
+        type: 'application/pdf',
+      });
+      form.append('document_type', 'cv');
+      form.append(
+        'document_id',
+        this.buildCvParseDocumentId(opts.profileId, opts.cvUrl),
+      );
+      form.append('version', versionStr);
+      form.append('owner_id', String(opts.userId));
+      form.append('visibility', 'private');
+      form.append('job_type', 'parse_cv');
+      form.append('file', blob, fileName || 'cv.pdf');
+      return form;
+    };
 
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 30_000);
 
     let response: Response;
     try {
-      response = await fetch(`${FREVIA_AI_MATCHING_URL}/internal/jobs`, {
-        method: 'POST',
-        headers: aiInternalAuthHeaders(),
-        body: form,
-        signal: controller.signal,
-      });
+      response = await fetchAiWithRetry(
+        `${FREVIA_AI_MATCHING_URL}/internal/jobs`,
+        () => ({
+          method: 'POST',
+          headers: aiInternalAuthHeaders(),
+          body: buildForm(),
+          signal: controller.signal,
+        }),
+      );
     } catch (error) {
       throw new Error(
         `AI CV queue unreachable: ${error instanceof Error ? error.message : String(error)}`,
@@ -378,7 +393,7 @@ export class AiCvAnalyzerService {
         document_type: 'cv',
         document_id: this.buildCvParseDocumentId(profileId, cvUrl),
       });
-      const response = await fetch(
+      const response = await fetchAiWithRetry(
         `${FREVIA_AI_MATCHING_URL}/internal/jobs/active?${qs.toString()}`,
         {
           method: 'GET',
@@ -424,7 +439,7 @@ export class AiCvAnalyzerService {
     const timer = setTimeout(() => controller.abort(), 15_000);
     let response: Response;
     try {
-      response = await fetch(
+      response = await fetchAiWithRetry(
         `${FREVIA_AI_MATCHING_URL}/internal/jobs/${encodeURIComponent(jobId)}`,
         {
           method: 'GET',

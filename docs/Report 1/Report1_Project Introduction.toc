@@ -15,11 +15,12 @@
 \contentsline {subsection}{\numberline {3.4}Toptal}{16}{subsection.3.4}%
 \contentsline {subsection}{\numberline {3.5}FREVIA (Proposed System)}{17}{subsection.3.5}%
 \contentsline {subsection}{\numberline {3.6}Comparative Analysis Matrix}{18}{subsection.3.6}%
-\contentsline {section}{\numberline {4.}Business Opportunity}{19}{section.4}%
-\contentsline {section}{\numberline {5.}Software Product Vision}{21}{section.5}%
-\contentsline {section}{\numberline {6.}Project Scope \& Limitations}{23}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Major Features}{23}{subsection.6.1}%
-\contentsline {subsection}{\numberline {6.2}Limitations \& Exclusions}{32}{subsection.6.2}%
-\contentsline {subsubsection}{\numberline {6.2.1}Limitations}{32}{subsubsection.6.2.1}%
-\contentsline {subsubsection}{\numberline {6.2.2}Exclusions}{38}{subsubsection.6.2.2}%
-\contentsline {section}{\numberline {7.}References}{38}{section.7}%
+\contentsline {subsection}{\numberline {3.7}\revtext {Economic Rationale: Why an 8\% Combined Take-Rate Is Optimal}}{19}{subsection.3.7}%
+\contentsline {section}{\numberline {4.}Business Opportunity}{21}{section.4}%
+\contentsline {section}{\numberline {5.}Software Product Vision}{23}{section.5}%
+\contentsline {section}{\numberline {6.}Project Scope \& Limitations}{25}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Major Features}{25}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Limitations \& Exclusions}{33}{subsection.6.2}%
+\contentsline {subsubsection}{\numberline {6.2.1}Limitations}{34}{subsubsection.6.2.1}%
+\contentsline {subsubsection}{\numberline {6.2.2}Exclusions}{39}{subsubsection.6.2.2}%
+\contentsline {section}{\numberline {7.}References}{40}{section.7}%

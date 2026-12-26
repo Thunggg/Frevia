@@ -12,5 +12,7 @@
 \contentsline {table}{\numberline {11}{\ignorespaces Liveness and anti-spoofing evaluation per ISO/IEC 30107-3 (CASIA-FASD crops, print/cut/replay PAIs)}}{21}{table.11}%
 \contentsline {table}{\numberline {12}{\ignorespaces Structured Vietnamese CCCD field extraction, validation rules, and verification status}}{23}{table.12}%
 \contentsline {table}{\numberline {13}{\ignorespaces Held-out test split per-query reranking progression on \texttt {cnamuangtoun/\allowbreak {}resume-job-\allowbreak {}description-\allowbreak {}fit} judged pool (exact same 61 positive queries, $\approx 25$ judged CVs/query from 477 unique CVs)}}{24}{table.13}%
-\contentsline {table}{\numberline {14}{\ignorespaces Component-level benchmarks: Language Detection, Rule Engines, and Monolingual Classifiers}}{26}{table.14}%
-\contentsline {table}{\numberline {15}{\ignorespaces Full multilingual hybrid and end-to-end (E2E) moderation performance}}{26}{table.15}%
+\contentsline {table}{\numberline {14}{\ignorespaces Leak-free train-split sensitivity sweep for inner 4-section sub-weights (\texttt {BAAI/bge-m3}, 233 positive queries, $\ge 5$ candidates/query)}}{26}{table.14}%
+\contentsline {table}{\numberline {15}{\ignorespaces Leak-free train-split sensitivity sweep for outer $w_{\mathrm {semantic}} : w_{\mathrm {skills}}$ ratio on 205 skill-bearing positive queries (\texttt {BAAI/bge-m3}, \texttt {renormalize\_missing=True}, \texttt {must\_have\_penalty=True})}}{27}{table.15}%
+\contentsline {table}{\numberline {16}{\ignorespaces Component-level benchmarks: Language Detection, Rule Engines, and Monolingual Classifiers}}{29}{table.16}%
+\contentsline {table}{\numberline {17}{\ignorespaces Full multilingual hybrid and end-to-end (E2E) moderation performance}}{29}{table.17}%

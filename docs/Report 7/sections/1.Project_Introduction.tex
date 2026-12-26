@@ -59,6 +59,27 @@ Contemporary freelance marketplaces have solved initial job discovery, yet criti
 \end{tabular}
 \end{table}
 
+\noindent\textbf{\revtext{Why 8\% Total (3\% Client + 5\% Freelancer) Is the Optimal Take-Rate:}} \revtext{As detailed in Table~\ref{tab:r7_fee_unit_economics}, the 8\% combined fee sits inside the narrow economically viable corridor ($6.8\% < 8\% < 10\%$) between Frevia's variable break-even cost floor and Vietnam's competitive ceiling. Below 6\%--7\%, Stripe card/international-FX/Connect settlement ($\approx 4.2\%$--$4.9\%$), AI verification and matching compute ($\approx 0.4\%$--$0.8\%$), and \$0-fee Expert dispute reserve plus cloud infrastructure ($\approx 0.8\%$--$1.2\%$) exceed revenue, resulting in negative unit economics. Above 10\%, total fees lose price differentiation against Freelancer.com (13\%) and incentivize domestic clients and freelancers to circumvent escrow via direct off-platform bank transfers. At 8\%, Frevia preserves a positive $\approx 1.2\%$--$2.5\%$ net operating margin while delivering \textbf{38.5\%--68.6\% lower fees} than Freelancer, Upwork ($\approx 15\%$), and Fiverr ($\ge 25.5\%$). Furthermore, the asymmetric \textbf{3\% Client / 5\% Freelancer} split balances two-sided adoption: the 3\% manual-capture Client hold (\$0 if voided) deters fake contracts without penalizing serious buyers (undercutting Upwork's 5\% and Fiverr's 5.5\%), while the 5\% Freelancer release fee guarantees 95\% net earnings (half of Upwork/Freelancer's 10\% and one-quarter of Fiverr's 20\%), maximizing freelancer retention.}
+
+\begin{table}[H]
+\centering
+\caption[Unit-Economics Justification for Frevia's 8\% Combined Fee]{\revtext{Unit-Economics Justification for Frevia's 8\% Combined Fee (3\% Client + 5\% Freelancer)}}\label{tab:r7_fee_unit_economics}
+\renewcommand{\arraystretch}{1.28}
+\setlength{\tabcolsep}{5pt}
+\footnotesize
+\begin{tabular}{|L{4.0cm}|C{2.5cm}|L{8.0cm}|}
+\hline
+\rowcolor{fptHeader}
+\textbf{Cost / Margin Component} & \textbf{\% of GMV} & \textbf{Operational Basis (Typical \$200--\$1,000 Milestone Contract)} \\ \hline
+\rowcolor{revBg}\textbf{Stripe Card + FX + Connect} & $\approx 4.2\%$--$4.9\%$ & Base card ($2.9\% + \$0.30$)~[13], international/FX surcharge on VN cards ($\approx 1.0\%$--$1.5\%$), and Connect payout overhead ($\approx 0.25\%$--$0.50\%$). \\ \hline
+\rowcolor{revBg}\textbf{AI Services Compute} & $\approx 0.4\%$--$0.8\%$ & eKYC (OCR/ArcFace/FASNet), BGE-M3 \texttt{pgvector} matching, cached LLM explanations, and hybrid content moderation. \\ \hline
+\rowcolor{revBg}\textbf{Dispute Reserve \& Infra} & $\approx 0.8\%$--$1.2\%$ & Funds \$0-fee Tier-2 Expert arbitration (3\%--5\% dispute rate) plus PostgreSQL, Cloudinary, and cloud hosting. \\ \hline
+\rowcolor{revBg}\textbf{Break-Even Cost Floor} & $\approx \mathbf{5.5\%\text{--}6.8\%}$ & Lower bound: total take-rate below 6\%--7\% yields negative contribution margin. \\ \hline
+\rowcolor{revBg}\textbf{Frevia Net Operating Margin} & $\approx \mathbf{1.2\%\text{--}2.5\%}$ & Sustainable operating margin achieved at \textbf{8\% combined} (3\% Client + 5\% Freelancer). \\ \hline
+\rowcolor{revBg}\textbf{Savings vs.\ Competitors} & \textbf{38.5\%--68.6\%} & Significantly below Freelancer (13\%), Upwork ($\approx 15\%$), and Fiverr ($\ge 25.5\%$), while avoiding the $>10\%$ off-platform leakage zone. \\ \hline
+\end{tabular}
+\end{table}
+
 Frevia addresses these problems through four concrete mechanisms: (i) \textbf{multi-step eKYC verification} \revtext{combining CCCD OCR/QR validation, facial liveness (also evaluated on FantasyID~[14]), and administrator review}; (ii) \textbf{milestone-scoped escrow} using Stripe Checkout, hold deposits (\revtext{3\% client fee on total contract value}), and Connect Express transfers (\revtext{5\% freelancer payout fee}); (iii) \textbf{rule-bound 2-tier dispute arbitration} (48-hour counterparty proposal followed by Frevia Expert ruling) with locked evidence tracking and automated split settlement; and (iv) \textbf{\revtext{transparent scoring and evidence-grounded AI assistance}} that parses uploaded CVs, explains CV--job matches with verbatim source-verified claims, and pre-scores forum content while leaving every final hiring and moderation decision under explicit human control.
 
 \section{Report 1 -- Feature List}
